@@ -1,0 +1,59 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "You open an existing file with mode `\"w\"` and write one line. What happens to its old content?"
+    choices: ["It's kept; the line is added at the end", "It's erased; only the new line remains",
+              "Python raises an error", "It's moved to a backup file"]
+    answer: 1
+    explain: "`\"w\"` truncates the file first. Use `\"a\"` to append."
+    source: {id: python-tutorial-312, scope: "Reading and Writing Files", page: 63}
+
+  - id: q2
+    type: mcq
+    prompt: "Why use `with open(...) as f:` instead of plain `f = open(...)`?"
+    choices: ["It's faster", "It closes the file automatically, even if an error happens",
+              "It's the only way to write files", "It reads the file into memory"]
+    answer: 1
+    explain: "The with block guarantees the file is closed when the block ends, error or not."
+
+  - id: q3
+    type: mcq
+    prompt: |
+      What does this print?
+
+      ```python
+      try:
+          x = int("12")
+      except ValueError:
+          print("bad")
+      else:
+          print("good")
+      finally:
+          print("end")
+      ```
+    choices: ["good", "bad then end", "good then end", "end"]
+    answer: 2
+    explain: "No error happened, so `else` runs, and `finally` always runs."
+    source: {id: python-tutorial-312, scope: "Handling Exceptions", page: 68}
+
+  - id: q4
+    type: short
+    prompt: "Which exception does `open(\"missing.txt\")` raise when the file doesn't exist?"
+    answer: ["FileNotFoundError"]
+    explain: "FileNotFoundError, which you can catch to fall back to defaults."
+
+  - id: q5
+    type: mcq
+    prompt: "Why is a bare `except:` a bad idea?"
+    choices: ["It's a SyntaxError", "It catches everything, hiding bugs like typos (NameError)",
+              "It only catches ValueError", "It makes the program slower"]
+    answer: 1
+    explain: "Catch the specific exceptions you expect; let real bugs surface."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true about JSON in Python? (choose all that apply)"
+    choices: ["json.dump writes an object to a file", "json.loads parses a string",
+              "JSON can store any Python object, including open files", "Loaded JSON objects become dicts"]
+    answer: [0, 1, 3]
+    explain: "JSON stores dicts, lists, strings, numbers, booleans and None, not arbitrary objects like files."

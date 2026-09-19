@@ -1,0 +1,160 @@
+exercises:
+  - id: e1
+    title: "Safe number parsing"
+    minutes: 10
+    prompt: |
+      Write `parse_numbers(lines)` that takes a list of strings and returns a tuple `(numbers, bad)`:
+      `numbers` holds every line converted with `float()`, and `bad` holds the lines that couldn't be
+      converted (as they were, stripped of spaces). Use `try` / `except ValueError`.
+
+      `parse_numbers(["3", " 4.5 ", "x", ""])` returns `([3.0, 4.5], ["x", ""])`.
+    starter: |
+      def parse_numbers(lines):
+          numbers, bad = [], []
+          return numbers, bad
+    checks:
+      - name: "splits good and bad lines"
+        code: |
+          got = student.parse_numbers(["3", " 4.5 ", "x", ""])
+          assert got == ([3.0, 4.5], ["x", ""]), f"got {got!r}"
+      - name: "all good"
+        code: |
+          got = student.parse_numbers(["1", "-2"])
+          assert got == ([1.0, -2.0], []), f"got {got!r}"
+    hints:
+      - "Loop over the lines; inside the loop `try: numbers.append(float(line))` and `except ValueError: bad.append(line.strip())`."
+    solution: |
+      ```python
+      def parse_numbers(lines):
+          numbers, bad = [], []
+          for line in lines:
+              try:
+                  numbers.append(float(line))
+              except ValueError:
+                  bad.append(line.strip())
+          return numbers, bad
+      ```
+
+  - id: e2
+    title: "Count lines, words and characters"
+    minutes: 15
+    prompt: |
+      Write `file_stats(path)` that opens a text file (UTF-8) and returns a dict
+      `{"lines": ..., "words": ..., "chars": ...}` like the Unix `wc` tool. `chars` counts every
+      character including newlines. If the file doesn't exist, return `None` instead of crashing.
+    starter: |
+      def file_stats(path):
+          return {}
+    checks:
+      - name: "counts a small file"
+        code: |
+          import tempfile, pathlib
+          p = pathlib.Path(tempfile.mkdtemp()) / "t.txt"
+          p.write_text("hello world\nsecond line here\n", encoding="utf-8")
+          got = student.file_stats(str(p))
+          assert got == {"lines": 2, "words": 5, "chars": 29}, f"got {got!r}"
+      - name: "missing file -> None"
+        code: |
+          got = student.file_stats("/no/such/file.txt")
+          assert got is None, f"got {got!r}"
+    hints:
+      - "Read everything with `text = f.read()`: then `text.count(\"\\n\")`, `len(text.split())`, `len(text)`."
+      - "Wrap the `open` in `try` / `except FileNotFoundError: return None`."
+    solution: |
+      ```python
+      def file_stats(path):
+          try:
+              with open(path, encoding="utf-8") as f:
+                  text = f.read()
+          except FileNotFoundError:
+              return None
+          return {"lines": text.count("\n"), "words": len(text.split()), "chars": len(text)}
+      ```
+
+  - id: e3
+    title: "Save and load a scoreboard as JSON"
+    minutes: 15
+    prompt: |
+      Write two functions:
+
+      - `save_scores(scores, path)` writes a dict like `{"Ada": 92, "Alan": 85}` to `path` as JSON.
+      - `load_scores(path)` reads it back and returns the dict; if the file doesn't exist, it returns `{}`.
+    starter: |
+      import json
+
+
+      def save_scores(scores, path):
+          pass
+
+
+      def load_scores(path):
+          return None
+    checks:
+      - name: "save then load gives the same dict"
+        code: |
+          import tempfile, pathlib
+          p = str(pathlib.Path(tempfile.mkdtemp()) / "scores.json")
+          student.save_scores({"Ada": 92, "Alan": 85}, p)
+          got = student.load_scores(p)
+          assert got == {"Ada": 92, "Alan": 85}, f"got {got!r}"
+      - name: "the file really is JSON"
+        code: |
+          import json, tempfile, pathlib
+          p = pathlib.Path(tempfile.mkdtemp()) / "s.json"
+          student.save_scores({"Bo": 1}, str(p))
+          assert json.loads(p.read_text(encoding="utf-8")) == {"Bo": 1}
+      - name: "missing file -> {}"
+        code: |
+          got = student.load_scores("/no/such/scores.json")
+          assert got == {}, f"got {got!r}"
+    hints:
+      - "`with open(path, \"w\", encoding=\"utf-8\") as f: json.dump(scores, f)`"
+      - "Catch `FileNotFoundError` in `load_scores` and return `{}`."
+    solution: |
+      ```python
+      import json
+
+
+      def save_scores(scores, path):
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(scores, f, indent=2)
+
+
+      def load_scores(path):
+          try:
+              with open(path, encoding="utf-8") as f:
+                  return json.load(f)
+          except FileNotFoundError:
+              return {}
+      ```
+
+  - id: e4
+    title: "Raise a helpful error"
+    minutes: 5
+    prompt: |
+      Write `mean(values)` that returns the average, but raises `ValueError` with a clear message
+      for an empty list (instead of a confusing `ZeroDivisionError`).
+    starter: |
+      def mean(values):
+          return sum(values) / len(values)
+    checks:
+      - name: "mean([2, 4]) == 3.0"
+        code: |
+          assert student.mean([2, 4]) == 3.0
+      - name: "empty list raises ValueError (not ZeroDivisionError)"
+        code: |
+          try:
+              student.mean([])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("expected a ValueError for an empty list")
+    hints:
+      - "Check first: `if not values: raise ValueError(\"mean() of an empty list\")`."
+    solution: |
+      ```python
+      def mean(values):
+          if not values:
+              raise ValueError("mean() of an empty list")
+          return sum(values) / len(values)
+      ```

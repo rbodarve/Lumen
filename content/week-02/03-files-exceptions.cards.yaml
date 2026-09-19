@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "File modes r / w / a"
+    back: "`r` read (default), `w` write (erases first), `a` append to the end."
+  - id: c2
+    front: "Safe pattern for reading a file line by line"
+    back: "`with open(path, encoding=\"utf-8\") as f:` then `for line in f:` (strip the `\\n`)."
+  - id: c3
+    front: "Join a folder and a file name with pathlib"
+    back: "`Path(\"data\") / \"report.txt\"`"
+  - id: c4
+    front: "Save and load a dict as JSON"
+    back: "`json.dump(d, f, indent=2)` to write; `json.load(f)` to read back."
+  - id: c5
+    front: "When does the `else` of a try block run? And `finally`?"
+    back: "`else`: only if the try block raised nothing. `finally`: always."
+  - id: c6
+    front: "How do you signal bad input from your own function?"
+    back: "`raise ValueError(\"clear message\")`"
