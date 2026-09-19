@@ -1,0 +1,147 @@
+exercises:
+  - id: e1
+    title: "Explore a small sales table"
+    minutes: 15
+    prompt: |
+      Each function receives a DataFrame with columns `region`, `product`, `units` and `price`. Write:
+
+      - `add_revenue(df)`: returns a **copy** with a new column `revenue = units * price`
+      - `big_orders(df, min_units)`: returns the rows with `units >= min_units`, sorted by `units` from high to low
+      - `revenue_by_region(df)`: returns a Series of total revenue per region (index = region)
+    starter: |
+      import pandas as pd
+
+
+      def add_revenue(df):
+          return df
+
+
+      def big_orders(df, min_units):
+          return df
+
+
+      def revenue_by_region(df):
+          return None
+    checks:
+      - name: "add_revenue adds the column and doesn't change the input"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"region": ["N", "S", "N"], "product": ["a", "b", "c"], "units": [2, 5, 1], "price": [10.0, 3.0, 7.0]})
+          out = student.add_revenue(df)
+          assert list(out["revenue"]) == [20.0, 15.0, 7.0], f"got {list(out.get('revenue', []))!r}"
+          assert "revenue" not in df.columns, "the input DataFrame was changed: work on df.copy()"
+      - name: "big_orders filters and sorts"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"region": ["N", "S", "N", "E"], "product": list("abcd"), "units": [2, 5, 1, 4], "price": [1.0] * 4})
+          got = student.big_orders(df, 2)
+          assert list(got["units"]) == [5, 4, 2], f"got {list(got['units'])!r}"
+      - name: "revenue_by_region sums per region"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"region": ["N", "S", "N"], "product": ["a", "b", "c"], "units": [2, 5, 1], "price": [10.0, 3.0, 7.0]})
+          got = student.revenue_by_region(df)
+          assert got["N"] == 27.0 and got["S"] == 15.0, f"got {got!r}"
+    hints:
+      - "`out = df.copy()`, then `out[\"revenue\"] = out[\"units\"] * out[\"price\"]`."
+      - "`df[df[\"units\"] >= min_units].sort_values(\"units\", ascending=False)`"
+      - "`add_revenue(df).groupby(\"region\")[\"revenue\"].sum()`"
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def add_revenue(df):
+          out = df.copy()
+          out["revenue"] = out["units"] * out["price"]
+          return out
+
+
+      def big_orders(df, min_units):
+          return df[df["units"] >= min_units].sort_values("units", ascending=False)
+
+
+      def revenue_by_region(df):
+          return add_revenue(df).groupby("region")["revenue"].sum()
+      ```
+
+  - id: e2
+    title: "Clean a messy CSV"
+    minutes: 15
+    prompt: |
+      Write `load_clean(path)` that reads a CSV with columns `name`, `age` and `city`, then:
+
+      1. drops rows where `name` is missing,
+      2. fills missing `age` with the **median** age of the remaining rows,
+      3. strips spaces and title-cases `city` (`"  new york "` becomes `"New York"`),
+      4. returns the cleaned DataFrame with a fresh 0, 1, 2, ... index (`reset_index(drop=True)`).
+    starter: |
+      import pandas as pd
+
+
+      def load_clean(path):
+          return pd.read_csv(path)
+    checks:
+      - name: "cleans the sample file"
+        code: |
+          import tempfile, pathlib
+          p = pathlib.Path(tempfile.mkdtemp()) / "people.csv"
+          p.write_text("name,age,city\nAda,36,  london \n,50,paris\nAlan,,new york\nGrace,40,BERLIN\n", encoding="utf-8")
+          df = student.load_clean(str(p))
+          assert list(df["name"]) == ["Ada", "Alan", "Grace"], f"names: {list(df['name'])!r}"
+          assert list(df["age"]) == [36.0, 38.0, 40.0], f"ages: {list(df['age'])!r}"
+          assert list(df["city"]) == ["London", "New York", "Berlin"], f"cities: {list(df['city'])!r}"
+          assert list(df.index) == [0, 1, 2], f"index: {list(df.index)!r}"
+    hints:
+      - "`df = df.dropna(subset=[\"name\"])` drops rows missing a name only."
+      - "`df[\"age\"] = df[\"age\"].fillna(df[\"age\"].median())` and `df[\"city\"].str.strip().str.title()`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def load_clean(path):
+          df = pd.read_csv(path)
+          df = df.dropna(subset=["name"])
+          df["age"] = df["age"].fillna(df["age"].median())
+          df["city"] = df["city"].str.strip().str.title()
+          return df.reset_index(drop=True)
+      ```
+
+  - id: e3
+    title: "Join and summarise"
+    minutes: 15
+    prompt: |
+      You have `people` (columns `name`, `team`) and `teams` (columns `team`, `budget`). Write
+      `team_summary(people, teams)` returning a DataFrame with one row per team **from `teams`**, sorted
+      by team name, with columns `team`, `budget` and `members` (the number of people in it, 0 if none).
+    starter: |
+      import pandas as pd
+
+
+      def team_summary(people, teams):
+          return teams
+    checks:
+      - name: "counts members, including a team with none"
+        code: |
+          import pandas as pd
+          people = pd.DataFrame({"name": ["Ada", "Alan", "Grace"], "team": ["ml", "infra", "ml"]})
+          teams = pd.DataFrame({"team": ["ml", "infra", "research"], "budget": [100, 50, 80]})
+          out = student.team_summary(people, teams)
+          assert list(out["team"]) == ["infra", "ml", "research"], f"teams: {list(out['team'])!r}"
+          assert list(out["members"]) == [1, 2, 0], f"members: {list(out['members'])!r}"
+          assert list(out["budget"]) == [50, 100, 80], f"budget: {list(out['budget'])!r}"
+    hints:
+      - "Count first: `counts = people.groupby(\"team\").size().rename(\"members\").reset_index()`."
+      - "Then `teams.merge(counts, on=\"team\", how=\"left\")`, `fillna(0)` the members, and `astype(int)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def team_summary(people, teams):
+          counts = people.groupby("team").size().rename("members").reset_index()
+          out = teams.merge(counts, on="team", how="left")
+          out["members"] = out["members"].fillna(0).astype(int)
+          return out.sort_values("team").reset_index(drop=True)[["team", "budget", "members"]]
+      ```

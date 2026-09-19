@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "DataFrame vs Series"
+    back: "A DataFrame is a table with named columns; each column is a Series (a labelled 1-D array)."
+  - id: c2
+    front: "Four commands to inspect a new DataFrame"
+    back: "`df.head()`, `df.info()`, `df.describe()`, `df[\"col\"].value_counts()`."
+  - id: c3
+    front: "Rows where team is 'ml' and hours > 30, showing name only"
+    back: "`df.loc[(df[\"team\"] == \"ml\") & (df[\"hours\"] > 30), \"name\"]`"
+  - id: c4
+    front: "Count missing values per column"
+    back: "`df.isna().sum()`"
+  - id: c5
+    front: "What does groupby do?"
+    back: "Split rows into groups by a key, apply a summary to each group, combine the results."
+  - id: c6
+    front: "inner vs left merge"
+    back: "inner keeps only rows matching in both tables; left keeps all left rows (NaN where no match)."

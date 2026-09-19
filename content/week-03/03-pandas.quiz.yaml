@@ -1,0 +1,42 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does `df[[\"name\", \"score\"]]` return?"
+    choices: ["A Series", "A DataFrame with those two columns", "A list", "An error: double brackets aren't allowed"]
+    answer: 1
+    explain: "The inner brackets are a list of column names, so you get a DataFrame. Single brackets with one name give a Series."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the difference between `loc` and `iloc`?"
+    choices: ["They're the same", "loc selects by labels/conditions; iloc by integer positions",
+              "loc is for rows, iloc for columns", "iloc is faster and always better"]
+    answer: 1
+    explain: "loc uses labels (and boolean conditions); iloc uses positions like NumPy slicing."
+
+  - id: q3
+    type: short
+    prompt: "Which method gives the number of missing values per column? (e.g. df.xxx().sum())"
+    answer: ["isna", "df.isna().sum()", "isnull", "df.isnull().sum()", "isna()"]
+    explain: "`df.isna().sum()` counts True (missing) per column."
+
+  - id: q4
+    type: mcq
+    prompt: "`df.groupby(\"team\")[\"score\"].mean()` returns..."
+    choices: ["The overall mean score", "One mean score per team", "The team with the highest mean", "A copy of df sorted by team"]
+    answer: 1
+    explain: "groupby splits rows by team, applies mean to each group's scores, and combines the results."
+
+  - id: q5
+    type: mcq
+    prompt: "In `left.merge(right, on=\"id\", how=\"left\")`, what happens to a row in `left` with no matching id in `right`?"
+    choices: ["It's dropped", "It's kept, with missing values in right's columns", "It raises an error", "It's duplicated"]
+    answer: 1
+    explain: "A left join keeps every left row; unmatched ones get NaN in the new columns. An inner join would drop it."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good first steps with a new dataset? (choose all that apply)"
+    choices: ["df.head()", "df.info()", "df.describe()", "Train a model immediately"]
+    answer: [0, 1, 2]
+    explain: "Look before you model: check the shape, types, missing values and value ranges first."
