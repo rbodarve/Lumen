@@ -1,0 +1,126 @@
+exercises:
+  - id: e1
+    title: "Majority and mean baselines"
+    minutes: 10
+    prompt: |
+      Write two baseline "models" as functions:
+
+      - `majority_baseline(y_train, n)`: return a NumPy array of length `n` filled with the most common
+        label in `y_train` (labels may be strings)
+      - `mean_baseline(y_train, n)`: return an array of length `n` filled with the mean of `y_train`
+
+      These are the numbers every real model has to beat.
+    starter: |
+      import numpy as np
+
+
+      def majority_baseline(y_train, n):
+          return np.zeros(n)
+
+
+      def mean_baseline(y_train, n):
+          return np.zeros(n)
+    checks:
+      - name: "majority of integer labels"
+        code: |
+          import numpy as np
+          got = student.majority_baseline(np.array([0, 1, 1, 2, 1, 0]), 3)
+          assert list(got) == [1, 1, 1], f"got {got!r}"
+      - name: "majority works with string labels"
+        code: |
+          import numpy as np
+          got = student.majority_baseline(np.array(["ham", "spam", "ham"]), 2)
+          assert list(got) == ["ham", "ham"], f"got {got!r}"
+      - name: "mean baseline"
+        code: |
+          import numpy as np
+          got = student.mean_baseline(np.array([1.0, 2.0, 6.0]), 4)
+          assert np.allclose(got, [3.0] * 4) and len(got) == 4, f"got {got!r}"
+    hints:
+      - "`values, counts = np.unique(y_train, return_counts=True)` works for strings too; take `values[counts.argmax()]`."
+      - "`np.full(n, value)` makes the array."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def majority_baseline(y_train, n):
+          values, counts = np.unique(y_train, return_counts=True)
+          return np.full(n, values[counts.argmax()])
+
+
+      def mean_baseline(y_train, n):
+          return np.full(n, np.mean(y_train))
+      ```
+
+  - id: e2
+    title: "A rule-based ticket classifier"
+    minutes: 15
+    prompt: |
+      Write `is_urgent(ticket)` where `ticket` is a dict with keys `"text"` (str) and `"tier"` (str).
+      Return `True` if the text contains any of the words *outage*, *down*, *refund* or *urgent*
+      (case-insensitive, as whole words), or if the tier is `"enterprise"`. Otherwise return `False`.
+
+      Then write `accuracy(tickets, labels)`: the fraction of tickets where `is_urgent` matches the label.
+    starter: |
+      def is_urgent(ticket):
+          return False
+
+
+      def accuracy(tickets, labels):
+          return 0.0
+    checks:
+      - name: "keywords, case-insensitive, whole words only"
+        code: |
+          assert student.is_urgent({"text": "Site is DOWN since 9am", "tier": "free"})
+          assert student.is_urgent({"text": "I want a refund.", "tier": "pro"})
+          assert not student.is_urgent({"text": "Download link broken", "tier": "free"}), "'Download' isn't 'down'"
+          assert not student.is_urgent({"text": "How do I change my avatar?", "tier": "pro"})
+      - name: "enterprise tier is always urgent"
+        code: |
+          assert student.is_urgent({"text": "Question about invoices", "tier": "enterprise"})
+      - name: "accuracy"
+        code: |
+          t = [{"text": "outage!", "tier": "free"}, {"text": "hello", "tier": "free"},
+               {"text": "hi", "tier": "enterprise"}, {"text": "slow page", "tier": "pro"}]
+          got = student.accuracy(t, [True, False, False, True])
+          assert abs(got - 0.5) < 1e-12, f"got {got!r}"
+    hints:
+      - "Split into words after lowercasing and stripping punctuation: `re.findall(r\"[a-z]+\", text.lower())`."
+      - "`bool(set(words) & KEYWORDS)` tests for any overlap."
+    solution: |
+      ```python
+      import re
+
+      KEYWORDS = {"outage", "down", "refund", "urgent"}
+
+
+      def is_urgent(ticket):
+          words = set(re.findall(r"[a-z]+", ticket["text"].lower()))
+          return bool(words & KEYWORDS) or ticket["tier"] == "enterprise"
+
+
+      def accuracy(tickets, labels):
+          hits = sum(is_urgent(t) == label for t, label in zip(tickets, labels))
+          return hits / len(labels)
+      ```
+
+  - id: e3
+    title: "Would you use ML?"
+    minutes: 15
+    prompt: |
+      For each problem, decide: rule/statistic, classic ML, prompt an LLM, or don't build it. Use the four
+      questions from the lesson and write one or two sentences each.
+
+      1. Flag invoices whose total doesn't equal the sum of their line items.
+      2. Predict which of 50,000 monthly subscribers will cancel next month (you have 3 years of history).
+      3. Sort incoming customer emails into 8 departments (you have no labelled emails yet).
+      4. Diagnose skin cancer from phone photos, for direct use by patients.
+    solution: |
+      1. **A rule.** It's arithmetic; there's nothing to learn, and a rule is exact.
+      2. **Classic ML** (after a baseline such as "cancel if no login for 30 days"). Plenty of labelled
+         history, a tabular problem, clear value; wrong predictions are cheap (a retention email).
+      3. **Prompt an LLM first**, and label a few hundred emails to measure it. That labelled set also
+         lets you train a cheaper classic model later if volume or cost demands it.
+      4. **Not as a standalone product.** The accuracy requirement is extreme, errors are harmful, and it
+         needs clinical validation and regulation. At most, a tool that assists doctors, with careful evaluation.

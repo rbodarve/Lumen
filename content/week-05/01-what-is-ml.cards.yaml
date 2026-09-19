@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Machine learning in one sentence"
+    back: "Learn a function from example inputs with answers, then apply it to new inputs."
+  - id: c2
+    front: "Classification vs regression"
+    back: "Classification predicts a category; regression predicts a number."
+  - id: c3
+    front: "Supervised vs unsupervised"
+    back: "Supervised learns from labels (y); unsupervised finds structure in X alone (clustering, PCA)."
+  - id: c4
+    front: "The first rule of machine learning"
+    back: "Start without ML: build a rule or statistic baseline, and look at the data first."
+  - id: c5
+    front: "Majority-class baseline"
+    back: "Always predict the most common class; its accuracy equals that class's share of the data."
+  - id: c6
+    front: "Four questions before using ML"
+    back: "Is there a simpler way? Is the value high? Is the cost (data, errors) acceptable? Is it feasible?"

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Predicting a house's sale price from its size and location is..."
+    choices: ["classification", "regression", "clustering", "dimensionality reduction"]
+    answer: 1
+    explain: "The label is a number, so it's regression."
+    source: {id: python-data-science-handbook, scope: "Notebook 5.01: What Is Machine Learning?"}
+
+  - id: q2
+    type: mcq
+    prompt: "Grouping customers into segments when you have no segment labels is..."
+    choices: ["supervised classification", "regression", "unsupervised clustering", "a baseline"]
+    answer: 2
+    explain: "No labels, and you're finding groups: clustering."
+
+  - id: q3
+    type: mcq
+    prompt: "90% of emails in your data are not spam. A model reaches 91% accuracy. What should you conclude?"
+    choices: ["It's excellent", "It barely beats always predicting 'not spam' (90%)",
+              "Accuracy can't be computed for spam", "It's overfitting"]
+    answer: 1
+    explain: "The majority-class baseline already gets 90%, so compare against it."
+    source: {id: eyan-first-rule-of-ml, scope: "Start without machine learning"}
+
+  - id: q4
+    type: short
+    prompt: "What is the name for the answer column $y$ that a supervised model learns to predict? (one word, starting with 'l')"
+    answer: ["label", "labels", "the label"]
+    explain: "The label (also called the target)."
+
+  - id: q5
+    type: multi
+    prompt: "Which are good reasons NOT to use ML for a problem? (choose all that apply)"
+    choices: ["A simple rule already solves it well enough", "There's no data or labels to learn from",
+              "Wrong predictions would be very harmful and hard to catch", "The pattern is complex and there's plenty of labelled data"]
+    answer: [0, 1, 2]
+    explain: "Plenty of data and a complex pattern is where ML shines."
+    source: {id: fsdl-l1-when-to-use-ml, scope: "When to use ML at all"}
+
+  - id: q6
+    type: mcq
+    prompt: "In scikit-learn's convention, what shape does X have?"
+    choices: ["(n_features, n_samples)", "(n_samples, n_features)", "(n_samples,)", "(n_features,)"]
+    answer: 1
+    explain: "One row per example, one column per feature; y has shape (n_samples,)."
