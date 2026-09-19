@@ -1,0 +1,128 @@
+exercises:
+  - id: e1
+    title: "Sum of the multiples of 3 or 5"
+    minutes: 10
+    prompt: |
+      Complete `sum_multiples(limit)` so it returns the sum of all whole numbers **below** `limit`
+      that are multiples of 3 or 5. For example, below 10 these are 3, 5, 6, 9, so the sum is 23.
+
+      Use a `for` loop with `range` and the accumulator pattern.
+    starter: |
+      def sum_multiples(limit):
+          total = 0
+          # loop here
+          return total
+    checks:
+      - name: "below 10 -> 23"
+        code: |
+          assert student.sum_multiples(10) == 23, f"got {student.sum_multiples(10)!r}"
+      - name: "below 1000 -> 233168"
+        code: |
+          assert student.sum_multiples(1000) == 233168, f"got {student.sum_multiples(1000)!r}"
+      - name: "below 1 -> 0"
+        code: |
+          assert student.sum_multiples(1) == 0, f"got {student.sum_multiples(1)!r}"
+    hints:
+      - "`for n in range(limit):` goes through 0 up to limit - 1."
+      - "The test is `n % 3 == 0 or n % 5 == 0`."
+    solution: |
+      ```python
+      def sum_multiples(limit):
+          total = 0
+          for n in range(limit):
+              if n % 3 == 0 or n % 5 == 0:
+                  total += n
+          return total
+      ```
+
+  - id: e2
+    title: "Count the vowels"
+    minutes: 10
+    prompt: |
+      Complete `count_vowels(text)` so it returns how many vowels (a, e, i, o, u, upper or lower case)
+      are in `text`. `count_vowels("Machine Learning")` is 6.
+    starter: |
+      def count_vowels(text):
+          return 0
+    checks:
+      - name: "'Machine Learning' -> 6"
+        code: |
+          assert student.count_vowels("Machine Learning") == 6, f"got {student.count_vowels('Machine Learning')!r}"
+      - name: "capitals count too: 'AEIOU' -> 5"
+        code: |
+          assert student.count_vowels("AEIOU") == 5, f"got {student.count_vowels('AEIOU')!r}"
+      - name: "no vowels: 'rhythm' -> 0, empty -> 0"
+        code: |
+          assert student.count_vowels("rhythm") == 0 and student.count_vowels("") == 0
+    hints:
+      - "Loop over the characters with `for ch in text:`."
+      - "`ch.lower() in \"aeiou\"` tests a character against all five vowels at once."
+    solution: |
+      ```python
+      def count_vowels(text):
+          count = 0
+          for ch in text:
+              if ch.lower() in "aeiou":
+                  count += 1
+          return count
+      ```
+
+  - id: e3
+    title: "Countdown"
+    minutes: 10
+    prompt: |
+      Write a script (no function needed) that uses a `while` loop to print the numbers 5 down to 1,
+      one per line, and then prints `Liftoff!`.
+    starter: |
+      n = 5
+      # while loop here
+    checks:
+      - name: "prints 5, 4, 3, 2, 1 then Liftoff!"
+        code: |
+          lines = output.split()
+          assert lines == ["5", "4", "3", "2", "1", "Liftoff!"], f"got {lines}"
+    hints:
+      - "`while n > 0:` then print n and reduce it with `n -= 1`."
+      - "Print `Liftoff!` after the loop, not inside it (no indentation)."
+    solution: |
+      ```python
+      n = 5
+      while n > 0:
+          print(n)
+          n -= 1
+      print("Liftoff!")
+      ```
+
+  - id: e4
+    title: "Doubling time"
+    minutes: 10
+    prompt: |
+      Complete `years_to_double(rate)`: starting from 1.0, multiply by `(1 + rate)` once per year
+      and return how many years it takes to reach at least 2.0. At 7% (`rate=0.07`) that's 11 years.
+      Use a `while` loop.
+    starter: |
+      def years_to_double(rate):
+          return 0
+    checks:
+      - name: "7% -> 11 years"
+        code: |
+          assert student.years_to_double(0.07) == 11, f"got {student.years_to_double(0.07)!r}"
+      - name: "100% -> 1 year"
+        code: |
+          assert student.years_to_double(1.0) == 1, f"got {student.years_to_double(1.0)!r}"
+      - name: "1% -> 70 years"
+        code: |
+          assert student.years_to_double(0.01) == 70, f"got {student.years_to_double(0.01)!r}"
+    hints:
+      - "Keep two variables: `amount = 1.0` and `years = 0`."
+      - "`while amount < 2.0:` multiply the amount, add 1 to years. Return years after the loop."
+    solution: |
+      ```python
+      def years_to_double(rate):
+          amount = 1.0
+          years = 0
+          while amount < 2.0:
+              amount *= 1 + rate
+              years += 1
+          return years
+      ```

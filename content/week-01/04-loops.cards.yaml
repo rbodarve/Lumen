@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "What numbers does `range(n)` give?"
+    back: "0, 1, ..., n - 1: exactly n numbers, stopping before n."
+  - id: c2
+    front: "The three steps of the accumulator pattern"
+    back: "1) set a starting value before the loop, 2) update it inside the loop, 3) use it after the loop."
+  - id: c3
+    front: "When should you use `while` instead of `for`?"
+    back: "When you repeat until a condition changes and don't know the number of rounds in advance."
+  - id: c4
+    front: "How do you stop a program stuck in an endless loop?"
+    back: "Press Ctrl+C in the terminal."
+  - id: c5
+    front: "`break` vs `continue`"
+    back: "`break` leaves the loop; `continue` skips the rest of this round and moves to the next."
+  - id: c6
+    front: "How do you count down from 5 to 1 with range?"
+    back: "`range(5, 0, -1)`"
