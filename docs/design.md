@@ -8,23 +8,31 @@ An offline desktop app for self-studying AI engineering over 12+1 weeks.
 lumen/
   src/lumen/            app code (Python 3.12, PySide6)
     __main__.py         entry point: python -m lumen
-    qtenv.py            sets Qt paths BEFORE PySide6 is imported (see "WSL notes")
+    qtenv.py            Qt settings for WSL (Wayland, no GPU), applied BEFORE PySide6 is imported
     paths.py            project folders
-    content.py          loads curriculum.yaml, resources.yaml, lessons, quizzes, cards
+    content.py          loads curriculum.yaml, resources.yaml, lessons + quiz/cards/exercises side files
     render.py           Markdown -> HTML (Pygments code, KaTeX math, no remote URLs)
+    views.py            HTML pages (lesson, week, home, library, resource card, search, reports)
+    study.py            quiz grading, SM-2, pace, streaks, weak topics (no Qt)
+    checker.py          auto-checked exercises: learner file in work/, checks run in a separate process
+    library.py          how to open each resource (PDF, HTML book, docs folder, notebook, transcript)
+    search.py           FTS5 index in data/search.db (lessons, exercises, cards, quiz, library text)
+    backup.py           personal backups + problem-report export
     db.py               SQLite (data/lumen.db) with numbered migrations
-    offline.py          blocks every http(s) request from the web view
-    ui/                 Qt widgets (main window, course map, lesson view, ...)
+    offline.py          blocks every http(s) request from the web view; opens web links in the browser
+    ui/                 Qt widgets (main window, quiz, flashcards, pace dialog)
     assets/             lumen.css, katex/ (vendored, MIT)
   content/              course content (committed; original text only)
     resources.yaml      every source: role, license, local file, weeks
     curriculum.yaml     per week: topics, ~6h core set (id + scope + hours), optional list
     week-01/NN-slug.md  lessons (YAML front matter + Markdown)
-    week-01/NN-slug.quiz.yaml, NN-slug.cards.yaml   (A2)
+    week-01/NN-slug.quiz.yaml, .cards.yaml, .exercises.yaml   side files (see below)
   sources/              build_sources.py, fetch_transcripts.py, index.yaml (committed)
     text/ maps/ transcripts/   derived from copyrighted sources (git-ignored)
   library/ private-copies/     downloaded sources (git-ignored, personal use)
-  data/lumen.db         personal progress (git-ignored)
+  data/                 lumen.db (personal progress), search.db (git-ignored)
+  work/                 your exercise files, one per auto-checked exercise (git-ignored)
+  backups/              Study > Back up my data (git-ignored)
   tests/                pytest
   docs/                 design.md, progress.md
 ```
@@ -65,6 +73,8 @@ Schema version in `PRAGMA user_version`; each migration is a numbered SQL block 
 - `quiz_attempts(id, lesson_id, question_id, correct, answered_at)`  (A2)
 - `cards(card_id PK, lesson_id, ease, interval_days, repetitions, due_on)`, `card_reviews(...)`  (A2, SM-2)
 - `study_log(day, seconds)`, `settings(key PK, value)`  (pace, target, UI state)
+- `exercise_progress(exercise_key PK, lesson_id, status done|needed_solution, updated_at)`,
+  `exercise_runs(id, exercise_key, lesson_id, passed, total, details JSON, ran_at)`  (migration 3)
 
 ## Rules the code must keep
 - Offline: the web view may only load local files and inline data; http(s) is blocked (offline.py).
