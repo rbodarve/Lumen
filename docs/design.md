@@ -63,7 +63,7 @@ Schema version in `PRAGMA user_version`; each migration is a numbered SQL block 
 - Everything below the UI (content, render, db) is testable without a window.
 
 ## WSL notes
-datasci also contains conda's PyQt 6.9 whose qt.conf redirects Qt paths. qtenv.py points
-QT_PLUGIN_PATH, QTWEBENGINEPROCESS_PATH, resources and locales at PySide6's own Qt, and uses
-QT_QPA_PLATFORM=wayland (the X11 plugin needs libxcb-cursor0, not installed). GPU is unavailable
-to Chromium in WSL, so rendering falls back to software (harmless warnings).
+qtenv.py sets QT_QPA_PLATFORM=wayland (Qt's X11 plugin needs libxcb-cursor0, not installed) and disables
+the GPU for Chromium (none in WSL; software rendering is fine). Keep datasci free of a second Qt:
+conda's PyQt 6.9 was removed on 2026-09-19 because its qt6.conf redirected PySide6's plugin paths.
+If PySide6 ever says "no Qt platform plugin", check for a stray qt.conf/qt6.conf in the env's bin/.
