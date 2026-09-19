@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "First-order Taylor approximation"
+    back: "$f(x + h) \\approx f(x) + f'(x)\\,h$"
+  - id: c2
+    front: "Chain rule"
+    back: "$(f(g(x)))' = f'(g(x))\\,g'(x)$"
+  - id: c3
+    front: "Derivative of the sigmoid"
+    back: "$\\sigma'(x) = \\sigma(x)(1 - \\sigma(x))$"
+  - id: c4
+    front: "Derivative of $\\ln x$ and of ReLU"
+    back: "$1/x$; ReLU' is 0 for x < 0 and 1 for x > 0."
+  - id: c5
+    front: "Central difference formula (and a good h)"
+    back: "$\\frac{f(x+h) - f(x-h)}{2h}$ with $h \\approx 10^{-5}$ in float64."
+  - id: c6
+    front: "What is gradient checking?"
+    back: "Comparing a hand-derived gradient with a finite-difference one to catch bugs."

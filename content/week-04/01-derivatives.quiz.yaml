@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "$f'(2) = -3$. To make $f$ smaller, should you nudge $x$ up or down from 2?"
+    choices: ["Down", "Up", "Either way", "You can't tell from the derivative"]
+    answer: 1
+    explain: "The derivative is negative: f decreases as x increases, so move x up."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the derivative of the sigmoid $\\sigma(x) = 1/(1 + e^{-x})$?"
+    choices: ["$\\sigma(x)^2$", "$\\sigma(x)(1 - \\sigma(x))$", "$e^{-x}$", "$1 - \\sigma(x)$"]
+    answer: 1
+    explain: "It has the neat form σ(x)(1 − σ(x)), which is why sigmoids are cheap to differentiate."
+    source: {id: mml-book, scope: "5.1 Differentiation of Univariate Functions", page: 147}
+
+  - id: q3
+    type: short
+    prompt: "Using the chain rule, what is the derivative of $e^{3x}$ at $x = 0$?"
+    answer: ["3", "3.0"]
+    explain: "d/dx e^{3x} = 3e^{3x}, which is 3 at x = 0."
+
+  - id: q4
+    type: mcq
+    prompt: "Why is the central difference $\\frac{f(x+h) - f(x-h)}{2h}$ preferred over $\\frac{f(x+h) - f(x)}{h}$?"
+    choices: ["It needs fewer function calls", "Its error shrinks like h² instead of h",
+              "It works without floating point", "It gives the exact derivative"]
+    answer: 1
+    explain: "The second-order Taylor terms cancel, so the error is O(h²)."
+
+  - id: q5
+    type: mcq
+    prompt: "What goes wrong if you use $h = 10^{-15}$ for a numerical derivative?"
+    choices: ["Nothing, smaller is always better", "Catastrophic cancellation: rounding error dominates",
+              "Python raises an error", "The derivative becomes exactly 0 for all functions"]
+    answer: 1
+    explain: "Subtracting two nearly equal floats loses most significant digits; the result is noise."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true about gradient checking? (choose all that apply)"
+    choices: ["It compares an analytic derivative with a numerical one", "A big disagreement usually means the analytic derivative has a bug",
+              "It replaces autodiff when training real models", "It's useful for testing hand-written derivatives"]
+    answer: [0, 1, 3]
+    explain: "It's a test, not a training method: numerical derivatives are too slow and noisy to train with."
