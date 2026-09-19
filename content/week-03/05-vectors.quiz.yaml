@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is `np.array([1, 2, 3]) @ np.array([4, 5, 6])`?"
+    answer: ["32", "32.0"]
+    explain: "1x4 + 2x5 + 3x6 = 4 + 10 + 18 = 32."
+
+  - id: q2
+    type: mcq
+    prompt: "The dot product of two non-zero vectors is 0. What does that mean?"
+    choices: ["They're the same vector", "They're perpendicular (orthogonal)", "They point in opposite directions", "One of them is longer"]
+    answer: 1
+    explain: "v·w = ‖v‖‖w‖cos θ, and cos θ = 0 at 90°."
+    source: {id: mml-book, scope: "3.4 Angles and Orthogonality", page: 82}
+
+  - id: q3
+    type: mcq
+    prompt: "What is `np.linalg.norm(np.array([6, 8]))`?"
+    choices: ["14", "10.0", "48", "100"]
+    answer: 1
+    explain: "sqrt(36 + 64) = sqrt(100) = 10."
+
+  - id: q4
+    type: mcq
+    prompt: "Why do embedding searches usually use cosine similarity rather than the raw dot product?"
+    choices: ["It's faster", "It compares direction (meaning) and ignores vector length",
+              "It always gives integers", "The dot product doesn't work in high dimensions"]
+    answer: 1
+    explain: "Dividing by both lengths leaves only the angle, so a long document isn't favoured just for having a larger vector."
+
+  - id: q5
+    type: mcq
+    prompt: "The rows [1, 2, 3], [2, 4, 6] and [0, 1, 0] are stacked into a matrix. What is its rank?"
+    choices: ["1", "2", "3", "0"]
+    answer: 1
+    explain: "The second row is 2x the first, so only two independent directions remain."
+    source: {id: mml-book, scope: "2.6 Basis and Rank", page: 50}
+
+  - id: q6
+    type: multi
+    prompt: "`v = [3, 4]`, `w = [1, -2]`. Which are true? (choose all that apply)"
+    choices: ["v * w is [3, -8]", "v @ w is -5", "The angle between them is more than 90°", "‖v‖ = 7 in the L2 norm"]
+    answer: [0, 1, 2]
+    explain: "The dot product is negative, so the angle is over 90°. ‖v‖₂ = 5; 7 is the L1 norm."

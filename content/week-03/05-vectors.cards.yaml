@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Two meanings of the dot product"
+    back: "Compute: $\\sum_i v_i w_i$. Meaning: $\\lVert v \\rVert \\lVert w \\rVert \\cos\\theta$, how aligned the vectors are."
+  - id: c2
+    front: "Cosine similarity formula and range"
+    back: "$\\frac{v \\cdot w}{\\lVert v \\rVert \\lVert w \\rVert}$; from -1 (opposite) to 1 (same direction); 0 is orthogonal."
+  - id: c3
+    front: "L2 vs L1 norm of [3, 4]"
+    back: "L2 = sqrt(9 + 16) = 5 (straight-line length); L1 = 3 + 4 = 7 (city-block)."
+  - id: c4
+    front: "What does linear independence mean?"
+    back: "No vector in the set is a linear combination of the others: each adds a new direction."
+  - id: c5
+    front: "`v * w` vs `v @ w` in NumPy"
+    back: "`*` multiplies element by element (a vector); `@` multiplies and sums (the dot product, a number)."
+  - id: c6
+    front: "How does embedding search find relevant documents?"
+    back: "Embed the query, compute cosine similarity with every document vector, return the top-k."

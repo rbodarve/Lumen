@@ -1,0 +1,129 @@
+exercises:
+  - id: e1
+    title: "Vector toolkit"
+    minutes: 15
+    prompt: |
+      Implement these with NumPy (inputs are 1-D arrays):
+
+      - `unit(v)`: the unit vector in the direction of `v`
+      - `cosine_similarity(a, b)`: the cosine of the angle between `a` and `b`
+      - `angle_degrees(a, b)`: the angle between them in degrees (`np.arccos` then `np.degrees`)
+
+      For `angle_degrees`, clip the cosine to [-1, 1] first (`np.clip`), because floating-point error can
+      give 1.0000000002, which makes `arccos` return `nan`.
+    starter: |
+      import numpy as np
+
+
+      def unit(v):
+          pass
+
+
+      def cosine_similarity(a, b):
+          pass
+
+
+      def angle_degrees(a, b):
+          pass
+    checks:
+      - name: "unit([3, 4]) == [0.6, 0.8] and has length 1"
+        code: |
+          import numpy as np
+          u = student.unit(np.array([3.0, 4.0]))
+          assert np.allclose(u, [0.6, 0.8]) and np.isclose(np.linalg.norm(u), 1), f"got {u!r}"
+      - name: "cosine similarity: same direction 1, perpendicular 0, opposite -1"
+        code: |
+          import numpy as np
+          cs = student.cosine_similarity
+          got = (cs(np.array([1.0, 2.0]), np.array([2.0, 4.0])), cs(np.array([1.0, 0.0]), np.array([0.0, 5.0])),
+                 cs(np.array([1.0, 1.0]), np.array([-2.0, -2.0])))
+          assert np.allclose(got, [1, 0, -1]), f"got {got!r}"
+      - name: "angle_degrees: 90 for perpendicular, 45 for [1,0] vs [1,1], 0 for parallel (no nan)"
+        code: |
+          import numpy as np
+          ang = student.angle_degrees
+          got = (ang(np.array([1.0, 0.0]), np.array([0.0, 3.0])), ang(np.array([1.0, 0.0]), np.array([1.0, 1.0])),
+                 ang(np.array([0.1, 0.2, 0.3]), np.array([0.3, 0.6, 0.9])))
+          assert np.allclose(got, [90, 45, 0], atol=1e-6), f"got {got!r}"
+    hints:
+      - "`a @ b / (np.linalg.norm(a) * np.linalg.norm(b))`"
+      - "`np.degrees(np.arccos(np.clip(cos, -1.0, 1.0)))`"
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def unit(v):
+          return v / np.linalg.norm(v)
+
+
+      def cosine_similarity(a, b):
+          return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))
+
+
+      def angle_degrees(a, b):
+          return np.degrees(np.arccos(np.clip(cosine_similarity(a, b), -1.0, 1.0)))
+      ```
+
+  - id: e2
+    title: "A tiny semantic search"
+    minutes: 15
+    prompt: |
+      Write `search(doc_vectors, query, k)`: `doc_vectors` is a 2-D array (one row per document) and `query`
+      a 1-D vector. Return the **row indices** of the `k` documents with the highest cosine similarity to the
+      query, best first, as a Python list. Compute all the similarities at once (no loop over documents).
+    starter: |
+      import numpy as np
+
+
+      def search(doc_vectors, query, k):
+          return []
+    checks:
+      - name: "finds the two closest documents"
+        code: |
+          import numpy as np
+          docs = np.array([[0.9, 0.1, 0.0], [0.1, 0.8, 0.3], [0.8, 0.2, 0.1], [0.0, 0.1, 0.9]])
+          got = student.search(docs, np.array([1.0, 0.0, 0.1]), 2)
+          assert list(got) == [0, 2], f"got {got!r}"
+      - name: "uses cosine, not the raw dot product (length shouldn't matter)"
+        code: |
+          import numpy as np
+          docs = np.array([[10.0, 10.0], [1.0, 0.0]])  # a long vector at 45 degrees vs a short one pointing exactly at the query
+          got = student.search(docs, np.array([1.0, 0.0]), 1)
+          assert list(got) == [1], "a long vector won because of its length: divide by the norms"
+      - name: "returns a Python list"
+        code: |
+          import numpy as np
+          got = student.search(np.eye(3), np.array([0.0, 1.0, 0.0]), 1)
+          assert isinstance(got, list) and got == [1], f"got {got!r}"
+    hints:
+      - "`doc_vectors @ query` gives all the dot products; `np.linalg.norm(doc_vectors, axis=1)` all the row lengths."
+      - "`np.argsort(sims)[::-1][:k].tolist()`"
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def search(doc_vectors, query, k):
+          sims = doc_vectors @ query / (np.linalg.norm(doc_vectors, axis=1) * np.linalg.norm(query))
+          return np.argsort(sims)[::-1][:k].tolist()
+      ```
+
+  - id: e3
+    title: "Independent or not?"
+    minutes: 10
+    prompt: |
+      Without computing first, decide whether each set is linearly independent, and what its span is.
+      Then check each with `np.linalg.matrix_rank` (stack the vectors as rows):
+
+      1. `[1, 0]`, `[0, 1]`
+      2. `[1, 2]`, `[-2, -4]`
+      3. `[1, 0, 0]`, `[0, 1, 0]`, `[1, 1, 0]`
+      4. `[1, 1, 0]`, `[0, 1, 1]`, `[1, 0, 1]`
+    hints:
+      - "Look for a vector that's a sum or multiple of the others."
+    solution: |
+      1. Independent, rank 2, spans the whole plane.
+      2. Dependent (`[-2, -4] = -2 x [1, 2]`), rank 1, spans a line.
+      3. Dependent (`[1, 1, 0]` is the sum of the first two), rank 2, spans the x-y plane inside 3-D.
+      4. Independent, rank 3, spans all of 3-D. No vector is a combination of the other two.
