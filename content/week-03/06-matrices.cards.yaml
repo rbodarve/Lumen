@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "What do the columns of a matrix tell you?"
+    back: "Where each basis vector lands under the transformation; `A @ v` is v's coordinates times those columns."
+  - id: c2
+    front: "Shape rule for `A @ B`"
+    back: "`(m, n) @ (n, p) -> (m, p)`: inner dims must match."
+  - id: c3
+    front: "Why is `A @ B` not equal to `B @ A` in general?"
+    back: "Matrix products are compositions of transformations, and order matters (rotate-then-shear ≠ shear-then-rotate)."
+  - id: c4
+    front: "Meaning of the determinant"
+    back: "The factor by which area/volume is scaled; negative flips orientation; 0 means space is squashed (no inverse)."
+  - id: c5
+    front: "Solve Ax = b in NumPy"
+    back: "`x = np.linalg.solve(A, b)`, then check `np.allclose(A @ x, b)`."
+  - id: c6
+    front: "A neural-network dense layer in one line"
+    back: "`H = X @ W + b`: (batch, in) @ (in, out) + (out,) -> (batch, out)."

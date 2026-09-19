@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the shape of `np.ones((2, 3)) @ np.ones((3, 4))`?"
+    choices: ["(2, 4)", "(3, 3)", "(2, 3, 4)", "An error"]
+    answer: 0
+    explain: "Inner dimensions (3 and 3) match; the result takes the outer ones, (2, 4)."
+
+  - id: q2
+    type: mcq
+    prompt: "A 2x2 matrix has columns [0, 1] and [-1, 0]. What does it do to the plane?"
+    choices: ["Scales by 2", "Rotates 90° anticlockwise", "Reflects across the x-axis", "Shears"]
+    answer: 1
+    explain: "[1, 0] goes to [0, 1] and [0, 1] goes to [-1, 0]: a quarter-turn anticlockwise."
+
+  - id: q3
+    type: mcq
+    prompt: "`A @ B @ v` applies the transformations in which order?"
+    choices: ["A first, then B", "B first, then A", "Both at once, order irrelevant", "Depends on the determinant"]
+    answer: 1
+    explain: "Read right to left: B acts on v first, then A acts on the result."
+
+  - id: q4
+    type: mcq
+    prompt: "A matrix has determinant 0. Which is true?"
+    choices: ["It's the identity", "It squashes space into a lower dimension and has no inverse",
+              "It rotates without changing area", "It doubles every area"]
+    answer: 1
+    explain: "Zero area scaling means the columns are dependent; information is lost, so it can't be undone."
+    source: {id: mml-book, scope: "4.1 Determinant and Trace", page: 105}
+
+  - id: q5
+    type: short
+    prompt: "What is `np.linalg.det(np.array([[3, 0], [0, 2]]))`? (a number)"
+    answer: ["6", "6.0"]
+    explain: "Stretching x by 3 and y by 2 scales area by 3 x 2 = 6."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Matrix multiplication is generally not commutative", "(AB)C = A(BC)",
+              "np.linalg.solve(A, b) is preferred over inv(A) @ b", "A 3x2 matrix maps 3-D vectors to 2-D"]
+    answer: [0, 1, 2]
+    explain: "A 3x2 matrix takes 2-D inputs (2 columns) and gives 3-D outputs (3 rows)."
