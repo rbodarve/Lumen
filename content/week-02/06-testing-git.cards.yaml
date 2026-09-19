@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "How does pytest find tests?"
+    back: "Files named `test_*.py`, functions named `test_*`. Run with `pytest -q`."
+  - id: c2
+    front: "Three kinds of cases worth testing"
+    back: "A normal case, edge cases (empty, zero, one item, extremes), and error cases (`pytest.raises`)."
+  - id: c3
+    front: "Git's three areas"
+    back: "Working directory (your edits) -> staging area (`git add`) -> repository history (`git commit`)."
+  - id: c4
+    front: "The command to run most often in Git"
+    back: "`git status`: what changed, what's staged, which branch you're on."
+  - id: c5
+    front: "What goes in .gitignore?"
+    back: "Things never to commit: secrets (.env, keys), data files, environments (.venv), caches (__pycache__)."
+  - id: c6
+    front: "Create a branch and switch to it"
+    back: "`git switch -c branch-name` (merge back later with `git switch main` then `git merge branch-name`)."

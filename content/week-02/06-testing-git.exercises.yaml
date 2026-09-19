@@ -1,0 +1,167 @@
+exercises:
+  - id: e1
+    title: "Write tests that catch bugs"
+    minutes: 20
+    prompt: |
+      The starter contains a **correct** function `is_palindrome(text)`: it ignores case, spaces and
+      punctuation, so `"Never odd or even"` is a palindrome. Your job is to write the tests.
+
+      Fill in the three test functions with `assert` statements. The checks will:
+
+      1. run your tests against the correct function (they must all **pass**), then
+      2. swap in two **buggy** versions, one that doesn't ignore case and one that always says True,
+         and your tests must **catch** each bug (at least one test must fail).
+    starter: |
+      def is_palindrome(text):
+          letters = [ch.lower() for ch in text if ch.isalnum()]
+          return letters == letters[::-1]
+
+
+      def test_simple_palindrome():
+          pass
+
+
+      def test_ignores_case_spaces_and_punctuation():
+          pass
+
+
+      def test_not_a_palindrome():
+          pass
+    checks:
+      - name: "you wrote at least three test functions"
+        code: |
+          tests = [getattr(student, n) for n in dir(student) if n.startswith("test_")]
+          assert len(tests) >= 3, f"found {len(tests)} test functions"
+      - name: "your tests pass on the correct function"
+        code: |
+          for name in [n for n in dir(student) if n.startswith("test_")]:
+              getattr(student, name)()
+      - name: "your tests catch a version that doesn't ignore case"
+        code: |
+          good = student.is_palindrome
+          student.is_palindrome = lambda t: [c for c in t if c.isalnum()] == [c for c in t if c.isalnum()][::-1]
+          caught = False
+          try:
+              for name in [n for n in dir(student) if n.startswith("test_")]:
+                  try:
+                      getattr(student, name)()
+                  except AssertionError:
+                      caught = True
+          finally:
+              student.is_palindrome = good
+          assert caught, "none of your tests failed on the case-sensitive bug: add a mixed-case palindrome"
+      - name: "your tests catch a version that always returns True"
+        code: |
+          good = student.is_palindrome
+          student.is_palindrome = lambda t: True
+          caught = False
+          try:
+              for name in [n for n in dir(student) if n.startswith("test_")]:
+                  try:
+                      getattr(student, name)()
+                  except AssertionError:
+                      caught = True
+          finally:
+              student.is_palindrome = good
+          assert caught, "none of your tests failed when the function always says True: test a non-palindrome"
+    hints:
+      - "`assert is_palindrome(\"racecar\")`, and for the negative case `assert not is_palindrome(\"python\")`."
+      - "For the second test, use something like `\"Never odd or even\"` or `\"A man, a plan, a canal: Panama!\"`."
+    solution: |
+      ```python
+      def is_palindrome(text):
+          letters = [ch.lower() for ch in text if ch.isalnum()]
+          return letters == letters[::-1]
+
+
+      def test_simple_palindrome():
+          assert is_palindrome("racecar")
+
+
+      def test_ignores_case_spaces_and_punctuation():
+          assert is_palindrome("Never odd or even")
+          assert is_palindrome("A man, a plan, a canal: Panama!")
+
+
+      def test_not_a_palindrome():
+          assert not is_palindrome("python")
+      ```
+
+  - id: e2
+    title: "Make the given tests pass"
+    minutes: 10
+    prompt: |
+      This time the tests are written and the function is buggy. `normalize_spaces(text)` should turn
+      any run of whitespace (spaces, tabs, newlines) into a single space and trim both ends.
+      Fix the function so all the starter's tests pass (the checks run them).
+    starter: |
+      def normalize_spaces(text):
+          return text.replace("  ", " ")
+
+
+      def test_double_spaces():
+          assert normalize_spaces("a  b") == "a b"
+
+
+      def test_many_spaces_tabs_and_newlines():
+          assert normalize_spaces("a \t\n  b    c") == "a b c"
+
+
+      def test_trims_ends():
+          assert normalize_spaces("   hi   ") == "hi"
+
+
+      def test_empty():
+          assert normalize_spaces("") == ""
+    checks:
+      - name: "all four tests pass"
+        code: |
+          for name in ["test_double_spaces", "test_many_spaces_tabs_and_newlines", "test_trims_ends", "test_empty"]:
+              getattr(student, name)()
+      - name: "the tests themselves weren't weakened"
+        code: |
+          assert student.normalize_spaces("x \n\t y") == "x y", "normalize_spaces('x \\n\\t y') should be 'x y'"
+    hints:
+      - "`text.split()` with no argument splits on any whitespace and drops empty pieces."
+    solution: |
+      ```python
+      def normalize_spaces(text):
+          return " ".join(text.split())
+
+
+      def test_double_spaces():
+          assert normalize_spaces("a  b") == "a b"
+
+
+      def test_many_spaces_tabs_and_newlines():
+          assert normalize_spaces("a \t\n  b    c") == "a b c"
+
+
+      def test_trims_ends():
+          assert normalize_spaces("   hi   ") == "hi"
+
+
+      def test_empty():
+          assert normalize_spaces("") == ""
+      ```
+
+  - id: e3
+    title: "Your first Git repository"
+    minutes: 20
+    prompt: |
+      In the Ubuntu terminal (in any folder outside Lumen, e.g. `~/projects/python/practice`):
+
+      1. Create `slug.py` and `test_slug.py` from this lesson; run `pytest -q` until it passes.
+      2. `git init`, create a `.gitignore` containing `__pycache__/` and `.pytest_cache/`.
+      3. `git status`, then `git add` the three files and commit with a good message.
+      4. Change `slugify` to also turn `_` into `-`, add a test for it, run pytest, and commit again.
+      5. Run `git log --oneline` and `git diff HEAD~1` to see your history and the last change.
+      6. Try a branch: `git switch -c experiment`, break something, commit, `git switch main`. Your working
+         version is untouched.
+    hints:
+      - "If `git commit` complains about your identity, run the two `git config --global` lines from the lesson."
+      - "`HEAD~1` means 'one commit before the current one'."
+    solution: |
+      `git log --oneline` should show two commits on `main` (plus one on `experiment`). After
+      `git switch main`, `slug.py` has no trace of the experiment. That's the safety net branches give you.
+      `git diff HEAD~1` shows your `_` change and the new test, with `+` for added lines.
