@@ -1,0 +1,43 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "TP = 40, FP = 10, FN = 20, TN = 930. What is the precision?"
+    choices: ["0.67", "0.80", "0.97", "0.73"]
+    answer: 1
+    explain: "40 / (40 + 10) = 0.80. Recall is 40/60 = 0.67; accuracy 0.97; F1 0.73."
+
+  - id: q2
+    type: mcq
+    prompt: "A cancer screening model must miss as few cancers as possible; doctors review every flagged case. Which metric matters most?"
+    choices: ["Precision", "Recall", "Accuracy", "R²"]
+    answer: 1
+    explain: "Misses (false negatives) are the costly error, so maximise recall."
+
+  - id: q3
+    type: mcq
+    prompt: "You lower the decision threshold from 0.5 to 0.2. What typically happens?"
+    choices: ["Precision up, recall down", "Recall up, precision down", "Both go up", "Nothing changes"]
+    answer: 1
+    explain: "More cases get flagged: more true positives are caught, but also more false alarms."
+
+  - id: q4
+    type: short
+    prompt: "What value of ROC-AUC corresponds to random guessing?"
+    answer: ["0.5", ".5", "0.50"]
+    explain: "0.5; 1.0 means every positive is ranked above every negative."
+
+  - id: q5
+    type: mcq
+    prompt: "Which regression metric punishes a few very large errors the most?"
+    choices: ["MAE", "RMSE", "Accuracy", "Precision"]
+    answer: 1
+    explain: "RMSE squares errors before averaging, so big errors dominate."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["With 99% negatives, a model predicting 'negative' always has 99% accuracy", "R² can be negative",
+              "F1 is the arithmetic mean of precision and recall", "Macro averaging weights every class equally"]
+    answer: [0, 1, 3]
+    explain: "F1 is the harmonic mean, which stays low if either precision or recall is low."
+    source: {id: python-data-science-handbook, scope: "Notebook 5.02: accuracy_score"}

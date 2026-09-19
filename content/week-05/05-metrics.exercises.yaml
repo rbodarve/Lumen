@@ -1,0 +1,153 @@
+exercises:
+  - id: e1
+    title: "Classification metrics from scratch"
+    minutes: 15
+    prompt: |
+      For binary labels (1 = positive), write:
+
+      - `confusion_counts(y_true, y_pred)` returning `(tp, fp, fn, tn)` as ints
+      - `precision_recall_f1(y_true, y_pred)` returning `(precision, recall, f1)`. When a denominator is 0,
+        use 0.0 for that metric (as scikit-learn does with `zero_division=0`).
+    starter: |
+      import numpy as np
+
+
+      def confusion_counts(y_true, y_pred):
+          return 0, 0, 0, 0
+
+
+      def precision_recall_f1(y_true, y_pred):
+          return 0.0, 0.0, 0.0
+    checks:
+      - name: "the lesson's fraud example"
+        code: |
+          import numpy as np
+          y = np.array([1] * 60 + [0] * 940); p = np.array([1] * 40 + [0] * 20 + [1] * 10 + [0] * 930)
+          assert tuple(student.confusion_counts(y, p)) == (40, 10, 20, 930), f"got {student.confusion_counts(y, p)}"
+          pr, rc, f1 = student.precision_recall_f1(y, p)
+          assert abs(pr - 0.8) < 1e-12 and abs(rc - 2 / 3) < 1e-12 and abs(f1 - 8 / 11) < 1e-12, f"got {(pr, rc, f1)}"
+      - name: "matches scikit-learn on random labels"
+        code: |
+          import numpy as np
+          from sklearn.metrics import precision_score, recall_score, f1_score
+          rng = np.random.default_rng(0)
+          y = rng.integers(0, 2, 300); p = rng.integers(0, 2, 300)
+          got = student.precision_recall_f1(y, p)
+          want = (precision_score(y, p), recall_score(y, p), f1_score(y, p))
+          assert np.allclose(got, want), f"{got} vs {want}"
+      - name: "no positive predictions: precision 0, no crash"
+        code: |
+          import numpy as np
+          got = student.precision_recall_f1(np.array([1, 0, 1]), np.array([0, 0, 0]))
+          assert tuple(got) == (0.0, 0.0, 0.0), f"got {got}"
+    hints:
+      - "`tp = int(np.sum((y_true == 1) & (y_pred == 1)))`, and similarly for the other three."
+      - "F1 is 0 when precision + recall is 0."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def confusion_counts(y_true, y_pred):
+          t, p = np.asarray(y_true) == 1, np.asarray(y_pred) == 1
+          return int(np.sum(t & p)), int(np.sum(~t & p)), int(np.sum(t & ~p)), int(np.sum(~t & ~p))
+
+
+      def precision_recall_f1(y_true, y_pred):
+          tp, fp, fn, tn = confusion_counts(y_true, y_pred)
+          precision = tp / (tp + fp) if tp + fp else 0.0
+          recall = tp / (tp + fn) if tp + fn else 0.0
+          f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+          return precision, recall, f1
+      ```
+
+  - id: e2
+    title: "Regression metrics from scratch"
+    minutes: 10
+    prompt: |
+      Write `regression_metrics(y, y_hat)` returning a dict with keys `"mae"`, `"rmse"` and `"r2"`.
+    starter: |
+      import numpy as np
+
+
+      def regression_metrics(y, y_hat):
+          return {"mae": 0.0, "rmse": 0.0, "r2": 0.0}
+    checks:
+      - name: "the lesson's example"
+        code: |
+          got = student.regression_metrics([3, 5, 2, 8], [2.5, 5, 4, 7])
+          assert abs(got["mae"] - 0.875) < 1e-12 and abs(got["rmse"] - 1.3125 ** 0.5) < 1e-12 and abs(got["r2"] - 0.75) < 1e-12, f"got {got}"
+      - name: "matches scikit-learn, including a negative R²"
+        code: |
+          import numpy as np
+          from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+          rng = np.random.default_rng(1)
+          y = rng.normal(size=50); yh = rng.normal(size=50) * 3
+          got = student.regression_metrics(y, yh)
+          assert np.isclose(got["mae"], mean_absolute_error(y, yh)) and np.isclose(got["rmse"], mean_squared_error(y, yh) ** 0.5)
+          assert np.isclose(got["r2"], r2_score(y, yh)) and got["r2"] < 0, f"r2 {got['r2']}"
+    hints:
+      - "R² = 1 - SS_res / SS_tot, with SS_tot = sum((y - y.mean())**2)."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def regression_metrics(y, y_hat):
+          y, y_hat = np.asarray(y, dtype=float), np.asarray(y_hat, dtype=float)
+          err = y - y_hat
+          return {
+              "mae": float(np.mean(np.abs(err))),
+              "rmse": float(np.sqrt(np.mean(err ** 2))),
+              "r2": float(1 - np.sum(err ** 2) / np.sum((y - y.mean()) ** 2)),
+          }
+      ```
+
+  - id: e3
+    title: "Pick a threshold for a recall target"
+    minutes: 20
+    prompt: |
+      Write `threshold_for_recall(y_true, scores, target)`: among the distinct values in `scores`, return the
+      **highest** threshold `t` such that predicting positive when `score >= t` reaches recall of at least `target`.
+      (The highest such threshold keeps false alarms, and so precision loss, as low as possible.)
+    starter: |
+      import numpy as np
+
+
+      def threshold_for_recall(y_true, scores, target):
+          return 0.0
+    checks:
+      - name: "a small example"
+        code: |
+          import numpy as np
+          y = np.array([1, 0, 1, 1, 0, 0, 1, 0])
+          s = np.array([0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2])
+          assert student.threshold_for_recall(y, s, 0.5) == 0.7
+          assert student.threshold_for_recall(y, s, 0.75) == 0.6
+          assert student.threshold_for_recall(y, s, 1.0) == 0.3
+      - name: "reaches the target, and the next higher score doesn't"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(4)
+          y = rng.integers(0, 2, 400); s = np.round(y * 0.3 + rng.random(400), 3)
+          t = student.threshold_for_recall(y, s, 0.9)
+          rec = lambda th: ((s >= th) & (y == 1)).sum() / (y == 1).sum()
+          assert rec(t) >= 0.9, f"recall {rec(t)} at {t}"
+          higher = np.unique(s)[np.unique(s) > t]
+          assert len(higher) == 0 or rec(higher[0]) < 0.9, "a higher threshold also reaches the target"
+    hints:
+      - "Loop over `np.unique(scores)[::-1]` (highest first) and return the first threshold whose recall is at least `target`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def threshold_for_recall(y_true, scores, target):
+          y_true, scores = np.asarray(y_true), np.asarray(scores)
+          positives = (y_true == 1).sum()
+          for t in np.unique(scores)[::-1]:
+              recall = ((scores >= t) & (y_true == 1)).sum() / positives
+              if recall >= target:
+                  return float(t)
+          return float(scores.min())
+      ```

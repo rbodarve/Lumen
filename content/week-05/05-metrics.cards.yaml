@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Precision"
+    back: "TP / (TP + FP): when the model says positive, how often is it right?"
+  - id: c2
+    front: "Recall"
+    back: "TP / (TP + FN): of all real positives, how many does it catch?"
+  - id: c3
+    front: "F1"
+    back: "Harmonic mean of precision and recall: 2PR / (P + R)."
+  - id: c4
+    front: "Why accuracy misleads on imbalanced data"
+    back: "Predicting the majority class scores high accuracy while catching none of the rare class."
+  - id: c5
+    front: "Effect of raising the decision threshold"
+    back: "Fewer, surer positives: precision usually rises, recall falls."
+  - id: c6
+    front: "MAE vs RMSE vs R²"
+    back: "MAE: average absolute error (robust). RMSE: punishes big errors. R²: share of variance explained (0 = predicting the mean)."
