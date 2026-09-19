@@ -1,0 +1,108 @@
+"""Offline full-text search (SQLite FTS5) in data/search.db. No Qt here (testable).
+
+Two parts: 'course' (lessons, quiz questions, cards; rebuilt at every start, it's small) and 'sources'
+(the converted text of your library in sources/text; rebuilt only when sources/index.yaml changes).
+Notes are searched straight from lumen.db so they're always current.
+"""
+from __future__ import annotations
+
+import re
+import sqlite3
+from pathlib import Path
+
+import yaml
+
+from lumen import paths
+from lumen.content import Course
+
+CHUNK_WORDS = 400  # source texts are split into passages so results point near the right place
+
+
+class SearchIndex:
+    def __init__(self, path: Path | str):
+        if str(path) != ":memory:":
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self.conn = sqlite3.connect(str(path))
+        self.conn.executescript(
+            "CREATE VIRTUAL TABLE IF NOT EXISTS docs USING fts5(kind UNINDEXED, ref UNINDEXED, loc UNINDEXED, title, body,"
+            " tokenize='porter unicode61');"
+            "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);")
+
+    def close(self) -> None:
+        self.conn.close()
+
+    def _meta(self, key: str) -> str | None:
+        r = self.conn.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+        return r[0] if r else None
+
+    def index_course(self, course: Course) -> None:
+        with self.conn:
+            self.conn.execute("DELETE FROM docs WHERE kind IN ('lesson', 'question', 'card')")
+            for l in course.lessons:
+                self.conn.execute("INSERT INTO docs VALUES ('lesson', ?, '', ?, ?)", (l.id, l.title, l.body))
+                for q in l.questions:
+                    self.conn.execute("INSERT INTO docs VALUES ('question', ?, '', ?, ?)",
+                                      (l.id, l.title, q.prompt + "\n" + " ".join(q.choices) + "\n" + q.explain))
+                for c in l.cards:
+                    self.conn.execute("INSERT INTO docs VALUES ('card', ?, '', ?, ?)", (l.id, l.title, c.front + "\n" + c.back))
+
+    def index_sources(self, course: Course, force: bool = False) -> int:
+        """(Re)index sources/text if sources/index.yaml changed. Returns passages indexed (0 = up to date)."""
+        idx_file = paths.SOURCES / "index.yaml"
+        if not idx_file.exists():
+            return 0
+        stamp = str(idx_file.stat().st_mtime_ns)
+        if not force and self._meta("sources_stamp") == stamp:
+            return 0
+        index = yaml.safe_load(idx_file.read_text(encoding="utf-8")) or {}
+        n = 0
+        with self.conn:
+            self.conn.execute("DELETE FROM docs WHERE kind='source'")
+            for rid, info in index.items():
+                f = paths.ROOT / info["text"]
+                if not f.exists():
+                    continue
+                title = course.resources.get(rid, {}).get("title", rid)
+                loc, buf = "", []
+                for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+                    m = re.match(r"^=== (PAGE \d+|FILE .+) ===$", line)
+                    if m:
+                        n += self._flush(rid, loc, title, buf)
+                        loc, buf = m.group(1), []
+                        continue
+                    buf.append(line)
+                    if sum(len(b.split()) for b in buf[-60:]) and len(" ".join(buf).split()) >= CHUNK_WORDS:
+                        n += self._flush(rid, loc, title, buf)
+                        buf = []
+                n += self._flush(rid, loc, title, buf)
+            self.conn.execute("INSERT OR REPLACE INTO meta VALUES ('sources_stamp', ?)", (stamp,))
+        return n
+
+    def _flush(self, rid: str, loc: str, title: str, buf: list[str]) -> int:
+        text = "\n".join(buf).strip()
+        if len(text.split()) < 5:
+            return 0
+        self.conn.execute("INSERT INTO docs VALUES ('source', ?, ?, ?, ?)", (rid, loc, title, text))
+        return 1
+
+    def search(self, query: str, limit: int = 60) -> list[dict]:
+        q = to_fts_query(query)
+        if not q:
+            return []
+        rows = self.conn.execute(
+            "SELECT kind, ref, loc, title, snippet(docs, 4, '[[', ']]', ' … ', 18) FROM docs WHERE docs MATCH ? "
+            "ORDER BY CASE kind WHEN 'lesson' THEN 0 WHEN 'card' THEN 1 WHEN 'question' THEN 2 ELSE 3 END, rank LIMIT ?",
+            (q, limit)).fetchall()
+        return [{"kind": k, "ref": r, "loc": loc, "title": t, "snippet": s} for k, r, loc, t, s in rows]
+
+
+def to_fts_query(text: str) -> str:
+    """Turn free text into a safe FTS5 query: words ANDed, "quoted phrases" kept, last word prefix-matched."""
+    phrases = re.findall(r'"([^"]+)"', text)
+    rest = re.sub(r'"[^"]*"', " ", text)
+    words = re.findall(r"[\w]+", rest, flags=re.UNICODE)
+    parts = ['"' + p.replace('"', "") + '"' for p in phrases if p.strip()]
+    parts += [f'"{w}"' for w in words[:-1]]
+    if words:
+        parts.append(f'"{words[-1]}"*')
+    return " ".join(parts)

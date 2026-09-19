@@ -1,18 +1,22 @@
-"""Main window: course map (left) + page / quiz / flashcards (right)."""
+"""Main window: course map (left) + page / quiz / flashcards (right) + notes panel."""
 from __future__ import annotations
 
 import argparse
+import re
 import sys
-from datetime import date
+from datetime import date, datetime
+from urllib.parse import parse_qs
 
-from PySide6.QtCore import QTimer, Qt
+from PySide6.QtCore import QTimer, QUrl, Qt
 from PySide6.QtGui import QAction, QKeySequence
-from PySide6.QtWidgets import (QApplication, QInputDialog, QLabel, QMainWindow, QMessageBox, QSplitter, QStackedWidget,
-                               QToolBar, QTreeWidget, QTreeWidgetItem)
+from PySide6.QtWebEngineCore import QWebEngineSettings
+from PySide6.QtWidgets import (QApplication, QDockWidget, QInputDialog, QLabel, QLineEdit, QMainWindow, QMessageBox,
+                               QPlainTextEdit, QSplitter, QStackedWidget, QToolBar, QTreeWidget, QTreeWidgetItem)
 
-from lumen import __version__, paths, views
+from lumen import __version__, library, paths, views
 from lumen.content import Course, load_course
 from lumen.db import Database
+from lumen.search import SearchIndex
 from lumen.study import actual_week, expected_week, pace_message, streak, week_quiz
 from lumen.ui.cards_widget import CardsWidget
 from lumen.ui.common import show_html, web_view
@@ -24,13 +28,13 @@ TICK_SECONDS = 60  # study time is counted in 1-minute steps while the window is
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, course: Course, db: Database):
+    def __init__(self, course: Course, db: Database, search: SearchIndex):
         super().__init__()
-        self.course, self.db = course, db
+        self.course, self.db, self.search = course, db, search
         self.current_lesson: str | None = None
         self.current_week: int | None = None
         self.setWindowTitle(f"Lumen {__version__}")
-        self.resize(1280, 820)
+        self.resize(1320, 840)
 
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
@@ -38,6 +42,10 @@ class MainWindow(QMainWindow):
         self.tree.itemSelectionChanged.connect(self._on_select)
 
         self.view = web_view()
+        s = self.view.settings()
+        s.setAttribute(QWebEngineSettings.WebAttribute.PluginsEnabled, True)    # built-in PDF viewer
+        s.setAttribute(QWebEngineSettings.WebAttribute.PdfViewerEnabled, True)
+        self.view.page().internalLink.connect(self._on_link)
         self.quiz = QuizWidget(db, course.resources)
         self.quiz.finished.connect(self._back_to_page)
         self.cards = CardsWidget(db)
@@ -51,25 +59,52 @@ class MainWindow(QMainWindow):
         split.addWidget(self.tree)
         split.addWidget(self.stack)
         split.setStretchFactor(1, 1)
-        split.setSizes([330, 950])
+        split.setSizes([330, 990])
         self.setCentralWidget(split)
+
+        # notes panel (one note per lesson, saved automatically)
+        self.notes = QPlainTextEdit()
+        self.notes.setPlaceholderText("Your notes for this lesson (saved automatically).")
+        self.notes.textChanged.connect(lambda: self._note_timer.start())
+        self._note_timer = QTimer(self, singleShot=True, interval=800, timeout=self._save_note)
+        self.notes_dock = QDockWidget("Notes", self)
+        self.notes_dock.setWidget(self.notes)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.notes_dock)
+        self.notes_dock.hide()
 
         bar = QToolBar("Study")
         bar.setMovable(False)
         self.addToolBar(bar)
         self.act_home = QAction("Home", self, triggered=self.show_home)
+        self.act_library = QAction("Library", self, triggered=self.show_library)
         self.act_complete = QAction("Mark complete", self, checkable=True, shortcut=QKeySequence("Ctrl+D"))
         self.act_complete.toggled.connect(self._toggle_complete)
         self.act_verified = QAction("Verified ✓", self, checkable=True)
         self.act_verified.setToolTip("Tick once you've checked this lesson against its sources")
         self.act_verified.toggled.connect(self._toggle_verified)
+        self.act_bookmark = QAction("☆ Bookmark", self, checkable=True, shortcut=QKeySequence("Ctrl+B"))
+        self.act_bookmark.toggled.connect(self._toggle_bookmark)
+        self.act_notes = self.notes_dock.toggleViewAction()
+        self.act_notes.setText("Notes")
+        self.act_notes.setShortcut(QKeySequence("Ctrl+N"))
         self.act_report = QAction("Report a problem…", self, triggered=self._report)
         self.act_quiz = QAction("Take quiz", self, triggered=self._start_quiz, shortcut=QKeySequence("Ctrl+Q"))
         self.act_cards = QAction("Review cards", self, triggered=self._start_cards, shortcut=QKeySequence("Ctrl+R"))
-        for a in (self.act_home, None, self.act_complete, self.act_verified, self.act_report, None, self.act_quiz, self.act_cards):
+        for a in (self.act_home, self.act_library, None, self.act_complete, self.act_verified, self.act_bookmark,
+                  self.act_notes, self.act_report, None, self.act_quiz, self.act_cards, None):
             bar.addSeparator() if a is None else bar.addAction(a)
+        self.search_box = QLineEdit(placeholderText="Search lessons, notes, library…  (Ctrl+F)")
+        self.search_box.setMaximumWidth(340)
+        self.search_box.returnPressed.connect(lambda: self.run_search(self.search_box.text()))
+        bar.addWidget(self.search_box)
+        self.addAction(QAction(self, shortcut=QKeySequence("Ctrl+F"), triggered=lambda: self.search_box.setFocus()))
+
         menu = self.menuBar().addMenu("Study")
         menu.addAction(QAction("Set pace…", self, triggered=self._set_pace))
+        menu.addAction(QAction("Problem reports", self, triggered=self.show_reports))
+        menu.addSeparator()
+        menu.addAction(QAction("Back up my data", self, triggered=self._backup))
+        menu.addAction(QAction("Rebuild search index", self, triggered=lambda: self._ensure_source_index(force=True)))
         self.status = QLabel()
         self.statusBar().addPermanentWidget(self.status)
 
@@ -81,7 +116,11 @@ class MainWindow(QMainWindow):
         self.timer = QTimer(self, interval=TICK_SECONDS * 1000, timeout=self._tick)
         self.timer.start()
 
-    # ---------- home ----------
+    # ---------- pages ----------
+    def _page(self, html: str) -> None:
+        self.stack.setCurrentWidget(self.view)
+        show_html(self.view, html)
+
     def stats(self) -> dict:
         today = date.today()
         start, total_weeks, per_week = pace_settings(self.db)
@@ -97,8 +136,84 @@ class MainWindow(QMainWindow):
     def show_home(self) -> None:
         self.tree.clearSelection()
         self._set_context(None, None)
-        self.stack.setCurrentWidget(self.view)
-        show_html(self.view, views.welcome_page(self.course, self.db.completed_ids(), self.stats()))
+        extra = views.bookmarks_html(self.course, self.db.bookmarked_ids())
+        self._page(views.welcome_page(self.course, self.db.completed_ids(), self.stats(), extra))
+
+    def show_library(self) -> None:
+        self.tree.clearSelection()
+        self._set_context(None, None)
+        self._page(views.library_page(self.course))
+
+    def show_reports(self) -> None:
+        self.tree.clearSelection()
+        self._set_context(None, None)
+        self._page(views.reports_page(self.course, self.db.open_error_reports()))
+
+    # ---------- internal links (lumen:...) ----------
+    def _on_link(self, url: QUrl) -> None:
+        action, q = url.path(), {k: v[0] for k, v in parse_qs(url.query()).items()}
+        rid = q.get("id", "")
+        if action == "resource":
+            self._page(views.resource_page(self.course, rid))
+        elif action == "open":
+            p = library.local_path(self.course.resources.get(rid, {}))
+            if p:
+                self._open_path(p, rid, page=q.get("page"))
+        elif action == "file":
+            p = paths.ROOT / q.get("path", "")
+            if p.is_file() and library.inside_root(p):
+                self._open_path(p, rid)
+        elif action == "transcript":
+            files = library.transcript_files(self.course.resources.get(rid, {}))
+            n = int(q.get("n", 0))
+            if 0 <= n < len(files):
+                self._page(views.transcript_page(self.course, rid, files[n]))
+        elif action == "lesson":
+            self._select_lesson(rid)
+        elif action == "resolve":
+            self.db.resolve_error_report(int(rid))
+            self.show_reports()
+        elif action == "reports":
+            self.show_reports()
+
+    def _open_path(self, p, rid: str, page: str | None = None) -> None:
+        kind = library.open_kind(p)
+        title = self.course.resources.get(rid, {}).get("title", p.name)
+        if kind == "pdf":
+            self.stack.setCurrentWidget(self.view)
+            url = QUrl.fromLocalFile(str(p))
+            if page and page.isdigit():
+                url.setFragment(f"page={page}")  # the built-in PDF viewer jumps to this page
+            self.view.setUrl(url)
+        elif kind == "html":
+            target = p / "index.html" if p.is_dir() else p
+            self.stack.setCurrentWidget(self.view)
+            self.view.setUrl(QUrl.fromLocalFile(str(target)))
+        elif kind == "folder":
+            self._page(views.folder_page(title, p, rid))
+        else:
+            self._page(views.text_file_page(p, kind))
+
+    # ---------- search ----------
+    def _ensure_source_index(self, force: bool = False) -> None:
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        self.statusBar().showMessage("Building the library search index (first time takes a little while)…")
+        QApplication.processEvents()
+        try:
+            n = self.search.index_sources(self.course, force=force)
+        finally:
+            QApplication.restoreOverrideCursor()
+        self.statusBar().showMessage(f"Search index updated ({n} passages)." if n else "Search index is up to date.", 5000)
+
+    def run_search(self, text: str) -> None:
+        text = text.strip()
+        if not text:
+            return
+        self._ensure_source_index()
+        words = re.findall(r"\w+", text)
+        self.tree.clearSelection()
+        self._set_context(None, None)
+        self._page(views.search_page(self.course, text, self.search.search(text), self.db.search_notes(words)))
 
     # ---------- tree ----------
     def _build_tree(self) -> None:
@@ -127,13 +242,12 @@ class MainWindow(QMainWindow):
         if not items:
             return
         kind, ident = items[0].data(0, ROLE_KIND), items[0].data(0, ROLE_ID)
-        self.stack.setCurrentWidget(self.view)
         if kind == "lesson":
             self.open_lesson(ident)
         elif kind == "week":
             week = next(w for w in self.course.weeks if w.number == ident)
             self._set_context(None, week.number)
-            show_html(self.view, views.week_page(self.course, week, self.db.completed_ids()))
+            self._page(views.week_page(self.course, week, self.db.completed_ids()))
 
     # ---------- lessons ----------
     def open_lesson(self, lesson_id: str) -> None:
@@ -142,20 +256,35 @@ class MainWindow(QMainWindow):
             return
         self.db.mark_started(lesson_id)
         self._set_context(lesson_id, lesson.week)
-        show_html(self.view, views.lesson_page(self.course, lesson, lesson_id in self.db.completed_ids(),
-                                               lesson_id in self.db.verified_ids()))
+        self._page(views.lesson_page(self.course, lesson, lesson_id in self.db.completed_ids(),
+                                     lesson_id in self.db.verified_ids()))
 
     def _set_context(self, lesson_id: str | None, week: int | None) -> None:
+        if self._note_timer.isActive():  # save pending edits for the previous lesson
+            self._note_timer.stop()
+            self._save_note()
         self.current_lesson, self.current_week = lesson_id, week
-        for a in (self.act_complete, self.act_verified, self.act_report):
+        for a in (self.act_complete, self.act_verified, self.act_report, self.act_bookmark):
             a.setEnabled(lesson_id is not None)
-        for a, ids in ((self.act_complete, self.db.completed_ids()), (self.act_verified, self.db.verified_ids())):
+        states = ((self.act_complete, self.db.completed_ids()), (self.act_verified, self.db.verified_ids()),
+                  (self.act_bookmark, set(self.db.bookmarked_ids())))
+        for a, ids in states:
             a.blockSignals(True)
             a.setChecked(lesson_id in ids if lesson_id else False)
             a.blockSignals(False)
-        qs = self._quiz_questions()
-        self.act_quiz.setEnabled(bool(qs))
+        self.act_bookmark.setText("★ Bookmarked" if self.act_bookmark.isChecked() else "☆ Bookmark")
+        self.notes.blockSignals(True)
+        self.notes.setPlainText(self.db.get_note(lesson_id) if lesson_id else "")
+        self.notes.setReadOnly(lesson_id is None)
+        self.notes.setPlaceholderText("Your notes for this lesson (saved automatically)." if lesson_id else "Open a lesson to take notes.")
+        self.notes.blockSignals(False)
+        self._note_lesson = lesson_id
+        self.act_quiz.setEnabled(bool(self._quiz_questions()))
         self.act_quiz.setText("Take week quiz" if lesson_id is None and week else "Take quiz")
+
+    def _save_note(self) -> None:
+        if getattr(self, "_note_lesson", None):
+            self.db.set_note(self._note_lesson, self.notes.toPlainText())
 
     def _toggle_complete(self, checked: bool) -> None:
         if self.current_lesson:
@@ -167,6 +296,11 @@ class MainWindow(QMainWindow):
         if self.current_lesson:
             self.db.set_verified(self.current_lesson, checked)
             self._refresh()
+
+    def _toggle_bookmark(self, _checked: bool) -> None:
+        if self.current_lesson:
+            on = self.db.toggle_bookmark(self.current_lesson)
+            self.act_bookmark.setText("★ Bookmarked" if on else "☆ Bookmark")
 
     def _report(self) -> None:
         if not self.current_lesson:
@@ -188,7 +322,10 @@ class MainWindow(QMainWindow):
             for j in range(wi.childCount()):
                 if wi.child(j).data(0, ROLE_ID) == lesson_id:
                     wi.setExpanded(True)
-                    self.tree.setCurrentItem(wi.child(j))
+                    if self.tree.currentItem() is wi.child(j):
+                        self.open_lesson(lesson_id)
+                    else:
+                        self.tree.setCurrentItem(wi.child(j))
                     return
 
     def _back_to_page(self) -> None:
@@ -233,15 +370,31 @@ class MainWindow(QMainWindow):
         self.cards.start(due)
         self.stack.setCurrentWidget(self.cards)
 
-    # ---------- pace + time ----------
+    # ---------- pace, time, backup ----------
     def _set_pace(self) -> None:
-        if PaceDialog(self.db, self).exec():
-            if not self.current_lesson and not self.current_week:
-                self.show_home()
+        if PaceDialog(self.db, self).exec() and not self.current_lesson and not self.current_week:
+            self.show_home()
 
     def _tick(self) -> None:
         if self.isActiveWindow() and not self.isMinimized():
             self.db.add_study_time(date.today().isoformat(), TICK_SECONDS, self.current_lesson)
+
+    def _backup(self) -> None:
+        """A personal copy on this disk: the database + your notes as Markdown. Never uploaded anywhere."""
+        self._save_note()
+        stamp = datetime.now().strftime("%Y%m%d-%H%M")
+        dest = paths.ROOT / "backups"
+        self.db.backup_to(dest / f"lumen-{stamp}.db")
+        notes = self.db.all_notes()
+        md = [f"# Lumen notes, backed up {stamp}\n"]
+        for n in notes:
+            md.append(f"## {getattr(self.course.lesson(n['lesson_id']), 'title', n['lesson_id'])}\n\n{n['body']}\n")
+        (dest / f"notes-{stamp}.md").write_text("\n".join(md), encoding="utf-8")
+        QMessageBox.information(self, "Backed up", f"Saved to {dest}:\n  lumen-{stamp}.db\n  notes-{stamp}.md ({len(notes)} notes)")
+
+    def closeEvent(self, event) -> None:  # noqa: N802
+        self._save_note()
+        super().closeEvent(event)
 
 
 def run(argv: list[str] | None = None) -> int:
@@ -250,13 +403,17 @@ def run(argv: list[str] | None = None) -> int:
     parser.add_argument("--screenshot", help="save a PNG of the window after loading, then quit (for testing)")
     parser.add_argument("--scroll", type=int, default=0, help="with --screenshot: scroll the page down this many pixels first")
     parser.add_argument("--db", help="use this database file instead of data/lumen.db (for testing)")
-    parser.add_argument("--action", choices=["quiz", "cards", "week"], help="with --screenshot: open this screen first")
+    parser.add_argument("--action", choices=["quiz", "cards", "week", "library", "search", "resource", "open", "link"],
+                        help="with --screenshot: open this screen first")
+    parser.add_argument("--arg", default="", help="argument for --action (search text or resource id)")
     args, qt_args = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
     app = QApplication([sys.argv[0], *qt_args])
     app.setApplicationName("Lumen")
     course = load_course()
     db = Database(args.db or paths.DB_PATH)
-    win = MainWindow(course, db)
+    search = SearchIndex(paths.DATA / "search.db")
+    search.index_course(course)
+    win = MainWindow(course, db, search)
     win.show()
     if args.open:
         win._select_lesson(args.open)
@@ -266,13 +423,25 @@ def run(argv: list[str] | None = None) -> int:
         win._start_cards()
     elif args.action == "week" and win.course.weeks:
         win.tree.setCurrentItem(win.tree.topLevelItem(0))
+    elif args.action == "library":
+        win.show_library()
+    elif args.action == "search":
+        win.search_box.setText(args.arg)
+        win.run_search(args.arg)
+    elif args.action == "resource":
+        win._on_link(QUrl(f"lumen:resource?id={args.arg}"))
+    elif args.action == "open":
+        win._on_link(QUrl(f"lumen:open?id={args.arg}"))
+    elif args.action == "link":
+        win._on_link(QUrl(args.arg))
     if args.screenshot:
         def snap():
             win.grab().save(args.screenshot)
             app.quit()
         if args.scroll:
             QTimer.singleShot(4000, lambda: win.view.page().runJavaScript(f"window.scrollTo(0, {args.scroll})"))
-        QTimer.singleShot(5500, snap)
+        QTimer.singleShot(6500, snap)
     code = app.exec()
     db.close()
+    search.close()
     return code

@@ -2,16 +2,25 @@
 from __future__ import annotations
 
 import html
+from pathlib import Path
+from urllib.parse import quote
 
+from lumen import library, paths
 from lumen.content import Course, Lesson, Week
 from lumen.render import markdown_to_html, page
 
 e = html.escape
+ROLE_NAMES = {"offline_reading": "Reading (offline)", "video_companion": "Video", "further_reading": "Further reading",
+              "exercise": "Exercise", "colab_notebook": "Colab notebook", "app_building": "For building the app"}
 
 
 def resource_label(course: Course, rid: str) -> str:
     r = course.resources.get(rid, {})
     return r.get("title", rid)
+
+
+def res_link(course: Course, rid: str, text: str | None = None) -> str:
+    return f"<a href='lumen:resource?id={quote(rid)}'>{e(text or resource_label(course, rid))}</a>"
 
 
 def _source_line(course: Course, rid: str, scope: str = "") -> str:
@@ -21,7 +30,7 @@ def _source_line(course: Course, rid: str, scope: str = "") -> str:
         tags.append('<span class="tag online">online</span>')
     who = f" ({e(str(r['author']))})" if r.get("author") else ""
     part = f": {e(scope)}" if scope else ""
-    return f"<li>{e(r.get('title', rid))}{who}{part}{''.join(tags)}</li>"
+    return f"<li>{res_link(course, rid)}{who}{part}{''.join(tags)}</li>"
 
 
 def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool) -> str:
@@ -55,15 +64,15 @@ def week_page(course: Course, week: Week, completed_ids: set[str]) -> str:
     for c in week.core:
         tags = ("<span class='tag dated'>dated: concepts only</span>" if c.dated else "") + \
                ("<span class='tag online'>online / pending</span>" if c.online_or_pending else "")
-        parts.append(f"<tr><td>{e(resource_label(course, c.id))}{tags}</td><td>{e(c.scope)}</td><td>{c.est_hours:g}</td></tr>")
+        parts.append(f"<tr><td>{res_link(course, c.id)}{tags}</td><td>{e(c.scope)}</td><td>{c.est_hours:g}</td></tr>")
     parts.append("</table>")
     if week.optional:
         parts.append(f"<h2>Optional ({len(week.optional)})</h2><p class='meta'>Only if you have time.</p><ul>" +
-                     "".join(f"<li>{e(resource_label(course, rid))}</li>" for rid in week.optional) + "</ul>")
+                     "".join(f"<li>{res_link(course, rid)}</li>" for rid in week.optional) + "</ul>")
     return page("".join(parts), title=f"Week {week.number}")
 
 
-def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = None) -> str:
+def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = None, extra_html: str = "") -> str:
     total = len(course.lessons)
     done = sum(1 for l in course.lessons if l.id in completed_ids)
     body = ["<h1>Lumen</h1><p>Your offline AI engineering course: 12 weeks plus a buffer week.</p>",
@@ -78,8 +87,10 @@ def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = N
             f"the plan puts you in week {int(stats['expected_week'])}.</td></tr>"
             f"<tr><td>Plan</td><td>started {e(stats['start'])}, {stats['total_weeks']} weeks, "
             f"{stats['days_per_week']} study days/week (Study → Set pace…)</td></tr>"
-            + (f"<tr><td>Open problem reports</td><td>{stats['open_reports']}</td></tr>" if stats.get("open_reports") else "")
+            + (f"<tr><td>Open problem reports</td><td><a href='lumen:reports'>{stats['open_reports']}</a></td></tr>"
+               if stats.get("open_reports") else "")
             + "</table>")
+    body.append(extra_html)
     body += [
             "<h2>How to use it</h2><ul><li>Pick a week or lesson on the left.</li>"
             "<li>Read the lesson, then work through the week's core resources.</li>"
@@ -88,3 +99,144 @@ def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = N
     if course.problems:
         body.append("<h2>Content problems found</h2><ul>" + "".join(f"<li>{e(p)}</li>" for p in course.problems) + "</ul>")
     return page("".join(body), title="Lumen")
+
+
+# ---------------- A3: library, resources, search, reports ----------------
+def resource_page(course: Course, rid: str) -> str:
+    r = course.resources.get(rid)
+    if not r:
+        return page(f"<h1>Unknown resource</h1><p>{e(rid)}</p>")
+    rows = [("Type", ROLE_NAMES.get(r.get("role"), r.get("role", ""))), ("Author", r.get("author")), ("Date", r.get("date")),
+            ("Length", r.get("length")), ("License", r.get("license")), ("Weeks", ", ".join(map(str, r.get("weeks", [])))),
+            ("Level", r.get("level")), ("Cost", r.get("cost"))]
+    body = [f"<h1>{e(r.get('title', rid))}</h1>"]
+    if r.get("notes"):
+        body.append(f"<p>{e(str(r['notes']))}</p>")
+    body.append("<table>" + "".join(f"<tr><th>{k}</th><td>{e(str(v))}</td></tr>" for k, v in rows if v) + "</table>")
+    lp = library.local_path(r)
+    actions = []
+    if lp:
+        actions.append(f"<a href='lumen:open?id={quote(rid)}'>Open offline copy</a>")
+    for i, t in enumerate(library.transcript_files(r)):
+        actions.append(f"<a href='lumen:transcript?id={quote(rid)}&n={i}'>Transcript{f' {i + 1}' if len(library.transcript_files(r)) > 1 else ''}</a>")
+    if r.get("url"):
+        actions.append(f"<a href='{e(r['url'])}'>Open online (in your browser)</a>")
+    if r.get("video"):
+        actions.append(f"<a href='{e(r['video'])}'>Watch video (in your browser)</a>")
+    if r.get("article"):
+        actions.append(f"<a href='{e(r['article'])}'>Companion article (in your browser)</a>")
+    body.append("<h2>Open</h2><ul>" + "".join(f"<li>{a}</li>" for a in actions) + "</ul>" if actions else
+                "<p><i>Nothing to open offline yet.</i></p>")
+    if not lp and not r.get("downloaded"):
+        body.append("<p class='meta'>This resource is online only (or not downloaded yet). Links open in your web browser.</p>")
+    return page("".join(body), title=r.get("title", rid))
+
+
+def library_page(course: Course) -> str:
+    body = ["<h1>Library</h1>",
+            f"<p class='meta'>{len(course.resources)} resources · {sum(1 for r in course.resources.values() if r.get('downloaded'))} available offline. "
+            "Grouped by the first week they're used in.</p>"]
+    by_week: dict[int, list[dict]] = {}
+    for r in course.resources.values():
+        by_week.setdefault(min(r.get("weeks") or [99]), []).append(r)
+    for w in sorted(by_week):
+        body.append(f"<h2>{'Week ' + str(w) if w != 99 else 'Other'}</h2><ul>")
+        for r in sorted(by_week[w], key=lambda x: (x.get("role", ""), x.get("title", ""))):
+            tag = "" if r.get("downloaded") else "<span class='tag online'>online</span>"
+            body.append(f"<li>{res_link(course, r['id'])} <span class='tag'>{e(ROLE_NAMES.get(r.get('role'), ''))}</span>{tag}</li>")
+        body.append("</ul>")
+    return page("".join(body), title="Library")
+
+
+def folder_page(title: str, folder: Path, rid: str) -> str:
+    files = library.folder_files(folder)
+    items = "".join(f"<li><a href='lumen:file?id={quote(rid)}&path={quote(str(f.relative_to(paths.ROOT)))}'>"
+                    f"{e(str(f.relative_to(folder)))}</a></li>" for f in files)
+    return page(f"<h1>{e(title)}</h1><p class='meta'>{len(files)} files</p><ul>{items}</ul>", title=title)
+
+
+def text_file_page(p: Path, kind: str) -> str:
+    raw = p.read_text(encoding="utf-8", errors="replace")
+    if kind == "notebook":
+        body = markdown_to_html(library.notebook_markdown(p))
+    elif kind == "markdown":
+        body = markdown_to_html(library.mdx_to_markdown(raw) if p.suffix.lower() == ".mdx" else raw)
+    else:
+        body = f"<pre style='white-space:pre-wrap'>{e(raw)}</pre>"
+    return page(f"<p class='meta'>{e(p.name)}</p>{body}", title=p.name)
+
+
+def transcript_page(course: Course, rid: str, p: Path) -> str:
+    r = course.resources.get(rid, {})
+    video = r.get("video") or r.get("url", "")
+    lines = []
+    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("["):
+            ts, _, text = line.partition("] ")
+            lines.append(f"<div><span class='tag'>{e(ts.strip('['))}</span> {e(text)}</div>")
+        elif line.strip() and not line.startswith("#"):
+            lines.append(f"<div>{e(line)}</div>")
+    head = f"<h1>Transcript: {e(r.get('title', rid))}</h1><p class='meta'>{e(p.name)} · private working copy · " \
+           f"<a href='{e(video)}'>watch online</a></p>"
+    return page(head + "".join(lines), title="Transcript")
+
+
+def _file_rel(course: Course, rid: str, file_in_folder: str) -> str:
+    """Path (relative to the project) of a file inside a folder resource, for FILE search hits."""
+    r = course.resources.get(rid, {})
+    base = paths.ROOT / r.get("local_file", "")
+    if base.name == "index.html":
+        base = base.parent
+    return str((base / file_in_folder).relative_to(paths.ROOT)) if base.is_dir() else r.get("local_file", "")
+
+
+def search_page(course: Course, query: str, results: list[dict], notes: list) -> str:
+    def snip(s: str) -> str:
+        return e(s).replace("[[", "<mark>").replace("]]", "</mark>")
+    body = [f"<h1>Search: {e(query)}</h1>"]
+    if notes:
+        body.append("<h2>Your notes</h2><ul>" + "".join(
+            f"<li><a href='lumen:lesson?id={quote(n['lesson_id'])}'>{e(getattr(course.lesson(n['lesson_id']), 'title', n['lesson_id']))}</a>: "
+            f"{e(n['body'][:160])}</li>" for n in notes) + "</ul>")
+    groups = {"lesson": "Lessons", "card": "Flashcards", "question": "Quiz questions", "source": "Library (full text)"}
+    for kind, label in groups.items():
+        hits = [r for r in results if r["kind"] == kind]
+        if not hits:
+            continue
+        body.append(f"<h2>{label} ({len(hits)})</h2><ul>")
+        for h in hits:
+            if kind == "source":
+                loc = h["loc"]
+                target = f"lumen:open?id={quote(h['ref'])}"
+                if loc.startswith("PAGE "):
+                    target += f"&page={loc.split()[1]}"
+                elif loc.startswith("FILE "):
+                    target = f"lumen:file?id={quote(h['ref'])}&path={quote(_file_rel(course, h['ref'], loc[5:]))}"
+                link = f"<a href='{target}'>{e(h['title'])}</a> <span class='tag'>{e(loc.title() if loc.startswith('PAGE') else loc[5:])}</span>" \
+                       f" <a class='tag' href='lumen:resource?id={quote(h['ref'])}'>details</a>"
+            else:
+                link = f"<a href='lumen:lesson?id={quote(h['ref'])}'>{e(h['title'])}</a>"
+            body.append(f"<li>{link}<div class='snippet'>{snip(h['snippet'])}</div></li>")
+        body.append("</ul>")
+    if len(body) == 1:
+        body.append("<p>No matches. Try fewer or different words; use \"quotes\" for exact phrases.</p>")
+    return page("".join(body), title="Search")
+
+
+def reports_page(course: Course, reports: list) -> str:
+    body = ["<h1>Problem reports</h1><p class='meta'>Things you flagged as wrong or confusing. They're reviewed in the next "
+            "content session; mark one resolved once it's fixed.</p>"]
+    if not reports:
+        body.append("<p>No open reports.</p>")
+    for r in reports:
+        title = getattr(course.lesson(r["lesson_id"]), "title", r["lesson_id"])
+        body.append(f"<div class='meta' style='margin:.8em 0'><b><a href='lumen:lesson?id={quote(r['lesson_id'])}'>{e(title)}</a></b>"
+                    f" · {e(r['created_at'][:10])}<br>{e(r['body'])}<br><a href='lumen:resolve?id={r['id']}'>Mark resolved</a></div>")
+    return page("".join(body), title="Problem reports")
+
+
+def bookmarks_html(course: Course, ids: list[str]) -> str:
+    if not ids:
+        return ""
+    return "<h2>Bookmarks</h2><ul>" + "".join(
+        f"<li><a href='lumen:lesson?id={quote(i)}'>{e(getattr(course.lesson(i), 'title', i))}</a></li>" for i in ids) + "</ul>"

@@ -31,6 +31,10 @@ MIGRATIONS = [
     CREATE TABLE study_log (day TEXT PRIMARY KEY, seconds INTEGER NOT NULL DEFAULT 0);
     CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT);
     """,
+    # 2: A3 one note per lesson
+    """
+    CREATE UNIQUE INDEX notes_one_per_lesson ON notes(lesson_id);
+    """,
 ]
 
 
@@ -153,6 +157,52 @@ class Database:
     def seconds_on(self, day: str) -> int:
         r = self.conn.execute("SELECT seconds FROM study_log WHERE day=?", (day,)).fetchone()
         return int(r[0]) if r else 0
+
+    # --- notes and bookmarks ---
+    def get_note(self, lesson_id: str) -> str:
+        r = self.conn.execute("SELECT body FROM notes WHERE lesson_id=?", (lesson_id,)).fetchone()
+        return r[0] if r else ""
+
+    def set_note(self, lesson_id: str, body: str) -> None:
+        with self.conn:
+            if body.strip():
+                self.conn.execute("INSERT INTO notes (lesson_id, body, created_at, updated_at) VALUES (?, ?, ?, ?) "
+                                  "ON CONFLICT(lesson_id) DO UPDATE SET body=excluded.body, updated_at=excluded.updated_at",
+                                  (lesson_id, body, now(), now()))
+            else:
+                self.conn.execute("DELETE FROM notes WHERE lesson_id=?", (lesson_id,))
+
+    def all_notes(self) -> list[sqlite3.Row]:
+        return list(self.conn.execute("SELECT * FROM notes ORDER BY updated_at DESC"))
+
+    def search_notes(self, words: list[str]) -> list[sqlite3.Row]:
+        if not words:
+            return []
+        where = " AND ".join("body LIKE ?" for _ in words)
+        return list(self.conn.execute(f"SELECT * FROM notes WHERE {where}", [f"%{w}%" for w in words]))
+
+    def toggle_bookmark(self, lesson_id: str) -> bool:
+        with self.conn:
+            if self.conn.execute("SELECT 1 FROM bookmarks WHERE lesson_id=?", (lesson_id,)).fetchone():
+                self.conn.execute("DELETE FROM bookmarks WHERE lesson_id=?", (lesson_id,))
+                return False
+            self.conn.execute("INSERT INTO bookmarks VALUES (?, ?)", (lesson_id, now()))
+            return True
+
+    def bookmarked_ids(self) -> list[str]:
+        return [r[0] for r in self.conn.execute("SELECT lesson_id FROM bookmarks ORDER BY created_at DESC")]
+
+    def resolve_error_report(self, report_id: int) -> None:
+        with self.conn:
+            self.conn.execute("UPDATE error_reports SET resolved_at=? WHERE id=?", (now(), report_id))
+
+    # --- backup (personal copy on this disk only) ---
+    def backup_to(self, dest: Path | str) -> None:
+        Path(dest).parent.mkdir(parents=True, exist_ok=True)
+        out = sqlite3.connect(str(dest))
+        with out:
+            self.conn.backup(out)
+        out.close()
 
     # --- settings ---
     def get_setting(self, key: str, default: str | None = None) -> str | None:
