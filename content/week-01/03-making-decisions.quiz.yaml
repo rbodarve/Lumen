@@ -1,0 +1,54 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: |
+      What does this print?
+
+      ```python
+      score = 85
+      if score >= 50:
+          print("pass")
+      elif score >= 80:
+          print("merit")
+      else:
+          print("fail")
+      ```
+    choices: ["pass", "merit", "pass and merit", "fail"]
+    answer: 0
+    explain: "The first true condition wins: 85 >= 50 is true, so 'pass' prints and the rest are skipped. The higher threshold should come first."
+    source: {id: python-tutorial-312, scope: "if Statements", page: 23}
+
+  - id: q2
+    type: multi
+    prompt: "Which of these values count as **false** in an `if`? (choose all that apply)"
+    choices: ["0", "\"0\"", "\"\"", "[]", "-1", "None"]
+    answer: [0, 2, 3, 5]
+    explain: "Zero, the empty string, empty collections and None are false. \"0\" is a non-empty string (true) and -1 is a non-zero number (true)."
+
+  - id: q3
+    type: mcq
+    prompt: "What is `not (3 > 2 and 2 > 3)`?"
+    choices: ["True", "False", "An error", "None"]
+    answer: 0
+    explain: "3 > 2 is True, 2 > 3 is False, so the `and` is False, and `not False` is True."
+
+  - id: q4
+    type: mcq
+    prompt: "Why doesn't `x != 0 and 10 / x > 1` crash when `x` is 0?"
+    choices: ["Python ignores division by zero", "`and` stops as soon as the left side is False",
+              "10 / 0 is infinity in Python", "It does crash"]
+    answer: 1
+    explain: "Short-circuiting: when the left side of `and` is False the whole thing must be False, so the right side never runs."
+
+  - id: q5
+    type: short
+    prompt: "What does `7 % 2 == 1` evaluate to? (True or False)"
+    answer: ["True"]
+    explain: "7 % 2 is 1 (7 is odd), and 1 == 1 is True."
+
+  - id: q6
+    type: mcq
+    prompt: "What does `if x = 5:` give?"
+    choices: ["It checks whether x is 5", "It sets x to 5 then runs the block", "A SyntaxError", "A NameError"]
+    answer: 2
+    explain: "`=` assigns; comparisons need `==`. Python refuses assignment inside an `if` condition with a SyntaxError."

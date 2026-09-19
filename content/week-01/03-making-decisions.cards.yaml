@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "`=` vs `==`"
+    back: "`=` assigns a value to a name; `==` compares two values and gives True/False."
+  - id: c2
+    front: "Which values count as false in Python?"
+    back: "`False`, `0`, `0.0`, `\"\"`, empty collections (`[]`, `{}`), and `None`. Everything else is true."
+  - id: c3
+    front: "In an if / elif / else chain, how many branches run?"
+    back: "At most one: the first whose condition is true (or else, if none are). So order the tests carefully."
+  - id: c4
+    front: "What is short-circuiting?"
+    back: "`and`/`or` stop once the result is known: in `a and b`, b isn't evaluated if a is false."
+  - id: c5
+    front: "How do you test whether n is even?"
+    back: "`n % 2 == 0`"
+  - id: c6
+    front: "How does Python know which lines belong to an if?"
+    back: "Indentation: the indented block (4 spaces by convention) after the colon."
