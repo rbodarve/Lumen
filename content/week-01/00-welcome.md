@@ -1,6 +1,6 @@
 ---
 id: w01-00-welcome
-title: "Welcome: how this course works (sample lesson)"
+title: "Welcome: how this course works"
 week: 1
 order: 0
 minutes: 15
@@ -15,8 +15,27 @@ verified: false
 ---
 # Welcome
 
-This is a **sample lesson**. It exists to check that Lumen can show text, code, and math properly.
-The real week 1 lessons will be written in the content phase.
+Over the next 12 weeks (plus a buffer week) you'll go from your first line of Python to building and
+evaluating AI applications. This short lesson shows how to use Lumen; the real work starts in lesson 1.
+
+## How a lesson works
+
+- **Read** the lesson. At the top you'll find what you'll be able to do afterwards, and the **sources**
+  it's based on. `open` or `open p. N` jumps straight to the right place in the book.
+- **Exercises** are at the end. Try each one before opening a hint, and look at the solution last.
+  Exercises marked *auto-checked* have a **Create my file** button: edit that file in any editor, then
+  press **Run checks** to see what works. When you finish an exercise, press **✓ Done** or
+  **Needed the solution**; both are fine, and they help Lumen spot weak topics.
+- **Take the quiz** (toolbar), then press **Mark complete**. The lesson's flashcards then join
+  **Review cards**, which schedules them so you see each one just before you'd forget it.
+- Found a mistake or something confusing? **Report a problem**. It's collected for the next content update.
+- The **home page** shows your pace, streak, study time, and any weak topics with a button to practise them.
+
+## This week
+
+Six lessons: running Python and its value types, variables and strings, decisions, loops, functions,
+and a first look at lists, dictionaries and error messages. The week page (click *Week 1*) lists the
+core outside resources: Think Python chapters 1-6 and parts of the official Python Tutorial.
 
 ## A study day
 

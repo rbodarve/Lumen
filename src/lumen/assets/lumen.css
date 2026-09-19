@@ -29,6 +29,7 @@ details.solution { border-left-color: #1a7f37; }
 details.solution summary { color: #1a7f37; }
 .bar { height: .7em; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: .8em; }
 .bar .fill { height: 100%; background: #2da44e; }
+.barlabel { color: var(--muted); font-size: .9rem; margin: .3em 0 .9em; }
 a.btn { display: inline-block; padding: .25em .8em; border: 1px solid var(--line); border-radius: 6px; background: var(--soft);
         text-decoration: none; font-size: .9rem; margin: .2em .3em .2em 0; }
 a.btn:hover { border-color: var(--accent); }

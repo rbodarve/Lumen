@@ -52,7 +52,7 @@ def bar_html(done: int, total: int, label: str = "") -> str:
     """A simple progress bar (no scripts)."""
     pct = round(100 * done / total) if total else 0
     return (f"<div class='bar' title='{done} of {total}'><div class='fill' style='width:{pct}%'></div></div>"
-            f"<p class='meta' style='margin-top:.3em'>{e(label) + ': ' if label else ''}{done} of {total} ({pct}%)</p>")
+            f"<p class='barlabel'>{e(label) + ': ' if label else ''}{done} of {total} ({pct}%)</p>")
 
 
 def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool, ex_state: dict | None = None) -> str:
