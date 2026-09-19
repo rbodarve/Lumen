@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
+import subprocess
 import sys
 from datetime import date, timedelta
 from urllib.parse import parse_qs
@@ -14,17 +16,27 @@ from PySide6.QtWidgets import (QApplication, QDockWidget, QHeaderView, QInputDia
                                QMessageBox, QPlainTextEdit, QProgressBar, QSplitter, QStackedWidget, QToolBar, QTreeWidget,
                                QTreeWidgetItem)
 
-from lumen import __version__, backup, library, paths, views
+from lumen import __version__, backup, checker, library, paths, views
 from lumen.content import Course, load_course
 from lumen.db import Database
 from lumen.search import SearchIndex
-from lumen.study import actual_week, expected_week, pace_message, streak, week_quiz
+from lumen.study import actual_week, expected_week, pace_message, streak, weak_lessons, week_quiz
 from lumen.ui.cards_widget import CardsWidget
 from lumen.ui.common import show_html, web_view
 from lumen.ui.pace_dialog import PaceDialog, pace_settings
 from lumen.ui.quiz_widget import QuizWidget
 
 ROLE_KIND, ROLE_ID = Qt.ItemDataRole.UserRole, Qt.ItemDataRole.UserRole + 1
+
+
+def open_folder(folder) -> None:
+    """Show a folder in Windows Explorer (from WSL), else the Linux default file manager."""
+    try:
+        win = subprocess.run(["wslpath", "-w", str(folder)], capture_output=True, text=True, timeout=5).stdout.strip()
+        subprocess.Popen(["explorer.exe", win], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        from PySide6.QtGui import QDesktopServices
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
 TICK_SECONDS = 60  # study time is counted in 1-minute steps while the window is active
 
 
@@ -53,6 +65,8 @@ class MainWindow(QMainWindow):
         s.setAttribute(QWebEngineSettings.WebAttribute.PluginsEnabled, True)    # built-in PDF viewer
         s.setAttribute(QWebEngineSettings.WebAttribute.PdfViewerEnabled, True)
         self.view.page().internalLink.connect(self._on_link)
+        self._scroll_to: str | None = None  # element id to scroll to after the next page load (keeps your place)
+        self.view.loadFinished.connect(self._after_load)
         self.quiz = QuizWidget(db, course.resources)
         self.quiz.view.page().internalLink.connect(self._on_link)  # "See: <source>" links in quiz explanations
         self.quiz.finished.connect(self._back_to_page)
@@ -137,17 +151,23 @@ class MainWindow(QMainWindow):
         act = actual_week([[l.id for l in w.lessons] for w in self.course.weeks], done)
         days = {date.fromisoformat(d) for d in self.db.study_days()}
         monday = today - timedelta(days=today.weekday())
+        ex_keys = {views.exercise_key(l, x) for l in self.course.lessons for x in l.exercises}
+        ex_status = {k: s for k, s in self.db.exercise_statuses().items() if k in ex_keys}
         return {"expected_week": exp, "actual_week": act, "pace": pace_message(exp, act, per_week),
                 "streak": streak(days, today), "minutes_today": self.db.seconds_on(today.isoformat()) // 60,
                 "minutes_week": self.db.seconds_since(monday.isoformat()) // 60, "minutes_total": self.db.total_seconds() // 60,
+                "exercises_total": len(ex_keys), "exercises_attempted": len(ex_status),
+                "exercises_needed": sum(1 for s in ex_status.values() if s == "needed_solution"),
                 "cards_due": len(self._due_cards()), "start": start.isoformat(),
                 "total_weeks": total_weeks, "days_per_week": per_week, "open_reports": len(self.db.open_error_reports())}
 
     def show_home(self) -> None:
         self.tree.clearSelection()
         self._set_context(None, None)
-        extra = views.weak_topics_html(self.course, self.db.quiz_accuracy_by_lesson()) + \
-            views.bookmarks_html(self.course, self.db.bookmarked_ids())
+        weak = weak_lessons(self.db.quiz_accuracy_by_lesson(), self.db.card_lapses_by_lesson(), self.db.exercise_stats_by_lesson())
+        known = {(q.lesson_id, q.id) for l in self.course.lessons for q in l.questions}
+        n_wrong = sum(1 for k in self.db.wrong_questions() if k in known)
+        extra = views.weak_topics_html(self.course, weak, n_wrong) + views.bookmarks_html(self.course, self.db.bookmarked_ids())
         self._page(views.welcome_page(self.course, self.db.completed_ids(), self.stats(), extra))
 
     def show_library(self) -> None:
@@ -186,6 +206,64 @@ class MainWindow(QMainWindow):
             self.show_reports()
         elif action == "reports":
             self.show_reports()
+        elif action == "practice":
+            self._start_practice()
+        elif action in ("exercise", "exfile", "excheck", "exfolder"):
+            self._exercise_action(action, q.get("lesson", ""), rid, q.get("status"))
+
+    # ---------- exercises ----------
+    def _find_exercise(self, lesson_id: str, ex_id: str):
+        lesson = self.course.lesson(lesson_id)
+        ex = next((x for x in lesson.exercises if x.id == ex_id), None) if lesson else None
+        return lesson, ex
+
+    def _exercise_action(self, action: str, lesson_id: str, ex_id: str, status: str | None) -> None:
+        lesson, ex = self._find_exercise(lesson_id, ex_id)
+        if not ex:
+            return
+        key = views.exercise_key(lesson, ex)
+        path = checker.work_file(lesson.id, lesson.week, ex.id)
+        if action == "exercise":
+            self.db.set_exercise_status(key, lesson.id, None if status == "clear" else status)
+        elif action == "exfile":
+            checker.ensure_file(path, ex.starter, ex.title)
+        elif action == "exfolder":
+            path.parent.mkdir(parents=True, exist_ok=True)
+            open_folder(path.parent)
+            return
+        elif action == "excheck":
+            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+            try:
+                run = checker.run_checks(path, ex.checks)
+            finally:
+                QApplication.restoreOverrideCursor()
+            self.db.record_run(key, lesson.id, run["passed"], run["total"], json.dumps(run))
+            if run["total"] and run["passed"] == run["total"] and not run.get("error"):
+                self.db.set_exercise_status(key, lesson.id, "done")
+        self._scroll_to = f"ex-{ex.id}"
+        self.open_lesson(lesson.id)
+
+    def _ex_state(self, lesson) -> dict:
+        runs = {k: json.loads(r["details"]) for k, r in self.db.latest_runs().items() if k.startswith(lesson.id + ":")}
+        files = {}
+        for x in lesson.exercises:
+            p = checker.work_file(lesson.id, lesson.week, x.id)
+            files[views.exercise_key(lesson, x)] = str(p) if p.exists() else ""
+        return {"statuses": self.db.exercise_statuses(), "runs": runs, "files": files}
+
+    def _after_load(self, ok: bool) -> None:
+        if ok and self._scroll_to:
+            self.view.page().runJavaScript(f"var el=document.getElementById({json.dumps(self._scroll_to)});"
+                                           "if(el) el.scrollIntoView({block:'start'});")
+        self._scroll_to = None
+
+    def _start_practice(self) -> None:
+        """A quiz made of every question whose latest answer was wrong."""
+        by_key = {(q.lesson_id, q.id): q for l in self.course.lessons for q in l.questions}
+        qs = [by_key[k] for k in self.db.wrong_questions() if k in by_key]
+        if qs:
+            self.quiz.start(qs, "Practise my mistakes")
+            self.stack.setCurrentWidget(self.quiz)
 
     def _open_path(self, p, rid: str, page: str | None = None) -> None:
         kind = library.open_kind(p)
@@ -264,7 +342,7 @@ class MainWindow(QMainWindow):
         elif kind == "week":
             week = next(w for w in self.course.weeks if w.number == ident)
             self._set_context(None, week.number)
-            self._page(views.week_page(self.course, week, self.db.completed_ids()))
+            self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
 
     # ---------- lessons ----------
     def open_lesson(self, lesson_id: str) -> None:
@@ -274,7 +352,7 @@ class MainWindow(QMainWindow):
         self.db.mark_started(lesson_id)
         self._set_context(lesson_id, lesson.week)
         self._page(views.lesson_page(self.course, lesson, lesson_id in self.db.completed_ids(),
-                                     lesson_id in self.db.verified_ids()))
+                                     lesson_id in self.db.verified_ids(), self._ex_state(lesson)))
 
     def _set_context(self, lesson_id: str | None, week: int | None) -> None:
         if self._note_timer.isActive():  # save pending edits for the previous lesson
@@ -355,7 +433,7 @@ class MainWindow(QMainWindow):
             self.open_lesson(self.current_lesson)
         elif self.current_week:  # e.g. after a week quiz: back to that week's page
             week = next(w for w in self.course.weeks if w.number == self.current_week)
-            self._page(views.week_page(self.course, week, self.db.completed_ids()))
+            self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
         else:
             self.show_home()
 

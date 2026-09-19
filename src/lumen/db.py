@@ -35,6 +35,13 @@ MIGRATIONS = [
     """
     CREATE UNIQUE INDEX notes_one_per_lesson ON notes(lesson_id);
     """,
+    # 3: exercise tracking + auto-check runs
+    """
+    CREATE TABLE exercise_progress (exercise_key TEXT PRIMARY KEY, lesson_id TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('done', 'needed_solution')), updated_at TEXT NOT NULL);
+    CREATE TABLE exercise_runs (id INTEGER PRIMARY KEY, exercise_key TEXT NOT NULL, lesson_id TEXT NOT NULL,
+        passed INTEGER NOT NULL, total INTEGER NOT NULL, details TEXT NOT NULL, ran_at TEXT NOT NULL);
+    """,
 ]
 
 
@@ -117,6 +124,46 @@ class Database:
             "  SELECT lesson_id, question_id, correct FROM quiz_attempts a WHERE id = ("
             "    SELECT MAX(id) FROM quiz_attempts b WHERE b.lesson_id = a.lesson_id AND b.question_id = a.question_id))"
             " GROUP BY lesson_id")
+        return {r[0]: (int(r[1]), int(r[2])) for r in rows}
+
+    def wrong_questions(self) -> list[tuple[str, str]]:
+        """(lesson_id, question_id) pairs whose most recent answer was wrong."""
+        return [(r[0], r[1]) for r in self.conn.execute(
+            "SELECT lesson_id, question_id FROM quiz_attempts a WHERE correct = 0 AND id = ("
+            " SELECT MAX(id) FROM quiz_attempts b WHERE b.lesson_id = a.lesson_id AND b.question_id = a.question_id)"
+            " ORDER BY lesson_id, question_id")]
+
+    # --- exercises ---
+    def set_exercise_status(self, key: str, lesson_id: str, status: str | None) -> None:
+        with self.conn:
+            if status is None:
+                self.conn.execute("DELETE FROM exercise_progress WHERE exercise_key=?", (key,))
+            else:
+                self.conn.execute("INSERT OR REPLACE INTO exercise_progress VALUES (?, ?, ?, ?)", (key, lesson_id, status, now()))
+
+    def exercise_statuses(self) -> dict[str, str]:
+        return {r[0]: r[1] for r in self.conn.execute("SELECT exercise_key, status FROM exercise_progress")}
+
+    def exercise_stats_by_lesson(self) -> dict[str, tuple[int, int]]:
+        """lesson_id -> (needed_solution, attempted)."""
+        rows = self.conn.execute("SELECT lesson_id, SUM(status='needed_solution'), COUNT(*) FROM exercise_progress GROUP BY lesson_id")
+        return {r[0]: (int(r[1]), int(r[2])) for r in rows}
+
+    def record_run(self, key: str, lesson_id: str, passed: int, total: int, details: str) -> None:
+        with self.conn:
+            self.conn.execute("INSERT INTO exercise_runs (exercise_key, lesson_id, passed, total, details, ran_at) "
+                              "VALUES (?, ?, ?, ?, ?, ?)", (key, lesson_id, passed, total, details, now()))
+
+    def latest_runs(self) -> dict[str, sqlite3.Row]:
+        rows = self.conn.execute("SELECT * FROM exercise_runs a WHERE id = (SELECT MAX(id) FROM exercise_runs b "
+                                 "WHERE b.exercise_key = a.exercise_key)")
+        return {r["exercise_key"]: r for r in rows}
+
+    def card_lapses_by_lesson(self) -> dict[str, tuple[int, int]]:
+        """lesson_id -> (cards whose latest review was 'again', cards reviewed at least once)."""
+        rows = self.conn.execute(
+            "SELECT c.lesson_id, SUM(r.grade < 3), COUNT(*) FROM cards c JOIN card_reviews r ON r.card_id = c.card_id "
+            "WHERE r.id = (SELECT MAX(id) FROM card_reviews x WHERE x.card_id = c.card_id) GROUP BY c.lesson_id")
         return {r[0]: (int(r[1]), int(r[2])) for r in rows}
 
     # --- flashcards (SM-2 state; scheduling maths lives in study.py) ---

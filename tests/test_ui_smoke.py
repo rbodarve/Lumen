@@ -87,6 +87,35 @@ def test_quiz_source_links_are_handled(win):
     assert win.stack.currentWidget() is win.view  # the link opened the resource card
 
 
+def test_exercise_tracking_and_auto_check(win, tmp_path, monkeypatch):
+    from PySide6.QtCore import QUrl
+    from lumen import checker
+    monkeypatch.setattr(checker, "work_file", lambda lid, week, eid, root=None: tmp_path / "work" / f"{lid}__{eid}.py")
+    lid = "w01-00-welcome"
+    win._select_lesson(lid)
+    link = lambda s: win._on_link(QUrl(s))  # noqa: E731
+    link(f"lumen:exercise?lesson={lid}&id=e1&status=done")
+    link(f"lumen:exercise?lesson={lid}&id=e2&status=needed_solution")
+    assert win.db.exercise_statuses() == {f"{lid}:e1": "done", f"{lid}:e2": "needed_solution"}
+    link(f"lumen:exfile?lesson={lid}&id=e3")
+    f = tmp_path / "work" / f"{lid}__e3.py"
+    assert f.exists() and "def mean" in f.read_text()
+    link(f"lumen:excheck?lesson={lid}&id=e3")  # starter only: checks fail, not marked done
+    assert win.db.latest_runs()[f"{lid}:e3"]["passed"] < 3 and f"{lid}:e3" not in win.db.exercise_statuses()
+    f.write_text("def mean(xs):\n    return sum(xs) / len(xs) if xs else 0.0\n")
+    link(f"lumen:excheck?lesson={lid}&id=e3")  # all checks pass -> marked done automatically
+    assert win.db.latest_runs()[f"{lid}:e3"]["passed"] == 3 and win.db.exercise_statuses()[f"{lid}:e3"] == "done"
+    assert win.stats()["exercises_attempted"] == 3
+
+
+def test_practise_mistakes(win):
+    from PySide6.QtCore import QUrl
+    win.db.record_answer("w01-00-welcome", "q1", False)
+    win.db.record_answer("w01-00-welcome", "q2", True)
+    win._on_link(QUrl("lumen:practice"))
+    assert win.stack.currentWidget() is win.quiz and [q.id for q in win.quiz.questions] == ["q1"]
+
+
 def test_orphan_cards_not_counted(win):
     win.db.activate_cards({"gone-lesson": ["gone-lesson:c1"]}, date.today().isoformat())
     win._update_card_count()

@@ -39,6 +39,12 @@ class Exercise:
     hints: list[str]     # Markdown, revealed one at a time
     solution: str        # Markdown, hidden until clicked
     minutes: int = 0
+    starter: str = ""    # optional starter code for an auto-checked exercise
+    checks: list[dict] = field(default_factory=list)  # [{name, code}] run by lumen.checker
+
+    @property
+    def auto_checked(self) -> bool:
+        return bool(self.checks)
 
 
 @dataclass
@@ -142,9 +148,17 @@ def load_exercises(path: Path, lesson_id: str) -> list[Exercise]:
         if eid in ids:
             raise ValueError(f"duplicate exercise id {eid!r}")
         ids.add(eid)
+        checks = []
+        for n, c in enumerate(x.get("checks", []) or [], 1):
+            if isinstance(c, str):
+                c = {"name": f"check {n}", "code": c}
+            if not str(c.get("code", "")).strip():
+                raise ValueError(f"{eid}: check {n} has no code")
+            compile(str(c["code"]), f"{eid}-check{n}", "exec")  # syntax errors surface at load time, not mid-study
+            checks.append({"name": str(c.get("name", f"check {n}")), "code": str(c["code"])})
         out.append(Exercise(id=eid, title=str(x.get("title", eid)), prompt=str(x["prompt"]),
                             hints=[str(h) for h in x.get("hints", [])], solution=str(x.get("solution", "")),
-                            minutes=int(x.get("minutes", 0) or 0)))
+                            minutes=int(x.get("minutes", 0) or 0), starter=str(x.get("starter", "") or ""), checks=checks))
     return out
 
 

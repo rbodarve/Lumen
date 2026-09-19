@@ -31,3 +31,38 @@ exercises:
       print(sum(xs) / len(xs))   # 8.0
       ```
       Changing one number by $d$ changes the mean by $d / n$, so here by $d/5$.
+
+  - id: e3
+    title: "Write a mean() function (auto-checked)"
+    minutes: 10
+    prompt: |
+      Press **Create my file**, open it in your editor, and finish the function `mean(xs)` so it
+      returns the average of a list of numbers. Save, then press **Run checks**.
+      For an empty list, return `0.0` instead of crashing.
+    starter: |
+      def mean(xs):
+          """Return the average of the numbers in xs (0.0 for an empty list)."""
+          # your code here
+          ...
+    checks:
+      - name: "mean([2, 4, 9]) is 5.0"
+        code: |
+          got = student.mean([2, 4, 9])
+          assert got == 5.0, f"expected 5.0, got {got!r}"
+      - name: "works for a single number"
+        code: |
+          got = student.mean([7])
+          assert got == 7, f"expected 7, got {got!r}"
+      - name: "empty list gives 0.0"
+        code: |
+          got = student.mean([])
+          assert got == 0.0, f"expected 0.0, got {got!r}"
+    hints:
+      - "Check for the empty case first: `if not xs: return 0.0`."
+    solution: |
+      ```python
+      def mean(xs):
+          if not xs:
+              return 0.0
+          return sum(xs) / len(xs)
+      ```

@@ -86,6 +86,28 @@ def sm2(ease: float, interval: int, reps: int, quality: int) -> tuple[float, int
     return round(ease, 3), interval, reps
 
 
+# ---------------- weak topics ----------------
+QUIZ_MIN, QUIZ_BELOW = 3, 0.70     # >= 3 questions answered and < 70% right (latest answers)
+CARDS_MIN, CARDS_LAPSED = 3, 1 / 3  # >= 3 cards reviewed and >= a third last graded "again"
+EX_MIN, EX_NEEDED = 2, 0.5          # >= 2 exercises attempted and needed the solution for >= half
+
+
+def weak_lessons(quiz: dict[str, tuple[int, int]], cards: dict[str, tuple[int, int]],
+                 exercises: dict[str, tuple[int, int]]) -> dict[str, list[str]]:
+    """lesson_id -> reasons it looks weak, combining quizzes, flashcards and exercises."""
+    out: dict[str, list[str]] = {}
+    for lid, (right, total) in quiz.items():
+        if total >= QUIZ_MIN and right / total < QUIZ_BELOW:
+            out.setdefault(lid, []).append(f"quiz {right}/{total} right")
+    for lid, (lapsed, reviewed) in cards.items():
+        if reviewed >= CARDS_MIN and lapsed / reviewed >= CARDS_LAPSED:
+            out.setdefault(lid, []).append(f"{lapsed} of {reviewed} flashcards last marked 'again'")
+    for lid, (needed, attempted) in exercises.items():
+        if attempted >= EX_MIN and needed / attempted >= EX_NEEDED:
+            out.setdefault(lid, []).append(f"needed the solution in {needed} of {attempted} exercises")
+    return out
+
+
 # ---------------- pace and streaks ----------------
 def study_days_between(start: date, end: date, days_per_week: int) -> int:
     """Count study days from start up to and including end, assuming the last (7 - days_per_week) weekdays are rest days."""

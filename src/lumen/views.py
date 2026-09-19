@@ -55,7 +55,7 @@ def bar_html(done: int, total: int, label: str = "") -> str:
             f"<p class='meta' style='margin-top:.3em'>{e(label) + ': ' if label else ''}{done} of {total} ({pct}%)</p>")
 
 
-def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool) -> str:
+def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool, ex_state: dict | None = None) -> str:
     meta = [f"Week {lesson.week} · lesson {lesson.order}" + (f" · about {lesson.minutes} min" if lesson.minutes else "")]
     if completed:
         meta.append("✓ completed")
@@ -68,43 +68,97 @@ def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool)
         header += "<b>Sources:</b><ul>" + "".join(_source_line(course, s.get("id", ""), s.get("scope", ""), s.get("page"))
                                                    for s in lesson.sources) + "</ul>"
     header += "</div>"
-    return page(markdown_to_html(lesson.body) + exercises_html(lesson), title=lesson.title, header_html=header)
+    return page(markdown_to_html(lesson.body) + exercises_html(lesson, ex_state), title=lesson.title, header_html=header)
 
 
-def exercises_html(lesson: Lesson) -> str:
-    """Exercises at the end of a lesson: prompt, hints revealed one by one, solution hidden until clicked."""
+def exercise_key(lesson: Lesson, x) -> str:
+    return f"{lesson.id}:{x.id}"
+
+
+def _run_html(run: dict) -> str:
+    ok = run["passed"] == run["total"] and run["total"] > 0 and not run.get("error")
+    head = (f"<p class='check {'pass' if ok else 'fail'}'>{'✓' if ok else '✗'} Checks: {run['passed']} of {run['total']} passed"
+            f"{' — marked done' if ok else ''}</p>")
+    items = "".join(f"<li class='{'pass' if r['ok'] else 'fail'}'>{'✓' if r['ok'] else '✗'} {e(r['name'])}"
+                    f"{': ' + e(r['msg']) if r['msg'] else ''}</li>" for r in run.get("results", []))
+    body = f"<ul class='checks'>{items}</ul>" if items else ""
+    if run.get("error"):
+        body += f"<details open><summary>Error</summary><pre>{e(run['error'])}</pre></details>"
+    if run.get("output"):
+        body += f"<details><summary>What your code printed</summary><pre>{e(run['output'])}</pre></details>"
+    return head + body
+
+
+def exercises_html(lesson: Lesson, state: dict | None = None) -> str:
+    """Exercises at the end of a lesson: prompt, hints one by one, hidden solution, status buttons, optional auto-checks.
+
+    state = {"statuses": {key: 'done'|'needed_solution'}, "runs": {key: run dict}, "files": {key: path str or ''}}
+    """
     if not lesson.exercises:
         return ""
+    state = state or {}
+    statuses, runs, files = state.get("statuses", {}), state.get("runs", {}), state.get("files", {})
     total = sum(x.minutes for x in lesson.exercises)
+    done = sum(1 for x in lesson.exercises if statuses.get(exercise_key(lesson, x)))
     out = [f"<h2 id='exercises'>Exercises</h2><p class='meta'>Do these in your own Python setup (conda env <code>datasci</code>)"
-           f"{f', about {total} min in total' if total else ''}. Try first, then open a hint, and look at the solution last.</p>"]
+           f"{f', about {total} min in total' if total else ''}. Try first, then open a hint, and look at the solution last. "
+           f"Attempted: {done} of {len(lesson.exercises)}.</p>"]
     for n, x in enumerate(lesson.exercises, 1):
+        key = exercise_key(lesson, x)
+        base = f"lesson={_q(lesson.id)}&id={_q(x.id)}"
+        status = statuses.get(key)
+        badge = {"done": "<span class='tag ok'>✓ done</span>",
+                 "needed_solution": "<span class='tag warn'>needed the solution</span>"}.get(status, "")
         mins = f" <span class='tag'>~{x.minutes} min</span>" if x.minutes else ""
-        out.append(f"<div class='exercise'><h3>{n}. {e(x.title)}{mins}</h3>{markdown_to_html(x.prompt)}")
+        auto = " <span class='tag'>auto-checked</span>" if x.auto_checked else ""
+        out.append(f"<div class='exercise' id='ex-{e(x.id)}'><h3>{n}. {e(x.title)}{mins}{auto} {badge}</h3>{markdown_to_html(x.prompt)}")
+        if x.auto_checked:
+            path = files.get(key, "")
+            if path:
+                out.append(f"<p class='meta'>Your file: <code>{e(path)}</code> · "
+                           f"<a href='lumen:exfolder?{base}'>open its folder</a></p>"
+                           f"<p><a class='btn' href='lumen:excheck?{base}'>▶ Run checks</a></p>")
+            else:
+                out.append(f"<p><a class='btn' href='lumen:exfile?{base}'>Create my file</a> "
+                           "<span class='note'>starter code goes into your work folder; edit it in any editor</span></p>")
+            if key in runs:
+                out.append(_run_html(runs[key]))
         for i, h in enumerate(x.hints, 1):
             out.append(f"<details class='hint'><summary>Hint {i}</summary>{markdown_to_html(h)}</details>")
         if x.solution:
             out.append(f"<details class='solution'><summary>Show solution</summary>{markdown_to_html(x.solution)}</details>")
-        out.append("</div>")
+        actions = [f"<a class='btn' href='lumen:exercise?{base}&status=done'>✓ Done</a>",
+                   f"<a class='btn' href='lumen:exercise?{base}&status=needed_solution'>Needed the solution</a>"]
+        if status:
+            actions.append(f"<a class='tag' href='lumen:exercise?{base}&status=clear'>undo</a>")
+        out.append(f"<p class='ex-actions'>{' '.join(actions)}</p></div>")
     return "".join(out)
 
 
-def weak_topics_html(course: Course, accuracy: dict[str, tuple[int, int]], threshold: float = 0.7, min_answered: int = 3) -> str:
-    """Lessons whose latest quiz answers are mostly wrong: worth reviewing."""
-    weak = [(lid, c, t) for lid, (c, t) in accuracy.items() if t >= min_answered and c / t < threshold and course.lesson(lid)]
-    if not weak:
+def weak_topics_html(course: Course, weak: dict[str, list[str]], n_wrong: int = 0) -> str:
+    """Lessons that look weak (quizzes, flashcards, exercises) + a way to practise the questions you got wrong."""
+    weak = {lid: why for lid, why in weak.items() if course.lesson(lid)}
+    if not weak and not n_wrong:
         return ""
-    weak.sort(key=lambda x: x[1] / x[2])
-    return ("<h2>Weak topics</h2><p class='meta'>Lessons where fewer than 70% of your latest quiz answers were right.</p><ul>" +
-            "".join(f"<li><a href='lumen:lesson?id={_q(lid)}'>{e(course.lesson(lid).title)}</a> ({c}/{t})</li>" for lid, c, t in weak) +
-            "</ul>")
+    out = ["<h2>Weak topics</h2>"]
+    if weak:
+        out.append("<p class='meta'>Based on your latest quiz answers, flashcard reviews and exercises.</p><ul>")
+        out += [f"<li><a href='lumen:lesson?id={_q(lid)}'>{e(course.lesson(lid).title)}</a>: {e('; '.join(why))}</li>"
+                for lid, why in sorted(weak.items())]
+        out.append("</ul>")
+    if n_wrong:
+        out.append(f"<p><a class='btn' href='lumen:practice'>Practise my mistakes ({n_wrong} question{'s' if n_wrong != 1 else ''})</a></p>")
+    return "".join(out)
 
 
-def week_page(course: Course, week: Week, completed_ids: set[str]) -> str:
+def week_page(course: Course, week: Week, completed_ids: set[str], ex_statuses: dict[str, str] | None = None) -> str:
     done = sum(1 for l in week.lessons if l.id in completed_ids)
     parts = [f"<h1>Week {week.number}: {e(week.title)}</h1>"]
     if week.lessons:
         parts.append(bar_html(done, len(week.lessons), "Lessons completed"))
+    ex_keys = [exercise_key(l, x) for l in week.lessons for x in l.exercises]
+    if ex_keys:
+        parts.append(bar_html(sum(1 for k in ex_keys if (ex_statuses or {}).get(k)), len(ex_keys), "Exercises attempted"))
     parts.append(f"<p class='meta'>Core outside material ≈ {week.core_hours:g} h of the "
                  f"{course.budget.get('hours_per_week', 18)} h week</p>")
     if week.topics:
@@ -141,6 +195,9 @@ def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = N
             f"<tr><td>Studied</td><td>today {_hm(stats['minutes_today'])} · this week {_hm(stats.get('minutes_week', 0))}"
             f" · in total {_hm(stats.get('minutes_total', 0))}</td></tr>"
             f"<tr><td>Streak</td><td>{stats['streak']} day(s) with 10+ minutes</td></tr>"
+            + (f"<tr><td>Exercises</td><td>{stats['exercises_attempted']} of {stats['exercises_total']} attempted"
+               f" ({stats.get('exercises_needed', 0)} needed the solution)</td></tr>" if stats.get("exercises_total") else "")
+            + f""
             f"<tr><td>Flashcards due</td><td>{stats['cards_due']}</td></tr>"
             f"<tr><td>Pace</td><td>{e(stats['pace'])} You're in week {int(stats['actual_week'])}; "
             f"the plan puts you in week {int(stats['expected_week'])}.</td></tr>"

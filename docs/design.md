@@ -47,7 +47,9 @@ Markdown body. Inline math $a^2+b^2=c^2$, display math $$\sum_i x_i$$, fenced ``
 ```
 
 Side files next to a lesson (all optional): `NN-slug.quiz.yaml` (mcq / multi / short questions),
-`NN-slug.cards.yaml` (flashcards), `NN-slug.exercises.yaml` (id, title, minutes, prompt, hints[], solution).
+`NN-slug.cards.yaml` (flashcards), `NN-slug.exercises.yaml` (id, title, minutes, prompt, hints[], solution,
+optional starter + checks[{name, code}] for auto-checking; a check's code uses `student` (the learner's module)
+and `output` (what their file printed) and fails by raising, e.g. `assert student.mean([2]) == 2, "..."`).
 See content/week-01/00-welcome.* for working examples of all four files.
 
 Internal links usable inside lesson Markdown (handled by the app, never go online):

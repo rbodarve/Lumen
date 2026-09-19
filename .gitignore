@@ -14,9 +14,10 @@
 /sources/maps/
 /sources/transcripts/
 
-# Personal study data: progress, notes, flashcard schedule, backups
+# Personal study data: progress, notes, flashcard schedule, backups, your exercise code
 /data/
 /backups/
+/work/
 
 # Python / tooling
 __pycache__/

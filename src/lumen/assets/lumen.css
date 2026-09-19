@@ -29,6 +29,19 @@ details.solution { border-left-color: #1a7f37; }
 details.solution summary { color: #1a7f37; }
 .bar { height: .7em; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: .8em; }
 .bar .fill { height: 100%; background: #2da44e; }
+a.btn { display: inline-block; padding: .25em .8em; border: 1px solid var(--line); border-radius: 6px; background: var(--soft);
+        text-decoration: none; font-size: .9rem; margin: .2em .3em .2em 0; }
+a.btn:hover { border-color: var(--accent); }
+.tag.ok { border-color: #2da44e; color: #1a7f37; }
+.tag.warn { border-color: #d4a72c; color: #9a6700; }
+.check.pass { color: #1a7f37; font-weight: 600; margin-bottom: .2em; }
+.check.fail { color: #cf222e; font-weight: 600; margin-bottom: .2em; }
+ul.checks { margin-top: .2em; }
+ul.checks li.pass { color: #1a7f37; }
+ul.checks li.fail { color: #cf222e; }
+pre { white-space: pre-wrap; background: var(--soft); padding: .5em .8em; border-radius: 6px; font-size: .85rem; }
+.note { color: var(--muted); font-size: .88rem; }
+.ex-actions { margin-top: .8em; }
 .snippet { color: var(--muted); font-size: .9rem; margin: .15em 0 .6em; }
 mark { background: #fff3a3; padding: 0 .1em; }
 li > a.tag { text-decoration: none; }
