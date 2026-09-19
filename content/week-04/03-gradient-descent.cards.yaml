@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Gradient descent update"
+    back: "$\\mathbf{w} \\leftarrow \\mathbf{w} - \\eta\\,\\nabla L(\\mathbf{w})$, repeated."
+  - id: c2
+    front: "Symptoms of a learning rate that's too small / too large"
+    back: "Too small: loss falls very slowly. Too large: loss oscillates, rises, or becomes nan."
+  - id: c3
+    front: "What is mini-batch SGD?"
+    back: "Each step uses the gradient on a small random batch: cheap, noisy steps, many per epoch."
+  - id: c4
+    front: "What does momentum do?"
+    back: "Steps along a running average of recent gradients, smoothing zig-zags and speeding travel along valleys."
+  - id: c5
+    front: "What does convexity guarantee?"
+    back: "Any local minimum is global, so GD with a suitable learning rate reaches the best solution."
+  - id: c6
+    front: "Trick to learn the bias with the weights"
+    back: "Add a column of ones to X, so the bias becomes one more weight."

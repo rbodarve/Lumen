@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In $\\mathbf{w} \\leftarrow \\mathbf{w} - \\eta\\nabla L$, why is the gradient subtracted?"
+    choices: ["To keep weights small", "The gradient points uphill, so subtracting moves downhill",
+              "It's a convention with no effect", "To make the loss increase"]
+    answer: 1
+    explain: "∇L is the direction of steepest increase; the negative is steepest decrease."
+    source: {id: mml-book, scope: "7.1 Optimization Using Gradient Descent", page: 233}
+
+  - id: q2
+    type: mcq
+    prompt: "Minimising $(w-3)^2$ with learning rate $\\eta = 1.1$ starting at $w = 0$. What happens?"
+    choices: ["Converges to 3", "Converges slowly", "Diverges: each step overshoots further", "Stops at 0"]
+    answer: 2
+    explain: "Each step multiplies the distance to 3 by 1 − 2η = −1.2, so |distance| grows 20% per step."
+
+  - id: q3
+    type: mcq
+    prompt: "Your training loss becomes `nan` after a few steps. The most likely first thing to try?"
+    choices: ["Increase the learning rate", "Lower the learning rate", "Train for more epochs", "Remove the bias"]
+    answer: 1
+    explain: "Exploding losses are the classic sign of a learning rate that's too large."
+
+  - id: q4
+    type: short
+    prompt: "What is one full pass through the whole training set called?"
+    answer: ["epoch", "an epoch"]
+    explain: "An epoch; with mini-batches, an epoch is many steps."
+
+  - id: q5
+    type: mcq
+    prompt: "Why standardise features before gradient descent?"
+    choices: ["It's required by NumPy", "It makes the loss surface rounder, so one learning rate suits all directions",
+              "It removes outliers", "It makes the loss convex"]
+    answer: 1
+    explain: "Very differently scaled features create long narrow valleys where GD zig-zags or crawls."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Mini-batch gradients are noisy estimates of the full gradient", "For convex losses, a local minimum is the global minimum",
+              "Neural-network losses are convex", "Adam builds on gradient descent with running averages"]
+    answer: [0, 1, 3]
+    explain: "Neural-network losses are non-convex; GD still finds good (not provably best) solutions."

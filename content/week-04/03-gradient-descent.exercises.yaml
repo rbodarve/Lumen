@@ -1,0 +1,107 @@
+exercises:
+  - id: e1
+    title: "Gradient descent with a loss history"
+    minutes: 10
+    prompt: |
+      Write `gradient_descent(grad, loss, w0, lr, steps)` that runs gradient descent and returns a tuple
+      `(w, history)`: the final weights (a NumPy array) and a list of the loss **before each step** plus the
+      final loss (so `len(history) == steps + 1`).
+    starter: |
+      import numpy as np
+
+
+      def gradient_descent(grad, loss, w0, lr, steps):
+          w = np.array(w0, dtype=float)
+          return w, []
+    checks:
+      - name: "finds the minimum of (w - 3)^2"
+        code: |
+          import numpy as np
+          w, hist = student.gradient_descent(lambda w: 2 * (w - 3), lambda w: float(((w - 3) ** 2).sum()), [0.0], 0.1, 100)
+          assert np.allclose(w, [3.0], atol=1e-6), f"got {w!r}"
+      - name: "history has steps + 1 entries and starts at the initial loss"
+        code: |
+          w, hist = student.gradient_descent(lambda w: 2 * (w - 3), lambda w: float(((w - 3) ** 2).sum()), [0.0], 0.1, 10)
+          assert len(hist) == 11 and abs(hist[0] - 9.0) < 1e-12, f"len {len(hist)}, first {hist[:1]}"
+      - name: "loss decreases every step for a good learning rate"
+        code: |
+          w, hist = student.gradient_descent(lambda w: 2 * (w - 3), lambda w: float(((w - 3) ** 2).sum()), [0.0], 0.1, 20)
+          assert all(b < a for a, b in zip(hist, hist[1:])), "history should decrease"
+    hints:
+      - "Inside the loop: `history.append(loss(w))`, then `w = w - lr * grad(w)`. Append the final loss after the loop."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def gradient_descent(grad, loss, w0, lr, steps):
+          w = np.array(w0, dtype=float)
+          history = []
+          for _ in range(steps):
+              history.append(loss(w))
+              w = w - lr * grad(w)
+          history.append(loss(w))
+          return w, history
+      ```
+
+  - id: e2
+    title: "Fit a line by gradient descent"
+    minutes: 15
+    prompt: |
+      Write `fit_line(x, y, lr=0.01, steps=5000)` that fits $\hat{y} = wx + b$ by gradient descent on the MSE
+      and returns `(w, b)` as floats. Use the column-of-ones trick from the lesson. The checks compare with
+      the exact least-squares answer.
+    starter: |
+      import numpy as np
+
+
+      def fit_line(x, y, lr=0.01, steps=5000):
+          return 0.0, 0.0
+    checks:
+      - name: "recovers slope 2.5 and intercept -4 from noisy data"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          x = rng.uniform(0, 10, 100); y = 2.5 * x - 4 + rng.normal(0, 1, 100)
+          w, b = student.fit_line(x, y)
+          exact = np.linalg.lstsq(np.column_stack([x, np.ones_like(x)]), y, rcond=None)[0]
+          assert np.allclose([w, b], exact, atol=1e-3), f"got ({w:.4f}, {b:.4f}), exact {exact.round(4)}"
+      - name: "returns plain floats"
+        code: |
+          import numpy as np
+          w, b = student.fit_line(np.array([0.0, 1.0, 2.0]), np.array([1.0, 3.0, 5.0]))
+          assert isinstance(w, float) and isinstance(b, float), f"types {type(w).__name__}, {type(b).__name__}"
+          assert abs(w - 2) < 1e-3 and abs(b - 1) < 1e-3, f"got ({w}, {b})"
+    hints:
+      - "`X = np.column_stack([x, np.ones_like(x)])`, then `theta -= lr * 2 / len(y) * X.T @ (X @ theta - y)`."
+      - "Return `float(theta[0]), float(theta[1])`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def fit_line(x, y, lr=0.01, steps=5000):
+          X = np.column_stack([x, np.ones_like(x)])
+          theta = np.zeros(2)
+          for _ in range(steps):
+              theta -= lr * 2 / len(y) * X.T @ (X @ theta - y)
+          return float(theta[0]), float(theta[1])
+      ```
+
+  - id: e3
+    title: "Learning-rate experiment"
+    minutes: 15
+    prompt: |
+      Using your `gradient_descent` from exercise 1 on $f(w) = (w-3)^2$ from $w = 0$, run 30 steps with
+      learning rates 0.01, 0.1, 0.4, 0.9 and 1.05. Plot the loss histories on one Axes with a **log** y-axis
+      (`ax.set_yscale("log")`) and a legend.
+
+      Which rates converge? Which one converges fastest, and why is 0.5 special for this function?
+    hints:
+      - "Each step multiplies the distance to 3 by $1 - 2\\eta$."
+    solution: |
+      0.01 crawls (factor 0.98), 0.1 steadily falls (0.8), 0.4 is fast (0.2), 0.9 zig-zags but converges (-0.8),
+      and 1.05 diverges (-1.1). **η = 0.5 makes the factor exactly 0**: one step lands on the minimum,
+      because it's exactly the inverse of the curvature (the second derivative is 2). Newton's method
+      generalises this idea by dividing by the curvature, which works beautifully in low dimensions but
+      is too expensive for large models.
