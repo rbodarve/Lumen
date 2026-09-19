@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Dataset vs DataLoader"
+    back: "Dataset: length + example i. DataLoader: batches (and shuffles) a Dataset."
+  - id: c2
+    front: "model.train() / model.eval() vs torch.no_grad()"
+    back: "train/eval switch layer behaviour (dropout, batch norm); no_grad switches off gradient tracking. Evaluate with both."
+  - id: c3
+    front: "Epoch"
+    back: "One full pass over the training data; with mini-batches, many optimiser steps."
+  - id: c4
+    front: "Early stopping recipe"
+    back: "Track the best validation loss; deepcopy that state_dict; stop after `patience` epochs without improvement; reload the best."
+  - id: c5
+    front: "Averaging loss over batches correctly"
+    back: "Sum loss × batch size, divide by the number of examples (the last batch is usually smaller)."
+  - id: c6
+    front: "Making a PyTorch run repeatable"
+    back: "torch.manual_seed(...), plus seeded generators for splits (and NumPy/random seeds if used)."

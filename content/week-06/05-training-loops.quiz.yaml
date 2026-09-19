@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does `model.eval()` do?"
+    choices: ["Turns off gradient tracking", "Switches layers like dropout and batch norm to evaluation behaviour",
+              "Evaluates the model on the test set", "Freezes the weights"]
+    answer: 1
+    explain: "Gradient tracking is switched off separately, with torch.no_grad()."
+
+  - id: q2
+    type: mcq
+    prompt: "A training set has 1,438 examples and batch_size=64. How many optimiser steps are in one epoch?"
+    choices: ["22", "23", "64", "1438"]
+    answer: 1
+    explain: "22 full batches plus a final batch of 30: 23 steps."
+
+  - id: q3
+    type: mcq
+    prompt: "Why use copy.deepcopy(model.state_dict()) when saving the best weights in memory?"
+    choices: ["It compresses them", "state_dict() returns references to live tensors that keep changing during training",
+              "It moves them to the CPU", "It's required by load_state_dict"]
+    answer: 1
+    explain: "Without a copy, your 'best' snapshot silently becomes the latest weights."
+
+  - id: q4
+    type: short
+    prompt: "A fresh 10-class classifier should have a cross-entropy loss near what value? (2 decimal places)"
+    answer: ["2.30", "2.3", "log 10", "ln 10"]
+    explain: "log(10) ≈ 2.30, i.e. uniform guessing."
+
+  - id: q5
+    type: mcq
+    prompt: "Which DataLoader should use shuffle=True?"
+    choices: ["The validation loader", "The training loader", "Both", "Neither"]
+    answer: 1
+    explain: "Shuffling training batches each epoch helps SGD; the order doesn't matter for evaluation."
+    source: {id: yt-loeber-pytorch-tutorials, scope: "Video 9: Dataset and DataLoader"}
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["A custom Dataset needs __len__ and __getitem__", "Early stopping should end with the best weights, not the last",
+              "Evaluation should run inside torch.no_grad()", "One epoch is one optimiser step"]
+    answer: [0, 1, 2]
+    explain: "One epoch is one full pass over the training data: many steps with mini-batches."

@@ -1,0 +1,211 @@
+exercises:
+  - id: e1
+    title: "Make the loaders"
+    minutes: 10
+    prompt: |
+      Write `make_loaders(X, y, batch_size=64, val_fraction=0.2, seed=0)` taking tensors. Split with
+      `random_split` using `torch.Generator().manual_seed(seed)`, and return `(train_loader, val_loader)`:
+      the training loader shuffles, and the validation loader doesn't.
+    starter: |
+      import torch
+      from torch.utils.data import DataLoader, TensorDataset, random_split
+
+
+      def make_loaders(X, y, batch_size=64, val_fraction=0.2, seed=0):
+          ds = TensorDataset(X, y)
+          return DataLoader(ds, batch_size=batch_size), DataLoader(ds, batch_size=batch_size)
+    checks:
+      - name: "sizes add up and sets don't overlap"
+        code: |
+          import torch
+          X = torch.arange(100, dtype=torch.float32).reshape(-1, 1); y = torch.zeros(100, dtype=torch.long)
+          tr, va = student.make_loaders(X, y, batch_size=16, val_fraction=0.25)
+          a = torch.cat([xb for xb, _ in tr]).ravel().tolist(); b = torch.cat([xb for xb, _ in va]).ravel().tolist()
+          assert (len(a), len(b)) == (75, 25), f"sizes {len(a)}, {len(b)}"
+          assert not set(a) & set(b), "train and validation overlap"
+      - name: "training loader shuffles, validation loader doesn't"
+        code: |
+          import torch
+          X = torch.arange(200, dtype=torch.float32).reshape(-1, 1); y = torch.zeros(200, dtype=torch.long)
+          tr, va = student.make_loaders(X, y, batch_size=200, val_fraction=0.5)
+          e1 = next(iter(tr))[0].ravel().tolist(); e2 = next(iter(tr))[0].ravel().tolist()
+          assert e1 != e2, "training batches should be reshuffled each epoch"
+          v1 = next(iter(va))[0].ravel().tolist(); v2 = next(iter(va))[0].ravel().tolist()
+          assert v1 == v2, "validation order should be fixed"
+      - name: "same seed, same split"
+        code: |
+          import torch
+          X = torch.arange(50, dtype=torch.float32).reshape(-1, 1); y = torch.zeros(50, dtype=torch.long)
+          get = lambda: sorted(torch.cat([xb for xb, _ in student.make_loaders(X, y, seed=3)[1]]).ravel().tolist())
+          assert get() == get()
+    hints:
+      - "`random_split(ds, [1 - val_fraction, val_fraction], generator=torch.Generator().manual_seed(seed))`"
+    solution: |
+      ```python
+      import torch
+      from torch.utils.data import DataLoader, TensorDataset, random_split
+
+
+      def make_loaders(X, y, batch_size=64, val_fraction=0.2, seed=0):
+          ds = TensorDataset(X, y)
+          train_ds, val_ds = random_split(ds, [1 - val_fraction, val_fraction],
+                                          generator=torch.Generator().manual_seed(seed))
+          return (DataLoader(train_ds, batch_size=batch_size, shuffle=True),
+                  DataLoader(val_ds, batch_size=batch_size))
+      ```
+
+  - id: e2
+    title: "An evaluate function"
+    minutes: 10
+    prompt: |
+      Write `evaluate(model, loader, loss_fn)` returning `(mean_loss, accuracy)` over the whole loader,
+      weighting each batch's loss by its size. Put the model in eval mode and don't track gradients.
+    starter: |
+      import torch
+
+
+      def evaluate(model, loader, loss_fn):
+          for xb, yb in loader:
+              logits = model(xb)
+              return loss_fn(logits, yb).item(), 0.0
+    checks:
+      - name: "matches a whole-dataset computation, with an uneven last batch"
+        code: |
+          import torch
+          from torch import nn
+          from torch.utils.data import DataLoader, TensorDataset
+          torch.manual_seed(0)
+          X = torch.randn(103, 5); y = torch.randint(0, 3, (103,))
+          model = nn.Linear(5, 3); lf = nn.CrossEntropyLoss()
+          loss, acc = student.evaluate(model, DataLoader(TensorDataset(X, y), batch_size=20), lf)
+          with torch.no_grad():
+              want_loss = lf(model(X), y).item(); want_acc = (model(X).argmax(1) == y).float().mean().item()
+          assert abs(loss - want_loss) < 1e-5 and abs(acc - want_acc) < 1e-6, f"got ({loss}, {acc}), want ({want_loss}, {want_acc})"
+      - name: "switches to eval mode"
+        code: |
+          import torch
+          from torch import nn
+          from torch.utils.data import DataLoader, TensorDataset
+          model = nn.Sequential(nn.Linear(4, 4), nn.Dropout(0.5), nn.Linear(4, 2)); model.train()
+          student.evaluate(model, DataLoader(TensorDataset(torch.randn(8, 4), torch.zeros(8, dtype=torch.long)), batch_size=4), nn.CrossEntropyLoss())
+          assert not model.training, "call model.eval() inside evaluate"
+    hints:
+      - "Accumulate `loss.item() * len(yb)`, the correct count, and n; divide at the end."
+    solution: |
+      ```python
+      import torch
+
+
+      def evaluate(model, loader, loss_fn):
+          model.eval()
+          total, correct, n = 0.0, 0, 0
+          with torch.no_grad():
+              for xb, yb in loader:
+                  logits = model(xb)
+                  total += loss_fn(logits, yb).item() * len(yb)
+                  correct += (logits.argmax(dim=1) == yb).sum().item()
+                  n += len(yb)
+          return total / n, correct / n
+      ```
+
+  - id: e3
+    title: "Fit with early stopping"
+    minutes: 25
+    prompt: |
+      Write `fit(model, train_loader, val_loader, epochs=50, lr=1e-3, patience=5)` using AdamW and
+      CrossEntropyLoss. After each epoch, record the training loss (mean over the epoch's batches) and the
+      validation loss. Stop early after `patience` epochs without a new best validation loss, and **reload the
+      best weights** before returning `history`, a dict with lists `"train_loss"` and `"val_loss"`.
+      (Include your `evaluate` from exercise 2 in this file.)
+    starter: |
+      import copy
+      import torch
+      from torch import nn
+
+
+      def fit(model, train_loader, val_loader, epochs=50, lr=1e-3, patience=5):
+          return {"train_loss": [], "val_loss": []}
+    checks:
+      - name: "learns digits and restores the best weights"
+        code: |
+          import torch
+          from torch import nn
+          from torch.utils.data import DataLoader, TensorDataset, random_split
+          from sklearn.datasets import load_digits
+          X, y = load_digits(return_X_y=True)
+          ds = TensorDataset(torch.tensor(X / 16.0, dtype=torch.float32), torch.tensor(y))
+          tr, va = random_split(ds, [0.8, 0.2], generator=torch.Generator().manual_seed(0))
+          torch.manual_seed(0)
+          model = nn.Sequential(nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, 10))
+          vl = DataLoader(va, batch_size=256)
+          h = student.fit(model, DataLoader(tr, batch_size=64, shuffle=True), vl, epochs=25, lr=3e-3)
+          assert len(h["train_loss"]) == len(h["val_loss"]) >= 1
+          model.eval(); lf = nn.CrossEntropyLoss(); tot = 0.0; n = 0; correct = 0
+          with torch.no_grad():
+              for xb, yb in vl:
+                  out = model(xb); tot += lf(out, yb).item() * len(yb); n += len(yb); correct += (out.argmax(1) == yb).sum().item()
+          assert abs(tot / n - min(h["val_loss"])) < 1e-5, f"final model's val loss {tot / n:.5f} isn't the best {min(h['val_loss']):.5f}: reload the best weights"
+          assert correct / n > 0.9, f"val accuracy {correct / n:.3f}"
+      - name: "stops early when validation stops improving"
+        code: |
+          import torch
+          from torch import nn
+          from torch.utils.data import DataLoader, TensorDataset
+          torch.manual_seed(1)
+          Xt = torch.randn(40, 20); yt = torch.randint(0, 2, (40,))          # random labels: memorisable, not learnable
+          Xv = torch.randn(200, 20); yv = torch.randint(0, 2, (200,))
+          model = nn.Sequential(nn.Linear(20, 256), nn.ReLU(), nn.Linear(256, 2))
+          h = student.fit(model, DataLoader(TensorDataset(Xt, yt), batch_size=40), DataLoader(TensorDataset(Xv, yv), batch_size=200),
+                          epochs=200, lr=1e-2, patience=5)
+          assert len(h["val_loss"]) < 200, "never stopped early"
+          best = h["val_loss"].index(min(h["val_loss"]))
+          assert len(h["val_loss"]) == best + 1 + 5, f"stopped after {len(h['val_loss'])} epochs; best was epoch {best}"
+    hints:
+      - "Keep `best_loss`, `best_state = copy.deepcopy(model.state_dict())` and a `bad_epochs` counter."
+      - "Break when `bad_epochs >= patience`; after the loop, `model.load_state_dict(best_state)`."
+    solution: |
+      ```python
+      import copy
+      import torch
+      from torch import nn
+
+
+      def evaluate(model, loader, loss_fn):
+          model.eval()
+          total, n = 0.0, 0
+          with torch.no_grad():
+              for xb, yb in loader:
+                  total += loss_fn(model(xb), yb).item() * len(yb)
+                  n += len(yb)
+          return total / n
+
+
+      def fit(model, train_loader, val_loader, epochs=50, lr=1e-3, patience=5):
+          opt = torch.optim.AdamW(model.parameters(), lr=lr)
+          loss_fn = nn.CrossEntropyLoss()
+          history = {"train_loss": [], "val_loss": []}
+          best_loss, best_state, bad = float("inf"), copy.deepcopy(model.state_dict()), 0
+          for _ in range(epochs):
+              model.train()
+              losses = []
+              for xb, yb in train_loader:
+                  opt.zero_grad()
+                  loss = loss_fn(model(xb), yb)
+                  loss.backward()
+                  opt.step()
+                  losses.append(loss.item())
+              val_loss = evaluate(model, val_loader, loss_fn)
+              history["train_loss"].append(sum(losses) / len(losses))
+              history["val_loss"].append(val_loss)
+              if val_loss < best_loss:
+                  best_loss, best_state, bad = val_loss, copy.deepcopy(model.state_dict()), 0
+              else:
+                  bad += 1
+                  if bad >= patience:
+                      break
+          model.load_state_dict(best_state)
+          return history
+      ```
+
+      In the random-label case, training loss falls towards zero while validation loss rises almost
+      immediately: pure memorisation, the overfitting picture from week 5.
