@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Cross-entropy loss for one example"
+    back: "$L = -\\log p_y$, the negative log-probability of the true class."
+  - id: c2
+    front: "Gradient of softmax + cross-entropy w.r.t. logits"
+    back: "$\\mathbf{p} - \\mathbf{e}_y$ (averaged over the batch: divide by n)."
+  - id: c3
+    front: "Backward pass of Y = XW + b"
+    back: "$dW = X^T dY$, $d\\mathbf{b}$ = column sums of $dY$, $dX = dY\\,W^T$."
+  - id: c4
+    front: "Backward through ReLU"
+    back: "$dZ = dH \\odot [Z > 0]$: pass the gradient only where the input was positive."
+  - id: c5
+    front: "Why initialise weights randomly?"
+    back: "To break symmetry: identical neurons get identical gradients and never differentiate."
+  - id: c6
+    front: "Cross-entropy of uniform guessing over C classes"
+    back: "log C (≈ 2.30 for 10 classes). A sanity check for the initial loss."

@@ -1,0 +1,199 @@
+exercises:
+  - id: e1
+    title: "Softmax cross-entropy and its gradient"
+    minutes: 15
+    prompt: |
+      Write `softmax_cross_entropy(logits, y)` for a batch: `logits` has shape `(n, C)` and `y` holds `n`
+      integer class labels. Return `(loss, dlogits)`: the mean cross-entropy and its gradient with respect to
+      the logits (shape `(n, C)`, including the division by `n`). Make it numerically stable.
+    starter: |
+      import numpy as np
+
+
+      def softmax_cross_entropy(logits, y):
+          return 0.0, np.zeros_like(logits)
+    checks:
+      - name: "the lesson's example"
+        code: |
+          import numpy as np
+          loss, d = student.softmax_cross_entropy(np.array([[2.0, 1.0, 0.0]]), np.array([0]))
+          assert abs(loss - 0.40760596) < 1e-6, f"loss {loss!r}"
+          assert np.allclose(d, [[-0.33475904, 0.24472847, 0.09003057]]), f"grad {d!r}"
+      - name: "gradient matches a numerical gradient on a batch"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          Z = rng.normal(size=(4, 5)); y = np.array([0, 3, 1, 4])
+          loss, d = student.softmax_cross_entropy(Z, y)
+          num = np.zeros_like(Z); h = 1e-6
+          for i in range(4):
+              for j in range(5):
+                  Zp, Zm = Z.copy(), Z.copy(); Zp[i, j] += h; Zm[i, j] -= h
+                  num[i, j] = (student.softmax_cross_entropy(Zp, y)[0] - student.softmax_cross_entropy(Zm, y)[0]) / (2 * h)
+          assert np.allclose(d, num, atol=1e-7), "analytic and numerical gradients differ"
+      - name: "stable for huge logits"
+        code: |
+          import numpy as np
+          loss, d = student.softmax_cross_entropy(np.array([[1000.0, 0.0]]), np.array([1]))
+          assert np.isfinite(loss) and abs(loss - 1000.0) < 1e-6, f"loss {loss!r}"
+    hints:
+      - "Subtract each row's max; then `log p = z - log(sum(exp(z)))` avoids taking the log of a tiny number."
+      - "Gradient: `P.copy()`, subtract 1 at `[np.arange(n), y]`, divide by `n`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def softmax_cross_entropy(logits, y):
+          n = len(y)
+          z = logits - logits.max(axis=1, keepdims=True)
+          log_p = z - np.log(np.exp(z).sum(axis=1, keepdims=True))
+          loss = -log_p[np.arange(n), y].mean()
+          d = np.exp(log_p)
+          d[np.arange(n), y] -= 1
+          return loss, d / n
+      ```
+
+  - id: e2
+    title: "Backward pass of a two-layer MLP"
+    minutes: 20
+    prompt: |
+      Write `forward_backward(X, y, W1, b1, W2, b2)` for the lesson's network (linear → ReLU → linear →
+      softmax cross-entropy). Return `(loss, grads)` with `grads` a dict holding keys `"W1"`, `"b1"`, `"W2"`, `"b2"`.
+      The starter already does the forward pass; add the backward pass. Try deriving each line from the
+      table before looking at the lesson's code.
+    starter: |
+      import numpy as np
+
+
+      def forward_backward(X, y, W1, b1, W2, b2):
+          n = len(y)
+          Z1 = X @ W1 + b1
+          H = np.maximum(0, Z1)
+          Z2 = H @ W2 + b2
+          Z2 = Z2 - Z2.max(axis=1, keepdims=True)
+          P = np.exp(Z2)
+          P /= P.sum(axis=1, keepdims=True)
+          loss = -np.log(P[np.arange(n), y]).mean()
+          # TODO: the backward pass. These zero gradients are placeholders.
+          return loss, {"W1": np.zeros_like(W1), "b1": np.zeros_like(b1),
+                        "W2": np.zeros_like(W2), "b2": np.zeros_like(b2)}
+    checks:
+      - name: "gradient shapes match the parameters"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          P = dict(W1=rng.normal(size=(3, 6)), b1=rng.normal(size=6), W2=rng.normal(size=(6, 4)), b2=rng.normal(size=4))
+          loss, g = student.forward_backward(rng.normal(size=(5, 3)), np.array([0, 1, 2, 3, 0]), **P)
+          assert all(g[k].shape == P[k].shape for k in P), {k: g[k].shape for k in g}
+      - name: "every gradient passes a numerical gradient check"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(2)
+          X = rng.normal(size=(6, 3)); y = np.array([0, 1, 2, 1, 0, 2])
+          P = dict(W1=rng.normal(size=(3, 5)), b1=rng.normal(size=5) * 0.1, W2=rng.normal(size=(5, 3)), b2=rng.normal(size=3) * 0.1)
+          loss, g = student.forward_backward(X, y, **P)
+          h = 1e-6
+          for k in P:
+              num = np.zeros_like(P[k])
+              for idx in np.ndindex(P[k].shape):
+                  Pp = {j: v.copy() for j, v in P.items()}; Pm = {j: v.copy() for j, v in P.items()}
+                  Pp[k][idx] += h; Pm[k][idx] -= h
+                  num[idx] = (student.forward_backward(X, y, **Pp)[0] - student.forward_backward(X, y, **Pm)[0]) / (2 * h)
+              assert np.allclose(g[k], num, atol=1e-6), f"gradient for {k} is wrong"
+    hints:
+      - "Keep Z1 from the forward pass: the ReLU backward step needs `Z1 > 0`."
+      - "Start the backward pass from the softmax gradient: `P - one_hot`, divided by n."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def forward_backward(X, y, W1, b1, W2, b2):
+          n = len(y)
+          Z1 = X @ W1 + b1
+          H = np.maximum(0, Z1)
+          Z2 = H @ W2 + b2
+          Z2 = Z2 - Z2.max(axis=1, keepdims=True)
+          P = np.exp(Z2)
+          P /= P.sum(axis=1, keepdims=True)
+          loss = -np.log(P[np.arange(n), y]).mean()
+
+          dZ2 = P.copy()
+          dZ2[np.arange(n), y] -= 1
+          dZ2 /= n
+          dW2, db2 = H.T @ dZ2, dZ2.sum(axis=0)
+          dH = dZ2 @ W2.T
+          dZ1 = dH * (Z1 > 0)
+          dW1, db1 = X.T @ dZ1, dZ1.sum(axis=0)
+          return loss, {"W1": dW1, "b1": db1, "W2": dW2, "b2": db2}
+      ```
+
+  - id: e3
+    title: "Train XOR with gradient descent"
+    minutes: 15
+    prompt: |
+      Write `train_xor(seed=0, steps=2000, lr=0.5)` that initialises a 2 → 8 → 2 network as in the lesson
+      (`rng = np.random.default_rng(seed)`, W1 ~ N(0, 1), W2 ~ N(0, 0.5), zero biases), trains it on the four
+      XOR examples with your backward pass (copy your `forward_backward` into this file), and returns
+      `(params, losses)`, where `losses` is the list of losses at every step.
+
+      Afterwards, try all-zero initialisation and watch the loss stay at log 2.
+    starter: |
+      import numpy as np
+
+
+      def train_xor(seed=0, steps=2000, lr=0.5):
+          return {}, []
+    checks:
+      - name: "learns XOR"
+        code: |
+          import numpy as np
+          params, losses = student.train_xor()
+          X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+          H = np.maximum(0, X @ params["W1"] + params["b1"])
+          pred = (H @ params["W2"] + params["b2"]).argmax(axis=1)
+          assert list(pred) == [0, 1, 1, 0], f"predictions {pred}"
+      - name: "loss falls from about log 2 to below 0.01"
+        code: |
+          params, losses = student.train_xor(seed=3)
+          assert len(losses) == 2000, f"{len(losses)} losses recorded"
+          assert losses[-1] < 0.01 and losses[-1] < losses[0], f"first {losses[0]:.3f}, last {losses[-1]:.5f}"
+    hints:
+      - "Paste your `forward_backward` above `train_xor`, then loop: `loss, g = forward_backward(X, y, **params)` and `params[k] -= lr * g[k]`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def forward_backward(X, y, W1, b1, W2, b2):
+          n = len(y)
+          Z1 = X @ W1 + b1
+          H = np.maximum(0, Z1)
+          Z2 = H @ W2 + b2
+          Z2 = Z2 - Z2.max(axis=1, keepdims=True)
+          P = np.exp(Z2)
+          P /= P.sum(axis=1, keepdims=True)
+          loss = -np.log(P[np.arange(n), y]).mean()
+          dZ2 = P.copy()
+          dZ2[np.arange(n), y] -= 1
+          dZ2 /= n
+          dH = dZ2 @ W2.T
+          dZ1 = dH * (Z1 > 0)
+          return loss, {"W1": X.T @ dZ1, "b1": dZ1.sum(axis=0), "W2": H.T @ dZ2, "b2": dZ2.sum(axis=0)}
+
+
+      def train_xor(seed=0, steps=2000, lr=0.5):
+          X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+          y = np.array([0, 1, 1, 0])
+          rng = np.random.default_rng(seed)
+          params = {"W1": rng.normal(0, 1, (2, 8)), "b1": np.zeros(8),
+                    "W2": rng.normal(0, 0.5, (8, 2)), "b2": np.zeros(2)}
+          losses = []
+          for _ in range(steps):
+              loss, g = forward_backward(X, y, **params)
+              losses.append(loss)
+              for k in params:
+                  params[k] -= lr * g[k]
+          return params, losses
+      ```

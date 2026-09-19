@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the gradient of softmax + cross-entropy with respect to the logits?"
+    choices: ["p", "p − e_y (probabilities minus one-hot of the true class)", "−log p_y", "e_y − p squared"]
+    answer: 1
+    explain: "∂L/∂z = p − e_y: raise the true class's score, lower the others."
+    source: {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation", page: 165}
+
+  - id: q2
+    type: mcq
+    prompt: "For a linear layer Y = XW + b, what is dW (the gradient of the loss with respect to W)?"
+    choices: ["dY Wᵀ", "Xᵀ dY", "X dY", "W dY"]
+    answer: 1
+    explain: "dW = Xᵀ dY has the shape of W, (d_in, d_out). dY Wᵀ is dX."
+
+  - id: q3
+    type: short
+    prompt: "A 10-class classifier guesses uniformly. Roughly what is its cross-entropy loss? (to 1 decimal place)"
+    answer: ["2.3", "2.30", "ln 10", "log 10"]
+    explain: "log(10) ≈ 2.303."
+
+  - id: q4
+    type: mcq
+    prompt: "All weights start at exactly zero. What happens to the hidden neurons during training?"
+    choices: ["They learn different features", "They stay identical forever: symmetry is never broken",
+              "Training is faster", "The loss becomes nan"]
+    answer: 1
+    explain: "Identical neurons get identical gradients, so they remain copies of each other."
+
+  - id: q5
+    type: mcq
+    prompt: "Roughly how does the cost of one backward pass compare with one forward pass?"
+    choices: ["Same", "About 2×", "About 10×", "Negligible"]
+    answer: 1
+    explain: "Two matrix products per layer (for dW and dX) vs one, so training costs about 3× inference."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["The forward pass must keep intermediate values for the backward pass", "A gradient always has the same shape as its parameter",
+              "ReLU's derivative is 1 where the input was positive and 0 elsewhere", "Gradient checking is done on the full-size model with all data"]
+    answer: [0, 1, 2]
+    explain: "Gradient checks use tiny networks and batches; numerical gradients are far too slow otherwise."
