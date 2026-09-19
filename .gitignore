@@ -1,0 +1,37 @@
+# ------------------------------------------------------------------
+# Lumen: NEVER commit copyrighted or personal-use material.
+# This repository must never be pushed to a public remote.
+# ------------------------------------------------------------------
+
+# Downloaded books, docs, notebooks, PDFs (licenses vary; some personal-use only)
+/library/
+
+# Private offline copies of copyrighted web pages (personal study only)
+/private-copies/
+
+# Derived from the above (full text, headings, transcripts)
+/sources/text/
+/sources/maps/
+/sources/transcripts/
+
+# Personal study data: progress, notes, flashcard schedule, backups
+/data/
+/backups/
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

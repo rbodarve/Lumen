@@ -1,0 +1,2622 @@
+# Lumen: cited resources (week 0, in progress)
+# Content only. No app code yet.
+#
+# role:
+#   video_companion  - watch online alongside the week's lesson (not offline)
+#   offline_reading  - file you download yourself into library/ for offline study
+#   app_building     - helps you build the app with Claude Code (not course content)
+#   further_reading  - optional deep dive after the main lesson (online; cited, never copied)
+#   exercise         - optional hands-on project or notebook (free, runs locally)
+#   colab_notebook   - offline copy of a notebook to upload and run in Google Colab when you choose
+#
+# DeepLearning.AI terms (checked 2026-09-19): private, non-commercial use only; no copying,
+# redistribution or derivative works; no obtaining material by means the site does not offer.
+# So: stream videos on their site, download only via their own download buttons,
+# never scrape or fetch transcripts from it. Lumen lessons are original explanations
+# that cite these by course/module/slide number.
+#
+# cost: "check". The membership page does not say clearly which courses are free.
+# Confirm on each course page before enrolling.
+
+resources:
+
+  # ---------- Offline reading: free PDFs from deeplearning.ai/resources ----------
+  # Download them yourself with the site's download buttons, then save into library/deeplearning-ai/
+
+  - id: dlai-slides-math
+    title: "Mathematics for Machine Learning & Data Science: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/math-for-ml-slides.pdf
+    weeks: [3, 4]
+    cost: free
+    downloaded: false
+
+  - id: dlai-slides-mls
+    title: "Machine Learning Specialization: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/ml-specialization-slides.pdf
+    weeks: [5]
+    cost: free
+    downloaded: false
+
+  - id: dlai-slides-dls
+    title: "Deep Learning Specialization: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/deep-learning-specialization-slides.pdf
+    weeks: [6]
+    cost: free
+    downloaded: false
+
+  - id: dlai-slides-nlp
+    title: "Natural Language Processing Specialization: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/nlp-specialization-slides.pdf
+    weeks: [7]
+    cost: free
+    downloaded: false
+
+  - id: dlai-mly
+    title: "Machine Learning Yearning"
+    author: Andrew Ng
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/machine-learning-yearning.pdf
+    weeks: [5, 11]
+    notes: "Practical advice on error analysis and structuring ML projects. Fits evaluation (week 11)."
+    cost: free
+    downloaded: false
+
+  - id: dlai-mlops
+    title: "MLOps: From Model-centric to Data-centric AI"
+    author: Andrew Ng
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/mlops-data-centric-ai.pdf
+    weeks: [12]
+    cost: free
+    downloaded: false
+
+  - id: dlai-nlp-guide
+    title: "A Complete Guide to Natural Language Processing"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: web article
+    url: https://www.deeplearning.ai/resources/natural-language-processing
+    local_file: library/deeplearning-ai/nlp-guide.pdf   # save with your browser's "Print to PDF"
+    weeks: [7]
+    cost: free
+    downloaded: false
+
+  # ---------- Video companions (online; watch on deeplearning.ai) ----------
+  # Large specializations: follow only the modules matching the week's lessons.
+
+  - id: dlai-ai-python-beginners
+    title: "AI Python for Beginners"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "11h30m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/ai-python-for-beginners
+    weeks: [1, 2]
+    cost: check
+
+  - id: dlai-math-for-ml
+    title: "Mathematics for Machine Learning and Data Science"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "94h29m (use selectively)"
+    level: beginner
+    url: https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science
+    weeks: [3, 4]
+    notes: "Too long to take in full at your pace. Use only the modules matching each lesson."
+    cost: check
+
+  - id: dlai-ml-specialization
+    title: "Machine Learning Specialization"
+    provider: DeepLearning.AI + Stanford Online
+    role: video_companion
+    length: "94h58m (use selectively)"
+    level: beginner
+    url: https://www.deeplearning.ai/specializations/machine-learning
+    weeks: [5]
+    cost: check
+
+  - id: dlai-dl-specialization
+    title: "Deep Learning Specialization"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "127h29m (use selectively, mainly Course 1)"
+    level: intermediate
+    url: https://www.deeplearning.ai/specializations/deep-learning
+    weeks: [6]
+    cost: check
+
+  - id: dlai-attention-transformers
+    title: "Attention in Transformers: Concepts and Code in PyTorch"
+    provider: DeepLearning.AI + StatQuest
+    role: video_companion
+    length: "1h16m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/attention-in-transformers-concepts-and-code-in-pytorch
+    weeks: [7]
+    cost: check
+
+  - id: dlai-genai-with-llms
+    title: "Generative AI with Large Language Models"
+    provider: DeepLearning.AI + AWS
+    role: video_companion
+    length: "13h18m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/generative-ai-with-llms
+    weeks: [8]
+    cost: check
+
+  - id: dlai-post-training
+    title: "Post-training of LLMs"
+    provider: DeepLearning.AI + University of Washington, NexusFlow
+    role: video_companion
+    length: "1h26m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/post-training-of-llms
+    weeks: [8]
+    cost: check
+
+  - id: dlai-pydantic-llm
+    title: "Pydantic for LLM Workflows"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "1h50m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/pydantic-for-llm-workflows
+    weeks: [9]
+    notes: "Structured outputs. Notebooks may need paid API access to run, so watch and read the code only."
+    cost: check
+
+  - id: dlai-rag
+    title: "Retrieval Augmented Generation (RAG)"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "26h3m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
+    weeks: [9, 10]
+    cost: check
+
+  - id: dlai-advanced-retrieval-chroma
+    title: "Advanced Retrieval for AI with Chroma"
+    provider: DeepLearning.AI + Chroma
+    role: video_companion
+    length: "1h2m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/advanced-retrieval-for-ai
+    weeks: [10]
+    cost: check
+
+  - id: dlai-agentic-ai
+    title: "Agentic AI"
+    provider: DeepLearning.AI (Andrew Ng)
+    role: video_companion
+    length: "9h55m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/agentic-ai
+    weeks: [10]
+    cost: check
+
+  - id: dlai-guardrails
+    title: "Safe and Reliable AI via Guardrails"
+    provider: DeepLearning.AI + GuardrailsAI
+    role: video_companion
+    length: "1h42m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails
+    weeks: [11]
+    cost: check
+
+  - id: dlai-vllm
+    title: "Fast & Efficient LLM Inference with vLLM"
+    provider: DeepLearning.AI + Red Hat
+    role: video_companion
+    length: "1h38m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/fast-and-efficient-llm-inference-with-vllm
+    weeks: [12]
+    cost: check
+
+  # ---------- For building the app (for you, not course content) ----------
+
+  - id: dlai-claude-code
+    title: "Claude Code: A Highly Agentic Coding Assistant"
+    provider: DeepLearning.AI + Anthropic
+    role: app_building
+    length: "2h"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant
+    notes: "Watch before Phase A. Helps you steer our build sessions and use fewer Pro limits."
+    cost: check
+
+  - id: dlai-spec-driven
+    title: "Spec-Driven Development with Coding Agents"
+    provider: DeepLearning.AI + JetBrains
+    role: app_building
+    length: "1h16m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents
+    notes: "Writing clear specs before coding. Fits the plan-first build approach."
+    cost: check
+
+  # ---------- Written sources, weeks 1-2 (downloaded 2026-09-19 from official sites) ----------
+
+  - id: python-tutorial-312
+    title: "The Python Tutorial (Python 3.12)"
+    author: Python Software Foundation
+    role: offline_reading
+    format: pdf
+    url: https://docs.python.org/3.12/tutorial/
+    license: "PSF License v2 (docs); code examples Zero-Clause BSD"
+    local_file: library/python-docs/python-3.12-tutorial.pdf
+    text: sources/text/python-3.12-tutorial.txt
+    map: sources/maps/python-3.12-tutorial.map.txt
+    pages: 162
+    weeks: [1, 2]
+    cost: free
+    downloaded: true
+
+  - id: think-python-3e
+    title: "Think Python, 3rd edition"
+    author: Allen B. Downey
+    role: offline_reading
+    format: html (offline copy of the author's site)
+    url: https://allendowney.github.io/ThinkPython/
+    license: "CC BY-NC-SA 4.0"
+    local_file: library/thinkpython/index.html
+    text: sources/text/thinkpython-3e.txt
+    map: sources/maps/thinkpython-3e.map.txt
+    chapters: 20
+    weeks: [1, 2]
+    notes: "Primary source for weeks 1-2. Beginner-friendly, from scratch."
+    cost: free
+    downloaded: true
+
+  - id: pro-git-2e
+    title: "Pro Git, 2nd edition"
+    author: Scott Chacon, Ben Straub
+    role: offline_reading
+    format: pdf
+    url: https://git-scm.com/book/en/v2
+    license: "CC BY-NC-SA 3.0"
+    local_file: library/progit/progit.pdf
+    text: sources/text/progit.txt
+    map: sources/maps/progit.map.txt
+    pages: 501
+    weeks: [2]
+    notes: "Git lessons only. Chapters 1-3 cover what week 2 needs."
+    cost: free
+    downloaded: true
+
+  # ---------- Lil'Log, Lilian Weng's blog (https://lilianweng.github.io/) ----------
+  # Copyright Lilian Weng, all rights reserved (no open license stated). Free to read online.
+  # Use: deep-dive "further reading" cited by post and section. Lessons never copy it.
+  # Posts are advanced and math-heavy, so they come after the week's main lesson.
+  # Offline: saved personal copies only, if approved (downloaded: false until then).
+
+  - id: lilog-dl-overview
+    title: "An Overview of Deep Learning for Curious People"
+    author: Lilian Weng
+    date: 2017-06-21
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2017-06-21-overview/
+    weeks: [6]
+    local_file: private-copies/lilianweng/2017-06-21-overview.pdf
+    downloaded: true
+
+  - id: lilog-overfit
+    title: "Are Deep Neural Networks Dramatically Overfitted?"
+    author: Lilian Weng
+    date: 2019-03-14
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2019-03-14-overfit/
+    weeks: [6]
+    local_file: private-copies/lilianweng/2019-03-14-overfit.pdf
+    downloaded: true
+
+  - id: lilog-word-embedding
+    title: "Learning Word Embedding"
+    author: Lilian Weng
+    date: 2017-10-15
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2017-10-15-word-embedding/
+    weeks: [7]
+    local_file: private-copies/lilianweng/2017-10-15-word-embedding.pdf
+    downloaded: true
+
+  - id: lilog-attention
+    title: "Attention? Attention!"
+    author: Lilian Weng
+    date: 2018-06-24
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2018-06-24-attention/
+    weeks: [7]
+    local_file: private-copies/lilianweng/2018-06-24-attention.pdf
+    downloaded: true
+
+  - id: lilog-generalized-lm
+    title: "Generalized Language Models"
+    author: Lilian Weng
+    date: 2019-01-31
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2019-01-31-lm/
+    weeks: [7]
+    local_file: private-copies/lilianweng/2019-01-31-lm.pdf
+    downloaded: true
+
+  - id: lilog-transformer-family-v2
+    title: "The Transformer Family Version 2.0"
+    author: Lilian Weng
+    date: 2023-01-27
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/
+    weeks: [7]
+    local_file: private-copies/lilianweng/2023-01-27-the-transformer-family-v2.pdf
+    downloaded: true
+
+  - id: lilog-scaling-laws
+    title: "Scaling Laws, Carefully"
+    author: Lilian Weng
+    date: 2026-06-24
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2026-06-24-scaling-laws/
+    weeks: [8]
+    local_file: private-copies/lilianweng/2026-06-24-scaling-laws.pdf
+    downloaded: true
+
+  - id: lilog-human-data
+    title: "Thinking about High-Quality Human Data"
+    author: Lilian Weng
+    date: 2024-02-05
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2024-02-05-human-data-quality/
+    weeks: [8]
+    local_file: private-copies/lilianweng/2024-02-05-human-data-quality.pdf
+    downloaded: true
+
+  - id: lilog-reward-hacking
+    title: "Reward Hacking in Reinforcement Learning"
+    author: Lilian Weng
+    date: 2024-11-28
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2024-11-28-reward-hacking/
+    weeks: [8]
+    local_file: private-copies/lilianweng/2024-11-28-reward-hacking.pdf
+    downloaded: true
+
+  - id: lilog-why-we-think
+    title: "Why We Think"
+    author: Lilian Weng
+    date: 2025-05-01
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2025-05-01-thinking/
+    weeks: [8]
+    notes: "Reasoning and test-time compute."
+    local_file: private-copies/lilianweng/2025-05-01-thinking.pdf
+    downloaded: true
+
+  - id: lilog-prompt-engineering
+    title: "Prompt Engineering"
+    author: Lilian Weng
+    date: 2023-03-15
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/
+    weeks: [9]
+    local_file: private-copies/lilianweng/2023-03-15-prompt-engineering.pdf
+    downloaded: true
+
+  - id: lilog-odqa
+    title: "How to Build an Open-Domain Question Answering System?"
+    author: Lilian Weng
+    date: 2020-10-29
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2020-10-29-odqa/
+    weeks: [9]
+    notes: "Retriever + reader systems, the groundwork for RAG."
+    local_file: private-copies/lilianweng/2020-10-29-odqa.pdf
+    downloaded: true
+
+  - id: lilog-agents
+    title: "LLM Powered Autonomous Agents"
+    author: Lilian Weng
+    date: 2023-06-23
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2023-06-23-agent/
+    weeks: [10]
+    local_file: private-copies/lilianweng/2023-06-23-agent.pdf
+    downloaded: true
+
+  - id: lilog-harness
+    title: "Harness Engineering for Self-Improvement"
+    author: Lilian Weng
+    date: 2026-07-04
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2026-07-04-harness/
+    weeks: [10]
+    notes: "Recent post; fit with week 10 to be confirmed when read."
+    local_file: private-copies/lilianweng/2026-07-04-harness.pdf
+    downloaded: true
+
+  - id: lilog-hallucination
+    title: "Extrinsic Hallucinations in LLMs"
+    author: Lilian Weng
+    date: 2024-07-07
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2024-07-07-hallucination/
+    weeks: [11]
+    local_file: private-copies/lilianweng/2024-07-07-hallucination.pdf
+    downloaded: true
+
+  - id: lilog-adversarial
+    title: "Adversarial Attacks on LLMs"
+    author: Lilian Weng
+    date: 2023-10-25
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/
+    weeks: [11]
+    local_file: private-copies/lilianweng/2023-10-25-adv-attack-llm.pdf
+    downloaded: true
+
+  - id: lilog-toxicity
+    title: "Reducing Toxicity in Language Models"
+    author: Lilian Weng
+    date: 2021-03-21
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2021-03-21-lm-toxicity/
+    weeks: [11]
+    local_file: private-copies/lilianweng/2021-03-21-lm-toxicity.pdf
+    downloaded: true
+
+  - id: lilog-inference-opt
+    title: "Large Transformer Model Inference Optimization"
+    author: Lilian Weng
+    date: 2023-01-10
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2023-01-10-inference-optimization/
+    weeks: [12]
+    local_file: private-copies/lilianweng/2023-01-10-inference-optimization.pdf
+    downloaded: true
+
+  - id: lilog-train-large
+    title: "How to Train Really Large Models on Many GPUs?"
+    author: Lilian Weng
+    date: 2021-09-24
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2021-09-25-train-large/
+    weeks: [12]
+    local_file: private-copies/lilianweng/2021-09-25-train-large.pdf
+    downloaded: true
+
+  # ---------- hamel.dev, Hamel Husain's blog (https://hamel.dev/) ----------
+  # No open license stated, so treat as all rights reserved. Free to read online.
+  # Practitioner writing on building LLM products, strongest on evaluation (week 11).
+  # Use: further reading cited by post and section, never copied.
+  # Posts assume apps that call paid AI APIs. Lumen teaches the ideas; exercises stay local and free.
+
+  - id: hamel-tokenizer-gotchas
+    title: "Tokenization Gotchas"
+    author: Hamel Husain
+    date: 2023-12-17
+    role: further_reading
+    url: https://hamel.dev/notes/llm/finetuning/tokenizer_gotchas.html
+    weeks: [7]
+    local_file: private-copies/hamel/hamel-tokenizer-gotchas.pdf
+    downloaded: true
+
+  - id: hamel-finetuning-valuable
+    title: "Is Fine-Tuning Still Valuable?"
+    author: Hamel Husain
+    date: 2024-03-27
+    role: further_reading
+    url: https://hamel.dev/blog/posts/fine_tuning_valuable.html
+    weeks: [8]
+    local_file: private-copies/hamel/hamel-finetuning-valuable.pdf
+    downloaded: true
+
+  - id: hamel-show-me-the-prompt
+    title: "Show Me The Prompt"
+    author: Hamel Husain
+    date: 2024-02-14
+    role: further_reading
+    url: https://hamel.dev/blog/posts/prompt/
+    weeks: [9]
+    notes: "Seeing the actual prompts that LLM frameworks send. Original title contains profanity."
+    local_file: private-copies/hamel/hamel-show-me-the-prompt.pdf
+    downloaded: true
+
+  - id: hamel-rag-not-dead
+    title: "Stop Saying RAG Is Dead"
+    author: Hamel Husain
+    date: 2025-07-11
+    role: further_reading
+    url: https://hamel.dev/notes/llm/rag/not_dead.html
+    weeks: [9, 10]
+    local_file: private-copies/hamel/hamel-rag-not-dead.pdf
+    downloaded: true
+
+  - id: hamel-your-product-needs-evals
+    title: "Your AI Product Needs Evals"
+    author: Hamel Husain
+    date: 2024-03-29
+    role: further_reading
+    url: https://hamel.dev/blog/posts/evals/
+    weeks: [11]
+    notes: "Start here for week 11."
+    local_file: private-copies/hamel/hamel-your-product-needs-evals.pdf
+    downloaded: true
+
+  - id: hamel-llm-judge
+    title: "Using LLM-as-a-Judge For Evaluation: A Complete Guide"
+    author: Hamel Husain
+    date: 2024-10-29
+    role: further_reading
+    url: https://hamel.dev/blog/posts/llm-judge/
+    weeks: [11]
+    local_file: private-copies/hamel/hamel-llm-judge.pdf
+    downloaded: true
+
+  - id: hamel-evals-faq
+    title: "AI Evals: Everything You Need to Know"
+    author: Hamel Husain
+    date: 2025-05-28
+    role: further_reading
+    url: https://hamel.dev/blog/posts/evals-faq/
+    weeks: [11]
+    local_file: private-copies/hamel/hamel-evals-faq.pdf
+    downloaded: true
+
+  - id: hamel-field-guide
+    title: "A Field Guide to Rapidly Improving AI Products"
+    author: Hamel Husain
+    date: 2025-03-24
+    role: further_reading
+    url: https://hamel.dev/blog/posts/field-guide/
+    weeks: [11]
+    local_file: private-copies/hamel/hamel-field-guide.pdf
+    downloaded: true
+
+  - id: hamel-eval-smell
+    title: "\"It's Hard to Eval\" Is a Product Smell"
+    author: Hamel Husain
+    date: 2026-06-29
+    role: further_reading
+    url: https://hamel.dev/blog/posts/eval-smell/
+    weeks: [11]
+    local_file: private-copies/hamel/hamel-eval-smell.pdf
+    downloaded: true
+
+  - id: hamel-eval-tools
+    title: "Selecting The Right AI Evals Tool"
+    author: Hamel Husain
+    date: 2025-10-01
+    role: further_reading
+    url: https://hamel.dev/blog/posts/eval-tools/
+    weeks: [11]
+    local_file: private-copies/hamel/hamel-eval-tools.pdf
+    downloaded: true
+
+  - id: hamel-inspect-ai
+    title: "Inspect AI, An OSS Python Library For LLM Evals"
+    author: Hamel Husain
+    date: 2025-06-23
+    role: further_reading
+    url: https://hamel.dev/notes/llm/evals/inspect.html
+    weeks: [11]
+    local_file: private-copies/hamel/hamel-inspect-ai.pdf
+    downloaded: true
+
+  - id: hamel-adversarial-validation
+    title: "Debugging AI With Adversarial Validation"
+    author: Hamel Husain
+    date: 2024-04-12
+    role: further_reading
+    url: https://hamel.dev/blog/posts/drift/
+    weeks: [11]
+    notes: "Detecting data drift. Also fits week 5 (ML basics)."
+    local_file: private-copies/hamel/hamel-adversarial-validation.pdf
+    downloaded: true
+
+  - id: hamel-llm-latency
+    title: "Optimizing LLM latency"
+    author: Hamel Husain
+    date: 2023-10-15
+    role: further_reading
+    url: https://hamel.dev/notes/llm/inference/inference.html
+    weeks: [12]
+    local_file: private-copies/hamel/hamel-llm-latency.pdf
+    downloaded: true
+
+  - id: hamel-vllm-large-models
+    title: "vLLM & Large Models"
+    author: Hamel Husain
+    date: 2023-10-28
+    role: further_reading
+    url: https://hamel.dev/notes/llm/inference/big_inference.html
+    weeks: [12]
+    local_file: private-copies/hamel/hamel-vllm-large-models.pdf
+    downloaded: true
+
+  - id: hamel-ai-product-engineering
+    title: "AI Product Engineering Notes"
+    author: Hamel Husain
+    date: 2026-08-12
+    role: further_reading
+    url: https://hamel.dev/notes/llm/ai-product-engineering/
+    weeks: [12]
+    notes: "Recent notes; fit with week 12 to be confirmed when read."
+    local_file: private-copies/hamel/hamel-ai-product-engineering.pdf
+    downloaded: true
+
+  # ---------- Mastering LLMs, free open course (https://parlance-labs.com/education/) ----------
+  # 25+ practitioners, originally a paid course, now free. No license stated, so treat as copyrighted.
+  # Videos on YouTube (watch online). Talk pages include transcript, chapters and often slides/notes,
+  # saved as private offline PDFs. Lessons cite by talk and timestamp and never copy.
+  # Skipped: hands-on with paid tools/GPUs (Axolotl, FSDP, OOMs, AutoTrain, OpenAI/Mistral fine-tuning) and vendor demos (Modal, Gradio).
+
+  - id: mllm-when-why-finetune
+    title: "When and Why to Fine Tune an LLM"
+    speaker: Hamel Husain, Dan Becker
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning_course/workshop_1.html
+    video: https://www.youtube.com/watch?v=cPn0nHFsvFg
+    weeks: [8]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-when-why-finetune.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-finetuning-dead
+    title: "Why Fine Tuning is Dead"
+    speaker: Emmanuel Ameisen
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning/emmanuel.html
+    video: https://www.youtube.com/watch?v=h1c_jmk97Ss
+    weeks: [8]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-finetuning-dead.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-finetune-in-prod
+    title: "Fine-tuning when you've already deployed LLMs in prod"
+    speaker: Kyle  # surname not confirmed on page
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning/kyle.html
+    video: https://www.youtube.com/watch?v=4EPZZkVrXC4
+    weeks: [8]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-finetune-in-prod.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-data-curation
+    title: "Creating, curating, and cleaning data for LLMs"
+    speaker: Daniel van Strien
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning/daniel.html
+    video: https://www.youtube.com/watch?v=HEGaei7k0zE
+    weeks: [8]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-data-curation.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-napkin-math-1
+    title: "Napkin Math For Fine Tuning"
+    speaker: Johno Whitaker
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning/napkin_math.html
+    video: https://www.youtube.com/watch?v=-2ebSQROew4
+    weeks: [8]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-napkin-math-1.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-napkin-math-2
+    title: "Napkin Math For Fine Tuning Part 2"
+    speaker: Johno Whitaker
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning/napkin_math_2.html
+    video: https://www.youtube.com/watch?v=u2fJ6K8FjS8
+    weeks: [8]
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/mllm-napkin-math-2.txt
+    local_file: private-copies/mastering-llms/mllm-napkin-math-2.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-prompt-engineering
+    title: "Prompt Engineering"
+    speaker: John Berryman
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/prompt_eng/berryman.html
+    weeks: [9]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-prompt-engineering.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-rag-basics
+    title: "Back to Basics for RAG"
+    speaker: Jo  # surname not confirmed on page
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/rag/jo.html
+    video: https://www.youtube.com/watch?v=GDM4cUsvaWg
+    weeks: [9]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-rag-basics.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-rag-beyond-basics
+    title: "Beyond the Basics of RAG"
+    speaker: Ben Clavie
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/rag/ben.html
+    video: https://www.youtube.com/watch?v=0nA5QG3087g
+    weeks: [9]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-rag-beyond-basics.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-rag-systematic
+    title: "Systematically improving RAG applications"
+    speaker: Jason Liu
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/rag/jason.html
+    video: https://www.youtube.com/watch?v=RrDBV6odPKo
+    weeks: [10]
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/mllm-rag-systematic.txt
+    local_file: private-copies/mastering-llms/mllm-rag-systematic.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-function-calling
+    title: "Fine Tuning LLMs for Function Calling"
+    speaker: Pawel Garbacki
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning/pawel.html
+    video: https://www.youtube.com/watch?v=SEZ7j31u67A
+    weeks: [10]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-function-calling.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-inspect-evals
+    title: "Inspect, An OSS framework for LLM evals"
+    speaker: JJ Allaire
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/evals/allaire.html
+    video: https://www.youtube.com/watch?v=kNaZU9bz-UM
+    weeks: [11]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-inspect-evals.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-eval-deep-dive
+    title: "A Deep Dive on LLM Evaluation"
+    speaker: Hailey Schoelkopf
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/evals/schoelkopf.html
+    video: https://www.youtube.com/watch?v=IsZVCnViwhk
+    weeks: [11]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-eval-deep-dive.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-eval-text2sql
+    title: "LLM Eval For Text2SQL"
+    speaker: Ankur Goyal
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/evals/ankur.html
+    video: https://www.youtube.com/watch?v=UGmenkjGXqM
+    weeks: [11]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-eval-text2sql.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-instrument-evaluate
+    title: "Instrumenting & Evaluating LLMs"
+    speaker: Hamel Husain, Dan Becker
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning_course/workshop_3.html
+    video: https://www.youtube.com/watch?v=SnbGD677_u0
+    weeks: [11]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-instrument-evaluate.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-deploying-finetuned
+    title: "Deploying Fine-Tuned Models"
+    speaker: Hamel Husain, Dan Becker
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning_course/workshop_4.html
+    video: https://www.youtube.com/watch?v=GzEcyBykkdo
+    weeks: [12]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-deploying-finetuned.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-llms-command-line
+    title: "LLMs on the command line"
+    speaker: Simon Willison
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/applications/simon_llm_cli/index.html
+    video: https://www.youtube.com/watch?v=QUXQNi6jQ30
+    weeks: [12]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-llms-command-line.pdf
+    cost: free
+    downloaded: true
+
+  # ---------- eugeneyan.com, Eugene Yan's blog (https://eugeneyan.com/writing/) ----------
+  # (c) Eugene Yan 2015-2026, no open license, so all rights reserved. Free to read online.
+  # Practitioner writing on applied ML, LLM systems and evals. Clear and beginner-friendly.
+  # Use: further reading cited by post and section, never copied.
+  # Skipped: career/leadership/life posts, recommender-system deep dives, OMSCS reviews, tool setup notes.
+
+  - id: eyan-setting-up-python-project-for-automation
+    title: "How to Set Up a Python Project For Automation and Collaboration"
+    author: Eugene Yan
+    date: 2020-06-21
+    role: further_reading
+    url: https://eugeneyan.com/writing/setting-up-python-project-for-automation-and-collaboration/
+    weeks: [2]
+    notes: "Project setup, testing and tooling habits."
+    local_file: private-copies/eugeneyan/eyan-setting-up-python-project-for-automation.pdf
+    downloaded: true
+
+  - id: eyan-first-rule-of-ml
+    title: "The First Rule of Machine Learning: Start without Machine Learning"
+    author: Eugene Yan
+    date: 2021-09-19
+    role: further_reading
+    url: https://eugeneyan.com/writing/first-rule-of-ml/
+    weeks: [5]
+    local_file: private-copies/eugeneyan/eyan-first-rule-of-ml.pdf
+    downloaded: true
+
+  - id: eyan-testing-ml
+    title: "How to Test Machine Learning Code and Systems"
+    author: Eugene Yan
+    date: 2020-09-06
+    role: further_reading
+    url: https://eugeneyan.com/writing/testing-ml/
+    weeks: [5]
+    local_file: private-copies/eugeneyan/eyan-testing-ml.pdf
+    downloaded: true
+
+  - id: eyan-unit-testing-ml
+    title: "Don't Mock Machine Learning Models In Unit Tests"
+    author: Eugene Yan
+    date: 2024-02-25
+    role: further_reading
+    url: https://eugeneyan.com/writing/unit-testing-ml/
+    weeks: [5]
+    local_file: private-copies/eugeneyan/eyan-unit-testing-ml.pdf
+    downloaded: true
+
+  - id: eyan-design-patterns
+    title: "Design Patterns in Machine Learning Code and Systems"
+    author: Eugene Yan
+    date: 2022-06-12
+    role: further_reading
+    url: https://eugeneyan.com/writing/design-patterns/
+    weeks: [5, 12]
+    local_file: private-copies/eugeneyan/eyan-design-patterns.pdf
+    downloaded: true
+
+  - id: eyan-attention
+    title: "Some Intuition on Attention and the Transformer"
+    author: Eugene Yan
+    date: 2023-05-21
+    role: further_reading
+    url: https://eugeneyan.com/writing/attention/
+    weeks: [7]
+    notes: "Beginner-friendly intuition. Read before the Lil'Log attention posts."
+    local_file: private-copies/eugeneyan/eyan-attention.pdf
+    downloaded: true
+
+  - id: eyan-llm-reading-list
+    title: "Language Modeling Reading List (to Start Your Paper Club)"
+    author: Eugene Yan
+    date: 2024-01-07
+    role: further_reading
+    url: https://eugeneyan.com/writing/llm-reading-list/
+    weeks: [8]
+    notes: "Pointers to the key papers."
+    local_file: private-copies/eugeneyan/eyan-llm-reading-list.pdf
+    downloaded: true
+
+  - id: eyan-synthetic
+    title: "How to Generate and Use Synthetic Data for Finetuning"
+    author: Eugene Yan
+    date: 2024-02-11
+    role: further_reading
+    url: https://eugeneyan.com/writing/synthetic/
+    weeks: [8]
+    local_file: private-copies/eugeneyan/eyan-synthetic.pdf
+    downloaded: true
+
+  - id: eyan-prompting
+    title: "Prompting Fundamentals and How to Apply them Effectively"
+    author: Eugene Yan
+    date: 2024-05-26
+    role: further_reading
+    url: https://eugeneyan.com/writing/prompting/
+    weeks: [9]
+    local_file: private-copies/eugeneyan/eyan-prompting.pdf
+    downloaded: true
+
+  - id: eyan-search-query-matching
+    title: "Search: Query Matching via Lexical, Graph, and Embedding Methods"
+    author: Eugene Yan
+    date: 2021-04-25
+    role: further_reading
+    url: https://eugeneyan.com/writing/search-query-matching/
+    weeks: [9]
+    notes: "Retrieval methods behind RAG."
+    local_file: private-copies/eugeneyan/eyan-search-query-matching.pdf
+    downloaded: true
+
+  - id: eyan-llm-patterns
+    title: "Patterns for Building LLM-based Systems & Products"
+    author: Eugene Yan
+    date: 2023-07-30
+    role: further_reading
+    url: https://eugeneyan.com/writing/llm-patterns/
+    weeks: [9, 10, 11, 12]
+    notes: "Long overview of evals, RAG, fine-tuning, caching, guardrails and more. A course-wide reference."
+    local_file: private-copies/eugeneyan/eyan-llm-patterns.pdf
+    downloaded: true
+
+  - id: eyan-llm-problems
+    title: "How to Match LLM Patterns to Problems"
+    author: Eugene Yan
+    date: 2023-08-13
+    role: further_reading
+    url: https://eugeneyan.com/writing/llm-problems/
+    weeks: [10]
+    local_file: private-copies/eugeneyan/eyan-llm-problems.pdf
+    downloaded: true
+
+  - id: eyan-llm-lessons
+    title: "What We've Learned From A Year of Building with LLMs"
+    author: Eugene Yan
+    date: 2024-05-12
+    role: further_reading
+    url: https://eugeneyan.com/writing/llm-lessons/
+    weeks: [10, 12]
+    notes: "Co-written with Hamel Husain and others."
+    local_file: private-copies/eugeneyan/eyan-llm-lessons.pdf
+    downloaded: true
+
+  - id: eyan-evals
+    title: "Task-Specific LLM Evals that Do & Don't Work"
+    author: Eugene Yan
+    date: 2024-03-31
+    role: further_reading
+    url: https://eugeneyan.com/writing/evals/
+    weeks: [11]
+    local_file: private-copies/eugeneyan/eyan-evals.pdf
+    downloaded: true
+
+  - id: eyan-llm-evaluators
+    title: "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)"
+    author: Eugene Yan
+    date: 2024-08-18
+    role: further_reading
+    url: https://eugeneyan.com/writing/llm-evaluators/
+    weeks: [11]
+    local_file: private-copies/eugeneyan/eyan-llm-evaluators.pdf
+    downloaded: true
+
+  - id: eyan-eval-process
+    title: "An LLM-as-Judge Won't Save The Product - Fixing Your Process Will"
+    author: Eugene Yan
+    date: 2025-04-20
+    role: further_reading
+    url: https://eugeneyan.com/writing/eval-process/
+    weeks: [11]
+    local_file: private-copies/eugeneyan/eyan-eval-process.pdf
+    downloaded: true
+
+  - id: eyan-product-evals
+    title: "Product Evals in Three Simple Steps"
+    author: Eugene Yan
+    date: 2025-11-23
+    role: further_reading
+    url: https://eugeneyan.com/writing/product-evals/
+    weeks: [11]
+    notes: "Short, practical starting point."
+    local_file: private-copies/eugeneyan/eyan-product-evals.pdf
+    downloaded: true
+
+  - id: eyan-qa-evals
+    title: "Evaluating Long-Context Question & Answer Systems"
+    author: Eugene Yan
+    date: 2025-06-22
+    role: further_reading
+    url: https://eugeneyan.com/writing/qa-evals/
+    weeks: [11]
+    local_file: private-copies/eugeneyan/eyan-qa-evals.pdf
+    downloaded: true
+
+  - id: eyan-abstractive
+    title: "Evaluation & Hallucination Detection for Abstractive Summaries"
+    author: Eugene Yan
+    date: 2023-09-03
+    role: further_reading
+    url: https://eugeneyan.com/writing/abstractive/
+    weeks: [11]
+    local_file: private-copies/eugeneyan/eyan-abstractive.pdf
+    downloaded: true
+
+  - id: eyan-labeling-guidelines
+    title: "How to Write Data Labeling/Annotation Guidelines"
+    author: Eugene Yan
+    date: 2023-03-12
+    role: further_reading
+    url: https://eugeneyan.com/writing/labeling-guidelines/
+    weeks: [11]
+    local_file: private-copies/eugeneyan/eyan-labeling-guidelines.pdf
+    downloaded: true
+
+  - id: eyan-practical-guide-to-maintaining-machine-l
+    title: "A Practical Guide to Maintaining Machine Learning in Production"
+    author: Eugene Yan
+    date: 2020-05-25
+    role: further_reading
+    url: https://eugeneyan.com/writing/practical-guide-to-maintaining-machine-learning/
+    weeks: [12]
+    local_file: private-copies/eugeneyan/eyan-practical-guide-to-maintaining-machine-l.pdf
+    downloaded: true
+
+  - id: eyan-challenges-after-deploying-machine-learn
+    title: "6 Little-Known Challenges After Deploying Machine Learning"
+    author: Eugene Yan
+    date: 2020-05-18
+    role: further_reading
+    url: https://eugeneyan.com/writing/challenges-after-deploying-machine-learning/
+    weeks: [12]
+    local_file: private-copies/eugeneyan/eyan-challenges-after-deploying-machine-learn.pdf
+    downloaded: true
+
+  - id: eyan-testing-pipelines
+    title: "Writing Robust Tests for Data & Machine Learning Pipelines"
+    author: Eugene Yan
+    date: 2022-09-04
+    role: further_reading
+    url: https://eugeneyan.com/writing/testing-pipelines/
+    weeks: [12]
+    local_file: private-copies/eugeneyan/eyan-testing-pipelines.pdf
+    downloaded: true
+
+  - id: eyan-conf-lessons
+    title: "39 Lessons on Building ML Systems, Scaling, Execution, and More"
+    author: Eugene Yan
+    date: 2024-11-03
+    role: further_reading
+    url: https://eugeneyan.com/writing/conf-lessons/
+    weeks: [12]
+    local_file: private-copies/eugeneyan/eyan-conf-lessons.pdf
+    downloaded: true
+
+  - id: eyan-ml-design-docs
+    title: "How to Write Design Docs for Machine Learning Systems"
+    author: Eugene Yan
+    date: 2021-03-07
+    role: further_reading
+    url: https://eugeneyan.com/writing/ml-design-docs/
+    weeks: [12]
+    notes: "Use for the capstone design."
+    local_file: private-copies/eugeneyan/eyan-ml-design-docs.pdf
+    downloaded: true
+
+  - id: eyan-how-to-keep-learning
+    title: "How to Keep Learning about Machine Learning"
+    author: Eugene Yan
+    date: 2022-01-19
+    role: further_reading
+    url: https://eugeneyan.com/writing/how-to-keep-learning/
+    weeks: [13]
+    notes: "For after the course."
+    local_file: private-copies/eugeneyan/eyan-how-to-keep-learning.pdf
+    downloaded: true
+
+  # ---------- Full Stack Deep Learning (https://fullstackdeeplearning.com/) ----------
+  # Free courses: FSDL 2022 (lectures with written notes) and LLM Bootcamp Spring 2023 (chapter summaries).
+  # Videos on YouTube (@The_Full_Stack). No content license stated, so treat as copyrighted.
+  # Content is from 2022-2023: principles hold, but specific tools and models are dated.
+  # Skipped: labs (Colab/cloud GPU, W&B), Lecture 8 teams/PM, Launch an LLM App in One Hour (paid APIs),
+  #          What's Next, Welinder fireside chat, archived 2018-2021 courses.
+
+  - id: fsdl-l1-when-to-use-ml
+    title: "Lecture 1: Course Vision and When to Use ML"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-1-course-vision-and-when-to-use-ml/
+    year: 2022
+    weeks: [5]
+    cost: free
+    video: https://www.youtube.com/watch?v=-Iob-FW5jVM
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l1-when-to-use-ml.pdf
+    downloaded: true
+
+  - id: fsdl-l2-dev-infra
+    title: "Lecture 2: Development Infrastructure & Tooling"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-2-development-infrastructure-and-tooling/
+    year: 2022
+    weeks: [2, 12]
+    notes: "Tooling overview; skim in week 2, revisit in week 12."
+    cost: free
+    video: https://www.youtube.com/watch?v=BPYOsDCZbno
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l2-dev-infra.pdf
+    downloaded: true
+
+  - id: fsdl-l3-troubleshooting
+    title: "Lecture 3: Troubleshooting & Testing"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-3-troubleshooting-and-testing/
+    year: 2022
+    weeks: [6]
+    cost: free
+    video: https://www.youtube.com/watch?v=RLemHNAO5Lw
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l3-troubleshooting.pdf
+    downloaded: true
+
+  - id: fsdl-l4-data
+    title: "Lecture 4: Data Management"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-4-data-management/
+    year: 2022
+    weeks: [11]
+    cost: free
+    video: https://www.youtube.com/watch?v=Jlm4oqW41vY
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l4-data.pdf
+    downloaded: true
+
+  - id: fsdl-l5-deployment
+    title: "Lecture 5: Deployment"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-5-deployment/
+    year: 2022
+    weeks: [12]
+    cost: free
+    video: https://www.youtube.com/watch?v=W3hKjXg7fXM
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l5-deployment.pdf
+    downloaded: true
+
+  - id: fsdl-l6-continual-learning
+    title: "Lecture 6: Continual Learning"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-6-continual-learning/
+    year: 2022
+    weeks: [12]
+    notes: "Monitoring and retraining models in production."
+    cost: free
+    video: https://www.youtube.com/watch?v=nra0Tt3a-Oc
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l6-continual-learning.pdf
+    downloaded: true
+
+  - id: fsdl-l7-foundation-models
+    title: "Lecture 7: Foundation Models"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-7-foundation-models/
+    year: 2022
+    weeks: [7, 8]
+    cost: free
+    video: https://www.youtube.com/watch?v=Rm11UeGwGgk
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l7-foundation-models.pdf
+    downloaded: true
+
+  - id: fsdl-l9-ethics
+    title: "Lecture 9: Ethics"
+    provider: Full Stack Deep Learning (FSDL 2022)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/course/2022/lecture-9-ethics/
+    year: 2022
+    weeks: [11]
+    cost: free
+    video: https://www.youtube.com/watch?v=7FQpbYTqjAA
+    transcript: written lecture notes on the page
+    local_file: private-copies/fsdl/fsdl-l9-ethics.pdf
+    downloaded: true
+
+  - id: fsdl-llm-foundations
+    title: "LLM Foundations"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/llm-foundations/
+    year: 2023
+    weeks: [7, 8]
+    cost: free
+    video: https://www.youtube.com/watch?v=MyFrMFab6bo
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-llm-foundations.txt
+    local_file: private-copies/fsdl/fsdl-llm-foundations.pdf
+    downloaded: true
+
+  - id: fsdl-train-your-own-llm
+    title: "How To Train Your Own LLM"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    speaker: Reza Shabani
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/shabani-train-your-own/
+    year: 2023
+    weeks: [8]
+    cost: free
+    video: https://www.youtube.com/watch?v=roEKOzxilq4
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-train-your-own-llm.txt
+    local_file: private-copies/fsdl/fsdl-train-your-own-llm.pdf
+    downloaded: true
+
+  - id: fsdl-prompt-engineering
+    title: "Learn to Spell: Prompt Engineering"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/prompt-engineering/
+    year: 2023
+    weeks: [9]
+    cost: free
+    video: https://www.youtube.com/watch?v=JnBHR_yL2w8
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-prompt-engineering.txt
+    local_file: private-copies/fsdl/fsdl-prompt-engineering.pdf
+    downloaded: true
+
+  - id: fsdl-augmented-lms
+    title: "Augmented Language Models"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/augmented-language-models/
+    year: 2023
+    weeks: [9, 10]
+    notes: "Retrieval, chains and tools: RAG and agents groundwork."
+    cost: free
+    video: https://www.youtube.com/watch?v=YdeuQhlHmCA
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-augmented-lms.txt
+    local_file: private-copies/fsdl/fsdl-augmented-lms.pdf
+    downloaded: true
+
+  - id: fsdl-agents
+    title: "Agents"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    speaker: Harrison Chase
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/chase-agents/
+    year: 2023
+    weeks: [10]
+    cost: free
+    video: https://www.youtube.com/watch?v=DWUdGhRrv2c
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-agents.txt
+    local_file: private-copies/fsdl/fsdl-agents.pdf
+    downloaded: true
+
+  - id: fsdl-askfsdl
+    title: "Project Walkthrough: askFSDL"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/askfsdl-walkthrough/
+    year: 2023
+    weeks: [10]
+    notes: "A full RAG app walkthrough. It uses paid APIs, so watch it rather than running it."
+    cost: free
+    video: https://www.youtube.com/watch?v=pUKs4xM1r5U
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-askfsdl.txt
+    local_file: private-copies/fsdl/fsdl-askfsdl.pdf
+    downloaded: true
+
+  - id: fsdl-llmops
+    title: "LLMOps"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/llmops/
+    year: 2023
+    weeks: [11, 12]
+    cost: free
+    video: https://www.youtube.com/watch?v=Fquj2u7ay40
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-llmops.txt
+    local_file: private-copies/fsdl/fsdl-llmops.pdf
+    downloaded: true
+
+  - id: fsdl-ux-luis
+    title: "UX for Language User Interfaces"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/ux-for-luis/
+    year: 2023
+    weeks: [12]
+    notes: "Optional."
+    cost: free
+    video: https://www.youtube.com/watch?v=l5mG4z343qg
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-ux-luis.txt
+    local_file: private-copies/fsdl/fsdl-ux-luis.pdf
+    downloaded: true
+
+  # ---------- LLM Engineering Roadmap, GitHub tal7aouy/LLM-Engineering (MIT License) ----------
+  # Cloned 2026-09-19 (commit b13f621) to library/llm-engineering-roadmap/. Open license, so it can be adapted with attribution.
+  # A young community repo (created 2026-03, ~46 stars). Treat it as a roadmap and checklist, not an authority.
+  # Skipped: 02_prompt_playground notebook (OpenAI API by default), MCP notes-server (week 10 optional, later).
+
+  - id: llmeng-roadmap
+    title: "LLM Engineering Roadmap: Complete Developer Guide (README)"
+    author: tal7aouy and contributors
+    role: offline_reading
+    license: MIT
+    url: https://github.com/tal7aouy/LLM-Engineering
+    local_file: library/llm-engineering-roadmap/README.md
+    weeks: [8, 9, 10, 11, 12]
+    notes: "A 24-week roadmap plus 2026 topics (MCP, context engineering, reasoning models, quantization, memory, DSPy). Mostly outlines and links, so use it as a checklist and link hub. Verify claims against primary sources."
+    cost: free
+    downloaded: true
+
+  - id: llmeng-glossary
+    title: "LLM Engineering Glossary"
+    author: tal7aouy and contributors
+    role: offline_reading
+    license: MIT
+    url: https://github.com/tal7aouy/LLM-Engineering/blob/main/docs/glossary.md
+    local_file: library/llm-engineering-roadmap/docs/glossary.md
+    weeks: [7, 8, 9, 10, 11, 12]
+    notes: "MIT licensed, so it can seed flashcards with attribution. Check each definition first."
+    cost: free
+    downloaded: true
+
+  - id: llmeng-interview-questions
+    title: "LLM Engineering Interview Question Bank"
+    author: tal7aouy and contributors
+    role: offline_reading
+    license: MIT
+    url: https://github.com/tal7aouy/LLM-Engineering/blob/main/docs/interview-questions.md
+    local_file: library/llm-engineering-roadmap/docs/interview-questions.md
+    weeks: [13]
+    notes: "Self-test material for the review and buffer week (MIT, attribution)."
+    cost: free
+    downloaded: true
+
+  - id: llmeng-security-checklist
+    title: "LLM Security Checklist"
+    author: tal7aouy and contributors
+    role: offline_reading
+    license: MIT
+    url: https://github.com/tal7aouy/LLM-Engineering/blob/main/docs/cheatsheets/security-checklist.md
+    local_file: library/llm-engineering-roadmap/docs/cheatsheets/security-checklist.md
+    weeks: [11]
+    cost: free
+    downloaded: true
+
+  - id: llmeng-rag-chatbot
+    title: "Project: local RAG chatbot (LlamaIndex + Ollama + Qdrant)"
+    author: tal7aouy and contributors
+    role: exercise
+    license: MIT
+    url: https://github.com/tal7aouy/LLM-Engineering/tree/main/projects/rag-chatbot
+    local_file: library/llm-engineering-roadmap/projects/rag-chatbot/
+    weeks: [9, 10]
+    notes: "OPTIONAL hands-on. Free and fully local, but needs Ollama plus a downloaded local model (several GB) and about 16 GB of RAM. Install packages only into conda env datasci."
+    cost: free
+    downloaded: true
+
+  - id: llmeng-token-counter
+    title: "Notebook: token counter (tiktoken)"
+    author: tal7aouy and contributors
+    role: exercise
+    license: MIT
+    url: https://github.com/tal7aouy/LLM-Engineering/tree/main/notebooks/phase-1-foundations
+    local_file: library/llm-engineering-roadmap/notebooks/phase-1-foundations/01_token_counter.ipynb
+    weeks: [7]
+    notes: "Free. tiktoken downloads its encoding files once on first use, then works offline."
+    cost: free
+    downloaded: true
+
+  # ---------- LLM Course by Maxime Labonne, GitHub mlabonne/llm-course (Apache-2.0) ----------
+  # Cloned 2026-09-19 (commit 7abd96e) to library/mlabonne-llm-course/. Very widely used (~83k stars).
+  # Three roadmaps (LLM Fundamentals / LLM Scientist / LLM Engineer), each topic with curated links.
+  # Its notebooks are Google Colab and mostly need GPUs (fine-tuning, quantization, merging), so they're skipped for $0 offline study.
+
+  - id: mlabonne-llm-course
+    title: "LLM Course: roadmaps with curated resources"
+    author: Maxime Labonne
+    role: offline_reading
+    license: Apache-2.0
+    url: https://github.com/mlabonne/llm-course
+    local_file: library/mlabonne-llm-course/README.md
+    weeks: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    notes: "Course-wide checklist. Fundamentals section maps to weeks 3-7, LLM Scientist to 7-8 and 11, LLM Engineer to 9-12."
+    cost: free
+    downloaded: true
+
+  # ---------- LLM Course notebooks (offline copies of the Colab notebooks, Apache-2.0) ----------
+  # Run in Google Colab via File > Upload notebook (see notebooks/README.txt). Most need the free T4 GPU.
+
+  - id: mlabonne-nb-01-llm-autoeval
+    title: "Notebook: LLM AutoEval"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1Igs3WZuXAIv9X0vwqiE90QlEPys8e8Oa
+    local_file: library/mlabonne-llm-course/notebooks/tools/01-llm-autoeval.ipynb
+    weeks: [8, 12]
+    notes: "Runs on RunPod, a PAID cloud GPU service."
+    cost: PAID service required
+    downloaded: true
+
+  - id: mlabonne-nb-02-lazymergekit
+    title: "Notebook: LazyMergekit"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1obulZ1ROXHjYLn6PPZJwRR6GzgQogxxb
+    local_file: library/mlabonne-llm-course/notebooks/tools/02-lazymergekit.ipynb
+    weeks: [8, 12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-03-lazyaxolotl
+    title: "Notebook: LazyAxolotl"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1TsDKNo2riwVmU55gjuBgB1AXVtRRfRHW
+    local_file: library/mlabonne-llm-course/notebooks/tools/03-lazyaxolotl.ipynb
+    weeks: [8, 12]
+    notes: "Fine-tunes in the cloud on RunPod, a PAID GPU service."
+    cost: PAID service required
+    downloaded: true
+
+  - id: mlabonne-nb-04-autoquant
+    title: "Notebook: AutoQuant"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1b6nqC7UZVt8bx4MksX7s656GXPM-eWw4
+    local_file: library/mlabonne-llm-course/notebooks/tools/04-autoquant.ipynb
+    weeks: [8, 12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-05-model-family-tree
+    title: "Notebook: Model Family Tree"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1s2eQlolcI1VGgDhqWIANfkfKvcKrMyNr
+    local_file: library/mlabonne-llm-course/notebooks/tools/05-model-family-tree.ipynb
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-06-zerospace
+    title: "Notebook: ZeroSpace"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1LcVUW5wsJTO2NGmozjji5CkC--646LgC
+    local_file: library/mlabonne-llm-course/notebooks/tools/06-zerospace.ipynb
+    weeks: [8, 12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-07-autoabliteration
+    title: "Notebook: AutoAbliteration"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1RmLv-pCMBBsQGXQIM8yF-OdCNyoylUR1
+    local_file: library/mlabonne-llm-course/notebooks/tools/07-autoabliteration.ipynb
+    weeks: [8, 12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-08-autodedup
+    title: "Notebook: AutoDedup"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Tools
+    url: https://colab.research.google.com/drive/1o1nzwXWAa8kdkEJljbJFW1VuI-3VZLUn
+    local_file: library/mlabonne-llm-course/notebooks/tools/08-autodedup.ipynb
+    weeks: [8, 12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-09-fine-tune-llama-3-1-with-unsloth
+    title: "Notebook: Fine-tune Llama 3.1 with Unsloth"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Fine-tuning
+    url: https://colab.research.google.com/drive/164cg_O7SV7G8kZr_JXqLd6VC7pd86-1Z
+    local_file: library/mlabonne-llm-course/notebooks/fine-tuning/09-fine-tune-llama-3-1-with-unsloth.ipynb
+    article: https://mlabonne.github.io/blog/posts/2024-07-29_Finetune_Llama31.html
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-10-fine-tune-llama-3-with-orpo
+    title: "Notebook: Fine-tune Llama 3 with ORPO"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Fine-tuning
+    url: https://colab.research.google.com/drive/1eHNWg9gnaXErdAa8_mcvjMupbSS6rDvi
+    local_file: library/mlabonne-llm-course/notebooks/fine-tuning/10-fine-tune-llama-3-with-orpo.ipynb
+    article: https://mlabonne.github.io/blog/posts/2024-04-19_Fine_tune_Llama_3_with_ORPO.html
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-11-fine-tune-mistral-7b-with-dpo
+    title: "Notebook: Fine-tune Mistral-7b with DPO"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Fine-tuning
+    url: https://colab.research.google.com/drive/15iFBr1xWgztXvhrj5I9fBv20c7CFOPBE
+    local_file: library/mlabonne-llm-course/notebooks/fine-tuning/11-fine-tune-mistral-7b-with-dpo.ipynb
+    article: https://mlabonne.github.io/blog/posts/Fine_tune_Mistral_7b_with_DPO.html
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-12-fine-tune-mistral-7b-with-qlora
+    title: "Notebook: Fine-tune Mistral-7b with QLoRA"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Fine-tuning
+    url: https://colab.research.google.com/drive/1o_w0KastmEJNVwT5GoqMCciH-18ca5WS
+    local_file: library/mlabonne-llm-course/notebooks/fine-tuning/12-fine-tune-mistral-7b-with-qlora.ipynb
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-13-fine-tune-codellama-using-axolotl
+    title: "Notebook: Fine-tune CodeLlama using Axolotl"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Fine-tuning
+    url: https://colab.research.google.com/drive/1Xu0BrCB7IShwSWKVcfAfhehwjDrDMH5m
+    local_file: library/mlabonne-llm-course/notebooks/fine-tuning/13-fine-tune-codellama-using-axolotl.ipynb
+    article: https://mlabonne.github.io/blog/posts/A_Beginners_Guide_to_LLM_Finetuning.html
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-14-fine-tune-llama-2-with-qlora
+    title: "Notebook: Fine-tune Llama 2 with QLoRA"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Fine-tuning
+    url: https://colab.research.google.com/drive/1PEQyJO1-f6j0S_XJ8DV50NkpzasXkrzd
+    local_file: library/mlabonne-llm-course/notebooks/fine-tuning/14-fine-tune-llama-2-with-qlora.ipynb
+    article: https://mlabonne.github.io/blog/posts/Fine_Tune_Your_Own_Llama_2_Model_in_a_Colab_Notebook.html
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-15-introduction-to-quantization
+    title: "Notebook: Introduction to Quantization"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Quantization
+    url: https://colab.research.google.com/drive/1DPr4mUQ92Cc-xf4GgAaB6dFcFnWIvqYi
+    local_file: library/mlabonne-llm-course/notebooks/quantization/15-introduction-to-quantization.ipynb
+    article: https://mlabonne.github.io/blog/posts/Introduction_to_Weight_Quantization.html
+    weeks: [12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-16-4-bit-quantization-using-gptq
+    title: "Notebook: 4-bit Quantization using GPTQ"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Quantization
+    url: https://colab.research.google.com/drive/1lSvVDaRgqQp_mWK_jC9gydz6_-y6Aq4A
+    local_file: library/mlabonne-llm-course/notebooks/quantization/16-4-bit-quantization-using-gptq.ipynb
+    article: https://mlabonne.github.io/blog/4bit_quantization/
+    weeks: [12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-17-quantization-with-gguf-and-llama-cpp
+    title: "Notebook: Quantization with GGUF and llama.cpp"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Quantization
+    url: https://colab.research.google.com/drive/1pL8k7m04mgE5jo2NrjGi8atB0j_37aDD
+    local_file: library/mlabonne-llm-course/notebooks/quantization/17-quantization-with-gguf-and-llama-cpp.ipynb
+    article: https://mlabonne.github.io/blog/posts/Quantize_Llama_2_models_using_ggml.html
+    weeks: [12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-18-exllamav2-the-fastest-library-to-run-llm
+    title: "Notebook: ExLlamaV2: The Fastest Library to Run\_LLMs"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Quantization
+    url: https://colab.research.google.com/drive/1yrq4XBlxiA0fALtMoT2dwiACVc77PHou
+    local_file: library/mlabonne-llm-course/notebooks/quantization/18-exllamav2-the-fastest-library-to-run-llms.ipynb
+    article: https://mlabonne.github.io/blog/posts/ExLlamaV2_The_Fastest_Library_to_Run%C2%A0LLMs.html
+    weeks: [12]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-19-merge-llms-with-mergekit
+    title: "Notebook: Merge LLMs with MergeKit"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Other
+    url: https://colab.research.google.com/drive/1_JS7JKJAQozD48-LhYdegcuuZ2ddgXfr
+    local_file: library/mlabonne-llm-course/notebooks/other/19-merge-llms-with-mergekit.ipynb
+    article: https://mlabonne.github.io/blog/posts/2024-01-08_Merge_LLMs_with_mergekit%20copy.html
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-20-create-moes-with-mergekit
+    title: "Notebook: Create MoEs with MergeKit"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Other
+    url: https://colab.research.google.com/drive/1obulZ1ROXHjYLn6PPZJwRR6GzgQogxxb
+    local_file: library/mlabonne-llm-course/notebooks/other/20-create-moes-with-mergekit.ipynb
+    article: https://mlabonne.github.io/blog/posts/2024-03-28_Create_Mixture_of_Experts_with_MergeKit.html
+    weeks: [8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-21-uncensor-any-llm-with-abliteration
+    title: "Notebook: Uncensor any LLM with abliteration"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Other
+    url: https://colab.research.google.com/drive/1VYm3hOcvCpbGiqKZb141gJwjdmmCcVpR
+    local_file: library/mlabonne-llm-course/notebooks/other/21-uncensor-any-llm-with-abliteration.ipynb
+    article: https://mlabonne.github.io/blog/posts/2024-06-04_Uncensor_any_LLM_with_abliteration.html
+    weeks: [11]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  - id: mlabonne-nb-22-improve-chatgpt-with-knowledge-graphs
+    title: "Notebook: Improve ChatGPT with Knowledge Graphs"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Other
+    url: https://colab.research.google.com/drive/1mwhOSw9Y9bgEaIFKT4CLi0n18pXRM4cj
+    local_file: library/mlabonne-llm-course/notebooks/other/22-improve-chatgpt-with-knowledge-graphs.ipynb
+    article: https://mlabonne.github.io/blog/posts/Article_Improve_ChatGPT_with_Knowledge_Graphs.html
+    weeks: [9, 10]
+    notes: "Calls the OpenAI API, which is PAID. Read only."
+    cost: PAID service required
+    downloaded: true
+
+  - id: mlabonne-nb-23-decoding-strategies-in-large-language-mo
+    title: "Notebook: Decoding Strategies in Large Language Models"
+    author: Maxime Labonne
+    role: colab_notebook
+    license: Apache-2.0
+    section: Other
+    url: https://colab.research.google.com/drive/19CJlOS5lI29g-B3dziNn93Enez1yiHk2
+    local_file: library/mlabonne-llm-course/notebooks/other/23-decoding-strategies-in-large-language-models.ipynb
+    article: https://mlabonne.github.io/blog/posts/2022-06-07-Decoding_strategies.html
+    weeks: [7, 8]
+    notes: "Free Colab tier (T4 GPU)."
+    cost: free (Colab free tier)
+    downloaded: true
+
+  # ---------- LLM Course 'Fundamentals' resources (linked from mlabonne/llm-course), added 2026-09-19 ----------
+  # YouTube: watch online; transcripts saved privately in sources/transcripts/. Interactive sites: online only.
+
+  - id: yt-3b1b-essence-linear-algebra
+    title: "The Essence of Linear Algebra"
+    author: "Grant Sanderson (3Blue1Brown)"
+    role: video_companion
+    url: https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+    weeks: [3, 4]
+    videos: 16
+    transcripts: "16 of 16 fetched 2026-09-19 (sources/transcripts/3b1b-linalg-NN.txt)"
+    notes: "Visual intuition for vectors, matrices, transformations, eigenvectors. Core math refresher."
+    cost: free
+    downloaded: true
+
+  - id: yt-statquest-statistics
+    title: "Statistics Fundamentals"
+    author: "Josh Starmer (StatQuest)"
+    role: video_companion
+    url: https://www.youtube.com/watch?v=qBigTkBLU6g&list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9
+    weeks: [4, 5]
+    videos: 62
+    transcripts: "45 of 62 fetched 2026-09-19 (sources/transcripts/statquest-stats-NN.txt)"
+    notes: "62 short videos. Pick the ones matching each lesson; don't watch all."
+    cost: free
+    downloaded: true
+
+  - id: yt-fcc-learn-python
+    title: "Learn Python"
+    author: "freeCodeCamp"
+    role: video_companion
+    url: https://www.youtube.com/watch?v=rfscVS0vtbw
+    weeks: [1, 2]
+    videos: 1
+    transcripts: "0 of 1 fetched 2026-09-19 (sources/transcripts/fcc-learn-python.txt)"
+    notes: "One long beginner course video."
+    cost: free
+    downloaded: true
+
+  - id: yt-fcc-ml-for-everybody
+    title: "Machine Learning for Everybody"
+    author: "freeCodeCamp"
+    role: video_companion
+    url: https://youtu.be/i_LwzRVP7bg
+    weeks: [5]
+    videos: 1
+    transcripts: "0 of 1 fetched 2026-09-19 (sources/transcripts/fcc-ml-for-everybody.txt)"
+    cost: free
+    downloaded: true
+
+  - id: yt-3b1b-what-is-a-neural-network
+    title: "But what is a Neural Network?"
+    author: "Grant Sanderson (3Blue1Brown)"
+    role: video_companion
+    url: https://www.youtube.com/watch?v=aircAruvnKk
+    weeks: [6]
+    videos: 1
+    transcripts: "0 of 1 fetched 2026-09-19 (sources/transcripts/3b1b-what-is-a-neural-network.txt)"
+    notes: "Start week 6 here."
+    cost: free
+    downloaded: true
+
+  - id: yt-fcc-deep-learning-crash-course
+    title: "Deep Learning Crash Course"
+    author: "freeCodeCamp"
+    role: video_companion
+    url: https://www.youtube.com/watch?v=VyWAvY2CF9c
+    weeks: [6]
+    videos: 1
+    transcripts: "0 of 1 fetched 2026-09-19 (sources/transcripts/fcc-deep-learning-crash-course.txt)"
+    cost: free
+    downloaded: true
+
+  - id: yt-loeber-pytorch-tutorials
+    title: "PyTorch Tutorials"
+    author: "Patrick Loeber"
+    role: video_companion
+    url: https://www.youtube.com/playlist?list=PLqnslRFeH2UrcDBWF5mfPGpqQDSta6VK4
+    weeks: [6, 7]
+    videos: 22
+    transcripts: "0 of 22 fetched 2026-09-19 (sources/transcripts/loeber-pytorch-NN.txt)"
+    notes: "22 videos: tensors, autograd, training loops, CNNs, RNNs. Code-along friendly (use conda env datasci)."
+    cost: free
+    downloaded: true
+
+  - id: web-seeing-theory
+    title: "Seeing Theory"
+    author: "Brown University"
+    role: further_reading
+    url: https://seeing-theory.brown.edu/
+    weeks: [4]
+    notes: "Interactive visual probability and statistics. Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-immersive-linear-algebra
+    title: "Immersive Linear Algebra"
+    author: "J. Strom, K. Astrom, T. Akenine-Moller"
+    role: further_reading
+    url: https://immersivemath.com/ila/learnmore.html
+    weeks: [3, 4]
+    notes: "Interactive linear algebra book. Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-khan-linear-algebra
+    title: "Linear Algebra"
+    author: "Khan Academy"
+    role: further_reading
+    url: https://www.khanacademy.org/math/linear-algebra
+    weeks: [3]
+    notes: "Free interactive course. Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-khan-calculus
+    title: "Calculus"
+    author: "Khan Academy"
+    role: further_reading
+    url: https://www.khanacademy.org/math/calculus-1
+    weeks: [4]
+    notes: "Free interactive course. Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-khan-probability-statistics
+    title: "Probability and Statistics"
+    author: "Khan Academy"
+    role: further_reading
+    url: https://www.khanacademy.org/math/statistics-probability
+    weeks: [4]
+    notes: "Free interactive course. Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-real-python
+    title: "Real Python"
+    author: "Real Python"
+    role: further_reading
+    url: https://realpython.com/
+    weeks: [1, 2]
+    notes: "Tutorial site (some content needs a paid membership). Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-udacity-intro-ml
+    title: "Intro to Machine Learning"
+    author: "Udacity"
+    role: further_reading
+    url: https://www.udacity.com/course/intro-to-machine-learning--ud120
+    weeks: [5]
+    notes: "Free course. Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-fastai-practical-dl
+    title: "Practical Deep Learning"
+    author: "Jeremy Howard (fast.ai)"
+    role: further_reading
+    url: https://course.fast.ai/
+    weeks: [6]
+    notes: "Free course (videos + notebooks). Online. Could get transcripts later if wanted."
+    cost: free
+    downloaded: false
+
+  - id: web-kaggle-nlp-guide
+    title: "NLP Guide"
+    author: "Kaggle"
+    role: further_reading
+    url: https://www.kaggle.com/learn-guide/natural-language-processing
+    weeks: [7]
+    notes: "Online only."
+    cost: free
+    downloaded: false
+
+  - id: web-realpython-nlp-spacy
+    title: "NLP with spaCy in Python"
+    author: "Real Python"
+    role: further_reading
+    url: https://realpython.com/natural-language-processing-spacy-python/
+    weeks: [7]
+    notes: "Site blocked the automatic save (bot check). Save it manually with Print > Save as PDF if wanted."
+    cost: free
+    downloaded: false
+
+  - id: web-voita-word-embeddings
+    title: "Word Embeddings"
+    author: "Lena Voita"
+    role: further_reading
+    url: https://lena-voita.github.io/nlp_course/word_embeddings.html
+    weeks: [7]
+    local_file: "private-copies/fundamentals/voita-word-embeddings.pdf"
+    cost: free
+    downloaded: true
+
+  - id: web-alammar-illustrated-word2vec
+    title: "The Illustrated Word2vec"
+    author: "Jay Alammar"
+    role: further_reading
+    url: https://jalammar.github.io/illustrated-word2vec/
+    weeks: [7]
+    local_file: "private-copies/fundamentals/alammar-illustrated-word2vec.pdf"
+    cost: free
+    downloaded: true
+
+  - id: web-tae-pytorch-rnn
+    title: "PyTorch RNN from Scratch"
+    author: "Jake Tae"
+    role: further_reading
+    url: https://jaketae.github.io/study/pytorch-rnn/
+    weeks: [7]
+    local_file: "private-copies/fundamentals/tae-pytorch-rnn-from-scratch.pdf"
+    cost: free
+    downloaded: true
+
+  - id: web-colah-understanding-lstms
+    title: "Understanding LSTM Networks"
+    author: "Christopher Olah"
+    role: further_reading
+    url: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
+    weeks: [7]
+    local_file: "private-copies/fundamentals/colah-understanding-lstms.pdf"
+    cost: free
+    downloaded: true
+
+  - id: python-data-science-handbook
+    title: "Python Data Science Handbook"
+    author: "Jake VanderPlas"
+    role: offline_reading
+    url: https://jakevdp.github.io/PythonDataScienceHandbook/
+    weeks: [3, 5]
+    license: "Text CC BY-NC-ND 3.0; code MIT"
+    local_file: "library/python-data-science-handbook/notebooks/"
+    notes: "67 Jupyter notebooks (NumPy, pandas, Matplotlib, scikit-learn). Primary written source for week 3; ch. 5 for week 5. Run in conda env datasci."
+    cost: free
+    downloaded: true
+
+  # ---------- Mathematics for Machine Learning (free PDF from the authors) ----------
+
+  - id: mml-book
+    title: "Mathematics for Machine Learning"
+    author: Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong
+    publisher: Cambridge University Press (2020)
+    role: offline_reading
+    license: "Copyright the authors; PDF kept freely available by the authors (personal study)"
+    url: https://mml-book.github.io/
+    local_file: library/mml-book/mml-book.pdf
+    text: sources/text/mml-book.txt
+    map: sources/maps/mml-book.map.txt
+    pages: 417
+    weeks: [3, 4]
+    notes: "Main written source for the math refresher. Part I (linear algebra, analytic geometry, matrix decompositions, vector calculus, probability, optimization) fits weeks 3-4. Part II (regression, PCA, GMMs, SVMs) is optional, around week 5."
+    cost: free
+    downloaded: true
+
+  # ---------- Umar Jamil, YouTube (@umarjamilai) ----------
+  # Math-and-code deep dives on transformers and LLMs. Advanced: watch after the week's main lesson.
+  # level: core = recommended, deep-dive = worthwhile but long or math-heavy, optional = only if time allows.
+  # Skipped: distributed training (19h), Flash Attention (7.6h), DDP, multimodal VLM coding, Stable Diffusion, diffusion,
+  #          VAE, CLIP, Segment Anything, Wav2Lip, KAN, Mamba, LongNet (outside the course or too specialised).
+  # Transcripts: pending (YouTube IP block on 2026-09-19); queued in sources/transcripts-retry.txt.
+
+  - id: umar-attention-is-all-you-need
+    title: "Attention is all you need (Transformer): model explanation incl. math, inference and training"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=bCz4OMemCcA
+    length: "58:04"
+    level: core
+    weeks: [7]
+    notes: "Start here for week 7. The clearest walkthrough of the transformer."
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-bert-explained
+    title: "BERT explained: training, inference, BERT vs GPT/LLaMA, fine-tuning, [CLS] token"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=90mGPxR2GgY
+    length: "54:52"
+    level: core
+    weeks: [7]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-coding-transformer
+    title: "Coding a Transformer from scratch in PyTorch, with full explanation, training and inference"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=ISNdQcPhsts
+    length: "2:59:24"
+    level: deep-dive
+    weeks: [7]
+    notes: "Code-along. Spread it over several days (conda env datasci)."
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-llama-explained
+    title: "LLaMA explained: KV-Cache, Rotary Positional Embedding, RMS Norm, Grouped Query Attention, SwiGLU"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=Mn_9W1nCFLo
+    length: "1:10:55"
+    level: core
+    weeks: [8]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-lora
+    title: "LoRA: Low-Rank Adaptation of Large Language Models, explained visually + PyTorch code"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=PXWYUTMt-AU
+    length: "26:55"
+    level: core
+    weeks: [8]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-rlhf
+    title: "Reinforcement Learning from Human Feedback explained with math derivations and PyTorch code"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=qGyFrqc34yc
+    length: "2:15:13"
+    level: deep-dive
+    weeks: [8]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-dpo
+    title: "Direct Preference Optimization (DPO) explained: Bradley-Terry model, log probabilities, math"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=hvGa5Mba4c8
+    length: "48:46"
+    level: deep-dive
+    weeks: [8]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-coding-llama2
+    title: "Coding LLaMA 2 from scratch in PyTorch: KV Cache, Grouped Query Attention, Rotary PE, RMSNorm"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=oM4VmoabDAI
+    length: "3:04:11"
+    level: optional
+    weeks: [8]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-mistral-mixtral
+    title: "Mistral / Mixtral explained: Sliding Window Attention, Sparse Mixture of Experts, Rolling Buffer Cache"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=UiX8K-xBUpE
+    length: "1:26:21"
+    level: optional
+    weeks: [8]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-rag
+    title: "Retrieval Augmented Generation (RAG) explained: Embedding, Sentence BERT, Vector Database"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=rhZgXNdhWDY
+    length: "49:24"
+    level: core
+    weeks: [9]
+    notes: "The main RAG explainer for week 9."
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-quantization
+    title: "Quantization explained with PyTorch: Post-Training Quantization, Quantization-Aware Training"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=0VdNflU08yA
+    length: "50:55"
+    level: core
+    weeks: [12]
+    notes: "Pairs with the LLM Course quantization notebooks."
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: umar-interpretability
+    title: "ML Interpretability: feature visualization, adversarial examples, interpretability for language models"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=lg1-M8hEX50
+    length: "1:00:15"
+    level: optional
+    weeks: [11]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  # ---------- Instructor: structured outputs for LLMs (docs from GitHub 567-labs/instructor, MIT) ----------
+  # Sparse clone of docs/ (commit e12f8b4, 2026-09-10) to library/instructor-docs/. Maintained by Jason Liu and team (~14k stars).
+  # Main use: week 9 structured outputs + prompting techniques. Examples default to OpenAI (paid); use Ollama to stay at $0.
+
+  - id: instructor-learning-path
+    title: "Instructor: Learning path (getting started, patterns, validation, streaming)"
+    author: Jason Liu and Instructor contributors
+    role: offline_reading
+    license: MIT
+    url: https://python.useinstructor.com/learning/
+    local_file: library/instructor-docs/docs/learning/
+    level: core
+    weeks: [9]
+    notes: "17 short pages, the main hands-on source for structured outputs (Pydantic models, validation, retries). Examples use OpenAI by default; switch the provider to Ollama as in the Ollama page to run them for free."
+    cost: free
+    downloaded: true
+
+  - id: instructor-prompting-guide
+    title: "Instructor: Prompting guide (zero-shot, few-shot, thought generation, decomposition, ensembling, self-criticism)"
+    author: Jason Liu and Instructor contributors
+    role: offline_reading
+    license: MIT
+    url: https://python.useinstructor.com/prompting/
+    local_file: library/instructor-docs/docs/prompting/
+    level: core
+    weeks: [9]
+    notes: "A catalogue of about 48 prompting techniques with short examples. Use it as a reference; pick a handful per lesson."
+    cost: free
+    downloaded: true
+
+  - id: instructor-concepts
+    title: "Instructor: Concepts (response models, modes, hooks, retrying, caching, and more)"
+    author: Jason Liu and Instructor contributors
+    role: offline_reading
+    license: MIT
+    url: https://python.useinstructor.com/concepts/
+    local_file: library/instructor-docs/docs/concepts/
+    level: reference
+    weeks: [9, 10]
+    cost: free
+    downloaded: true
+
+  - id: instructor-ollama
+    title: "Instructor with Ollama (local models)"
+    author: Jason Liu and Instructor contributors
+    role: exercise
+    license: MIT
+    url: https://python.useinstructor.com/integrations/ollama/
+    local_file: library/instructor-docs/docs/integrations/ollama.md
+    level: optional
+    weeks: [9]
+    notes: "Run structured-output examples free and locally. Needs Ollama plus a local model (several GB, about 16 GB RAM). Install instructor only into conda env datasci."
+    cost: free
+    downloaded: true
+
+  - id: instructor-tutorials
+    title: "Instructor tutorial notebooks (intro, tips, RAG applications and validation, knowledge graphs, chain of density, synthetic data)"
+    author: Jason Liu and Instructor contributors
+    role: exercise
+    license: MIT
+    url: https://python.useinstructor.com/tutorials/
+    local_file: library/instructor-docs/docs/tutorials/
+    level: optional
+    weeks: [9, 10]
+    notes: "8 notebooks. Written for OpenAI (PAID); to stay at $0, read them or adapt them to Ollama."
+    cost: free
+    downloaded: true
+
+  - id: instructor-docs
+    title: "Instructor documentation (full offline copy)"
+    author: Jason Liu and Instructor contributors
+    role: offline_reading
+    license: MIT
+    url: https://python.useinstructor.com
+    local_file: library/instructor-docs/docs/
+    level: reference
+    weeks: [9, 10, 11]
+    notes: "261 pages including 63 blog posts (Jason Liu and others, many on RAG and evals). Browse as needed."
+    cost: free
+    downloaded: true
+
+  # ---------- Chip Huyen's blog (https://huyenchip.com/blog/) ----------
+  # Copyright Chip Huyen; no open license stated. Free to read. Cited, never copied; private offline copies only.
+
+  - id: chip-llm-engineering
+    title: "Building LLM applications for production"
+    author: Chip Huyen
+    date: 2023-04-11
+    role: further_reading
+    url: https://huyenchip.com/2023/04/11/llm-engineering.html
+    local_file: private-copies/huyenchip/chip-llm-engineering.pdf
+    weeks: [9, 10, 12]
+    notes: "Classic overview: why prompt engineering is hard to productionise, cost and latency, prompting vs fine-tuning, embeddings and vector databases, task composability and agents, use cases. From 2023, so the ideas hold but specific tools and prices are dated."
+    cost: free
+    downloaded: true
+
+  - id: chip-sampling
+    title: "Generation configurations: temperature, top-k, top-p, and test time compute"
+    author: Chip Huyen
+    date: 2024-01-16
+    role: further_reading
+    url: https://huyenchip.com/2024/01/16/sampling.html
+    local_file: private-copies/huyenchip/chip-sampling.pdf
+    weeks: [7, 8]
+    notes: "How models pick the next token and how sampling settings change outputs. Short and very useful."
+    cost: free
+    downloaded: true
+
+  - id: chip-rlhf
+    title: "RLHF: Reinforcement Learning from Human Feedback"
+    author: Chip Huyen
+    date: 2023-05-02
+    role: further_reading
+    url: https://huyenchip.com/2023/05/02/rlhf.html
+    local_file: private-copies/huyenchip/chip-rlhf.pdf
+    weeks: [8]
+    notes: "Pairs with Umar Jamil's RLHF video and Lil'Log's reward hacking post."
+    cost: free
+    downloaded: true
+
+  - id: chip-agents
+    title: "Agents"
+    author: Chip Huyen
+    date: 2025-01-07
+    role: further_reading
+    url: https://huyenchip.com/2025/01/07/agents.html
+    local_file: private-copies/huyenchip/chip-agents.pdf
+    weeks: [10]
+    notes: "Tools, planning, failure modes, evaluating agents. The core written source for week 10."
+    cost: free
+    downloaded: true
+
+  - id: chip-model-routing
+    title: "Predictive Human Preference: From Model Ranking to Model Routing"
+    author: Chip Huyen
+    date: 2024-02-28
+    role: further_reading
+    url: https://huyenchip.com/2024/02/28/predictive-human-preference.html
+    local_file: private-copies/huyenchip/chip-model-routing.pdf
+    weeks: [11, 12]
+    notes: "Optional."
+    cost: free
+    downloaded: true
+
+  - id: chip-genai-platform
+    title: "Building A Generative AI Platform"
+    author: Chip Huyen
+    date: 2024-07-25
+    role: further_reading
+    url: https://huyenchip.com/2024/07/25/genai-platform.html
+    local_file: private-copies/huyenchip/chip-genai-platform.pdf
+    weeks: [12]
+    notes: "Architecture of a production GenAI system: context, guardrails, routing, caching, agents, observability."
+    cost: free
+    downloaded: true
+
+  - id: chip-pitfalls
+    title: "Common pitfalls when building generative AI applications"
+    author: Chip Huyen
+    date: 2025-01-16
+    role: further_reading
+    url: https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html
+    local_file: private-copies/huyenchip/chip-pitfalls.pdf
+    weeks: [12]
+    notes: "Short checklist. Good for week 12 and capstone design."
+    cost: free
+    downloaded: true
+
+  - id: chip-distribution-shifts
+    title: "Data Distribution Shifts and Monitoring"
+    author: Chip Huyen
+    date: 2022-02-07
+    role: further_reading
+    url: https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html
+    local_file: private-copies/huyenchip/chip-distribution-shifts.pdf
+    weeks: [12]
+    notes: "Classic ML monitoring. Pairs with the FSDL continual learning lecture."
+    cost: free
+    downloaded: true
+
+  - id: chip-multimodal
+    title: "Multimodality and Large Multimodal Models (LMMs)"
+    author: Chip Huyen
+    date: 2023-10-10
+    role: further_reading
+    url: https://huyenchip.com/2023/10/10/multimodal.html
+    local_file: private-copies/huyenchip/chip-multimodal.pdf
+    weeks: [8]
+    notes: "Optional."
+    cost: free
+    downloaded: true
+
+  - id: chip-open-challenges
+    title: "Open challenges in LLM research"
+    author: Chip Huyen
+    date: 2023-08-16
+    role: further_reading
+    url: https://huyenchip.com/2023/08/16/llm-research-open-challenges.html
+    local_file: private-copies/huyenchip/chip-open-challenges.pdf
+    weeks: [13]
+    notes: "Optional, for after the course. From 2023, so some challenges have since moved on."
+    cost: free
+    downloaded: true
+
+  # ---------- 2026 topics (Decision B, 2026-09-19): reasoning, agents + MCP + memory, context engineering, local models/quantization, DSPy ----------
+  # Private copies: private-copies/2026-topics/. Open-licensed docs (MCP, MCP SDK, Ollama, llama.cpp, DSPy) and arXiv papers: library/.
+
+  - id: raschka-reasoning-llms
+    title: "Understanding Reasoning LLMs"
+    author: "Sebastian Raschka"
+    role: further_reading
+    url: https://magazine.sebastianraschka.com/p/understanding-reasoning-llms
+    local_file: private-copies/2026-topics/raschka-understanding-reasoning-llms.pdf
+    level: core
+    weeks: [8]
+    notes: "Four ways to build reasoning models (inference-time scaling, RL, SFT+RL, distillation). 2025."
+    cost: free
+    downloaded: true
+
+  - id: anthropic-building-effective-agents
+    title: "Building effective agents"
+    author: "Anthropic (Erik Schluntz, Barry Zhang)"
+    role: further_reading
+    url: https://www.anthropic.com/engineering/building-effective-agents
+    local_file: private-copies/2026-topics/anthropic-building-effective-agents.pdf
+    level: core
+    weeks: [10]
+    notes: "Workflows vs agents; prompt chaining, routing, parallelisation, orchestrator-workers, evaluator-optimiser. Short, principle-first."
+    cost: free
+    downloaded: true
+
+  - id: mcp-docs
+    title: "Model Context Protocol (MCP): official documentation and specification"
+    author: "MCP project (Anthropic and contributors)"
+    role: offline_reading
+    url: https://modelcontextprotocol.io/
+    license: "Docs CC-BY-4.0; spec/code Apache-2.0 (some MIT)"
+    local_file: library/mcp-docs/docs/
+    level: core
+    weeks: [10]
+    notes: "How AI apps connect to tools and data. Read intro, architecture, and the build-a-server guide."
+    cost: free
+    downloaded: true
+
+  - id: mcp-python-sdk
+    title: "MCP Python SDK (README, docs, examples)"
+    author: "MCP project"
+    role: exercise
+    url: https://github.com/modelcontextprotocol/python-sdk
+    license: "MIT"
+    local_file: library/mcp-python-sdk/
+    level: core
+    weeks: [10]
+    notes: "Build a small MCP server in Python (no paid API needed). Install only into conda env datasci."
+    cost: free
+    downloaded: true
+
+  - id: dlai-mcp-anthropic
+    title: "MCP: Build Rich-Context AI Apps with Anthropic"
+    author: "DeepLearning.AI + Anthropic"
+    role: video_companion
+    url: https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic
+    level: optional
+    weeks: [10]
+    notes: "1h58m short course. Online only; cost: check."
+    cost: check
+    downloaded: false
+
+  - id: memgpt-paper
+    title: "MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)"
+    author: "Charles Packer et al."
+    role: offline_reading
+    url: https://arxiv.org/abs/2310.08560
+    license: "arXiv"
+    local_file: library/papers/memgpt-towards-llms-as-operating-systems.pdf
+    level: deep-dive
+    weeks: [10]
+    notes: "Foundational paper on agent memory tiers (the basis of Letta)."
+    cost: free
+    downloaded: true
+
+  - id: dlai-agentic-memory-langgraph
+    title: "Long-Term Agentic Memory With LangGraph"
+    author: "DeepLearning.AI + LangChain"
+    role: video_companion
+    url: https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph
+    level: optional
+    weeks: [10]
+    notes: "1h24m short course: semantic, episodic, procedural memory. Online only; cost: check."
+    cost: check
+    downloaded: false
+
+  - id: anthropic-context-engineering
+    title: "Effective context engineering for AI agents"
+    author: "Anthropic"
+    role: further_reading
+    url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+    local_file: private-copies/2026-topics/anthropic-effective-context-engineering.pdf
+    level: core
+    weeks: [10, 12]
+    notes: "Context as a finite resource: compaction, note-taking/memory, sub-agents, just-in-time retrieval."
+    cost: free
+    downloaded: true
+
+  - id: lmartin-context-engineering
+    title: "Context Engineering for Agents"
+    author: "Lance Martin"
+    role: further_reading
+    url: https://rlancemartin.github.io/2025/06/23/context_engineering/
+    local_file: private-copies/2026-topics/lmartin-context-engineering-for-agents.pdf
+    level: core
+    weeks: [12]
+    notes: "Write / select / compress / isolate framework."
+    cost: free
+    downloaded: true
+
+  - id: breunig-contexts-fail
+    title: "How Long Contexts Fail"
+    author: "Drew Breunig"
+    role: further_reading
+    url: https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html
+    local_file: private-copies/2026-topics/breunig-how-long-contexts-fail.pdf
+    level: core
+    weeks: [12]
+    notes: "Context poisoning, distraction, confusion, clash."
+    cost: free
+    downloaded: true
+
+  - id: breunig-fix-context
+    title: "How to Fix Your Context"
+    author: "Drew Breunig"
+    role: further_reading
+    url: https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html
+    local_file: private-copies/2026-topics/breunig-how-to-fix-your-context.pdf
+    level: optional
+    weeks: [12]
+    cost: free
+    downloaded: true
+
+  - id: grootendorst-quantization
+    title: "A Visual Guide to Quantization"
+    author: "Maarten Grootendorst"
+    role: further_reading
+    url: https://www.maartengrootendorst.com/blog/quantization/
+    local_file: private-copies/2026-topics/grootendorst-visual-guide-quantization.pdf
+    level: core
+    weeks: [12]
+    notes: "60+ illustrations: number formats, symmetric/asymmetric, GPTQ, GGUF, BitNet. Best beginner explanation of quantization."
+    cost: free
+    downloaded: true
+
+  - id: ollama-docs
+    title: "Ollama documentation (run models locally)"
+    author: "Ollama"
+    role: offline_reading
+    url: https://github.com/ollama/ollama
+    license: "MIT"
+    local_file: library/ollama-docs/
+    level: core
+    weeks: [12]
+    notes: "Ollama is already installed in WSL. Use 3-4B models on this PC (GTX 1650 Ti 4 GB, 15 GB RAM)."
+    cost: free
+    downloaded: true
+
+  - id: llama-cpp-docs
+    title: "llama.cpp README and docs (GGUF, quantized local inference)"
+    author: "ggml-org"
+    role: offline_reading
+    url: https://github.com/ggml-org/llama.cpp
+    license: "MIT"
+    local_file: library/llama-cpp-docs/
+    level: optional
+    weeks: [12]
+    cost: free
+    downloaded: true
+
+  - id: dspy-docs
+    title: "DSPy documentation (programming, not prompting, LMs)"
+    author: "Stanford NLP and contributors"
+    role: offline_reading
+    url: https://dspy.ai/
+    license: "MIT"
+    local_file: library/dspy-docs/docs/docs/
+    level: optional
+    weeks: [9]
+    notes: "Automatic prompt optimisation. Works with local models via Ollama."
+    cost: free
+    downloaded: true
+
+  - id: dspy-paper
+    title: "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines (Khattab et al., 2023)"
+    author: "Omar Khattab et al."
+    role: offline_reading
+    url: https://arxiv.org/abs/2310.03714
+    license: "arXiv"
+    local_file: library/papers/dspy-compiling-declarative-lm-calls.pdf
+    level: optional
+    weeks: [9]
+    cost: free
+    downloaded: true

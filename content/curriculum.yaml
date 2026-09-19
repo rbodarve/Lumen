@@ -1,0 +1,636 @@
+# Lumen curriculum: weekly core sets (~6h of outside material) + optional extras.
+# Generated 2026-09-19 from resources.yaml. Edit freely; ids must exist in resources.yaml.
+version: 1
+updated: '2026-09-19'
+budget:
+  hours_per_day: 3
+  study_days_per_week: 6
+  hours_per_week: 18
+  split:
+    lumen_lessons: 4
+    external_core_resources: 6
+    exercises: 5
+    quizzes_flashcards_review: 3
+principles:
+- Core = what fits the week's ~6h external budget. Optional = everything else for that week; never required.
+- 'Decision C: teach the lasting principles. Adapt all examples and exercises to current (2026) tools: Python 3.12 in conda
+  env datasci, current PyTorch, Pydantic/Instructor, Ollama with 3-4B local models, MCP Python SDK, Inspect for evals.'
+- 'Sources from before 2024 are marked ''dated'': use them for concepts; do not copy their tool versions, APIs, model names
+  or prices into lessons.'
+- Lessons are original explanations that cite sources by section/timestamp; MIT/Apache sources may be adapted with attribution.
+- 'Videos need internet (Decision A accepted): offline study uses transcripts; watch videos on online days.'
+weeks:
+- week: 1
+  title: Python foundations I
+  topics:
+  - variables, types, operators
+  - control flow
+  - functions
+  - strings, lists, dicts
+  - errors and debugging
+  core_hours_est: 6.0
+  core:
+  - id: think-python-3e
+    scope: Chapters 1-6
+    est_hours: 3.0
+  - id: python-tutorial-312
+    scope: Sections 3-5 (reference while coding)
+    est_hours: 1.5
+  - id: dlai-ai-python-beginners
+    scope: Course 1 modules that match the lessons (online)
+    est_hours: 1.5
+    online_or_pending: true
+  optional:
+  - yt-fcc-learn-python
+  - web-real-python
+- week: 2
+  title: Python foundations II + tooling
+  topics:
+  - classes and objects
+  - files and modules
+  - virtual/conda environments
+  - testing with pytest
+  - Git basics
+  core_hours_est: 6.0
+  core:
+  - id: think-python-3e
+    scope: Chapters 7-14
+    est_hours: 3.0
+  - id: python-tutorial-312
+    scope: Sections 6, 8, 9 (modules, errors, classes)
+    est_hours: 1.0
+  - id: pro-git-2e
+    scope: Chapters 1-3
+    est_hours: 1.6
+  - id: eyan-setting-up-python-project-for-automation
+    scope: Whole post
+    est_hours: 0.4
+    dated: true
+  optional:
+  - dlai-ai-python-beginners
+  - fsdl-l2-dev-infra
+  - yt-fcc-learn-python
+  - web-real-python
+- week: 3
+  title: Scientific Python + linear algebra
+  topics:
+  - NumPy arrays and broadcasting
+  - pandas DataFrames
+  - plotting with Matplotlib
+  - vectors, matrices, linear maps
+  - dot products and norms
+  core_hours_est: 6.0
+  core:
+  - id: python-data-science-handbook
+    scope: Chapters 2 (NumPy), 3 (pandas), 4 (Matplotlib, first half)
+    est_hours: 3.0
+  - id: yt-3b1b-essence-linear-algebra
+    scope: Chapters 1-9
+    est_hours: 1.8
+  - id: mml-book
+    scope: Chapter 2 (linear algebra), selected sections
+    est_hours: 1.2
+  optional:
+  - dlai-slides-math
+  - dlai-math-for-ml
+  - mlabonne-llm-course
+  - web-immersive-linear-algebra
+  - web-khan-linear-algebra
+- week: 4
+  title: 'Math refresher: calculus, probability, statistics'
+  topics:
+  - derivatives and gradients
+  - chain rule
+  - gradient descent
+  - probability distributions
+  - mean, variance, Bayes' rule
+  core_hours_est: 6.0
+  core:
+  - id: mml-book
+    scope: Chapter 5 (vector calculus) and chapter 6 (probability), selected; 7.1 gradient descent
+    est_hours: 3.0
+  - id: yt-statquest-statistics
+    scope: About 10 videos matching the lessons
+    est_hours: 1.5
+  - id: yt-3b1b-essence-linear-algebra
+    scope: Chapters 10-14 (determinants, eigenvectors)
+    est_hours: 1.0
+  - id: web-seeing-theory
+    scope: Chapters 1-3 (online, interactive)
+    est_hours: 0.5
+    online_or_pending: true
+  optional:
+  - dlai-slides-math
+  - dlai-math-for-ml
+  - mlabonne-llm-course
+  - web-immersive-linear-algebra
+  - web-khan-calculus
+  - web-khan-probability-statistics
+- week: 5
+  title: Machine learning fundamentals
+  topics:
+  - supervised learning
+  - train/validation/test splits
+  - overfitting and regularisation
+  - metrics
+  - scikit-learn workflow
+  core_hours_est: 5.5
+  core:
+  - id: python-data-science-handbook
+    scope: Chapter 5 (machine learning), selected sections
+    est_hours: 3.5
+  - id: fsdl-l1-when-to-use-ml
+    scope: Lecture notes
+    est_hours: 0.4
+    dated: true
+  - id: eyan-first-rule-of-ml
+    scope: Whole post
+    est_hours: 0.2
+    dated: true
+  - id: eyan-testing-ml
+    scope: Whole post
+    est_hours: 0.4
+    dated: true
+  - id: dlai-mly
+    scope: Chapters on dev/test sets and error analysis (after download)
+    est_hours: 1.0
+    online_or_pending: true
+  optional:
+  - dlai-slides-mls
+  - dlai-ml-specialization
+  - eyan-unit-testing-ml
+  - eyan-design-patterns
+  - mlabonne-llm-course
+  - yt-statquest-statistics
+  - yt-fcc-ml-for-everybody
+  - web-udacity-intro-ml
+- week: 6
+  title: Neural networks + PyTorch
+  topics:
+  - neurons, layers, activations
+  - backpropagation
+  - tensors and autograd
+  - training loops
+  - debugging training
+  core_hours_est: 5.5
+  core:
+  - id: yt-3b1b-what-is-a-neural-network
+    scope: Whole video
+    est_hours: 0.3
+  - id: yt-loeber-pytorch-tutorials
+    scope: Videos 1-12
+    est_hours: 2.5
+  - id: lilog-dl-overview
+    scope: Whole post
+    est_hours: 0.3
+    dated: true
+  - id: fsdl-l3-troubleshooting
+    scope: Lecture notes
+    est_hours: 0.5
+    dated: true
+  - id: dlai-slides-dls
+    scope: Course 1 slides (after download)
+    est_hours: 1.5
+    online_or_pending: true
+  - id: lilog-overfit
+    scope: Sections 1-2
+    est_hours: 0.4
+    dated: true
+  optional:
+  - dlai-dl-specialization
+  - mlabonne-llm-course
+  - yt-fcc-deep-learning-crash-course
+  - web-fastai-practical-dl
+- week: 7
+  title: Text, embeddings, and transformers
+  topics:
+  - tokenization
+  - word embeddings
+  - attention
+  - the transformer
+  - 'sampling: temperature, top-k, top-p'
+  core_hours_est: 5.1
+  core:
+  - id: hamel-tokenizer-gotchas
+    scope: Whole note
+    est_hours: 0.1
+    dated: true
+  - id: llmeng-token-counter
+    scope: Run it (tiktoken, free)
+    est_hours: 0.3
+  - id: web-alammar-illustrated-word2vec
+    scope: Whole article
+    est_hours: 0.6
+  - id: eyan-attention
+    scope: Whole post
+    est_hours: 0.2
+    dated: true
+  - id: umar-attention-is-all-you-need
+    scope: Whole video
+    est_hours: 1.0
+    online_or_pending: true
+    dated: true
+  - id: dlai-attention-transformers
+    scope: Whole short course (online)
+    est_hours: 1.3
+    online_or_pending: true
+  - id: fsdl-llm-foundations
+    scope: Whole lecture
+    est_hours: 0.8
+    dated: true
+  - id: chip-sampling
+    scope: Whole post
+    est_hours: 0.4
+  - id: web-voita-word-embeddings
+    scope: First half
+    est_hours: 0.4
+  optional:
+  - dlai-slides-nlp
+  - dlai-nlp-guide
+  - lilog-word-embedding
+  - lilog-attention
+  - lilog-generalized-lm
+  - lilog-transformer-family-v2
+  - fsdl-l7-foundation-models
+  - llmeng-glossary
+  - mlabonne-llm-course
+  - mlabonne-nb-23-decoding-strategies-in-large-language-mo
+  - yt-loeber-pytorch-tutorials
+  - web-kaggle-nlp-guide
+  - web-realpython-nlp-spacy
+  - web-tae-pytorch-rnn
+  - web-colah-understanding-lstms
+  - umar-bert-explained
+  - umar-coding-transformer
+- week: 8
+  title: 'How LLMs are built: pretraining, fine-tuning, alignment, reasoning'
+  topics:
+  - pretraining and scaling
+  - LLaMA-style architecture
+  - fine-tuning and LoRA
+  - RLHF and DPO
+  - reasoning models
+  core_hours_est: 5.5
+  core:
+  - id: fsdl-train-your-own-llm
+    scope: Whole talk
+    est_hours: 0.5
+    dated: true
+  - id: umar-llama-explained
+    scope: Whole video
+    est_hours: 1.2
+    online_or_pending: true
+    dated: true
+  - id: umar-lora
+    scope: Whole video
+    est_hours: 0.4
+    online_or_pending: true
+    dated: true
+  - id: mllm-when-why-finetune
+    scope: First half (when and why to fine-tune)
+    est_hours: 1.3
+  - id: chip-rlhf
+    scope: Whole post
+    est_hours: 0.9
+    dated: true
+  - id: raschka-reasoning-llms
+    scope: Whole post
+    est_hours: 0.6
+  - id: hamel-finetuning-valuable
+    scope: Whole note
+    est_hours: 0.1
+  - id: lilog-why-we-think
+    scope: Sections on chain-of-thought and test-time compute
+    est_hours: 0.5
+  optional:
+  - dlai-genai-with-llms
+  - dlai-post-training
+  - lilog-scaling-laws
+  - lilog-human-data
+  - lilog-reward-hacking
+  - mllm-finetuning-dead
+  - mllm-finetune-in-prod
+  - mllm-data-curation
+  - mllm-napkin-math-1
+  - mllm-napkin-math-2
+  - eyan-llm-reading-list
+  - eyan-synthetic
+  - fsdl-l7-foundation-models
+  - fsdl-llm-foundations
+  - llmeng-roadmap
+  - llmeng-glossary
+  - mlabonne-llm-course
+  - mlabonne-nb-01-llm-autoeval
+  - mlabonne-nb-02-lazymergekit
+  - mlabonne-nb-03-lazyaxolotl
+  - mlabonne-nb-04-autoquant
+  - mlabonne-nb-05-model-family-tree
+  - mlabonne-nb-06-zerospace
+  - mlabonne-nb-07-autoabliteration
+  - mlabonne-nb-08-autodedup
+  - mlabonne-nb-09-fine-tune-llama-3-1-with-unsloth
+  - mlabonne-nb-10-fine-tune-llama-3-with-orpo
+  - mlabonne-nb-11-fine-tune-mistral-7b-with-dpo
+  - mlabonne-nb-12-fine-tune-mistral-7b-with-qlora
+  - mlabonne-nb-13-fine-tune-codellama-using-axolotl
+  - mlabonne-nb-14-fine-tune-llama-2-with-qlora
+  - mlabonne-nb-19-merge-llms-with-mergekit
+  - mlabonne-nb-20-create-moes-with-mergekit
+  - mlabonne-nb-23-decoding-strategies-in-large-language-mo
+  - umar-rlhf
+  - umar-dpo
+  - umar-coding-llama2
+  - umar-mistral-mixtral
+  - chip-sampling
+  - chip-multimodal
+- week: 9
+  title: Prompting, structured outputs, RAG I
+  topics:
+  - prompting principles and techniques
+  - structured outputs with Pydantic/Instructor
+  - embeddings and vector search
+  - a basic RAG pipeline
+  core_hours_est: 5.7
+  core:
+  - id: lilog-prompt-engineering
+    scope: Whole post
+    est_hours: 0.6
+    dated: true
+  - id: eyan-prompting
+    scope: Whole post
+    est_hours: 0.5
+  - id: instructor-learning-path
+    scope: Getting started + patterns + validation
+    est_hours: 1.4
+  - id: instructor-prompting-guide
+    scope: Zero-shot, few-shot, thought generation pages
+    est_hours: 0.8
+  - id: umar-rag
+    scope: Whole video
+    est_hours: 0.8
+    online_or_pending: true
+    dated: true
+  - id: mllm-rag-basics
+    scope: Whole talk
+    est_hours: 1.0
+  - id: fsdl-augmented-lms
+    scope: Retrieval part
+    est_hours: 0.6
+    dated: true
+  optional:
+  - dlai-pydantic-llm
+  - dlai-rag
+  - lilog-odqa
+  - hamel-show-me-the-prompt
+  - hamel-rag-not-dead
+  - mllm-prompt-engineering
+  - mllm-rag-beyond-basics
+  - eyan-search-query-matching
+  - eyan-llm-patterns
+  - fsdl-prompt-engineering
+  - llmeng-roadmap
+  - llmeng-glossary
+  - llmeng-rag-chatbot
+  - mlabonne-llm-course
+  - mlabonne-nb-22-improve-chatgpt-with-knowledge-graphs
+  - instructor-concepts
+  - instructor-ollama
+  - instructor-tutorials
+  - instructor-docs
+  - chip-llm-engineering
+  - dspy-docs
+  - dspy-paper
+- week: 10
+  title: RAG II, agents, tools, MCP, memory
+  topics:
+  - improving retrieval (hybrid, reranking)
+  - tool use and function calling
+  - workflows vs agents
+  - 'MCP: connecting tools and data'
+  - agent memory
+  - context engineering basics
+  core_hours_est: 6.0
+  core:
+  - id: mllm-rag-systematic
+    scope: Whole talk
+    est_hours: 1.1
+  - id: anthropic-building-effective-agents
+    scope: Whole post
+    est_hours: 0.4
+  - id: chip-agents
+    scope: Whole post
+    est_hours: 1.1
+  - id: mcp-docs
+    scope: Introduction, architecture, build-a-server guide
+    est_hours: 1.0
+  - id: mcp-python-sdk
+    scope: Build a small local MCP server (exercise)
+    est_hours: 1.5
+  - id: anthropic-context-engineering
+    scope: Whole post
+    est_hours: 0.4
+  - id: lilog-agents
+    scope: Memory and tool-use sections
+    est_hours: 0.5
+    dated: true
+  optional:
+  - dlai-rag
+  - dlai-advanced-retrieval-chroma
+  - dlai-agentic-ai
+  - lilog-harness
+  - hamel-rag-not-dead
+  - mllm-function-calling
+  - eyan-llm-patterns
+  - eyan-llm-problems
+  - eyan-llm-lessons
+  - fsdl-augmented-lms
+  - fsdl-agents
+  - fsdl-askfsdl
+  - llmeng-roadmap
+  - llmeng-glossary
+  - llmeng-rag-chatbot
+  - mlabonne-llm-course
+  - mlabonne-nb-22-improve-chatgpt-with-knowledge-graphs
+  - instructor-concepts
+  - instructor-tutorials
+  - instructor-docs
+  - chip-llm-engineering
+  - dlai-mcp-anthropic
+  - memgpt-paper
+  - dlai-agentic-memory-langgraph
+- week: 11
+  title: Evaluation, safety, and reliability
+  topics:
+  - why evals matter
+  - error analysis
+  - LLM-as-judge
+  - hallucination
+  - prompt injection and adversarial attacks
+  - guardrails
+  core_hours_est: 5.4
+  core:
+  - id: hamel-your-product-needs-evals
+    scope: Whole post
+    est_hours: 0.5
+  - id: eyan-product-evals
+    scope: Whole post
+    est_hours: 0.2
+  - id: hamel-llm-judge
+    scope: Whole post
+    est_hours: 0.9
+  - id: mllm-inspect-evals
+    scope: Whole talk (Inspect runs with local models)
+    est_hours: 1.2
+  - id: eyan-evals
+    scope: Whole post
+    est_hours: 0.9
+  - id: lilog-hallucination
+    scope: Sections 1-3
+    est_hours: 0.6
+  - id: lilog-adversarial
+    scope: Prompt injection and jailbreak sections
+    est_hours: 0.5
+    dated: true
+  - id: llmeng-security-checklist
+    scope: Whole checklist
+    est_hours: 0.2
+  - id: hamel-field-guide
+    scope: First half
+    est_hours: 0.4
+  optional:
+  - dlai-mly
+  - dlai-guardrails
+  - lilog-toxicity
+  - hamel-evals-faq
+  - hamel-eval-smell
+  - hamel-eval-tools
+  - hamel-inspect-ai
+  - hamel-adversarial-validation
+  - mllm-eval-deep-dive
+  - mllm-eval-text2sql
+  - mllm-instrument-evaluate
+  - eyan-llm-patterns
+  - eyan-llm-evaluators
+  - eyan-eval-process
+  - eyan-qa-evals
+  - eyan-abstractive
+  - eyan-labeling-guidelines
+  - fsdl-l4-data
+  - fsdl-l9-ethics
+  - fsdl-llmops
+  - llmeng-roadmap
+  - llmeng-glossary
+  - mlabonne-llm-course
+  - mlabonne-nb-21-uncensor-any-llm-with-abliteration
+  - umar-interpretability
+  - instructor-docs
+  - chip-model-routing
+- week: 12
+  title: 'Production: serving, local models, context engineering, monitoring'
+  topics:
+  - system architecture of GenAI apps
+  - latency and cost
+  - quantization and running models locally
+  - context engineering
+  - deployment and monitoring
+  - capstone design
+  core_hours_est: 6.0
+  core:
+  - id: chip-genai-platform
+    scope: Whole post
+    est_hours: 1.2
+  - id: grootendorst-quantization
+    scope: Whole guide
+    est_hours: 0.5
+  - id: umar-quantization
+    scope: Whole video
+    est_hours: 0.8
+    online_or_pending: true
+    dated: true
+  - id: ollama-docs
+    scope: README, model import, API, context-length pages
+    est_hours: 0.7
+  - id: lmartin-context-engineering
+    scope: Whole post
+    est_hours: 0.2
+  - id: breunig-contexts-fail
+    scope: Whole post
+    est_hours: 0.2
+  - id: hamel-llm-latency
+    scope: Whole note
+    est_hours: 0.3
+    dated: true
+  - id: chip-pitfalls
+    scope: Whole post
+    est_hours: 0.3
+  - id: fsdl-l5-deployment
+    scope: Lecture notes
+    est_hours: 0.6
+    dated: true
+  - id: chip-distribution-shifts
+    scope: Sections on shift types and monitoring
+    est_hours: 0.8
+    dated: true
+  - id: eyan-ml-design-docs
+    scope: Whole post (for the capstone design)
+    est_hours: 0.4
+    dated: true
+  optional:
+  - dlai-mlops
+  - dlai-vllm
+  - lilog-inference-opt
+  - lilog-train-large
+  - hamel-vllm-large-models
+  - hamel-ai-product-engineering
+  - mllm-deploying-finetuned
+  - mllm-llms-command-line
+  - eyan-design-patterns
+  - eyan-llm-patterns
+  - eyan-llm-lessons
+  - eyan-practical-guide-to-maintaining-machine-l
+  - eyan-challenges-after-deploying-machine-learn
+  - eyan-testing-pipelines
+  - eyan-conf-lessons
+  - fsdl-l2-dev-infra
+  - fsdl-l6-continual-learning
+  - fsdl-llmops
+  - fsdl-ux-luis
+  - llmeng-roadmap
+  - llmeng-glossary
+  - mlabonne-llm-course
+  - mlabonne-nb-01-llm-autoeval
+  - mlabonne-nb-02-lazymergekit
+  - mlabonne-nb-03-lazyaxolotl
+  - mlabonne-nb-04-autoquant
+  - mlabonne-nb-06-zerospace
+  - mlabonne-nb-07-autoabliteration
+  - mlabonne-nb-08-autodedup
+  - mlabonne-nb-15-introduction-to-quantization
+  - mlabonne-nb-16-4-bit-quantization-using-gptq
+  - mlabonne-nb-17-quantization-with-gguf-and-llama-cpp
+  - mlabonne-nb-18-exllamav2-the-fastest-library-to-run-llm
+  - chip-llm-engineering
+  - chip-model-routing
+  - anthropic-context-engineering
+  - breunig-fix-context
+  - llama-cpp-docs
+- week: 13
+  title: Buffer, review, capstone design
+  topics:
+  - catch up on any week
+  - review weak topics (flashcards, weekly quizzes)
+  - write a capstone design doc
+  core_hours_est: 1.7
+  core:
+  - id: llmeng-interview-questions
+    scope: Self-test
+    est_hours: 1.0
+  - id: eyan-how-to-keep-learning
+    scope: Whole post
+    est_hours: 0.2
+    dated: true
+  - id: chip-open-challenges
+    scope: Optional reading
+    est_hours: 0.5
+    dated: true
+  optional: []
