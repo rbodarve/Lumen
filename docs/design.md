@@ -1,0 +1,69 @@
+# Lumen design (v1, 2026-09-19)
+
+An offline desktop app for self-studying AI engineering over 12+1 weeks.
+**No AI inside the app. No network access at runtime.** Content is plain files; the app reads them.
+
+## Folders
+```
+lumen/
+  src/lumen/            app code (Python 3.12, PySide6)
+    __main__.py         entry point: python -m lumen
+    qtenv.py            sets Qt paths BEFORE PySide6 is imported (see "WSL notes")
+    paths.py            project folders
+    content.py          loads curriculum.yaml, resources.yaml, lessons, quizzes, cards
+    render.py           Markdown -> HTML (Pygments code, KaTeX math, no remote URLs)
+    db.py               SQLite (data/lumen.db) with numbered migrations
+    offline.py          blocks every http(s) request from the web view
+    ui/                 Qt widgets (main window, course map, lesson view, ...)
+    assets/             lumen.css, katex/ (vendored, MIT)
+  content/              course content (committed; original text only)
+    resources.yaml      every source: role, license, local file, weeks
+    curriculum.yaml     per week: topics, ~6h core set (id + scope + hours), optional list
+    week-01/NN-slug.md  lessons (YAML front matter + Markdown)
+    week-01/NN-slug.quiz.yaml, NN-slug.cards.yaml   (A2)
+  sources/              build_sources.py, fetch_transcripts.py, index.yaml (committed)
+    text/ maps/ transcripts/   derived from copyrighted sources (git-ignored)
+  library/ private-copies/     downloaded sources (git-ignored, personal use)
+  data/lumen.db         personal progress (git-ignored)
+  tests/                pytest
+  docs/                 design.md, progress.md
+```
+
+## Lesson file format
+```markdown
+---
+id: w01-01-first-program        # unique, stable (used as the database key)
+title: Your first Python program
+week: 1
+order: 1
+minutes: 40                     # expected reading time
+objectives: [run Python code, use print() and variables]
+sources:                        # ids from resources.yaml + which part
+  - {id: think-python-3e, scope: "Chapter 1"}
+verified: false                 # set true once you've checked it against the sources
+---
+Markdown body. Inline math $a^2+b^2=c^2$, display math $$\sum_i x_i$$, fenced ```python code.
+```
+
+## Database (SQLite, data/lumen.db)
+Schema version in `PRAGMA user_version`; each migration is a numbered SQL block applied once.
+- `lesson_progress(lesson_id PK, status, started_at, completed_at, seconds_spent)`
+- `lesson_verified(lesson_id PK, verified_at)`
+- `notes(id, lesson_id, body, created_at, updated_at)`, `bookmarks(lesson_id PK, created_at)`
+- `error_reports(id, lesson_id, body, created_at, resolved_at)`  (fed back into content sessions)
+- `quiz_attempts(id, lesson_id, question_id, correct, answered_at)`  (A2)
+- `cards(card_id PK, lesson_id, ease, interval_days, repetitions, due_on)`, `card_reviews(...)`  (A2, SM-2)
+- `study_log(day, seconds)`, `settings(key PK, value)`  (pace, target, UI state)
+
+## Rules the code must keep
+- Offline: the web view may only load local files and inline data; http(s) is blocked (offline.py).
+  Online resources (videos, Khan Academy, ...) are shown as links only; the user opens them in their own browser.
+- Content is separate from code: the app never edits content files (except via explicit user actions in later phases).
+- Private copies and library files are opened for reading only and never exported or uploaded.
+- Everything below the UI (content, render, db) is testable without a window.
+
+## WSL notes
+datasci also contains conda's PyQt 6.9 whose qt.conf redirects Qt paths. qtenv.py points
+QT_PLUGIN_PATH, QTWEBENGINEPROCESS_PATH, resources and locales at PySide6's own Qt, and uses
+QT_QPA_PLATFORM=wayland (the X11 plugin needs libxcb-cursor0, not installed). GPU is unavailable
+to Chromium in WSL, so rendering falls back to software (harmless warnings).

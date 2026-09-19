@@ -1,0 +1,11 @@
+[project]
+name = "lumen"
+version = "0.1.0"
+description = "Offline study app for AI engineering (no AI inside, no network at runtime)"
+requires-python = ">=3.12"
+dependencies = ["PySide6>=6.7", "PyYAML>=6", "Markdown>=3.5", "Pygments>=2.17"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
