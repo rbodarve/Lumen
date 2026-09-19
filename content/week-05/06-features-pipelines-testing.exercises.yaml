@@ -1,0 +1,174 @@
+exercises:
+  - id: e1
+    title: "A mixed-type preprocessor"
+    minutes: 15
+    prompt: |
+      Write `make_preprocessor(numeric_cols, categorical_cols)` returning a `ColumnTransformer` that:
+
+      - for numeric columns: imputes missing values with the median, then standardises
+      - for categorical columns: one-hot encodes, ignoring unknown categories
+
+      The output should be a plain array (pass `sparse_output=False` to `OneHotEncoder` to keep it simple).
+    starter: |
+      from sklearn.compose import ColumnTransformer
+      from sklearn.impute import SimpleImputer
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+
+      def make_preprocessor(numeric_cols, categorical_cols):
+          return None
+    checks:
+      - name: "right number of columns, no NaNs"
+        code: |
+          import numpy as np, pandas as pd
+          df = pd.DataFrame({"age": [30, np.nan, 50, 40], "spend": [10.0, 20, 30, 40],
+                             "plan": ["free", "pro", "pro", "team"]})
+          out = student.make_preprocessor(["age", "spend"], ["plan"]).fit_transform(df)
+          assert out.shape == (4, 5), f"shape {out.shape} (2 numeric + 3 plan categories)"
+          assert not np.isnan(out).any(), "NaN left in output"
+      - name: "numeric columns standardised, missing age filled with the median"
+        code: |
+          import numpy as np, pandas as pd
+          df = pd.DataFrame({"age": [30, np.nan, 50, 40], "spend": [10.0, 20, 30, 40], "plan": ["a", "b", "a", "b"]})
+          out = student.make_preprocessor(["age", "spend"], ["plan"]).fit_transform(df)
+          assert np.allclose(out[:, :2].mean(axis=0), 0) and np.allclose(out[:, 1].std(), 1), "not standardised"
+          assert np.isclose(out[1, 0], out[3, 0]), "missing age should become the median (40)"
+      - name: "unseen category doesn't crash"
+        code: |
+          import pandas as pd
+          tr = pd.DataFrame({"x": [1.0, 2.0], "c": ["a", "b"]})
+          p = student.make_preprocessor(["x"], ["c"]).fit(tr)
+          out = p.transform(pd.DataFrame({"x": [3.0], "c": ["zzz"]}))
+          assert out.shape == (1, 3) and out[0, 1:].sum() == 0, f"got {out!r}"
+    hints:
+      - "`ColumnTransformer([(\"num\", make_pipeline(SimpleImputer(strategy=\"median\"), StandardScaler()), numeric_cols), (\"cat\", OneHotEncoder(...), categorical_cols)])`"
+    solution: |
+      ```python
+      from sklearn.compose import ColumnTransformer
+      from sklearn.impute import SimpleImputer
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+
+      def make_preprocessor(numeric_cols, categorical_cols):
+          return ColumnTransformer([
+              ("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), numeric_cols),
+              ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categorical_cols),
+          ])
+      ```
+
+  - id: e2
+    title: "A TF-IDF ticket router"
+    minutes: 15
+    prompt: |
+      Write `make_text_model()` returning an unfitted Pipeline of `TfidfVectorizer()` then
+      `LogisticRegression(max_iter=1000)`. The checks train it on a tiny set of support tickets and ask it
+      to route new ones. Afterwards, write your own tricky tickets that share no words with the training
+      data. What happens?
+    starter: |
+      def make_text_model():
+          return None
+    checks:
+      - name: "TF-IDF followed by logistic regression"
+        code: |
+          from sklearn.feature_extraction.text import TfidfVectorizer
+          from sklearn.linear_model import LogisticRegression
+          m = student.make_text_model()
+          assert [type(s) for _, s in m.steps] == [TfidfVectorizer, LogisticRegression], f"steps {m.steps}"
+      - name: "routes obvious new tickets"
+        code: |
+          texts = ["I was charged twice this month", "refund my payment please", "my invoice amount is wrong",
+                   "billing charged my card again", "app crashes when I log in", "login page shows an error",
+                   "the app is very slow and crashes", "error message after the update",
+                   "how do I change my password", "where can I change my email address",
+                   "how do I export my data", "can I change my username"]
+          labels = ["billing"] * 4 + ["bug"] * 4 + ["howto"] * 4
+          m = student.make_text_model().fit(texts, labels)
+          got = list(m.predict(["charged twice on my card", "the app crashes with an error", "how do I change my address"]))
+          assert got == ["billing", "bug", "howto"], f"got {got}"
+    hints:
+      - "`make_pipeline(TfidfVectorizer(), LogisticRegression(max_iter=1000))`"
+    solution: |
+      ```python
+      from sklearn.feature_extraction.text import TfidfVectorizer
+      from sklearn.linear_model import LogisticRegression
+      from sklearn.pipeline import make_pipeline
+
+
+      def make_text_model():
+          return make_pipeline(TfidfVectorizer(), LogisticRegression(max_iter=1000))
+      ```
+
+      "Money taken two times" shares no words with the training data. Its TF-IDF vector is all zeros, and
+      the probabilities come out about 0.35 / 0.35 / 0.30: a guess (it happens to say "bug"). "Two deductions
+      appeared on my statement" matches only "my", which appears in every class, and gets routed to "howto". That's the synonym
+      problem that embeddings (week 8) and LLM-based classifiers solve.
+
+  - id: e3
+    title: "Behavioural test helpers"
+    minutes: 20
+    prompt: |
+      Write two helpers for post-train tests. `model` is any fitted classifier with `predict_proba`, and `row`
+      is a one-row pandas DataFrame.
+
+      - `invariant(model, row, column, values, tol=1e-9)`: return `True` if setting `column` to each of
+        `values` changes the positive-class probability (column 1 of `predict_proba`) by at most `tol`
+      - `increases(model, row, column, low, high)`: return `True` if the positive-class probability with
+        `column = high` is at least the probability with `column = low`
+
+      Don't modify `row` itself.
+    starter: |
+      def invariant(model, row, column, values, tol=1e-9):
+          return False
+
+
+      def increases(model, row, column, low, high):
+          return False
+    checks:
+      - name: "invariance on a model that ignores the column"
+        code: |
+          import pandas as pd
+          class M:
+              def predict_proba(self, X):
+                  p = min(1.0, X["failed_payments"].iloc[0] / 10)
+                  return [[1 - p, p]]
+          row = pd.DataFrame([{"name": "Ana", "failed_payments": 3}])
+          assert student.invariant(M(), row, "name", ["Ben", "Chen", "Dee"])
+          assert not student.invariant(M(), row, "failed_payments", [0, 5])
+          assert row["name"].iloc[0] == "Ana" and row["failed_payments"].iloc[0] == 3, "row was modified"
+      - name: "directional expectation"
+        code: |
+          import pandas as pd
+          class M:
+              def predict_proba(self, X):
+                  p = min(1.0, X["failed_payments"].iloc[0] / 10)
+                  return [[1 - p, p]]
+          class Bad:
+              def predict_proba(self, X):
+                  p = max(0.0, 1 - X["failed_payments"].iloc[0] / 10)
+                  return [[1 - p, p]]
+          row = pd.DataFrame([{"failed_payments": 3}])
+          assert student.increases(M(), row, "failed_payments", 0, 5)
+          assert not student.increases(Bad(), row, "failed_payments", 0, 5)
+    hints:
+      - "`changed = row.copy(); changed[column] = value` leaves the original alone."
+      - "`model.predict_proba(changed)[0][1]` is the positive-class probability."
+    solution: |
+      ```python
+      def _p(model, row, column, value):
+          changed = row.copy()
+          changed[column] = value
+          return model.predict_proba(changed)[0][1]
+
+
+      def invariant(model, row, column, values, tol=1e-9):
+          base = model.predict_proba(row)[0][1]
+          return all(abs(_p(model, row, column, v) - base) <= tol for v in values)
+
+
+      def increases(model, row, column, low, high):
+          return _p(model, row, column, high) >= _p(model, row, column, low)
+      ```
+
+      In a pytest file these become one-line tests: `assert invariant(model, customer, "name", ["A", "B"])`.

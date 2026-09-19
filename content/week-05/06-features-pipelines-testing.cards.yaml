@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "OneHotEncoder(handle_unknown=\"ignore\")"
+    back: "One 0/1 column per category; a category unseen in training becomes all zeros instead of an error."
+  - id: c2
+    front: "SimpleImputer(strategy=\"median\")"
+    back: "Fills missing values with the median learned from the training data."
+  - id: c3
+    front: "TF-IDF"
+    back: "Word weight grows with its count in this text and shrinks with the number of texts containing it; rows normalised to unit length."
+  - id: c4
+    front: "Three levels of ML tests"
+    back: "Pre-train (implementation correct), post-train behaviour (invariance, direction, minimum functionality), evaluation (metric thresholds)."
+  - id: c5
+    front: "Directional expectation test"
+    back: "Changing a feature one way must move the prediction the expected way (e.g. more failed payments must not lower churn risk)."
+  - id: c6
+    front: "Why put preprocessing in the Pipeline?"
+    back: "It's learned from training data only (no leakage), is cross-validated with the model, and is saved and deployed as one object."

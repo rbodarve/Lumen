@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why use one-hot encoding for a 'colour' column instead of red=1, green=2, blue=3?"
+    choices: ["It uses less memory", "Integers invent an order and distances that the model takes literally",
+              "scikit-learn can't read integers", "One-hot removes missing values"]
+    answer: 1
+    explain: "One column per category lets each category have its own weight with no fake ordering."
+    source: {id: python-data-science-handbook, scope: "Notebook 5.04: categorical features"}
+
+  - id: q2
+    type: mcq
+    prompt: "In TF-IDF, why does a word like 'the' get almost no weight?"
+    choices: ["It's short", "It appears in nearly every document, so its inverse document frequency is tiny",
+              "It's removed by the tokenizer", "It's always misspelled"]
+    answer: 1
+    explain: "IDF falls as more documents contain the word."
+
+  - id: q3
+    type: mcq
+    prompt: "A test checks that changing a customer's name doesn't change the churn prediction. What kind of test is it?"
+    choices: ["Pre-train unit test", "Invariance test", "Directional expectation test", "Evaluation threshold test"]
+    answer: 1
+    explain: "Changing something irrelevant shouldn't change the output: invariance."
+    source: {id: eyan-testing-ml, scope: "Post-train tests: invariance"}
+
+  - id: q4
+    type: short
+    prompt: "Which scikit-learn class applies different preprocessing to different columns of a DataFrame?"
+    answer: ["ColumnTransformer", "columntransformer", "sklearn.compose.ColumnTransformer"]
+    explain: "ColumnTransformer, usually as the first step of a Pipeline."
+
+  - id: q5
+    type: mcq
+    prompt: "What's the main weakness of bag-of-words compared with embeddings?"
+    choices: ["It's too slow", "It sees no similarity between different words with the same meaning",
+              "It can't handle long texts", "It needs a GPU"]
+    answer: 1
+    explain: "'car' and 'automobile' share no columns; embeddings place them close together."
+
+  - id: q6
+    type: multi
+    prompt: "Which are useful pre-train tests? (choose all that apply)"
+    choices: ["The model can overfit a tiny batch", "Output probabilities lie between 0 and 1",
+              "Feature functions give hand-computed results on small inputs", "Test accuracy beats the production model"]
+    answer: [0, 1, 2]
+    explain: "Comparing accuracy against the production model is an evaluation test, run after training."
