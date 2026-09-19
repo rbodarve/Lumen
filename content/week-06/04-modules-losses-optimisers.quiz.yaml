@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What's the correct order of the five-line training step?"
+    choices: ["forward, loss, step, backward, zero_grad", "zero_grad, forward, loss, backward, step",
+              "backward, forward, loss, step, zero_grad", "forward, backward, loss, zero_grad, step"]
+    answer: 1
+    explain: "Clear old gradients, compute the loss, backpropagate, then update."
+    source: {id: yt-loeber-pytorch-tutorials, scope: "Video 5: training pipeline"}
+
+  - id: q2
+    type: mcq
+    prompt: "A module stores its layers as `self.layers = [nn.Linear(4, 4), nn.Linear(4, 2)]`. What goes wrong?"
+    choices: ["Nothing", "The layers aren't registered, so model.parameters() misses them and they never train",
+              "forward can't loop over a list", "It raises an error at construction"]
+    answer: 1
+    explain: "Use nn.ModuleList (or nn.Sequential) so the layers are registered."
+
+  - id: q3
+    type: mcq
+    prompt: "For 10-class classification with nn.CrossEntropyLoss, what should the model's last layer output?"
+    choices: ["Softmax probabilities", "10 raw logits", "One number", "One-hot vectors"]
+    answer: 1
+    explain: "The loss applies log-softmax itself; adding softmax in the model applies it twice."
+
+  - id: q4
+    type: short
+    prompt: "How many parameters does nn.Linear(16, 2) have?"
+    answer: ["34"]
+    explain: "16 × 2 weights + 2 biases = 34."
+
+  - id: q5
+    type: mcq
+    prompt: "Which loss fits a multi-label problem (each example can have several tags, each yes/no)?"
+    choices: ["CrossEntropyLoss", "BCEWithLogitsLoss", "MSELoss", "L1Loss"]
+    answer: 1
+    explain: "One independent sigmoid per label: BCEWithLogitsLoss with 0/1 float targets."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["AdamW is the usual optimiser for training and fine-tuning LLMs", "state_dict() holds the parameter tensors",
+              "You should call model.forward(x) instead of model(x)", "torch.manual_seed makes initialisation repeatable"]
+    answer: [0, 1, 3]
+    explain: "Call model(x): it runs forward plus PyTorch's hooks."

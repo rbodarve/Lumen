@@ -1,0 +1,169 @@
+exercises:
+  - id: e1
+    title: "A Sequential MLP"
+    minutes: 10
+    prompt: |
+      Write `build_mlp(d_in, hidden, d_out)` returning an `nn.Sequential` of Linear → ReLU → Linear, and
+      `count_params(model)` returning the number of trainable parameters.
+    starter: |
+      import torch
+      from torch import nn
+
+
+      def build_mlp(d_in, hidden, d_out):
+          return nn.Sequential(nn.Linear(d_in, d_out))
+
+
+      def count_params(model):
+          return 0
+    checks:
+      - name: "structure and output shape"
+        code: |
+          import torch
+          from torch import nn
+          m = student.build_mlp(784, 128, 10)
+          assert [type(l) for l in m] == [nn.Linear, nn.ReLU, nn.Linear], f"layers {[type(l).__name__ for l in m]}"
+          assert m(torch.randn(3, 784)).shape == (3, 10)
+      - name: "parameter counts"
+        code: |
+          assert student.count_params(student.build_mlp(784, 128, 10)) == 101770
+          assert student.count_params(student.build_mlp(2, 16, 2)) == 82
+    hints:
+      - "`sum(p.numel() for p in model.parameters() if p.requires_grad)`"
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+
+
+      def build_mlp(d_in, hidden, d_out):
+          return nn.Sequential(nn.Linear(d_in, hidden), nn.ReLU(), nn.Linear(hidden, d_out))
+
+
+      def count_params(model):
+          return sum(p.numel() for p in model.parameters() if p.requires_grad)
+      ```
+
+  - id: e2
+    title: "A deep MLP module"
+    minutes: 15
+    prompt: |
+      Write a class `DeepMLP(nn.Module)` with `__init__(self, d_in, hidden_sizes, d_out)`, where
+      `hidden_sizes` is a list like `[64, 32]`. It builds one `nn.Linear` per step (d_in → 64 → 32 → d_out),
+      applies ReLU after every layer except the last, and returns logits. Keep the layers in an `nn.ModuleList`
+      (the checks make sure every parameter is registered).
+    starter: |
+      import torch
+      from torch import nn
+
+
+      class DeepMLP(nn.Module):
+          def __init__(self, d_in, hidden_sizes, d_out):
+              super().__init__()
+              sizes = [d_in] + list(hidden_sizes) + [d_out]
+              self.layers = [nn.Linear(a, b) for a, b in zip(sizes, sizes[1:])]
+
+          def forward(self, x):
+              for layer in self.layers:
+                  x = torch.relu(layer(x))
+              return x
+    checks:
+      - name: "all parameters registered"
+        code: |
+          m = student.DeepMLP(10, [64, 32], 3)
+          n = sum(p.numel() for p in m.parameters())
+          assert n == 10 * 64 + 64 + 64 * 32 + 32 + 32 * 3 + 3, f"{n} parameters registered (a plain list registers none)"
+      - name: "no ReLU on the output: logits can be negative"
+        code: |
+          import torch
+          torch.manual_seed(0)
+          out = student.DeepMLP(5, [8], 4)(torch.randn(50, 5))
+          assert out.shape == (50, 4) and (out < 0).any(), "outputs are never negative: ReLU applied to the last layer?"
+      - name: "works with no hidden layers (plain linear model)"
+        code: |
+          import torch
+          m = student.DeepMLP(3, [], 2)
+          assert sum(p.numel() for p in m.parameters()) == 8 and m(torch.randn(4, 3)).shape == (4, 2)
+    hints:
+      - "`self.layers = nn.ModuleList(...)`"
+      - "In forward, apply ReLU only when `i < len(self.layers) - 1`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+
+
+      class DeepMLP(nn.Module):
+          def __init__(self, d_in, hidden_sizes, d_out):
+              super().__init__()
+              sizes = [d_in] + list(hidden_sizes) + [d_out]
+              self.layers = nn.ModuleList(nn.Linear(a, b) for a, b in zip(sizes, sizes[1:]))
+
+          def forward(self, x):
+              for i, layer in enumerate(self.layers):
+                  x = layer(x)
+                  if i < len(self.layers) - 1:
+                      x = torch.relu(x)
+              return x
+      ```
+
+  - id: e3
+    title: "Train on two moons"
+    minutes: 20
+    prompt: |
+      Write `train_moons(seed=0, steps=500, lr=0.01)`. Generate data with
+      `make_moons(n_samples=500, noise=0.2, random_state=0)`, call `torch.manual_seed(seed)`, build a 2 → 16 → 2 MLP,
+      train it full-batch with AdamW and CrossEntropyLoss using the five-line step, and return
+      `(model, losses, accuracy)`: the trained model, a list of per-step loss floats, and the final
+      training accuracy as a float.
+
+      Then plot the decision boundary: evaluate the model on a grid (`np.meshgrid`) and use `plt.contourf`.
+    starter: |
+      import torch
+      from torch import nn
+      from sklearn.datasets import make_moons
+
+
+      def train_moons(seed=0, steps=500, lr=0.01):
+          return None, [], 0.0
+    checks:
+      - name: "reaches over 0.95 training accuracy"
+        code: |
+          model, losses, acc = student.train_moons()
+          assert isinstance(acc, float) and acc > 0.95, f"accuracy {acc!r}"
+      - name: "records one float loss per step, falling"
+        code: |
+          model, losses, acc = student.train_moons(seed=1, steps=300)
+          assert len(losses) == 300 and all(isinstance(l, float) for l in losses), "store loss.item() each step"
+          assert losses[-1] < 0.5 * losses[0], f"first {losses[0]:.3f}, last {losses[-1]:.3f}"
+    hints:
+      - "Convert with `torch.tensor(X, dtype=torch.float32)` and `torch.tensor(y)` (int64)."
+      - "Accuracy: inside `torch.no_grad()`, `(model(X).argmax(dim=1) == y).float().mean().item()`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+      from sklearn.datasets import make_moons
+
+
+      def train_moons(seed=0, steps=500, lr=0.01):
+          X, y = make_moons(n_samples=500, noise=0.2, random_state=0)
+          X, y = torch.tensor(X, dtype=torch.float32), torch.tensor(y)
+          torch.manual_seed(seed)
+          model = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Linear(16, 2))
+          opt = torch.optim.AdamW(model.parameters(), lr=lr)
+          loss_fn = nn.CrossEntropyLoss()
+          losses = []
+          for _ in range(steps):
+              opt.zero_grad()
+              loss = loss_fn(model(X), y)
+              loss.backward()
+              opt.step()
+              losses.append(loss.item())
+          with torch.no_grad():
+              acc = (model(X).argmax(dim=1) == y).float().mean().item()
+          return model, losses, acc
+      ```
+
+      The decision boundary curves between the two moons, which is exactly what logistic regression's
+      straight line can't do.

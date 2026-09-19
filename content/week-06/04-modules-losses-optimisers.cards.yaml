@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The PyTorch training step (5 lines)"
+    back: "opt.zero_grad(); logits = model(X); loss = loss_fn(logits, y); loss.backward(); opt.step()"
+  - id: c2
+    front: "nn.Module subclass structure"
+    back: "super().__init__(); create layers as attributes in __init__; compute the output in forward(x); call model(x)."
+  - id: c3
+    front: "Why nn.ModuleList instead of a Python list?"
+    back: "It registers the layers, so their parameters are trained, moved and saved."
+  - id: c4
+    front: "Loss for multi-class classification in PyTorch"
+    back: "nn.CrossEntropyLoss: raw logits + int64 labels (no softmax in the model)."
+  - id: c5
+    front: "AdamW"
+    back: "Adam (per-parameter step sizes from running averages of the gradient and its square) with decoupled weight decay; the default optimiser."
+  - id: c6
+    front: "Save and load a model's weights"
+    back: "torch.save(model.state_dict(), path); model.load_state_dict(torch.load(path))."
