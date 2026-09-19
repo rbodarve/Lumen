@@ -1,0 +1,35 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which plot best shows whether two numeric variables are related?"
+    choices: ["Histogram", "Scatter plot", "Pie chart", "Line plot of one variable"]
+    answer: 1
+    explain: "A scatter plot puts one variable on each axis, with one point per sample, so relationships and clusters show up."
+
+  - id: q2
+    type: mcq
+    prompt: "What does `fig, axes = plt.subplots(2, 3)` give you?"
+    choices: ["One Axes", "A 2x3 array of Axes in one figure", "Two figures with three Axes each", "Six separate figures"]
+    answer: 1
+    explain: "One Figure containing a 2-row, 3-column grid of Axes; `axes[0, 1]` is the first row, second column."
+
+  - id: q3
+    type: mcq
+    prompt: "You want to see whether a feature's values are skewed or have outliers. Which plot?"
+    choices: ["Line plot", "Histogram", "Legend", "Bar chart of the mean"]
+    answer: 1
+    explain: "A histogram shows the whole distribution; a mean hides skew and outliers."
+
+  - id: q4
+    type: short
+    prompt: "Which Axes method sets the label under the horizontal axis? (e.g. ax.xxx)"
+    answer: ["set_xlabel", "ax.set_xlabel", "ax.set_xlabel()"]
+    explain: "`ax.set_xlabel(\"...\")`; `set_ylabel` and `set_title` are the siblings."
+
+  - id: q5
+    type: multi
+    prompt: "Which make a plot more honest and readable? (choose all that apply)"
+    choices: ["Axis labels with units", "A legend when there are several lines",
+              "Starting a bar chart's value axis at 0", "Cropping the y-axis to exaggerate a small difference"]
+    answer: [0, 1, 2]
+    explain: "Cropping axes to exaggerate differences is misleading."

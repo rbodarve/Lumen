@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Figure vs Axes"
+    back: "A Figure is the whole image; an Axes is one plot inside it (with its own x/y axes, title, labels)."
+  - id: c2
+    front: "The standard start of a Matplotlib plot"
+    back: "`fig, ax = plt.subplots()`, then call methods like `ax.plot(...)` on ax."
+  - id: c3
+    front: "Line vs scatter vs histogram"
+    back: "Line: change over an ordered x. Scatter: relationship between two variables. Histogram: distribution of one variable."
+  - id: c4
+    front: "Save a figure without cut-off labels"
+    back: "`fig.savefig(\"plot.png\", dpi=150, bbox_inches=\"tight\")`"
+  - id: c5
+    front: "What should every plot have?"
+    back: "A title, axis labels (with units), and a legend if there's more than one series."
