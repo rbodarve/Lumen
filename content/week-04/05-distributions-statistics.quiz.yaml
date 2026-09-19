@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the expected value of a fair six-sided die?"
+    choices: ["3", "3.5", "4", "It can't be computed"]
+    answer: 1
+    explain: "(1+2+3+4+5+6)/6 = 3.5, a long-run average, not a possible roll."
+    source: {id: mml-book, scope: "6.4 Summary Statistics and Independence", page: 192}
+
+  - id: q2
+    type: mcq
+    prompt: "For a continuous random variable, what does the PDF value $p(x)$ tell you?"
+    choices: ["The probability that X equals x exactly", "A density: probabilities are areas under p",
+              "The cumulative probability up to x", "The expected value"]
+    answer: 1
+    explain: "P(X = x) is 0 for a continuous variable; integrate p over an interval to get a probability."
+
+  - id: q3
+    type: mcq
+    prompt: "You quadruple the number of samples. What happens to the standard error of the mean?"
+    choices: ["Unchanged", "Halves", "Quarters", "Doubles"]
+    answer: 1
+    explain: "SE = σ/√n, and √4 = 2."
+    source: {id: yt-statquest-statistics, scope: "Video 28: standard deviation vs standard error"}
+
+  - id: q4
+    type: mcq
+    prompt: "Raising an LLM's temperature above 1 makes the next-token distribution..."
+    choices: ["Sharper (more deterministic)", "Flatter (more varied)", "Unchanged", "Sum to more than 1"]
+    answer: 1
+    explain: "Dividing logits by T > 1 shrinks their differences, so probabilities even out."
+
+  - id: q5
+    type: short
+    prompt: "Which theorem says that averages of many independent draws are approximately normally distributed?"
+    answer: ["central limit theorem", "the central limit theorem", "clt"]
+    explain: "The central limit theorem."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Var[aX + b] = a² Var[X]", "Softmax outputs are positive and sum to 1",
+              "Subtracting the max logit before exp changes the softmax result", "A binomial with n=10, p=0.5 has mean 5"]
+    answer: [0, 1, 3]
+    explain: "Subtracting the max doesn't change softmax (the factor cancels); it only prevents overflow."

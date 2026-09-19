@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Expected value of a discrete random variable"
+    back: "$\\mathbb{E}[X] = \\sum_x x\\,P(X = x)$"
+  - id: c2
+    front: "Variance"
+    back: "$\\operatorname{Var}[X] = \\mathbb{E}[(X - \\mathbb{E}[X])^2]$; SD is its square root."
+  - id: c3
+    front: "Standard deviation vs standard error"
+    back: "SD: spread of individual values. SE = σ/√n: uncertainty of a sample mean."
+  - id: c4
+    front: "The 68-95-99.7 rule"
+    back: "For a normal distribution, about 68%, 95% and 99.7% of values lie within 1, 2 and 3 SDs of the mean."
+  - id: c5
+    front: "Softmax"
+    back: "$e^{z_i} / \\sum_j e^{z_j}$: logits to a categorical distribution; subtract max(z) first for stability."
+  - id: c6
+    front: "Effect of temperature T on softmax(z/T)"
+    back: "T < 1 sharpens (more predictable); T > 1 flattens (more varied); T → 0 is greedy."
