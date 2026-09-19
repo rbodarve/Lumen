@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "What is the gradient $\\nabla f$, and what does it point to?"
+    back: "The vector of partial derivatives; it points in the direction of steepest increase."
+  - id: c2
+    front: "Multivariable chain rule on a graph"
+    back: "Multiply local derivatives along each path from the parameter to the loss; add across paths."
+  - id: c3
+    front: "Backprop in one sentence"
+    back: "A forward pass stores the values; a backward pass reuses partial derivatives to get every parameter's gradient at once."
+  - id: c4
+    front: "What is a Jacobian?"
+    back: "The matrix of partial derivatives of a vector-valued function (rows = outputs, columns = inputs)."
+  - id: c5
+    front: "Gradient of MSE for a linear model"
+    back: "$\\nabla_{\\mathbf{w}} \\frac{1}{n}\\lVert X\\mathbf{w}-\\mathbf{y}\\rVert^2 = \\frac{2}{n}X^\\top(X\\mathbf{w}-\\mathbf{y})$"
+  - id: c6
+    front: "Why not train with numerical gradients?"
+    back: "They need two loss evaluations per parameter and are noisy; backprop is exact and costs about one extra pass."

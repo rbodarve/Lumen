@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "For $f(x, y) = 3x + y^2$, what is $\\nabla f$ at $(5, 2)$? (e.g. [1, 2])"
+    answer: ["[3, 4]", "[3,4]", "(3, 4)"]
+    explain: "∂f/∂x = 3 and ∂f/∂y = 2y = 4."
+
+  - id: q2
+    type: mcq
+    prompt: "In which direction does $f$ decrease fastest?"
+    choices: ["$\\nabla f$", "$-\\nabla f$", "Perpendicular to $\\nabla f$", "Along the x-axis"]
+    answer: 1
+    explain: "The gradient points to steepest ascent, so its negative is steepest descent. Perpendicular directions leave f unchanged to first order."
+    source: {id: mml-book, scope: "5.2 Partial Differentiation and Gradients", page: 152}
+
+  - id: q3
+    type: mcq
+    prompt: "A model has 1 million parameters. Roughly how many loss evaluations does a central-difference numerical gradient need?"
+    choices: ["1", "2", "About 2 million", "About 1 trillion"]
+    answer: 2
+    explain: "Two per parameter. Backprop gets all of them for roughly the cost of one forward and one backward pass."
+
+  - id: q4
+    type: mcq
+    prompt: "If $w$ influences $L$ through two different paths in a computational graph, $\\partial L / \\partial w$ is..."
+    choices: ["The larger of the two path derivatives", "The product of the two path derivatives",
+              "The sum of the two path derivatives", "Undefined"]
+    answer: 2
+    explain: "Multivariable chain rule: multiply along each path, add across paths."
+
+  - id: q5
+    type: mcq
+    prompt: "What is the gradient of $L(\\mathbf{w}) = \\frac{1}{n}\\lVert X\\mathbf{w} - \\mathbf{y}\\rVert^2$?"
+    choices: ["$\\frac{2}{n} X (X\\mathbf{w} - \\mathbf{y})$", "$\\frac{2}{n} X^\\top (X\\mathbf{w} - \\mathbf{y})$",
+              "$\\frac{1}{n} (X\\mathbf{w} - \\mathbf{y})^2$", "$2X^\\top X$"]
+    answer: 1
+    explain: "The residual (Xw − y) is mapped back onto the weights by Xᵀ; the shapes (d×n)(n,) give (d,), matching w."
+
+  - id: q6
+    type: multi
+    prompt: "What does backpropagation do? (choose all that apply)"
+    choices: ["Computes values forward and keeps them", "Multiplies local derivatives from the loss backwards",
+              "Gives the gradient for all parameters in one backward pass", "Updates the weights by itself"]
+    answer: [0, 1, 2]
+    explain: "Backprop computes gradients; an optimiser such as gradient descent uses them to update weights."

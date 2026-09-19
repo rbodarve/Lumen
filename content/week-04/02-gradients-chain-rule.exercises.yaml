@@ -1,0 +1,162 @@
+exercises:
+  - id: e1
+    title: "A numerical gradient"
+    minutes: 10
+    prompt: |
+      Write `numerical_gradient(f, x, h=1e-5)` where `f` takes a 1-D NumPy array and returns a number.
+      Return the central-difference gradient: one partial derivative per coordinate of `x`.
+      Don't change `x` itself.
+    starter: |
+      import numpy as np
+
+
+      def numerical_gradient(f, x, h=1e-5):
+          return np.zeros_like(x)
+    checks:
+      - name: "gradient of x0^2*x1 + 3*x1 at (1, 2) is about [4, 4]"
+        code: |
+          import numpy as np
+          got = student.numerical_gradient(lambda p: p[0] ** 2 * p[1] + 3 * p[1], np.array([1.0, 2.0]))
+          assert np.allclose(got, [4, 4], atol=1e-6), f"got {got!r}"
+      - name: "works in 5 dimensions: gradient of sum of squares is 2x"
+        code: |
+          import numpy as np
+          x = np.array([1.0, -2.0, 0.5, 3.0, 0.0])
+          got = student.numerical_gradient(lambda p: (p ** 2).sum(), x)
+          assert np.allclose(got, 2 * x, atol=1e-6), f"got {got!r}"
+      - name: "doesn't modify the input"
+        code: |
+          import numpy as np
+          x = np.array([1.0, 2.0])
+          student.numerical_gradient(lambda p: p.sum(), x)
+          assert np.array_equal(x, [1.0, 2.0]), f"x changed to {x!r}"
+    hints:
+      - "Loop over `range(x.size)`; make a step vector with `h` in position i, and use `(f(x + step) - f(x - step)) / (2 * h)`."
+      - "Build `x + step` as a new array (don't do `x[i] += h` in place)."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def numerical_gradient(f, x, h=1e-5):
+          x = np.asarray(x, dtype=float)
+          grad = np.zeros_like(x)
+          for i in range(x.size):
+              step = np.zeros_like(x)
+              step[i] = h
+              grad[i] = (f(x + step) - f(x - step)) / (2 * h)
+          return grad
+      ```
+
+  - id: e2
+    title: "The MSE gradient, checked"
+    minutes: 15
+    prompt: |
+      Write `mse(X, w, y)` (the mean squared error of predictions `X @ w`) and `mse_grad(X, w, y)`, its
+      **analytic** gradient with respect to `w`, using the formula from the lesson. The checks compare your
+      gradient with a numerical one on random data.
+    starter: |
+      import numpy as np
+
+
+      def mse(X, w, y):
+          return 0.0
+
+
+      def mse_grad(X, w, y):
+          return np.zeros_like(w)
+    checks:
+      - name: "mse is correct on a tiny example"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 2.0], [3.0, 4.0]]); w = np.array([1.0, 0.0]); y = np.array([0.0, 1.0])
+          got = student.mse(X, w, y)
+          assert np.isclose(got, (1 + 4) / 2), f"got {got!r}"
+      - name: "mse_grad matches a numerical gradient on random data"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(3)
+          X = rng.normal(size=(20, 4)); y = rng.normal(size=20); w = rng.normal(size=4)
+          f = lambda v: np.mean((X @ v - y) ** 2)
+          num = np.array([(f(w + e) - f(w - e)) / 2e-5 for e in np.eye(4) * 1e-5])
+          got = student.mse_grad(X, w, y)
+          assert np.allclose(got, num, atol=1e-6), f"analytic {got!r} vs numerical {num!r}"
+      - name: "gradient is zero at the least-squares solution"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(4)
+          X = rng.normal(size=(30, 3)); y = rng.normal(size=30)
+          w_best = np.linalg.lstsq(X, y, rcond=None)[0]
+          assert np.allclose(student.mse_grad(X, w_best, y), 0, atol=1e-10), "the gradient should vanish at the minimum"
+    hints:
+      - "`np.mean((X @ w - y) ** 2)`"
+      - "`2 / len(y) * X.T @ (X @ w - y)`"
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def mse(X, w, y):
+          return np.mean((X @ w - y) ** 2)
+
+
+      def mse_grad(X, w, y):
+          return 2 / len(y) * X.T @ (X @ w - y)
+      ```
+
+  - id: e3
+    title: "Backprop by hand"
+    minutes: 20
+    prompt: |
+      For one training example with the tiny model from the lesson,
+      $z = wx + b$, $\hat{y} = \sigma(z)$, $L = (\hat{y} - y)^2$,
+      write `forward_backward(w, b, x, y)` returning a tuple `(L, dL_dw, dL_db)`. Do a forward pass, then the
+      backward pass using the chain rule (no numerical derivatives). The checks gradient-check your answer.
+    starter: |
+      import math
+
+
+      def forward_backward(w, b, x, y):
+          return 0.0, 0.0, 0.0
+    checks:
+      - name: "loss is correct"
+        code: |
+          import math
+          L, _, _ = student.forward_backward(0.5, -0.2, 2.0, 1.0)
+          s = 1 / (1 + math.exp(-(0.5 * 2.0 - 0.2)))
+          assert abs(L - (s - 1.0) ** 2) < 1e-12, f"got L={L!r}"
+      - name: "dL/dw and dL/db match numerical derivatives"
+        code: |
+          import math
+          def loss(w, b, x=2.0, y=1.0):
+              return (1 / (1 + math.exp(-(w * x + b))) - y) ** 2
+          _, dw, db = student.forward_backward(0.5, -0.2, 2.0, 1.0)
+          h = 1e-6
+          num_w = (loss(0.5 + h, -0.2) - loss(0.5 - h, -0.2)) / (2 * h)
+          num_b = (loss(0.5, -0.2 + h) - loss(0.5, -0.2 - h)) / (2 * h)
+          assert abs(dw - num_w) < 1e-7 and abs(db - num_b) < 1e-7, f"got ({dw!r}, {db!r}), expected ({num_w!r}, {num_b!r})"
+      - name: "works for another example (y = 0)"
+        code: |
+          import math
+          def loss(w, b, x=-1.5, y=0.0):
+              return (1 / (1 + math.exp(-(w * x + b))) - y) ** 2
+          _, dw, db = student.forward_backward(2.0, 0.3, -1.5, 0.0)
+          h = 1e-6
+          num_w = (loss(2.0 + h, 0.3) - loss(2.0 - h, 0.3)) / (2 * h)
+          assert abs(dw - num_w) < 1e-7, f"got {dw!r}, expected {num_w!r}"
+    hints:
+      - "Forward: `z = w * x + b`, `yhat = 1 / (1 + math.exp(-z))`, `L = (yhat - y) ** 2`."
+      - "Backward: `dL_dyhat = 2 * (yhat - y)`, `dL_dz = dL_dyhat * yhat * (1 - yhat)`, then `dL_dw = dL_dz * x` and `dL_db = dL_dz`."
+    solution: |
+      ```python
+      import math
+
+
+      def forward_backward(w, b, x, y):
+          z = w * x + b
+          yhat = 1 / (1 + math.exp(-z))
+          L = (yhat - y) ** 2
+          dL_dyhat = 2 * (yhat - y)
+          dL_dz = dL_dyhat * yhat * (1 - yhat)
+          return L, dL_dz * x, dL_dz
+      ```
