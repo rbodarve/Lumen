@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: |
+      What does this print?
+
+      ```python
+      a = [1, 2]
+      b = a
+      b.append(3)
+      print(a)
+      ```
+    choices: ["[1, 2]", "[1, 2, 3]", "[3]", "An error"]
+    answer: 1
+    explain: "`b = a` doesn't copy: both names refer to the same list, so appending through b is visible through a."
+
+  - id: q2
+    type: short
+    prompt: "What is `[n * 2 for n in range(5) if n % 2 == 1]`? (type the list, e.g. [1, 2])"
+    answer: ["[2, 6]", "[2,6]"]
+    explain: "The odd numbers in range(5) are 1 and 3; doubled they give [2, 6]."
+    source: {id: python-tutorial-312, scope: "List Comprehensions", page: 41}
+
+  - id: q3
+    type: mcq
+    prompt: "Which can be used as a dictionary key?"
+    choices: ["[1, 2]", "(1, 2)", "{1: 2}", "None of these"]
+    answer: 1
+    explain: "Keys must be immutable. Tuples are; lists and dictionaries aren't."
+
+  - id: q4
+    type: mcq
+    prompt: "What does `list(zip([1, 2, 3], [\"a\", \"b\"]))` give?"
+    choices: ["[(1, 'a'), (2, 'b'), (3, None)]", "[(1, 'a'), (2, 'b')]", "An error: lengths differ", "[1, 'a', 2, 'b']"]
+    answer: 1
+    explain: "zip stops at the shortest input, so the 3 is silently dropped."
+    source: {id: python-tutorial-312, scope: "Looping Techniques", page: 46}
+
+  - id: q5
+    type: mcq
+    prompt: "What does `sorted([\"b\", \"C\", \"a\"])` return?"
+    choices: ["['a', 'b', 'C']", "['C', 'a', 'b']", "['a', 'C', 'b']", "['b', 'C', 'a']"]
+    answer: 1
+    explain: "Capital letters sort before lowercase. Use `key=str.lower` to sort ignoring case."
+
+  - id: q6
+    type: multi
+    prompt: "Which give an independent copy of the list `a`? (choose all that apply)"
+    choices: ["b = a", "b = a.copy()", "b = a[:]", "b = list(a)"]
+    answer: [1, 2, 3]
+    explain: "Plain assignment only adds a second name. `.copy()`, a full slice and `list()` all build a new list."

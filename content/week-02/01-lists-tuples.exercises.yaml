@@ -1,0 +1,140 @@
+exercises:
+  - id: e1
+    title: "Comprehension practice"
+    minutes: 10
+    prompt: |
+      Write each function **with a list comprehension** (one line after `return`):
+
+      - `squares_of_evens(nums)`: the squares of the even numbers, e.g. `[1, 2, 3, 4]` -> `[4, 16]`
+      - `lengths(words)`: the length of each word, e.g. `["hi", "there"]` -> `[2, 5]`
+      - `capitalised(words)`: only words that start with a capital letter, e.g. `["Ada", "cat", "Bo"]` -> `["Ada", "Bo"]`
+    starter: |
+      def squares_of_evens(nums):
+          return []
+
+
+      def lengths(words):
+          return []
+
+
+      def capitalised(words):
+          return []
+    checks:
+      - name: "squares_of_evens([1, 2, 3, 4]) == [4, 16]"
+        code: |
+          got = student.squares_of_evens([1, 2, 3, 4])
+          assert got == [4, 16], f"got {got!r}"
+      - name: "lengths(['hi', 'there']) == [2, 5]"
+        code: |
+          got = student.lengths(["hi", "there"])
+          assert got == [2, 5], f"got {got!r}"
+      - name: "capitalised(['Ada', 'cat', 'Bo']) == ['Ada', 'Bo']"
+        code: |
+          got = student.capitalised(["Ada", "cat", "Bo"])
+          assert got == ["Ada", "Bo"], f"got {got!r}"
+      - name: "capitalised handles an empty string without crashing"
+        code: |
+          got = student.capitalised(["", "Zed"])
+          assert got == ["Zed"], f"got {got!r}"
+    hints:
+      - "`[n * n for n in nums if n % 2 == 0]`"
+      - "`w[:1].isupper()` is safe for empty strings (unlike `w[0]`, which raises IndexError)."
+    solution: |
+      ```python
+      def squares_of_evens(nums):
+          return [n * n for n in nums if n % 2 == 0]
+
+
+      def lengths(words):
+          return [len(w) for w in words]
+
+
+      def capitalised(words):
+          return [w for w in words if w[:1].isupper()]
+      ```
+
+  - id: e2
+    title: "Don't change my list!"
+    minutes: 10
+    prompt: |
+      The starter's `with_bonus(scores)` returns the scores with 5 added to each, but it also
+      **changes the caller's list** (aliasing). Fix it so it returns a new list and leaves the input alone.
+    starter: |
+      def with_bonus(scores):
+          for i in range(len(scores)):
+              scores[i] += 5
+          return scores
+    checks:
+      - name: "returns the scores plus 5"
+        code: |
+          got = student.with_bonus([60, 70])
+          assert got == [65, 75], f"got {got!r}"
+      - name: "leaves the input list unchanged"
+        code: |
+          data = [50, 80]
+          student.with_bonus(data)
+          assert data == [50, 80], f"your function changed the input to {data!r}"
+    hints:
+      - "Build a new list instead of writing into `scores`: a comprehension is ideal."
+    solution: |
+      ```python
+      def with_bonus(scores):
+          return [s + 5 for s in scores]
+      ```
+
+  - id: e3
+    title: "Statistics in one return"
+    minutes: 10
+    prompt: |
+      Write `stats(values)` that returns a **tuple** `(smallest, largest, mean)` for a non-empty list of numbers.
+      `stats([2, 4, 9])` is `(2, 9, 5.0)`, so a caller can write `lo, hi, avg = stats(data)`.
+    starter: |
+      def stats(values):
+          pass
+    checks:
+      - name: "stats([2, 4, 9]) == (2, 9, 5.0)"
+        code: |
+          got = student.stats([2, 4, 9])
+          assert got == (2, 9, 5.0), f"got {got!r}"
+      - name: "returns a tuple that unpacks into three names"
+        code: |
+          lo, hi, avg = student.stats([10])
+          assert (lo, hi, avg) == (10, 10, 10.0), f"got {(lo, hi, avg)!r}"
+    hints:
+      - "`return min(values), max(values), sum(values) / len(values)` returns a tuple."
+    solution: |
+      ```python
+      def stats(values):
+          return min(values), max(values), sum(values) / len(values)
+      ```
+
+  - id: e4
+    title: "Leaderboard"
+    minutes: 15
+    prompt: |
+      Write `leaderboard(names, scores)` that pairs the two lists and returns lines like `"1. Grace (95)"`,
+      ordered from the **highest score to the lowest**. Use `zip`, `sorted(..., key=..., reverse=True)` and `enumerate`.
+
+      `leaderboard(["Ada", "Grace", "Alan"], [88, 95, 70])` returns
+      `["1. Grace (95)", "2. Ada (88)", "3. Alan (70)"]`.
+    starter: |
+      def leaderboard(names, scores):
+          return []
+    checks:
+      - name: "orders three players by score"
+        code: |
+          got = student.leaderboard(["Ada", "Grace", "Alan"], [88, 95, 70])
+          assert got == ["1. Grace (95)", "2. Ada (88)", "3. Alan (70)"], f"got {got!r}"
+      - name: "one player"
+        code: |
+          got = student.leaderboard(["Bo"], [10])
+          assert got == ["1. Bo (10)"], f"got {got!r}"
+    hints:
+      - "`pairs = list(zip(names, scores))` gives tuples like `('Ada', 88)`."
+      - "`sorted(pairs, key=lambda p: p[1], reverse=True)`, then `enumerate(..., start=1)` to number them."
+    solution: |
+      ```python
+      def leaderboard(names, scores):
+          ranked = sorted(zip(names, scores), key=lambda p: p[1], reverse=True)
+          return [f"{i}. {name} ({score})" for i, (name, score) in enumerate(ranked, start=1)]
+      ```
