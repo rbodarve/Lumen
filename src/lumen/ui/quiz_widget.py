@@ -7,8 +7,10 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QRadioButton,
                                QVBoxLayout, QWidget)
 
+from lumen import library
 from lumen.db import Database
 from lumen.render import markdown_to_html, page
+from lumen.views import _q
 from lumen.study import Question, grade
 from lumen.ui.common import show_html, web_view
 
@@ -107,8 +109,12 @@ class QuizWidget(QWidget):
                   f"<p style='color:#cf222e;font-weight:600'>✗ Not quite. Answer: {html.escape(_answer_text(q))}</p>"
         extra = markdown_to_html(q.explain) if q.explain else ""
         if q.source and q.source.get("id") in self.resources:
-            extra += f"<p class='meta'>See: {html.escape(self.resources[q.source['id']].get('title', ''))}" \
-                     f"{': ' + html.escape(q.source.get('scope', '')) if q.source.get('scope') else ''}</p>"
+            rid = q.source["id"]
+            link = f"<a href='lumen:resource?id={_q(rid)}'>{html.escape(self.resources[rid].get('title', rid))}</a>"
+            page_no = q.source.get("page")
+            if page_no is not None and str(page_no).isdigit() and library.local_path(self.resources[rid]):
+                link += f" <a class='tag' href='lumen:open?id={_q(rid)}&page={int(page_no)}'>open p. {int(page_no)}</a>"
+            extra += f"<p class='meta'>See: {link}{': ' + html.escape(q.source.get('scope', '')) if q.source.get('scope') else ''}</p>"
         body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt) + verdict + extra
         show_html(self.view, page(body, title=self.title))
         for b in (getattr(self, "group", None) and self.group.buttons()) or []:

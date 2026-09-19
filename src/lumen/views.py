@@ -29,14 +29,30 @@ def res_link(course: Course, rid: str, text: str | None = None) -> str:
     return f"<a href='lumen:resource?id={_q(rid)}'>{e(text or resource_label(course, rid))}</a>"
 
 
-def _source_line(course: Course, rid: str, scope: str = "") -> str:
+def open_link(course: Course, rid: str, page=None) -> str:
+    """'open' / 'open p. N' tag for a resource with an offline copy (empty if there's nothing to open)."""
+    if not library.local_path(course.resources.get(rid, {})):
+        return ""
+    if page is not None and str(page).isdigit():
+        return f" <a class='tag' href='lumen:open?id={_q(rid)}&page={int(page)}'>open p. {int(page)}</a>"
+    return f" <a class='tag' href='lumen:open?id={_q(rid)}'>open</a>"
+
+
+def _source_line(course: Course, rid: str, scope: str = "", page=None) -> str:
     r = course.resources.get(rid, {})
     tags = []
     if not r.get("downloaded"):
         tags.append('<span class="tag online">online</span>')
     who = f" ({e(str(r['author']))})" if r.get("author") else ""
     part = f": {e(scope)}" if scope else ""
-    return f"<li>{res_link(course, rid)}{who}{part}{''.join(tags)}</li>"
+    return f"<li>{res_link(course, rid)}{who}{part}{open_link(course, rid, page)}{''.join(tags)}</li>"
+
+
+def bar_html(done: int, total: int, label: str = "") -> str:
+    """A simple progress bar (no scripts)."""
+    pct = round(100 * done / total) if total else 0
+    return (f"<div class='bar' title='{done} of {total}'><div class='fill' style='width:{pct}%'></div></div>"
+            f"<p class='meta' style='margin-top:.3em'>{e(label) + ': ' if label else ''}{done} of {total} ({pct}%)</p>")
 
 
 def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool) -> str:
@@ -49,7 +65,8 @@ def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool)
     if lesson.objectives:
         header += "<br><b>You will be able to:</b><ul>" + "".join(f"<li>{e(o)}</li>" for o in lesson.objectives) + "</ul>"
     if lesson.sources:
-        header += "<b>Sources:</b><ul>" + "".join(_source_line(course, s.get("id", ""), s.get("scope", "")) for s in lesson.sources) + "</ul>"
+        header += "<b>Sources:</b><ul>" + "".join(_source_line(course, s.get("id", ""), s.get("scope", ""), s.get("page"))
+                                                   for s in lesson.sources) + "</ul>"
     header += "</div>"
     return page(markdown_to_html(lesson.body) + exercises_html(lesson), title=lesson.title, header_html=header)
 
@@ -86,8 +103,10 @@ def weak_topics_html(course: Course, accuracy: dict[str, tuple[int, int]], thres
 def week_page(course: Course, week: Week, completed_ids: set[str]) -> str:
     done = sum(1 for l in week.lessons if l.id in completed_ids)
     parts = [f"<h1>Week {week.number}: {e(week.title)}</h1>"]
-    parts.append(f"<p class='meta'>Lessons completed: {done} of {len(week.lessons)} · "
-                 f"core outside material ≈ {week.core_hours:g} h of the {course.budget.get('hours_per_week', 18)} h week</p>")
+    if week.lessons:
+        parts.append(bar_html(done, len(week.lessons), "Lessons completed"))
+    parts.append(f"<p class='meta'>Core outside material ≈ {week.core_hours:g} h of the "
+                 f"{course.budget.get('hours_per_week', 18)} h week</p>")
     if week.topics:
         parts.append("<h2>Topics</h2><ul>" + "".join(f"<li>{e(t)}</li>" for t in week.topics) + "</ul>")
     parts.append("<h2>Lessons</h2>")
@@ -107,15 +126,20 @@ def week_page(course: Course, week: Week, completed_ids: set[str]) -> str:
     return page("".join(parts), title=f"Week {week.number}")
 
 
+def _hm(minutes: int) -> str:
+    return f"{minutes // 60} h {minutes % 60:02d} min" if minutes >= 60 else f"{minutes} min"
+
+
 def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = None, extra_html: str = "") -> str:
     total = len(course.lessons)
     done = sum(1 for l in course.lessons if l.id in completed_ids)
     body = ["<h1>Lumen</h1><p>Your offline AI engineering course: 12 weeks plus a buffer week.</p>",
-            f"<p class='meta'>Lessons completed: {done} of {total}</p>"]
+            bar_html(done, total, "Lessons completed")]
     if stats:
         body.append(
             "<h2>Today</h2><table>"
-            f"<tr><td>Studied today</td><td>{stats['minutes_today']} min</td></tr>"
+            f"<tr><td>Studied</td><td>today {_hm(stats['minutes_today'])} · this week {_hm(stats.get('minutes_week', 0))}"
+            f" · in total {_hm(stats.get('minutes_total', 0))}</td></tr>"
             f"<tr><td>Streak</td><td>{stats['streak']} day(s) with 10+ minutes</td></tr>"
             f"<tr><td>Flashcards due</td><td>{stats['cards_due']}</td></tr>"
             f"<tr><td>Pace</td><td>{e(stats['pace'])} You're in week {int(stats['actual_week'])}; "

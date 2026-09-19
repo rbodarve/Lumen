@@ -4,16 +4,17 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-from datetime import date, datetime
+from datetime import date, timedelta
 from urllib.parse import parse_qs
 
 from PySide6.QtCore import QTimer, QUrl, Qt
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWebEngineCore import QWebEngineSettings
-from PySide6.QtWidgets import (QApplication, QDockWidget, QInputDialog, QLabel, QLineEdit, QMainWindow, QMessageBox,
-                               QPlainTextEdit, QSplitter, QStackedWidget, QToolBar, QTreeWidget, QTreeWidgetItem)
+from PySide6.QtWidgets import (QApplication, QDockWidget, QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow,
+                               QMessageBox, QPlainTextEdit, QProgressBar, QSplitter, QStackedWidget, QToolBar, QTreeWidget,
+                               QTreeWidgetItem)
 
-from lumen import __version__, library, paths, views
+from lumen import __version__, backup, library, paths, views
 from lumen.content import Course, load_course
 from lumen.db import Database
 from lumen.search import SearchIndex
@@ -39,6 +40,12 @@ class MainWindow(QMainWindow):
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
         self.tree.setMinimumWidth(300)
+        self.tree.setColumnCount(2)  # title | progress bar (weeks only)
+        head = self.tree.header()
+        head.setStretchLastSection(False)
+        head.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        head.setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
+        head.resizeSection(1, 64)
         self.tree.itemSelectionChanged.connect(self._on_select)
 
         self.view = web_view()
@@ -47,6 +54,7 @@ class MainWindow(QMainWindow):
         s.setAttribute(QWebEngineSettings.WebAttribute.PdfViewerEnabled, True)
         self.view.page().internalLink.connect(self._on_link)
         self.quiz = QuizWidget(db, course.resources)
+        self.quiz.view.page().internalLink.connect(self._on_link)  # "See: <source>" links in quiz explanations
         self.quiz.finished.connect(self._back_to_page)
         self.cards = CardsWidget(db)
         self.cards.finished.connect(self._back_to_page)
@@ -128,8 +136,10 @@ class MainWindow(QMainWindow):
         exp = expected_week(start, today, per_week, total_weeks)
         act = actual_week([[l.id for l in w.lessons] for w in self.course.weeks], done)
         days = {date.fromisoformat(d) for d in self.db.study_days()}
+        monday = today - timedelta(days=today.weekday())
         return {"expected_week": exp, "actual_week": act, "pace": pace_message(exp, act, per_week),
                 "streak": streak(days, today), "minutes_today": self.db.seconds_on(today.isoformat()) // 60,
+                "minutes_week": self.db.seconds_since(monday.isoformat()) // 60, "minutes_total": self.db.total_seconds() // 60,
                 "cards_due": len(self._due_cards()), "start": start.isoformat(),
                 "total_weeks": total_weeks, "days_per_week": per_week, "open_reports": len(self.db.open_error_reports())}
 
@@ -223,16 +233,22 @@ class MainWindow(QMainWindow):
         done = self.db.completed_ids()
         for w in self.course.weeks:
             n_done = sum(1 for l in w.lessons if l.id in done)
-            label = f"Week {w.number}: {w.title}" + (f"   ({n_done}/{len(w.lessons)})" if w.lessons else "")
-            wi = QTreeWidgetItem([label])
+            wi = QTreeWidgetItem([f"Week {w.number}: {w.title}"])
+            wi.setToolTip(0, f"Week {w.number}: {w.title}" + (f" ({n_done} of {len(w.lessons)} lessons done)" if w.lessons else ""))
             wi.setData(0, ROLE_KIND, "week")
             wi.setData(0, ROLE_ID, w.number)
             for l in w.lessons:
                 li = QTreeWidgetItem([("✓ " if l.id in done else "    ") + l.title])
+                li.setToolTip(0, l.title)
                 li.setData(0, ROLE_KIND, "lesson")
                 li.setData(0, ROLE_ID, l.id)
                 wi.addChild(li)
             self.tree.addTopLevelItem(wi)
+            if w.lessons:  # progress bar for the week
+                bar = QProgressBar(maximum=len(w.lessons), value=n_done, textVisible=True)
+                bar.setFormat("%v/%m")
+                bar.setMaximumHeight(14)
+                self.tree.setItemWidget(wi, 1, bar)
         self.tree.blockSignals(False)
         total = len(self.course.lessons)
         self.status.setText(f"{len(done & {l.id for l in self.course.lessons})} of {total} lessons completed")
@@ -390,17 +406,11 @@ class MainWindow(QMainWindow):
             self.db.add_study_time(date.today().isoformat(), TICK_SECONDS, self.current_lesson)
 
     def _backup(self) -> None:
-        """A personal copy on this disk: the database + your notes as Markdown. Never uploaded anywhere."""
+        """A personal copy on this disk (never uploaded): progress database, notes, problem reports, course content."""
         self._save_note()
-        stamp = datetime.now().strftime("%Y%m%d-%H%M")
-        dest = paths.ROOT / "backups"
-        self.db.backup_to(dest / f"lumen-{stamp}.db")
-        notes = self.db.all_notes()
-        md = [f"# Lumen notes, backed up {stamp}\n"]
-        for n in notes:
-            md.append(f"## {getattr(self.course.lesson(n['lesson_id']), 'title', n['lesson_id'])}\n\n{n['body']}\n")
-        (dest / f"notes-{stamp}.md").write_text("\n".join(md), encoding="utf-8")
-        QMessageBox.information(self, "Backed up", f"Saved to {dest}:\n  lumen-{stamp}.db\n  notes-{stamp}.md ({len(notes)} notes)")
+        files = backup.make_backup(self.db, self.course, paths.CONTENT, paths.ROOT / "backups")
+        QMessageBox.information(self, "Backed up", "Saved to " + str(paths.ROOT / "backups") + ":\n" +
+                                "\n".join(f"  {k}: {p.name}" for k, p in files.items()))
 
     def closeEvent(self, event) -> None:  # noqa: N802
         self._save_note()
@@ -416,7 +426,14 @@ def run(argv: list[str] | None = None) -> int:
     parser.add_argument("--action", choices=["quiz", "cards", "week", "library", "search", "resource", "open", "link"],
                         help="with --screenshot: open this screen first")
     parser.add_argument("--arg", default="", help="argument for --action (search text or resource id)")
+    parser.add_argument("--list-reports", action="store_true",
+                        help="print open problem reports as Markdown and exit (for content sessions; no window)")
     args, qt_args = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
+    if args.list_reports:
+        db = Database(args.db or paths.DB_PATH)
+        print(backup.reports_markdown(db, load_course()))
+        db.close()
+        return 0
     app = QApplication([sys.argv[0], *qt_args])
     app.setApplicationName("Lumen")
     course = load_course()

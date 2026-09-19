@@ -69,6 +69,24 @@ def test_week_quiz_returns_to_week(win):
     assert win.stack.currentWidget() is win.view and win.current_week == 1
 
 
+def test_week_progress_bars_in_course_map(win):
+    week1 = win.tree.topLevelItem(0)
+    bar = win.tree.itemWidget(week1, 1)
+    assert bar is not None and bar.maximum() == 1 and bar.value() == 0
+    win._select_lesson("w01-00-welcome")
+    win.act_complete.trigger()
+    assert win.tree.itemWidget(win.tree.topLevelItem(0), 1).value() == 1
+    assert win.tree.itemWidget(win.tree.topLevelItem(1), 1) is None  # week 2 has no lessons yet: no bar
+
+
+def test_quiz_source_links_are_handled(win):
+    from PySide6.QtCore import QUrl
+    win._select_lesson("w01-00-welcome")
+    win.act_quiz.trigger()
+    win.quiz.view.page().internalLink.emit(QUrl("lumen:resource?id=python-tutorial-312"))
+    assert win.stack.currentWidget() is win.view  # the link opened the resource card
+
+
 def test_orphan_cards_not_counted(win):
     win.db.activate_cards({"gone-lesson": ["gone-lesson:c1"]}, date.today().isoformat())
     win._update_card_count()

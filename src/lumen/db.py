@@ -154,6 +154,14 @@ class Database:
     def study_days(self, min_seconds: int = 600) -> dict[str, int]:
         return {r[0]: r[1] for r in self.conn.execute("SELECT day, seconds FROM study_log WHERE seconds >= ?", (min_seconds,))}
 
+    def seconds_since(self, day: str) -> int:
+        """Total study seconds from this day (inclusive) until today."""
+        r = self.conn.execute("SELECT COALESCE(SUM(seconds), 0) FROM study_log WHERE day >= ?", (day,)).fetchone()
+        return int(r[0])
+
+    def total_seconds(self) -> int:
+        return int(self.conn.execute("SELECT COALESCE(SUM(seconds), 0) FROM study_log").fetchone()[0])
+
     def seconds_on(self, day: str) -> int:
         r = self.conn.execute("SELECT seconds FROM study_log WHERE day=?", (day,)).fetchone()
         return int(r[0]) if r else 0

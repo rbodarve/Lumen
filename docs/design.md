@@ -38,8 +38,9 @@ week: 1
 order: 1
 minutes: 40                     # expected reading time
 objectives: [run Python code, use print() and variables]
-sources:                        # ids from resources.yaml + which part
+sources:                        # ids from resources.yaml + which part (+ optional PDF page for a one-click jump)
   - {id: think-python-3e, scope: "Chapter 1"}
+  - {id: mml-book, scope: "7.1 Gradient descent", page: 236}
 verified: false                 # set true once you've checked it against the sources
 ---
 Markdown body. Inline math $a^2+b^2=c^2$, display math $$\sum_i x_i$$, fenced ```python code.

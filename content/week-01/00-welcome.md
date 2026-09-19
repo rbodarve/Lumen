@@ -10,7 +10,7 @@ objectives:
   - read a formula written in math notation
 sources:
   - {id: think-python-3e, scope: "Chapter 1 (read after this lesson)"}
-  - {id: python-tutorial-312, scope: "Section 3.1 (Python as a calculator)"}
+  - {id: python-tutorial-312, scope: "Section 3.1 (Python as a calculator)", page: 13}
 verified: false
 ---
 # Welcome

@@ -27,6 +27,8 @@ details { margin: .5em 0; border-left: 3px solid var(--line); padding: .1em .8em
 details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 details.solution { border-left-color: #1a7f37; }
 details.solution summary { color: #1a7f37; }
+.bar { height: .7em; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: .8em; }
+.bar .fill { height: 100%; background: #2da44e; }
 .snippet { color: var(--muted); font-size: .9rem; margin: .15em 0 .6em; }
 mark { background: #fff3a3; padding: 0 .1em; }
 li > a.tag { text-decoration: none; }
