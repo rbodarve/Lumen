@@ -1,0 +1,50 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is `len({\"a\", \"b\", \"a\", \"c\", \"b\"})`?"
+    choices: ["5", "3", "2", "An error"]
+    answer: 1
+    explain: "A set keeps only unique items: {'a', 'b', 'c'}."
+    source: {id: python-tutorial-312, scope: "Sets", page: 45}
+
+  - id: q2
+    type: mcq
+    prompt: "What type is `{}`?"
+    choices: ["set", "dict", "list", "tuple"]
+    answer: 1
+    explain: "Empty braces make an empty dictionary. Use `set()` for an empty set."
+
+  - id: q3
+    type: short
+    prompt: "`a = {1, 2, 3}` and `b = {2, 3, 4}`. What is `a - b`? (e.g. {9})"
+    answer: ["{1}"]
+    explain: "Difference: items in a that aren't in b."
+
+  - id: q4
+    type: mcq
+    prompt: |
+      What is `groups` after this?
+
+      ```python
+      groups = {}
+      for w in ["ax", "ay", "bz"]:
+          groups.setdefault(w[0], []).append(w)
+      ```
+    choices: ["{'a': 'ay', 'b': 'bz'}", "{'a': ['ax', 'ay'], 'b': ['bz']}", "{'ax': 'a', 'ay': 'a', 'bz': 'b'}", "An error"]
+    answer: 1
+    explain: "setdefault creates an empty list the first time it sees a key, and returns the existing list after that."
+
+  - id: q5
+    type: mcq
+    prompt: "Why is `x in big_set` usually much faster than `x in big_list`?"
+    choices: ["Sets are sorted", "Sets use hashing to jump straight to the answer; lists are searched item by item",
+              "Sets are stored on the GPU", "It isn't faster"]
+    answer: 1
+    explain: "Hashing lets sets and dictionaries find a key without scanning every element."
+
+  - id: q6
+    type: multi
+    prompt: "`tokenize(\"Wait... what?! WAIT.\")` using the lesson's function gives which tokens? (choose all that appear)"
+    choices: ["wait", "what", "WAIT", "...", "what?!"]
+    answer: [0, 1]
+    explain: "Words are lowercased and punctuation stripped from both ends, giving ['wait', 'what', 'wait']."

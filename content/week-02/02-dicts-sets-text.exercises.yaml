@@ -1,0 +1,123 @@
+exercises:
+  - id: e1
+    title: "Tokenize and count"
+    minutes: 15
+    prompt: |
+      Write two functions:
+
+      - `tokenize(text)`: lowercase words with punctuation stripped from both ends, empty strings dropped.
+        `tokenize("Hello, world! Hello.")` is `["hello", "world", "hello"]`.
+      - `top_words(text, n)`: the `n` most common tokens as `(word, count)` pairs, most common first.
+        Break ties alphabetically. `top_words("b a b c a b", 2)` is `[("b", 3), ("a", 2)]`.
+    starter: |
+      import string
+
+
+      def tokenize(text):
+          return []
+
+
+      def top_words(text, n):
+          return []
+    checks:
+      - name: "tokenize strips punctuation and lowercases"
+        code: |
+          got = student.tokenize("Hello, world! Hello.")
+          assert got == ["hello", "world", "hello"], f"got {got!r}"
+      - name: "tokenize drops punctuation-only pieces and keeps inner apostrophes"
+        code: |
+          got = student.tokenize("Don't -- stop!")
+          assert got == ["don't", "stop"], f"got {got!r}"
+      - name: "top_words('b a b c a b', 2) == [('b', 3), ('a', 2)]"
+        code: |
+          got = student.top_words("b a b c a b", 2)
+          assert got == [("b", 3), ("a", 2)], f"got {got!r}"
+      - name: "ties are broken alphabetically"
+        code: |
+          got = student.top_words("z y x", 3)
+          assert got == [("x", 1), ("y", 1), ("z", 1)], f"got {got!r}"
+    hints:
+      - "`raw.strip(string.punctuation)` removes punctuation at both ends only."
+      - "To sort by count (high to low) then word (A to Z), use `key=lambda kv: (-kv[1], kv[0])` without `reverse`."
+    solution: |
+      ```python
+      import string
+
+
+      def tokenize(text):
+          words = []
+          for raw in text.lower().split():
+              word = raw.strip(string.punctuation)
+              if word:
+                  words.append(word)
+          return words
+
+
+      def top_words(text, n):
+          counts = {}
+          for w in tokenize(text):
+              counts[w] = counts.get(w, 0) + 1
+          ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+          return ranked[:n]
+      ```
+
+  - id: e2
+    title: "Group by length"
+    minutes: 10
+    prompt: |
+      Write `by_length(words)` that returns a dictionary mapping each word length to the list of words
+      of that length, keeping their original order.
+      `by_length(["hi", "ok", "cat", "a"])` is `{2: ["hi", "ok"], 3: ["cat"], 1: ["a"]}`.
+    starter: |
+      def by_length(words):
+          return {}
+    checks:
+      - name: "groups ['hi', 'ok', 'cat', 'a'] correctly"
+        code: |
+          got = student.by_length(["hi", "ok", "cat", "a"])
+          assert got == {2: ["hi", "ok"], 3: ["cat"], 1: ["a"]}, f"got {got!r}"
+      - name: "empty list -> empty dict"
+        code: |
+          assert student.by_length([]) == {}, f"got {student.by_length([])!r}"
+    hints:
+      - "`groups.setdefault(len(w), []).append(w)` inside a loop."
+    solution: |
+      ```python
+      def by_length(words):
+          groups = {}
+          for w in words:
+              groups.setdefault(len(w), []).append(w)
+          return groups
+      ```
+
+  - id: e3
+    title: "Compare two texts with sets"
+    minutes: 10
+    prompt: |
+      Write `compare(text_a, text_b)` that returns a tuple of three **sorted lists** of lowercase words:
+      `(only_in_a, in_both, only_in_b)`. Split on spaces; no punctuation handling needed.
+
+      `compare("the cat sat", "the dog sat down")` is
+      `(["cat"], ["sat", "the"], ["dog", "down"])`.
+    starter: |
+      def compare(text_a, text_b):
+          return [], [], []
+    checks:
+      - name: "compares two simple texts"
+        code: |
+          got = student.compare("the cat sat", "the dog sat down")
+          assert got == (["cat"], ["sat", "the"], ["dog", "down"]), f"got {got!r}"
+      - name: "is case-insensitive"
+        code: |
+          got = student.compare("Hello World", "hello there")
+          assert got == (["world"], ["hello"], ["there"]), f"got {got!r}"
+    hints:
+      - "`a = set(text_a.lower().split())`, same for b."
+      - "`sorted(a - b)`, `sorted(a & b)`, `sorted(b - a)`: sorted() turns a set into a sorted list."
+    solution: |
+      ```python
+      def compare(text_a, text_b):
+          a = set(text_a.lower().split())
+          b = set(text_b.lower().split())
+          return sorted(a - b), sorted(a & b), sorted(b - a)
+      ```

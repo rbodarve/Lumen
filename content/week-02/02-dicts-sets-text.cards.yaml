@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Sort a counts dict from most to least common"
+    back: "`sorted(counts.items(), key=lambda kv: kv[1], reverse=True)`"
+  - id: c2
+    front: "Group items into lists by a key in one line"
+    back: "`groups.setdefault(key, []).append(item)`"
+  - id: c3
+    front: "Invert a dict (unique values) with a comprehension"
+    back: "`{v: k for k, v in d.items()}`"
+  - id: c4
+    front: "Set operators for 'both', 'either', 'only in a'"
+    back: "`a & b` (intersection), `a | b` (union), `a - b` (difference)."
+  - id: c5
+    front: "How do you make an empty set?"
+    back: "`set()`: `{}` is an empty dict."
+  - id: c6
+    front: "Basic steps to tokenize text"
+    back: "Lowercase, split on whitespace, strip punctuation from each word, drop empty strings."
