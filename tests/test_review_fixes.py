@@ -1,6 +1,4 @@
 """Tests for the fixes and additions from the Phase A review."""
-from datetime import date
-
 from lumen import paths, views
 from lumen.content import load_course, load_exercises
 

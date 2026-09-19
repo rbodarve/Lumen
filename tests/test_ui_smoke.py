@@ -108,6 +108,13 @@ def test_exercise_tracking_and_auto_check(win, tmp_path, monkeypatch):
     assert win.stats()["exercises_attempted"] == 3
 
 
+def test_malformed_exercise_link_is_ignored(win):
+    from PySide6.QtCore import QUrl
+    win._on_link(QUrl("lumen:exercise?lesson=w01-00-welcome&id=e1&status=bogus"))
+    win._on_link(QUrl("lumen:exercise?lesson=w01-00-welcome&id=no-such-exercise&status=done"))
+    assert win.db.exercise_statuses() == {}
+
+
 def test_practise_mistakes(win):
     from PySide6.QtCore import QUrl
     win.db.record_answer("w01-00-welcome", "q1", False)

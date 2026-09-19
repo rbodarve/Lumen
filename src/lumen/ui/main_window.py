@@ -224,6 +224,8 @@ class MainWindow(QMainWindow):
         key = views.exercise_key(lesson, ex)
         path = checker.work_file(lesson.id, lesson.week, ex.id)
         if action == "exercise":
+            if status not in ("done", "needed_solution", "clear"):
+                return  # ignore malformed links instead of hitting the database constraint
             self.db.set_exercise_status(key, lesson.id, None if status == "clear" else status)
         elif action == "exfile":
             checker.ensure_file(path, ex.starter, ex.title)
