@@ -1,0 +1,43 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Training MSE 0.002, validation MSE 36.7. What's happening?"
+    choices: ["Underfitting", "Overfitting", "A good fit", "Data leakage is certain"]
+    answer: 1
+    explain: "A tiny training error and a far larger validation error is the signature of overfitting."
+    source: {id: python-data-science-handbook, scope: "Notebook 5.03: the bias-variance trade-off"}
+
+  - id: q2
+    type: mcq
+    prompt: "Training and validation errors are both high and close together. What will most likely help?"
+    choices: ["More training data", "A more flexible model or better features", "Stronger regularisation", "A smaller test set"]
+    answer: 1
+    explain: "That's underfitting (high bias); more data and more regularisation won't fix it."
+
+  - id: q3
+    type: mcq
+    prompt: "A learning curve still shows a large gap between training and validation scores at the full dataset size. What does it suggest?"
+    choices: ["More data would likely help", "The model is too simple", "The metric is wrong", "Nothing can help"]
+    answer: 0
+    explain: "A gap means high variance; more data narrows it."
+
+  - id: q4
+    type: short
+    prompt: "Which regularisation (L1 or L2) tends to set some weights exactly to zero?"
+    answer: ["l1", "L1", "lasso", "l1 (lasso)"]
+    explain: "L1 / lasso, which effectively selects features."
+    source: {id: python-data-science-handbook, scope: "Notebook 5.06: lasso regularization"}
+
+  - id: q5
+    type: mcq
+    prompt: "In ridge regression, what happens as α becomes very large?"
+    choices: ["Weights grow", "Weights shrink towards 0 and the model underfits", "It becomes lasso", "Training error drops to 0"]
+    answer: 1
+    explain: "The penalty dominates the fit, flattening the model."
+
+  - id: q6
+    type: multi
+    prompt: "Which are ways to reduce overfitting in neural networks? (choose all that apply)"
+    choices: ["Early stopping on validation loss", "Weight decay", "Training for many more epochs on the same small data", "Dropout"]
+    answer: [0, 1, 3]
+    explain: "More epochs on the same small data usually makes overfitting worse."

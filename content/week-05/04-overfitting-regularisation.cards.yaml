@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Signs of underfitting vs overfitting"
+    back: "Underfitting: training and validation errors both high. Overfitting: training error low, validation error much higher."
+  - id: c2
+    front: "Validation curve"
+    back: "Validation error against model complexity: U-shaped; the best complexity is at the bottom."
+  - id: c3
+    front: "Learning curve diagnosis"
+    back: "A persistent train/validation gap: more data helps. Converged at a poor score: change the model or features."
+  - id: c4
+    front: "Ridge (L2) closed form"
+    back: "$\\mathbf{w} = (X^TX + \\alpha I)^{-1}X^T\\mathbf{y}$"
+  - id: c5
+    front: "L2 vs L1 regularisation"
+    back: "L2 (ridge) shrinks all weights smoothly; L1 (lasso) sets some exactly to zero (feature selection)."
+  - id: c6
+    front: "Early stopping"
+    back: "Stop training, or keep the checkpoint, where validation loss is lowest, even if training loss is still falling."
