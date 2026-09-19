@@ -1,0 +1,130 @@
+exercises:
+  - id: e1
+    title: "Bayes' rule for a test"
+    minutes: 10
+    prompt: |
+      Write `posterior(prior, sensitivity, false_positive_rate)` that returns $P(\text{ill} \mid +)$.
+      Compute the evidence $P(+)$ with the sum rule.
+    starter: |
+      def posterior(prior, sensitivity, false_positive_rate):
+          return 0.0
+    checks:
+      - name: "the lesson's example gives about 0.154"
+        code: |
+          got = student.posterior(0.01, 0.90, 0.05)
+          assert abs(got - 0.009 / 0.0585) < 1e-9, f"got {got!r}"
+      - name: "a perfect test gives certainty"
+        code: |
+          got = student.posterior(0.3, 1.0, 0.0)
+          assert abs(got - 1.0) < 1e-12, f"got {got!r}"
+      - name: "a useless test (same rate for ill and healthy) leaves the prior unchanged"
+        code: |
+          got = student.posterior(0.2, 0.3, 0.3)
+          assert abs(got - 0.2) < 1e-12, f"got {got!r}"
+    hints:
+      - "`evidence = sensitivity * prior + false_positive_rate * (1 - prior)`"
+    solution: |
+      ```python
+      def posterior(prior, sensitivity, false_positive_rate):
+          evidence = sensitivity * prior + false_positive_rate * (1 - prior)
+          return sensitivity * prior / evidence
+      ```
+
+  - id: e2
+    title: "Conditionals from a count table"
+    minutes: 15
+    prompt: |
+      Write `conditional_table(counts)` for a 2-D NumPy array of counts (rows = classes, columns = feature
+      values). Return a tuple `(row_given_col, col_given_row)`:
+
+      - `row_given_col[i, j]` is $P(\text{row } i \mid \text{column } j)$ (each column sums to 1)
+      - `col_given_row[i, j]` is $P(\text{column } j \mid \text{row } i)$ (each row sums to 1)
+
+      Use broadcasting, not loops.
+    starter: |
+      import numpy as np
+
+
+      def conditional_table(counts):
+          counts = np.asarray(counts, dtype=float)
+          return counts, counts
+    checks:
+      - name: "the email table: P(spam | free) = 0.75 and P(free | spam) = 0.6"
+        code: |
+          import numpy as np
+          rgc, cgr = student.conditional_table(np.array([[120, 80], [40, 760]]))
+          assert np.isclose(rgc[0, 0], 0.75), f"P(spam | free) = {rgc[0, 0]!r}"
+          assert np.isclose(cgr[0, 0], 0.6), f"P(free | spam) = {cgr[0, 0]!r}"
+      - name: "columns of row_given_col and rows of col_given_row sum to 1"
+        code: |
+          import numpy as np
+          c = np.array([[3, 1, 4], [1, 5, 9], [2, 6, 5]])
+          rgc, cgr = student.conditional_table(c)
+          assert np.allclose(rgc.sum(axis=0), 1) and np.allclose(cgr.sum(axis=1), 1), "sums should be 1"
+          assert np.isclose(rgc[1, 2], 9 / 18) and np.isclose(cgr[2, 1], 6 / 13), "wrong entries"
+    hints:
+      - "Column sums: `counts.sum(axis=0)` has shape `(k,)`, which broadcasts across rows."
+      - "Row sums need `keepdims=True` so their shape is `(n, 1)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def conditional_table(counts):
+          counts = np.asarray(counts, dtype=float)
+          row_given_col = counts / counts.sum(axis=0)
+          col_given_row = counts / counts.sum(axis=1, keepdims=True)
+          return row_given_col, col_given_row
+      ```
+
+  - id: e3
+    title: "Simulate two tests"
+    minutes: 15
+    prompt: |
+      Write `simulate_two_tests(n, prior, sensitivity, fpr, seed=0)`. Use `np.random.default_rng(seed)` to
+      simulate `n` people; each is ill with probability `prior`, then takes **two independent tests**
+      with the given sensitivity and false positive rate. Return the fraction of people with **both tests
+      positive** who are ill.
+
+      Then compare with applying `posterior` twice (the second time with the first posterior as the prior).
+    starter: |
+      import numpy as np
+
+
+      def simulate_two_tests(n, prior, sensitivity, fpr, seed=0):
+          return 0.0
+    checks:
+      - name: "about 0.766 for the lesson's numbers"
+        code: |
+          got = student.simulate_two_tests(1_000_000, 0.01, 0.90, 0.05)
+          assert abs(got - 0.766) < 0.02, f"got {got!r}"
+      - name: "same seed gives the same answer"
+        code: |
+          a = student.simulate_two_tests(200_000, 0.1, 0.8, 0.1, seed=5)
+          b = student.simulate_two_tests(200_000, 0.1, 0.8, 0.1, seed=5)
+          assert a == b, f"{a!r} != {b!r}"
+      - name: "matches the exact two-step Bayes answer for other numbers"
+        code: |
+          p1 = 0.1 * 0.8 / (0.1 * 0.8 + 0.1 * 0.9)
+          exact = p1 * 0.8 / (p1 * 0.8 + 0.1 * (1 - p1))
+          got = student.simulate_two_tests(1_000_000, 0.1, 0.8, 0.1, seed=1)
+          assert abs(got - exact) < 0.01, f"got {got!r}, exact {exact!r}"
+    hints:
+      - "Draw separate random numbers for each test: `t1 = np.where(ill, rng.random(n) < sensitivity, rng.random(n) < fpr)`, and the same for `t2`."
+      - "`ill[t1 & t2].mean()`"
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def simulate_two_tests(n, prior, sensitivity, fpr, seed=0):
+          rng = np.random.default_rng(seed)
+          ill = rng.random(n) < prior
+          t1 = np.where(ill, rng.random(n) < sensitivity, rng.random(n) < fpr)
+          t2 = np.where(ill, rng.random(n) < sensitivity, rng.random(n) < fpr)
+          return float(ill[t1 & t2].mean())
+      ```
+
+      Two-step Bayes gives 0.154 after one test and about 0.766 after two, and the simulation agrees.
+      This only works because the tests are **independent given illness**: two runs of a test that fails
+      the same way on the same person would add much less information.

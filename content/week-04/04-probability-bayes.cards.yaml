@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Definition of conditional probability"
+    back: "$P(A \\mid B) = P(A, B) / P(B)$: restrict to the cases where B happened."
+  - id: c2
+    front: "Bayes' rule"
+    back: "$P(A \\mid B) = P(B \\mid A)\\,P(A) / P(B)$: posterior = likelihood × prior / evidence."
+  - id: c3
+    front: "Sum rule (law of total probability), two cases"
+    back: "$P(A) = P(A \\mid B)P(B) + P(A \\mid \\neg B)P(\\neg B)$"
+  - id: c4
+    front: "Independence"
+    back: "$P(A, B) = P(A)P(B)$, i.e. $P(A \\mid B) = P(A)$."
+  - id: c5
+    front: "Why does a good test for a rare disease give mostly false positives?"
+    back: "The healthy group is so much larger that even a small false positive rate outnumbers the true positives."
+  - id: c6
+    front: "How does an LLM relate to conditional probability?"
+    back: "It estimates P(next token | context); a sequence's probability is the product of those conditionals."

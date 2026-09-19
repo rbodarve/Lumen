@@ -1,0 +1,43 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "From the email table (200 spam, 120 of them contain \"free\"; 160 emails contain \"free\" in total), what is $P(\\text{spam} \\mid \\text{free})$?"
+    choices: ["0.12", "0.6", "0.75", "0.2"]
+    answer: 2
+    explain: "Restrict to the 160 \"free\" emails: 120/160 = 0.75."
+    source: {id: mml-book, scope: "6.3 Sum Rule, Product Rule, and Bayes' Theorem", page: 189}
+
+  - id: q2
+    type: mcq
+    prompt: "A disease has prevalence 1%, the test has sensitivity 90% and false positive rate 5%. Roughly what is P(ill | positive)?"
+    choices: ["90%", "95%", "about 15%", "1%"]
+    answer: 2
+    explain: "0.009 / (0.009 + 0.0495) ≈ 0.154: the many healthy people's false positives dominate."
+    source: {id: yt-statquest-statistics, scope: "Video 21: Bayes' theorem"}
+
+  - id: q3
+    type: mcq
+    prompt: "Events A and B are independent exactly when..."
+    choices: ["P(A, B) = 0", "P(A, B) = P(A) P(B)", "P(A | B) = P(B | A)", "P(A) + P(B) = 1"]
+    answer: 1
+    explain: "Equivalently P(A | B) = P(A): knowing B changes nothing. P(A, B) = 0 means mutually exclusive, which is very dependent."
+
+  - id: q4
+    type: short
+    prompt: "In Bayes' rule, what is the name of $P(A)$, the belief before seeing the evidence?"
+    answer: ["prior", "the prior", "prior probability"]
+    explain: "Prior; after the evidence it becomes the posterior."
+
+  - id: q5
+    type: short
+    prompt: "P(A | B) = 0.5, P(B) = 0.4. What is P(A, B)? (as a decimal)"
+    answer: ["0.2", ".2", "0.20"]
+    explain: "Product rule: 0.5 × 0.4 = 0.2."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["P(A | B) generally differs from P(B | A)", "A language model estimates P(next token | context)",
+              "The sum rule gives P(B) as the denominator in Bayes' rule", "A posterior can never be lower than the prior"]
+    answer: [0, 1, 2]
+    explain: "A negative test result lowers the probability of illness, so a posterior can be lower than the prior."
