@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: |
+      What is `nums` after this code?
+
+      ```python
+      nums = [3, 1, 2]
+      nums.append(5)
+      nums[0] = 9
+      ```
+    choices: ["[3, 1, 2, 5]", "[9, 1, 2, 5]", "[9, 3, 1, 2, 5]", "An error, lists can't change"]
+    answer: 1
+    explain: "`append` adds 5 at the end, then index 0 is replaced by 9. Lists are mutable."
+    source: {id: python-tutorial-312, scope: "Lists", page: 18}
+
+  - id: q2
+    type: mcq
+    prompt: "`ages = {\"Ada\": 36}`. What does `ages.get(\"Bob\", 0)` return?"
+    choices: ["None", "0", "KeyError", "36"]
+    answer: 1
+    explain: "`.get` returns the default you give when the key is missing, instead of raising a KeyError."
+    source: {id: python-tutorial-312, scope: "Dictionaries", page: 45}
+
+  - id: q3
+    type: mcq
+    prompt: "Which error does `[10, 20, 30][3]` raise?"
+    choices: ["KeyError", "IndexError", "ValueError", "TypeError"]
+    answer: 1
+    explain: "The valid indexes are 0, 1, 2. Index 3 doesn't exist: an IndexError, and a classic off-by-one."
+
+  - id: q4
+    type: mcq
+    prompt: "In a traceback, where do you look first?"
+    choices: ["The first line", "The last line: error type and message", "The middle", "The file name"]
+    answer: 1
+    explain: "Read bottom up: the last line says what went wrong, and the line above it shows where."
+    source: {id: python-tutorial-312, scope: "Errors and Exceptions", page: 67}
+
+  - id: q5
+    type: short
+    prompt: "What does `int(\"abc\")` raise? (just the error name)"
+    answer: ["ValueError"]
+    explain: "The argument is the right type (a string) but a value that can't be converted: ValueError."
+
+  - id: q6
+    type: multi
+    prompt: "`s = [4, 2, 9]`. Which leave `s` unchanged? (choose all that apply)"
+    choices: ["sorted(s)", "s.sort()", "len(s)", "s.append(1)"]
+    answer: [0, 2]
+    explain: "`sorted` returns a new list and `len` only measures. `.sort()` and `.append()` change the list in place."

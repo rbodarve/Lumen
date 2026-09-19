@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Main difference between lists and strings?"
+    back: "Lists are mutable (you can change items in place); strings are immutable."
+  - id: c2
+    front: "`s.sort()` vs `sorted(s)`"
+    back: "`.sort()` sorts the list in place (returns None); `sorted(s)` returns a new sorted list and leaves s alone."
+  - id: c3
+    front: "Count occurrences with a dict (one line inside the loop)"
+    back: "`counts[x] = counts.get(x, 0) + 1`"
+  - id: c4
+    front: "How do you loop over a dict's keys and values together?"
+    back: "`for key, value in d.items():`"
+  - id: c5
+    front: "How do you read a traceback?"
+    back: "Bottom up: error type and message, then the failing line, then the calls that led there."
+  - id: c6
+    front: "IndexError vs KeyError"
+    back: "IndexError: a list/string position that doesn't exist. KeyError: a dict key that doesn't exist."
+  - id: c7
+    front: "What is an off-by-one error?"
+    back: "A loop or index one too many or too few, e.g. using index `len(xs)` instead of `len(xs) - 1`."
