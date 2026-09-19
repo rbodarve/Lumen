@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "How should you read `x = x + 1`?"
+    back: "Work out the right side with the current x, then make x refer to the result. `x += 1` is the shorthand."
+  - id: c2
+    front: "What are the first and last index of a string of length n?"
+    back: "First is `0`, last is `n - 1` (or simply `-1`)."
+  - id: c3
+    front: "In `s[a:b]`, is index b included?"
+    back: "No. The slice goes from a up to, but not including, b, so it has `b - a` characters."
+  - id: c4
+    front: "What does it mean that strings are immutable?"
+    back: "You can't change characters in place; methods like `.upper()` return a new string instead."
+  - id: c5
+    front: "Format 1234.5 as `1,234.50` with an f-string"
+    back: "`f\"{1234.5:,.2f}\"`"
+  - id: c6
+    front: "What type does `input()` always return?"
+    back: "`str`. Convert it with `int()` or `float()` if you need a number."

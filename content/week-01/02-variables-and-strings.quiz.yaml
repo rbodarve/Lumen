@@ -1,0 +1,50 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: |
+      What does this print?
+
+      ```python
+      a = 5
+      b = a
+      a = 99
+      print(b)
+      ```
+    choices: ["5", "99", "a", "An error"]
+    answer: 0
+    explain: "`b = a` makes b refer to the value 5. Pointing `a` at 99 later doesn't change what b refers to."
+
+  - id: q2
+    type: short
+    prompt: "If `word = \"python\"`, what is `word[1:4]`? (type it without quotes)"
+    answer: ["yth"]
+    explain: "Indexes start at 0: p=0, y=1, t=2, h=3. The slice 1:4 takes indexes 1, 2, 3."
+    source: {id: python-tutorial-312, scope: "Text", page: 15}
+
+  - id: q3
+    type: mcq
+    prompt: "Which is a valid variable name?"
+    choices: ["2nd_place", "second-place", "second_place", "class"]
+    answer: 2
+    explain: "Names can't start with a digit, can't contain `-`, and `class` is a reserved word."
+
+  - id: q4
+    type: mcq
+    prompt: "What does `\"banana\".replace(\"a\", \"o\")` return?"
+    choices: ["'bonana'", "'bonono'", "'banana'", "An error, strings are immutable"]
+    answer: 1
+    explain: "`replace` swaps every match and returns a new string. The original isn't changed (that's what immutable means), but a new one is returned."
+
+  - id: q5
+    type: short
+    prompt: "What does `f\"{3.14159:.2f}\"` produce? (without quotes)"
+    answer: ["3.14"]
+    explain: "`.2f` formats the number with two decimal places."
+    source: {id: python-tutorial-312, scope: "Formatted string literals", page: 60}
+
+  - id: q6
+    type: multi
+    prompt: "`s = \"data\"`. Which expressions are `True`? (choose all that apply)"
+    choices: ["len(s) == 4", "s[-1] == \"a\"", "s[0:2] + s[2:] == s", "\"D\" in s"]
+    answer: [0, 1, 2]
+    explain: "The last one is False because `in` is case-sensitive: \"D\" is not \"d\"."

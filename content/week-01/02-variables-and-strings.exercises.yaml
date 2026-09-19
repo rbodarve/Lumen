@@ -1,0 +1,96 @@
+exercises:
+  - id: e1
+    title: "Build a full name and initials"
+    minutes: 10
+    prompt: |
+      In your file, set `first = "grace"` and `last = "hopper"` (all lowercase, as given). Then create:
+
+      - `full`: the full name with each word capitalised and one space between, `"Grace Hopper"`
+      - `initials`: the uppercase initials with no spaces, `"GH"`
+
+      Build both **from `first` and `last`**; don't type the answers in by hand.
+    starter: |
+      first = "grace"
+      last = "hopper"
+      full = ""
+      initials = ""
+    checks:
+      - name: "full is 'Grace Hopper'"
+        code: |
+          assert student.full == "Grace Hopper", f"got {student.full!r}"
+      - name: "initials is 'GH'"
+        code: |
+          assert student.initials == "GH", f"got {student.initials!r}"
+    hints:
+      - "`first.title()` gives `'Grace'`. Join with `+ \" \" +` or use an f-string."
+      - "`first[0]` is the first letter; `.upper()` capitalises it."
+    solution: |
+      ```python
+      first = "grace"
+      last = "hopper"
+      full = f"{first.title()} {last.title()}"
+      initials = (first[0] + last[0]).upper()
+      ```
+
+  - id: e2
+    title: "Receipt line"
+    minutes: 10
+    prompt: |
+      Set `item = "notebook"`, `price = 2.5` and `qty = 4`. Print **exactly** this line, using an f-string
+      and computing the total:
+
+      ```text
+      4 x notebook = $10.00
+      ```
+    starter: |
+      item = "notebook"
+      price = 2.5
+      qty = 4
+    checks:
+      - name: "prints '4 x notebook = $10.00'"
+        code: |
+          assert output.strip() == "4 x notebook = $10.00", f"got {output.strip()!r}"
+    hints:
+      - "Inside the f-string you can compute: `{price * qty}`."
+      - "`:.2f` gives two decimals. The dollar sign is just text before the braces: `${...}`."
+    solution: |
+      ```python
+      item = "notebook"
+      price = 2.5
+      qty = 4
+      print(f"{qty} x {item} = ${price * qty:.2f}")
+      ```
+
+  - id: e3
+    title: "Tidy up a messy title"
+    minutes: 10
+    prompt: |
+      `raw = "   learning   PYTHON the   hard way  "` has stray spaces and odd capitals. Create `clean`
+      holding `"Learning Python The Hard Way"`: single spaces, no spaces at the ends, each word capitalised.
+    starter: |
+      raw = "   learning   PYTHON the   hard way  "
+      clean = raw
+    checks:
+      - name: "clean is 'Learning Python The Hard Way'"
+        code: |
+          assert student.clean == "Learning Python The Hard Way", f"got {student.clean!r}"
+    hints:
+      - "`raw.split()` with no argument splits on any run of spaces and drops the empty bits."
+      - "`\" \".join(words)` glues a list of words back together with single spaces. Then `.title()`."
+    solution: |
+      ```python
+      raw = "   learning   PYTHON the   hard way  "
+      clean = " ".join(raw.split()).title()
+      ```
+
+  - id: e4
+    title: "Slicing practice"
+    minutes: 5
+    prompt: |
+      With `s = "machine learning"`, predict each result, then check in the REPL:
+      `s[0]`, `s[-1]`, `s[8:]`, `s[:7]`, `s[::2]`, `s[::-1]`, `len(s)`.
+    hints:
+      - "A third number in a slice is the step: `s[::2]` takes every second character."
+      - "A step of `-1` walks backwards through the whole string."
+    solution: |
+      `'m'` · `'g'` · `'learning'` · `'machine'` · `'mcielann'` · `'gninrael enihcam'` · `16`.
