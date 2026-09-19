@@ -49,7 +49,7 @@ def test_course_search(tmp_path: Path):
     hits = idx.search("variable")
     assert any(h["kind"] == "lesson" and h["ref"] == "w01-00-welcome" for h in hits)
     assert any(h["kind"] == "card" for h in hits)
-    assert "[[" in hits[0]["snippet"]
+    assert "\x02" in hits[0]["snippet"]  # highlight markers are control characters, not [[ ]]
 
 
 def test_notes_bookmarks_backup(tmp_path: Path):

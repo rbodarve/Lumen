@@ -21,6 +21,12 @@ blockquote { margin: 1em 0; padding: .2em 1em; border-left: 4px solid var(--line
 .tag { display: inline-block; font-size: .78rem; padding: .05em .5em; border-radius: 10px; border: 1px solid var(--line); margin-left: .3em; color: var(--muted); }
 .tag.dated { border-color: #d4a72c; color: #9a6700; }
 .tag.online { border-color: #54aeff; color: #0969da; }
+.exercise { border: 1px solid var(--line); border-radius: 8px; padding: .2em 1.1em .8em; margin: 1.2em 0; }
+.exercise h3 { margin-top: .8em; }
+details { margin: .5em 0; border-left: 3px solid var(--line); padding: .1em .8em; }
+details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details.solution { border-left-color: #1a7f37; }
+details.solution summary { color: #1a7f37; }
 .snippet { color: var(--muted); font-size: .9rem; margin: .15em 0 .6em; }
 mark { background: #fff3a3; padding: 0 .1em; }
 li > a.tag { text-decoration: none; }

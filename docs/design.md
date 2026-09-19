@@ -45,6 +45,14 @@ verified: false                 # set true once you've checked it against the so
 Markdown body. Inline math $a^2+b^2=c^2$, display math $$\sum_i x_i$$, fenced ```python code.
 ```
 
+Side files next to a lesson (all optional): `NN-slug.quiz.yaml` (mcq / multi / short questions),
+`NN-slug.cards.yaml` (flashcards), `NN-slug.exercises.yaml` (id, title, minutes, prompt, hints[], solution).
+See content/week-01/00-welcome.* for working examples of all four files.
+
+Internal links usable inside lesson Markdown (handled by the app, never go online):
+`[MML ch. 7](lumen:open?id=mml-book&page=236)` opens a PDF at a page;
+`[card](lumen:resource?id=chip-agents)` shows a resource card; `[lesson](lumen:lesson?id=w01-02-...)` jumps to a lesson.
+
 ## Database (SQLite, data/lumen.db)
 Schema version in `PRAGMA user_version`; each migration is a numbered SQL block applied once.
 - `lesson_progress(lesson_id PK, status, started_at, completed_at, seconds_spent)`

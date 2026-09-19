@@ -1,0 +1,33 @@
+# Exercises for the sample lesson (w01-00-welcome). Format:
+#   id, title, minutes (optional), prompt (Markdown), hints (list, shown one at a time), solution (Markdown, hidden)
+exercises:
+  - id: e1
+    title: Greet yourself
+    minutes: 5
+    prompt: |
+      Make a variable `me` that holds your first name, then print a greeting that uses it,
+      for example `Hi, Ada! Ready to study?`
+    hints:
+      - "Put quotes around text: `me = \"Ada\"`."
+      - "Use an f-string: `print(f\"Hi, {me}!\")`."
+    solution: |
+      ```python
+      me = "Ada"
+      print(f"Hi, {me}! Ready to study?")
+      ```
+
+  - id: e2
+    title: Mean of your own numbers
+    minutes: 10
+    prompt: |
+      Make a list of five numbers you like. Print their mean, then change one number and
+      predict the new mean **before** running the code again.
+    hints:
+      - "`sum(xs)` adds up the list; `len(xs)` counts how many items it has."
+      - "The mean is $\\frac{\\text{sum}}{\\text{count}}$, so `sum(xs) / len(xs)`."
+    solution: |
+      ```python
+      xs = [3, 7, 7, 10, 13]
+      print(sum(xs) / len(xs))   # 8.0
+      ```
+      Changing one number by $d$ changes the mean by $d / n$, so here by $d/5$.

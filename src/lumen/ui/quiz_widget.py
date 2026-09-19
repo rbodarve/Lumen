@@ -95,7 +95,11 @@ class QuizWidget(QWidget):
         if self.checked:
             return
         q = self.questions[self.i]
-        ok = grade(q, self._response())
+        response = self._response()
+        if response is None or response == [] or (q.type == "short" and not str(response).strip()):
+            self.progress.setText(f"{self.title} · choose or type an answer first")
+            return
+        ok = grade(q, response)
         self.checked = True
         self.score += int(ok)
         self.db.record_answer(q.lesson_id, q.id, ok)
@@ -134,4 +138,6 @@ class QuizWidget(QWidget):
             w = self.inputs.takeAt(0).widget()
             if w:
                 w.deleteLater()
+        if getattr(self, "group", None) is not None:
+            self.group.deleteLater()
         self.group = None

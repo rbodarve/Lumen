@@ -28,6 +28,17 @@ class Lesson:
     verified: bool = False
     questions: list[Question] = field(default_factory=list)
     cards: list[Card] = field(default_factory=list)
+    exercises: list[Exercise] = field(default_factory=list)
+
+
+@dataclass
+class Exercise:
+    id: str
+    title: str
+    prompt: str          # Markdown
+    hints: list[str]     # Markdown, revealed one at a time
+    solution: str        # Markdown, hidden until clicked
+    minutes: int = 0
 
 
 @dataclass
@@ -123,6 +134,20 @@ def load_cards(path: Path, lesson_id: str) -> list[Card]:
     return out
 
 
+def load_exercises(path: Path, lesson_id: str) -> list[Exercise]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out, ids = [], set()
+    for x in data.get("exercises", []):
+        eid = str(x["id"])
+        if eid in ids:
+            raise ValueError(f"duplicate exercise id {eid!r}")
+        ids.add(eid)
+        out.append(Exercise(id=eid, title=str(x.get("title", eid)), prompt=str(x["prompt"]),
+                            hints=[str(h) for h in x.get("hints", [])], solution=str(x.get("solution", "")),
+                            minutes=int(x.get("minutes", 0) or 0)))
+    return out
+
+
 def load_course(content_dir: Path | None = None) -> Course:
     content_dir = content_dir or paths.CONTENT
     resources = {r["id"]: r for r in yaml.safe_load((content_dir / "resources.yaml").read_text(encoding="utf-8"))["resources"]}
@@ -155,7 +180,8 @@ def load_course(content_dir: Path | None = None) -> Course:
             for s in lesson.sources:
                 if s.get("id") not in resources:
                     problems.append(f"{lesson.id}: unknown source id {s.get('id')!r}")
-            for suffix, loader, attr in ((".quiz.yaml", load_quiz, "questions"), (".cards.yaml", load_cards, "cards")):
+            for suffix, loader, attr in ((".quiz.yaml", load_quiz, "questions"), (".cards.yaml", load_cards, "cards"),
+                                         (".exercises.yaml", load_exercises, "exercises")):
                 side = f.with_name(f.stem + suffix)
                 if side.exists():
                     try:

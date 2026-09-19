@@ -37,7 +37,7 @@ class SearchIndex:
 
     def index_course(self, course: Course) -> None:
         with self.conn:
-            self.conn.execute("DELETE FROM docs WHERE kind IN ('lesson', 'question', 'card')")
+            self.conn.execute("DELETE FROM docs WHERE kind IN ('lesson', 'question', 'card', 'exercise')")
             for l in course.lessons:
                 self.conn.execute("INSERT INTO docs VALUES ('lesson', ?, '', ?, ?)", (l.id, l.title, l.body))
                 for q in l.questions:
@@ -45,6 +45,9 @@ class SearchIndex:
                                       (l.id, l.title, q.prompt + "\n" + " ".join(q.choices) + "\n" + q.explain))
                 for c in l.cards:
                     self.conn.execute("INSERT INTO docs VALUES ('card', ?, '', ?, ?)", (l.id, l.title, c.front + "\n" + c.back))
+                for x in l.exercises:
+                    self.conn.execute("INSERT INTO docs VALUES ('exercise', ?, '', ?, ?)",
+                                      (l.id, l.title, x.title + "\n" + x.prompt + "\n" + "\n".join(x.hints)))
 
     def index_sources(self, course: Course, force: bool = False) -> int:
         """(Re)index sources/text if sources/index.yaml changed. Returns passages indexed (0 = up to date)."""
@@ -63,17 +66,18 @@ class SearchIndex:
                 if not f.exists():
                     continue
                 title = course.resources.get(rid, {}).get("title", rid)
-                loc, buf = "", []
+                loc, buf, words = "", [], 0
                 for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
                     m = re.match(r"^=== (PAGE \d+|FILE .+) ===$", line)
                     if m:
                         n += self._flush(rid, loc, title, buf)
-                        loc, buf = m.group(1), []
+                        loc, buf, words = m.group(1), [], 0
                         continue
                     buf.append(line)
-                    if sum(len(b.split()) for b in buf[-60:]) and len(" ".join(buf).split()) >= CHUNK_WORDS:
+                    words += len(line.split())
+                    if words >= CHUNK_WORDS:
                         n += self._flush(rid, loc, title, buf)
-                        buf = []
+                        buf, words = [], 0
                 n += self._flush(rid, loc, title, buf)
             self.conn.execute("INSERT OR REPLACE INTO meta VALUES ('sources_stamp', ?)", (stamp,))
         return n
@@ -90,8 +94,9 @@ class SearchIndex:
         if not q:
             return []
         rows = self.conn.execute(
-            "SELECT kind, ref, loc, title, snippet(docs, 4, '[[', ']]', ' … ', 18) FROM docs WHERE docs MATCH ? "
-            "ORDER BY CASE kind WHEN 'lesson' THEN 0 WHEN 'card' THEN 1 WHEN 'question' THEN 2 ELSE 3 END, rank LIMIT ?",
+            "SELECT kind, ref, loc, title, snippet(docs, 4, char(2), char(3), ' … ', 18) FROM docs WHERE docs MATCH ? "
+            "ORDER BY CASE kind WHEN 'lesson' THEN 0 WHEN 'exercise' THEN 1 WHEN 'card' THEN 2 WHEN 'question' THEN 3 ELSE 4 END,"
+            " rank LIMIT ?",
             (q, limit)).fetchall()
         return [{"kind": k, "ref": r, "loc": loc, "title": t, "snippet": s} for k, r, loc, t, s in rows]
 

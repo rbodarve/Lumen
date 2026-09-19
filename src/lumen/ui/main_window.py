@@ -130,13 +130,14 @@ class MainWindow(QMainWindow):
         days = {date.fromisoformat(d) for d in self.db.study_days()}
         return {"expected_week": exp, "actual_week": act, "pace": pace_message(exp, act, per_week),
                 "streak": streak(days, today), "minutes_today": self.db.seconds_on(today.isoformat()) // 60,
-                "cards_due": len(self.db.due_cards(today.isoformat())), "start": start.isoformat(),
+                "cards_due": len(self._due_cards()), "start": start.isoformat(),
                 "total_weeks": total_weeks, "days_per_week": per_week, "open_reports": len(self.db.open_error_reports())}
 
     def show_home(self) -> None:
         self.tree.clearSelection()
         self._set_context(None, None)
-        extra = views.bookmarks_html(self.course, self.db.bookmarked_ids())
+        extra = views.weak_topics_html(self.course, self.db.quiz_accuracy_by_lesson()) + \
+            views.bookmarks_html(self.course, self.db.bookmarked_ids())
         self._page(views.welcome_page(self.course, self.db.completed_ids(), self.stats(), extra))
 
     def show_library(self) -> None:
@@ -311,19 +312,23 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "Saved", "Thanks. It'll be reviewed in the next content session.")
 
     def _refresh(self) -> None:
+        """Update the course map and status after a change, without reloading the page (keeps your scroll position)."""
         lesson = self.current_lesson
         self._build_tree()
         if lesson:
-            self._select_lesson(lesson)
+            self.tree.blockSignals(True)
+            self._select_lesson(lesson, reload=False)
+            self.tree.blockSignals(False)
 
-    def _select_lesson(self, lesson_id: str) -> None:
+    def _select_lesson(self, lesson_id: str, reload: bool = True) -> None:
         for i in range(self.tree.topLevelItemCount()):
             wi = self.tree.topLevelItem(i)
             for j in range(wi.childCount()):
                 if wi.child(j).data(0, ROLE_ID) == lesson_id:
                     wi.setExpanded(True)
                     if self.tree.currentItem() is wi.child(j):
-                        self.open_lesson(lesson_id)
+                        if reload:
+                            self.open_lesson(lesson_id)
                     else:
                         self.tree.setCurrentItem(wi.child(j))
                     return
@@ -332,6 +337,9 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(self.view)
         if self.current_lesson:
             self.open_lesson(self.current_lesson)
+        elif self.current_week:  # e.g. after a week quiz: back to that week's page
+            week = next(w for w in self.course.weeks if w.number == self.current_week)
+            self._page(views.week_page(self.course, week, self.db.completed_ids()))
         else:
             self.show_home()
 
@@ -360,14 +368,16 @@ class MainWindow(QMainWindow):
         keys = {l.id: [c.key for c in l.cards] for l in self.course.lessons if l.id in done and l.cards}
         self.db.activate_cards(keys, date.today().isoformat())
 
+    def _due_cards(self):
+        """Due cards that still exist in the content (a card removed from a lesson file is skipped)."""
+        by_key = {c.key: c for l in self.course.lessons for c in l.cards}
+        return [by_key[r["card_id"]] for r in self.db.due_cards(date.today().isoformat()) if r["card_id"] in by_key]
+
     def _update_card_count(self) -> None:
-        n = len(self.db.due_cards(date.today().isoformat()))
-        self.act_cards.setText(f"Review cards ({n})")
+        self.act_cards.setText(f"Review cards ({len(self._due_cards())})")
 
     def _start_cards(self) -> None:
-        by_key = {c.key: c for l in self.course.lessons for c in l.cards}
-        due = [by_key[r["card_id"]] for r in self.db.due_cards(date.today().isoformat()) if r["card_id"] in by_key]
-        self.cards.start(due)
+        self.cards.start(self._due_cards())
         self.stack.setCurrentWidget(self.cards)
 
     # ---------- pace, time, backup ----------
