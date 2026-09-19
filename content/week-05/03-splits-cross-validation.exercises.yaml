@@ -1,0 +1,140 @@
+exercises:
+  - id: e1
+    title: "Three-way split"
+    minutes: 10
+    prompt: |
+      Write `split_three(X, y, seed=0)` returning `(X_train, X_val, X_test, y_train, y_val, y_test)` with a
+      60/20/20 split, stratified by `y`. Use `train_test_split` twice (first split off the test set).
+    starter: |
+      from sklearn.model_selection import train_test_split
+
+
+      def split_three(X, y, seed=0):
+          return X, X, X, y, y, y
+    checks:
+      - name: "sizes 60/20/20 and no overlap"
+        code: |
+          import numpy as np
+          X = np.arange(1000).reshape(-1, 1); y = np.array([0, 1] * 500)
+          a, b, c, ya, yb, yc = student.split_three(X, y)
+          assert (len(a), len(b), len(c)) == (600, 200, 200), f"sizes {len(a)}, {len(b)}, {len(c)}"
+          ids = np.concatenate([a.ravel(), b.ravel(), c.ravel()])
+          assert len(set(ids)) == 1000, "sets overlap or lose rows"
+      - name: "stratified: class shares preserved"
+        code: |
+          import numpy as np
+          X = np.arange(1000).reshape(-1, 1); y = np.array([1] * 100 + [0] * 900)
+          a, b, c, ya, yb, yc = student.split_three(X, y, seed=3)
+          assert ya.mean() == 0.1 and yb.mean() == 0.1 and yc.mean() == 0.1, f"{ya.mean()}, {yb.mean()}, {yc.mean()}"
+      - name: "labels stay aligned with rows"
+        code: |
+          import numpy as np
+          X = np.arange(500).reshape(-1, 1); y = (np.arange(500) % 2)
+          for Xs, ys in zip(student.split_three(X, y)[:3], student.split_three(X, y)[3:]):
+              assert np.array_equal(Xs.ravel() % 2, ys), "X and y rows no longer match"
+    hints:
+      - "First `train_test_split(X, y, test_size=0.2, stratify=y, random_state=seed)`; then split the rest with `test_size=0.25` (25% of 80% = 20%)."
+    solution: |
+      ```python
+      from sklearn.model_selection import train_test_split
+
+
+      def split_three(X, y, seed=0):
+          X_rest, X_test, y_rest, y_test = train_test_split(
+              X, y, test_size=0.2, stratify=y, random_state=seed)
+          X_train, X_val, y_train, y_val = train_test_split(
+              X_rest, y_rest, test_size=0.25, stratify=y_rest, random_state=seed)
+          return X_train, X_val, X_test, y_train, y_val, y_test
+      ```
+
+  - id: e2
+    title: "K-fold by hand"
+    minutes: 15
+    prompt: |
+      Write `kfold_indices(n, k)` returning a list of `k` pairs `(train_idx, val_idx)` (NumPy integer arrays)
+      for `n` examples, **without shuffling**: fold sizes differ by at most one, every index appears in
+      exactly one validation fold, and each train set is everything else.
+    starter: |
+      import numpy as np
+
+
+      def kfold_indices(n, k):
+          return []
+    checks:
+      - name: "10 examples, 3 folds: sizes 4, 3, 3 in order"
+        code: |
+          import numpy as np
+          folds = student.kfold_indices(10, 3)
+          assert [list(v) for _, v in folds] == [[0, 1, 2, 3], [4, 5, 6], [7, 8, 9]], f"got {[list(v) for _, v in folds]}"
+      - name: "train and validation are complementary"
+        code: |
+          import numpy as np
+          for tr, va in student.kfold_indices(23, 5):
+              assert sorted(np.concatenate([tr, va]).tolist()) == list(range(23)), "each fold must cover all indices once"
+              assert not set(tr) & set(va), "train and validation overlap"
+      - name: "matches scikit-learn's KFold"
+        code: |
+          import numpy as np
+          from sklearn.model_selection import KFold
+          mine = student.kfold_indices(17, 4)
+          for (a, b), (c, d) in zip(mine, KFold(4).split(np.zeros(17))):
+              assert np.array_equal(a, c) and np.array_equal(b, d), "differs from KFold(4)"
+    hints:
+      - "`np.array_split(np.arange(n), k)` gives the validation folds with sizes differing by at most one."
+      - "Train indices: `np.setdiff1d(np.arange(n), val)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def kfold_indices(n, k):
+          idx = np.arange(n)
+          return [(np.setdiff1d(idx, val), val) for val in np.array_split(idx, k)]
+      ```
+
+  - id: e3
+    title: "Choose k by cross-validation"
+    minutes: 15
+    prompt: |
+      Write `choose_k(X, y, ks, cv=5)` that computes the mean 5-fold cross-validation accuracy of a
+      `KNeighborsClassifier` for each k in `ks` (use `cross_val_score`), and returns
+      `(best_k, {k: mean_score})`. If two k tie, prefer the smaller k.
+    starter: |
+      from sklearn.model_selection import cross_val_score
+      from sklearn.neighbors import KNeighborsClassifier
+
+
+      def choose_k(X, y, ks, cv=5):
+          return ks[0], {}
+    checks:
+      - name: "scores match cross_val_score"
+        code: |
+          from sklearn.datasets import load_iris
+          from sklearn.model_selection import cross_val_score
+          from sklearn.neighbors import KNeighborsClassifier
+          X, y = load_iris(return_X_y=True)
+          best, scores = student.choose_k(X, y, [1, 7, 15])
+          for k in (1, 7, 15):
+              want = cross_val_score(KNeighborsClassifier(n_neighbors=k), X, y, cv=5).mean()
+              assert abs(scores[k] - want) < 1e-12, f"k={k}: {scores[k]!r} vs {want!r}"
+          assert scores[best] == max(scores.values())
+      - name: "ties go to the smaller k"
+        code: |
+          import numpy as np
+          X = np.array([[0.0], [0.1], [0.2], [0.3], [0.4], [10.0], [10.1], [10.2], [10.3], [10.4]])
+          y = np.array([0] * 5 + [1] * 5)
+          best, scores = student.choose_k(X, y, [3, 1])
+          assert scores[1] == scores[3] and best == 1, f"best {best}, scores {scores}"
+    hints:
+      - "Build the dict first, then `min(ks, key=lambda k: (-scores[k], k))`."
+    solution: |
+      ```python
+      from sklearn.model_selection import cross_val_score
+      from sklearn.neighbors import KNeighborsClassifier
+
+
+      def choose_k(X, y, ks, cv=5):
+          scores = {k: cross_val_score(KNeighborsClassifier(n_neighbors=k), X, y, cv=cv).mean() for k in ks}
+          best = min(ks, key=lambda k: (-scores[k], k))
+          return best, scores
+      ```

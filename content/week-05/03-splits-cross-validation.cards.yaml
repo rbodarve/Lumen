@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Jobs of the training, validation and test sets"
+    back: "Training fits parameters; validation compares and chooses; test gives one final honest estimate."
+  - id: c2
+    front: "k-fold cross-validation"
+    back: "Split training data into k folds; train on k-1, score on the remaining one; repeat for each fold; average."
+  - id: c3
+    front: "What does GridSearchCV do?"
+    back: "Cross-validates every hyperparameter combination, keeps the best, and refits it on all the training data."
+  - id: c4
+    front: "Data leakage"
+    back: "Information from evaluation data reaching training (preprocessing before splitting, duplicates, time, groups, target leakage)."
+  - id: c5
+    front: "What does stratify=y do in train_test_split?"
+    back: "Keeps the class proportions the same in both parts."
+  - id: c6
+    front: "Splitting time-ordered or grouped data"
+    back: "Time: TimeSeriesSplit (train on the past, test on the future). Groups: GroupKFold (each group on one side)."

@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A 1-nearest-neighbour model scores 1.0 on its training data. What does that tell you?"
+    choices: ["It's a perfect model", "Almost nothing: each training point's nearest neighbour is itself",
+              "It will score 1.0 on the test set", "It's underfitting"]
+    answer: 1
+    explain: "Training scores reward memorising; only held-out data measures generalisation."
+    source: {id: python-data-science-handbook, scope: "Notebook 5.03: model validation the wrong way"}
+
+  - id: q2
+    type: mcq
+    prompt: "You try 20 hyperparameter settings and pick the one with the best validation score. Why is that score optimistic?"
+    choices: ["Validation sets are always too small", "You selected the setting that happened to do best on that data",
+              "Cross-validation adds bias", "It isn't optimistic"]
+    answer: 1
+    explain: "Selection makes the winner's score partly luck; that's why the test set is kept for one final estimate."
+
+  - id: q3
+    type: mcq
+    prompt: "You standardise the whole dataset, then split into train and test. What's wrong?"
+    choices: ["Nothing", "Leakage: the test data's statistics influenced training",
+              "Standardising removes information", "The split must come from pandas"]
+    answer: 1
+    explain: "Fit preprocessing on training data only, e.g. inside a Pipeline."
+
+  - id: q4
+    type: short
+    prompt: "In 5-fold cross-validation, how many times is the model trained?"
+    answer: ["5", "five"]
+    explain: "Once per fold, each time validating on the held-out fold."
+
+  - id: q5
+    type: mcq
+    prompt: "You predict next month's sales from past months. How should you split?"
+    choices: ["Random shuffle", "By time: train on earlier months, test on later ones",
+              "Stratify by sales", "Use the test set for training too"]
+    answer: 1
+    explain: "A random split lets the model learn from the future (leakage). Use TimeSeriesSplit."
+
+  - id: q6
+    type: multi
+    prompt: "Which are forms of data leakage? (choose all that apply)"
+    choices: ["The same patient's scans in both train and test", "Near-duplicate documents across the split",
+              "Using stratify=y in train_test_split", "A feature recorded only after the outcome happened"]
+    answer: [0, 1, 3]
+    explain: "Stratifying keeps class proportions equal; it doesn't leak anything."
