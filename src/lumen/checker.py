@@ -11,6 +11,7 @@ Only the learner's own code on their own machine is run.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -67,9 +68,10 @@ def run_checks(path: Path, checks: list[dict], timeout: int = TIMEOUT_S) -> dict
     if not path.exists():
         return {"passed": 0, "total": total, "results": [], "error": "Your file doesn't exist yet: press 'Create my file' first.", "output": ""}
     payload = json.dumps({"path": str(path), "checks": checks})
+    env = {**os.environ, "MPLBACKEND": "Agg"}  # plotting exercises draw off-screen: no windows pop up during checks
     try:
         proc = subprocess.run([sys.executable, "-c", _RUNNER], input=payload, capture_output=True, text=True,
-                              timeout=timeout, cwd=str(path.parent))
+                              timeout=timeout, cwd=str(path.parent), env=env)
     except subprocess.TimeoutExpired:
         return {"passed": 0, "total": total, "results": [], "output": "",
                 "error": f"Your code took longer than {timeout} s. Is there an endless loop, or an input() waiting for typing?"}

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why is NumPy faster than Python lists for maths?"
+    back: "It stores one type in a compact block of memory and runs whole-array operations in compiled code, with no Python loop."
+  - id: c2
+    front: "Four attributes to inspect on an array"
+    back: "`.shape` (dimensions), `.ndim` (number of axes), `.size` (elements), `.dtype` (element type)."
+  - id: c3
+    front: "Select column 1 of a 2-D array m"
+    back: "`m[:, 1]` (all rows, column 1)."
+  - id: c4
+    front: "axis=0 vs axis=1 in m.sum(...)"
+    back: "`axis=0` collapses rows (one result per column); `axis=1` collapses columns (one result per row)."
+  - id: c5
+    front: "Are NumPy slices copies?"
+    back: "No, they're views onto the same data; use `.copy()` for an independent array."
+  - id: c6
+    front: "What does -1 mean in reshape?"
+    back: "\"Work this dimension out from the total size\", e.g. `np.arange(6).reshape(3, -1)` has shape (3, 2)."
