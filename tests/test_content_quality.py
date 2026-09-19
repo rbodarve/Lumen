@@ -1,0 +1,44 @@
+"""Quality gates for written content (run on every commit).
+
+- Every auto-checked exercise: the solution shown in the lesson passes that exercise's own checks,
+  and the untouched starter code does NOT (otherwise the checks prove nothing).
+- Every lesson has a quiz, flashcards and exercises; ids are well formed; sources exist.
+"""
+import re
+
+import pytest
+
+from lumen import checker, paths
+from lumen.content import load_course
+
+COURSE = load_course(paths.CONTENT)
+AUTO = [(l, x) for l in COURSE.lessons for x in l.exercises if x.auto_checked]
+CODE = re.compile(r"```python\n(.*?)```", re.S)
+
+
+def test_content_loads_without_problems():
+    assert COURSE.problems == []
+
+
+@pytest.mark.parametrize("lesson,ex", AUTO, ids=[f"{l.id}:{x.id}" for l, x in AUTO])
+def test_solution_passes_and_starter_fails(lesson, ex, tmp_path):
+    blocks = CODE.findall(ex.solution)
+    assert blocks, "an auto-checked exercise needs a ```python solution block"
+    f = tmp_path / "solution.py"
+    f.write_text("\n\n".join(blocks))
+    run = checker.run_checks(f, ex.checks)
+    assert run["error"] is None, run["error"]
+    assert run["passed"] == run["total"], [r for r in run["results"] if not r["ok"]]
+    f.write_text(ex.starter or "\n")
+    starter_run = checker.run_checks(f, ex.checks)
+    assert starter_run["passed"] < starter_run["total"], "the starter code already passes every check"
+
+
+@pytest.mark.parametrize("lesson", [l for l in COURSE.lessons if l.id != "w01-00-welcome"], ids=lambda l: l.id)
+def test_every_lesson_is_complete(lesson):
+    assert re.fullmatch(r"w\d{2}-\d{2}-[a-z0-9-]+", lesson.id)
+    assert lesson.minutes > 0 and lesson.objectives and lesson.sources
+    assert len(lesson.questions) >= 4, "at least 4 quiz questions"
+    assert len(lesson.cards) >= 4, "at least 4 flashcards"
+    assert len(lesson.exercises) >= 2, "at least 2 exercises"
+    assert any(x.auto_checked for x in lesson.exercises), "at least one auto-checked exercise"

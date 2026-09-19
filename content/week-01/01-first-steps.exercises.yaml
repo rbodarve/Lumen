@@ -1,0 +1,94 @@
+exercises:
+  - id: e1
+    title: "Seconds in a week"
+    minutes: 10
+    prompt: |
+      Write a script that prints, on separate lines:
+
+      1. the number of seconds in one week,
+      2. the number of **whole** weeks in one million seconds (use `//`),
+      3. the seconds left over after those whole weeks (use `%`).
+
+      Compute each with arithmetic; don't type the answers in by hand.
+    starter: |
+      # Print three numbers, one per line.
+    checks:
+      - name: "prints the seconds in a week (604800)"
+        code: |
+          assert "604800" in output.split(), "expected 604800 among the printed values"
+      - name: "prints the whole weeks in a million seconds (1)"
+        code: |
+          nums = output.split()
+          assert len(nums) >= 3 and nums[1] == "1", f"second value should be 1, got {nums[1:2]}"
+      - name: "prints the leftover seconds (395200)"
+        code: |
+          nums = output.split()
+          assert len(nums) >= 3 and nums[2] == "395200", f"third value should be 395200, got {nums[2:3]}"
+    hints:
+      - "A week is 7 days x 24 hours x 60 minutes x 60 seconds."
+      - "`1_000_000 // 604800` gives the whole weeks; `1_000_000 % 604800` the rest. (Python allows `_` in numbers for readability.)"
+    solution: |
+      ```python
+      print(7 * 24 * 60 * 60)
+      print(1_000_000 // (7 * 24 * 60 * 60))
+      print(1_000_000 % (7 * 24 * 60 * 60))
+      ```
+
+  - id: e2
+    title: "Fix the type errors"
+    minutes: 10
+    prompt: |
+      The starter file has three lines that each crash. Fix each one **by converting a value to the right
+      type**, so the script prints exactly:
+
+      ```text
+      Age next year: 31
+      Total: 12.5
+      Code: 007
+      ```
+    starter: |
+      age = "30"
+      print("Age next year:", age + 1)
+      print("Total: " + 10 + 2.5)
+      print("Code: " + 7)
+    checks:
+      - name: "line 1 is 'Age next year: 31'"
+        code: |
+          lines = output.strip().splitlines()
+          assert lines and lines[0] == "Age next year: 31", f"got {lines[:1]}"
+      - name: "line 2 is 'Total: 12.5'"
+        code: |
+          lines = output.strip().splitlines()
+          assert len(lines) > 1 and lines[1] == "Total: 12.5", f"got {lines[1:2]}"
+      - name: "line 3 is 'Code: 007'"
+        code: |
+          lines = output.strip().splitlines()
+          assert len(lines) > 2 and lines[2] == "Code: 007", f"got {lines[2:3]}"
+    hints:
+      - "`age` holds text. Use `int(age)` to turn it into a number before adding 1."
+      - "`\"Total: \" + ...` needs text on both sides: `str(10 + 2.5)`."
+      - "For `007`, the number 7 has no leading zeros, so type the text `\"007\"` or use `str(7).zfill(3)`."
+    solution: |
+      ```python
+      age = "30"
+      print("Age next year:", int(age) + 1)
+      print("Total: " + str(10 + 2.5))
+      print("Code: " + str(7).zfill(3))
+      ```
+
+  - id: e3
+    title: "Predict, then run"
+    minutes: 10
+    prompt: |
+      For each expression, **write down your prediction first** (value and type), then check it in the REPL:
+
+      `3 * 2.0`, `10 / 5`, `2 ** 3 ** 2`, `-7 // 2`, `-7 % 2`, `"ab" * 3`, `0.1 * 3 == 0.3`
+
+      Which one surprised you most, and why?
+    hints:
+      - "`**` groups from the right: `2 ** 3 ** 2` is `2 ** (3 ** 2)`."
+      - "`//` always rounds **down**, towards minus infinity, so `-7 // 2` is not -3."
+    solution: |
+      `6.0` (float: any float makes the result float) · `2.0` (`/` always gives a float) ·
+      `512` (`2 ** 9`) · `-4` (round down) · `1` (because `-4 * 2 + 1 == -7`) ·
+      `'ababab'` (text repeated) · `False` (decimal rounding error: `0.1 * 3` is `0.30000000000000004`).

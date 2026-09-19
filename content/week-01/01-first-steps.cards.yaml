@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "What's the difference between `/` and `//`?"
+    back: "`/` always gives a decimal (`7 / 2 == 3.5`); `//` divides and rounds down (`7 // 2 == 3`)."
+  - id: c2
+    front: "What does `%` compute? Give a common use."
+    back: "The remainder of a division (`7 % 2 == 1`). `n % 2 == 0` tests whether n is even."
+  - id: c3
+    front: "The four basic Python value types"
+    back: "`int` (whole numbers), `float` (decimals), `str` (text in quotes), `bool` (`True`/`False`)."
+  - id: c4
+    front: "`int(3.99)` vs `round(3.99)`"
+    back: "`int` chops the decimals off (3); `round` rounds to the nearest (4)."
+  - id: c5
+    front: "How do you run a Python file from the terminal?"
+    back: "`conda activate datasci`, then `python file.py`."
+  - id: c6
+    front: "Reading an error message: where do you look first?"
+    back: "The last line: it names the error type (e.g. `TypeError`) and says what went wrong."
