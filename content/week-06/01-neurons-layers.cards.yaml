@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "A neuron"
+    back: "$\\phi(\\mathbf{w}\\cdot\\mathbf{x} + b)$: weighted sum plus bias, then an activation."
+  - id: c2
+    front: "A layer for a batch, with shapes"
+    back: "$H = \\phi(XW + \\mathbf{b})$: X (n, d_in), W (d_in, d_out), b (d_out,), H (n, d_out)."
+  - id: c3
+    front: "Parameters in a d_in → d_out layer"
+    back: "d_in · d_out weights + d_out biases."
+  - id: c4
+    front: "Why non-linear activations?"
+    back: "Without them, stacked layers collapse into one linear map and can't learn functions like XOR."
+  - id: c5
+    front: "ReLU"
+    back: "max(0, z); the default hidden-layer activation. Cheap, doesn't saturate for z > 0."
+  - id: c6
+    front: "Logits"
+    back: "The raw scores from the last layer, before softmax turns them into probabilities."

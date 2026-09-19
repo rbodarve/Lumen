@@ -1,0 +1,170 @@
+exercises:
+  - id: e1
+    title: "Activation functions"
+    minutes: 10
+    prompt: |
+      Write vectorised `relu(z)`, `sigmoid(z)` and `relu_grad(z)` for NumPy arrays. `relu_grad` is the
+      derivative of ReLU: 1 where `z > 0`, else 0. Your sigmoid must not overflow or warn for `z = -1000`.
+    starter: |
+      import numpy as np
+
+
+      def relu(z):
+          return z
+
+
+      def sigmoid(z):
+          return 1 / (1 + np.exp(-z))
+
+
+      def relu_grad(z):
+          return np.ones_like(z)
+    checks:
+      - name: "relu and relu_grad"
+        code: |
+          import numpy as np
+          z = np.array([-2.0, 0.0, 3.0])
+          assert np.array_equal(student.relu(z), [0, 0, 3]), f"relu {student.relu(z)}"
+          assert np.array_equal(student.relu_grad(z), [0, 0, 1]), f"relu_grad {student.relu_grad(z)}"
+      - name: "sigmoid values"
+        code: |
+          import numpy as np
+          got = student.sigmoid(np.array([0.0, 2.0, -2.0]))
+          assert np.allclose(got, [0.5, 0.88079708, 0.11920292]), f"got {got}"
+      - name: "sigmoid is stable for extreme inputs"
+        code: |
+          import numpy as np, warnings
+          with warnings.catch_warnings():
+              warnings.simplefilter("error")
+              got = student.sigmoid(np.array([-1000.0, 1000.0]))
+          assert np.allclose(got, [0, 1]), f"got {got}"
+    hints:
+      - "`np.maximum(0, z)`; `(z > 0).astype(float)`."
+      - "Stable sigmoid: for negative z use `exp(z) / (1 + exp(z))`. Combine with `np.where`, computing `e = np.exp(-np.abs(z))` once."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def relu(z):
+          return np.maximum(0, z)
+
+
+      def sigmoid(z):
+          z = np.asarray(z, dtype=float)
+          e = np.exp(-np.abs(z))             # never overflows
+          return np.where(z >= 0, 1 / (1 + e), e / (1 + e))
+
+
+      def relu_grad(z):
+          return (np.asarray(z) > 0).astype(float)
+      ```
+
+  - id: e2
+    title: "An MLP forward pass"
+    minutes: 15
+    prompt: |
+      Write `mlp_forward(X, layers)` where `layers` is a list of `(W, b)` pairs. Apply each layer as
+      `X @ W + b`, with ReLU after every layer **except the last**, and return the final output (the logits).
+      Also write `count_params(layers)`.
+    starter: |
+      import numpy as np
+
+
+      def mlp_forward(X, layers):
+          return X
+
+
+      def count_params(layers):
+          return 0
+    checks:
+      - name: "a two-layer example computed by hand"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, -1.0]])
+          layers = [(np.array([[1.0, 2.0], [3.0, -1.0]]), np.array([0.0, 1.0])),
+                    (np.array([[1.0], [1.0]]), np.array([0.5]))]
+          # hidden: [1-3, 2+1+1] = [-2, 4] -> relu [0, 4]; out: 0 + 4 + 0.5
+          got = student.mlp_forward(X, layers)
+          assert np.allclose(got, [[4.5]]), f"got {got}"
+      - name: "no ReLU on the last layer"
+        code: |
+          import numpy as np
+          got = student.mlp_forward(np.array([[1.0]]), [(np.array([[-3.0]]), np.array([0.0]))])
+          assert np.allclose(got, [[-3.0]]), f"got {got}: the last layer must not be passed through ReLU"
+      - name: "shapes and parameter count for 784-128-10"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          layers = [(rng.normal(size=(784, 128)), np.zeros(128)), (rng.normal(size=(128, 10)), np.zeros(10))]
+          assert student.mlp_forward(rng.normal(size=(3, 784)), layers).shape == (3, 10)
+          assert student.count_params(layers) == 101770, f"got {student.count_params(layers)}"
+    hints:
+      - "Loop with `enumerate(layers)`; apply ReLU when `i < len(layers) - 1`."
+      - "`sum(W.size + b.size for W, b in layers)`"
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def mlp_forward(X, layers):
+          for i, (W, b) in enumerate(layers):
+              X = X @ W + b
+              if i < len(layers) - 1:
+                  X = np.maximum(0, X)
+          return X
+
+
+      def count_params(layers):
+          return sum(W.size + b.size for W, b in layers)
+      ```
+
+  - id: e3
+    title: "XOR by hand"
+    minutes: 15
+    prompt: |
+      Define module-level `W1`, `b1`, `W2`, `b2` (NumPy arrays) for a 2 → 2 → 1 network with a ReLU hidden
+      layer, so that `relu(X @ W1 + b1) @ W2 + b2` computes XOR exactly for the four inputs. Also write
+      `xor_net(X)` that applies it and returns a 1-D array.
+
+      Use the lesson's construction, or find your own.
+    starter: |
+      import numpy as np
+
+      W1 = np.zeros((2, 2))
+      b1 = np.zeros(2)
+      W2 = np.zeros((2, 1))
+      b2 = np.zeros(1)
+
+
+      def xor_net(X):
+          return (np.maximum(0, X @ W1 + b1) @ W2 + b2).ravel()
+    checks:
+      - name: "computes XOR"
+        code: |
+          import numpy as np
+          X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+          got = student.xor_net(X)
+          assert np.allclose(got, [0, 1, 1, 0]), f"got {got}"
+      - name: "uses a 2-2-1 shape"
+        code: |
+          assert student.W1.shape == (2, 2) and student.b1.shape == (2,), "hidden layer must be 2 -> 2"
+          assert student.W2.shape == (2, 1) and student.b2.shape == (1,), "output layer must be 2 -> 1"
+    hints:
+      - "Both hidden neurons compute x1 + x2; the second has bias -1. The output is h1 - 2*h2."
+    solution: |
+      ```python
+      import numpy as np
+
+      W1 = np.array([[1.0, 1.0], [1.0, 1.0]])
+      b1 = np.array([0.0, -1.0])
+      W2 = np.array([[1.0], [-2.0]])
+      b2 = np.array([0.0])
+
+
+      def xor_net(X):
+          return (np.maximum(0, X @ W1 + b1) @ W2 + b2).ravel()
+      ```
+
+      Hidden values for the inputs (0,0), (0,1), (1,0), (1,1): $h_1$ = 0, 1, 1, 2 and $h_2$ = 0, 0, 0, 1,
+      so the output $h_1 - 2h_2$ = 0, 1, 1, 0. Next lesson, gradient descent finds weights like these on its own.

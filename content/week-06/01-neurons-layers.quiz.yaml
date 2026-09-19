@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A layer maps 4 inputs to 8 outputs, for a batch of 5 examples. What is the shape of W in H = φ(XW + b)?"
+    choices: ["(5, 4)", "(4, 8)", "(8, 4)", "(5, 8)"]
+    answer: 1
+    explain: "X is (5, 4), so W must be (4, 8) to give H of shape (5, 8)."
+
+  - id: q2
+    type: mcq
+    prompt: "Why can't a network with no activation functions learn XOR, however many layers it has?"
+    choices: ["It has too few parameters", "Stacked linear layers collapse into one linear map, which can only draw straight boundaries",
+              "XOR needs a sigmoid output", "Gradients vanish"]
+    answer: 1
+    explain: "(XW1)W2 = X(W1W2): still linear, and XOR isn't linearly separable."
+    source: {id: yt-3b1b-what-is-a-neural-network, scope: "Layers, weights and activations"}
+
+  - id: q3
+    type: short
+    prompt: "How many parameters does a single layer from 10 inputs to 5 outputs have (weights plus biases)?"
+    answer: ["55"]
+    explain: "10 × 5 weights + 5 biases = 55."
+
+  - id: q4
+    type: mcq
+    prompt: "Which activation is the usual default for hidden layers in an MLP?"
+    choices: ["sigmoid", "ReLU", "softmax", "none"]
+    answer: 1
+    explain: "ReLU is cheap and doesn't saturate for positive inputs."
+
+  - id: q5
+    type: mcq
+    prompt: "What is the 'vanishing gradient' problem?"
+    choices: ["Weights become zero after training", "Gradients shrink towards zero as they're multiplied back through many saturating layers",
+              "The loss can't be computed", "The learning rate is too large"]
+    answer: 1
+    explain: "Sigmoid's derivative is at most 0.25; a product of many such factors becomes tiny."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["A single sigmoid neuron is logistic regression", "The output layer of a classifier usually produces logits",
+              "Transformers commonly use GELU or SiLU-type activations", "Adding layers without activations adds expressive power"]
+    answer: [0, 1, 2]
+    explain: "Without activations, extra layers add parameters but not expressive power."
+    source: {id: lilog-dl-overview, scope: "Why does deep learning work now?", page: 1}
