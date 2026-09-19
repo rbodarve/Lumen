@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Class vs object (instance)"
+    back: "A class is the blueprint/type; an object is one thing made from it, with its own attribute values."
+  - id: c2
+    front: "What is `self`?"
+    back: "The object a method was called on; Python passes it automatically as the first argument."
+  - id: c3
+    front: "Where should attributes be created, and how?"
+    back: "Usually in `__init__`, as `self.name = value`."
+  - id: c4
+    front: "What is `__repr__` for?"
+    back: "Returning an unambiguous text form of the object, shown when printed or inspected."
+  - id: c5
+    front: "When is a dataclass a good fit?"
+    back: "For classes that mainly hold data: it writes `__init__`, `__repr__` and `__eq__` from the fields."
+  - id: c6
+    front: "Pure function vs modifier"
+    back: "A pure function returns a new result and leaves inputs unchanged; a modifier changes the object it's given."

@@ -1,0 +1,145 @@
+exercises:
+  - id: e1
+    title: "A shopping cart class"
+    minutes: 20
+    prompt: |
+      Write a class `Cart` with:
+
+      - `__init__(self)`: starts with no items (store them however you like, e.g. a dict of name -> (price, qty))
+      - `add(self, name, price, qty=1)`: adds an item; adding the same name again increases its quantity
+      - `total(self)`: the total price of everything
+      - `count(self)`: the total number of units
+
+      ```python
+      cart = Cart()
+      cart.add("pen", 1.5, 2)
+      cart.add("book", 12.0)
+      cart.add("pen", 1.5)
+      cart.total()   # 16.5
+      cart.count()   # 4
+      ```
+    starter: |
+      class Cart:
+          def __init__(self):
+              pass
+    checks:
+      - name: "total and count after three adds"
+        code: |
+          cart = student.Cart()
+          cart.add("pen", 1.5, 2)
+          cart.add("book", 12.0)
+          cart.add("pen", 1.5)
+          assert cart.total() == 16.5, f"total: got {cart.total()!r}"
+          assert cart.count() == 4, f"count: got {cart.count()!r}"
+      - name: "an empty cart has total 0 and count 0"
+        code: |
+          cart = student.Cart()
+          assert cart.total() == 0 and cart.count() == 0
+      - name: "two carts don't share items"
+        code: |
+          a, b = student.Cart(), student.Cart()
+          a.add("x", 1.0)
+          assert b.count() == 0, "items added to one cart appeared in another: use self.items, set up in __init__"
+    hints:
+      - "In `__init__`: `self.items = {}`. In `add`: `price, old = self.items.get(name, (price, 0))` then store `(price, old + qty)`."
+      - "`total`: `sum(price * qty for price, qty in self.items.values())`."
+    solution: |
+      ```python
+      class Cart:
+          def __init__(self):
+              self.items = {}
+
+          def add(self, name, price, qty=1):
+              _, old_qty = self.items.get(name, (price, 0))
+              self.items[name] = (price, old_qty + qty)
+
+          def total(self):
+              return sum(price * qty for price, qty in self.items.values())
+
+          def count(self):
+              return sum(qty for _, qty in self.items.values())
+      ```
+
+  - id: e2
+    title: "A dataclass with a method"
+    minutes: 10
+    prompt: |
+      Write a dataclass `Rectangle` with fields `width` and `height` (floats) and two methods:
+      `area()` and `scaled(factor)`. `scaled` must be a **pure** method: it returns a **new** Rectangle
+      with both sides multiplied by `factor`, and leaves the original unchanged.
+    starter: |
+      from dataclasses import dataclass
+
+
+      class Rectangle:
+          pass
+    checks:
+      - name: "Rectangle(3, 4).area() == 12"
+        code: |
+          assert student.Rectangle(3, 4).area() == 12
+      - name: "scaled(2) returns Rectangle(6, 8) and equality works (dataclass)"
+        code: |
+          r = student.Rectangle(3, 4)
+          assert r.scaled(2) == student.Rectangle(6, 8), f"got {r.scaled(2)!r}"
+      - name: "scaled doesn't change the original"
+        code: |
+          r = student.Rectangle(3, 4)
+          r.scaled(10)
+          assert (r.width, r.height) == (3, 4), f"original changed to {(r.width, r.height)!r}"
+    hints:
+      - "Put `@dataclass` above the class and declare `width: float` and `height: float`."
+      - "`return Rectangle(self.width * factor, self.height * factor)`"
+    solution: |
+      ```python
+      from dataclasses import dataclass
+
+
+      @dataclass
+      class Rectangle:
+          width: float
+          height: float
+
+          def area(self):
+              return self.width * self.height
+
+          def scaled(self, factor):
+              return Rectangle(self.width * factor, self.height * factor)
+      ```
+
+  - id: e3
+    title: "Readable objects"
+    minutes: 10
+    prompt: |
+      Write a class `Book(title, author, year)` (a plain class, not a dataclass) with a `__repr__` that returns
+      exactly `Book('Dune', 'Frank Herbert', 1965)` for `Book("Dune", "Frank Herbert", 1965)`, and a method
+      `age(current_year)` that returns how many years ago it was published.
+    starter: |
+      class Book:
+          def __init__(self, title, author, year):
+              self.title = title
+              self.author = author
+              self.year = year
+    checks:
+      - name: "repr is Book('Dune', 'Frank Herbert', 1965)"
+        code: |
+          got = repr(student.Book("Dune", "Frank Herbert", 1965))
+          assert got == "Book('Dune', 'Frank Herbert', 1965)", f"got {got!r}"
+      - name: "age(2026) == 61"
+        code: |
+          assert student.Book("Dune", "Frank Herbert", 1965).age(2026) == 61
+    hints:
+      - "`!r` in an f-string uses repr, which adds the quotes: `f\"Book({self.title!r}, ...)\"`."
+    solution: |
+      ```python
+      class Book:
+          def __init__(self, title, author, year):
+              self.title = title
+              self.author = author
+              self.year = year
+
+          def __repr__(self):
+              return f"Book({self.title!r}, {self.author!r}, {self.year})"
+
+          def age(self, current_year):
+              return current_year - self.year
+      ```
