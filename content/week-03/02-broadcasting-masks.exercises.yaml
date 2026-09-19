@@ -1,0 +1,141 @@
+exercises:
+  - id: e1
+    title: "Standardise features"
+    minutes: 10
+    prompt: |
+      Write `standardize(X)` for a 2-D array (rows = samples, columns = features) that returns the array with each
+      **column** shifted to mean 0 and scaled to standard deviation 1, using broadcasting (no loops).
+    starter: |
+      import numpy as np
+
+
+      def standardize(X):
+          return X
+    checks:
+      - name: "each column has mean 0"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 200.0], [2.0, 300.0], [3.0, 400.0], [6.0, 100.0]])
+          Z = student.standardize(X)
+          assert np.allclose(Z.mean(axis=0), 0), f"column means: {Z.mean(axis=0)!r}"
+      - name: "each column has standard deviation 1"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 200.0], [2.0, 300.0], [3.0, 400.0], [6.0, 100.0]])
+          Z = student.standardize(X)
+          assert np.allclose(Z.std(axis=0), 1), f"column stds: {Z.std(axis=0)!r}"
+      - name: "shape is unchanged"
+        code: |
+          import numpy as np
+          assert student.standardize(np.ones((5, 3)) + np.arange(15).reshape(5, 3)).shape == (5, 3)
+    hints:
+      - "`X.mean(axis=0)` and `X.std(axis=0)` each have one value per column; broadcasting does the rest."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def standardize(X):
+          return (X - X.mean(axis=0)) / X.std(axis=0)
+      ```
+
+  - id: e2
+    title: "Filter with masks"
+    minutes: 15
+    prompt: |
+      `temps` is a 1-D array of daily temperatures. Write:
+
+      - `hot_days(temps, limit)`: the temperatures strictly above `limit`
+      - `fraction_between(temps, lo, hi)`: the fraction of days with `lo <= t <= hi`
+      - `capped(temps, limit)`: a **new** array where every value above `limit` is replaced by `limit`
+        (the input must not change)
+    starter: |
+      import numpy as np
+
+
+      def hot_days(temps, limit):
+          pass
+
+
+      def fraction_between(temps, lo, hi):
+          pass
+
+
+      def capped(temps, limit):
+          pass
+    checks:
+      - name: "hot_days([21, 35, 28, 40, 18], 30) == [35, 40]"
+        code: |
+          import numpy as np
+          got = student.hot_days(np.array([21, 35, 28, 40, 18]), 30)
+          assert np.array_equal(got, [35, 40]), f"got {got!r}"
+      - name: "fraction_between(..., 20, 30) == 0.4"
+        code: |
+          import numpy as np
+          got = student.fraction_between(np.array([21, 35, 28, 40, 18]), 20, 30)
+          assert np.isclose(got, 0.4), f"got {got!r}"
+      - name: "capped returns [21, 30, 28, 30, 18] and leaves the input alone"
+        code: |
+          import numpy as np
+          t = np.array([21, 35, 28, 40, 18])
+          got = student.capped(t, 30)
+          assert np.array_equal(got, [21, 30, 28, 30, 18]), f"got {got!r}"
+          assert np.array_equal(t, [21, 35, 28, 40, 18]), f"input changed to {t!r}"
+    hints:
+      - "`((temps >= lo) & (temps <= hi)).mean()`"
+      - "`capped`: copy first (`out = temps.copy()`), then `out[out > limit] = limit`. Or use `np.minimum(temps, limit)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def hot_days(temps, limit):
+          return temps[temps > limit]
+
+
+      def fraction_between(temps, lo, hi):
+          return ((temps >= lo) & (temps <= hi)).mean()
+
+
+      def capped(temps, limit):
+          return np.minimum(temps, limit)
+      ```
+
+  - id: e3
+    title: "Top-k retrieval"
+    minutes: 15
+    prompt: |
+      A search system has scored some documents. Write `top_k(names, scores, k)` returning the names of the
+      `k` highest-scoring documents, best first, as a **Python list**. Use `argsort` (no loops needed).
+      `top_k(["a", "b", "c", "d"], [0.2, 0.9, 0.5, 0.7], 2)` is `["b", "d"]`.
+    starter: |
+      import numpy as np
+
+
+      def top_k(names, scores, k):
+          return []
+    checks:
+      - name: "top 2 of four documents"
+        code: |
+          got = student.top_k(["a", "b", "c", "d"], [0.2, 0.9, 0.5, 0.7], 2)
+          assert list(got) == ["b", "d"], f"got {got!r}"
+      - name: "k equal to the number of documents returns all, best first"
+        code: |
+          got = student.top_k(["x", "y", "z"], [3, 1, 2], 3)
+          assert list(got) == ["x", "z", "y"], f"got {got!r}"
+      - name: "returns a Python list"
+        code: |
+          got = student.top_k(["x", "y"], [1, 2], 1)
+          assert isinstance(got, list), f"got a {type(got).__name__}; use .tolist() or list(...)"
+    hints:
+      - "Convert with `np.asarray(scores)`; `np.argsort(scores)[::-1][:k]` gives the positions."
+      - "`np.asarray(names)[positions].tolist()` turns the picks back into a list."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def top_k(names, scores, k):
+          order = np.argsort(np.asarray(scores))[::-1][:k]
+          return np.asarray(names)[order].tolist()
+      ```

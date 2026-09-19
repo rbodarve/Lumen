@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The broadcasting rule"
+    back: "Compare shapes from the right; each pair of dims must be equal or 1 (missing counts as 1). Size-1 dims stretch."
+  - id: c2
+    front: "Standardise each column of X (one line)"
+    back: "`(X - X.mean(axis=0)) / X.std(axis=0)`"
+  - id: c3
+    front: "Subtract a per-row value r (shape (n,)) from X (shape (n, m))"
+    back: "`X - r[:, None]` (or `r.reshape(-1, 1)`)."
+  - id: c4
+    front: "Count and fraction of values matching a condition"
+    back: "`(a > t).sum()` counts; `(a > t).mean()` is the fraction."
+  - id: c5
+    front: "Combine array conditions correctly"
+    back: "Use `&`, `|`, `~` with parentheses: `(a > 0) & (a < 5)`. Not `and`/`or`."
+  - id: c6
+    front: "Indices of the top-k values"
+    back: "`np.argsort(a)[::-1][:k]`"
