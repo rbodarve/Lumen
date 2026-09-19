@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What dtype does `torch.from_numpy(np.array([1.0, 2.0]))` have?"
+    choices: ["float32", "float64", "int64", "bfloat16"]
+    answer: 1
+    explain: "NumPy's default float is float64, and from_numpy keeps it. Use .float() for float32 models."
+
+  - id: q2
+    type: mcq
+    prompt: "You call `(x ** 2).backward()` twice for x = 3 without zeroing. What is x.grad?"
+    choices: ["6", "12", "9", "An error"]
+    answer: 1
+    explain: "Gradients accumulate: 6 + 6 = 12. That's why training loops call zero_grad()."
+    source: {id: yt-loeber-pytorch-tutorials, scope: "Video 3: autograd"}
+
+  - id: q3
+    type: mcq
+    prompt: "Why wrap the weight update `w -= lr * w.grad` in `torch.no_grad()`?"
+    choices: ["It's faster to type", "The update isn't part of the model and mustn't be recorded in the computation graph",
+              "It zeroes the gradient", "It moves w to the GPU"]
+    answer: 1
+    explain: "Operations on requires_grad tensors are tracked unless you disable tracking."
+
+  - id: q4
+    type: short
+    prompt: "Which tensor method returns a plain Python number from a one-element tensor, e.g. for logging the loss?"
+    answer: ["item", ".item()", "item()", "loss.item()"]
+    explain: ".item(); storing the tensor itself would keep its graph in memory."
+
+  - id: q5
+    type: mcq
+    prompt: "What does `torch.nn.functional.cross_entropy(logits, y)` expect?"
+    choices: ["Probabilities and one-hot labels", "Logits and integer class labels", "Log-probabilities only", "Two probability vectors"]
+    answer: 1
+    explain: "It applies (log-)softmax internally, stably."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["torch.from_numpy shares memory with the NumPy array", "backward() needs a scalar output (such as a loss)",
+              "All tensors in an operation must be on the same device", "torch.tensor([1, 2]) is float32"]
+    answer: [0, 1, 2]
+    explain: "Integer literals give int64."
+    source: {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation", page: 165}

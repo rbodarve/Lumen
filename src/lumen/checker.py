@@ -18,7 +18,7 @@ from pathlib import Path
 
 from lumen import paths
 
-TIMEOUT_S = 10
+TIMEOUT_S = 20  # PyTorch alone can take 3-5 s to import cold
 
 _RUNNER = r"""
 import contextlib, importlib.util, io, json, sys, traceback

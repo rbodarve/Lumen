@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "How do you get autograd gradients in PyTorch?"
+    back: "Create parameters with requires_grad=True, compute a scalar loss, call loss.backward(), then read .grad."
+  - id: c2
+    front: "Do gradients in .grad overwrite or accumulate?"
+    back: "Accumulate. Zero them every step (optimizer.zero_grad() or x.grad.zero_())."
+  - id: c3
+    front: "torch.no_grad()"
+    back: "A context in which operations aren't recorded: for weight updates, evaluation and inference."
+  - id: c4
+    front: ".item() vs .detach()"
+    back: ".item(): a one-element tensor to a Python number. .detach(): same values, cut from the graph."
+  - id: c5
+    front: "torch.from_numpy vs torch.tensor"
+    back: "from_numpy shares memory (and keeps float64); torch.tensor copies."
+  - id: c6
+    front: "Device-agnostic PyTorch line"
+    back: "device = \"cuda\" if torch.cuda.is_available() else \"cpu\"; then .to(device) for the model and data."
