@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The scikit-learn estimator steps"
+    back: "Choose a class, instantiate with hyperparameters, fit(X, y), predict(X_new), score(X_test, y_test)."
+  - id: c2
+    front: "Hyperparameter vs parameter"
+    back: "Hyperparameters are chosen before training (constructor arguments); parameters are learned by fit (attributes ending in _)."
+  - id: c3
+    front: "Transformer API"
+    back: "fit (learn from training data), transform (apply); fit_transform does both on one dataset."
+  - id: c4
+    front: "What does make_pipeline(StandardScaler(), LogisticRegression()) give you?"
+    back: "One estimator that scales then classifies, fitting the scaler on training data only."
+  - id: c5
+    front: "k-nearest neighbours"
+    back: "Predict by majority vote among the k closest training points."
+  - id: c6
+    front: "Logistic regression, structurally"
+    back: "A linear score per class followed by softmax (sigmoid for two classes), trained on cross-entropy loss."

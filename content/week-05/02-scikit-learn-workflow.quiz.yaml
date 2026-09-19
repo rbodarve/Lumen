@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In `KNeighborsClassifier(n_neighbors=5)`, what is `n_neighbors`?"
+    choices: ["A learned parameter", "A hyperparameter chosen before training", "The number of classes", "The test-set size"]
+    answer: 1
+    explain: "Settings passed to the constructor are hyperparameters; learned values end in an underscore."
+    source: {id: python-data-science-handbook, scope: "Notebook 5.02: the estimator API"}
+
+  - id: q2
+    type: mcq
+    prompt: "After `model.fit(X_train, y_train)` on a LogisticRegression, where are the learned weights?"
+    choices: ["model.weights", "model.coef_", "model.params()", "model.n_neighbors"]
+    answer: 1
+    explain: "Learned attributes end in _: coef_ and intercept_."
+
+  - id: q3
+    type: mcq
+    prompt: "Why fit a StandardScaler on the training data only, then transform the test data with it?"
+    choices: ["It's faster", "The test set must stay unseen; its statistics must not influence training",
+              "transform doesn't work on test data", "Scaling the test set is optional"]
+    answer: 1
+    explain: "Learning anything from the test data leaks it into the model. A Pipeline enforces this."
+
+  - id: q4
+    type: short
+    prompt: "Which method returns class probabilities (rather than a single predicted class)?"
+    answer: ["predict_proba", "predict_proba()", "model.predict_proba"]
+    explain: "predict_proba returns one row of probabilities per example; predict picks the largest."
+
+  - id: q5
+    type: mcq
+    prompt: "What does a k-nearest-neighbours classifier do during `fit`?"
+    choices: ["Runs gradient descent", "Stores the training data", "Computes PCA", "Nothing; it raises an error"]
+    answer: 1
+    explain: "k-NN does its work at prediction time: find the k closest stored points and vote."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["All scikit-learn models share fit/predict", "Logistic regression is a classifier",
+              "`load_iris` needs an internet connection", "For classifiers, `score` returns accuracy"]
+    answer: [0, 1, 3]
+    explain: "load_* datasets ship with scikit-learn; only fetch_* functions download."
