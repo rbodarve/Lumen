@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Expected initial loss of a C-class classifier"
+    back: "About log C (2.30 for 10 classes). Far off means bad initialisation, unscaled inputs or a loss bug."
+  - id: c2
+    front: "The memorisation test"
+    back: "Train on one small batch; a correct model and loop reach near-zero loss. If not, there's a bug."
+  - id: c3
+    front: "Learning-rate symptoms"
+    back: "Too low: barely moves. Too high: oscillates, dead ReLUs (stuck), or diverges to huge / nan losses."
+  - id: c4
+    front: "Gradient clipping"
+    back: "clip_grad_norm_(model.parameters(), 1.0) between backward() and step(); log the returned norm."
+  - id: c5
+    front: "Four silent training bugs"
+    back: "Softmax before CrossEntropyLoss; missing zero_grad; shapes that broadcast ((n,1) vs (n,)); wrong train/eval mode."
+  - id: c6
+    front: "FSDL troubleshooting order"
+    back: "Make it run (shapes, memory, NaNs) → make it fast (profile) → make it right (scale, proven architectures)."

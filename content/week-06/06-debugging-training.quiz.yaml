@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Your model can't get the loss on a single batch of 32 examples below 1.5. What does that suggest?"
+    choices: ["You need more data", "There's a bug in the model or training loop", "The learning rate is perfect", "It's overfitting"]
+    answer: 1
+    explain: "A working setup can memorise one batch; failing that is the memorisation test catching a bug."
+    source: {id: fsdl-l3-troubleshooting, scope: "2.3 Use memorization testing on training", page: 11}
+
+  - id: q2
+    type: mcq
+    prompt: "A fresh 10-class classifier starts with a loss of 25. What's the most likely cause?"
+    choices: ["Perfect initialisation", "Initial logits are far too large (bad initialisation or unscaled inputs)",
+              "The model is too small", "The batch size is wrong"]
+    answer: 1
+    explain: "Uniform guessing gives about log 10 = 2.3; huge logits make confident wrong guesses."
+
+  - id: q3
+    type: mcq
+    prompt: "`pred` has shape (64, 1) and `target` has shape (64,). What does nn.MSELoss compute?"
+    choices: ["The correct loss", "A (64, 64) broadcast comparison of every prediction with every target, with only a warning",
+              "An error", "The loss for the first example only"]
+    answer: 1
+    explain: "Broadcasting silently changes the meaning. Squeeze pred or assert matching shapes."
+
+  - id: q4
+    type: short
+    prompt: "Which PyTorch function rescales gradients whose overall norm exceeds a limit? (name after torch.nn.utils.)"
+    answer: ["clip_grad_norm_", "clip_grad_norm", "torch.nn.utils.clip_grad_norm_"]
+    explain: "clip_grad_norm_, called between backward() and step()."
+
+  - id: q5
+    type: mcq
+    prompt: "With SGD at learning rate 10, the loss stays at 2.30 (guessing) forever. What likely happened?"
+    choices: ["The model converged", "Huge early steps pushed the ReLUs into always-negative inputs, so gradients stopped flowing",
+              "The data was shuffled", "The model is too deep"]
+    answer: 1
+    explain: "Dead ReLUs output 0 with zero gradient; lower the learning rate."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Deep networks can reach 100% training accuracy on randomly shuffled labels", "Training accuracy alone proves the model learned the pattern",
+              "FSDL's order is make it run, make it fast, make it right", "Forgetting zero_grad can stop a model from fitting even one batch"]
+    answer: [0, 2, 3]
+    explain: "Memorisation of random labels shows training accuracy proves nothing; use validation data."
+    source: {id: lilog-overfit, scope: "Deep NN can learn random noise", page: 6}
