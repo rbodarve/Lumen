@@ -1,0 +1,70 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: |
+      What is stored in `x`?
+
+      ```python
+      def add(a, b):
+          print(a + b)
+
+      x = add(2, 3)
+      ```
+    choices: ["5", "\"5\"", "None", "An error"]
+    answer: 2
+    explain: "The function prints 5 but doesn't return anything, so the call's value is None."
+
+  - id: q2
+    type: mcq
+    prompt: "In `def power(base, exp=2):` and the call `power(3)`, what is `exp`?"
+    choices: ["3", "2", "None", "An error, exp is missing"]
+    answer: 1
+    explain: "`exp` has a default of 2, used because the call leaves it out. `base` gets 3."
+    source: {id: python-tutorial-312, scope: "Default Argument Values", page: 31}
+
+  - id: q3
+    type: mcq
+    prompt: |
+      What happens here?
+
+      ```python
+      def f():
+          secret = 42
+      f()
+      print(secret)
+      ```
+    choices: ["It prints 42", "It prints None", "NameError", "It prints nothing"]
+    answer: 2
+    explain: "`secret` is local to f and disappears after the call. Outside the function it doesn't exist."
+
+  - id: q4
+    type: short
+    prompt: |
+      What does this print?
+
+      ```python
+      def f(x):
+          return x * 2
+          print("done")
+
+      print(f(4))
+      ```
+    answer: ["8"]
+    explain: "`return` ends the function immediately, so `print(\"done\")` never runs. The caller prints the returned 8."
+
+  - id: q5
+    type: multi
+    prompt: "Which are good reasons to write a function? (choose all that apply)"
+    choices: ["To reuse code instead of copying it", "To give an idea a meaningful name",
+              "To make code run faster", "To test one piece of a program on its own"]
+    answer: [0, 1, 3]
+    explain: "Functions are about reuse, naming and testability. They don't make code faster by themselves."
+
+  - id: q6
+    type: mcq
+    prompt: "What does a docstring do?"
+    choices: ["Makes the function run", "Documents what the function does (shown by help())",
+              "Declares the parameter types", "Nothing, it's a comment Python deletes"]
+    answer: 1
+    explain: "The first string in a function body is its documentation; `help(function)` displays it."
+    source: {id: python-tutorial-312, scope: "Documentation Strings", page: 37}

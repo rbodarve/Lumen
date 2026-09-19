@@ -1,0 +1,126 @@
+exercises:
+  - id: e1
+    title: "Temperature conversions"
+    minutes: 10
+    prompt: |
+      Write two functions:
+
+      - `c_to_f(c)` returns the Fahrenheit value of `c` degrees Celsius (`F = C x 9/5 + 32`)
+      - `f_to_c(f)` returns the Celsius value of `f` degrees Fahrenheit
+
+      Both must **return** the number (don't print it).
+    starter: |
+      def c_to_f(c):
+          pass
+
+
+      def f_to_c(f):
+          pass
+    checks:
+      - name: "c_to_f(100) == 212 and c_to_f(0) == 32"
+        code: |
+          assert student.c_to_f(100) == 212 and student.c_to_f(0) == 32, f"got {student.c_to_f(100)!r}, {student.c_to_f(0)!r}"
+      - name: "f_to_c(212) == 100 and f_to_c(-40) == -40"
+        code: |
+          assert student.f_to_c(212) == 100 and student.f_to_c(-40) == -40, f"got {student.f_to_c(212)!r}, {student.f_to_c(-40)!r}"
+      - name: "converting there and back gives the start value"
+        code: |
+          got = student.f_to_c(student.c_to_f(37.5))
+          assert abs(got - 37.5) < 1e-9, f"got {got!r}"
+    hints:
+      - "Rearrange the formula for the other direction: `C = (F - 32) x 5/9`."
+      - "`pass` means 'do nothing' and makes the function return None. Replace it with `return ...`."
+    solution: |
+      ```python
+      def c_to_f(c):
+          return c * 9 / 5 + 32
+
+
+      def f_to_c(f):
+          return (f - 32) * 5 / 9
+      ```
+
+  - id: e2
+    title: "Greeting with a default"
+    minutes: 10
+    prompt: |
+      Write `greet(name, greeting="Hello")` that **returns** a string like `"Hello, Ada!"`.
+      With a greeting given, `greet("Ada", "Good morning")` returns `"Good morning, Ada!"`.
+    starter: |
+      def greet(name):
+          pass
+    checks:
+      - name: "greet('Ada') == 'Hello, Ada!'"
+        code: |
+          assert student.greet("Ada") == "Hello, Ada!", f"got {student.greet('Ada')!r}"
+      - name: "greet('Ada', 'Good morning') == 'Good morning, Ada!'"
+        code: |
+          got = student.greet("Ada", "Good morning")
+          assert got == "Good morning, Ada!", f"got {got!r}"
+      - name: "works as a keyword argument: greet('Bo', greeting='Hi')"
+        code: |
+          got = student.greet("Bo", greeting="Hi")
+          assert got == "Hi, Bo!", f"got {got!r}"
+    hints:
+      - "Add the second parameter with its default in the def line: `greeting=\"Hello\"`."
+      - "Return an f-string: `f\"{greeting}, {name}!\"`."
+    solution: |
+      ```python
+      def greet(name, greeting="Hello"):
+          return f"{greeting}, {name}!"
+      ```
+
+  - id: e3
+    title: "Clamp a value"
+    minutes: 10
+    prompt: |
+      Write `clamp(x, low, high)` that returns `x` if it's between `low` and `high`, `low` if `x` is
+      below that range, and `high` if it's above. For example `clamp(15, 0, 10)` is 10.
+      (This is used all the time in ML, e.g. to keep probabilities between 0 and 1.)
+    starter: |
+      def clamp(x, low, high):
+          return x
+    checks:
+      - name: "inside the range stays the same: clamp(5, 0, 10) == 5"
+        code: |
+          assert student.clamp(5, 0, 10) == 5, f"got {student.clamp(5, 0, 10)!r}"
+      - name: "above -> high: clamp(15, 0, 10) == 10"
+        code: |
+          assert student.clamp(15, 0, 10) == 10, f"got {student.clamp(15, 0, 10)!r}"
+      - name: "below -> low: clamp(-3, 0, 10) == 0"
+        code: |
+          assert student.clamp(-3, 0, 10) == 0, f"got {student.clamp(-3, 0, 10)!r}"
+      - name: "works with decimals: clamp(1.2, 0.0, 1.0) == 1.0"
+        code: |
+          assert student.clamp(1.2, 0.0, 1.0) == 1.0, f"got {student.clamp(1.2, 0.0, 1.0)!r}"
+    hints:
+      - "Three cases: `if x < low: return low`, `elif x > high: return high`, `else: return x`."
+      - "Short version: `max(low, min(x, high))`. Try working out why that works."
+    solution: |
+      ```python
+      def clamp(x, low, high):
+          if x < low:
+              return low
+          if x > high:
+              return high
+          return x
+      ```
+
+  - id: e4
+    title: "Why is it None?"
+    minutes: 5
+    prompt: |
+      A friend wrote this and gets `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`.
+      Explain what's wrong, then fix it in the REPL:
+
+      ```python
+      def square(n):
+          print(n * n)
+
+      print(square(3) + 1)
+      ```
+    hints:
+      - "What does `square(3)` give back to the expression `square(3) + 1`?"
+    solution: |
+      `square` prints 9 but doesn't **return** anything, so `square(3)` is `None`, and `None + 1` is a
+      TypeError. Replace `print(n * n)` with `return n * n`; then `print(square(3) + 1)` prints 10.

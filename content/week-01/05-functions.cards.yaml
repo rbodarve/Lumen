@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Parameter vs argument"
+    back: "A parameter is the name in the definition (`def f(x)`); an argument is the value passed in a call (`f(5)`)."
+  - id: c2
+    front: "`return` vs `print` in a function"
+    back: "`return` hands a value back to the caller (and ends the function); `print` only shows text. Compute with return."
+  - id: c3
+    front: "What does a function without a return statement give back?"
+    back: "`None`"
+  - id: c4
+    front: "What is a local variable?"
+    back: "A variable created inside a function; it exists only during that call and can't be seen outside."
+  - id: c5
+    front: "How do you give a parameter a default value?"
+    back: "`def greet(name, greeting=\"Hello\"):`. Callers may leave `greeting` out."
+  - id: c6
+    front: "What is incremental development?"
+    back: "Build a function in small steps, running and checking it after each change."
