@@ -1,0 +1,131 @@
+"""Study logic with no Qt: quiz grading, SM-2 flashcard scheduling, pace and streaks (all testable)."""
+from __future__ import annotations
+
+import random
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+
+
+# ---------------- quizzes ----------------
+@dataclass
+class Question:
+    id: str            # unique within the lesson
+    lesson_id: str
+    type: str          # "mcq" (one answer) | "multi" (all that apply) | "short" (typed answer)
+    prompt: str
+    choices: list[str]
+    answer: object     # mcq: int index; multi: list[int]; short: list[str] accepted answers
+    explain: str = ""
+    source: dict | None = None
+
+    @property
+    def key(self) -> str:
+        return f"{self.lesson_id}:{self.id}"
+
+
+def normalize(s: str) -> str:
+    s = re.sub(r"\s+", " ", str(s).strip().lower())
+    return s.rstrip(".!?;:,").strip()
+
+
+def grade(q: Question, response) -> bool:
+    if q.type == "mcq":
+        return response is not None and int(response) == int(q.answer)
+    if q.type == "multi":
+        return set(int(x) for x in (response or [])) == set(int(x) for x in q.answer)
+    if q.type == "short":
+        accepted = q.answer if isinstance(q.answer, list) else [q.answer]
+        return normalize(response or "") in {normalize(a) for a in accepted}
+    raise ValueError(f"unknown question type {q.type!r}")
+
+
+def week_quiz(questions: list[Question], n: int = 15, seed: int | None = None) -> list[Question]:
+    """A mixed quiz drawing evenly from the week's lessons."""
+    rng = random.Random(seed)
+    by_lesson: dict[str, list[Question]] = {}
+    for q in questions:
+        by_lesson.setdefault(q.lesson_id, []).append(q)
+    for qs in by_lesson.values():
+        rng.shuffle(qs)
+    picked: list[Question] = []
+    while len(picked) < n and any(by_lesson.values()):
+        for lid in list(by_lesson):
+            if by_lesson[lid] and len(picked) < n:
+                picked.append(by_lesson[lid].pop())
+    rng.shuffle(picked)
+    return picked
+
+
+# ---------------- flashcards (SM-2) ----------------
+@dataclass
+class Card:
+    id: str
+    lesson_id: str
+    front: str
+    back: str
+
+    @property
+    def key(self) -> str:
+        return f"{self.lesson_id}:{self.id}"
+
+
+GRADES = {"again": 1, "hard": 3, "good": 4, "easy": 5}  # the four review buttons -> SM-2 quality 0..5
+
+
+def sm2(ease: float, interval: int, reps: int, quality: int) -> tuple[float, int, int]:
+    """Classic SuperMemo-2. Returns (ease, interval_days, repetitions)."""
+    if not 0 <= quality <= 5:
+        raise ValueError("quality must be 0..5")
+    if quality < 3:
+        reps, interval = 0, 1
+    else:
+        reps += 1
+        interval = 1 if reps == 1 else 6 if reps == 2 else max(1, round(interval * ease))
+    ease = max(1.3, ease + 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
+    return round(ease, 3), interval, reps
+
+
+# ---------------- pace and streaks ----------------
+def study_days_between(start: date, end: date, days_per_week: int) -> int:
+    """Count study days from start up to and including end, assuming the last (7 - days_per_week) weekdays are rest days."""
+    if end < start:
+        return 0
+    rest = set(range(days_per_week, 7))  # 0=Mon .. 6=Sun; days_per_week=6 -> Sunday off
+    return sum(1 for i in range((end - start).days + 1) if (start + timedelta(days=i)).weekday() not in rest)
+
+
+def expected_week(start: date, today: date, days_per_week: int, total_weeks: int) -> float:
+    """Where you'd be (as a fractional week number, 1-based) if you kept exactly to the pace."""
+    done_days = study_days_between(start, today - timedelta(days=1), days_per_week)
+    return min(total_weeks + 0.999, 1 + done_days / days_per_week)
+
+
+def actual_week(week_lessons: list[list[str]], completed: set[str]) -> float:
+    """Fractional position: full weeks completed + fraction of the current week's lessons done."""
+    pos = 1.0
+    for lessons in week_lessons:
+        if not lessons:
+            break  # lessons not written yet: can't measure further
+        frac = sum(1 for l in lessons if l in completed) / len(lessons)
+        if frac < 1:
+            return pos + frac
+        pos += 1
+    return pos
+
+
+def pace_message(expected: float, actual: float, days_per_week: int) -> str:
+    diff_days = round((actual - expected) * days_per_week)
+    if abs(diff_days) <= 1:
+        return "On pace."
+    return f"{abs(diff_days)} study days {'ahead of' if diff_days > 0 else 'behind'} pace."
+
+
+def streak(days_studied: set[date], today: date) -> int:
+    """Consecutive days (ending today, or yesterday if today isn't logged yet) with study time."""
+    d = today if today in days_studied else today - timedelta(days=1)
+    n = 0
+    while d in days_studied:
+        n += 1
+        d -= timedelta(days=1)
+    return n

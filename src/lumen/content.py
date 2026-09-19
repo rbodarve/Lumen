@@ -8,8 +8,10 @@ from pathlib import Path
 import yaml
 
 from lumen import paths
+from lumen.study import Card, Question
 
 LESSON_FILE = re.compile(r"^\d{2}-[a-z0-9-]+\.md$")
+QTYPES = {"mcq", "multi", "short"}
 
 
 @dataclass
@@ -24,6 +26,8 @@ class Lesson:
     objectives: list[str] = field(default_factory=list)
     sources: list[dict] = field(default_factory=list)
     verified: bool = False
+    questions: list[Question] = field(default_factory=list)
+    cards: list[Card] = field(default_factory=list)
 
 
 @dataclass
@@ -84,6 +88,41 @@ def load_lesson(path: Path) -> Lesson:
                   verified=bool(meta.get("verified", False)))
 
 
+def load_quiz(path: Path, lesson_id: str) -> list[Question]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out, ids = [], set()
+    for q in data.get("questions", []):
+        qid, qtype = str(q["id"]), q.get("type", "mcq")
+        if qid in ids:
+            raise ValueError(f"duplicate question id {qid!r}")
+        if qtype not in QTYPES:
+            raise ValueError(f"{qid}: unknown type {qtype!r}")
+        choices = [str(c) for c in q.get("choices", [])]
+        ans = q["answer"]
+        if qtype == "mcq" and not (isinstance(ans, int) and 0 <= ans < len(choices)):
+            raise ValueError(f"{qid}: mcq answer must be a choice index")
+        if qtype == "multi" and not (isinstance(ans, list) and ans and all(isinstance(a, int) and 0 <= a < len(choices) for a in ans)):
+            raise ValueError(f"{qid}: multi answer must be a list of choice indexes")
+        if qtype == "short":
+            ans = [str(a) for a in (ans if isinstance(ans, list) else [ans])]
+        ids.add(qid)
+        out.append(Question(id=qid, lesson_id=lesson_id, type=qtype, prompt=str(q["prompt"]), choices=choices,
+                            answer=ans, explain=str(q.get("explain", "")), source=q.get("source")))
+    return out
+
+
+def load_cards(path: Path, lesson_id: str) -> list[Card]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out, ids = [], set()
+    for c in data.get("cards", []):
+        cid = str(c["id"])
+        if cid in ids:
+            raise ValueError(f"duplicate card id {cid!r}")
+        ids.add(cid)
+        out.append(Card(id=cid, lesson_id=lesson_id, front=str(c["front"]), back=str(c["back"])))
+    return out
+
+
 def load_course(content_dir: Path | None = None) -> Course:
     content_dir = content_dir or paths.CONTENT
     resources = {r["id"]: r for r in yaml.safe_load((content_dir / "resources.yaml").read_text(encoding="utf-8"))["resources"]}
@@ -116,6 +155,13 @@ def load_course(content_dir: Path | None = None) -> Course:
             for s in lesson.sources:
                 if s.get("id") not in resources:
                     problems.append(f"{lesson.id}: unknown source id {s.get('id')!r}")
+            for suffix, loader, attr in ((".quiz.yaml", load_quiz, "questions"), (".cards.yaml", load_cards, "cards")):
+                side = f.with_name(f.stem + suffix)
+                if side.exists():
+                    try:
+                        setattr(lesson, attr, loader(side, lesson.id))
+                    except Exception as e:
+                        problems.append(f"{side.relative_to(content_dir)}: {e}")
             if lesson.week in by_num:
                 by_num[lesson.week].lessons.append(lesson)
             else:

@@ -1,0 +1,31 @@
+# Quiz for the sample lesson (w01-00-welcome). Format:
+#   type: mcq (answer = choice index, from 0) | multi (answer = list of indexes) | short (answer = accepted strings)
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does `print(f\"Hello from {name}!\")` show if `name = \"Lumen\"`?"
+    choices:
+      - "Hello from {name}!"
+      - "Hello from Lumen!"
+      - "Hello from name!"
+      - "An error"
+    answer: 1
+    explain: "In an f-string, anything inside { } is replaced by its value, so {name} becomes Lumen."
+    source: {id: python-tutorial-312, scope: "Section 7.1.1 (formatted string literals)"}
+
+  - id: q2
+    type: short
+    prompt: "What is the mean of the numbers 2, 4 and 9?"
+    answer: ["5", "5.0"]
+    explain: "(2 + 4 + 9) / 3 = 15 / 3 = 5."
+
+  - id: q3
+    type: multi
+    prompt: "Which of these are parts of a Lumen study day? (choose all that apply)"
+    choices:
+      - "Reading the lesson"
+      - "Exercises"
+      - "Asking an AI inside the app"
+      - "Quizzes and flashcards"
+    answer: [0, 1, 3]
+    explain: "Lumen has no AI inside. A day is lesson + core resources + exercises + review."

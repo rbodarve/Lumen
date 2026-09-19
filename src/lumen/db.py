@@ -99,3 +99,66 @@ class Database:
 
     def open_error_reports(self) -> list[sqlite3.Row]:
         return list(self.conn.execute("SELECT * FROM error_reports WHERE resolved_at IS NULL ORDER BY id"))
+
+    # --- quizzes ---
+    def record_answer(self, lesson_id: str, question_id: str, correct: bool) -> None:
+        with self.conn:
+            self.conn.execute("INSERT INTO quiz_attempts (lesson_id, question_id, correct, answered_at) VALUES (?, ?, ?, ?)",
+                              (lesson_id, question_id, int(correct), now()))
+
+    def quiz_accuracy_by_lesson(self) -> dict[str, tuple[int, int]]:
+        """lesson_id -> (correct, total) using each question's most recent answer."""
+        rows = self.conn.execute(
+            "SELECT lesson_id, SUM(correct), COUNT(*) FROM ("
+            "  SELECT lesson_id, question_id, correct FROM quiz_attempts a WHERE id = ("
+            "    SELECT MAX(id) FROM quiz_attempts b WHERE b.lesson_id = a.lesson_id AND b.question_id = a.question_id))"
+            " GROUP BY lesson_id")
+        return {r[0]: (int(r[1]), int(r[2])) for r in rows}
+
+    # --- flashcards (SM-2 state; scheduling maths lives in study.py) ---
+    def activate_cards(self, keys_by_lesson: dict[str, list[str]], today: str) -> int:
+        """Add cards of the given lessons that aren't tracked yet; they're due today. Returns how many were added."""
+        added = 0
+        with self.conn:
+            for lesson_id, keys in keys_by_lesson.items():
+                for k in keys:
+                    cur = self.conn.execute("INSERT OR IGNORE INTO cards (card_id, lesson_id, due_on) VALUES (?, ?, ?)",
+                                            (k, lesson_id, today))
+                    added += cur.rowcount
+        return added
+
+    def due_cards(self, today: str) -> list[sqlite3.Row]:
+        return list(self.conn.execute("SELECT * FROM cards WHERE due_on <= ? ORDER BY due_on, card_id", (today,)))
+
+    def card_state(self, card_id: str) -> sqlite3.Row | None:
+        return self.conn.execute("SELECT * FROM cards WHERE card_id=?", (card_id,)).fetchone()
+
+    def save_review(self, card_id: str, quality: int, ease: float, interval: int, reps: int, due_on: str) -> None:
+        with self.conn:
+            self.conn.execute("UPDATE cards SET ease=?, interval_days=?, repetitions=?, due_on=? WHERE card_id=?",
+                              (ease, interval, reps, due_on, card_id))
+            self.conn.execute("INSERT INTO card_reviews (card_id, grade, reviewed_at) VALUES (?, ?, ?)", (card_id, quality, now()))
+
+    # --- study time ---
+    def add_study_time(self, day: str, seconds: int, lesson_id: str | None = None) -> None:
+        with self.conn:
+            self.conn.execute("INSERT INTO study_log (day, seconds) VALUES (?, ?) "
+                              "ON CONFLICT(day) DO UPDATE SET seconds = seconds + excluded.seconds", (day, seconds))
+            if lesson_id:
+                self.conn.execute("UPDATE lesson_progress SET seconds_spent = seconds_spent + ? WHERE lesson_id=?", (seconds, lesson_id))
+
+    def study_days(self, min_seconds: int = 600) -> dict[str, int]:
+        return {r[0]: r[1] for r in self.conn.execute("SELECT day, seconds FROM study_log WHERE seconds >= ?", (min_seconds,))}
+
+    def seconds_on(self, day: str) -> int:
+        r = self.conn.execute("SELECT seconds FROM study_log WHERE day=?", (day,)).fetchone()
+        return int(r[0]) if r else 0
+
+    # --- settings ---
+    def get_setting(self, key: str, default: str | None = None) -> str | None:
+        r = self.conn.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        return r[0] if r else default
+
+    def set_setting(self, key: str, value: str) -> None:
+        with self.conn:
+            self.conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, value))

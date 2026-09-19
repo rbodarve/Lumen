@@ -1,0 +1,11 @@
+# Flashcards for the sample lesson. Cards become due once the lesson is marked complete.
+cards:
+  - id: c1
+    front: "What is a variable in Python?"
+    back: "A name that refers to a value, e.g. `name = \"Lumen\"`."
+  - id: c2
+    front: "What does the `f` in `f\"...\"` do?"
+    back: "Makes an f-string: expressions inside { } are replaced by their values."
+  - id: c3
+    front: "Formula for the mean of n numbers x1..xn"
+    back: "$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$ (add them up, divide by how many)"
