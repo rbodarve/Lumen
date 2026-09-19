@@ -1,0 +1,97 @@
+"""Flashcard review: show front, reveal back, grade Again/Hard/Good/Easy (SM-2 scheduling)."""
+from __future__ import annotations
+
+from datetime import date, timedelta
+
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+
+from lumen.db import Database
+from lumen.render import markdown_to_html, page
+from lumen.study import GRADES, Card, sm2
+from lumen.ui.common import show_html, web_view
+
+
+def _days(n: int) -> str:
+    return "1 day" if n == 1 else f"{n} days"
+
+
+class CardsWidget(QWidget):
+    finished = Signal()
+    reviewed = Signal()
+
+    def __init__(self, db: Database, parent=None):
+        super().__init__(parent)
+        self.db = db
+        self.queue: list[Card] = []
+        self.done = 0
+        self.relearn: set[str] = set()
+
+        self.view = web_view(self)
+        self.progress = QLabel()
+        self.btn_show = QPushButton("Show answer")
+        self.btn_show.clicked.connect(self._reveal)
+        self.btn_back = QPushButton("Back")
+        self.btn_back.clicked.connect(self.finished.emit)
+        self.grade_buttons = {}
+        row = QHBoxLayout()
+        row.addWidget(self.progress, 1)
+        row.addWidget(self.btn_back)
+        row.addWidget(self.btn_show)
+        for name in GRADES:
+            b = QPushButton(name.capitalize())
+            b.clicked.connect(lambda _=False, n=name: self._grade(n))
+            self.grade_buttons[name] = b
+            row.addWidget(b)
+        lay = QVBoxLayout(self)
+        lay.addWidget(self.view, 1)
+        lay.addLayout(row)
+
+    def start(self, cards: list[Card]) -> None:
+        self.queue, self.done, self.relearn = list(cards), 0, set()
+        self._show_front()
+
+    def _card_html(self, c: Card, back: bool) -> str:
+        body = "<h2>Question</h2>" + markdown_to_html(c.front)
+        if back:
+            body += "<hr><h2>Answer</h2>" + markdown_to_html(c.back)
+        return page(body, title="Flashcards")
+
+    def _show_front(self) -> None:
+        if not self.queue:
+            show_html(self.view, page(f"<h1>All done for now</h1><p>You reviewed {self.done} card(s). "
+                                      "Come back when more are due.</p>", title="Flashcards"))
+            self.progress.setText("No cards due")
+            self.btn_show.setEnabled(False)
+            for b in self.grade_buttons.values():
+                b.setEnabled(False)
+            return
+        c = self.queue[0]
+        show_html(self.view, self._card_html(c, back=False))
+        self.progress.setText(f"{len(self.queue)} left · {self.done} reviewed")
+        self.btn_show.setEnabled(True)
+        for b in self.grade_buttons.values():
+            b.setEnabled(False)
+
+    def _reveal(self) -> None:
+        c = self.queue[0]
+        show_html(self.view, self._card_html(c, back=True))
+        state = self.db.card_state(c.key)
+        for name, q in GRADES.items():  # show what each button would schedule
+            _, interval, _ = sm2(state["ease"], state["interval_days"], state["repetitions"], q)
+            self.grade_buttons[name].setText(f"{name.capitalize()} ({_days(interval)})")
+            self.grade_buttons[name].setEnabled(True)
+        self.btn_show.setEnabled(False)
+
+    def _grade(self, name: str) -> None:
+        c = self.queue.pop(0)
+        q = GRADES[name]
+        state = self.db.card_state(c.key)
+        ease, interval, reps = sm2(state["ease"], state["interval_days"], state["repetitions"], q)
+        self.db.save_review(c.key, q, ease, interval, reps, (date.today() + timedelta(days=interval)).isoformat())
+        if q < 3 and c.key not in self.relearn:  # missed: see it once more in this session
+            self.relearn.add(c.key)
+            self.queue.append(c)
+        self.done += 1
+        self.reviewed.emit()
+        self._show_front()

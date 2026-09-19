@@ -1,0 +1,137 @@
+"""Quiz screen: one question at a time, instant feedback with explanation, score at the end."""
+from __future__ import annotations
+
+import html
+
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QRadioButton,
+                               QVBoxLayout, QWidget)
+
+from lumen.db import Database
+from lumen.render import markdown_to_html, page
+from lumen.study import Question, grade
+from lumen.ui.common import show_html, web_view
+
+
+def _answer_text(q: Question) -> str:
+    if q.type == "mcq":
+        return q.choices[int(q.answer)]
+    if q.type == "multi":
+        return "; ".join(q.choices[i] for i in q.answer)
+    return " / ".join(q.answer)
+
+
+class QuizWidget(QWidget):
+    finished = Signal()
+
+    def __init__(self, db: Database, resources: dict, parent=None):
+        super().__init__(parent)
+        self.db, self.resources = db, resources
+        self.questions: list[Question] = []
+        self.title = ""
+        self.i = self.score = 0
+        self.checked = False
+
+        self.view = web_view(self)
+        self.inputs = QVBoxLayout()
+        self.progress = QLabel()
+        self.btn_check = QPushButton("Check answer")
+        self.btn_next = QPushButton("Next")
+        self.btn_back = QPushButton("Back")
+        self.btn_check.clicked.connect(self._check)
+        self.btn_next.clicked.connect(self._next)
+        self.btn_back.clicked.connect(self.finished.emit)
+
+        buttons = QHBoxLayout()
+        buttons.addWidget(self.progress, 1)
+        for b in (self.btn_back, self.btn_check, self.btn_next):
+            buttons.addWidget(b)
+        lay = QVBoxLayout(self)
+        lay.addWidget(self.view, 1)
+        lay.addLayout(self.inputs)
+        lay.addLayout(buttons)
+
+    # ---------- flow ----------
+    def start(self, questions: list[Question], title: str) -> None:
+        self.questions, self.title = list(questions), title
+        self.i = self.score = 0
+        self._show_question()
+
+    def _show_question(self) -> None:
+        self._clear_inputs()
+        self.checked = False
+        q = self.questions[self.i]
+        self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")
+        body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt)
+        if q.type == "multi":
+            body += "<p class='meta'>Choose all that apply.</p>"
+        show_html(self.view, page(body, title=self.title))
+        if q.type in ("mcq", "multi"):
+            self.group = QButtonGroup(self)
+            self.group.setExclusive(q.type == "mcq")
+            for n, c in enumerate(q.choices):
+                w = QRadioButton(c) if q.type == "mcq" else QCheckBox(c)
+                self.group.addButton(w, n)
+                self.inputs.addWidget(w)
+        else:
+            self.line = QLineEdit()
+            self.line.setPlaceholderText("Type your answer and press Enter")
+            self.line.returnPressed.connect(self._check)
+            self.inputs.addWidget(self.line)
+            self.line.setFocus()
+        self.btn_check.setEnabled(True)
+        self.btn_next.setEnabled(False)
+        self.btn_next.setText("Next" if self.i + 1 < len(self.questions) else "Finish")
+
+    def _response(self):
+        q = self.questions[self.i]
+        if q.type == "mcq":
+            return self.group.checkedId() if self.group.checkedId() >= 0 else None
+        if q.type == "multi":
+            return [self.group.id(b) for b in self.group.buttons() if b.isChecked()]
+        return self.line.text()
+
+    def _check(self) -> None:
+        if self.checked:
+            return
+        q = self.questions[self.i]
+        ok = grade(q, self._response())
+        self.checked = True
+        self.score += int(ok)
+        self.db.record_answer(q.lesson_id, q.id, ok)
+        verdict = "<p style='color:#1a7f37;font-weight:600'>✓ Correct</p>" if ok else \
+                  f"<p style='color:#cf222e;font-weight:600'>✗ Not quite. Answer: {html.escape(_answer_text(q))}</p>"
+        extra = markdown_to_html(q.explain) if q.explain else ""
+        if q.source and q.source.get("id") in self.resources:
+            extra += f"<p class='meta'>See: {html.escape(self.resources[q.source['id']].get('title', ''))}" \
+                     f"{': ' + html.escape(q.source.get('scope', '')) if q.source.get('scope') else ''}</p>"
+        body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt) + verdict + extra
+        show_html(self.view, page(body, title=self.title))
+        for b in (getattr(self, "group", None) and self.group.buttons()) or []:
+            b.setEnabled(False)
+        if q.type == "short":
+            self.line.setEnabled(False)
+        self.btn_check.setEnabled(False)
+        self.btn_next.setEnabled(True)
+        self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")
+
+    def _next(self) -> None:
+        self.i += 1
+        if self.i < len(self.questions):
+            self._show_question()
+            return
+        self._clear_inputs()
+        pct = round(100 * self.score / len(self.questions))
+        msg = "Great work." if pct >= 80 else "Worth reviewing the lesson and trying again later." if pct < 60 else "Good. Review what you missed."
+        show_html(self.view, page(f"<h1>Quiz finished</h1><p>You scored <b>{self.score} of {len(self.questions)}</b> ({pct}%).</p><p>{msg}</p>",
+                                  title=self.title))
+        self.progress.setText(f"{self.title} · finished")
+        self.btn_check.setEnabled(False)
+        self.btn_next.setEnabled(False)
+
+    def _clear_inputs(self) -> None:
+        while self.inputs.count():
+            w = self.inputs.takeAt(0).widget()
+            if w:
+                w.deleteLater()
+        self.group = None

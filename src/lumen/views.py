@@ -63,11 +63,24 @@ def week_page(course: Course, week: Week, completed_ids: set[str]) -> str:
     return page("".join(parts), title=f"Week {week.number}")
 
 
-def welcome_page(course: Course, completed_ids: set[str]) -> str:
+def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = None) -> str:
     total = len(course.lessons)
     done = sum(1 for l in course.lessons if l.id in completed_ids)
     body = ["<h1>Lumen</h1><p>Your offline AI engineering course: 12 weeks plus a buffer week.</p>",
-            f"<p class='meta'>Lessons completed: {done} of {total}</p>",
+            f"<p class='meta'>Lessons completed: {done} of {total}</p>"]
+    if stats:
+        body.append(
+            "<h2>Today</h2><table>"
+            f"<tr><td>Studied today</td><td>{stats['minutes_today']} min</td></tr>"
+            f"<tr><td>Streak</td><td>{stats['streak']} day(s) with 10+ minutes</td></tr>"
+            f"<tr><td>Flashcards due</td><td>{stats['cards_due']}</td></tr>"
+            f"<tr><td>Pace</td><td>{e(stats['pace'])} You're in week {int(stats['actual_week'])}; "
+            f"the plan puts you in week {int(stats['expected_week'])}.</td></tr>"
+            f"<tr><td>Plan</td><td>started {e(stats['start'])}, {stats['total_weeks']} weeks, "
+            f"{stats['days_per_week']} study days/week (Study → Set pace…)</td></tr>"
+            + (f"<tr><td>Open problem reports</td><td>{stats['open_reports']}</td></tr>" if stats.get("open_reports") else "")
+            + "</table>")
+    body += [
             "<h2>How to use it</h2><ul><li>Pick a week or lesson on the left.</li>"
             "<li>Read the lesson, then work through the week's core resources.</li>"
             "<li>Mark the lesson complete when you're done.</li>"
