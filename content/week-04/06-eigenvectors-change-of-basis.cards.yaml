@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Definition of an eigenvector"
+    back: "A nonzero $\\mathbf{v}$ with $A\\mathbf{v} = \\lambda\\mathbf{v}$: it stays on its line and is scaled by $\\lambda$."
+  - id: c2
+    front: "How to find eigenvalues by hand"
+    back: "Solve $\\det(A - \\lambda I) = 0$."
+  - id: c3
+    front: "Coordinates of v in the basis given by B's columns"
+    back: "$\\mathbf{c} = B^{-1}\\mathbf{v}$ (np.linalg.solve(B, v)); back again with $\\mathbf{v} = B\\mathbf{c}$."
+  - id: c4
+    front: "Eigendecomposition"
+    back: "$A = PDP^{-1}$: P holds eigenvectors as columns, D the eigenvalues; so $A^k = PD^kP^{-1}$."
+  - id: c5
+    front: "Power iteration"
+    back: "Repeat v ← Av / ‖Av‖; converges to the eigenvector with the largest |λ|."
+  - id: c6
+    front: "PCA in one line"
+    back: "Project the centred data onto the top-k eigenvectors of its covariance matrix."

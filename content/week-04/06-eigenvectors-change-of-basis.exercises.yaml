@@ -1,0 +1,159 @@
+exercises:
+  - id: e1
+    title: "Is it an eigenvector?"
+    minutes: 10
+    prompt: |
+      Write `eigenvalue_of(A, v, tol=1e-9)`. If `v` is an eigenvector of `A`, return its eigenvalue as a float;
+      otherwise return `None`. Return `None` for the zero vector too.
+    starter: |
+      import numpy as np
+
+
+      def eigenvalue_of(A, v, tol=1e-9):
+          return None
+    checks:
+      - name: "the lesson's examples"
+        code: |
+          import numpy as np
+          A = np.array([[3.0, 1.0], [0.0, 2.0]])
+          assert student.eigenvalue_of(A, np.array([1.0, 0.0])) == 3.0
+          got = student.eigenvalue_of(A, np.array([-1.0, 1.0]))
+          assert got is not None and abs(got - 2.0) < 1e-12, f"got {got!r}"
+          assert student.eigenvalue_of(A, np.array([0.0, 1.0])) is None
+      - name: "zero vector is never an eigenvector"
+        code: |
+          import numpy as np
+          assert student.eigenvalue_of(np.eye(2), np.zeros(2)) is None
+      - name: "negative eigenvalues and 3-D"
+        code: |
+          import numpy as np
+          A = np.diag([1.0, -2.0, 5.0])
+          got = student.eigenvalue_of(A, np.array([0.0, 4.0, 0.0]))
+          assert got is not None and abs(got + 2.0) < 1e-12, f"got {got!r}"
+    hints:
+      - "Estimate $\\lambda = \\mathbf{v} \\cdot A\\mathbf{v} / \\mathbf{v} \\cdot \\mathbf{v}$, then check `np.allclose(A @ v, lam * v, atol=tol)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def eigenvalue_of(A, v, tol=1e-9):
+          v = np.asarray(v, dtype=float)
+          if np.allclose(v, 0):
+              return None
+          Av = A @ v
+          lam = (v @ Av) / (v @ v)
+          if np.allclose(Av, lam * v, atol=tol):
+              return float(lam)
+          return None
+      ```
+
+  - id: e2
+    title: "Power iteration"
+    minutes: 15
+    prompt: |
+      Write `power_iteration(A, steps=200, seed=0)` returning `(eigenvalue, eigenvector)`, where the
+      eigenvector has unit length. Start from a random vector made with `np.random.default_rng(seed)`.
+    starter: |
+      import numpy as np
+
+
+      def power_iteration(A, steps=200, seed=0):
+          return 0.0, np.zeros(A.shape[0])
+    checks:
+      - name: "C = [[2, 1], [1, 2]] gives 3 and ±(1, 1)/√2"
+        code: |
+          import numpy as np
+          lam, v = student.power_iteration(np.array([[2.0, 1.0], [1.0, 2.0]]))
+          assert abs(lam - 3) < 1e-8, f"eigenvalue {lam!r}"
+          assert abs(abs(v @ np.array([1, 1]) / np.sqrt(2)) - 1) < 1e-8, f"eigenvector {v!r}"
+      - name: "unit length"
+        code: |
+          import numpy as np
+          lam, v = student.power_iteration(np.array([[4.0, 1.0], [2.0, 3.0]]))
+          assert abs(np.linalg.norm(v) - 1) < 1e-9, f"norm {np.linalg.norm(v)!r}"
+      - name: "agrees with eigh on a random symmetric 5x5 matrix"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(7)
+          M = rng.normal(size=(5, 5)); S = M @ M.T
+          lam, v = student.power_iteration(S, steps=2000)
+          vals, vecs = np.linalg.eigh(S)
+          assert abs(lam - vals[-1]) < 1e-6, f"got {lam!r}, expected {vals[-1]!r}"
+          assert abs(abs(v @ vecs[:, -1]) - 1) < 1e-6, "eigenvector direction differs"
+    hints:
+      - "Loop: `v = A @ v`, then `v = v / np.linalg.norm(v)`."
+      - "With a unit v, the eigenvalue estimate is `v @ A @ v`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def power_iteration(A, steps=200, seed=0):
+          v = np.random.default_rng(seed).normal(size=A.shape[0])
+          for _ in range(steps):
+              v = A @ v
+              v = v / np.linalg.norm(v)
+          return float(v @ A @ v), v
+      ```
+
+  - id: e3
+    title: "PCA from scratch"
+    minutes: 20
+    prompt: |
+      Write `pca(X, k)` returning `(Z, explained)`:
+
+      - `Z`: the centred data projected onto the top-`k` principal components, shape `(n, k)`, most
+        important component first
+      - `explained`: the fraction of total variance captured by each of those `k` components (a length-`k` array)
+
+      Use `np.cov(..., rowvar=False)` and `np.linalg.eigh`. Afterwards, scatter-plot `Z` for
+      `k = 2` on some data of your own (e.g. the week 3 dataset's numeric columns, standardised).
+    starter: |
+      import numpy as np
+
+
+      def pca(X, k):
+          return np.zeros((len(X), k)), np.zeros(k)
+    checks:
+      - name: "shapes, and components ordered by variance"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X = rng.normal(size=(500, 4)) * [5.0, 1.0, 3.0, 0.5]
+          Z, ex = student.pca(X, 2)
+          assert Z.shape == (500, 2) and len(ex) == 2, f"shapes {Z.shape}, {len(ex)}"
+          assert Z[:, 0].var() > Z[:, 1].var(), "first component should have the most variance"
+      - name: "variances equal the top eigenvalues and components are uncorrelated"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          X = rng.normal(size=(400, 3)) @ np.array([[2.0, 1.0, 0.0], [0.0, 1.0, 0.5], [0.0, 0.0, 0.3]])
+          Z, ex = student.pca(X, 3)
+          vals = np.linalg.eigvalsh(np.cov(X, rowvar=False))[::-1]
+          assert np.allclose(Z.var(axis=0, ddof=1), vals, rtol=1e-8), "variances differ from eigenvalues"
+          C = np.cov(Z, rowvar=False)
+          assert np.allclose(C - np.diag(np.diag(C)), 0, atol=1e-8), "components are correlated"
+          assert np.isclose(ex.sum(), 1), f"all 3 components should explain everything, got {ex.sum()!r}"
+      - name: "one dominant direction explains almost everything"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(2)
+          t = rng.normal(size=1000)
+          X = np.column_stack([t, 2 * t, -t]) + rng.normal(scale=0.01, size=(1000, 3))
+          Z, ex = student.pca(X, 1)
+          assert ex[0] > 0.999, f"explained {ex[0]!r}"
+    hints:
+      - "Centre with `Xc = X - X.mean(axis=0)`; `eigh` returns ascending eigenvalues, so reverse the order."
+      - "`explained = vals[order] / vals.sum()`"
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def pca(X, k):
+          Xc = X - X.mean(axis=0)
+          vals, vecs = np.linalg.eigh(np.cov(Xc, rowvar=False))
+          order = np.argsort(vals)[::-1][:k]
+          return Xc @ vecs[:, order], vals[order] / vals.sum()
+      ```
