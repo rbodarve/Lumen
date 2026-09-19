@@ -1,0 +1,117 @@
+exercises:
+  - id: e1
+    title: "Use the standard library"
+    minutes: 10
+    prompt: |
+      Write three functions using standard-library modules (import them at the top of your file):
+
+      - `hypotenuse(a, b)`: the long side of a right triangle, using `math.sqrt` (or `math.hypot`)
+      - `median_of(values)`: the median, using `statistics.median`
+      - `most_common_word(text)`: the most frequent lowercase word, using `collections.Counter`
+    starter: |
+      # import what you need here
+
+
+      def hypotenuse(a, b):
+          pass
+
+
+      def median_of(values):
+          pass
+
+
+      def most_common_word(text):
+          pass
+    checks:
+      - name: "hypotenuse(3, 4) == 5.0"
+        code: |
+          assert student.hypotenuse(3, 4) == 5.0, f"got {student.hypotenuse(3, 4)!r}"
+      - name: "median_of([5, 1, 3]) == 3 and median_of([1, 2, 3, 4]) == 2.5"
+        code: |
+          got = (student.median_of([5, 1, 3]), student.median_of([1, 2, 3, 4]))
+          assert got == (3, 2.5), f"got {got!r}"
+      - name: "most_common_word('a b A c a') == 'a'"
+        code: |
+          got = student.most_common_word("a b A c a")
+          assert got == "a", f"got {got!r}"
+    hints:
+      - "`from collections import Counter`; `Counter(words).most_common(1)` returns `[(word, count)]`."
+    solution: |
+      ```python
+      import math
+      import statistics
+      from collections import Counter
+
+
+      def hypotenuse(a, b):
+          return math.sqrt(a * a + b * b)
+
+
+      def median_of(values):
+          return statistics.median(values)
+
+
+      def most_common_word(text):
+          return Counter(text.lower().split()).most_common(1)[0][0]
+      ```
+
+  - id: e2
+    title: "A module with a main guard"
+    minutes: 10
+    prompt: |
+      Write a reusable function `slugify(title)` that turns a title into a URL-friendly "slug": lowercase,
+      words joined with `-`, keeping only letters, digits and spaces from the original.
+      `slugify("Hello, World! 2026")` is `"hello-world-2026"`.
+
+      Then add an `if __name__ == "__main__":` block that prints `slugify("My First Module")`.
+      The checks import your file as a module, so **nothing** should print during the import.
+    starter: |
+      def slugify(title):
+          return title
+
+
+      print(slugify("My First Module"))
+    checks:
+      - name: "slugify('Hello, World! 2026') == 'hello-world-2026'"
+        code: |
+          got = student.slugify("Hello, World! 2026")
+          assert got == "hello-world-2026", f"got {got!r}"
+      - name: "extra spaces collapse: slugify('  Deep   Learning ') == 'deep-learning'"
+        code: |
+          got = student.slugify("  Deep   Learning ")
+          assert got == "deep-learning", f"got {got!r}"
+      - name: "importing the module prints nothing (demo code is behind the main guard)"
+        code: |
+          assert output.strip() == "", f"importing printed: {output.strip()!r}"
+    hints:
+      - "Keep characters with `ch.isalnum() or ch == \" \"`, then `.lower().split()` and `\"-\".join(...)`."
+      - "Move the `print` into `if __name__ == \"__main__\":` (indented)."
+    solution: |
+      ```python
+      def slugify(title):
+          kept = "".join(ch for ch in title if ch.isalnum() or ch == " ")
+          return "-".join(kept.lower().split())
+
+
+      if __name__ == "__main__":
+          print(slugify("My First Module"))
+      ```
+
+  - id: e3
+    title: "Inspect your environments"
+    minutes: 10
+    prompt: |
+      In the Ubuntu terminal:
+
+      1. Run `conda env list`. Which environments exist, and which is active?
+      2. Activate `datasci` and run `python -c "import sys; print(sys.version); print(sys.executable)"`.
+      3. Run `conda list | grep -E "numpy|pandas|scikit-learn"` to see the versions you'll use.
+      4. Write down one thing you'd put in a `requirements.txt` for a small data project, and why pinning
+         a version (`pandas==2.3.3`) can matter.
+    hints:
+      - "The active environment is marked with `*` in `conda env list`."
+    solution: |
+      You should see `base`, `datasci`, `ml` and others, with `datasci` active after step 2, running
+      Python 3.12 from `.../miniconda/envs/datasci/bin/python`. Pinning a version means the project gets
+      exactly the library behaviour it was written for; an unpinned `pandas` might install a newer version
+      with a changed API (pandas 3.0 changed some defaults, for example) and break old code.

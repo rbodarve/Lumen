@@ -1,0 +1,39 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "After `from math import sqrt`, how do you call the square root function?"
+    choices: ["math.sqrt(9)", "sqrt(9)", "math(sqrt(9))", "import.sqrt(9)"]
+    answer: 1
+    explain: "`from module import name` brings the name itself in, so no `math.` prefix is needed."
+    source: {id: python-tutorial-312, scope: "Modules", page: 49}
+
+  - id: q2
+    type: mcq
+    prompt: "In `helpers.py`, code under `if __name__ == \"__main__\":` runs when...?"
+    choices: ["helpers.py is imported by another file", "helpers.py is run directly with python helpers.py",
+              "Always", "Never"]
+    answer: 1
+    explain: "When run directly, `__name__` is \"__main__\"; when imported, it's \"helpers\", so the block is skipped."
+
+  - id: q3
+    type: mcq
+    prompt: "You run `pip install requests`, but your script says `ModuleNotFoundError: No module named 'requests'`. Most likely cause?"
+    choices: ["requests doesn't exist", "You installed into a different environment than the one running the script",
+              "pip is broken", "You need to restart the computer"]
+    answer: 1
+    explain: "Packages live inside an environment. Check the active one (`conda env list`, `sys.executable`) before installing."
+
+  - id: q4
+    type: short
+    prompt: "Which pip command writes your installed packages and versions to requirements.txt? (the command before the `>`)"
+    answer: ["pip freeze"]
+    explain: "`pip freeze > requirements.txt`, and `pip install -r requirements.txt` recreates them."
+    source: {id: python-tutorial-312, scope: "Virtual Environments and Packages", page: 105}
+
+  - id: q5
+    type: multi
+    prompt: "Which are good reasons to use one environment per project? (choose all that apply)"
+    choices: ["Upgrading a package for one project can't break another", "The project can be recreated from a recorded list",
+              "Python runs faster", "You can use different package versions in different projects"]
+    answer: [0, 1, 3]
+    explain: "Environments are about isolation and reproducibility, not speed."

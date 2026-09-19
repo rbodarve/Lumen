@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Three ways to import"
+    back: "`import math` (use `math.sqrt`), `from math import sqrt` (use `sqrt`), `import numpy as np` (alias)."
+  - id: c2
+    front: "What does `if __name__ == \"__main__\":` do?"
+    back: "Runs its block only when the file is executed directly, not when it's imported as a module."
+  - id: c3
+    front: "What is a package?"
+    back: "A folder of modules, imported with dots, e.g. `from lumen.study import sm2`."
+  - id: c4
+    front: "What is an environment, and why one per project?"
+    back: "A Python interpreter plus its installed packages. Separate ones keep projects from breaking each other."
+  - id: c5
+    front: "How do you check which Python/environment is running?"
+    back: "`conda env list` (the * is active) or `python -c \"import sys; print(sys.executable)\"`."
+  - id: c6
+    front: "Record and restore a project's pip packages"
+    back: "`pip freeze > requirements.txt`, then `pip install -r requirements.txt`."
