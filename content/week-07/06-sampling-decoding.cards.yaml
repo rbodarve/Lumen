@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Greedy vs sampling"
+    back: "Greedy: always the top token; deterministic but repetitive. Sampling: draw from the distribution; varied."
+  - id: c2
+    front: "Temperature"
+    back: "Divides logits before softmax: <1 sharpens, >1 flattens, →0 is greedy."
+  - id: c3
+    front: "Top-k"
+    back: "Keep the k most likely tokens, renormalise, then sample. Fixed width, whatever the model's confidence."
+  - id: c4
+    front: "Top-p (nucleus)"
+    back: "Keep the smallest set of top tokens whose probabilities sum to ≥ p; the width adapts to confidence."
+  - id: c5
+    front: "Stopping conditions"
+    back: "EOS token, a stop sequence, or the max-token limit; truncation can invalidate structured output."
+  - id: c6
+    front: "Constrained decoding"
+    back: "Mask tokens that would violate the grammar/schema, making invalid output impossible."

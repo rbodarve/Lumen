@@ -1,0 +1,209 @@
+exercises:
+  - id: e1
+    title: "Temperature, top-k and top-p filters"
+    minutes: 20
+    prompt: |
+      Working with NumPy logits for one step:
+
+      - `apply_temperature(logits, T)`: return the logits divided by `T`.
+      - `top_k_filter(logits, k)`: return a copy where all but the `k` largest entries are `-inf`.
+      - `top_p_filter(logits, p)`: keep the smallest set of most-probable tokens whose probabilities sum to
+        at least `p` (always at least one token); the rest become `-inf`.
+
+      Include a stable `softmax` so you can check the resulting distributions.
+    starter: |
+      import numpy as np
+
+
+      def softmax(z):
+          z = np.asarray(z, dtype=float)
+          z = z - z.max()
+          e = np.exp(z)
+          return e / e.sum()
+
+
+      def apply_temperature(logits, T):
+          return np.asarray(logits, dtype=float)
+
+
+      def top_k_filter(logits, k):
+          return np.asarray(logits, dtype=float)
+
+
+      def top_p_filter(logits, p):
+          return np.asarray(logits, dtype=float)
+    checks:
+      - name: "temperature sharpens and flattens"
+        code: |
+          import numpy as np
+          logits = np.array([3.0, 2.0, 1.0, 0.5, 0.0, -1.0])
+          assert np.allclose(student.softmax(student.apply_temperature(logits, 0.5)),
+                             [0.8597, 0.1163, 0.0157, 0.0058, 0.0021, 0.0003], atol=1e-3)
+          assert np.allclose(student.softmax(student.apply_temperature(logits, 1.5)),
+                             [0.4607, 0.2365, 0.1214, 0.0870, 0.0623, 0.0320], atol=1e-3)
+      - name: "top-k keeps exactly k tokens"
+        code: |
+          import numpy as np
+          logits = np.array([3.0, 2.0, 1.0, 0.5, 0.0, -1.0])
+          f = student.top_k_filter(logits, 2)
+          assert np.isfinite(f).sum() == 2 and np.allclose(student.softmax(f), [0.7311, 0.2689, 0, 0, 0, 0], atol=1e-4), f"got {f}"
+          assert np.isfinite(student.top_k_filter(np.array([1.0, 5.0, 3.0]), 1)).sum() == 1
+      - name: "top-p adapts to the distribution"
+        code: |
+          import numpy as np
+          logits = np.array([3.0, 2.0, 1.0, 0.5, 0.0, -1.0])
+          f9 = student.top_p_filter(logits, 0.9)
+          assert np.isfinite(f9).sum() == 3, f"top-p 0.9 should keep 3 tokens, kept {np.isfinite(f9).sum()}"
+          assert np.allclose(student.softmax(f9), [0.6652, 0.2447, 0.0900, 0, 0, 0], atol=1e-4)
+          assert np.isfinite(student.top_p_filter(logits, 0.5)).sum() == 1, "top-p 0.5 should keep only the top token"
+          assert np.isfinite(student.top_p_filter(np.zeros(4), 0.9)).sum() == 4, "a flat distribution needs all tokens"
+    hints:
+      - "top-k: `np.argsort(logits)[-k:]` are the indices to keep; start from an array of -inf."
+      - "top-p: sort probabilities descending, take the cumulative sum, and keep up to the first index where it reaches p."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def softmax(z):
+          z = np.asarray(z, dtype=float)
+          z = z - z.max()
+          e = np.exp(z)
+          return e / e.sum()
+
+
+      def apply_temperature(logits, T):
+          return np.asarray(logits, dtype=float) / T
+
+
+      def top_k_filter(logits, k):
+          logits = np.asarray(logits, dtype=float)
+          out = np.full_like(logits, -np.inf)
+          keep = np.argsort(logits)[-k:]
+          out[keep] = logits[keep]
+          return out
+
+
+      def top_p_filter(logits, p):
+          logits = np.asarray(logits, dtype=float)
+          probs = softmax(logits)
+          order = np.argsort(-probs)
+          cumulative = np.cumsum(probs[order])
+          n_keep = int(np.searchsorted(cumulative, p)) + 1
+          out = np.full_like(logits, -np.inf)
+          keep = order[:n_keep]
+          out[keep] = logits[keep]
+          return out
+      ```
+
+  - id: e2
+    title: "A decoding policy"
+    minutes: 15
+    prompt: |
+      Write `sample_token(logits, rng, temperature=1.0, top_k=None, top_p=None)` that applies temperature,
+      then top-k, then top-p (whichever are given), and samples one index using
+      `rng.choice(len(probs), p=probs)`. With `temperature=0`, return the greedy argmax instead.
+      (Copy your filters from exercise 1.)
+    starter: |
+      import numpy as np
+
+
+      def sample_token(logits, rng, temperature=1.0, top_k=None, top_p=None):
+          return 0
+    checks:
+      - name: "temperature 0 is greedy"
+        code: |
+          import numpy as np
+          logits = np.array([1.0, 5.0, 3.0])
+          rng = np.random.default_rng(0)
+          assert all(student.sample_token(logits, rng, temperature=0) == 1 for _ in range(5))
+      - name: "top-k = 1 always gives the top token, whatever the temperature"
+        code: |
+          import numpy as np
+          logits = np.array([3.0, 2.0, 1.0, 0.5, 0.0, -1.0])
+          rng = np.random.default_rng(1)
+          assert {student.sample_token(logits, rng, temperature=2.0, top_k=1) for _ in range(20)} == {0}
+      - name: "filtered tokens are never sampled, and frequencies roughly match"
+        code: |
+          import numpy as np
+          logits = np.array([3.0, 2.0, 1.0, 0.5, 0.0, -1.0])
+          rng = np.random.default_rng(2)
+          draws = [student.sample_token(logits, rng, top_p=0.9) for _ in range(3000)]
+          assert set(draws) <= {0, 1, 2}, f"sampled outside the nucleus: {sorted(set(draws))}"
+          share = draws.count(0) / len(draws)
+          assert 0.62 < share < 0.71, f"token 0 share {share:.3f}, expected about 0.665"
+    hints:
+      - "After filtering, `probs = softmax(filtered)`; -inf entries become exactly 0."
+      - "Apply temperature first, then top-k, then top-p."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def softmax(z):
+          z = np.asarray(z, dtype=float)
+          z = z - z.max()
+          e = np.exp(z)
+          return e / e.sum()
+
+
+      def apply_temperature(logits, T):
+          return np.asarray(logits, dtype=float) / T
+
+
+      def top_k_filter(logits, k):
+          logits = np.asarray(logits, dtype=float)
+          out = np.full_like(logits, -np.inf)
+          keep = np.argsort(logits)[-k:]
+          out[keep] = logits[keep]
+          return out
+
+
+      def top_p_filter(logits, p):
+          logits = np.asarray(logits, dtype=float)
+          probs = softmax(logits)
+          order = np.argsort(-probs)
+          cumulative = np.cumsum(probs[order])
+          n_keep = int(np.searchsorted(cumulative, p)) + 1
+          out = np.full_like(logits, -np.inf)
+          keep = order[:n_keep]
+          out[keep] = logits[keep]
+          return out
+
+
+      def sample_token(logits, rng, temperature=1.0, top_k=None, top_p=None):
+          logits = np.asarray(logits, dtype=float)
+          if temperature == 0:
+              return int(logits.argmax())
+          logits = apply_temperature(logits, temperature)
+          if top_k is not None:
+              logits = top_k_filter(logits, top_k)
+          if top_p is not None:
+              logits = top_p_filter(logits, top_p)
+          probs = softmax(logits)
+          return int(rng.choice(len(probs), p=probs))
+      ```
+
+  - id: e3
+    title: "Choose the settings"
+    minutes: 15
+    prompt: |
+      For each case, give decoding settings (temperature, top-p or top-k, stop sequences, max tokens) and one
+      sentence of justification.
+
+      1. Extracting `invoice_number` and `total` from scanned invoices, as JSON, evaluated nightly against 200 labelled examples.
+      2. Generating five different subject lines for a marketing email.
+      3. A code assistant completing a function body inside an editor.
+      4. Summarising a 40-page report into one page, where the summary is shown to customers.
+    solution: |
+      1. **Temperature 0**, JSON/structured-output mode, generous max tokens, stop after the closing brace.
+         Deterministic output is testable, which is the whole point of a nightly eval, and constrained
+         decoding makes invalid JSON impossible. Leave headroom so long invoices don't truncate mid-object.
+      2. **Temperature 0.9-1.0, top-p 0.95**, and either sample five times or ask for five in one response.
+         You want genuine variety; a wrong subject line costs nothing.
+      3. **Temperature 0-0.2**, a stop sequence at the end of the function (e.g. a line that isn't indented),
+         a modest token limit. Code has one mostly-right answer, and repetition is normal in code, so avoid
+         repetition penalties.
+      4. **Temperature 0-0.3, top-p 0.9**, a large max-token limit, pinned model version. Customer-facing
+         summaries need consistency and faithfulness rather than flair; pin the settings so that your
+         evaluation (week 11) measures the prompt, not the sampling luck.

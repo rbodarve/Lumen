@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does temperature = 0 mean in practice?"
+    choices: ["Random sampling", "Greedy decoding: always the most likely token", "Top-p = 0", "The model is frozen"]
+    answer: 1
+    explain: "As T → 0 the softmax concentrates on the maximum."
+    source: {id: chip-sampling, scope: "Temperature", page: 2}
+
+  - id: q2
+    type: mcq
+    prompt: "Probabilities are [0.605, 0.222, 0.082, 0.050, 0.030, 0.011]. How many tokens does top-p = 0.9 keep?"
+    choices: ["1", "2", "3", "6"]
+    answer: 2
+    explain: "0.605 + 0.222 + 0.082 = 0.909, the first sum reaching 0.9."
+
+  - id: q3
+    type: mcq
+    prompt: "Main advantage of top-p over top-k?"
+    choices: ["It's faster", "The number of candidates adapts to how confident the model is",
+              "It never repeats tokens", "It guarantees valid JSON"]
+    answer: 1
+    explain: "A fixed k is too wide when the model is sure and too narrow when it isn't."
+
+  - id: q4
+    type: short
+    prompt: "Which decoding setting should you use for extraction and classification tasks you plan to evaluate?"
+    answer: ["temperature 0", "0", "greedy", "temperature=0", "greedy decoding"]
+    explain: "Deterministic output makes results testable."
+
+  - id: q5
+    type: mcq
+    prompt: "How does constrained decoding guarantee valid JSON?"
+    choices: ["By retrying until it parses", "By masking out tokens that would break the grammar before sampling",
+              "By lowering the temperature", "By using beam search"]
+    answer: 1
+    explain: "Invalid continuations are made impossible, not just unlikely."
+    source: {id: chip-sampling, scope: "Constraint sampling", page: 11}
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Greedy decoding can produce repetitive text", "A too-small max-token limit can truncate JSON and make it invalid",
+              "Beam search is the standard choice for chat models", "Hosted APIs can be non-deterministic even at temperature 0"]
+    answer: [0, 1, 3]
+    explain: "Beam search is mostly used for translation and short constrained outputs; chat models sample."
