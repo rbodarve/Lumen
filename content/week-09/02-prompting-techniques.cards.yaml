@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Few-shot pitfalls"
+    back: "Inconsistent formatting, imbalanced labels, unlucky order, invented examples. Cover edge cases and re-measure."
+  - id: c2
+    front: "Dynamic example selection"
+    back: "Keep a pool of labelled examples and retrieve the most similar to the current input, instead of a fixed set."
+  - id: c3
+    front: "Zero-shot vs few-shot CoT"
+    back: "Zero-shot: 'think step by step'. Few-shot CoT: examples that contain the reasoning, teaching its style and length."
+  - id: c4
+    front: "Where should reasoning go?"
+    back: "Before the answer (and in a strippable tag), since only earlier tokens can influence what follows."
+  - id: c5
+    front: "Why split a catch-all prompt?"
+    back: "Each step becomes testable, cacheable and routable to a cheaper or stronger model."
+  - id: c6
+    front: "Prompt injection defences that actually work"
+    back: "Least privilege for tools, output validation, human/checked approval for consequential actions; delimiters help a little."

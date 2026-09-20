@@ -1,0 +1,176 @@
+exercises:
+  - id: e1
+    title: "Build a few-shot prompt"
+    minutes: 15
+    prompt: |
+      Write `few_shot_prompt(instruction, examples, query)` where `examples` is a list of `(input, output)`
+      pairs. Produce:
+
+      ```
+      {instruction}
+
+      Input: {input1}
+      Output: {output1}
+
+      Input: {input2}
+      Output: {output2}
+
+      Input: {query}
+      Output:
+      ```
+
+      (blocks separated by blank lines; the final line is exactly `Output:` with no trailing space or newline).
+      Also write `label_counts(examples)` returning a dict of how often each output appears, so you can check
+      the balance.
+    starter: |
+      def few_shot_prompt(instruction, examples, query):
+          return ""
+
+
+      def label_counts(examples):
+          return {}
+    checks:
+      - name: "exact formatting"
+        code: |
+          got = student.few_shot_prompt("Classify.", [("a", "x"), ("b", "y")], "c")
+          want = "Classify.\n\nInput: a\nOutput: x\n\nInput: b\nOutput: y\n\nInput: c\nOutput:"
+          assert got == want, f"got {got!r}"
+      - name: "works with no examples (zero-shot)"
+        code: |
+          got = student.few_shot_prompt("Classify.", [], "c")
+          assert got == "Classify.\n\nInput: c\nOutput:", f"got {got!r}"
+      - name: "label balance"
+        code: |
+          counts = student.label_counts([("a", "urgent"), ("b", "urgent"), ("c", "normal")])
+          assert dict(counts) == {"urgent": 2, "normal": 1}, f"got {dict(counts)}"
+    hints:
+      - "Build a list of blocks and `\"\\n\\n\".join(blocks)`."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def few_shot_prompt(instruction, examples, query):
+          blocks = [instruction]
+          blocks += [f"Input: {i}\nOutput: {o}" for i, o in examples]
+          blocks.append(f"Input: {query}\nOutput:")
+          return "\n\n".join(blocks)
+
+
+      def label_counts(examples):
+          return Counter(o for _, o in examples)
+      ```
+
+      Ending the prompt with `Output:` is output priming: the model's next token starts the answer, with no
+      preamble to strip.
+
+  - id: e2
+    title: "Select examples dynamically"
+    minutes: 20
+    prompt: |
+      Write `select_examples(pool, query, k=3, balanced=False)`:
+
+      - score each pool example by **Jaccard similarity** of its input's word set with the query's word set
+        (lowercased, split on whitespace): $|A \cap B| / |A \cup B|$
+      - return the `k` most similar, most similar first; break ties by the example's position in the pool
+      - with `balanced=True`, take the examples round-robin across labels (best remaining example of each
+        label in turn, labels ordered by their best example) so one label can't fill every slot
+    starter: |
+      def jaccard(a, b):
+          return 0.0
+
+
+      def select_examples(pool, query, k=3, balanced=False):
+          return []
+    checks:
+      - name: "jaccard similarity"
+        code: |
+          assert student.jaccard("the cat sat", "the cat ran") == 0.5, student.jaccard("the cat sat", "the cat ran")
+          assert student.jaccard("a b", "a b") == 1.0 and student.jaccard("a", "b") == 0.0
+      - name: "picks the most similar, in order"
+        code: |
+          pool = [("my card was charged twice", "billing"), ("the app crashes on login", "bug"),
+                  ("charged twice for one order", "billing"), ("how do I export data", "howto")]
+          got = student.select_examples(pool, "I was charged twice", k=2)
+          # "my card was charged twice" shares 3 of 6 words (0.50); "charged twice for one order" 2 of 7 (0.29)
+          assert [i for i, _ in got] == ["my card was charged twice", "charged twice for one order"], f"got {got}"
+      - name: "ties keep pool order, and balanced mode mixes labels"
+        code: |
+          pool = [("a b", "x"), ("a b", "y"), ("z", "x")]
+          assert [o for _, o in student.select_examples(pool, "a b", k=2)] == ["x", "y"], "ties should follow pool order"
+          pool2 = [("charged twice", "billing"), ("charged once", "billing"), ("charged thrice", "billing"),
+                   ("app crashes", "bug"), ("export data", "howto")]
+          got = student.select_examples(pool2, "charged", k=3, balanced=True)
+          labels = [o for _, o in got]
+          assert labels.count("billing") == 1 and set(labels) == {"billing", "bug", "howto"}, f"got {labels}"
+    hints:
+      - "Sets: `set(text.lower().split())`; guard against an empty union."
+      - "For balanced mode, group the sorted examples by label, then take one from each group in turn."
+    solution: |
+      ```python
+      def jaccard(a, b):
+          A, B = set(a.lower().split()), set(b.lower().split())
+          union = A | B
+          return len(A & B) / len(union) if union else 0.0
+
+
+      def select_examples(pool, query, k=3, balanced=False):
+          scored = sorted(enumerate(pool), key=lambda p: (-jaccard(p[1][0], query), p[0]))
+          ordered = [ex for _, ex in scored]
+          if not balanced:
+              return ordered[:k]
+
+          groups = {}
+          for ex in ordered:                       # keeps the similarity order inside each label
+              groups.setdefault(ex[1], []).append(ex)
+          out = []
+          while len(out) < k and any(groups.values()):
+              for label in list(groups):
+                  if groups[label] and len(out) < k:
+                      out.append(groups[label].pop(0))
+                  if not groups[label]:
+                      del groups[label]
+          return out
+      ```
+
+      Dynamic selection is retrieval (lesson 5) applied to examples. The balanced variant stops a common
+      label from crowding out the others, which is the bias trap from the lesson.
+
+  - id: e3
+    title: "Split a catch-all prompt"
+    minutes: 15
+    prompt: |
+      This single prompt does four jobs:
+
+      ```text
+      Read the customer email. Decide if it's billing, bug, howto or other. Extract the order number if
+      there is one. Judge the sentiment. Then write a reply in our brand voice, and if it's a bug, include
+      the current status of the relevant incident from our status page.
+      ```
+
+      Redesign it as a pipeline: list the steps, say what each one's input and output are, which could use a
+      cheap model, which need retrieval, and where you'd put validation. Note what you gain and what it costs.
+    solution: |
+      **Pipeline**
+
+      1. **Classify** (cheap model, temperature 0). In: email text. Out: `{"category": one of 4}`.
+         Validate against the allow-list; on failure, default to `other` and flag for review.
+      2. **Extract** (cheap model or even a regular expression first). In: email text. Out:
+         `{"order_number": string | null}`. Validate the format (e.g. `^ORD-\d{6}$`); never trust a
+         free-text order number in a database query.
+      3. **Retrieve** (only when category = bug). In: email text + extracted product area. Out: the current
+         incident status from the status page (a real API call, not the model's memory).
+      4. **Draft the reply** (strong model). In: email, category, order number, retrieved status, brand-voice
+         instructions and a few-shot set of approved replies for that category. Out: reply text.
+      5. **Check before sending**: schema and length checks, a rule that any order number in the reply
+         matches the extracted one, and human approval for refunds or anything irreversible.
+
+      **Sentiment** is dropped unless something acts on it; if it's needed, it belongs in step 1's schema
+      rather than as a separate call.
+
+      **Gains:** each step is independently testable and cacheable; a classification error no longer corrupts
+      the draft silently; cheap models handle the easy steps; the status comes from a real source instead of
+      the model's imagination; validation sits between the model and any action.
+
+      **Costs:** more calls and higher latency (some can run in parallel), more code and orchestration, and
+      several prompts to maintain instead of one.

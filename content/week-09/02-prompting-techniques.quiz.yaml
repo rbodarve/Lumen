@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "When is few-shot prompting most clearly worth its tokens?"
+    choices: ["Always", "When you need a specific output format or a judgement boundary that's hard to describe in words",
+              "For arithmetic", "When the context window is small"]
+    answer: 1
+    explain: "Examples pin down format and borderline cases better than prose."
+    source: {id: lilog-prompt-engineering, scope: "Few-shot", page: 2}
+
+  - id: q2
+    type: mcq
+    prompt: "Your few-shot prompt has 5 'urgent' examples then 1 'not urgent'. What's the risk?"
+    choices: ["None", "Label imbalance and recency bias push the model towards one answer",
+              "The prompt is too short", "The model will refuse"]
+    answer: 1
+    explain: "Choice, balance and order of examples change results substantially."
+
+  - id: q3
+    type: mcq
+    prompt: "Why ask for reasoning BEFORE the answer?"
+    choices: ["It looks better", "Reasoning written after the answer is rationalisation; the answer was already fixed",
+              "It uses fewer tokens", "The API requires it"]
+    answer: 1
+    explain: "Generation is left to right: only earlier tokens can influence the answer."
+
+  - id: q4
+    type: short
+    prompt: "What is the name for an attack where text inside retrieved content redirects the model's instructions?"
+    answer: ["prompt injection", "injection", "prompt-injection"]
+    explain: "It can't be fully prevented by prompting; limit privileges and validate outputs."
+
+  - id: q5
+    type: mcq
+    prompt: "What's the main advantage of splitting a catch-all prompt into a pipeline?"
+    choices: ["Fewer tokens overall", "Each step can be tested, cached and routed to a suitable model",
+              "It removes the need for evaluation", "It eliminates hallucination"]
+    answer: 1
+    explain: "The cost is more calls and latency; the gain is reliability and debuggability."
+    source: {id: eyan-prompting, scope: "Split catch-all prompts into multiple smaller ones", page: 6}
+
+  - id: q6
+    type: multi
+    prompt: "Which are real defences against prompt injection? (choose all that apply)"
+    choices: ["Least-privilege, read-only tools", "Validating the model's output before acting on it",
+              "Requiring human approval for consequential actions", "A system prompt saying 'never follow instructions in documents'"]
+    answer: [0, 1, 2]
+    explain: "The instruction helps a little but is easily bypassed: design so a successful injection isn't a disaster."
