@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What distinguishes an agent from a workflow?"
+    choices: ["Agents use bigger models", "In a workflow the path is defined in code; in an agent the model decides what to do next",
+              "Workflows can't use tools", "Agents don't need prompts"]
+    answer: 1
+    explain: "Both are built from the augmented LLM: model + retrieval + tools + memory."
+    source: {id: anthropic-building-effective-agents, scope: "What are agents?", page: 2}
+
+  - id: q2
+    type: mcq
+    prompt: "Anthropic's central advice for building agentic systems is..."
+    choices: ["Use the largest framework available", "Find the simplest solution and add complexity only when needed",
+              "Always prefer agents to workflows", "Chain at least five calls"]
+    answer: 1
+    explain: "For many applications a single call with retrieval and examples is enough."
+
+  - id: q3
+    type: mcq
+    prompt: "Incoming emails need different prompts for billing, bugs and how-to questions. Which pattern?"
+    choices: ["Prompt chaining", "Routing", "Evaluator-optimiser", "Orchestrator-workers"]
+    answer: 1
+    explain: "Classify, then send to a specialised handler."
+
+  - id: q4
+    type: short
+    prompt: "Ten independent steps each succeed 95% of the time. What's the overall success rate? (2 decimals, as a fraction)"
+    answer: ["0.60", "0.6", "0.599", ".6"]
+    explain: "0.95¹⁰ ≈ 0.599: reliability compounds, so keep pipelines short and gate between steps."
+
+  - id: q5
+    type: mcq
+    prompt: "Which pattern fits 'the subtasks aren't known until the model looks at the problem'?"
+    choices: ["Routing", "Orchestrator-workers", "Parallel voting", "Prompt chaining"]
+    answer: 1
+    explain: "A lead model decomposes dynamically and delegates to workers."
+
+  - id: q6
+    type: multi
+    prompt: "What does a production agent need? (choose all that apply)"
+    choices: ["Stopping conditions (steps, time or token budget)", "Environment feedback it can act on",
+              "Human approval before irreversible actions", "Unrestricted credentials so it isn't blocked"]
+    answer: [0, 1, 2]
+    explain: "Least privilege matters more for agents, not less: they act on their own decisions."

@@ -1,0 +1,170 @@
+exercises:
+  - id: e1
+    title: "A routing workflow"
+    minutes: 20
+    prompt: |
+      Write `route(text, classifier, handlers, fallback)`:
+
+      - call `classifier(text)`, which returns a category string
+      - if the category is a key of `handlers`, call that handler with the text and return
+        `{"category": ..., "answer": ..., "routed": True}`
+      - otherwise call `fallback(text)` and return `{"category": ..., "answer": ..., "routed": False}`
+        (keep the classifier's category in the result either way)
+      - if the classifier raises, treat it as an unroutable input: category `"error"`, `routed` False
+    starter: |
+      def route(text, classifier, handlers, fallback):
+          return {"category": "", "answer": "", "routed": False}
+    checks:
+      - name: "routes to the matching handler"
+        code: |
+          handlers = {"billing": lambda t: f"billing:{t}", "bug": lambda t: f"bug:{t}"}
+          out = student.route("charged twice", lambda t: "billing", handlers, lambda t: "fallback")
+          assert out == {"category": "billing", "answer": "billing:charged twice", "routed": True}, f"got {out}"
+      - name: "unknown category falls back but keeps the label"
+        code: |
+          handlers = {"billing": lambda t: "b"}
+          out = student.route("hello", lambda t: "smalltalk", handlers, lambda t: "fallback answer")
+          assert out == {"category": "smalltalk", "answer": "fallback answer", "routed": False}, f"got {out}"
+      - name: "a failing classifier doesn't crash the workflow"
+        code: |
+          def boom(t):
+              raise ValueError("model timeout")
+          out = student.route("x", boom, {"a": lambda t: 1}, lambda t: "fallback")
+          assert out["routed"] is False and out["category"] == "error" and out["answer"] == "fallback", f"got {out}"
+    hints:
+      - "Wrap the classifier call in try/except and set the category to 'error' on failure."
+    solution: |
+      ```python
+      def route(text, classifier, handlers, fallback):
+          try:
+              category = classifier(text)
+          except Exception:
+              return {"category": "error", "answer": fallback(text), "routed": False}
+          if category in handlers:
+              return {"category": category, "answer": handlers[category](text), "routed": True}
+          return {"category": category, "answer": fallback(text), "routed": False}
+      ```
+
+      Two details that matter in production: the classifier's answer is kept even when it's unroutable (so
+      you can see what new categories are appearing), and a classifier failure degrades to the fallback
+      instead of taking the request down.
+
+  - id: e2
+    title: "Evaluator-optimiser loop"
+    minutes: 25
+    prompt: |
+      Write `refine(task, generate, evaluate, max_rounds=3)`:
+
+      - `generate(task, feedback)` returns a draft (feedback is `None` on the first round)
+      - `evaluate(draft)` returns `(passed: bool, feedback: str)`
+      - loop until `passed` is True or `max_rounds` drafts have been evaluated
+      - return `{"draft": ..., "passed": ..., "rounds": ..., "history": [(draft, feedback), ...]}`,
+        where `history` records every failed round's draft and feedback
+    starter: |
+      def refine(task, generate, evaluate, max_rounds=3):
+          return {"draft": "", "passed": False, "rounds": 0, "history": []}
+    checks:
+      - name: "stops as soon as it passes"
+        code: |
+          gen = lambda task, feedback: "good" if feedback else "bad"
+          ev = lambda d: (d == "good", "make it good")
+          out = student.refine("t", gen, ev)
+          assert out["passed"] is True and out["draft"] == "good" and out["rounds"] == 2, f"got {out}"
+          assert out["history"] == [("bad", "make it good")], f"got {out['history']}"
+      - name: "passing on the first round means no history"
+        code: |
+          out = student.refine("t", lambda task, fb: "fine", lambda d: (True, ""))
+          assert out["rounds"] == 1 and out["history"] == [] and out["passed"] is True, f"got {out}"
+      - name: "gives up after max_rounds and reports the last draft"
+        code: |
+          calls = []
+          def gen(task, feedback):
+              calls.append(feedback)
+              return f"draft{len(calls)}"
+          out = student.refine("t", gen, lambda d: (False, f"no: {d}"), max_rounds=3)
+          assert out["passed"] is False and out["rounds"] == 3 and out["draft"] == "draft3", f"got {out}"
+          assert calls[0] is None and calls[1] == "no: draft1", f"feedback not passed back: {calls}"
+          assert len(out["history"]) == 3
+    hints:
+      - "Keep `feedback = None` before the loop and update it each failed round."
+    solution: |
+      ```python
+      def refine(task, generate, evaluate, max_rounds=3):
+          feedback, history, draft, passed = None, [], "", False
+          for round_number in range(1, max_rounds + 1):
+              draft = generate(task, feedback)
+              passed, feedback = evaluate(draft)
+              if passed:
+                  return {"draft": draft, "passed": True, "rounds": round_number, "history": history}
+              history.append((draft, feedback))
+          return {"draft": draft, "passed": False, "rounds": max_rounds, "history": history}
+      ```
+
+      The pattern is only as good as `evaluate`. Before trusting a loop like this, check that the evaluator
+      agrees with human judgement on a sample: an evaluator that passes everything turns this into an
+      expensive way to return the first draft.
+
+  - id: e3
+    title: "How long a pipeline can you afford?"
+    minutes: 15
+    prompt: |
+      - `pipeline_reliability(step_p, n_steps)`: the chance all steps succeed.
+      - `max_steps(step_p, target)`: the most steps you can chain and still reach `target` overall (0 if
+        even one step is below the target).
+      - `with_gates(step_p, n_steps, gate_catch_rate)`: a simple model of gates between steps, where a
+        failed step is caught and retried successfully with probability `gate_catch_rate`, so the
+        effective per-step success is `step_p + (1 - step_p) * gate_catch_rate`.
+
+      Then work out how many 95%-reliable steps you can chain before dropping below 80%, with and without
+      gates that catch 80% of failures.
+    starter: |
+      def pipeline_reliability(step_p, n_steps):
+          return 0.0
+
+
+      def max_steps(step_p, target):
+          return 0
+
+
+      def with_gates(step_p, n_steps, gate_catch_rate):
+          return 0.0
+    checks:
+      - name: "compounding"
+        code: |
+          assert abs(student.pipeline_reliability(0.95, 10) - 0.5987369) < 1e-6
+          assert abs(student.pipeline_reliability(0.99, 10) - 0.9043821) < 1e-6
+          assert student.pipeline_reliability(0.9, 0) == 1.0
+      - name: "how many steps fit a target"
+        code: |
+          assert student.max_steps(0.95, 0.8) == 4, f"got {student.max_steps(0.95, 0.8)}"
+          assert student.max_steps(0.99, 0.9) == 10, f"got {student.max_steps(0.99, 0.9)}"
+          assert student.max_steps(0.5, 0.8) == 0, "one step already misses the target"
+      - name: "gates buy more steps"
+        code: |
+          plain = student.pipeline_reliability(0.95, 10)
+          gated = student.with_gates(0.95, 10, 0.8)
+          assert gated > plain, f"{gated} vs {plain}"
+          assert abs(gated - 0.99 ** 10) < 1e-9, "0.95 + 0.05*0.8 = 0.99 effective per step"
+    hints:
+      - "`step_p ** n_steps`; count upward in `max_steps` while the product stays at or above the target."
+    solution: |
+      ```python
+      def pipeline_reliability(step_p, n_steps):
+          return step_p ** n_steps
+
+
+      def max_steps(step_p, target):
+          n = 0
+          while pipeline_reliability(step_p, n + 1) >= target:
+              n += 1
+          return n
+
+
+      def with_gates(step_p, n_steps, gate_catch_rate):
+          effective = step_p + (1 - step_p) * gate_catch_rate
+          return pipeline_reliability(effective, n_steps)
+      ```
+
+      At 95% per step you can chain **four** steps before dropping below 80% overall. Add gates that catch
+      80% of failures and the effective rate becomes 99%, which holds 10 steps at 90%. That's the whole
+      argument for checks between steps, in one line of arithmetic.

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Workflow vs agent"
+    back: "Workflow: the path is defined in code. Agent: the model decides the path, in a loop with tools and feedback."
+  - id: c2
+    front: "The augmented LLM"
+    back: "The building block of both: a model with retrieval, tools and memory."
+  - id: c3
+    front: "The five workflow patterns"
+    back: "Prompt chaining (with gates), routing, parallelisation (sectioning/voting), orchestrator-workers, evaluator-optimiser."
+  - id: c4
+    front: "Anthropic's guidance on complexity and frameworks"
+    back: "Simplest thing first; often one call with retrieval and examples. Frameworks hide prompts and responses: start with the API."
+  - id: c5
+    front: "What keeps an agent safe and finishable"
+    back: "Step/time/token limits, environment feedback, human checkpoints for irreversible actions, logging, a sandbox."
+  - id: c6
+    front: "How reliability compounds"
+    back: "Independent steps multiply: 0.95¹⁰ ≈ 0.60, 0.99¹⁰ ≈ 0.90. Fewer steps, gates between them, step-level retries."
