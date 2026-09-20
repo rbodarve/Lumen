@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What's the main danger of extracting fields with string splitting?"
+    choices: ["It's slow", "It fails silently: you get a wrong value instead of an error",
+              "It needs an API key", "It can't handle JSON"]
+    answer: 1
+    explain: "Schema validation turns a silent wrong value into a loud, located error."
+
+  - id: q2
+    type: mcq
+    prompt: "Which Pydantic feature makes an invalid category a parse error?"
+    choices: ["Optional[str]", "Literal[...] or an Enum", "Field(default=None)", "model_json_schema()"]
+    answer: 1
+    explain: "A closed set of allowed values is enforced at validation time."
+
+  - id: q3
+    type: mcq
+    prompt: "What is `model_validator(mode=\"after\")` for?"
+    choices: ["Normalising raw input before parsing", "Rules that involve several fields at once",
+              "Generating JSON schema", "Retrying the model"]
+    answer: 1
+    explain: "It sees the fully built object, e.g. 'billing tickets need an order_number'."
+
+  - id: q4
+    type: short
+    prompt: "Which method turns a Pydantic model into JSON Schema for a provider's structured-output or tool parameter?"
+    answer: ["model_json_schema", "model_json_schema()", ".model_json_schema()"]
+    explain: "One class then defines the prompt constraint, the API schema and your application type."
+
+  - id: q5
+    type: mcq
+    prompt: "In the Instructor-style retry loop, what gets sent back to the model after a failure?"
+    choices: ["The same prompt again", "The invalid output plus the validation errors, with a request to correct it",
+              "A lower temperature", "Nothing; it raises immediately"]
+    answer: 1
+    explain: "Validation errors are a precise critique that models fix well."
+    source: {id: instructor-learning-path, scope: "Validation and retries"}
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Field names and descriptions influence the model's output", "A schema-valid object can still be factually wrong",
+              "Retries should be capped and logged", "Deeply nested schemas are easier for models than flat ones"]
+    answer: [0, 1, 2]
+    explain: "Keep schemas small and flat; validation proves shape, not truth."

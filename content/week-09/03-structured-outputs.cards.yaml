@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Three levels of output reliability"
+    back: "Ask for JSON → provider-constrained JSON/schema decoding → validate against your own schema and retry."
+  - id: c2
+    front: "Pydantic tools for LLM output"
+    back: "Literal/Enum for closed sets, Field(ge/le/pattern), Optional with default, field_validator (before), model_validator (after)."
+  - id: c3
+    front: "model_json_schema()"
+    back: "Produces JSON Schema for structured-output and tool-calling parameters; one class is the single source of truth."
+  - id: c4
+    front: "The Instructor pattern"
+    back: "Validate the response; on ValidationError, resend the invalid output plus the errors and ask for corrected JSON; cap attempts."
+  - id: c5
+    front: "Why do field names matter?"
+    back: "They're part of the prompt: `order_number` guides the model far better than `num`."
+  - id: c6
+    front: "Valid vs correct"
+    back: "A schema proves shape, not truth. Content correctness needs evaluation."

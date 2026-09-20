@@ -1,0 +1,241 @@
+exercises:
+  - id: e1
+    title: "A validated extraction schema"
+    minutes: 20
+    prompt: |
+      Define a Pydantic model `Ticket` with:
+
+      - `category`: one of `"billing"`, `"bug"`, `"howto"`, `"other"` (a `Literal`), accepting sloppy input
+        like `"BUG "` via a `field_validator(mode="before")` that lowercases and strips
+      - `confidence`: float between 0 and 1 inclusive
+      - `order_number`: optional string matching `^ORD-\d{6}$`, default `None`
+      - a `model_validator(mode="after")` requiring an `order_number` when the category is `"billing"`
+
+      Also write `parse_ticket(raw_json)` returning a `Ticket`, letting `ValidationError` propagate.
+    starter: |
+      from typing import Literal, Optional
+      from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
+
+
+      class Ticket(BaseModel):
+          category: str
+          confidence: float
+          order_number: Optional[str] = None
+
+
+      def parse_ticket(raw_json):
+          return Ticket.model_validate_json(raw_json)
+    checks:
+      - name: "accepts valid input, including sloppy category case"
+        code: |
+          t = student.parse_ticket('{"category": "BUG ", "confidence": 0.9}')
+          assert t.category == "bug" and t.confidence == 0.9 and t.order_number is None, f"got {t}"
+          t2 = student.parse_ticket('{"category": "billing", "confidence": 0.5, "order_number": "ORD-123456"}')
+          assert t2.order_number == "ORD-123456"
+      - name: "rejects an unknown category and an out-of-range confidence"
+        code: |
+          from pydantic import ValidationError
+          for bad in ['{"category": "spam", "confidence": 0.9}', '{"category": "bug", "confidence": 2.0}',
+                      '{"category": "bug", "confidence": -0.1}']:
+              try:
+                  student.parse_ticket(bad)
+              except ValidationError:
+                  continue
+              raise AssertionError(f"accepted {bad}")
+      - name: "enforces the order-number format and the billing rule"
+        code: |
+          from pydantic import ValidationError
+          try:
+              student.parse_ticket('{"category": "bug", "confidence": 0.5, "order_number": "12345"}')
+              raise AssertionError("accepted a malformed order number")
+          except ValidationError:
+              pass
+          try:
+              student.parse_ticket('{"category": "billing", "confidence": 0.5}')
+              raise AssertionError("accepted a billing ticket without an order number")
+          except ValidationError as e:
+              assert "order_number" in str(e), f"unhelpful error: {e}"
+    hints:
+      - "`category: Literal[\"billing\", \"bug\", \"howto\", \"other\"]`"
+      - "`confidence: float = Field(ge=0.0, le=1.0)`; `order_number: Optional[str] = Field(default=None, pattern=r\"^ORD-\\d{6}$\")`"
+    solution: |
+      ```python
+      from typing import Literal, Optional
+      from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
+
+
+      class Ticket(BaseModel):
+          category: Literal["billing", "bug", "howto", "other"]
+          confidence: float = Field(ge=0.0, le=1.0)
+          order_number: Optional[str] = Field(default=None, pattern=r"^ORD-\d{6}$")
+
+          @field_validator("category", mode="before")
+          @classmethod
+          def normalise(cls, v):
+              return v.lower().strip() if isinstance(v, str) else v
+
+          @model_validator(mode="after")
+          def billing_needs_order(self):
+              if self.category == "billing" and self.order_number is None:
+                  raise ValueError("billing tickets need an order_number")
+              return self
+
+
+      def parse_ticket(raw_json):
+          return Ticket.model_validate_json(raw_json)
+      ```
+
+  - id: e2
+    title: "The validation-retry loop"
+    minutes: 20
+    prompt: |
+      Write `extract(call_model, prompt, model_cls, max_attempts=3)`:
+
+      - call `call_model(prompt_text)`, which returns a string
+      - try `model_cls.model_validate_json(...)`; return the object on success
+      - on `ValidationError`, append the invalid output and the error text to the prompt and try again
+      - after `max_attempts` failures, raise `ValueError`
+
+      Also return-count the attempts: make `extract` set an attribute `extract.last_attempts` to the number
+      of calls made. The checks use stub models, so nothing here needs a network.
+    starter: |
+      from pydantic import ValidationError
+
+
+      def extract(call_model, prompt, model_cls, max_attempts=3):
+          return None
+    checks:
+      - name: "returns the parsed object on the first try"
+        code: |
+          from pydantic import BaseModel
+          class M(BaseModel):
+              n: int
+          got = student.extract(lambda p: '{"n": 3}', "go", M)
+          assert isinstance(got, M) and got.n == 3
+          assert student.extract.last_attempts == 1, f"attempts {student.extract.last_attempts}"
+      - name: "retries with the error, and the second answer is accepted"
+        code: |
+          from pydantic import BaseModel, Field
+          class M(BaseModel):
+              n: int = Field(ge=0)
+          seen = []
+          def stub(prompt):
+              seen.append(prompt)
+              return '{"n": -5}' if len(seen) == 1 else '{"n": 5}'
+          got = student.extract(stub, "go", M)
+          assert got.n == 5 and student.extract.last_attempts == 2, f"attempts {student.extract.last_attempts}"
+          assert len(seen) == 2 and len(seen[1]) > len(seen[0]), "the retry prompt should include the failure"
+          assert "-5" in seen[1] and ("greater" in seen[1] or "ge" in seen[1] or "n" in seen[1]), "feed back the invalid output and the errors"
+      - name: "gives up after max_attempts"
+        code: |
+          from pydantic import BaseModel
+          class M(BaseModel):
+              n: int
+          calls = []
+          def always_bad(prompt):
+              calls.append(prompt)
+              return "not json at all"
+          try:
+              student.extract(always_bad, "go", M, max_attempts=2)
+              raise AssertionError("should have raised")
+          except ValueError:
+              pass
+          assert len(calls) == 2, f"made {len(calls)} calls"
+    hints:
+      - "Keep a `messages` string; on failure, `messages += f\"\\n\\nYour previous answer was invalid:\\n{raw}\\n\\nErrors:\\n{e}\"`."
+      - "`extract.last_attempts = attempt + 1` before returning or raising."
+    solution: |
+      ```python
+      from pydantic import ValidationError
+
+
+      def extract(call_model, prompt, model_cls, max_attempts=3):
+          messages = prompt
+          for attempt in range(max_attempts):
+              raw = call_model(messages)
+              extract.last_attempts = attempt + 1
+              try:
+                  return model_cls.model_validate_json(raw)
+              except ValidationError as e:
+                  messages = (f"{messages}\n\nYour previous answer was invalid:\n{raw}\n\n"
+                              f"Errors:\n{e}\n\nReturn corrected JSON only.")
+          raise ValueError(f"no valid output after {max_attempts} attempts")
+      ```
+
+      Track `last_attempts` in production too: a rising retry rate is an early warning that a prompt, a
+      schema or a model version has drifted.
+
+  - id: e3
+    title: "Schema as the contract"
+    minutes: 15
+    prompt: |
+      - `schema_summary(model_cls)`: from `model_cls.model_json_schema()`, return a dict with
+        `"required"` (the list of required field names) and `"fields"` (a dict of field name → its
+        `"type"`, or `"enum"` when the field has one).
+      - `describe_for_prompt(model_cls)`: a compact string listing one line per field,
+        `"- name (type): required|optional"`, suitable for pasting into a prompt.
+
+      Then think about which parts of your schema the model can see, and which only you enforce.
+    starter: |
+      def schema_summary(model_cls):
+          return {"required": [], "fields": {}}
+
+
+      def describe_for_prompt(model_cls):
+          return ""
+    checks:
+      - name: "summary of a simple model"
+        code: |
+          from typing import Literal, Optional
+          from pydantic import BaseModel, Field
+          class M(BaseModel):
+              kind: Literal["a", "b"]
+              score: float = Field(ge=0)
+              note: Optional[str] = None
+          s = student.schema_summary(M)
+          assert set(s["required"]) == {"kind", "score"}, f"required {s['required']}"
+          assert s["fields"]["kind"] == ["a", "b"] or s["fields"]["kind"] == "enum", f"kind: {s['fields']['kind']}"
+          assert s["fields"]["score"] == "number", f"score: {s['fields']['score']}"
+      - name: "prompt description lists every field with required/optional"
+        code: |
+          from typing import Optional
+          from pydantic import BaseModel
+          class M(BaseModel):
+              a: int
+              b: Optional[str] = None
+          text = student.describe_for_prompt(M)
+          lines = [l for l in text.strip().splitlines() if l.strip()]
+          assert len(lines) == 2, f"got {lines}"
+          assert "a" in lines[0] and "required" in lines[0], lines[0]
+          assert "b" in lines[1] and "optional" in lines[1], lines[1]
+    hints:
+      - "`schema[\"properties\"]` holds the fields; a Literal field has an `enum` key."
+      - "For optional fields Pydantic emits `anyOf`, so fall back to the name when there's no plain `type`."
+    solution: |
+      ```python
+      def schema_summary(model_cls):
+          schema = model_cls.model_json_schema()
+          fields = {}
+          for name, spec in schema.get("properties", {}).items():
+              if "enum" in spec:
+                  fields[name] = spec["enum"]
+              elif "type" in spec:
+                  fields[name] = spec["type"]
+              else:                                   # Optional[...] becomes anyOf
+                  types = [s.get("type") for s in spec.get("anyOf", []) if s.get("type") != "null"]
+                  fields[name] = types[0] if types else "any"
+          return {"required": schema.get("required", []), "fields": fields}
+
+
+      def describe_for_prompt(model_cls):
+          s = schema_summary(model_cls)
+          lines = []
+          for name, kind in s["fields"].items():
+              need = "required" if name in s["required"] else "optional"
+              lines.append(f"- {name} ({kind}): {need}")
+          return "\n".join(lines)
+      ```
+
+      The model sees names, types and enums. Cross-field rules (like "billing needs an order number") don't
+      appear in JSON Schema at all: state them in the instructions *and* enforce them in a validator, so the
+      retry loop can correct the model when it forgets.
