@@ -1,0 +1,239 @@
+exercises:
+  - id: e1
+    title: "Implement LoRALinear"
+    minutes: 20
+    prompt: |
+      Write `LoRALinear(nn.Module)` wrapping an `nn.Linear`: `__init__(self, base, r=8, alpha=16)` freezes the
+      base parameters, creates `self.A` (r × in_features, small random) and `self.B` (out_features × r, zeros),
+      and `forward(x)` returns the base output plus the scaled low-rank path.
+    starter: |
+      import torch
+      from torch import nn
+
+
+      class LoRALinear(nn.Module):
+          def __init__(self, base, r=8, alpha=16):
+              super().__init__()
+              self.base = base
+              self.r, self.alpha = r, alpha
+
+          def forward(self, x):
+              return self.base(x)
+    checks:
+      - name: "starts as an exact copy of the base model"
+        code: |
+          import torch
+          from torch import nn
+          torch.manual_seed(0)
+          base = nn.Linear(16, 8)
+          m = student.LoRALinear(base, r=4, alpha=8)
+          x = torch.randn(3, 16)
+          assert torch.allclose(m(x), base(x), atol=1e-7), "output differs at initialisation: is B zeros?"
+      - name: "base is frozen; only A and B train"
+        code: |
+          import torch
+          from torch import nn
+          m = student.LoRALinear(nn.Linear(16, 8), r=4)
+          trainable = sum(p.numel() for p in m.parameters() if p.requires_grad)
+          frozen = sum(p.numel() for p in m.parameters() if not p.requires_grad)
+          assert trainable == 4 * 16 + 8 * 4, f"trainable {trainable}"
+          assert frozen == 16 * 8 + 8, f"frozen {frozen} (the base weight and bias must be frozen)"
+      - name: "the adapter changes the output once B is non-zero, scaled by alpha/r"
+        code: |
+          import torch
+          from torch import nn
+          torch.manual_seed(0)
+          base = nn.Linear(4, 4)
+          m = student.LoRALinear(base, r=2, alpha=4)
+          x = torch.randn(1, 4)
+          with torch.no_grad():
+              m.A.fill_(0.1); m.B.fill_(0.5)
+          expected = base(x) + (4 / 2) * (x @ m.A.T @ m.B.T)
+          assert torch.allclose(m(x), expected, atol=1e-6), "forward doesn't match base(x) + (alpha/r) B A x"
+    hints:
+      - "`for p in self.base.parameters(): p.requires_grad = False`"
+      - "`self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)`, `self.B = nn.Parameter(torch.zeros(base.out_features, r))`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+
+
+      class LoRALinear(nn.Module):
+          def __init__(self, base, r=8, alpha=16):
+              super().__init__()
+              self.base = base
+              for p in self.base.parameters():
+                  p.requires_grad = False
+              self.r, self.alpha = r, alpha
+              self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)
+              self.B = nn.Parameter(torch.zeros(base.out_features, r))
+
+          def forward(self, x):
+              return self.base(x) + (self.alpha / self.r) * (x @ self.A.T @ self.B.T)
+      ```
+
+  - id: e2
+    title: "Merge the adapter"
+    minutes: 15
+    prompt: |
+      Add `merged_weight(self)` to your `LoRALinear`, returning $W + \frac{\alpha}{r}BA$, and write
+      `merge(lora)` returning a plain `nn.Linear` with those weights and the base bias. A merged model must
+      behave identically to the two-path version.
+    starter: |
+      import torch
+      from torch import nn
+
+
+      class LoRALinear(nn.Module):
+          def __init__(self, base, r=8, alpha=16):
+              super().__init__()
+              self.base = base
+              for p in self.base.parameters():
+                  p.requires_grad = False
+              self.r, self.alpha = r, alpha
+              self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)
+              self.B = nn.Parameter(torch.zeros(base.out_features, r))
+
+          def forward(self, x):
+              return self.base(x) + (self.alpha / self.r) * (x @ self.A.T @ self.B.T)
+
+          def merged_weight(self):
+              return self.base.weight
+
+
+      def merge(lora):
+          return lora.base
+    checks:
+      - name: "merged linear matches the adapter path"
+        code: |
+          import torch
+          from torch import nn
+          torch.manual_seed(0)
+          m = student.LoRALinear(nn.Linear(32, 16), r=8, alpha=16)
+          with torch.no_grad():
+              m.B.normal_(0, 0.1)
+          merged = student.merge(m)
+          x = torch.randn(5, 32)
+          assert isinstance(merged, nn.Linear), f"got {type(merged).__name__}"
+          with torch.no_grad():
+              assert torch.allclose(m(x), merged(x), atol=1e-5), "merged model behaves differently"
+      - name: "merged weight has the base shape and no LoRA parameters remain"
+        code: |
+          import torch
+          from torch import nn
+          m = student.LoRALinear(nn.Linear(32, 16), r=8)
+          merged = student.merge(m)
+          assert merged.weight.shape == (16, 32)
+          assert sum(p.numel() for p in merged.parameters()) == 16 * 32 + 16
+      - name: "merging a zero adapter is a no-op"
+        code: |
+          import torch
+          from torch import nn
+          torch.manual_seed(1)
+          base = nn.Linear(8, 8)
+          m = student.LoRALinear(base, r=2)
+          with torch.no_grad():
+              assert torch.allclose(m.merged_weight(), base.weight, atol=1e-7)
+    hints:
+      - "`self.base.weight + (self.alpha / self.r) * (self.B @ self.A)`"
+      - "Build `nn.Linear(in, out)` and copy the weights inside `torch.no_grad()`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+
+
+      class LoRALinear(nn.Module):
+          def __init__(self, base, r=8, alpha=16):
+              super().__init__()
+              self.base = base
+              for p in self.base.parameters():
+                  p.requires_grad = False
+              self.r, self.alpha = r, alpha
+              self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)
+              self.B = nn.Parameter(torch.zeros(base.out_features, r))
+
+          def forward(self, x):
+              return self.base(x) + (self.alpha / self.r) * (x @ self.A.T @ self.B.T)
+
+          def merged_weight(self):
+              return self.base.weight + (self.alpha / self.r) * (self.B @ self.A)
+
+
+      def merge(lora):
+          out = nn.Linear(lora.base.in_features, lora.base.out_features,
+                          bias=lora.base.bias is not None)
+          with torch.no_grad():
+              out.weight.copy_(lora.merged_weight())
+              if lora.base.bias is not None:
+                  out.bias.copy_(lora.base.bias)
+          return out
+      ```
+
+  - id: e3
+    title: "How much does LoRA save?"
+    minutes: 15
+    prompt: |
+      - `lora_params(d_model, kv_dim, n_layers, r, targets=("q", "v"))`: trainable parameters when LoRA is
+        applied to the listed projections. Use $2 d r$ for "q" and "o" (square, d×d) and $(d + \text{kv\_dim})r$
+        for "k" and "v".
+      - `optimizer_memory_gb(n_trainable, bytes_per_param=16)`.
+      - `lora_fraction(n_trainable, n_total)`: the percentage of the model being trained.
+
+      Then compute Llama 3 8B with r = 16 on q and v, and compare with full fine-tuning.
+    starter: |
+      def lora_params(d_model, kv_dim, n_layers, r, targets=("q", "v")):
+          return 0
+
+
+      def optimizer_memory_gb(n_trainable, bytes_per_param=16):
+          return 0.0
+
+
+      def lora_fraction(n_trainable, n_total):
+          return 0.0
+    checks:
+      - name: "Llama 3 8B, r = 16, q and v"
+        code: |
+          n = student.lora_params(4096, 1024, 32, 16)
+          assert n == 6_815_744, f"got {n:,}"
+          assert abs(student.lora_fraction(n, 8.03e9) - 0.0849) < 0.001, f"got {student.lora_fraction(n, 8.03e9)}"
+          assert abs(student.optimizer_memory_gb(n) - 0.109) < 0.002, f"got {student.optimizer_memory_gb(n)}"
+      - name: "rank and target selection scale it"
+        code: |
+          a = student.lora_params(4096, 1024, 32, 8)
+          b = student.lora_params(4096, 1024, 32, 16)
+          assert b == 2 * a, "doubling the rank should double the parameters"
+          all_four = student.lora_params(4096, 1024, 32, 16, targets=("q", "k", "v", "o"))
+          assert all_four == 2 * 4096 * 16 * 2 * 32 + (4096 + 1024) * 16 * 2 * 32, f"got {all_four:,}"
+      - name: "compared with full fine-tuning"
+        code: |
+          full = 8.03e9 * 16 / 1e9
+          lora = student.optimizer_memory_gb(student.lora_params(4096, 1024, 32, 16))
+          assert full / lora > 1000, f"LoRA should save >1000x on optimiser memory, got {full / lora:.0f}x"
+    hints:
+      - "Per layer: sum 2*d*r for each square target and (d + kv_dim)*r for each k/v target; multiply by n_layers."
+    solution: |
+      ```python
+      def lora_params(d_model, kv_dim, n_layers, r, targets=("q", "v")):
+          per_layer = 0
+          for t in targets:
+              if t in ("q", "o"):
+                  per_layer += 2 * d_model * r
+              else:                                  # k, v project to kv_dim
+                  per_layer += (d_model + kv_dim) * r
+          return per_layer * n_layers
+
+
+      def optimizer_memory_gb(n_trainable, bytes_per_param=16):
+          return n_trainable * bytes_per_param / 1e9
+
+
+      def lora_fraction(n_trainable, n_total):
+          return 100 * n_trainable / n_total
+      ```
+
+      6.8M trainable parameters (0.085% of the model) and about 0.11 GB of optimiser state, against ~128 GB
+      for full fine-tuning: a saving of more than 1,000×. The frozen base weights (16 GB in bf16, or ~5 GB at
+      4-bit with QLoRA) are what actually decide whether it fits on your GPU.

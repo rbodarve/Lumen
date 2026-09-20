@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In LoRA, what is trained?"
+    choices: ["The whole weight matrix W", "Two small matrices A and B whose product is added to the frozen W",
+              "Only the embeddings", "The tokenizer"]
+    answer: 1
+    explain: "W' = W + (α/r)BA, with W frozen."
+
+  - id: q2
+    type: mcq
+    prompt: "Why is B initialised to zeros?"
+    choices: ["To save memory", "So the adapted model starts exactly equal to the pretrained model",
+              "Because A must be zero too", "To make the rank higher"]
+    answer: 1
+    explain: "BA = 0 at the start, so training begins from the known-good weights. A is random so gradients aren't zero."
+    source: {id: umar-lora, scope: "LoRA initialisation"}
+
+  - id: q3
+    type: short
+    prompt: "A 4096×4096 weight with LoRA rank 16 has how many trainable parameters? (just the number)"
+    answer: ["131072", "131,072", "2*4096*16"]
+    explain: "2 × 4096 × 16 = 131,072, about 0.8% of 16.8M."
+
+  - id: q4
+    type: mcq
+    prompt: "What does QLoRA add to LoRA?"
+    choices: ["More adapters", "The frozen base model is quantised to 4-bit, cutting memory further",
+              "Quantised adapters", "A different loss function"]
+    answer: 1
+    explain: "Base at 4-bit, adapters in higher precision: single-GPU fine-tuning at some quality and speed cost."
+
+  - id: q5
+    type: mcq
+    prompt: "What's the advantage of NOT merging adapters at serving time?"
+    choices: ["Lower latency", "One base model in memory can serve many task-specific adapters",
+              "Better quality", "Smaller adapters"]
+    answer: 1
+    explain: "Merging is faster per request; keeping them separate lets one base serve many variants."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["LoRA learning rates are typically ~10× higher than full fine-tuning", "α/r keeps the update's scale roughly independent of rank",
+              "LoRA removes the need to hold the base weights in memory", "Adapting all linear layers usually works better than q and v alone"]
+    answer: [0, 1, 3]
+    explain: "The frozen base weights still have to be in memory; what disappears is gradients and optimiser state for them."

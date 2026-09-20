@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The LoRA update"
+    back: "$W' = W + \\frac{\\alpha}{r}BA$ with W frozen, B (d_out × r), A (r × d_in), r ≪ d."
+  - id: c2
+    front: "LoRA initialisation"
+    back: "A random (small), B zeros, so the adapter starts as a no-op and training begins at the pretrained model."
+  - id: c3
+    front: "LoRA parameter count for one matrix"
+    back: "2 × d × r instead of d² (4096 with r=16: 131k instead of 16.8M)."
+  - id: c4
+    front: "Typical LoRA settings"
+    back: "r 8-64 (16 default), α ≈ 2r, all linear layers if possible, learning rate ~1e-4 to 2e-4."
+  - id: c5
+    front: "QLoRA"
+    back: "Frozen base quantised to 4-bit + bf16 adapters: single-GPU fine-tuning, at some quality/speed cost."
+  - id: c6
+    front: "Merge vs keep adapters separate"
+    back: "Merged: no extra inference cost, one model per task. Separate: one base serves many adapters."
