@@ -101,7 +101,7 @@ print(years)                # 11
 
 Every `while` loop needs something inside it that eventually makes the condition false. Forget
 `years += 1`-style updates and the loop runs forever. If that happens, press **Ctrl+C** to stop it.
-(Lumen's checks stop your code after 10 seconds for the same reason.)
+(Lumen's checks stop your code after 20 seconds for the same reason.)
 
 ## break and continue
 
