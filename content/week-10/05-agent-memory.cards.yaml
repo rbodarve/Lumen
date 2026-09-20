@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The four places agent memory lives"
+    back: "Conversation history, working notes (scratchpad), long-term store, and the environment itself."
+  - id: c2
+    front: "When is the environment the right 'memory'?"
+    back: "Whenever the truth is already recorded somewhere (tickets, files, database): give the agent a tool, not a memory."
+  - id: c3
+    front: "Structured note-taking"
+    back: "The agent writes goals, decisions, done, open and failures outside the context window, and reads them back after a reset."
+  - id: c4
+    front: "When should an agent write notes?"
+    back: "At milestones and before risky steps. Writing every turn just recreates the transcript."
+  - id: c5
+    front: "Ranking long-term memories"
+    back: "score = relevance + λ·recency, with a cap on how many enter the prompt; deduplicate on write."
+  - id: c6
+    front: "Memory poisoning"
+    back: "An injection written into memory fires on every later session. Validate writes, never treat memory as instructions, log them."
