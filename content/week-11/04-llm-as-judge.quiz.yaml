@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why report the judge's TPR and TNR separately instead of raw agreement?"
+    choices: ["It's more precise notation", "On imbalanced data a judge that passes everything scores high agreement while catching nothing",
+              "TPR is easier to compute", "Agreement can exceed 1"]
+    answer: 1
+    explain: "Treat the expert's labels as ground truth and measure both directions."
+    source: {id: hamel-llm-judge, scope: "Important note on using agreement as a metric", page: 15}
+
+  - id: q2
+    type: mcq
+    prompt: "What should the domain expert produce for each example?"
+    choices: ["A 1-5 score", "A binary pass/fail plus a written critique", "A rewritten answer", "A list of metrics"]
+    answer: 1
+    explain: "The critique makes implicit criteria explicit and becomes the material for the judge prompt."
+
+  - id: q3
+    type: mcq
+    prompt: "In a judge prompt, where should the verdict go?"
+    choices: ["First, so it's easy to parse", "Last, after a critique, so the reasoning can influence it",
+              "In the system prompt", "It shouldn't be stated"]
+    answer: 1
+    explain: "Same reason as chain-of-thought: only earlier tokens can influence what follows."
+
+  - id: q4
+    type: short
+    prompt: "How do you measure position bias in a pairwise judge?"
+    answer: ["run both orders", "swap the order", "both ways", "run each pair both ways", "swap positions"]
+    explain: "Judge (A,B) and (B,A); the flip rate is the bias."
+
+  - id: q5
+    type: mcq
+    prompt: "Which task should NOT go to an LLM judge?"
+    choices: ["Is the answer faithful to the sources?", "Is the output valid JSON?",
+              "Is the tone appropriate?", "Does the answer address the question?"]
+    answer: 1
+    explain: "An assertion does that for free and never disagrees with itself."
+
+  - id: q6
+    type: multi
+    prompt: "Which are real judge biases to check? (choose all that apply)"
+    choices: ["Preferring longer answers", "Preferring the first option shown",
+              "Preferring output from its own model family", "Preferring JSON over prose"]
+    answer: [0, 1, 2]
+    explain: "Verbosity, position and self-preference; mitigate with swaps, length checks and a different judge model."

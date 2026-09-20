@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Critique shadowing, in one line"
+    back: "Build a judge that imitates one domain expert's binary pass/fail judgements and their written critiques."
+  - id: c2
+    front: "How to measure a judge"
+    back: "Against expert labels: true positive rate (failures caught) and true negative rate (passes kept), reported separately."
+  - id: c3
+    front: "Why not raw agreement?"
+    back: "With imbalanced data, a judge that passes everything scores high agreement and catches nothing."
+  - id: c4
+    front: "Four rules for a judge prompt"
+    back: "Binary verdict; critique before verdict; explicit criteria in the expert's words; one question per judge."
+  - id: c5
+    front: "Judge biases"
+    back: "Position (favouring an order), verbosity (longer = better), self-preference (own model family), leniency drift over time."
+  - id: c6
+    front: "When is a judge the wrong tool?"
+    back: "When an assertion works, when the criterion is undecided, when there's no evidence to judge against, or for high-stakes final calls."

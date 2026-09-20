@@ -1,0 +1,215 @@
+exercises:
+  - id: e1
+    title: "Score the judge"
+    minutes: 20
+    prompt: |
+      Treat the expert's labels as ground truth, where **fail is the positive class** (the thing we want
+      to catch). Write `judge_scores(pairs)` over `(expert, judge)` pairs of `"pass"`/`"fail"`, returning
+      `{"tpr", "tnr", "agreement", "n"}`:
+
+      - `tpr`: of the expert's fails, the share the judge also failed
+      - `tnr`: of the expert's passes, the share the judge also passed
+      - `agreement`: overall share where both agree
+      - any rate with an empty denominator is `0.0`
+
+      Then `judge_verdict(scores, min_tpr=0.8, min_tnr=0.8)` returning `"usable"`,
+      `"rubber_stamp"` (TNR fine, TPR below the bar), `"cries_wolf"` (TPR fine, TNR below) or
+      `"unusable"` (both below).
+    starter: |
+      def judge_scores(pairs):
+          return {"tpr": 0.0, "tnr": 0.0, "agreement": 0.0, "n": 0}
+
+
+      def judge_verdict(scores, min_tpr=0.8, min_tnr=0.8):
+          return "unusable"
+    checks:
+      - name: "a perfect judge"
+        code: |
+          pairs = [("fail", "fail"), ("pass", "pass"), ("fail", "fail"), ("pass", "pass")]
+          s = student.judge_scores(pairs)
+          assert s == {"tpr": 1.0, "tnr": 1.0, "agreement": 1.0, "n": 4}, f"got {s}"
+          assert student.judge_verdict(s) == "usable"
+      - name: "the rubber stamp: high agreement, catches nothing"
+        code: |
+          pairs = [("pass", "pass")] * 9 + [("fail", "pass")]
+          s = student.judge_scores(pairs)
+          assert abs(s["agreement"] - 0.9) < 1e-9, f"got {s}"
+          assert s["tpr"] == 0.0 and s["tnr"] == 1.0, f"got {s}"
+          assert student.judge_verdict(s) == "rubber_stamp", "90% agreement, zero failures caught"
+      - name: "crying wolf and the unusable case"
+        code: |
+          crier = [("fail", "fail")] * 5 + [("pass", "fail")] * 5
+          s = student.judge_scores(crier)
+          assert s["tpr"] == 1.0 and s["tnr"] == 0.0
+          assert student.judge_verdict(s) == "cries_wolf"
+          both = [("fail", "pass"), ("pass", "fail")]
+          assert student.judge_verdict(student.judge_scores(both)) == "unusable"
+      - name: "empty input is safe"
+        code: |
+          s = student.judge_scores([])
+          assert s == {"tpr": 0.0, "tnr": 0.0, "agreement": 0.0, "n": 0}, f"got {s}"
+    hints:
+      - "Count four cells: expert fail/judge fail, expert fail/judge pass, expert pass/judge pass, expert pass/judge fail."
+    solution: |
+      ```python
+      def judge_scores(pairs):
+          expert_fail = [(e, j) for e, j in pairs if e == "fail"]
+          expert_pass = [(e, j) for e, j in pairs if e == "pass"]
+          tpr = sum(1 for _, j in expert_fail if j == "fail") / len(expert_fail) if expert_fail else 0.0
+          tnr = sum(1 for _, j in expert_pass if j == "pass") / len(expert_pass) if expert_pass else 0.0
+          agreement = sum(1 for e, j in pairs if e == j) / len(pairs) if pairs else 0.0
+          return {"tpr": tpr, "tnr": tnr, "agreement": agreement, "n": len(pairs)}
+
+
+      def judge_verdict(scores, min_tpr=0.8, min_tnr=0.8):
+          tpr_ok, tnr_ok = scores["tpr"] >= min_tpr, scores["tnr"] >= min_tnr
+          if tpr_ok and tnr_ok:
+              return "usable"
+          if tnr_ok:
+              return "rubber_stamp"
+          if tpr_ok:
+              return "cries_wolf"
+          return "unusable"
+      ```
+
+      The second check is the one to remember: **90% agreement, and it caught none of the failures.**
+      That's the number a dashboard would have shown you while the judge was useless.
+
+  - id: e2
+    title: "Parse a judge's answer"
+    minutes: 20
+    prompt: |
+      Write `build_judge_prompt(criteria, examples, sources, question, answer)` producing a prompt with:
+      the criteria, then each few-shot example as `CRITIQUE: ...` / `VERDICT: pass|fail`, then the
+      `<sources>`, `<question>` and `<answer>` blocks, ending with the instruction to write a critique and
+      then a single `VERDICT:` line. (The exact layout is yours; the checks only require the pieces to be
+      present and the example verdicts to appear.)
+
+      Then `parse_verdict(text)` returning `("pass"|"fail", critique)` from the model's reply, using the
+      **last** `VERDICT:` line, case-insensitive, with the critique being everything before it, stripped.
+      Raise `ValueError` when no verdict line exists.
+    starter: |
+      import re
+
+
+      def build_judge_prompt(criteria, examples, sources, question, answer):
+          return ""
+
+
+      def parse_verdict(text):
+          return "pass", ""
+    checks:
+      - name: "the prompt carries criteria, examples and context"
+        code: |
+          examples = [{"critique": "invented a date", "verdict": "fail"}, {"critique": "all claims supported", "verdict": "pass"}]
+          p = student.build_judge_prompt("Every claim must be supported.", examples, "[1] Refunds: 30 days.", "How long?", "30 days [1]")
+          assert "Every claim must be supported." in p
+          assert "invented a date" in p and "VERDICT: fail" in p and "VERDICT: pass" in p, "few-shot critiques and verdicts must appear"
+          assert "[1] Refunds: 30 days." in p and "How long?" in p and "30 days [1]" in p
+      - name: "parsing, including the last verdict wins"
+        code: |
+          v, c = student.parse_verdict("The answer quotes source 1 correctly.\nVERDICT: pass")
+          assert v == "pass" and c == "The answer quotes source 1 correctly.", f"got {(v, c)}"
+          v2, _ = student.parse_verdict("Discussing VERDICT: pass as a concept.\nActually unsupported.\nverdict: FAIL")
+          assert v2 == "fail", f"got {v2}"
+      - name: "a missing verdict is an error, not a guess"
+        code: |
+          try:
+              student.parse_verdict("I think it's fine overall.")
+              raise AssertionError("should raise")
+          except ValueError:
+              pass
+    hints:
+      - "`re.findall(r\"(?im)^\\s*verdict:\\s*(pass|fail)\\s*$\", text)` and take the last match."
+    solution: |
+      ```python
+      import re
+
+      VERDICT_LINE = re.compile(r"(?im)^\s*verdict:\s*(pass|fail)\s*$")
+
+
+      def build_judge_prompt(criteria, examples, sources, question, answer):
+          blocks = [f"You are evaluating an answer against these criteria:\n{criteria}"]
+          for ex in examples:
+              blocks.append(f"Example:\nCRITIQUE: {ex['critique']}\nVERDICT: {ex['verdict']}")
+          blocks.append(f"<sources>\n{sources}\n</sources>")
+          blocks.append(f"<question>\n{question}\n</question>")
+          blocks.append(f"<answer>\n{answer}\n</answer>")
+          blocks.append("First write a short critique quoting the specific claim you checked.\n"
+                        "Then write exactly one line: VERDICT: pass or VERDICT: fail")
+          return "\n\n".join(blocks)
+
+
+      def parse_verdict(text):
+          matches = list(VERDICT_LINE.finditer(text))
+          if not matches:
+              raise ValueError("no VERDICT line found in the judge's reply")
+          last = matches[-1]
+          return last.group(1).lower(), text[:last.start()].strip()
+      ```
+
+      Requiring the verdict on its own line, and taking the **last** one, survives a judge that muses
+      about the word "verdict" mid-critique. Raising on a missing verdict sends the case into the retry
+      loop instead of silently recording a pass.
+
+  - id: e3
+    title: "Check for position bias"
+    minutes: 20
+    prompt: |
+      For a pairwise judge, write `position_bias(pairs, judge)` where `judge(a, b)` returns `"a"` or `"b"`
+      (the winner as presented) and `pairs` is a list of `(a, b)` items:
+
+      - ask each pair in both orders
+      - a pair is **consistent** when the same item wins both times
+      - return `{"n", "consistent", "flip_rate", "first_position_wins"}`, where `first_position_wins` is
+        the share of *all* judgements (2 per pair) that chose whichever item was shown first
+    starter: |
+      def position_bias(pairs, judge):
+          return {"n": 0, "consistent": 0, "flip_rate": 0.0, "first_position_wins": 0.0}
+    checks:
+      - name: "a judge that always picks the first option"
+        code: |
+          out = student.position_bias([("x", "y"), ("p", "q")], lambda a, b: "a")
+          assert out["n"] == 2 and out["consistent"] == 0, f"got {out}"
+          assert abs(out["flip_rate"] - 1.0) < 1e-9 and abs(out["first_position_wins"] - 1.0) < 1e-9, f"got {out}"
+      - name: "an unbiased judge preferring the same item both ways"
+        code: |
+          def prefers_x(a, b):
+              return "a" if a == "x" else "b"
+          out = student.position_bias([("x", "y")], prefers_x)
+          assert out["consistent"] == 1 and out["flip_rate"] == 0.0, f"got {out}"
+          assert abs(out["first_position_wins"] - 0.5) < 1e-9, f"got {out}: x wins from first position once and second position once"
+      - name: "mixed behaviour"
+        code: |
+          def judge(a, b):
+              return "a" if a == "good" else ("b" if b == "good" else "a")
+          out = student.position_bias([("good", "bad"), ("m", "n")], judge)
+          assert out["n"] == 2 and out["consistent"] == 1, f"got {out}"
+          assert abs(out["flip_rate"] - 0.5) < 1e-9, f"got {out}"
+    hints:
+      - "Translate each verdict into the *item* that won before comparing the two orders."
+    solution: |
+      ```python
+      def position_bias(pairs, judge):
+          consistent = 0
+          first_wins = 0
+          for a, b in pairs:
+              forward = judge(a, b)            # a is shown first
+              reverse = judge(b, a)            # b is shown first
+              winner_forward = a if forward == "a" else b
+              winner_reverse = b if reverse == "a" else a
+              if winner_forward == winner_reverse:
+                  consistent += 1
+              first_wins += (forward == "a") + (reverse == "a")
+          n = len(pairs)
+          return {
+              "n": n,
+              "consistent": consistent,
+              "flip_rate": (n - consistent) / n if n else 0.0,
+              "first_position_wins": first_wins / (2 * n) if n else 0.0,
+          }
+      ```
+
+      A flip rate near 1 with `first_position_wins` near 1 means the judge is reading the position, not
+      the content — and any leaderboard built on it is measuring presentation order. Averaging both
+      orders is the standard mitigation; fixing the prompt is better.
