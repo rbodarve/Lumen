@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What's the main problem with one-hot word vectors?"
+    choices: ["They're too small", "Every pair of words is equally dissimilar, and the vectors are enormous",
+              "They can't be multiplied", "They need a GPU"]
+    answer: 1
+    explain: "One-hot vectors carry no similarity structure; embeddings are dense and learned."
+
+  - id: q2
+    type: mcq
+    prompt: "An nn.Embedding layer is essentially..."
+    choices: ["A convolution", "A lookup table of learned rows, one per token ID", "A softmax", "A tokenizer"]
+    answer: 1
+    explain: "Multiplying a one-hot vector by a weight matrix selects one row, so it's implemented as a lookup."
+
+  - id: q3
+    type: mcq
+    prompt: "Why reweight a co-occurrence matrix with PPMI instead of using raw counts?"
+    choices: ["To make it sparse", "Because very common words co-occur with everything, so raw counts overstate their relevance",
+              "To make the matrix square", "To normalise sentence length"]
+    answer: 1
+    explain: "PMI compares the joint probability with independence; clipping negatives gives PPMI."
+    source: {id: web-voita-word-embeddings, scope: "Count-based methods and PMI"}
+
+  - id: q4
+    type: short
+    prompt: "In word2vec, what technique replaces the full softmax over the vocabulary with a few binary decisions?"
+    answer: ["negative sampling", "negative-sampling", "sampling negatives"]
+    explain: "Negative sampling: a real (centre, context) pair vs a few random ones."
+
+  - id: q5
+    type: mcq
+    prompt: "What's the difference between static and contextual embeddings?"
+    choices: ["Static ones are bigger", "Static gives one vector per word regardless of sentence; contextual vectors are rewritten by the surrounding words",
+              "Contextual embeddings don't need a tokenizer", "There is none"]
+    answer: 1
+    explain: "'bank' by the river and 'bank' with money differ only in contextual vectors."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Embeddings inherit biases from their training text", "Cosine similarity is the usual way to compare embeddings",
+              "king − man + woman ≈ queen was a famous word2vec result", "Word vectors are hand-designed by linguists"]
+    answer: [0, 1, 2]
+    explain: "They're learned from data, which is also how the biases get in."
+    source: {id: web-alammar-illustrated-word2vec, scope: "Analogies and embedding arithmetic"}

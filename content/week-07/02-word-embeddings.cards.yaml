@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Embedding layer, in one sentence"
+    back: "A learned lookup table: token ID → dense vector (nn.Embedding(vocab, dim))."
+  - id: c2
+    front: "The distributional hypothesis"
+    back: "A word's meaning is characterised by the contexts it appears in ('know a word by the company it keeps')."
+  - id: c3
+    front: "PPMI"
+    back: "$\\max(0, \\log \\frac{P(i,j)}{P(i)P(j)})$: down-weights words that co-occur with everything."
+  - id: c4
+    front: "Count-based embedding recipe"
+    back: "Co-occurrence counts in a window → PPMI → SVD to a few dozen dimensions → compare with cosine similarity."
+  - id: c5
+    front: "word2vec skip-gram with negative sampling"
+    back: "Predict context words from a centre word; replace the huge softmax with a few real-vs-random binary decisions."
+  - id: c6
+    front: "Static vs contextual embeddings"
+    back: "Static: one vector per word (word2vec). Contextual: rewritten by neighbours in each transformer layer."
