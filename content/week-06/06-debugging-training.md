@@ -54,7 +54,7 @@ the first suspect. Full-batch SGD for 200 steps on digits:
 | 0.1 | 0.46 | learning steadily |
 | 1.0 | 0.058 | fast, still stable |
 | 10 | 2.30 | stuck at guessing: the huge first steps "killed" the ReLUs (their inputs are always negative, so their gradient is always 0) |
-| 100 | 41 | diverged: the loss exploded |
+| 100 | tens (varies run to run) | **diverged**: the loss exploded, and the trajectory is chaotic, so the exact number isn't reproducible |
 
 Search on a log scale (0.0001, 0.001, 0.01, ...); the best value is usually a bit below the largest one that's
 still stable. For AdamW, 1e-3 is a sensible first try.

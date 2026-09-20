@@ -91,7 +91,7 @@ for epoch in range(30):
 ```
 
 Before training, the validation loss is 2.32, close to $\log 10 = 2.30$: uniform guessing over 10 digits, as
-lesson 2 predicted for a fresh network. After 30 epochs it reaches about 0.16, with about 95% validation
+lesson 2 predicted for a fresh network. After 30 epochs it reaches about 0.16, with about 94% validation
 accuracy, in under two seconds on the CPU.
 
 ## Early stopping and checkpoints
