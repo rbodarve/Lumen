@@ -76,7 +76,7 @@ loss = F.cross_entropy(model(xb).view(-1, vocab_size), yb.reshape(-1))
 
 This model has 103,958 parameters. Its initial loss is 3.33, close to $\log 22 = 3.09$ (uniform guessing over
 22 characters, the week 6 sanity check). After 400 AdamW steps at learning rate 3e-3, batch size 32, the loss
-is 0.17 and the whole run takes about 4 seconds on the CPU.
+is 0.17 and the whole run takes four to five seconds on the CPU (it varies a little with machine load).
 
 A loss of 0.17 on a repetitive corpus means it has largely memorised the text, which is fine here; the point
 is to see the machinery work. On real corpora you'd watch validation loss, as in week 5.
@@ -120,7 +120,7 @@ greedy and sampling properly.
 | vocabulary | 22 characters | 50k BPE tokens | ~100-200k tokens |
 | context | 16 | 1,024 | 100k-1M+ |
 | training data | 1,692 characters | ~10B tokens | ~10-30T tokens |
-| hardware / time | 1 CPU, 4 seconds | many GPUs, days | tens of thousands of GPUs, months |
+| hardware / time | 1 CPU, ~5 seconds | many GPUs, days | tens of thousands of GPUs, months |
 
 The architecture and the loss are the same. What differs is scale, data quality, and the stages that come
 after pre-training (instruction tuning and preference training, week 12), which turn a text-continuation
