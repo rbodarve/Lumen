@@ -1,0 +1,225 @@
+exercises:
+  - id: e1
+    title: "Chunk a document"
+    minutes: 20
+    prompt: |
+      - `chunk_words(text, size, overlap)`: split on whitespace and return chunks of `size` words that
+        overlap by `overlap` words (so consecutive chunks start `size - overlap` words apart). The last
+        chunk may be shorter; never return empty chunks. Raise `ValueError` if `overlap >= size`.
+      - `chunk_markdown(text, size, overlap)`: split the text at Markdown headings (lines starting with `#`)
+        first, then chunk each section with `chunk_words`, prepending the heading line to each chunk as
+        `"{heading}\n{chunk}"`. Text before the first heading keeps no prefix.
+    starter: |
+      def chunk_words(text, size, overlap):
+          return []
+
+
+      def chunk_markdown(text, size, overlap):
+          return []
+    checks:
+      - name: "fixed-size chunks with overlap"
+        code: |
+          text = " ".join(str(i) for i in range(10))
+          got = student.chunk_words(text, 4, 1)
+          assert got == ["0 1 2 3", "3 4 5 6", "6 7 8 9"], f"got {got}"
+          assert student.chunk_words("a b c", 5, 2) == ["a b c"]
+          assert student.chunk_words("", 4, 1) == []
+      - name: "rejects impossible overlap"
+        code: |
+          for bad in [(4, 4), (3, 5)]:
+              try:
+                  student.chunk_words("a b c d e", *bad)
+              except ValueError:
+                  continue
+              raise AssertionError(f"accepted size={bad[0]}, overlap={bad[1]}")
+      - name: "markdown sections carry their heading"
+        code: |
+          doc = "intro words here\n\n# Refunds\nyou can get a refund within 30 days\n\n## Shipping\nwe ship on weekdays"
+          got = student.chunk_markdown(doc, 5, 1)
+          assert any(c.startswith("# Refunds\n") for c in got), f"got {got}"
+          assert any(c.startswith("## Shipping\n") for c in got), f"got {got}"
+          assert any("intro words here" in c and not c.startswith("#") for c in got), "text before the first heading should survive"
+    hints:
+      - "`words[i:i + size]` for `i` in `range(0, len(words), size - overlap)`, stopping when a chunk would be empty."
+      - "For markdown: iterate lines, start a new section whenever a line starts with '#'."
+    solution: |
+      ```python
+      def chunk_words(text, size, overlap):
+          if overlap >= size:
+              raise ValueError("overlap must be smaller than size")
+          words = text.split()
+          step = size - overlap
+          chunks = []
+          for i in range(0, len(words), step):
+              piece = words[i:i + size]
+              if not piece:
+                  break
+              chunks.append(" ".join(piece))
+              if i + size >= len(words):
+                  break
+          return chunks
+
+
+      def chunk_markdown(text, size, overlap):
+          sections, heading, buffer = [], None, []
+          for line in text.splitlines():
+              if line.startswith("#"):
+                  sections.append((heading, "\n".join(buffer)))
+                  heading, buffer = line.strip(), []
+              else:
+                  buffer.append(line)
+          sections.append((heading, "\n".join(buffer)))
+
+          out = []
+          for heading, body in sections:
+              for chunk in chunk_words(body, size, overlap):
+                  out.append(f"{heading}\n{chunk}" if heading else chunk)
+          return out
+      ```
+
+  - id: e2
+    title: "TF-IDF stand-in embeddings"
+    minutes: 20
+    prompt: |
+      Using scikit-learn (offline), write:
+
+      - `build_index(chunks)`: fit a `TfidfVectorizer` and return `(vectorizer, matrix)` where `matrix` rows
+        are L2-normalised vectors (TfidfVectorizer already normalises by default).
+      - `embed_query(vectorizer, query)`: the query's vector.
+      - `search(vectorizer, matrix, query, k=3)`: return the `k` best `(index, score)` pairs by cosine
+        similarity, best first.
+    starter: |
+      import numpy as np
+      from sklearn.feature_extraction.text import TfidfVectorizer
+
+
+      def build_index(chunks):
+          return None, None
+
+
+      def embed_query(vectorizer, query):
+          return None
+
+
+      def search(vectorizer, matrix, query, k=3):
+          return []
+    checks:
+      - name: "retrieves the relevant chunk"
+        code: |
+          chunks = ["You can request a refund within 30 days of purchase.",
+                    "Our office is open on weekdays from 9am to 5pm.",
+                    "Shipping takes 3 to 5 business days.",
+                    "To reset your password, use the forgot password link."]
+          vec, mat = student.build_index(chunks)
+          hits = student.search(vec, mat, "how do I get a refund", k=2)
+          assert hits[0][0] == 0, f"top hit was {hits[0]}"
+          assert 0 < hits[0][1] <= 1.0, f"score {hits[0][1]}"
+          assert [h[0] for h in student.search(vec, mat, "password reset", k=1)] == [3]
+      - name: "scores are sorted and k is respected"
+        code: |
+          chunks = ["alpha beta", "beta gamma", "gamma delta", "delta epsilon"]
+          vec, mat = student.build_index(chunks)
+          hits = student.search(vec, mat, "beta", k=3)
+          assert len(hits) == 3 and [s for _, s in hits] == sorted([s for _, s in hits], reverse=True)
+      - name: "an unrelated query scores ~0, showing TF-IDF's synonym blindness"
+        code: |
+          chunks = ["You can request a refund within 30 days of purchase."]
+          vec, mat = student.build_index(chunks)
+          assert student.search(vec, mat, "refund", k=1)[0][1] > 0.2, "the exact word should match"
+          hits = student.search(vec, mat, "money back", k=1)
+          assert hits[0][1] < 0.05, f"score {hits[0][1]}: 'money back' shares no words with the chunk"
+    hints:
+      - "`matrix = vectorizer.fit_transform(chunks)`; rows are already L2-normalised."
+      - "`scores = (matrix @ qvec.T).toarray().ravel()`, then `np.argsort(-scores)[:k]`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.feature_extraction.text import TfidfVectorizer
+
+
+      def build_index(chunks):
+          vectorizer = TfidfVectorizer()
+          matrix = vectorizer.fit_transform(chunks)
+          return vectorizer, matrix
+
+
+      def embed_query(vectorizer, query):
+          return vectorizer.transform([query])
+
+
+      def search(vectorizer, matrix, query, k=3):
+          qvec = embed_query(vectorizer, query)
+          scores = (matrix @ qvec.T).toarray().ravel()
+          order = np.argsort(-scores)[:k]
+          return [(int(i), float(scores[i])) for i in order]
+      ```
+
+      The last check is the point: "money back" and "refund" mean the same thing and share no words, so this
+      index scores them near zero. A neural embedding model would score it highly. Everything else about the
+      pipeline is identical, which is why this stand-in is worth building.
+
+  - id: e3
+    title: "Size the index"
+    minutes: 15
+    prompt: |
+      - `n_chunks(n_docs, words_per_doc, chunk_size, overlap)`: how many chunks a corpus produces
+        (per document: chunks of `chunk_size` words stepping by `chunk_size - overlap`, counting a final
+        partial chunk).
+      - `index_gb(n_chunks, dim, bytes_per_value=4)`.
+      - `embedding_cost(n_chunks, tokens_per_chunk, dollars_per_million_tokens)`.
+
+      Then size a 50,000-document corpus and decide whether it fits in memory.
+    starter: |
+      import math
+
+
+      def n_chunks(n_docs, words_per_doc, chunk_size, overlap):
+          return 0
+
+
+      def index_gb(n_chunks, dim, bytes_per_value=4):
+          return 0.0
+
+
+      def embedding_cost(n_chunks, tokens_per_chunk, dollars_per_million_tokens):
+          return 0.0
+    checks:
+      - name: "chunk counting matches a manual count"
+        code: |
+          assert student.n_chunks(1, 10, 4, 1) == 3, f"got {student.n_chunks(1, 10, 4, 1)}"
+          assert student.n_chunks(1, 4, 4, 0) == 1
+          assert student.n_chunks(10, 1000, 200, 50) == 10 * 7, f"got {student.n_chunks(10, 1000, 200, 50)}"
+      - name: "storage and cost"
+        code: |
+          assert abs(student.index_gb(1_000_000, 768) - 3.072) < 1e-6
+          assert abs(student.index_gb(1_000_000, 768, bytes_per_value=2) - 1.536) < 1e-6
+          assert abs(student.embedding_cost(1_000_000, 250, 0.02) - 5.0) < 1e-9
+      - name: "a 50k-document corpus"
+        code: |
+          n = student.n_chunks(50_000, 2_000, 300, 50)
+          assert n == 400_000, f"got {n:,} chunks"
+          assert student.index_gb(n, 384, bytes_per_value=2) < 0.4, "should fit in memory easily"
+    hints:
+      - "Chunks per document: `ceil((words - overlap) / (chunk_size - overlap))`, at least 1."
+    solution: |
+      ```python
+      import math
+
+
+      def n_chunks(n_docs, words_per_doc, chunk_size, overlap):
+          step = chunk_size - overlap
+          per_doc = max(1, math.ceil((words_per_doc - overlap) / step))
+          return n_docs * per_doc
+
+
+      def index_gb(n_chunks, dim, bytes_per_value=4):
+          return n_chunks * dim * bytes_per_value / 1e9
+
+
+      def embedding_cost(n_chunks, tokens_per_chunk, dollars_per_million_tokens):
+          return n_chunks * tokens_per_chunk / 1e6 * dollars_per_million_tokens
+      ```
+
+      50,000 documents of 2,000 words become 400,000 chunks: 0.3 GB at 384 dimensions in float16, so a plain
+      NumPy array in memory is fine and no vector database is required. Most corpora are smaller than people
+      assume; reach for infrastructure when the numbers say so.

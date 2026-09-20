@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "How sentence embeddings are trained"
+    back: "Pool an encoder's token vectors, then contrastive training with in-batch negatives."
+  - id: c2
+    front: "Why normalise embeddings?"
+    back: "Unit vectors make cosine similarity a dot product, so ranking is one matrix multiplication."
+  - id: c3
+    front: "Chunking defaults"
+    back: "200-500 tokens, 10-20% overlap, prepend title/heading, store metadata, size to match expected answers."
+  - id: c4
+    front: "Embedding storage rule"
+    back: "n × dim × bytes: 1M × 768 × 4 ≈ 3.1 GB (float32); float16 halves it, int8 quarters it."
+  - id: c5
+    front: "When lexical search beats embeddings"
+    back: "Exact IDs, error codes, rare names, quoted phrases. Use hybrid search."
+  - id: c6
+    front: "Asymmetric search prefixes"
+    back: "Many models expect 'query: ...' vs 'passage: ...'; the wrong prefix silently costs accuracy."

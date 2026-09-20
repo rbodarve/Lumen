@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "How are sentence-embedding models usually trained?"
+    choices: ["Next-token prediction", "Contrastively: pull matching pairs together, push other in-batch items apart",
+              "By hand-labelling similarity scores", "With reinforcement learning"]
+    answer: 1
+    explain: "In-batch negatives make the 'push apart' part cheap."
+
+  - id: q2
+    type: mcq
+    prompt: "Why are embedding vectors normalised to unit length?"
+    choices: ["To save memory", "So cosine similarity is just a dot product, and ranking is one matrix multiplication",
+              "To remove outliers", "It's required by JSON"]
+    answer: 1
+    explain: "Normalise once at indexing time; search becomes matrix multiplication."
+
+  - id: q3
+    type: mcq
+    prompt: "Why prepend the document title and heading to a chunk before embedding?"
+    choices: ["To make it longer", "So the chunk is self-contained: 'It costs 20 euros' needs to say what 'it' is",
+              "To improve tokenization", "To satisfy the vector database"]
+    answer: 1
+    explain: "Chunks are retrieved in isolation, so they must carry their context."
+
+  - id: q4
+    type: short
+    prompt: "Roughly how many GB do 1M chunks of 768-dimensional float32 embeddings take? (1 decimal)"
+    answer: ["3.1", "3.07", "about 3"]
+    explain: "1e6 × 768 × 4 bytes ≈ 3.07 GB; float16 halves it."
+
+  - id: q5
+    type: mcq
+    prompt: "A user searches for the exact error code 'E1042'. Which retrieval method is most reliable?"
+    choices: ["Dense embeddings", "Lexical search (BM25)", "Either works equally", "Neither"]
+    answer: 1
+    explain: "Embeddings smooth over rare exact tokens; that's why hybrid search exists."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Changing the embedding model means re-embedding the whole corpus", "Chunk overlap helps answers that straddle a boundary",
+              "Some models need 'query:' / 'passage:' prefixes", "Bigger embedding dimensions are always better"]
+    answer: [0, 1, 2]
+    explain: "Dimension is a trade-off; test on your own domain and language."
+    source: {id: mllm-rag-basics, scope: "Embeddings and chunking", page: 1}
