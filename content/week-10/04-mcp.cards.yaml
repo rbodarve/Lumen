@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why MCP exists"
+    back: "M hosts × N tools = M×N integrations; a shared protocol makes it M+N."
+  - id: c2
+    front: "MCP architecture"
+    back: "Host (the AI application) → one client per connection → servers exposing capabilities."
+  - id: c3
+    front: "Tools vs resources vs prompts, and who controls each"
+    back: "Tools: actions, model-controlled. Resources: read-only data, application-controlled. Prompts: templates, user-invoked."
+  - id: c4
+    front: "MCP's message format and three common methods"
+    back: "JSON-RPC 2.0: initialize, tools/list, tools/call (a message with no id is a notification)."
+  - id: c5
+    front: "Protocol error vs tool error"
+    back: "Protocol: JSON-RPC error codes (-32601 method not found, -32602 invalid params). Tool failure: a result with isError, visible to the model."
+  - id: c6
+    front: "MCP transports"
+    back: "stdio for local subprocess servers; HTTP for remote ones. Same messages, different pipe."

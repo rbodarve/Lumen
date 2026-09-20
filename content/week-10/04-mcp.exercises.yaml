@@ -1,0 +1,277 @@
+exercises:
+  - id: e1
+    title: "JSON-RPC envelopes"
+    minutes: 20
+    prompt: |
+      MCP is JSON-RPC 2.0, so start with the envelope. Write three helpers that take and return **dicts**:
+
+      - `success(request_id, result)` → `{"jsonrpc": "2.0", "id": request_id, "result": result}`
+      - `failure(request_id, code, message)` → the same with
+        `"error": {"code": code, "message": message}` instead of `result`
+      - `validate_request(msg)` → `None` if the message is a well-formed request, otherwise an error
+        **dict** (not raised) describing the first problem: missing or wrong `jsonrpc` (code -32600),
+        or a missing `method` (code -32600). A message without `id` is valid: it's a notification.
+    starter: |
+      def success(request_id, result):
+          return {}
+
+
+      def failure(request_id, code, message):
+          return {}
+
+
+      def validate_request(msg):
+          return None
+    checks:
+      - name: "envelopes"
+        code: |
+          assert student.success(1, {"tools": []}) == {"jsonrpc": "2.0", "id": 1, "result": {"tools": []}}
+          f = student.failure(2, -32601, "method not found")
+          assert f == {"jsonrpc": "2.0", "id": 2, "error": {"code": -32601, "message": "method not found"}}, f"got {f}"
+          assert "result" not in f
+      - name: "request validation"
+        code: |
+          assert student.validate_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) is None
+          assert student.validate_request({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None, "notifications are valid"
+          bad_version = student.validate_request({"jsonrpc": "1.0", "id": 1, "method": "x"})
+          assert bad_version is not None and bad_version["error"]["code"] == -32600, f"got {bad_version}"
+          missing_method = student.validate_request({"jsonrpc": "2.0", "id": 1})
+          assert missing_method is not None and missing_method["error"]["code"] == -32600
+      - name: "the error keeps the request id when there is one"
+        code: |
+          out = student.validate_request({"jsonrpc": "2.0", "id": 7})
+          assert out["id"] == 7, f"got {out}"
+          out2 = student.validate_request({"jsonrpc": "2.0"})
+          assert out2["id"] is None, f"got {out2}"
+    hints:
+      - "Build `failure(msg.get(\"id\"), -32600, ...)` inside `validate_request`."
+    solution: |
+      ```python
+      def success(request_id, result):
+          return {"jsonrpc": "2.0", "id": request_id, "result": result}
+
+
+      def failure(request_id, code, message):
+          return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+
+      def validate_request(msg):
+          request_id = msg.get("id")
+          if msg.get("jsonrpc") != "2.0":
+              return failure(request_id, -32600, "invalid request: jsonrpc must be '2.0'")
+          if "method" not in msg:
+              return failure(request_id, -32600, "invalid request: missing method")
+          return None
+      ```
+
+  - id: e2
+    title: "A minimal MCP server"
+    minutes: 25
+    prompt: |
+      Write `handle(msg, tools)` implementing three methods over the envelope helpers (copy them in).
+      `tools` maps a name to `{"description": str, "schema": dict, "fn": callable}`.
+
+      - `initialize` → result `{"protocolVersion": "2025-06-18", "capabilities": {"tools": {}},
+        "serverInfo": {"name": "lumen-demo", "version": "0.1.0"}}`
+      - `tools/list` → result `{"tools": [{"name", "description", "inputSchema"}, ...]}` sorted by name
+      - `tools/call` with `params = {"name": ..., "arguments": {...}}` → run the function and return
+        `{"content": [{"type": "text", "text": str(value)}]}`; if the function raises, return a **result**
+        with `"isError": True` and the message in the text, *not* a JSON-RPC error
+      - an unknown method → JSON-RPC error `-32601`
+      - `tools/call` naming a tool that doesn't exist → JSON-RPC error `-32602`
+      - a message with no `id` (a notification) → return `None`, sending nothing back
+    starter: |
+      def handle(msg, tools):
+          return None
+    checks:
+      - name: "initialize and tools/list"
+        code: |
+          tools = {"b": {"description": "B", "schema": {"type": "object"}, "fn": lambda: "b"},
+                   "a": {"description": "A", "schema": {"type": "object"}, "fn": lambda: "a"}}
+          init = student.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize"}, tools)
+          assert init["result"]["serverInfo"]["name"] == "lumen-demo", f"got {init}"
+          listed = student.handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, tools)
+          names = [t["name"] for t in listed["result"]["tools"]]
+          assert names == ["a", "b"], f"got {names}"
+          assert listed["result"]["tools"][0]["inputSchema"] == {"type": "object"}
+      - name: "tools/call returns content, and tool failures use isError"
+        code: |
+          def blow_up(**kwargs):
+              raise ValueError("city not found")
+          tools = {"echo": {"description": "e", "schema": {}, "fn": lambda text: text.upper()},
+                   "boom": {"description": "b", "schema": {}, "fn": blow_up}}
+          ok = student.handle({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                               "params": {"name": "echo", "arguments": {"text": "hi"}}}, tools)
+          assert ok["result"]["content"] == [{"type": "text", "text": "HI"}], f"got {ok}"
+          bad = student.handle({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+                                "params": {"name": "boom", "arguments": {}}}, tools)
+          assert "error" not in bad, "a failing tool is not a protocol error"
+          assert bad["result"]["isError"] is True and "city not found" in bad["result"]["content"][0]["text"], f"got {bad}"
+      - name: "protocol errors and notifications"
+        code: |
+          tools = {"echo": {"description": "e", "schema": {}, "fn": lambda text: text}}
+          unknown = student.handle({"jsonrpc": "2.0", "id": 5, "method": "resources/list"}, tools)
+          assert unknown["error"]["code"] == -32601, f"got {unknown}"
+          missing = student.handle({"jsonrpc": "2.0", "id": 6, "method": "tools/call",
+                                    "params": {"name": "nope", "arguments": {}}}, tools)
+          assert missing["error"]["code"] == -32602, f"got {missing}"
+          assert student.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}, tools) is None
+    hints:
+      - "Check for a missing id first and return None."
+      - "Wrap the tool call in try/except and build the isError result inside the except block."
+    solution: |
+      ```python
+      def success(request_id, result):
+          return {"jsonrpc": "2.0", "id": request_id, "result": result}
+
+
+      def failure(request_id, code, message):
+          return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+
+      def handle(msg, tools):
+          if "id" not in msg:                      # a notification expects no reply
+              return None
+          request_id, method = msg["id"], msg.get("method")
+
+          if method == "initialize":
+              return success(request_id, {
+                  "protocolVersion": "2025-06-18",
+                  "capabilities": {"tools": {}},
+                  "serverInfo": {"name": "lumen-demo", "version": "0.1.0"},
+              })
+
+          if method == "tools/list":
+              listed = [{"name": name, "description": t["description"], "inputSchema": t["schema"]}
+                        for name, t in sorted(tools.items())]
+              return success(request_id, {"tools": listed})
+
+          if method == "tools/call":
+              params = msg.get("params", {})
+              tool = tools.get(params.get("name"))
+              if tool is None:
+                  return failure(request_id, -32602, f"unknown tool {params.get('name')!r}")
+              try:
+                  value = tool["fn"](**params.get("arguments", {}))
+              except Exception as e:
+                  return success(request_id, {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}],
+                                              "isError": True})
+              return success(request_id, {"content": [{"type": "text", "text": str(value)}]})
+
+          return failure(request_id, -32601, f"method not found: {method}")
+      ```
+
+      That's a working MCP server's core. A real one adds resources, prompts, argument validation against
+      the schema (week 9) and a transport; the SDK gives you those, and now you know what it's doing.
+
+  - id: e3
+    title: "Drive it over a transport"
+    minutes: 20
+    prompt: |
+      stdio transport means: read a JSON object per line, write a JSON object per line. Write
+      `serve(lines, tools)` that takes a list of input lines (strings) and returns the list of output lines:
+
+      - parse each line as JSON; on a parse error reply with a JSON-RPC error `-32700` and `"id": None`
+      - otherwise pass it to `handle` (copy it in) and append the response line, skipping `None`
+      - every output line must be valid JSON with no embedded newlines
+    starter: |
+      import json
+
+
+      def serve(lines, tools):
+          return []
+    checks:
+      - name: "a session: initialize, list, call"
+        code: |
+          import json
+          tools = {"echo": {"description": "e", "schema": {}, "fn": lambda text: text.upper()}}
+          lines = [
+            json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize"}),
+            json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}),
+            json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}),
+            json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "echo", "arguments": {"text": "hi"}}}),
+          ]
+          out = student.serve(lines, tools)
+          assert len(out) == 3, f"the notification must produce no output: {out}"
+          parsed = [json.loads(l) for l in out]
+          assert [p["id"] for p in parsed] == [1, 2, 3]
+          assert parsed[2]["result"]["content"][0]["text"] == "HI"
+      - name: "broken JSON gets a parse error"
+        code: |
+          import json
+          out = student.serve(["{not json"], {})
+          assert len(out) == 1
+          err = json.loads(out[0])
+          assert err["error"]["code"] == -32700 and err["id"] is None, f"got {err}"
+      - name: "output lines contain no newlines"
+        code: |
+          import json
+          tools = {"echo": {"description": "e", "schema": {}, "fn": lambda text: text}}
+          out = student.serve([json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                           "params": {"name": "echo", "arguments": {"text": "a\nb"}}})], tools)
+          assert "\n" not in out[0], "a newline inside a value must stay escaped in the JSON line"
+          assert json.loads(out[0])["result"]["content"][0]["text"] == "a\nb"
+    hints:
+      - "`json.dumps` escapes newlines inside strings by default, so one response is always one line."
+    solution: |
+      ```python
+      import json
+
+
+      def success(request_id, result):
+          return {"jsonrpc": "2.0", "id": request_id, "result": result}
+
+
+      def failure(request_id, code, message):
+          return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+
+      def handle(msg, tools):
+          if "id" not in msg:
+              return None
+          request_id, method = msg["id"], msg.get("method")
+
+          if method == "initialize":
+              return success(request_id, {
+                  "protocolVersion": "2025-06-18",
+                  "capabilities": {"tools": {}},
+                  "serverInfo": {"name": "lumen-demo", "version": "0.1.0"},
+              })
+
+          if method == "tools/list":
+              listed = [{"name": name, "description": t["description"], "inputSchema": t["schema"]}
+                        for name, t in sorted(tools.items())]
+              return success(request_id, {"tools": listed})
+
+          if method == "tools/call":
+              params = msg.get("params", {})
+              tool = tools.get(params.get("name"))
+              if tool is None:
+                  return failure(request_id, -32602, f"unknown tool {params.get('name')!r}")
+              try:
+                  value = tool["fn"](**params.get("arguments", {}))
+              except Exception as e:
+                  return success(request_id, {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}],
+                                              "isError": True})
+              return success(request_id, {"content": [{"type": "text", "text": str(value)}]})
+
+          return failure(request_id, -32601, f"method not found: {method}")
+
+
+      def serve(lines, tools):
+          out = []
+          for line in lines:
+              try:
+                  msg = json.loads(line)
+              except json.JSONDecodeError as e:
+                  out.append(json.dumps(failure(None, -32700, f"parse error: {e}")))
+                  continue
+              response = handle(msg, tools)
+              if response is not None:
+                  out.append(json.dumps(response))
+          return out
+      ```
+
+      Swap `lines` for `sys.stdin` and `out.append` for `print(..., flush=True)` and you have a real stdio
+      MCP server that a host could launch as a subprocess. The flush matters: without it the host waits
+      forever for a reply sitting in your output buffer.
