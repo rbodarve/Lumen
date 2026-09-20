@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What's the first step when your RAG answers are poor?"
+    choices: ["Buy a bigger model", "Measure recall@k on labelled questions and read the individual failures",
+              "Increase the context window", "Add more chunks to the prompt"]
+    answer: 1
+    explain: "Without a baseline and the actual failures you're guessing which fix to apply."
+    source: {id: mllm-rag-systematic, scope: "Measure, then improve", page: 1}
+
+  - id: q2
+    type: mcq
+    prompt: "In a chat product, why rewrite the user's query before retrieving?"
+    choices: ["To make it shorter", "Follow-ups like 'and for contractors?' are unsearchable until the reference is resolved",
+              "To remove profanity", "The embedding model requires it"]
+    answer: 1
+    explain: "Expanding acronyms, resolving references and splitting multi-part questions all help."
+
+  - id: q3
+    type: mcq
+    prompt: "What does HyDE do?"
+    choices: ["Compresses the index", "Generates a hypothetical answer and searches with its embedding",
+              "Removes duplicate chunks", "Reranks with a cross-encoder"]
+    answer: 1
+    explain: "Answers look like documents; questions don't. It costs one generation per query."
+
+  - id: q4
+    type: short
+    prompt: "Which kind of model reads the query and passage together and is used in the second retrieval stage?"
+    answer: ["cross-encoder", "cross encoder", "a cross-encoder"]
+    explain: "More accurate than a bi-encoder, but it can't be precomputed, so it runs on a shortlist."
+
+  - id: q5
+    type: mcq
+    prompt: "Retrieval finds the right chunk, but the answer is still wrong. What kind of problem is it?"
+    choices: ["Retrieval", "Generation: prompt, model, or too many distracting chunks", "Chunking", "Indexing"]
+    answer: 1
+    explain: "Splitting the two failure types is what makes debugging tractable."
+
+  - id: q6
+    type: multi
+    prompt: "Which fixes match 'the answer was split across two chunks'? (choose all that apply)"
+    choices: ["Larger chunks", "More overlap", "Merging neighbouring chunks before prompting", "Adding BM25"]
+    answer: [0, 1, 2]
+    explain: "BM25 helps with exact terms and IDs, not with boundaries."

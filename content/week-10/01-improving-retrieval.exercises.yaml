@@ -1,0 +1,207 @@
+exercises:
+  - id: e1
+    title: "Rewrite the query"
+    minutes: 15
+    prompt: |
+      Write `rewrite(question, history=None, glossary=None)` doing three deterministic rewrites (no model needed):
+
+      - expand any glossary term that appears as a whole word, `"PTO"` → `"PTO (paid time off)"`
+      - if `question` starts with `"and "` or `"what about "` (case-insensitive) and `history` holds the
+        previous user question, replace that opening with the previous question's words minus its final
+        `"?"`, giving `"What is the refund policy for contractors?"` style output
+      - strip a leading conversational filler from this set: `"hey"`, `"quick one"`, `"hi"` (followed by
+        a comma or space), and keep the rest unchanged
+
+      Also write `split_questions(question)`, returning the parts of a question joined by `" and "` when
+      both parts end up containing a question word, else the whole question as a single item.
+    starter: |
+      import re
+
+
+      def rewrite(question, history=None, glossary=None):
+          return question
+
+
+      def split_questions(question):
+          return [question]
+    checks:
+      - name: "glossary expansion, whole words only"
+        code: |
+          g = {"PTO": "paid time off"}
+          assert student.rewrite("What is our PTO policy?", glossary=g) == "What is our PTO (paid time off) policy?"
+          assert student.rewrite("What is SPOTTO?", glossary=g) == "What is SPOTTO?", "only whole words"
+      - name: "resolves a follow-up using the previous question"
+        code: |
+          out = student.rewrite("and for contractors?", history=["What is the refund policy?"])
+          assert out.lower().startswith("what is the refund policy"), f"got {out!r}"
+          assert "contractors" in out, f"got {out!r}"
+      - name: "strips filler and leaves normal questions alone"
+        code: |
+          assert student.rewrite("hey, what is the refund window?") == "what is the refund window?"
+          assert student.rewrite("Quick one what is the sla?") == "what is the sla?"
+          assert student.rewrite("What is the refund window?") == "What is the refund window?"
+      - name: "splits genuinely multi-part questions"
+        code: |
+          got = student.split_questions("What is the refund window and who approves exceptions?")
+          assert len(got) == 2 and "refund window" in got[0] and "approves" in got[1], f"got {got}"
+          single = student.split_questions("What is the refund window and deadline?")
+          assert len(single) == 1, f"got {single}: no question word in the second half"
+    hints:
+      - "Whole-word glossary replacement: `re.sub(rf\"\\b{term}\\b\", f\"{term} ({meaning})\", q)`."
+      - "For the follow-up case, drop the trailing '?' from the history entry and append the rest of the question."
+    solution: |
+      ```python
+      import re
+
+      FILLERS = ("hey", "quick one", "hi")
+      QUESTION_WORDS = ("what", "who", "when", "where", "why", "how", "which", "is", "are", "does", "can")
+
+
+      def rewrite(question, history=None, glossary=None):
+          q = question.strip()
+
+          for filler in FILLERS:                                   # strip leading chat noise
+              if q.lower().startswith(filler):
+                  q = q[len(filler):].lstrip(", ").lstrip()
+
+          lowered = q.lower()
+          for opener in ("and ", "what about "):                   # resolve a follow-up
+              if lowered.startswith(opener) and history:
+                  previous = history[-1].rstrip("?").rstrip()
+                  q = f"{previous} {q[len(opener):]}"
+                  break
+
+          for term, meaning in (glossary or {}).items():           # expand jargon
+              q = re.sub(rf"\b{re.escape(term)}\b", f"{term} ({meaning})", q)
+          return q
+
+
+      def split_questions(question):
+          parts = question.split(" and ")
+          if len(parts) == 2 and all(any(w in p.lower().split() for w in QUESTION_WORDS) for p in parts):
+              return [parts[0].strip() + "?", parts[1].strip()]
+          return [question]
+      ```
+
+      Real systems do this with a cheap model call rather than rules, but the rules make the *intent*
+      explicit, and they're free, deterministic and testable.
+
+  - id: e2
+    title: "Multi-query fusion"
+    minutes: 20
+    prompt: |
+      Write `multi_query_search(variants, search, k=5, rrf_k=60)` where `search(query)` returns a ranked list
+      of chunk ids. Retrieve for every variant, fuse the rankings with reciprocal rank fusion
+      ($\sum 1/(rrf\_k + \text{rank})$, ranks starting at 1), and return the top `k` ids, best first, ties by id.
+
+      Then write `recall_at_k(results, expected, k)` for a list of `(result_ids, expected_id)` pairs.
+    starter: |
+      def multi_query_search(variants, search, k=5, rrf_k=60):
+          return []
+
+
+      def recall_at_k(results, k):
+          return 0.0
+    checks:
+      - name: "fusion rewards agreement across variants"
+        code: |
+          table = {"a": ["c1", "c2", "c3"], "b": ["c2", "c1", "c4"], "c": ["c5", "c2", "c6"]}
+          got = student.multi_query_search(["a", "b", "c"], lambda q: table[q], k=3)
+          assert got[0] == "c2", f"got {got}: c2 appears in all three lists"
+          assert set(got) == {"c2", "c1", "c5"} or set(got) == {"c2", "c1", "c3"}, f"got {got}"
+      - name: "a single variant reduces to plain search"
+        code: |
+          got = student.multi_query_search(["only"], lambda q: ["x", "y", "z"], k=2)
+          assert got == ["x", "y"], f"got {got}"
+      - name: "recall@k over an evaluation set"
+        code: |
+          results = [(["a", "b", "c"], "b"), (["d", "e"], "z"), (["f"], "f")]
+          assert abs(student.recall_at_k(results, 3) - 2/3) < 1e-9
+          assert abs(student.recall_at_k(results, 1) - 1/3) < 1e-9, "only the third question has its answer at rank 1"
+    hints:
+      - "Accumulate `scores[doc] += 1 / (rrf_k + rank)` over every variant's list."
+      - "`recall_at_k`: count pairs where `expected in ids[:k]`."
+    solution: |
+      ```python
+      def multi_query_search(variants, search, k=5, rrf_k=60):
+          scores = {}
+          for variant in variants:
+              for rank, doc in enumerate(search(variant), start=1):
+                  scores[doc] = scores.get(doc, 0.0) + 1.0 / (rrf_k + rank)
+          ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+          return [doc for doc, _ in ranked[:k]]
+
+
+      def recall_at_k(results, k):
+          hits = sum(1 for ids, expected in results if expected in ids[:k])
+          return hits / len(results)
+      ```
+
+  - id: e3
+    title: "Cluster the failures"
+    minutes: 20
+    prompt: |
+      Write `diagnose(cases)` where each case is a dict with `"question"`, `"retrieved"` (list of chunk ids),
+      `"expected"` (the answer chunk id), `"answer_correct"` (bool) and `"expected_indexed"` (bool).
+      Return a dict counting the failure types:
+
+      - `"not_indexed"`: the expected chunk isn't in the index at all
+      - `"retrieval_miss"`: indexed, but not in `retrieved`
+      - `"generation"`: the expected chunk *was* retrieved but the answer is still wrong
+      - `"ok"`: the answer is correct
+
+      Then write `biggest_cluster(counts)` returning the name of the largest failure type, ignoring `"ok"`
+      (ties: alphabetical).
+    starter: |
+      def diagnose(cases):
+          return {"not_indexed": 0, "retrieval_miss": 0, "generation": 0, "ok": 0}
+
+
+      def biggest_cluster(counts):
+          return ""
+    checks:
+      - name: "classifies each case"
+        code: |
+          cases = [
+            {"question": "a", "retrieved": ["c1"], "expected": "c1", "answer_correct": True, "expected_indexed": True},
+            {"question": "b", "retrieved": ["c1"], "expected": "c9", "answer_correct": False, "expected_indexed": True},
+            {"question": "c", "retrieved": ["c1"], "expected": "c7", "answer_correct": False, "expected_indexed": False},
+            {"question": "d", "retrieved": ["c4"], "expected": "c4", "answer_correct": False, "expected_indexed": True},
+          ]
+          got = student.diagnose(cases)
+          assert got == {"not_indexed": 1, "retrieval_miss": 1, "generation": 1, "ok": 1}, f"got {got}"
+      - name: "a correct answer counts as ok even if retrieval was lucky"
+        code: |
+          cases = [{"question": "x", "retrieved": ["c2"], "expected": "c1", "answer_correct": True, "expected_indexed": True}]
+          assert student.diagnose(cases)["ok"] == 1
+      - name: "biggest cluster ignores ok and breaks ties alphabetically"
+        code: |
+          assert student.biggest_cluster({"not_indexed": 1, "retrieval_miss": 5, "generation": 2, "ok": 90}) == "retrieval_miss"
+          assert student.biggest_cluster({"not_indexed": 3, "retrieval_miss": 3, "generation": 0, "ok": 0}) == "not_indexed"
+    hints:
+      - "Check `answer_correct` first, then `expected_indexed`, then membership in `retrieved`."
+      - "`min(candidates, key=lambda n: (-counts[n], n))` gives largest-then-alphabetical."
+    solution: |
+      ```python
+      def diagnose(cases):
+          counts = {"not_indexed": 0, "retrieval_miss": 0, "generation": 0, "ok": 0}
+          for case in cases:
+              if case["answer_correct"]:
+                  counts["ok"] += 1
+              elif not case["expected_indexed"]:
+                  counts["not_indexed"] += 1
+              elif case["expected"] not in case["retrieved"]:
+                  counts["retrieval_miss"] += 1
+              else:
+                  counts["generation"] += 1
+          return counts
+
+
+      def biggest_cluster(counts):
+          names = [n for n in counts if n != "ok"]
+          return min(names, key=lambda n: (-counts[n], n))
+      ```
+
+      This tiny function decides where your next week goes: `not_indexed` sends you to the ingestion
+      pipeline, `retrieval_miss` to chunking, hybrid search and reranking, `generation` to the prompt.
+      Counting beats arguing about which one "feels" like the problem.

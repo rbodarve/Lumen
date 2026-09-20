@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The systematic RAG improvement loop"
+    back: "Real questions → label answer chunks → measure recall@k → read and cluster failures → fix the biggest cluster → re-measure."
+  - id: c2
+    front: "Four query rewrites worth doing"
+    back: "Expand acronyms, resolve conversational references, split multi-part questions, strip chat noise."
+  - id: c3
+    front: "Multi-query retrieval"
+    back: "Generate 3-5 phrasings, retrieve for each, fuse the rankings with RRF; agreement rises to the top."
+  - id: c4
+    front: "HyDE"
+    back: "Generate a hypothetical answer and embed *that* to search, because answers resemble documents more than questions do."
+  - id: c5
+    front: "Bi-encoder vs cross-encoder"
+    back: "Bi-encoder embeds the passage before seeing the query (precomputable). Cross-encoder reads both together (accurate, per-candidate cost)."
+  - id: c6
+    front: "The two-stage retrieval shape"
+    back: "Cheap and broad (50-100 candidates, hybrid) → expensive and precise (cross-encoder rerank) → keep 3-8."
