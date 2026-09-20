@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Prompt structure that works as a default"
+    back: "Role → context/documents → instructions → output format → examples (→ prefilled response start)."
+  - id: c2
+    front: "Why delimiters around interpolated content?"
+    back: "They separate data from instructions and blunt prompt injection; tag retrieved or user text."
+  - id: c3
+    front: "Cheapest anti-hallucination instruction"
+    back: "Allow and require abstention: 'If the context doesn't contain the answer, respond: I don't know.'"
+  - id: c4
+    front: "'Show me the prompt'"
+    back: "Always log the fully rendered prompt your framework sends; most production surprises are visible there."
+  - id: c5
+    front: "Prompts as code"
+    back: "Templates with placeholders, version them, log renders, test with example pairs, pin decoding settings."
+  - id: c6
+    front: "What matters less than folklore suggests"
+    back: "Politeness, tips and threats. Clarity, context, format and examples matter."
