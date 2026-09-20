@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The three parts of a threat model"
+    back: "Who attacks (user or third party controlling content), which surface they control, and what they want (data, action, embarrassment)."
+  - id: c2
+    front: "Direct vs indirect injection vs jailbreak"
+    back: "Direct: the user says it. Indirect: it hides in content the model reads. Jailbreak: defeating the model's own policy training."
+  - id: c3
+    front: "Why can't prompting stop injection?"
+    back: "The model sees one token stream and can't reliably separate data from instructions. Design so a success isn't a disaster."
+  - id: c4
+    front: "Structural controls that hold"
+    back: "Instruction hierarchy, least-privilege tools, human approval for irreversible actions, sandboxed execution, rate and token limits."
+  - id: c5
+    front: "Insecure output handling (OWASP LLM02)"
+    back: "Model output is untrusted input to whatever renders or executes it — a Markdown image URL can exfiltrate data."
+  - id: c6
+    front: "Red-teaming practice"
+    back: "A maintained attack suite run like an eval set, every successful attack kept as a regression case, and full prompt/tool logging."
