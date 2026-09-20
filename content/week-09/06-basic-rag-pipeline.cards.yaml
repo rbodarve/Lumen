@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The two RAG pipelines"
+    back: "Indexing: clean → chunk → embed → index + metadata. Query: retrieve → rerank → prompt → generate → validate."
+  - id: c2
+    front: "Three ingredients of a grounded prompt"
+    back: "Numbered sources with filenames, 'use only these sources', and an exact abstention phrase."
+  - id: c3
+    front: "First question when a RAG answer is wrong"
+    back: "Was the answer in the retrieved chunks? Retrieval failure and generation failure need different fixes."
+  - id: c4
+    front: "Retrieval fixes, in order of payoff"
+    back: "Rerank with a cross-encoder → hybrid search → better chunks → query rewriting/variants."
+  - id: c5
+    front: "Two metrics to start with"
+    back: "Retrieval: recall@k on questions with known answer chunks. Generation: faithfulness of claims to the cited chunks."
+  - id: c6
+    front: "When RAG is the wrong tool"
+    back: "Aggregation queries (use SQL), tiny static knowledge (just include it), style/format needs (fine-tune), contradictory corpora (fix the docs)."

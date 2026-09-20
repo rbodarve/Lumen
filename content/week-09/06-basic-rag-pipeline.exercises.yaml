@@ -1,0 +1,289 @@
+exercises:
+  - id: e1
+    title: "Build the grounded prompt"
+    minutes: 15
+    prompt: |
+      Write `build_context(hits)` where `hits` is a list of `(source_name, text)` pairs, producing numbered
+      lines `"[1] (source) text"` joined by newlines, and
+      `build_rag_prompt(question, hits)` producing:
+
+      ```
+      You answer questions using only the sources below.
+
+      <sources>
+      {context}
+      </sources>
+
+      Answer the question using only the sources above. Cite the source number you used, like [1].
+      If the sources do not contain the answer, respond exactly: I don't know.
+
+      Question: {question}
+      ```
+
+      Also write `cited_numbers(answer)` returning the sorted set of integers cited as `[n]` in an answer.
+    starter: |
+      import re
+
+
+      def build_context(hits):
+          return ""
+
+
+      def build_rag_prompt(question, hits):
+          return ""
+
+
+      def cited_numbers(answer):
+          return []
+    checks:
+      - name: "numbered context"
+        code: |
+          hits = [("refund-policy.md", "Refund within 30 days."), ("shipping.md", "Ships in 3-5 days.")]
+          got = student.build_context(hits)
+          assert got == "[1] (refund-policy.md) Refund within 30 days.\n[2] (shipping.md) Ships in 3-5 days.", f"got {got!r}"
+      - name: "prompt contains the rules, the sources and the question last"
+        code: |
+          hits = [("a.md", "text one")]
+          p = student.build_rag_prompt("Why?", hits)
+          assert "<sources>\n[1] (a.md) text one\n</sources>" in p, f"got {p!r}"
+          assert "I don't know" in p and p.rstrip().endswith("Question: Why?"), f"got {p!r}"
+      - name: "citation extraction"
+        code: |
+          assert student.cited_numbers("Yes, 30 days [1]. Shipping is separate [2][1].") == [1, 2]
+          assert student.cited_numbers("I don't know") == []
+          assert student.cited_numbers("see [10]") == [10]
+    hints:
+      - "`re.findall(r\"\\[(\\d+)\\]\", answer)`"
+    solution: |
+      ```python
+      import re
+
+
+      def build_context(hits):
+          return "\n".join(f"[{i}] ({src}) {text}" for i, (src, text) in enumerate(hits, start=1))
+
+
+      def build_rag_prompt(question, hits):
+          return (
+              "You answer questions using only the sources below.\n\n"
+              f"<sources>\n{build_context(hits)}\n</sources>\n\n"
+              "Answer the question using only the sources above. Cite the source number you used, like [1].\n"
+              "If the sources do not contain the answer, respond exactly: I don't know.\n\n"
+              f"Question: {question}"
+          )
+
+
+      def cited_numbers(answer):
+          return sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer)})
+      ```
+
+  - id: e2
+    title: "A working RAG pipeline"
+    minutes: 25
+    prompt: |
+      Write a class `TinyRAG` (TF-IDF as the stand-in embedder, as in lesson 4):
+
+      - `__init__(self, min_score=0.05)`
+      - `index(self, docs)`: `docs` is a list of `(source_name, text)`; chunk each text into 30-word chunks
+        with 5 words of overlap, store `(source, chunk)` and fit a `TfidfVectorizer`
+      - `retrieve(self, question, k=3)`: the top-k `(source, chunk, score)` above `min_score`, best first
+      - `answer(self, question, call_model, k=3)`: if nothing is retrieved, return `"I don't know"` without
+        calling the model; otherwise build the lesson's prompt, call `call_model(prompt)`, and **reject**
+        answers citing a source number that wasn't supplied (return `"I don't know"` in that case)
+
+      Copy in your helpers from exercise 1 and lesson 4.
+    starter: |
+      import re
+      import numpy as np
+      from sklearn.feature_extraction.text import TfidfVectorizer
+
+
+      class TinyRAG:
+          def __init__(self, min_score=0.05):
+              self.min_score = min_score
+
+          def index(self, docs):
+              pass
+
+          def retrieve(self, question, k=3):
+              return []
+
+          def answer(self, question, call_model, k=3):
+              return "I don't know"
+    checks:
+      - name: "retrieves the right chunk"
+        code: |
+          docs = [("refunds.md", "You can request a refund within 30 days of purchase. " * 3),
+                  ("shipping.md", "Standard shipping takes three to five business days. " * 3),
+                  ("hours.md", "Our support desk is open on weekdays from nine to five. " * 3)]
+          r = student.TinyRAG(); r.index(docs)
+          hits = r.retrieve("refund", k=2)
+          assert hits and hits[0][0] == "refunds.md", f"got {hits[:1]}"
+          assert hits[0][2] > 0.05
+      - name: "abstains without calling the model when nothing matches"
+        code: |
+          docs = [("refunds.md", "You can request a refund within 30 days of purchase. " * 3)]
+          r = student.TinyRAG(); r.index(docs)
+          called = []
+          out = r.answer("quantum chromodynamics", lambda p: called.append(p) or "made up answer")
+          assert out == "I don't know", f"got {out!r}"
+          assert not called, "the model should not be called when retrieval finds nothing"
+      - name: "passes context to the model and rejects invented citations"
+        code: |
+          docs = [("refunds.md", "You can request a refund within 30 days of purchase. " * 3)]
+          r = student.TinyRAG(); r.index(docs)
+          seen = {}
+          def good_model(prompt):
+              seen["prompt"] = prompt
+              return "Within 30 days [1]."
+          assert r.answer("refund", good_model, k=1) == "Within 30 days [1]."
+          assert "refunds.md" in seen["prompt"] and "Question: refund" in seen["prompt"]
+          assert r.answer("refund", lambda p: "See the appendix [7].", k=1) == "I don't know"
+    hints:
+      - "Reuse `chunk_words` from lesson 4 (30 words, 5 overlap) and `build_rag_prompt` / `cited_numbers` from exercise 1."
+      - "Filter by score before slicing to k, and compare `max(cited)` with the number of hits."
+    solution: |
+      ```python
+      import re
+      import numpy as np
+      from sklearn.feature_extraction.text import TfidfVectorizer
+
+
+      def chunk_words(text, size, overlap):
+          words = text.split()
+          step = size - overlap
+          chunks = []
+          for i in range(0, len(words), step):
+              piece = words[i:i + size]
+              if not piece:
+                  break
+              chunks.append(" ".join(piece))
+              if i + size >= len(words):
+                  break
+          return chunks
+
+
+      def build_context(hits):
+          return "\n".join(f"[{i}] ({src}) {text}" for i, (src, text) in enumerate(hits, start=1))
+
+
+      def build_rag_prompt(question, hits):
+          return (
+              "You answer questions using only the sources below.\n\n"
+              f"<sources>\n{build_context(hits)}\n</sources>\n\n"
+              "Answer the question using only the sources above. Cite the source number you used, like [1].\n"
+              "If the sources do not contain the answer, respond exactly: I don't know.\n\n"
+              f"Question: {question}"
+          )
+
+
+      def cited_numbers(answer):
+          return sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer)})
+
+
+      class TinyRAG:
+          def __init__(self, min_score=0.05):
+              self.min_score = min_score
+              self.chunks = []
+              self.vectorizer = None
+              self.matrix = None
+
+          def index(self, docs):
+              self.chunks = [(source, chunk)
+                             for source, text in docs
+                             for chunk in chunk_words(text, 30, 5)]
+              self.vectorizer = TfidfVectorizer()
+              self.matrix = self.vectorizer.fit_transform([c for _, c in self.chunks])
+
+          def retrieve(self, question, k=3):
+              qvec = self.vectorizer.transform([question])
+              scores = (self.matrix @ qvec.T).toarray().ravel()
+              order = np.argsort(-scores)
+              hits = []
+              for i in order[:k]:
+                  if scores[i] < self.min_score:
+                      break
+                  source, chunk = self.chunks[i]
+                  hits.append((source, chunk, float(scores[i])))
+              return hits
+
+          def answer(self, question, call_model, k=3):
+              hits = self.retrieve(question, k=k)
+              if not hits:
+                  return "I don't know"
+              prompt = build_rag_prompt(question, [(s, c) for s, c, _ in hits])
+              reply = call_model(prompt)
+              cited = cited_numbers(reply)
+              if cited and max(cited) > len(hits):
+                  return "I don't know"
+              return reply
+      ```
+
+      Three properties worth keeping in any real system: a score floor so weak matches don't become
+      confident answers, no model call when there's nothing to ground on, and citation validation between
+      the model and the user.
+
+  - id: e3
+    title: "Measure retrieval"
+    minutes: 20
+    prompt: |
+      Write `recall_at_k(rag, eval_set, k=3)` where `eval_set` is a list of `(question, expected_source)`:
+      the fraction of questions whose `expected_source` appears among the top-k retrieved sources. Also
+      write `failures(rag, eval_set, k=3)` returning the questions that failed, so you can read them.
+
+      Then run it on a small corpus and watch recall change with `k`.
+    starter: |
+      def recall_at_k(rag, eval_set, k=3):
+          return 0.0
+
+
+      def failures(rag, eval_set, k=3):
+          return []
+    checks:
+      - name: "perfect and imperfect recall"
+        code: |
+          class FakeRag:
+              def __init__(self, table): self.table = table
+              def retrieve(self, q, k=3): return [(s, "chunk", 0.5) for s in self.table[q][:k]]
+          rag = FakeRag({"a": ["doc1", "doc2"], "b": ["doc3"], "c": ["doc9", "doc4"]})
+          evalset = [("a", "doc1"), ("b", "doc3"), ("c", "doc4")]
+          assert student.recall_at_k(rag, evalset, k=2) == 1.0
+          assert abs(student.recall_at_k(rag, evalset, k=1) - 2 / 3) < 1e-9
+          assert student.failures(rag, evalset, k=1) == ["c"], student.failures(rag, evalset, k=1)
+      - name: "works with the real TF-IDF pipeline"
+        code: |
+          import re
+          import numpy as np
+          from sklearn.feature_extraction.text import TfidfVectorizer
+          class Rag:
+              def index(self, docs):
+                  self.chunks = [(s, t) for s, t in docs]
+                  self.v = TfidfVectorizer(); self.m = self.v.fit_transform([t for _, t in docs])
+              def retrieve(self, q, k=3):
+                  sc = (self.m @ self.v.transform([q]).T).toarray().ravel()
+                  return [(self.chunks[i][0], self.chunks[i][1], float(sc[i])) for i in np.argsort(-sc)[:k]]
+          rag = Rag(); rag.index([("refunds.md", "request a refund within 30 days"),
+                                  ("shipping.md", "shipping takes three to five business days"),
+                                  ("hours.md", "support is open on weekdays")])
+          evalset = [("refund", "refunds.md"), ("shipping", "shipping.md"), ("weekend support", "hours.md")]
+          assert student.recall_at_k(rag, evalset, k=1) == 1.0, student.failures(rag, evalset, k=1)
+    hints:
+      - "`sources = [s for s, _, _ in rag.retrieve(question, k=k)]`, then check membership."
+    solution: |
+      ```python
+      def _sources(rag, question, k):
+          return [hit[0] for hit in rag.retrieve(question, k=k)]
+
+
+      def recall_at_k(rag, eval_set, k=3):
+          hits = sum(1 for q, expected in eval_set if expected in _sources(rag, q, k))
+          return hits / len(eval_set)
+
+
+      def failures(rag, eval_set, k=3):
+          return [q for q, expected in eval_set if expected not in _sources(rag, q, k)]
+      ```
+
+      Twenty labelled questions are enough to start. Read the failures rather than only reporting the
+      number: they tell you whether the problem is chunking, vocabulary mismatch or a genuinely missing
+      document, which is the difference between the four fixes in the lesson.
