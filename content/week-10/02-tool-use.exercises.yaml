@@ -1,0 +1,262 @@
+exercises:
+  - id: e1
+    title: "A tool registry"
+    minutes: 20
+    prompt: |
+      Build a tiny registry (no network, no provider SDK):
+
+      - `tool(name, description, args_model)`: a decorator that registers the decorated function in a module-level
+        dict `REGISTRY` under `name`, storing the function, description and Pydantic args model, and returns
+        the function unchanged.
+      - `tool_specs()`: a list of `{"name", "description", "input_schema"}` dicts, sorted by name, where
+        `input_schema` is the model's `model_json_schema()`.
+    starter: |
+      from pydantic import BaseModel, Field
+
+      REGISTRY = {}
+
+
+      def tool(name, description, args_model):
+          def decorator(fn):
+              return fn
+          return decorator
+
+
+      def tool_specs():
+          return []
+    checks:
+      - name: "registers and leaves the function callable"
+        code: |
+          from pydantic import BaseModel
+          class A(BaseModel):
+              x: int
+          @student.tool("double", "Double a number.", A)
+          def double(x):
+              return 2 * x
+          assert double(4) == 8, "the decorator must return the function unchanged"
+          assert "double" in student.REGISTRY
+      - name: "specs carry name, description and schema"
+        code: |
+          from pydantic import BaseModel, Field
+          class B(BaseModel):
+              city: str = Field(description="City name")
+              units: str = "celsius"
+          @student.tool("weather", "Current weather for a city.", B)
+          def weather(city, units="celsius"):
+              return f"{city}:{units}"
+          specs = {s["name"]: s for s in student.tool_specs()}
+          assert specs["weather"]["description"] == "Current weather for a city."
+          schema = specs["weather"]["input_schema"]
+          assert schema["properties"]["city"]["description"] == "City name"
+          assert schema["required"] == ["city"], f"got {schema.get('required')}"
+      - name: "specs are sorted by name"
+        code: |
+          names = [s["name"] for s in student.tool_specs()]
+          assert names == sorted(names), f"got {names}"
+    hints:
+      - "Store a small dict or dataclass per tool: `REGISTRY[name] = {\"fn\": fn, \"description\": ..., \"args_model\": ...}`."
+    solution: |
+      ```python
+      from pydantic import BaseModel, Field
+
+      REGISTRY = {}
+
+
+      def tool(name, description, args_model):
+          def decorator(fn):
+              REGISTRY[name] = {"fn": fn, "description": description, "args_model": args_model}
+              return fn
+          return decorator
+
+
+      def tool_specs():
+          return [
+              {"name": name, "description": t["description"], "input_schema": t["args_model"].model_json_schema()}
+              for name, t in sorted(REGISTRY.items())
+          ]
+      ```
+
+  - id: e2
+    title: "Validate and dispatch"
+    minutes: 20
+    prompt: |
+      Write `call_tool(registry, name, raw_args)` that **never raises**. It returns
+      `{"ok": True, "result": ...}` on success, or `{"ok": False, "error": "..."}` when:
+
+      - the tool name is unknown (the message must list the available names)
+      - the arguments fail Pydantic validation (include the validation error text)
+      - the function itself raises (include the exception type and message)
+
+      The registry entries look like exercise 1's.
+    starter: |
+      from pydantic import ValidationError
+
+
+      def call_tool(registry, name, raw_args):
+          return {"ok": False, "error": "not implemented"}
+    checks:
+      - name: "successful call"
+        code: |
+          from pydantic import BaseModel
+          class A(BaseModel):
+              x: int
+          reg = {"double": {"fn": lambda x: 2 * x, "description": "d", "args_model": A}}
+          assert student.call_tool(reg, "double", {"x": 21}) == {"ok": True, "result": 42}
+      - name: "unknown tool lists what exists"
+        code: |
+          from pydantic import BaseModel
+          class A(BaseModel):
+              x: int
+          reg = {"double": {"fn": lambda x: 2 * x, "description": "d", "args_model": A}}
+          out = student.call_tool(reg, "triple", {"x": 1})
+          assert out["ok"] is False and "triple" in out["error"] and "double" in out["error"], f"got {out}"
+      - name: "invalid arguments and raising functions are reported, not raised"
+        code: |
+          from pydantic import BaseModel
+          class A(BaseModel):
+              x: int
+          def boom(x):
+              raise RuntimeError("upstream down")
+          reg = {"double": {"fn": lambda x: 2 * x, "description": "d", "args_model": A},
+                 "boom": {"fn": boom, "description": "b", "args_model": A}}
+          bad = student.call_tool(reg, "double", {"x": "not a number"})
+          assert bad["ok"] is False and "x" in bad["error"], f"got {bad}"
+          crash = student.call_tool(reg, "boom", {"x": 1})
+          assert crash["ok"] is False and "RuntimeError" in crash["error"] and "upstream down" in crash["error"], f"got {crash}"
+      - name: "defaults are applied from the model"
+        code: |
+          from pydantic import BaseModel
+          class B(BaseModel):
+              city: str
+              units: str = "celsius"
+          reg = {"weather": {"fn": lambda city, units: f"{city}/{units}", "description": "w", "args_model": B}}
+          assert student.call_tool(reg, "weather", {"city": "Manila"}) == {"ok": True, "result": "Manila/celsius"}
+    hints:
+      - "`args = entry[\"args_model\"].model_validate(raw_args)` then `entry[\"fn\"](**args.model_dump())`."
+      - "Wrap the call in `try/except Exception as e` and format `f\"{type(e).__name__}: {e}\"`."
+    solution: |
+      ```python
+      from pydantic import ValidationError
+
+
+      def call_tool(registry, name, raw_args):
+          entry = registry.get(name)
+          if entry is None:
+              return {"ok": False, "error": f"unknown tool {name!r}; available: {sorted(registry)}"}
+          try:
+              args = entry["args_model"].model_validate(raw_args)
+          except ValidationError as e:
+              return {"ok": False, "error": f"invalid arguments: {e}"}
+          try:
+              return {"ok": True, "result": entry["fn"](**args.model_dump())}
+          except Exception as e:
+              return {"ok": False, "error": f"{type(e).__name__}: {e}"}
+      ```
+
+      Everything that can go wrong becomes a string the model can read and react to, and nothing can take
+      down the loop that's driving it.
+
+  - id: e3
+    title: "The tool-use loop"
+    minutes: 25
+    prompt: |
+      Write `run(model, registry, user_message, max_steps=5)` implementing the loop, where `model(messages)`
+      is a **stub function** you're given: it returns either `{"type": "text", "text": ...}` or
+      `{"type": "tool_call", "name": ..., "input": {...}}`.
+
+      - keep a `messages` list, starting with `{"role": "user", "content": user_message}`
+      - on a tool call: append `{"role": "assistant", "tool_call": {...}}`, run `call_tool` (copy it in),
+        append `{"role": "tool", "name": ..., "content": <the result dict>}`, and loop
+      - on text: append it as an assistant message and return `(text, messages)`
+      - if `max_steps` tool calls happen without a final text, return
+        `("stopped: step limit reached", messages)`
+    starter: |
+      from pydantic import ValidationError
+
+
+      def run(model, registry, user_message, max_steps=5):
+          return "", []
+    checks:
+      - name: "a one-tool task ends with the final text"
+        code: |
+          from pydantic import BaseModel
+          class A(BaseModel):
+              x: int
+          reg = {"double": {"fn": lambda x: 2 * x, "description": "d", "args_model": A}}
+          calls = []
+          def stub(messages):
+              calls.append(messages[-1])
+              if len(calls) == 1:
+                  return {"type": "tool_call", "name": "double", "input": {"x": 21}}
+              return {"type": "text", "text": "The answer is 42."}
+          text, messages = student.run(stub, reg, "double 21")
+          assert text == "The answer is 42.", f"got {text!r}"
+          roles = [m["role"] for m in messages]
+          assert roles == ["user", "assistant", "tool", "assistant"], f"got {roles}"
+          assert messages[2]["content"]["result"] == 42, f"got {messages[2]}"
+      - name: "an error is fed back and the model can recover"
+        code: |
+          from pydantic import BaseModel
+          class A(BaseModel):
+              x: int
+          reg = {"double": {"fn": lambda x: 2 * x, "description": "d", "args_model": A}}
+          seen = []
+          def stub(messages):
+              seen.append(messages[-1])
+              n = len(seen)
+              if n == 1:
+                  return {"type": "tool_call", "name": "dubble", "input": {"x": 21}}
+              if n == 2:
+                  return {"type": "tool_call", "name": "double", "input": {"x": 21}}
+              return {"type": "text", "text": "42"}
+          text, messages = student.run(stub, reg, "double 21")
+          assert text == "42", f"got {text!r}"
+          assert seen[1]["content"]["ok"] is False, "the failed call must be visible to the model"
+          assert sum(1 for m in messages if m["role"] == "tool") == 2
+      - name: "the step limit stops a runaway loop"
+        code: |
+          from pydantic import BaseModel
+          class A(BaseModel):
+              x: int
+          reg = {"double": {"fn": lambda x: 2 * x, "description": "d", "args_model": A}}
+          forever = lambda messages: {"type": "tool_call", "name": "double", "input": {"x": 1}}
+          text, messages = student.run(forever, reg, "go", max_steps=3)
+          assert text.startswith("stopped"), f"got {text!r}"
+          assert sum(1 for m in messages if m["role"] == "tool") == 3, "exactly max_steps tool calls"
+    hints:
+      - "`for _ in range(max_steps):` around the model call, with a `return` inside on text."
+      - "After the loop ends without returning, return the step-limit message."
+    solution: |
+      ```python
+      from pydantic import ValidationError
+
+
+      def call_tool(registry, name, raw_args):
+          entry = registry.get(name)
+          if entry is None:
+              return {"ok": False, "error": f"unknown tool {name!r}; available: {sorted(registry)}"}
+          try:
+              args = entry["args_model"].model_validate(raw_args)
+          except ValidationError as e:
+              return {"ok": False, "error": f"invalid arguments: {e}"}
+          try:
+              return {"ok": True, "result": entry["fn"](**args.model_dump())}
+          except Exception as e:
+              return {"ok": False, "error": f"{type(e).__name__}: {e}"}
+
+
+      def run(model, registry, user_message, max_steps=5):
+          messages = [{"role": "user", "content": user_message}]
+          for _ in range(max_steps):
+              reply = model(messages)
+              if reply["type"] == "text":
+                  messages.append({"role": "assistant", "content": reply["text"]})
+                  return reply["text"], messages
+              messages.append({"role": "assistant", "tool_call": reply})
+              result = call_tool(registry, reply["name"], reply["input"])
+              messages.append({"role": "tool", "name": reply["name"], "content": result})
+          return "stopped: step limit reached", messages
+      ```
+
+      That's the whole of "function calling", and every agent framework you'll meet is this loop plus
+      bookkeeping. Writing it once means you can always debug what a framework is doing for you.

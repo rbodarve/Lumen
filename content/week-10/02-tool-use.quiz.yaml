@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In tool use, who executes the function?"
+    choices: ["The model, in a sandbox", "Your code: the model only emits a structured request",
+              "The API provider", "Nobody; it's simulated"]
+    answer: 1
+    explain: "That's why you can validate, refuse, or require confirmation before anything happens."
+
+  - id: q2
+    type: mcq
+    prompt: "What are the three parts of a tool definition?"
+    choices: ["Name, code, tests", "Name, description, JSON schema for the arguments",
+              "Endpoint, key, timeout", "Prompt, temperature, model"]
+    answer: 1
+    explain: "Every provider's format differs in wrapping but wants exactly these three."
+
+  - id: q3
+    type: mcq
+    prompt: "A tool call arrives with a missing required argument. What's the best response?"
+    choices: ["Crash the request", "Return a validation error message to the model so it can retry",
+              "Guess the value", "Silently use None"]
+    answer: 1
+    explain: "Errors are feedback; models usually fix themselves when told precisely what was wrong."
+
+  - id: q4
+    type: short
+    prompt: "What should you generate a tool's argument schema from, to keep one source of truth? (library name)"
+    answer: ["pydantic", "Pydantic", "a pydantic model"]
+    explain: "model_json_schema() gives the JSON Schema, and the same class validates the arguments."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does a tool description deserve as much care as a prompt?"
+    choices: ["It's shown to users", "It's the only thing telling the model when to use the tool and when not to",
+              "It sets the temperature", "It defines the return type"]
+    answer: 1
+    explain: "Overlapping or vague descriptions produce near-random tool choices."
+    source: {id: anthropic-building-effective-agents, scope: "Appendix 2: prompt engineering your tools", page: 13}
+
+  - id: q6
+    type: multi
+    prompt: "Which are sensible safeguards around tools? (choose all that apply)"
+    choices: ["Read-only credentials where possible", "A cap on tool calls per request",
+              "Human confirmation before irreversible actions", "Passing model output straight into a shell command"]
+    answer: [0, 1, 2]
+    explain: "Never concatenate model output into a shell or SQL statement; use allow-lists and parameters."

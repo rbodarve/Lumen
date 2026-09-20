@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The tool-use loop"
+    back: "Send messages + tool definitions → model returns text or a tool call → you validate and execute → append the result → repeat."
+  - id: c2
+    front: "What makes up a tool definition?"
+    back: "Name, description (a prompt in disguise), and a JSON Schema for the arguments."
+  - id: c3
+    front: "Who runs the tool?"
+    back: "Your code. The model only requests the call, so you can validate, refuse or require confirmation."
+  - id: c4
+    front: "What to do with an invalid tool call"
+    back: "Return the validation error as the tool result; the model usually corrects itself. Cap and count retries."
+  - id: c5
+    front: "Four tool-design rules"
+    back: "Few and distinct tools; descriptions saying when (not) to use them; formats the model writes naturally; compact results."
+  - id: c6
+    front: "Tool safeguards"
+    back: "Least privilege, allow-lists, no string-concatenated SQL/shell, confirmation for irreversible actions, timeouts and call caps."
