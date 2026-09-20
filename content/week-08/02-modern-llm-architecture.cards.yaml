@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "RMSNorm formula"
+    back: "$x / \\sqrt{\\frac{1}{d}\\sum x_i^2 + \\epsilon} \\odot \\mathbf{g}$: no mean subtraction, no bias."
+  - id: c2
+    front: "SwiGLU"
+    back: "$(\\text{SiLU}(xW_1) \\odot xW_3)W_2$, hidden size about 8d/3 so the parameter count matches a 4d GELU MLP."
+  - id: c3
+    front: "RoPE in one sentence"
+    back: "Rotate query and key pairs by an angle proportional to position, so attention depends on relative distance."
+  - id: c4
+    front: "KV cache size formula"
+    back: "2 × layers × kv_heads × head_dim × bytes × tokens, per sequence."
+  - id: c5
+    front: "Grouped-query attention"
+    back: "Several query heads share one set of keys and values: 4× smaller KV cache in Llama 3 8B (128 KB/token)."
+  - id: c6
+    front: "Five changes from GPT-2 to Llama-style"
+    back: "RMSNorm, RoPE, SwiGLU, grouped-query attention, no biases (all pre-norm)."

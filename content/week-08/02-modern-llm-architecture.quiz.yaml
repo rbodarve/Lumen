@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "How does RMSNorm differ from LayerNorm?"
+    choices: ["It normalises across the batch", "It skips mean subtraction (and the bias): just divide by the root-mean-square and scale",
+              "It has no learned parameters", "It's applied after each sub-layer"]
+    answer: 1
+    explain: "Same stabilising effect, fewer operations."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does a SwiGLU MLP use a hidden size of about 8d/3 instead of 4d?"
+    choices: ["To save memory at inference only", "It has three weight matrices instead of two, so the smaller hidden size keeps the parameter count similar",
+              "Because of RoPE", "To match the number of heads"]
+    answer: 1
+    explain: "3 × d × (8d/3) = 8d², the same as GPT-2's 2 × d × 4d."
+
+  - id: q3
+    type: mcq
+    prompt: "What does RoPE encode?"
+    choices: ["Absolute position, added to the embedding", "Relative position, by rotating queries and keys so the dot product depends on m − n",
+              "The attention mask", "Token frequency"]
+    answer: 1
+    explain: "Rotation by position makes attention scores depend on distance, and allows context extension."
+    source: {id: umar-llama-explained, scope: "Rotary position embeddings"}
+
+  - id: q4
+    type: short
+    prompt: "Llama 3 8B stores 128 KB of KV cache per token. Roughly how many GB for an 8,192-token context? (1 decimal)"
+    answer: ["1.1", "1.07", "about 1", "1.0"]
+    explain: "128 KB × 8,192 ≈ 1.07 GB, per sequence."
+
+  - id: q5
+    type: mcq
+    prompt: "What does grouped-query attention share between heads?"
+    choices: ["The queries", "The keys and values", "The output projection", "The positional encodings"]
+    answer: 1
+    explain: "Several query heads share one KV head, shrinking the cache 4× in Llama 3 8B."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true of a Llama-style model? (choose all that apply)"
+    choices: ["Most parameters are in the feed-forward layers", "Linear layers usually have no bias",
+              "Normalisation is applied before each sub-layer", "It uses learned absolute position embeddings"]
+    answer: [0, 1, 2]
+    explain: "Positions come from RoPE, not a learned table."
