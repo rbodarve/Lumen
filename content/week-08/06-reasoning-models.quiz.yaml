@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does writing out reasoning steps improve an LLM's answers?"
+    choices: ["It retrains the model", "Each token is another forward pass, so the text acts as both extra computation and a scratchpad",
+              "It increases the parameter count", "It changes the tokenizer"]
+    answer: 1
+    explain: "The model has no hidden scratchpad; what it writes is what it can reuse."
+
+  - id: q2
+    type: mcq
+    prompt: "What makes RL with verifiable rewards (RLVR) different from RLHF?"
+    choices: ["It needs more labellers", "Correctness is checked by a program (tests, known answers), so there's no learned reward model to hack",
+              "It skips pretraining", "It only works for chat"]
+    answer: 1
+    explain: "That's why maths and code are the natural domains for it."
+    source: {id: raschka-reasoning-llms, scope: "Pure reinforcement learning", page: 10}
+
+  - id: q3
+    type: mcq
+    prompt: "A model answers correctly 40% of the time. What does majority voting over 21 samples give, roughly?"
+    choices: ["About 0.40", "About 0.17: voting amplifies the wrong answer", "About 0.83", "About 0.99"]
+    answer: 1
+    explain: "Below 50%, self-consistency makes things worse."
+
+  - id: q4
+    type: short
+    prompt: "With a verifier and p = 0.6 per attempt, what is the success rate of best-of-4? (2 decimals)"
+    answer: ["0.97", "0.974", "0.9744"]
+    explain: "1 − 0.4⁴ = 0.9744, far better than voting, because correct answers can be recognised."
+
+  - id: q5
+    type: mcq
+    prompt: "Which task is LEAST likely to benefit from a reasoning model?"
+    choices: ["Multi-step algebra", "Debugging a failing test", "Classifying a support email into one of 8 categories", "Planning a multi-step migration"]
+    answer: 2
+    explain: "Short classification gains little and pays 5-20× the cost and latency."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Long reasoning can make easy questions worse (overthinking)", "A visible reasoning trace faithfully explains how the answer was produced",
+              "Distillation on reasoning traces is how many small reasoning models are made", "Thinking tokens are billed and add latency"]
+    answer: [0, 2, 3]
+    explain: "Traces can be unfaithful: evaluate the answer, don't treat the trace as an audit trail."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why chain-of-thought works, mechanically"
+    back: "Each token is another forward pass; written steps are the model's only scratchpad and extra computation."
+  - id: c2
+    front: "RLVR (RL with verifiable rewards)"
+    back: "Reward correct final answers checked by a program (tests, known solutions): no reward model, so little to hack."
+  - id: c3
+    front: "Four ways to build reasoning models"
+    back: "Inference-time scaling; pure RL; SFT on traces + RL; distillation of traces into a smaller model."
+  - id: c4
+    front: "Self-consistency (majority voting)"
+    back: "Sample n answers, take the most common. Helps only when single-answer accuracy > 50%; it amplifies the model's tendency."
+  - id: c5
+    front: "Best-of-n with a verifier"
+    back: "Success = 1 − (1 − p)ⁿ (p=0.6, n=4 → 0.97): possible only when answers can be checked."
+  - id: c6
+    front: "When NOT to use a reasoning model"
+    back: "Simple lookups/classification, format conversion, retrieval-bound answers, latency-sensitive or high-volume paths."

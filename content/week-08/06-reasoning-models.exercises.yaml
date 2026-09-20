@@ -1,0 +1,147 @@
+exercises:
+  - id: e1
+    title: "Majority voting, exactly"
+    minutes: 15
+    prompt: |
+      - `majority_vote(answers)`: the most common answer in a list; break ties by returning the one that
+        appeared **first** among the tied answers.
+      - `majority_correct_prob(p, n)`: the probability that a majority of `n` independent samples is correct,
+        when each is correct with probability `p` (use `math.comb`; assume `n` is odd).
+
+      Reproduce the lesson's table and see where voting stops helping.
+    starter: |
+      from math import comb
+
+
+      def majority_vote(answers):
+          return None
+
+
+      def majority_correct_prob(p, n):
+          return 0.0
+    checks:
+      - name: "voting, including a tie"
+        code: |
+          assert student.majority_vote(["42", "42", "7"]) == "42"
+          assert student.majority_vote(["b", "a", "a", "b", "c"]) == "b", "ties go to whichever appeared first"
+          assert student.majority_vote([3]) == 3
+      - name: "the lesson's numbers"
+        code: |
+          assert abs(student.majority_correct_prob(0.6, 5) - 0.68256) < 1e-5
+          assert abs(student.majority_correct_prob(0.8, 11) - 0.98835) < 1e-5
+          assert abs(student.majority_correct_prob(0.6, 1) - 0.6) < 1e-12
+      - name: "below 50% voting makes it worse"
+        code: |
+          assert student.majority_correct_prob(0.4, 21) < 0.4
+          assert abs(student.majority_correct_prob(0.4, 21) - 0.17438) < 1e-4
+          assert student.majority_correct_prob(0.5, 9) == 0.5 or abs(student.majority_correct_prob(0.5, 9) - 0.5) < 1e-9
+    hints:
+      - "`sum(comb(n, k) * p**k * (1 - p)**(n - k) for k in range(n // 2 + 1, n + 1))`"
+      - "For the tie rule, `max(set, key=...)` isn't stable; count first, then scan the original list."
+    solution: |
+      ```python
+      from collections import Counter
+      from math import comb
+
+
+      def majority_vote(answers):
+          counts = Counter(answers)
+          best = max(counts.values())
+          for a in answers:                      # first one that reaches the top count
+              if counts[a] == best:
+                  return a
+
+
+      def majority_correct_prob(p, n):
+          return sum(comb(n, k) * p ** k * (1 - p) ** (n - k) for k in range(n // 2 + 1, n + 1))
+      ```
+
+  - id: e2
+    title: "Best-of-n and what it costs"
+    minutes: 15
+    prompt: |
+      - `best_of_n_prob(p, n)`: $1 - (1-p)^n$, the chance at least one of `n` attempts is correct (usable only
+        with a verifier).
+      - `samples_needed(p, target)`: the smallest `n` reaching at least `target` success probability.
+      - `cost_per_solved(p, n, tokens_per_attempt, dollars_per_1k_tokens)`: expected dollars per *solved*
+        problem, i.e. the cost of `n` attempts divided by the success probability.
+
+      Then find the `n` that minimises cost per solved problem for p = 0.3.
+    starter: |
+      def best_of_n_prob(p, n):
+          return 0.0
+
+
+      def samples_needed(p, target):
+          return 1
+
+
+      def cost_per_solved(p, n, tokens_per_attempt, dollars_per_1k_tokens):
+          return 0.0
+    checks:
+      - name: "the lesson's numbers"
+        code: |
+          assert abs(student.best_of_n_prob(0.6, 4) - 0.9744) < 1e-9
+          assert abs(student.best_of_n_prob(0.6, 1) - 0.6) < 1e-12
+          assert student.samples_needed(0.6, 0.95) == 4, f"got {student.samples_needed(0.6, 0.95)}"
+          assert student.samples_needed(0.3, 0.99) == 13, f"got {student.samples_needed(0.3, 0.99)}"
+      - name: "cost per solved problem"
+        code: |
+          c1 = student.cost_per_solved(0.5, 1, 1000, 3.0)
+          assert abs(c1 - 6.0) < 1e-9, f"got {c1}"
+          c2 = student.cost_per_solved(0.5, 2, 1000, 3.0)
+          assert abs(c2 - 8.0) < 1e-9, f"got {c2}"
+      - name: "more samples cost more per solved problem once the rate is high"
+        code: |
+          costs = [student.cost_per_solved(0.3, n, 1000, 3.0) for n in range(1, 8)]
+          assert costs[0] == min(costs), f"n=1 should be cheapest per solved problem here: {[round(c, 2) for c in costs]}"
+    hints:
+      - "Loop n upward until best_of_n_prob reaches the target."
+      - "cost = n * tokens_per_attempt / 1000 * price, divided by best_of_n_prob(p, n)."
+    solution: |
+      ```python
+      def best_of_n_prob(p, n):
+          return 1 - (1 - p) ** n
+
+
+      def samples_needed(p, target):
+          n = 1
+          while best_of_n_prob(p, n) < target:
+              n += 1
+          return n
+
+
+      def cost_per_solved(p, n, tokens_per_attempt, dollars_per_1k_tokens):
+          cost = n * tokens_per_attempt / 1000 * dollars_per_1k_tokens
+          return cost / best_of_n_prob(p, n)
+      ```
+
+      Cost per *solved* problem is lowest at n = 1 and rises with n, while cost per *attempted* problem stays
+      flat. So best-of-n buys coverage, not efficiency: use it when an unsolved problem costs more than the
+      extra tokens (an unfixed bug, a failed extraction), not to save money.
+
+  - id: e3
+    title: "Reasoning model or not?"
+    minutes: 15
+    prompt: |
+      For each, decide: plain model, plain model with chain-of-thought prompting, sampling + voting or a
+      verifier, or a reasoning model. Give one sentence of justification, including the cost consideration.
+
+      1. Routing 50,000 support tickets a day into 8 categories.
+      2. Migrating a 200-file codebase to a new API, one file at a time, with a test suite.
+      3. Answering questions about a company handbook that's retrieved into the prompt.
+      4. A weekly report that reconciles three spreadsheets and explains discrepancies.
+      5. A competitive-programming problem, where you can run the sample tests.
+    solution: |
+      1. **Plain model** (and consider a fine-tuned small one, week 8 lesson 3). Volume is huge, the task is
+         short, and reasoning tokens would multiply cost for little gain.
+      2. **Reasoning model, plus the verifier you already have**: the tests. Each file is multi-step, errors
+         are expensive to find later, and the test suite makes best-of-n usable. Cost per file is trivial
+         next to an engineer's time.
+      3. **Plain model with the retrieved context.** The difficulty is retrieval, not reasoning; a reasoning
+         model can't invent a passage it wasn't given. Spend the effort on retrieval quality (week 10).
+      4. **Chain-of-thought on a strong plain model**, or a reasoning model if the reconciliation is genuinely
+         multi-step. It runs weekly, so latency doesn't matter and the cost is negligible; ask for the
+         intermediate arithmetic so a human can check it.
+      5. **Reasoning model with best-of-n against the sample tests.** Verifiable, high value per solve, and
+         exactly the setting RLVR-trained models were built for.
