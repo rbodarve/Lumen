@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why collect preference comparisons instead of more demonstration data?"
+    choices: ["Comparisons are more expensive but more accurate", "Judging which of two answers is better is far easier than writing the ideal answer",
+              "Comparisons need no labellers", "SFT can't be done on chat data"]
+    answer: 1
+    explain: "For open-ended questions there's no single right answer, but people can compare."
+    source: {id: chip-rlhf, scope: "Why RLHF", page: 1}
+
+  - id: q2
+    type: mcq
+    prompt: "In the Bradley-Terry reward model, what is P(y_w ≻ y_l)?"
+    choices: ["r_w / r_l", "σ(r_w − r_l)", "softmax over the vocabulary", "1 − r_l"]
+    answer: 1
+    explain: "A reward gap of 1 gives σ(1) ≈ 0.73."
+
+  - id: q3
+    type: mcq
+    prompt: "What does the KL penalty in RLHF do?"
+    choices: ["Speeds up training", "Keeps the policy close to the SFT reference, limiting reward hacking",
+              "Increases the reward", "Replaces the reward model"]
+    answer: 1
+    explain: "Optimising a proxy reward without constraint breaks it (Goodhart's law)."
+
+  - id: q4
+    type: short
+    prompt: "In DPO, what is the loss when the policy is identical to the reference model? (3 decimals)"
+    answer: ["0.693", "0.6931", "log 2", "ln 2"]
+    explain: "The logits are 0, so the loss is −log σ(0) = −log 0.5 = 0.693."
+
+  - id: q5
+    type: mcq
+    prompt: "What does DPO remove compared with RLHF?"
+    choices: ["The reference model", "The separate reward model and the RL loop",
+              "The preference data", "The need for SFT"]
+    answer: 1
+    explain: "DPO trains the policy directly on pairs, keeping only a frozen reference."
+    source: {id: mllm-when-why-finetune, scope: "Direct Preference Optimization", page: 5}
+
+  - id: q6
+    type: multi
+    prompt: "Which are known failure modes of preference optimisation? (choose all that apply)"
+    choices: ["Length bias: longer answers get preferred", "Sycophancy: agreeing with the user",
+              "Hallucination being fully solved", "Reward hacking when the proxy is over-optimised"]
+    answer: [0, 1, 3]
+    explain: "Alignment doesn't fix hallucination: preferences reward answers that look right."

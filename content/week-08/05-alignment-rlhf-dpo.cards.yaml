@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The three training phases of a chat model"
+    back: "Pretraining (next token) → SFT (imitate demonstrations) → preference optimisation (RLHF or DPO)."
+  - id: c2
+    front: "Bradley-Terry preference model"
+    back: "$P(y_w \\succ y_l) = \\sigma(r_w - r_l)$; reward-model loss $-\\log\\sigma(r_w - r_l)$."
+  - id: c3
+    front: "Why RLHF needs a KL penalty"
+    back: "The reward model is a proxy; unconstrained optimisation reward-hacks it. KL keeps the policy near the SFT reference."
+  - id: c4
+    front: "The DPO loss"
+    back: "$-\\log\\sigma(\\beta[(\\log\\pi_\\theta(y_w) - \\log\\pi_{ref}(y_w)) - (\\log\\pi_\\theta(y_l) - \\log\\pi_{ref}(y_l))])$"
+  - id: c5
+    front: "What β controls in DPO"
+    back: "How far the policy may move from the reference: small β stays close, large β risks degeneration (0.1-0.5 typical)."
+  - id: c6
+    front: "Three things alignment does NOT fix"
+    back: "Hallucination, missing knowledge, and jailbreak robustness; it shapes behaviour, not facts."

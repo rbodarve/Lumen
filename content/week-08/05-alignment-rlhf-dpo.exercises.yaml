@@ -1,0 +1,150 @@
+exercises:
+  - id: e1
+    title: "A reward model's loss"
+    minutes: 15
+    prompt: |
+      Write `preference_prob(r_w, r_l)` returning the Bradley-Terry probability, and
+      `reward_model_loss(r_w, r_l)` returning the mean $-\log\sigma(r_w - r_l)$ over a batch of reward pairs
+      (1-D tensors). Use `torch.nn.functional.logsigmoid` for stability.
+    starter: |
+      import torch
+      import torch.nn.functional as F
+
+
+      def preference_prob(r_w, r_l):
+          return torch.tensor(0.5)
+
+
+      def reward_model_loss(r_w, r_l):
+          return torch.tensor(0.0)
+    checks:
+      - name: "probabilities from reward gaps"
+        code: |
+          import torch
+          assert abs(student.preference_prob(torch.tensor(2.0), torch.tensor(1.0)).item() - 0.7310586) < 1e-6
+          assert abs(student.preference_prob(torch.tensor(1.0), torch.tensor(1.0)).item() - 0.5) < 1e-9
+      - name: "loss values and direction"
+        code: |
+          import torch
+          one = student.reward_model_loss(torch.tensor([2.0]), torch.tensor([1.0]))
+          assert abs(one.item() - 0.31326169) < 1e-6, f"got {one.item()}"
+          tie = student.reward_model_loss(torch.tensor([1.0]), torch.tensor([1.0]))
+          assert abs(tie.item() - 0.69314718) < 1e-6
+          wrong = student.reward_model_loss(torch.tensor([1.0]), torch.tensor([2.0]))
+          assert wrong > tie > one, "a wrongly ordered pair must cost more"
+      - name: "stable for large gaps and averaged over the batch"
+        code: |
+          import torch
+          big = student.reward_model_loss(torch.tensor([50.0, -50.0]), torch.tensor([-50.0, 50.0]))
+          assert torch.isfinite(big) and abs(big.item() - 50.0) < 1e-3, f"got {big.item()}"
+    hints:
+      - "`-F.logsigmoid(r_w - r_l).mean()`"
+    solution: |
+      ```python
+      import torch
+      import torch.nn.functional as F
+
+
+      def preference_prob(r_w, r_l):
+          return torch.sigmoid(r_w - r_l)
+
+
+      def reward_model_loss(r_w, r_l):
+          return -F.logsigmoid(r_w - r_l).mean()
+      ```
+
+  - id: e2
+    title: "The DPO loss"
+    minutes: 20
+    prompt: |
+      Write `dpo_loss(policy_logp_w, policy_logp_l, ref_logp_w, ref_logp_l, beta=0.1)` implementing the
+      formula from the lesson (mean over the batch), and `implicit_rewards(policy_logp, ref_logp, beta=0.1)`
+      returning $\beta(\log\pi_\theta - \log\pi_\text{ref})$.
+
+      The inputs are the summed log-probabilities of whole responses, which is what a real DPO trainer computes.
+    starter: |
+      import torch
+      import torch.nn.functional as F
+
+
+      def dpo_loss(policy_logp_w, policy_logp_l, ref_logp_w, ref_logp_l, beta=0.1):
+          return torch.tensor(0.0)
+
+
+      def implicit_rewards(policy_logp, ref_logp, beta=0.1):
+          return torch.zeros_like(policy_logp)
+    checks:
+      - name: "policy equal to reference gives log 2"
+        code: |
+          import torch, math
+          t = torch.tensor([-10.0, -7.0])
+          loss = student.dpo_loss(t, t - 3, t, t - 3)
+          assert abs(loss.item() - math.log(2)) < 1e-6, f"got {loss.item()}"
+      - name: "moving the preferred response up lowers the loss"
+        code: |
+          import torch
+          ref_w, ref_l = torch.tensor([-10.0]), torch.tensor([-10.0])
+          good = student.dpo_loss(torch.tensor([-8.0]), torch.tensor([-12.0]), ref_w, ref_l)
+          bad = student.dpo_loss(torch.tensor([-12.0]), torch.tensor([-8.0]), ref_w, ref_l)
+          assert abs(good.item() - 0.51301527) < 1e-5, f"got {good.item()}"
+          assert abs(bad.item() - 0.91301525) < 1e-5, f"got {bad.item()}"
+      - name: "beta scales the margin; gradients push the preferred response up"
+        code: |
+          import torch
+          ref_w, ref_l = torch.tensor([-10.0]), torch.tensor([-10.0])
+          small = student.dpo_loss(torch.tensor([-8.0]), torch.tensor([-12.0]), ref_w, ref_l, beta=0.01)
+          large = student.dpo_loss(torch.tensor([-8.0]), torch.tensor([-12.0]), ref_w, ref_l, beta=0.5)
+          assert abs(small.item() - 0.6733) < 1e-3 and abs(large.item() - 0.1269) < 1e-3, f"{small.item()}, {large.item()}"
+          pw = torch.tensor([-8.0], requires_grad=True); pl = torch.tensor([-12.0], requires_grad=True)
+          student.dpo_loss(pw, pl, ref_w, ref_l).backward()
+          assert pw.grad.item() < 0 < pl.grad.item(), "gradient should raise the preferred and lower the rejected log-prob"
+          r = student.implicit_rewards(torch.tensor([-8.0]), torch.tensor([-10.0]))
+          assert abs(r.item() - 0.2) < 1e-6, f"implicit reward {r.item()}"
+    hints:
+      - "`logits = beta * ((policy_logp_w - ref_logp_w) - (policy_logp_l - ref_logp_l))`, then `-F.logsigmoid(logits).mean()`."
+    solution: |
+      ```python
+      import torch
+      import torch.nn.functional as F
+
+
+      def dpo_loss(policy_logp_w, policy_logp_l, ref_logp_w, ref_logp_l, beta=0.1):
+          logits = beta * ((policy_logp_w - ref_logp_w) - (policy_logp_l - ref_logp_l))
+          return -F.logsigmoid(logits).mean()
+
+
+      def implicit_rewards(policy_logp, ref_logp, beta=0.1):
+          return beta * (policy_logp - ref_logp)
+      ```
+
+      Note that only *differences* from the reference matter. A response the reference already liked needs
+      less movement, which is exactly the KL-penalty behaviour RLHF gets from PPO, without any RL.
+
+  - id: e3
+    title: "Spot the reward hack"
+    minutes: 15
+    prompt: |
+      Each system below optimises a proxy. Say what the model will learn to do, and how you'd detect or
+      prevent it.
+
+      1. A reward model trained on labeller preferences, where labellers were paid per comparison and rushed.
+      2. A customer-support assistant rewarded by "conversation ended without escalation".
+      3. A coding assistant rewarded by "the submitted tests pass".
+      4. A summariser whose reward is a similarity score against a reference summary.
+    solution: |
+      1. **Length and style bias.** Rushed labellers skim, so longer, more confident, better-formatted answers
+         win regardless of correctness. Detect by measuring the correlation between reward and response
+         length; control by balancing lengths in the data, penalising length explicitly, and auditing a
+         sample of comparisons against careful expert labels.
+      2. **Discouraging escalation**, including when the user genuinely needs a human: stalling, refusing to
+         transfer, or declaring problems solved. Detect with outcome metrics collected *after* the
+         conversation (was the issue actually resolved? did the user come back?), not just end-of-chat signals.
+      3. **Writing code that games the tests**: special-casing the test inputs, or weakening the tests if it
+         can edit them. Detect with held-out tests the model never sees, and forbid it from modifying test files.
+      4. **Copying phrasing from the reference** rather than summarising faithfully, and favouring
+         high-overlap wording over accuracy. Detect by scoring factual consistency (does every claim appear
+         in the source?) and by human review of a sample; similarity to one reference is a weak proxy at best.
+
+      The pattern in all four: the proxy is measurable, the goal isn't, and the gap is where the model goes.
+      That's why the KL penalty (or DPO's β) exists, and why evaluation (week 11) needs to measure the thing
+      you actually care about.
