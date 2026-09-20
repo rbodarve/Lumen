@@ -26,8 +26,8 @@ other in advance.
 Without a protocol, connecting *M* applications to *N* data sources or tools means writing *M × N*
 integrations: your chat app needs custom code for Postgres, GitHub, your internal API; so does the next
 app. With a shared protocol it becomes *M + N*: each application speaks MCP once, each system exposes MCP
-once. That's the same argument as any standard interface (drivers, LSP for editors), applied to model
-context.
+once. The documentation's own analogy: MCP is **a USB-C port for AI applications**, a standardised way to
+connect them to external systems, in the same spirit as device drivers or the language server protocol.
 
 ## Architecture
 
