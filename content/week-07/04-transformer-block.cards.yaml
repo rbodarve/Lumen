@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Multi-head attention"
+    back: "Split d into h heads of d/h, attend in each, concatenate, then mix with an output projection W_O."
+  - id: c2
+    front: "Transformer block (pre-norm)"
+    back: "x = x + attn(LN(x)); x = x + mlp(LN(x)), with the MLP hidden size about 4d."
+  - id: c3
+    front: "Attention vs MLP, in a block"
+    back: "Attention moves information between positions; the MLP processes each position and holds ~2/3 of the parameters."
+  - id: c4
+    front: "Why residual connections?"
+    back: "Gradients flow straight through many layers, and each block makes a small edit to a shared residual stream."
+  - id: c5
+    front: "Positional encoding families"
+    back: "Absolute: sinusoidal or learned vectors added to embeddings. Relative/rotary (RoPE): rotate q and k by position; now standard."
+  - id: c6
+    front: "Encoder-only vs decoder-only vs encoder-decoder"
+    back: "BERT (bidirectional, embeddings/classification); GPT/Llama (causal, generation); T5 (sequence-to-sequence with cross-attention)."

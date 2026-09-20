@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A model has d_model = 768 and 12 heads. What is each head's dimension?"
+    choices: ["768", "64", "12", "9216"]
+    answer: 1
+    explain: "768 / 12 = 64; the heads split the model dimension, so the cost stays the same."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does a transformer need positional encodings?"
+    choices: ["To normalise activations", "Attention is permutation-invariant, so order has to be supplied",
+              "To reduce the parameter count", "To mask the future"]
+    answer: 1
+    explain: "Without positions, shuffling the tokens wouldn't change the outputs."
+
+  - id: q3
+    type: mcq
+    prompt: "In a transformer block, which part moves information between positions?"
+    choices: ["The MLP", "Attention", "Layer norm", "The residual connection"]
+    answer: 1
+    explain: "Attention communicates between positions; the MLP processes each position separately."
+    source: {id: eyan-attention, scope: "Why have multiple attention layers?", page: 2}
+
+  - id: q4
+    type: short
+    prompt: "Which architecture family are GPT, Llama and most chat models? (two words, e.g. 'x-only')"
+    answer: ["decoder-only", "decoder only", "decoder-only transformer"]
+    explain: "Decoder-only, trained with causal attention to predict the next token."
+
+  - id: q5
+    type: mcq
+    prompt: "Roughly what share of a transformer block's parameters is in the MLP?"
+    choices: ["About a third", "About two thirds", "Almost none", "All of them"]
+    answer: 1
+    explain: "About 8d² for the MLP vs 4d² for attention, so two thirds of ~12d²."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Residual connections help gradients reach early layers", "Pre-norm (LayerNorm before each sub-layer) trains more stably than post-norm",
+              "RoPE encodes relative position by rotating queries and keys", "BERT uses causal masking"]
+    answer: [0, 1, 2]
+    explain: "BERT is encoder-only with bidirectional attention: every token sees every other."

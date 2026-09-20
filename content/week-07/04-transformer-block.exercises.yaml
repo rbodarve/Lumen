@@ -1,0 +1,197 @@
+exercises:
+  - id: e1
+    title: "Multi-head attention"
+    minutes: 20
+    prompt: |
+      Write `MultiHeadAttention(nn.Module)` with `__init__(self, d_model, n_heads)` and `forward(self, x)` for
+      `x` of shape `(batch, seq, d_model)`, exactly as in the lesson: one `nn.Linear(d_model, 3 * d_model)`
+      named `self.qkv`, causal `F.scaled_dot_product_attention`, and an output projection `self.out`.
+    starter: |
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      class MultiHeadAttention(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.h, self.dk = n_heads, d_model // n_heads
+              self.qkv = nn.Linear(d_model, 3 * d_model)
+              self.out = nn.Linear(d_model, d_model)
+
+          def forward(self, x):
+              return x
+    checks:
+      - name: "shape and parameter count"
+        code: |
+          import torch
+          m = student.MultiHeadAttention(64, 8)
+          assert m(torch.randn(2, 5, 64)).shape == (2, 5, 64)
+          n = sum(p.numel() for p in m.parameters())
+          assert n == 3 * 64 * 64 + 3 * 64 + 64 * 64 + 64, f"{n} parameters"
+      - name: "causal: the first position's output ignores later tokens"
+        code: |
+          import torch
+          torch.manual_seed(0)
+          m = student.MultiHeadAttention(32, 4).eval()
+          x = torch.randn(1, 6, 32)
+          x2 = x.clone(); x2[0, 3:] = torch.randn(3, 32)     # change the future only
+          with torch.no_grad():
+              a, b = m(x), m(x2)
+          assert torch.allclose(a[0, :3], b[0, :3], atol=1e-6), "earlier positions changed: is the attention causal?"
+          assert not torch.allclose(a[0, 3:], b[0, 3:], atol=1e-6)
+      - name: "heads really split the dimension"
+        code: |
+          import torch
+          torch.manual_seed(0)
+          one = student.MultiHeadAttention(16, 1); many = student.MultiHeadAttention(16, 4)
+          many.load_state_dict(one.state_dict())
+          x = torch.randn(1, 7, 16)
+          with torch.no_grad():
+              assert not torch.allclose(one(x), many(x), atol=1e-5), "1 head and 4 heads should differ with the same weights"
+    hints:
+      - "`q, k, v = self.qkv(x).split(D, dim=2)`, then `t.view(B, T, self.h, self.dk).transpose(1, 2)` for each."
+      - "After attention: `o.transpose(1, 2).reshape(B, T, D)` before `self.out`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      class MultiHeadAttention(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.h, self.dk = n_heads, d_model // n_heads
+              self.qkv = nn.Linear(d_model, 3 * d_model)
+              self.out = nn.Linear(d_model, d_model)
+
+          def forward(self, x):
+              B, T, D = x.shape
+              q, k, v = self.qkv(x).split(D, dim=2)
+              q, k, v = [t.view(B, T, self.h, self.dk).transpose(1, 2) for t in (q, k, v)]
+              o = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+              return self.out(o.transpose(1, 2).reshape(B, T, D))
+      ```
+
+  - id: e2
+    title: "A transformer block"
+    minutes: 20
+    prompt: |
+      Write `Block(nn.Module)` with `__init__(self, d_model, n_heads)`: pre-norm attention with a residual,
+      then pre-norm MLP (hidden size `4 * d_model`, GELU) with a residual. Reuse your `MultiHeadAttention`
+      (copy it into the file).
+    starter: |
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      class Block(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+
+          def forward(self, x):
+              return x
+    checks:
+      - name: "GPT-2 small's block has 7,087,872 parameters"
+        code: |
+          n = sum(p.numel() for p in student.Block(768, 12).parameters())
+          assert n == 7087872, f"got {n}"
+      - name: "shape is preserved"
+        code: |
+          import torch
+          assert student.Block(64, 8)(torch.randn(3, 9, 64)).shape == (3, 9, 64)
+      - name: "residual: zeroing the sub-layer outputs makes it the identity"
+        code: |
+          import torch
+          from torch import nn
+          torch.manual_seed(0)
+          b = student.Block(32, 4).eval()
+          with torch.no_grad():
+              for name, p in b.named_parameters():
+                  if "out" in name or name.endswith("mlp.2.weight") or name.endswith("mlp.2.bias"):
+                      p.zero_()
+          x = torch.randn(1, 5, 32)
+          with torch.no_grad():
+              assert torch.allclose(b(x), x, atol=1e-6), "without residual connections this can't hold"
+    hints:
+      - "`self.ln1`, `self.attn`, `self.ln2`, `self.mlp = nn.Sequential(nn.Linear(d, 4*d), nn.GELU(), nn.Linear(4*d, d))`."
+      - "forward: `x = x + self.attn(self.ln1(x))` then `return x + self.mlp(self.ln2(x))`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      class MultiHeadAttention(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.h, self.dk = n_heads, d_model // n_heads
+              self.qkv = nn.Linear(d_model, 3 * d_model)
+              self.out = nn.Linear(d_model, d_model)
+
+          def forward(self, x):
+              B, T, D = x.shape
+              q, k, v = self.qkv(x).split(D, dim=2)
+              q, k, v = [t.view(B, T, self.h, self.dk).transpose(1, 2) for t in (q, k, v)]
+              o = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+              return self.out(o.transpose(1, 2).reshape(B, T, D))
+
+
+      class Block(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.ln1 = nn.LayerNorm(d_model)
+              self.attn = MultiHeadAttention(d_model, n_heads)
+              self.ln2 = nn.LayerNorm(d_model)
+              self.mlp = nn.Sequential(nn.Linear(d_model, 4 * d_model), nn.GELU(),
+                                       nn.Linear(4 * d_model, d_model))
+
+          def forward(self, x):
+              x = x + self.attn(self.ln1(x))
+              return x + self.mlp(self.ln2(x))
+      ```
+
+  - id: e3
+    title: "Count a model's parameters"
+    minutes: 15
+    prompt: |
+      Write `gpt_params(vocab, ctx, d_model, n_layers)` returning the parameter count of a GPT-2-style model
+      with learned positional embeddings, weight tying (so the output layer adds none) and a final LayerNorm:
+
+      - embeddings: `vocab * d + ctx * d`
+      - per layer: `4*d*d + 4*d` (attention weights and biases) + `2*d*4*d + 4*d + d` (MLP) + `2*2*d` (two LayerNorms)
+      - plus `2 * d` for the final LayerNorm
+
+      Check it against GPT-2 small, then try d = 4096, 32 layers.
+    starter: |
+      def gpt_params(vocab, ctx, d_model, n_layers):
+          return 0
+    checks:
+      - name: "GPT-2 small is 124.4M"
+        code: |
+          n = student.gpt_params(50257, 1024, 768, 12)
+          assert n == 124439808, f"got {n:,}"
+      - name: "one layer matches the Block count"
+        code: |
+          a = student.gpt_params(1, 1, 768, 1); b = student.gpt_params(1, 1, 768, 2)
+          assert b - a == 7087872, f"per-layer difference {b - a:,}"
+      - name: "a 7B-scale configuration"
+        code: |
+          n = student.gpt_params(32000, 4096, 4096, 32)
+          assert 6.4e9 < n < 6.6e9, f"got {n:,}"
+    hints:
+      - "It's pure arithmetic; write the three parts and add them."
+    solution: |
+      ```python
+      def gpt_params(vocab, ctx, d_model, n_layers):
+          d = d_model
+          embeddings = vocab * d + ctx * d
+          per_layer = 4 * d * d + 4 * d + 2 * d * 4 * d + 4 * d + d + 2 * 2 * d
+          return embeddings + n_layers * per_layer + 2 * d
+      ```
+
+      The 4096-dimension, 32-layer configuration lands near 6.5B parameters, roughly a "7B" model. Most of it
+      is the $12d^2$ per layer, which is why doubling the width quadruples the model.
