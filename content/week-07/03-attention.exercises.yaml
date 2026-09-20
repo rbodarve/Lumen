@@ -1,0 +1,178 @@
+exercises:
+  - id: e1
+    title: "Scaled dot-product attention in NumPy"
+    minutes: 20
+    prompt: |
+      Write `softmax(z, axis=-1)` (stable) and `attention(Q, K, V, causal=False)` returning `(output, weights)`
+      for arrays of shape `(n, d)`. With `causal=True`, mask out every position after the current one
+      *before* the softmax. The checks compare with PyTorch's own implementation.
+    starter: |
+      import numpy as np
+
+
+      def softmax(z, axis=-1):
+          return np.exp(z) / np.exp(z).sum(axis=axis, keepdims=True)
+
+
+      def attention(Q, K, V, causal=False):
+          return V, np.eye(len(Q))
+    checks:
+      - name: "matches torch.nn.functional.scaled_dot_product_attention"
+        code: |
+          import numpy as np, torch
+          import torch.nn.functional as F
+          rng = np.random.default_rng(0)
+          Q, K, V = rng.normal(size=(4, 8)), rng.normal(size=(4, 8)), rng.normal(size=(4, 8))
+          out, W = student.attention(Q, K, V)
+          ref = F.scaled_dot_product_attention(torch.tensor(Q), torch.tensor(K), torch.tensor(V)).numpy()
+          assert np.allclose(out, ref), "output differs from PyTorch's attention"
+          assert np.allclose(W.sum(axis=1), 1), "weight rows must sum to 1"
+      - name: "causal masking"
+        code: |
+          import numpy as np, torch
+          import torch.nn.functional as F
+          rng = np.random.default_rng(0)
+          Q, K, V = rng.normal(size=(4, 8)), rng.normal(size=(4, 8)), rng.normal(size=(4, 8))
+          out, W = student.attention(Q, K, V, causal=True)
+          ref = F.scaled_dot_product_attention(torch.tensor(Q), torch.tensor(K), torch.tensor(V), is_causal=True).numpy()
+          assert np.allclose(out, ref), "causal output differs from PyTorch's"
+          assert np.allclose(np.triu(W, 1), 0), "weights above the diagonal must be exactly 0"
+          assert abs(W[0, 0] - 1.0) < 1e-12, "the first token can only attend to itself"
+      - name: "the √d scaling is applied"
+        code: |
+          import numpy as np
+          Q = np.array([[3.0, 0.0, 0.0, 0.0]]); K = np.array([[3.0, 0.0, 0.0, 0.0], [0.0, 3.0, 0.0, 0.0]])
+          V = np.array([[1.0], [0.0]])
+          out, W = student.attention(Q, K, V)
+          assert abs(W[0, 0] - 0.98901306) < 1e-6, f"got {W[0, 0]!r}: divide the scores by sqrt(d)"
+    hints:
+      - "Stable softmax: subtract `z.max(axis=axis, keepdims=True)` first."
+      - "`mask = np.triu(np.ones((n, n), dtype=bool), 1)`, then `scores = np.where(mask, -np.inf, scores)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def softmax(z, axis=-1):
+          z = z - z.max(axis=axis, keepdims=True)
+          e = np.exp(z)
+          return e / e.sum(axis=axis, keepdims=True)
+
+
+      def attention(Q, K, V, causal=False):
+          d = Q.shape[-1]
+          scores = Q @ K.T / np.sqrt(d)
+          if causal:
+              n = scores.shape[0]
+              scores = np.where(np.triu(np.ones((n, n), dtype=bool), 1), -np.inf, scores)
+          weights = softmax(scores)
+          return weights @ V, weights
+      ```
+
+  - id: e2
+    title: "Read the attention weights"
+    minutes: 15
+    prompt: |
+      Using your `attention`, write `attends_to(Q, K, V)` returning, for each position, the index of the
+      position it gives the most weight to (a list of ints), and `self_weight(Q, K, V)` returning the array of
+      diagonal weights (how much each token attends to itself).
+
+      Then experiment: what happens to the weights when all query and key vectors are identical?
+    starter: |
+      import numpy as np
+
+
+      def attends_to(Q, K, V):
+          return []
+
+
+      def self_weight(Q, K, V):
+          return np.zeros(len(Q))
+    checks:
+      - name: "identical vectors attend to their duplicates equally"
+        code: |
+          import numpy as np
+          E = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]])
+          w = student.self_weight(E, E, E)
+          assert np.allclose(w, [0.401, 0.503, 0.401], atol=1e-3), f"got {w}"
+      - name: "a token matching another's key attends to it"
+        code: |
+          import numpy as np
+          Q = np.array([[0.0, 5.0], [5.0, 0.0]])
+          K = np.array([[5.0, 0.0], [0.0, 5.0]])
+          V = np.eye(2)
+          assert student.attends_to(Q, K, V) == [1, 0], f"got {student.attends_to(Q, K, V)}"
+    hints:
+      - "Reuse your attention function; `weights.argmax(axis=1).tolist()` and `np.diag(weights)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def softmax(z, axis=-1):
+          z = z - z.max(axis=axis, keepdims=True)
+          e = np.exp(z)
+          return e / e.sum(axis=axis, keepdims=True)
+
+
+      def attention(Q, K, V, causal=False):
+          d = Q.shape[-1]
+          scores = Q @ K.T / np.sqrt(d)
+          if causal:
+              n = scores.shape[0]
+              scores = np.where(np.triu(np.ones((n, n), dtype=bool), 1), -np.inf, scores)
+          weights = softmax(scores)
+          return weights @ V, weights
+
+
+      def attends_to(Q, K, V):
+          _, W = attention(Q, K, V)
+          return W.argmax(axis=1).tolist()
+
+
+      def self_weight(Q, K, V):
+          _, W = attention(Q, K, V)
+          return np.diag(W)
+      ```
+
+      With three tokens where the first and third are identical, each of them splits its attention evenly
+      between itself and its twin (0.401 each) and gives the rest to the middle token. Attention sees
+      content, not position: identical tokens are indistinguishable until positions are added (lesson 4).
+
+  - id: e3
+    title: "The cost of context"
+    minutes: 15
+    prompt: |
+      Write `attention_cost(n, d)` returning a dict with `"score_entries"` (the number of entries in the
+      n × n score matrix), `"flops"` (roughly `2 * n * n * d` for QKᵀ plus `2 * n * n * d` for the weighted sum
+      of values, so `4 * n * n * d`), and `"weight_bytes"` (the score matrix stored in float16: 2 bytes each).
+
+      Then answer for yourself: how much more attention work is a 128k-token context than an 8k one?
+    starter: |
+      def attention_cost(n, d):
+          return {"score_entries": 0, "flops": 0, "weight_bytes": 0}
+    checks:
+      - name: "small case"
+        code: |
+          got = student.attention_cost(4, 8)
+          assert got["score_entries"] == 16 and got["flops"] == 4 * 4 * 4 * 8 and got["weight_bytes"] == 32, f"got {got}"
+      - name: "quadratic growth"
+        code: |
+          a = student.attention_cost(8_000, 128); b = student.attention_cost(128_000, 128)
+          assert b["flops"] // a["flops"] == 256, f"ratio {b['flops'] / a['flops']}"
+          assert b["weight_bytes"] == 128_000 ** 2 * 2
+    hints:
+      - "Everything here is arithmetic on n and d; no arrays needed."
+    solution: |
+      ```python
+      def attention_cost(n, d):
+          return {
+              "score_entries": n * n,
+              "flops": 4 * n * n * d,
+              "weight_bytes": n * n * 2,
+          }
+      ```
+
+      16× the context is 256× the attention work, and the naive score matrix for 128k tokens would need
+      about 32 GB per head in float16. Nobody stores it: FlashAttention computes the softmax in tiles and
+      never materialises the full matrix, which is what makes long contexts possible at all.

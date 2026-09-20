@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In attention, what plays the role of 'what I am looking for'?"
+    choices: ["The key", "The query", "The value", "The mask"]
+    answer: 1
+    explain: "Query asks, keys advertise, values are what gets mixed into the output."
+    source: {id: eyan-attention, scope: "What are query, key, and value vectors?", page: 1}
+
+  - id: q2
+    type: mcq
+    prompt: "Why divide the scores by √d before the softmax?"
+    choices: ["To normalise the values", "Large dot products saturate softmax, making it nearly one-hot with near-zero gradients",
+              "To make the matrix square", "To save memory"]
+    answer: 1
+    explain: "Dot products grow like √d; scaling keeps softmax soft and gradients flowing."
+
+  - id: q3
+    type: mcq
+    prompt: "What does the causal mask do?"
+    choices: ["Removes padding tokens", "Sets scores for future positions to −∞ so their softmax weights are 0",
+              "Normalises the weights", "Adds positional information"]
+    answer: 1
+    explain: "That's how a decoder-only model trains on every position at once without leaking the answer."
+
+  - id: q4
+    type: short
+    prompt: "Attention time cost grows how, with sequence length n? (give the big-O in n)"
+    answer: ["o(n^2)", "n^2", "quadratic", "o(n²)", "n²"]
+    explain: "The score matrix is n × n, so doubling context quadruples the work."
+
+  - id: q5
+    type: mcq
+    prompt: "Self-attention on its own is permutation-invariant. What follows?"
+    choices: ["It can't be trained", "Word order must be supplied separately, by positional encodings",
+              "It only works on short sequences", "The mask is unnecessary"]
+    answer: 1
+    explain: "Shuffling inputs would otherwise give the same outputs."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Attention weights in a row sum to 1", "Cross-attention takes queries and keys from different sequences",
+              "RNNs process sequence positions in parallel", "A KV cache avoids recomputing past keys and values during generation"]
+    answer: [0, 1, 3]
+    explain: "RNNs are inherently sequential; that's one of the problems attention solved."

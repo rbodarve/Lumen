@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The attention formula"
+    back: "$\\text{softmax}(QK^T/\\sqrt{d})\\,V$: scores, weights, then a weighted sum of values."
+  - id: c2
+    front: "Query, key, value"
+    back: "Query: what this token seeks. Key: what each token offers. Value: what it contributes when matched."
+  - id: c3
+    front: "Why scale by √d?"
+    back: "Dot products grow like √d; without scaling, softmax saturates and gradients vanish."
+  - id: c4
+    front: "Causal mask"
+    back: "Set scores above the diagonal to −∞ before softmax, so a position can't attend to the future."
+  - id: c5
+    front: "Attention's cost"
+    back: "O(n²d) time and O(n²) attention weights: doubling context quadruples the work."
+  - id: c6
+    front: "Self- vs cross-attention"
+    back: "Self: Q, K, V from the same sequence. Cross: queries from one sequence, keys and values from another."
