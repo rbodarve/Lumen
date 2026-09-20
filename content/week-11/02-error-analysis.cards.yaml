@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The error-analysis process"
+    back: "Viewer → sample → open-ended notes (pass/fail + critique) → taxonomy → label and count → fix the biggest cluster → repeat."
+  - id: c2
+    front: "Open coding vs axial coding"
+    back: "Open: free-text notes on what went wrong. Axial: grouping those notes into failure modes."
+  - id: c3
+    front: "Why bottom-up beats top-down metrics"
+    back: "Generic metrics miss your product's real failures; counting your own notes surfaces things like 'relative dates misparsed 66% of the time'."
+  - id: c4
+    front: "Three sampling dimensions"
+    back: "Features (what it does), scenarios (what stresses it), personas (who's asking) — plus ordinary traffic and successes."
+  - id: c5
+    front: "When have you annotated enough?"
+    back: "When new traces stop producing new categories (saturation) — usually a few dozen to a hundred for a first pass."
+  - id: c6
+    front: "Why binary pass/fail instead of a 1-5 score?"
+    back: "It forces clarity about what matters and is directly actionable; the written critique carries the nuance."

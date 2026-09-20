@@ -1,0 +1,209 @@
+exercises:
+  - id: e1
+    title: "Count the failure modes"
+    minutes: 20
+    prompt: |
+      Write `tally(labelled)` over traces like `{"id": ..., "passed": bool, "modes": [str, ...]}`:
+
+      - return `{"pass_rate", "failures", "counts"}` where `counts` maps each failure mode to how many
+        **failing** traces carry it (a trace can carry several), sorted into a list of `(mode, count)`
+        pairs, most common first, ties alphabetical
+      - `failures` is the number of failing traces
+
+      Then `pareto(counts, share=0.8)`: the smallest list of modes (in the same order) whose counts add up
+      to at least `share` of the total count mass.
+    starter: |
+      def tally(labelled):
+          return {"pass_rate": 0.0, "failures": 0, "counts": []}
+
+
+      def pareto(counts, share=0.8):
+          return []
+    checks:
+      - name: "counts only failing traces, most common first"
+        code: |
+          traces = [
+            {"id": 1, "passed": False, "modes": ["dates", "handoff"]},
+            {"id": 2, "passed": False, "modes": ["dates"]},
+            {"id": 3, "passed": True, "modes": []},
+            {"id": 4, "passed": False, "modes": ["context"]},
+            {"id": 5, "passed": True, "modes": ["dates"]},
+          ]
+          out = student.tally(traces)
+          assert abs(out["pass_rate"] - 0.4) < 1e-9 and out["failures"] == 3, f"got {out}"
+          assert out["counts"] == [("dates", 2), ("context", 1), ("handoff", 1)], f"got {out['counts']}"
+      - name: "pareto picks the smallest covering set"
+        code: |
+          counts = [("dates", 33), ("handoff", 18), ("context", 12), ("citation", 6), ("tone", 2)]
+          assert student.pareto(counts, 0.8) == ["dates", "handoff", "context"], student.pareto(counts, 0.8)
+          assert student.pareto(counts, 0.5) == ["dates", "handoff"], student.pareto(counts, 0.5)
+          assert student.pareto(counts, 1.0) == ["dates", "handoff", "context", "citation", "tone"]
+      - name: "empty input doesn't crash"
+        code: |
+          out = student.tally([])
+          assert out["failures"] == 0 and out["counts"] == [] and out["pass_rate"] == 0.0
+          assert student.pareto([], 0.8) == []
+    hints:
+      - "Count with a dict, then `sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))`."
+      - "For pareto, accumulate until `running / total >= share`."
+    solution: |
+      ```python
+      def tally(labelled):
+          counts = {}
+          failures = 0
+          for trace in labelled:
+              if trace["passed"]:
+                  continue
+              failures += 1
+              for mode in trace["modes"]:
+                  counts[mode] = counts.get(mode, 0) + 1
+          pass_rate = sum(t["passed"] for t in labelled) / len(labelled) if labelled else 0.0
+          ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+          return {"pass_rate": pass_rate, "failures": failures, "counts": ordered}
+
+
+      def pareto(counts, share=0.8):
+          total = sum(c for _, c in counts)
+          if not total:
+              return []
+          picked, running = [], 0
+          for mode, count in counts:
+              picked.append(mode)
+              running += count
+              if running / total >= share:
+                  break
+          return picked
+      ```
+
+      Note trace 5: it passed but carried a mode note. Counting modes only on failures keeps the ranking
+      about what's actually breaking; a separate pass over passing traces is where you find near-misses.
+
+  - id: e2
+    title: "Have you annotated enough?"
+    minutes: 20
+    prompt: |
+      Write `saturation(sequence, patience=15)` where `sequence` is the list of mode-lists in the order you
+      annotated them. Return `{"total_categories", "stop_after", "saturated"}`:
+
+      - walk the sequence, tracking categories seen so far
+      - `stop_after` is the 1-based index of the trace after which `patience` consecutive traces added
+        **no new** category; `None` if that never happens
+      - `saturated` is `True` when `stop_after` is not `None`
+    starter: |
+      def saturation(sequence, patience=15):
+          return {"total_categories": 0, "stop_after": None, "saturated": False}
+    checks:
+      - name: "detects saturation"
+        code: |
+          # categories appear at traces 1 and 2; traces 3-18 add nothing, so 15 quiet traces are reached
+          seq = [["a"], ["b"], ["a", "b"]] + [["a"]] * 15
+          out = student.saturation(seq, patience=15)
+          assert out["total_categories"] == 2 and out["saturated"] is True, f"got {out}"
+          assert out["stop_after"] == 2, f"got {out}: trace 2 was the last one that taught us something"
+      - name: "not saturated when categories keep appearing"
+        code: |
+          seq = [[f"cat{i}"] for i in range(30)]
+          out = student.saturation(seq, patience=5)
+          assert out["saturated"] is False and out["stop_after"] is None and out["total_categories"] == 30, f"got {out}"
+      - name: "a late new category resets the count"
+        code: |
+          # a new category at trace 2 resets the counter, so 4 quiet traces are not enough
+          seq = [["a"], ["new"]] + [["a"]] * 4
+          out = student.saturation(seq, patience=5)
+          assert out["saturated"] is False, f"got {out}: only 4 quiet traces after the new category"
+          seq2 = seq + [["a"]]                    # the fifth quiet trace tips it over
+          out2 = student.saturation(seq2, patience=5)
+          assert out2["saturated"] is True and out2["stop_after"] == 2, f"got {out2}"
+    hints:
+      - "Track `quiet` since the last new category; when it reaches `patience`, `stop_after` is the index where the last new category appeared."
+    solution: |
+      ```python
+      def saturation(sequence, patience=15):
+          seen, quiet, last_new, stop_after = set(), 0, 0, None
+          for i, modes in enumerate(sequence, start=1):
+              new = [m for m in modes if m not in seen]
+              seen.update(modes)
+              if new:
+                  quiet, last_new = 0, i
+              else:
+                  quiet += 1
+                  if quiet >= patience and stop_after is None:
+                      stop_after = last_new
+          return {"total_categories": len(seen), "stop_after": stop_after, "saturated": stop_after is not None}
+      ```
+
+      `stop_after` points at the last trace that taught you something. Everything after it added counts,
+      not categories — useful counts, but the signal to move from annotating to fixing.
+
+  - id: e3
+    title: "Sample across the dimensions"
+    minutes: 20
+    prompt: |
+      Write `stratified_sample(traces, dimensions, per_cell=2, rng=None)` where each trace is a dict and
+      `dimensions` is a list of key names (e.g. `["feature", "persona"]`):
+
+      - group traces by the tuple of their dimension values
+      - take up to `per_cell` traces from each group, in their original order (deterministic; `rng` is
+        accepted but unused unless you want to shuffle)
+      - return the selected traces, ordered by cell key then original order
+      - also write `missing_cells(traces, dimensions, expected_values)` returning the sorted list of cell
+        tuples (from the cartesian product of `expected_values`) that have **no** traces at all
+    starter: |
+      from itertools import product
+
+
+      def stratified_sample(traces, dimensions, per_cell=2, rng=None):
+          return []
+
+
+      def missing_cells(traces, dimensions, expected_values):
+          return []
+    checks:
+      - name: "takes up to per_cell from each cell"
+        code: |
+          traces = [
+            {"id": 1, "feature": "search", "persona": "new"},
+            {"id": 2, "feature": "search", "persona": "new"},
+            {"id": 3, "feature": "search", "persona": "new"},
+            {"id": 4, "feature": "schedule", "persona": "power"},
+          ]
+          got = student.stratified_sample(traces, ["feature", "persona"], per_cell=2)
+          assert [t["id"] for t in got] == [4, 1, 2], f"got {[t['id'] for t in got]} (cells sorted, then original order)"
+      - name: "one dimension works too"
+        code: |
+          traces = [{"id": i, "feature": f} for i, f in enumerate(["a", "a", "b", "b", "b"])]
+          got = student.stratified_sample(traces, ["feature"], per_cell=1)
+          assert [t["id"] for t in got] == [0, 2], f"got {[t['id'] for t in got]}"
+      - name: "missing cells are reported"
+        code: |
+          traces = [{"feature": "search", "persona": "new"}]
+          got = student.missing_cells(traces, ["feature", "persona"],
+                                      {"feature": ["search", "schedule"], "persona": ["new", "power"]})
+          assert got == [("schedule", "new"), ("schedule", "power"), ("search", "power")], f"got {got}"
+    hints:
+      - "Key each trace with `tuple(trace[d] for d in dimensions)`."
+      - "`product(*[expected_values[d] for d in dimensions])` gives every expected cell."
+    solution: |
+      ```python
+      from itertools import product
+
+
+      def stratified_sample(traces, dimensions, per_cell=2, rng=None):
+          cells = {}
+          for trace in traces:
+              key = tuple(trace[d] for d in dimensions)
+              cells.setdefault(key, []).append(trace)
+          selected = []
+          for key in sorted(cells):
+              selected.extend(cells[key][:per_cell])
+          return selected
+
+
+      def missing_cells(traces, dimensions, expected_values):
+          present = {tuple(t[d] for d in dimensions) for t in traces}
+          everything = product(*[expected_values[d] for d in dimensions])
+          return sorted(cell for cell in everything if cell not in present)
+      ```
+
+      `missing_cells` is the more valuable of the two: the cells with **no** traces are usually either a
+      feature nobody uses (fine, stop worrying about it) or a path your logging never captured (not fine).
