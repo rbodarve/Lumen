@@ -91,8 +91,8 @@ for p, q in zip(prices, qty):
     total += p * q
 ```
 
-Both give 110, but on a million elements the NumPy version is typically 50-100x faster, and it reads more like
-the maths. **Thinking in whole arrays instead of loops** is the key skill of this lesson.
+Both give 110, but on a million elements the NumPy version is typically tens of times faster (about 40x on
+this laptop; the exact factor depends on the machine and the operation), and it reads more like the maths. **Thinking in whole arrays instead of loops** is the key skill of this lesson.
 
 **Universal functions** ("ufuncs") apply maths to every element: `np.sqrt`, `np.exp`, `np.log`,
 `np.abs`, `np.sin`, `np.round`. For example, `np.exp(np.array([0, 1]))` gives `[1. 2.71828183]`.

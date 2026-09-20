@@ -152,6 +152,7 @@ exercises:
     hints:
       - "Compare with `np.isclose(total, total2)` rather than `==`."
     solution: |
-      Expect NumPy to be tens of times faster, often 50-100x. The totals agree to around 12 or more digits
+      Expect NumPy to be tens of times faster: about 40x on this laptop (0.17 s vs 0.0045 s), and anywhere
+      from 10x to over 100x elsewhere, depending on the machine. The totals agree to about 13 digits
       but may differ in the last ones: floating-point addition isn't perfectly associative, and NumPy adds in a
       different order (pairwise summation) than the loop. That's why you compare floats with `np.isclose`.
