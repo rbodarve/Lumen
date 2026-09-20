@@ -103,8 +103,9 @@ pipe.score(Xb_test, yb_test)       # ≈ 0.958; predict/score transform first, a
 ```
 
 Without the scaler, the same logistic regression stops at its iteration limit with a `ConvergenceWarning`
-and scores about 0.930. Its features range from about 0.05 to over 2,000: the long narrow valley from
-week 4's gradient descent lesson. The pipeline also prevents a subtle bug you'll meet in lesson 3: fitting
+and scores about 0.930. Its 30 features sit on wildly different scales: the smallest column averages 0.004
+("fractal dimension error") and the largest averages 881 ("worst area"), a ratio of more than 200,000.
+That's the long narrow valley from week 4's gradient descent lesson. The pipeline also prevents a subtle bug you'll meet in lesson 3: fitting
 the scaler on test data.
 
 ## Unsupervised estimators follow the same pattern
