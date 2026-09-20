@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Exact vector search, in code"
+    back: "scores = matrix @ query; top = np.argsort(-scores)[:k]. Exact, and fine to ~1M chunks."
+  - id: c2
+    front: "ANN index families"
+    back: "HNSW (graph walk), IVF (cluster then probe), PQ/quantisation (compressed codes); each trades recall for latency."
+  - id: c3
+    front: "BM25's three ingredients"
+    back: "Term frequency with saturation (k₁), document-length normalisation (b), and IDF for rare terms."
+  - id: c4
+    front: "Reciprocal rank fusion"
+    back: "Score = Σ 1/(60 + rank) across rankings; combines lexical and dense results without calibrating scores."
+  - id: c5
+    front: "Two-stage retrieval"
+    back: "Retrieve 50-100 candidates cheaply, then rerank with a cross-encoder: usually the biggest quality win."
+  - id: c6
+    front: "MMR (maximal marginal relevance)"
+    back: "Pick greedily by λ·sim(q,d) − (1−λ)·max similarity to already-picked results: relevance vs diversity."

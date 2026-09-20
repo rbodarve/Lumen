@@ -1,0 +1,200 @@
+exercises:
+  - id: e1
+    title: "BM25 from the formula"
+    minutes: 25
+    prompt: |
+      Implement BM25 over tokenised documents (lists of words):
+
+      - `idf(term, docs)`: $\log\left(\frac{N - n_t + 0.5}{n_t + 0.5} + 1\right)$, where $n_t$ is the number of documents containing the term.
+      - `bm25_score(query, doc, docs, k1=1.5, b=0.75)`: the sum over query terms present in the document.
+      - `bm25_search(query, docs, k=3)`: the top-`k` `(index, score)` pairs, best first, ties by index.
+    starter: |
+      import math
+
+
+      def idf(term, docs):
+          return 0.0
+
+
+      def bm25_score(query, doc, docs, k1=1.5, b=0.75):
+          return 0.0
+
+
+      def bm25_search(query, docs, k=3):
+          return []
+    checks:
+      - name: "idf: rare terms count more"
+        code: |
+          docs = [["the", "cat", "sat"], ["the", "dog", "barked", "loudly"], ["cats", "and", "dogs"], ["the", "cat", "and", "the", "dog"]]
+          assert abs(student.idf("cat", docs) - 0.6931472) < 1e-6, student.idf("cat", docs)
+          assert abs(student.idf("the", docs) - 0.3566749) < 1e-6, student.idf("the", docs)
+          assert abs(student.idf("zebra", docs) - 2.3025851) < 1e-6, student.idf("zebra", docs)
+      - name: "document scores match hand-computed values"
+        code: |
+          docs = [["the", "cat", "sat"], ["the", "dog", "barked", "loudly"], ["cats", "and", "dogs"], ["the", "cat", "and", "the", "dog"]]
+          assert abs(student.bm25_score(["cat"], docs[0], docs) - 0.7617) < 1e-3, student.bm25_score(["cat"], docs[0], docs)
+          assert student.bm25_score(["cat"], docs[1], docs) == 0.0
+          assert abs(student.bm25_score(["the", "dog"], docs[3], docs) - 1.0630) < 1e-3, student.bm25_score(["the", "dog"], docs[3], docs)
+      - name: "search ranks and respects k"
+        code: |
+          docs = [["the", "cat", "sat"], ["the", "dog", "barked", "loudly"], ["cats", "and", "dogs"], ["the", "cat", "and", "the", "dog"]]
+          hits = student.bm25_search(["the", "dog"], docs, k=2)
+          assert [i for i, _ in hits] == [3, 1], f"got {hits}"
+          assert len(student.bm25_search(["cat"], docs, k=10)) == 4
+    hints:
+      - "avgdl = sum(len(d) for d in docs) / len(docs), computed over the whole corpus."
+      - "Skip terms whose frequency in the document is 0; they contribute nothing."
+    solution: |
+      ```python
+      import math
+
+
+      def idf(term, docs):
+          n = sum(1 for d in docs if term in d)
+          return math.log((len(docs) - n + 0.5) / (n + 0.5) + 1)
+
+
+      def bm25_score(query, doc, docs, k1=1.5, b=0.75):
+          avgdl = sum(len(d) for d in docs) / len(docs)
+          score = 0.0
+          for term in query:
+              f = doc.count(term)
+              if f == 0:
+                  continue
+              score += idf(term, docs) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * len(doc) / avgdl))
+          return score
+
+
+      def bm25_search(query, docs, k=3):
+          scored = [(i, bm25_score(query, d, docs)) for i, d in enumerate(docs)]
+          scored.sort(key=lambda p: (-p[1], p[0]))
+          return scored[:k]
+      ```
+
+      Notice document 3 ("the cat and the dog") beating document 1 for "the dog": it contains both terms,
+      even though "the" appears twice and saturation limits the second occurrence's contribution.
+
+  - id: e2
+    title: "Reciprocal rank fusion"
+    minutes: 15
+    prompt: |
+      Write `rrf(rank_lists, k=60)` taking several ranked lists of document ids (best first) and returning
+      `(doc_id, score)` pairs sorted by fused score, ties broken by id. Also write
+      `hybrid_search(dense_hits, lexical_hits, k=60, top=3)` that takes two lists of `(id, score)` pairs,
+      drops the scores, fuses the rankings and returns the top ids.
+    starter: |
+      def rrf(rank_lists, k=60):
+          return []
+
+
+      def hybrid_search(dense_hits, lexical_hits, k=60, top=3):
+          return []
+    checks:
+      - name: "fused scores"
+        code: |
+          got = dict(student.rrf([["a", "b", "c"], ["b", "a", "d"]]))
+          assert abs(got["a"] - (1/61 + 1/62)) < 1e-9, got
+          assert abs(got["a"] - got["b"]) < 1e-12, "a and b both appear at ranks 1 and 2"
+          assert abs(got["c"] - 1/63) < 1e-9 and abs(got["d"] - 1/63) < 1e-9
+      - name: "documents found by both lists outrank documents found by one"
+        code: |
+          order = [d for d, _ in student.rrf([["x", "y", "z"], ["w", "x", "v"]])]
+          assert order[0] == "x", f"got {order}"
+      - name: "hybrid_search ignores incomparable scores"
+        code: |
+          dense = [(7, 0.91), (2, 0.90), (5, 0.10)]
+          lexical = [(2, 14.2), (9, 3.1), (7, 0.4)]
+          got = student.hybrid_search(dense, lexical, top=2)
+          assert got == [2, 7], f"got {got}"
+    hints:
+      - "Accumulate `1 / (k + rank)` with `enumerate(list, start=1)`."
+      - "Sort with `key=lambda kv: (-kv[1], kv[0])`."
+    solution: |
+      ```python
+      def rrf(rank_lists, k=60):
+          scores = {}
+          for lst in rank_lists:
+              for rank, doc in enumerate(lst, start=1):
+                  scores[doc] = scores.get(doc, 0.0) + 1.0 / (k + rank)
+          return sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+      def hybrid_search(dense_hits, lexical_hits, k=60, top=3):
+          lists = [[doc for doc, _ in dense_hits], [doc for doc, _ in lexical_hits]]
+          return [doc for doc, _ in rrf(lists, k=k)][:top]
+      ```
+
+      Document 2 wins because both retrievers found it, even though the dense retriever preferred 7 and the
+      scales (0.91 vs 14.2) are meaningless to compare directly.
+
+  - id: e3
+    title: "Diversity with MMR"
+    minutes: 20
+    prompt: |
+      Write `mmr(query_vec, doc_vecs, k=3, lam=0.5)` selecting `k` document indices greedily:
+
+      - first pick the document most similar to the query
+      - then repeatedly pick the document maximising
+        $\lambda \cdot \text{sim}(q, d) - (1-\lambda)\max_{s \in \text{selected}} \text{sim}(d, s)$
+      - break ties by the smaller index; vectors are already L2-normalised, so similarity is a dot product
+    starter: |
+      import numpy as np
+
+
+      def mmr(query_vec, doc_vecs, k=3, lam=0.5):
+          return []
+    checks:
+      - name: "lam = 1 is plain top-k"
+        code: |
+          import numpy as np
+          q = np.array([1.0, 0.0])
+          docs = np.array([[1.0, 0.0], [0.99, 0.141], [0.0, 1.0]])
+          docs = docs / np.linalg.norm(docs, axis=1, keepdims=True)
+          assert student.mmr(q, docs, k=2, lam=1.0) == [0, 1], student.mmr(q, docs, k=2, lam=1.0)
+      - name: "lower lambda avoids near-duplicates"
+        code: |
+          import numpy as np
+          q = np.array([1.0, 0.0])
+          docs = np.array([[1.0, 0.0], [0.99, 0.141], [0.0, 1.0]])
+          docs = docs / np.linalg.norm(docs, axis=1, keepdims=True)
+          # at lam=0.5 doc 1 scores 0.5*0.99 - 0.5*0.99 = 0, exactly tying doc 2; below 0.5 diversity wins
+          picked = student.mmr(q, docs, k=2, lam=0.4)
+          assert picked == [0, 2], f"got {picked}: the near-duplicate of 0 should lose to the diverse option"
+      - name: "returns k distinct indices"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          docs = rng.normal(size=(8, 4)); docs /= np.linalg.norm(docs, axis=1, keepdims=True)
+          q = docs[0]
+          picked = student.mmr(q, docs, k=4)
+          assert len(picked) == len(set(picked)) == 4 and picked[0] == 0, f"got {picked}"
+    hints:
+      - "Precompute `sim_q = doc_vecs @ query_vec` and `sim_dd = doc_vecs @ doc_vecs.T`."
+      - "Each round, score only the unselected indices and take the argmax (ties: smallest index)."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def mmr(query_vec, doc_vecs, k=3, lam=0.5):
+          sim_q = doc_vecs @ query_vec
+          sim_dd = doc_vecs @ doc_vecs.T
+          selected = []
+          candidates = list(range(len(doc_vecs)))
+          while candidates and len(selected) < k:
+              best, best_score = None, -np.inf
+              for i in candidates:
+                  if selected:
+                      penalty = max(sim_dd[i, j] for j in selected)
+                  else:
+                      penalty = 0.0
+                  score = lam * sim_q[i] - (1 - lam) * penalty if selected else sim_q[i]
+                  if score > best_score + 1e-12:
+                      best, best_score = i, score
+              selected.append(best)
+              candidates.remove(best)
+          return selected
+      ```
+
+      MMR matters when a question needs several different sources: without it, the top 5 chunks are often
+      five paraphrases of the same paragraph, and the model sees one fact repeated instead of the full answer.
