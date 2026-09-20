@@ -1,0 +1,212 @@
+exercises:
+  - id: e1
+    title: "A first eval harness"
+    minutes: 20
+    prompt: |
+      Write `check(case, output)` returning `(passed, reasons)`:
+
+      - every string in `case.get("must_contain", [])` must appear in `output` (case-insensitive)
+      - no string in `case.get("must_not_contain", [])` may appear (case-insensitive)
+      - `reasons` lists one readable message per violation, e.g. `"missing: 30 days"` and `"forbidden: I don't know"`
+
+      Then `run_eval(cases, system)` returning a list of result dicts with `"id"`, `"passed"`, `"reasons"`
+      and `"output"`, and `pass_rate(results)`.
+    starter: |
+      def check(case, output):
+          return True, []
+
+
+      def run_eval(cases, system):
+          return []
+
+
+      def pass_rate(results):
+          return 0.0
+    checks:
+      - name: "missing and forbidden strings are both reported"
+        code: |
+          case = {"id": "x", "input": "q", "must_contain": ["30 days"], "must_not_contain": ["I don't know"]}
+          ok, reasons = student.check(case, "You have 30 DAYS to return it.")
+          assert ok is True and reasons == [], f"got {(ok, reasons)}"
+          bad, reasons = student.check(case, "I don't know, sorry.")
+          assert bad is False and len(reasons) == 2, f"got {reasons}"
+          assert any("30 days" in r for r in reasons) and any("I don't know" in r for r in reasons), f"got {reasons}"
+      - name: "missing keys mean no constraint"
+        code: |
+          assert student.check({"id": "y", "input": "q"}, "anything") == (True, [])
+      - name: "the harness runs every case and computes a pass rate"
+        code: |
+          cases = [
+            {"id": "a", "input": "refund?", "must_contain": ["30 days"]},
+            {"id": "b", "input": "hours?", "must_contain": ["9am"]},
+          ]
+          system = lambda q: "30 days" if "refund" in q else "we are closed"
+          results = student.run_eval(cases, system)
+          assert [r["id"] for r in results] == ["a", "b"]
+          assert [r["passed"] for r in results] == [True, False]
+          assert results[1]["output"] == "we are closed"
+          assert abs(student.pass_rate(results) - 0.5) < 1e-9
+    hints:
+      - "Lowercase both the output and each expected string before comparing."
+    solution: |
+      ```python
+      def check(case, output):
+          text = output.lower()
+          reasons = []
+          for needle in case.get("must_contain", []):
+              if needle.lower() not in text:
+                  reasons.append(f"missing: {needle}")
+          for needle in case.get("must_not_contain", []):
+              if needle.lower() in text:
+                  reasons.append(f"forbidden: {needle}")
+          return not reasons, reasons
+
+
+      def run_eval(cases, system):
+          results = []
+          for case in cases:
+              output = system(case["input"])
+              passed, reasons = check(case, output)
+              results.append({"id": case["id"], "passed": passed, "reasons": reasons, "output": output})
+          return results
+
+
+      def pass_rate(results):
+          return sum(r["passed"] for r in results) / len(results)
+      ```
+
+  - id: e2
+    title: "Catch the regression"
+    minutes: 20
+    prompt: |
+      Write `compare(previous, current)` over two result lists (same case ids, possibly reordered),
+      returning `{"fixed": [...], "broken": [...], "still_failing": [...], "delta": float}`:
+
+      - `fixed`: ids that failed before and pass now
+      - `broken`: ids that passed before and fail now (**the ones that matter**)
+      - `still_failing`: ids failing in both
+      - `delta`: current pass rate minus previous pass rate
+      - all id lists sorted alphabetically
+
+      Then `should_block(comparison, max_broken=0, min_delta=-0.01)`: `True` when the change should be
+      rejected, i.e. more than `max_broken` broken cases or a delta below `min_delta`.
+    starter: |
+      def compare(previous, current):
+          return {"fixed": [], "broken": [], "still_failing": [], "delta": 0.0}
+
+
+      def should_block(comparison, max_broken=0, min_delta=-0.01):
+          return False
+    checks:
+      - name: "classifies every case"
+        code: |
+          prev = [{"id": "a", "passed": True}, {"id": "b", "passed": False}, {"id": "c", "passed": False}]
+          curr = [{"id": "b", "passed": True}, {"id": "a", "passed": False}, {"id": "c", "passed": False}]
+          out = student.compare(prev, curr)
+          assert out["fixed"] == ["b"] and out["broken"] == ["a"] and out["still_failing"] == ["c"], f"got {out}"
+          assert abs(out["delta"]) < 1e-9, f"delta {out['delta']}"
+      - name: "delta reflects the pass rates"
+        code: |
+          prev = [{"id": "a", "passed": False}, {"id": "b", "passed": False}]
+          curr = [{"id": "a", "passed": True}, {"id": "b", "passed": False}]
+          out = student.compare(prev, curr)
+          assert abs(out["delta"] - 0.5) < 1e-9, f"got {out['delta']}"
+      - name: "any broken case blocks by default"
+        code: |
+          out = {"fixed": ["x", "y"], "broken": ["z"], "still_failing": [], "delta": 0.2}
+          assert student.should_block(out) is True, "a net improvement with a broken case should still block by default"
+          assert student.should_block(out, max_broken=1) is False
+          assert student.should_block({"fixed": [], "broken": [], "still_failing": [], "delta": -0.05}) is True
+    hints:
+      - "Build `{r['id']: r['passed'] for r in ...}` for each run, then iterate over the ids."
+    solution: |
+      ```python
+      def compare(previous, current):
+          before = {r["id"]: r["passed"] for r in previous}
+          after = {r["id"]: r["passed"] for r in current}
+          fixed, broken, still = [], [], []
+          for case_id in sorted(set(before) | set(after)):
+              was, now = before.get(case_id, False), after.get(case_id, False)
+              if now and not was:
+                  fixed.append(case_id)
+              elif was and not now:
+                  broken.append(case_id)
+              elif not now:
+                  still.append(case_id)
+          rate = lambda results: sum(r["passed"] for r in results) / len(results) if results else 0.0
+          return {"fixed": fixed, "broken": broken, "still_failing": still,
+                  "delta": rate(current) - rate(previous)}
+
+
+      def should_block(comparison, max_broken=0, min_delta=-0.01):
+          return len(comparison["broken"]) > max_broken or comparison["delta"] < min_delta
+      ```
+
+      Blocking on *any* broken case by default, even when the average improved, is the point: an average
+      hides the regression that will be the user's problem tomorrow.
+
+  - id: e3
+    title: "Build the starter eval set"
+    minutes: 20
+    prompt: |
+      Turn raw notes into cases. Write `case_from_note(note)` where `note` has `"id"`, `"question"`,
+      `"good_answer_contains"` (list) and optionally `"never_say"` (list) and `"why"`:
+
+      - produce `{"id", "input", "must_contain", "must_not_contain", "notes"}`
+      - `must_not_contain` defaults to `["I don't know"]` **only when** the note has expectations to meet
+        (a non-empty `good_answer_contains`); otherwise it's empty
+      - `notes` is the `"why"` text, or `"from production trace"` when absent
+
+      Then `coverage(cases, categories)` returning, for a dict mapping category → list of case ids, the
+      categories with fewer than 3 cases, sorted: your reminder of where the eval set is thin.
+    starter: |
+      def case_from_note(note):
+          return {}
+
+
+      def coverage(cases, categories):
+          return []
+    checks:
+      - name: "builds a case with a default abstention guard"
+        code: |
+          note = {"id": "refund", "question": "how long to return?", "good_answer_contains": ["30 days"], "why": "bug #12"}
+          got = student.case_from_note(note)
+          assert got["id"] == "refund" and got["input"] == "how long to return?"
+          assert got["must_contain"] == ["30 days"] and got["must_not_contain"] == ["I don't know"]
+          assert got["notes"] == "bug #12"
+      - name: "explicit never_say wins; no expectations means no default guard"
+        code: |
+          got = student.case_from_note({"id": "a", "question": "q", "good_answer_contains": ["x"], "never_say": ["refund"]})
+          assert got["must_not_contain"] == ["refund"] and got["notes"] == "from production trace"
+          empty = student.case_from_note({"id": "b", "question": "q", "good_answer_contains": []})
+          assert empty["must_not_contain"] == [], f"got {empty}"
+      - name: "coverage flags thin categories"
+        code: |
+          cases = [{"id": f"c{i}"} for i in range(10)]
+          cats = {"billing": ["c1", "c2", "c3"], "bugs": ["c4"], "howto": ["c5", "c6"], "other": []}
+          assert student.coverage(cases, cats) == ["bugs", "howto", "other"], student.coverage(cases, cats)
+    hints:
+      - "`note.get(\"never_say\") or ([\"I don't know\"] if note[\"good_answer_contains\"] else [])`"
+    solution: |
+      ```python
+      def case_from_note(note):
+          expectations = note.get("good_answer_contains", [])
+          never = note.get("never_say")
+          if never is None:
+              never = ["I don't know"] if expectations else []
+          return {
+              "id": note["id"],
+              "input": note["question"],
+              "must_contain": list(expectations),
+              "must_not_contain": list(never),
+              "notes": note.get("why", "from production trace"),
+          }
+
+
+      def coverage(cases, categories):
+          return sorted(name for name, ids in categories.items() if len(ids) < 3)
+      ```
+
+      The `notes` field earns its keep six months later, when someone asks why a case exists and whether
+      it's still relevant. The coverage check is the cheapest guard against an eval set that tests only
+      the parts of the product you happened to be debugging that week.

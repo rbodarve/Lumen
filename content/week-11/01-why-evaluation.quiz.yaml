@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does judging outputs by reading them stop working?"
+    choices: ["Models get too fast", "You can't detect regressions, settle disagreements, or compare versions",
+              "Reading is banned in production", "It's too accurate"]
+    answer: 1
+    explain: "A fix for one case silently breaks others, and nobody notices a model version change."
+    source: {id: hamel-your-product-needs-evals, scope: "Why evals", page: 1}
+
+  - id: q2
+    type: mcq
+    prompt: "Where should your first evaluation metrics come from?"
+    choices: ["A library of generic metrics like toxicity and coherence", "Failure patterns you find by reading your own outputs",
+              "The model provider's benchmark", "Academic leaderboards"]
+    answer: 1
+    explain: "Bottom-up beats top-down: generic metrics miss the domain-specific failures that matter."
+
+  - id: q3
+    type: mcq
+    prompt: "What belongs in an evaluation case?"
+    choices: ["Only the input", "An input plus what a good output must and must not do",
+              "A star rating", "The model's temperature"]
+    answer: 1
+    explain: "Concrete expectations are what make the case runnable and unambiguous."
+
+  - id: q4
+    type: short
+    prompt: "What should you do with every new failure found in production?"
+    answer: ["add it as a case", "add it to the eval set", "add a test case", "add it as a test"]
+    explain: "The eval set grows monotonically; each fixed bug gets a permanent regression case."
+
+  - id: q5
+    type: mcq
+    prompt: "Why pin the model version and decoding settings when running evals?"
+    choices: ["To save money", "Otherwise you're measuring noise and can't attribute changes to your edits",
+              "The harness requires it", "To make outputs longer"]
+    answer: 1
+    explain: "Same discipline as week 5: compare like with like."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good sources of evaluation cases? (choose all that apply)"
+    choices: ["Real user questions", "Bugs you've already fixed", "Ordinary everyday requests", "Only the hardest edge cases"]
+    answer: [0, 1, 2]
+    explain: "An eval set of only hard cases misrepresents the traffic you actually serve."

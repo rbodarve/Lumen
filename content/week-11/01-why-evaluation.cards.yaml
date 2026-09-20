@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why aren't 'vibes' enough?"
+    back: "No regression detection, no way to settle disagreements, no comparison between versions or models."
+  - id: c2
+    front: "The evaluation-driven loop"
+    back: "Collect traces → read them → turn patterns into cases → run on every change → add new failures as cases."
+  - id: c3
+    front: "What an eval case contains"
+    back: "A concrete input plus what the output must and must not do (and a note on why the case exists)."
+  - id: c4
+    front: "Bottom-up vs top-down metrics"
+    back: "Bottom-up: let failure categories emerge from your data. Top-down generic metrics miss domain-specific failures."
+  - id: c5
+    front: "Primary metric vs guardrail metrics"
+    back: "One number you're trying to move (often pass rate) plus a few that must not get worse: latency, cost, refusal rate, subgroups."
+  - id: c6
+    front: "What must be pinned when running an eval?"
+    back: "Model version and decoding settings — otherwise you measure sampling noise instead of your change."
