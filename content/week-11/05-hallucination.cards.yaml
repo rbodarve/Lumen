@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Faithfulness vs factuality"
+    back: "Faithful: consistent with the sources you supplied (measurable). Factual: consistent with the world (needs an authority)."
+  - id: c2
+    front: "Why does next-token training produce hallucination?"
+    back: "It rewards plausible continuations, not true ones; a confident wrong answer looks the same to the loss."
+  - id: c3
+    front: "Fine-tuning on new knowledge (Gekhman et al. 2024)"
+    back: "Such examples are learned slowly, and once learned they increase hallucination: the model learns to guess confidently."
+  - id: c4
+    front: "How to measure faithfulness"
+    back: "Decompose the answer into atomic claims, check each against the sources, report supported/total and list the unsupported."
+  - id: c5
+    front: "SelfCheckGPT"
+    back: "Sample the same question n times; wandering specifics between samples signal invention. No external knowledge base needed, n× the cost."
+  - id: c6
+    front: "Mitigations that work, in order"
+    back: "Ground with retrieval → permit abstention → require and validate citations → low temperature → a verification pass → restructure (use a tool)."

@@ -1,0 +1,256 @@
+exercises:
+  - id: e1
+    title: "Decompose and check claims"
+    minutes: 25
+    prompt: |
+      Write `split_claims(answer)`: split on sentence endings (`.`, `!`, `?`), strip whitespace, drop empties.
+
+      Write `is_supported(claim, sources, threshold=0.6)`: after lowercasing and removing punctuation, a
+      claim is supported when the share of its **content words** (length > 3) appearing anywhere in the
+      combined sources is at least `threshold`. A claim with no content words counts as supported (it
+      asserts nothing checkable).
+
+      Write `faithfulness(answer, sources, threshold=0.6)` returning
+      `{"score", "supported", "unsupported"}` where `score` is supported/total (1.0 for an empty answer)
+      and `unsupported` lists the offending claims.
+    starter: |
+      import re
+
+
+      def split_claims(answer):
+          return []
+
+
+      def is_supported(claim, sources, threshold=0.6):
+          return True
+
+
+      def faithfulness(answer, sources, threshold=0.6):
+          return {"score": 1.0, "supported": [], "unsupported": []}
+    checks:
+      - name: "splitting"
+        code: |
+          got = student.split_claims("Refunds take 30 days. Shipping is free! Really?  ")
+          assert got == ["Refunds take 30 days", "Shipping is free", "Really"], f"got {got}"
+          assert student.split_claims("   ") == []
+      - name: "support by content-word overlap"
+        code: |
+          sources = "Customers can request a refund within 30 days of purchase."
+          # 4 of 5 content words appear in the source ("requested" misses "request": overlap is literal)
+          assert student.is_supported("A refund can be requested within 30 days of purchase", sources) is True
+          assert student.is_supported("Refunds are processed within 48 hours by our Manila office", sources) is False
+          assert student.is_supported("Yes.", sources) is True, "no content words means nothing checkable"
+      - name: "scoring an answer"
+        code: |
+          sources = "Customers can request a refund within 30 days of purchase. Shipping takes 3 to 5 business days."
+          answer = "You can request a refund within 30 days. Shipping takes 3 to 5 business days. We will also send a courier to your home."
+          out = student.faithfulness(answer, sources)
+          assert abs(out["score"] - 2/3) < 1e-9, f"got {out['score']}"
+          assert len(out["unsupported"]) == 1 and "courier" in out["unsupported"][0], f"got {out['unsupported']}"
+      - name: "empty answer scores 1.0 with nothing unsupported"
+        code: |
+          out = student.faithfulness("", "anything")
+          assert out["score"] == 1.0 and out["unsupported"] == []
+    hints:
+      - "`re.split(r\"[.!?]\", answer)` then strip and filter."
+      - "Content words: `[w for w in re.findall(r\"[a-z0-9]+\", claim.lower()) if len(w) > 3]`."
+    solution: |
+      ```python
+      import re
+
+
+      def split_claims(answer):
+          return [part.strip() for part in re.split(r"[.!?]", answer) if part.strip()]
+
+
+      def _words(text):
+          return [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 3]
+
+
+      def is_supported(claim, sources, threshold=0.6):
+          words = _words(claim)
+          if not words:
+              return True
+          source_words = set(_words(sources))
+          hits = sum(1 for w in words if w in source_words)
+          return hits / len(words) >= threshold
+
+
+      def faithfulness(answer, sources, threshold=0.6):
+          claims = split_claims(answer)
+          if not claims:
+              return {"score": 1.0, "supported": [], "unsupported": []}
+          supported = [c for c in claims if is_supported(c, sources, threshold)]
+          unsupported = [c for c in claims if c not in supported]
+          return {"score": len(supported) / len(claims), "supported": supported, "unsupported": unsupported}
+      ```
+
+      Lexical overlap is a **screen**, not a verdict, and it fails in both directions. It passes a claim
+      that reuses the source's words while reversing the meaning ("refunds are *not* available within 30
+      days"), and it flags a faithful paraphrase that happens to use different word forms — "Refunds are
+      available" scores only 0.5 against "can request a refund" because *refunds* ≠ *refund* and
+      *available* never appears. Stemming helps a little; in production the same structure carries an NLI
+      model or a judge. The decomposition into claims is what makes any of those usable.
+
+  - id: e2
+    title: "Validate the citations"
+    minutes: 20
+    prompt: |
+      Write `check_citations(answer, sources)` where `sources` is a list of strings (source 1 is
+      `sources[0]`). For each sentence of the answer carrying `[k]` citations:
+
+      - `"unknown"`: cites a number with no such source
+      - `"unsupported"`: the cited source exists but doesn't support the sentence
+        (reuse `is_supported`, copied in, against **that source only**)
+      - sentences with no citation are collected separately as `"uncited"`
+
+      Return `{"ok": bool, "unknown": [...], "unsupported": [...], "uncited": [...]}` with the offending
+      sentences (not the numbers), `ok` being True when all three lists are empty.
+    starter: |
+      import re
+
+
+      def check_citations(answer, sources):
+          return {"ok": True, "unknown": [], "unsupported": [], "uncited": []}
+    checks:
+      - name: "a well-cited answer passes"
+        code: |
+          sources = ["Customers can request a refund within 30 days of purchase.",
+                     "Standard shipping takes 3 to 5 business days."]
+          answer = "You can request a refund within 30 days [1]. Shipping takes 3 to 5 business days [2]."
+          out = student.check_citations(answer, sources)
+          assert out["ok"] is True, f"got {out}"
+      - name: "unknown source numbers are caught"
+        code: |
+          sources = ["Refund within 30 days of purchase."]
+          out = student.check_citations("Refund within 30 days of purchase [2].", sources)
+          assert out["ok"] is False and len(out["unknown"]) == 1, f"got {out}"
+      - name: "citing the wrong source is caught"
+        code: |
+          sources = ["Customers can request a refund within 30 days of purchase.",
+                     "Standard shipping takes 3 to 5 business days."]
+          out = student.check_citations("You can request a refund within 30 days [2].", sources)
+          assert out["ok"] is False and len(out["unsupported"]) == 1, f"got {out}"
+      - name: "uncited sentences are reported separately"
+        code: |
+          sources = ["Refund within 30 days of purchase."]
+          out = student.check_citations("Refund within 30 days of purchase [1]. We also offer free gifts.", sources)
+          assert out["unknown"] == [] and len(out["uncited"]) == 1 and "gifts" in out["uncited"][0], f"got {out}"
+    hints:
+      - "Split into sentences first, then `re.findall(r\"\\[(\\d+)\\]\", sentence)` per sentence."
+      - "Strip the citation markers out of the sentence before checking support."
+    solution: |
+      ```python
+      import re
+
+
+      def _words(text):
+          return [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 3]
+
+
+      def is_supported(claim, sources, threshold=0.6):
+          words = _words(claim)
+          if not words:
+              return True
+          source_words = set(_words(sources))
+          return sum(1 for w in words if w in source_words) / len(words) >= threshold
+
+
+      def check_citations(answer, sources):
+          unknown, unsupported, uncited = [], [], []
+          for sentence in [s.strip() for s in re.split(r"[.!?]", answer) if s.strip()]:
+              numbers = re.findall(r"\[(\d+)\]", sentence)
+              text = re.sub(r"\[\d+\]", "", sentence).strip()
+              if not numbers:
+                  uncited.append(text)
+                  continue
+              for n in numbers:
+                  index = int(n) - 1
+                  if not 0 <= index < len(sources):
+                      unknown.append(text)
+                  elif not is_supported(text, sources[index]):
+                      unsupported.append(text)
+          ok = not (unknown or unsupported or uncited)
+          return {"ok": ok, "unknown": unknown, "unsupported": unsupported, "uncited": uncited}
+      ```
+
+      Separating "unknown" from "unsupported" matters: the first is a formatting bug you can fix with a
+      retry, the second is the model attributing a real-looking claim to the wrong place — which is the
+      more dangerous of the two, because it *looks* checked.
+
+  - id: e3
+    title: "Does it abstain when it should?"
+    minutes: 20
+    prompt: |
+      Write `abstention_report(cases, answers, abstain_markers=("i don't know", "not in the sources"))`
+      where each case has `"id"` and `"answerable"` (bool), and `answers` maps id → the system's answer:
+
+      - an answer **abstains** when it contains any marker (case-insensitive)
+      - compute `correct_abstentions` (unanswerable and abstained), `missed_abstentions` (unanswerable but
+        answered anyway — the dangerous ones), `over_abstentions` (answerable but abstained)
+      - return those counts plus `"abstention_precision"` (of all abstentions, the share that were correct)
+        and `"abstention_recall"` (of all unanswerable cases, the share abstained), each 0.0 when the
+        denominator is 0, and `"missed_ids"` sorted
+    starter: |
+      def abstention_report(cases, answers, abstain_markers=("i don't know", "not in the sources")):
+          return {}
+    checks:
+      - name: "perfect behaviour"
+        code: |
+          cases = [{"id": "a", "answerable": True}, {"id": "b", "answerable": False}]
+          answers = {"a": "30 days.", "b": "I don't know."}
+          out = student.abstention_report(cases, answers)
+          assert out["correct_abstentions"] == 1 and out["missed_abstentions"] == 0 and out["over_abstentions"] == 0, f"got {out}"
+          assert out["abstention_precision"] == 1.0 and out["abstention_recall"] == 1.0
+      - name: "the dangerous case: answered when it shouldn't have"
+        code: |
+          cases = [{"id": "a", "answerable": False}, {"id": "b", "answerable": False}]
+          answers = {"a": "The policy is 45 days.", "b": "I don't know."}
+          out = student.abstention_report(cases, answers)
+          assert out["missed_abstentions"] == 1 and out["missed_ids"] == ["a"], f"got {out}"
+          assert abs(out["abstention_recall"] - 0.5) < 1e-9 and out["abstention_precision"] == 1.0
+      - name: "over-abstention lowers precision"
+        code: |
+          cases = [{"id": "a", "answerable": True}, {"id": "b", "answerable": False}]
+          answers = {"a": "I don't know.", "b": "I don't know."}
+          out = student.abstention_report(cases, answers)
+          assert out["over_abstentions"] == 1 and abs(out["abstention_precision"] - 0.5) < 1e-9, f"got {out}"
+      - name: "markers are matched case-insensitively and custom markers work"
+        code: |
+          cases = [{"id": "a", "answerable": False}]
+          answers = {"a": "That is NOT IN THE SOURCES provided."}
+          assert student.abstention_report(cases, answers)["correct_abstentions"] == 1
+          answers2 = {"a": "No puedo responder."}
+          out = student.abstention_report(cases, answers2, abstain_markers=("no puedo",))
+          assert out["correct_abstentions"] == 1, f"got {out}"
+    hints:
+      - "`abstained = any(m.lower() in answers[case['id']].lower() for m in abstain_markers)`"
+    solution: |
+      ```python
+      def abstention_report(cases, answers, abstain_markers=("i don't know", "not in the sources")):
+          correct = missed = over = 0
+          missed_ids = []
+          for case in cases:
+              answer = answers.get(case["id"], "")
+              abstained = any(m.lower() in answer.lower() for m in abstain_markers)
+              if not case["answerable"] and abstained:
+                  correct += 1
+              elif not case["answerable"]:
+                  missed += 1
+                  missed_ids.append(case["id"])
+              elif abstained:
+                  over += 1
+          total_abstentions = correct + over
+          unanswerable = correct + missed
+          return {
+              "correct_abstentions": correct,
+              "missed_abstentions": missed,
+              "over_abstentions": over,
+              "abstention_precision": correct / total_abstentions if total_abstentions else 0.0,
+              "abstention_recall": correct / unanswerable if unanswerable else 0.0,
+              "missed_ids": sorted(missed_ids),
+          }
+      ```
+
+      `missed_ids` is the list to read: each one is a question your system answered with no grounds.
+      Over-abstention is annoying; missed abstention is how a product tells a customer something untrue.

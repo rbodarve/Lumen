@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What's the difference between unfaithfulness and a factual error?"
+    choices: ["They're the same", "Unfaithful contradicts the sources you supplied; a factual error contradicts the world",
+              "Unfaithful means rude", "Factual errors only happen in RAG"]
+    answer: 1
+    explain: "In a RAG product, faithfulness is the one you can measure directly, because you have the sources."
+
+  - id: q2
+    type: mcq
+    prompt: "What did Gekhman et al. (2024) find about fine-tuning on new knowledge?"
+    choices: ["It removes hallucination", "Models learn such examples more slowly, and once learned they increase the tendency to hallucinate",
+              "It only affects small models", "It improves calibration"]
+    answer: 1
+    explain: "Teaching a model to state facts it doesn't have teaches it to guess confidently."
+    source: {id: lilog-hallucination, scope: "Fine-tuning New Knowledge", page: 2}
+
+  - id: q3
+    type: mcq
+    prompt: "How do you measure faithfulness of an answer against sources?"
+    choices: ["Ask the model if it's sure", "Decompose the answer into atomic claims and check each against the sources",
+              "Count the citations", "Measure the length"]
+    answer: 1
+    explain: "Faithfulness = supported claims / total claims, and the unsupported ones are your bug list."
+
+  - id: q4
+    type: short
+    prompt: "Which detection method samples the same question several times and checks whether the answers agree?"
+    answer: ["selfcheckgpt", "self-check", "sampling-based detection", "selfcheck"]
+    explain: "SelfCheckGPT: consistent samples suggest knowledge, wandering specifics suggest invention."
+
+  - id: q5
+    type: mcq
+    prompt: "Which mitigation does the most work?"
+    choices: ["Telling the model not to hallucinate", "Grounding: retrieve sources and instruct the model to use only those",
+              "Raising the temperature", "Asking the model to double-check itself"]
+    answer: 1
+    explain: "Prompt-only instructions without grounding, and self-assessment, are both unreliable."
+
+  - id: q6
+    type: multi
+    prompt: "Which are worth measuring alongside faithfulness? (choose all that apply)"
+    choices: ["Citation accuracy (does the cited source contain the claim?)", "Abstention precision and recall",
+              "Response length", "Whether unsupported claims cluster in specific fields (numbers, dates)"]
+    answer: [0, 1, 3]
+    explain: "Length is a weak proxy; the others tell you what to fix."
