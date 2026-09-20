@@ -1,0 +1,235 @@
+exercises:
+  - id: e1
+    title: "Budget the window"
+    minutes: 20
+    prompt: |
+      Write `allocate(budget, components)` where `components` is a list of dicts with `"name"`, `"want"`
+      (tokens it would like) and `"min"` (tokens it must have), in priority order (most important first):
+
+      - if the minimums don't fit the budget, raise `ValueError`
+      - otherwise give every component its minimum, then walk the list in priority order handing out the
+        remaining tokens, up to each component's `"want"`
+      - return `{name: granted_tokens}`
+
+      Also write `fits(text_tokens, granted)`, returning the names whose grant is smaller than the tokens
+      they actually need (so you can see what will be truncated).
+    starter: |
+      def allocate(budget, components):
+          return {}
+
+
+      def fits(text_tokens, granted):
+          return []
+    checks:
+      - name: "everything fits when the budget is generous"
+        code: |
+          comps = [{"name": "system", "want": 500, "min": 500}, {"name": "docs", "want": 4000, "min": 1000},
+                   {"name": "history", "want": 3000, "min": 500}]
+          got = student.allocate(20000, comps)
+          assert got == {"system": 500, "docs": 4000, "history": 3000}, f"got {got}"
+      - name: "priority order decides who gets the scarce tokens"
+        code: |
+          comps = [{"name": "system", "want": 500, "min": 500}, {"name": "docs", "want": 4000, "min": 1000},
+                   {"name": "history", "want": 3000, "min": 500}]
+          got = student.allocate(6000, comps)
+          assert got["system"] == 500 and got["docs"] == 4000, f"got {got}"
+          # minimums 2000, leaving 4000: docs takes 3000 to reach its want, history takes the last 1000
+          assert got["history"] == 1500, f"got {got}: history gets its minimum plus what is left"
+          assert sum(got.values()) == 6000
+      - name: "impossible minimums are rejected"
+        code: |
+          comps = [{"name": "a", "want": 10, "min": 100}, {"name": "b", "want": 10, "min": 100}]
+          try:
+              student.allocate(150, comps); raise AssertionError("should raise")
+          except ValueError:
+              pass
+      - name: "fits reports what will be truncated"
+        code: |
+          granted = {"docs": 1000, "history": 500}
+          assert student.fits({"docs": 900, "history": 800}, granted) == ["history"], student.fits({"docs": 900, "history": 800}, granted)
+          assert student.fits({"docs": 100, "history": 100}, granted) == []
+    hints:
+      - "Start from the minimums, then `extra = min(component['want'] - granted, remaining)` in order."
+    solution: |
+      ```python
+      def allocate(budget, components):
+          floor = sum(c["min"] for c in components)
+          if floor > budget:
+              raise ValueError(f"minimums need {floor} tokens but the budget is {budget}")
+          granted = {c["name"]: c["min"] for c in components}
+          remaining = budget - floor
+          for c in components:
+              extra = min(c["want"] - granted[c["name"]], remaining)
+              if extra > 0:
+                  granted[c["name"]] += extra
+                  remaining -= extra
+          return granted
+
+
+      def fits(text_tokens, granted):
+          return [name for name, need in text_tokens.items() if need > granted.get(name, 0)]
+      ```
+
+      Notice what the second check shows: when the budget is tight, the *last* component absorbs the
+      squeeze. Putting "room for the answer" high in the priority list is how you stop the model's reply
+      being the thing that gets truncated.
+
+  - id: e2
+    title: "Compact a conversation"
+    minutes: 25
+    prompt: |
+      Write `compact(messages, keep_last=6, summarise=None)` over messages that look like
+      `{"role": "user"|"assistant"|"tool", "content": str, "kind": optional str}`:
+
+      - always keep the last `keep_last` messages untouched
+      - from the older part: **drop** every `role == "tool"` message (their raw results are stale), and
+        **keep** any message whose `kind` is `"decision"` or `"open"`
+      - replace the remaining older messages with a single
+        `{"role": "system", "content": summarise(dropped_texts)}` message placed first, where `summarise`
+        defaults to joining the texts with `"; "` and prefixing `"Earlier: "`
+      - return the new message list: summary (if any), kept decisions/open items, then the recent tail
+    starter: |
+      def compact(messages, keep_last=6, summarise=None):
+          return list(messages)
+    checks:
+      - name: "short conversations are untouched"
+        code: |
+          msgs = [{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}]
+          assert student.compact(msgs, keep_last=6) == msgs
+      - name: "old tool results are dropped and decisions survive"
+        code: |
+          msgs = [
+            {"role": "user", "content": "migrate billing"},
+            {"role": "assistant", "content": "we decided to keep the old endpoint", "kind": "decision"},
+            {"role": "tool", "content": "{'rows': [...40KB...]}"},
+            {"role": "assistant", "content": "refunds.py still open", "kind": "open"},
+            {"role": "tool", "content": "{'more': 'output'}"},
+            {"role": "user", "content": "carry on"},
+            {"role": "assistant", "content": "ok"},
+          ]
+          out = student.compact(msgs, keep_last=2)
+          contents = [m["content"] for m in out]
+          assert not any("40KB" in c for c in contents), f"stale tool output survived: {contents}"
+          assert any("old endpoint" in c for c in contents) and any("refunds.py" in c for c in contents), f"got {contents}"
+          assert contents[-2:] == ["carry on", "ok"], f"tail changed: {contents}"
+          assert out[0]["role"] == "system" and out[0]["content"].startswith("Earlier: "), f"got {out[0]}"
+      - name: "recent tool results are kept"
+        code: |
+          msgs = [{"role": "user", "content": f"m{i}"} for i in range(4)] + [{"role": "tool", "content": "fresh result"}]
+          out = student.compact(msgs, keep_last=2)
+          assert any(m["content"] == "fresh result" for m in out), "the tail is untouched, tool messages included"
+      - name: "a custom summariser is used"
+        code: |
+          msgs = [{"role": "user", "content": f"m{i}"} for i in range(10)]
+          out = student.compact(msgs, keep_last=2, summarise=lambda texts: f"{len(texts)} older messages")
+          assert out[0]["content"] == "8 older messages", f"got {out[0]}"
+    hints:
+      - "Split with `older, tail = messages[:-keep_last], messages[-keep_last:]` (careful when keep_last >= len)."
+      - "Collect the texts you drop so the summariser can see them."
+    solution: |
+      ```python
+      def compact(messages, keep_last=6, summarise=None):
+          if len(messages) <= keep_last:
+              return list(messages)
+          if summarise is None:
+              summarise = lambda texts: "Earlier: " + "; ".join(texts)
+
+          older, tail = messages[:-keep_last], messages[-keep_last:]
+          kept, dropped = [], []
+          for m in older:
+              if m.get("kind") in ("decision", "open"):
+                  kept.append(m)
+              elif m["role"] == "tool":
+                  continue                      # stale raw output: the cheapest thing to drop
+              else:
+                  dropped.append(m["content"])
+
+          out = []
+          if dropped:
+              out.append({"role": "system", "content": summarise(dropped)})
+          return out + kept + tail
+      ```
+
+      In a real system `summarise` is a model call with a carefully tuned prompt, and you'd iterate on it
+      against real traces: first make sure it captures everything important (recall), then trim the
+      padding (precision).
+
+  - id: e3
+    title: "Assemble the whole context"
+    minutes: 20
+    prompt: |
+      Put it together. Write `build_context(budget, system, notes, chunks, history, estimate)` where
+      `estimate(text)` returns a token count:
+
+      - always include `system`
+      - add `notes` if it fits
+      - add retrieved `chunks` in order while they fit, stopping at the first that doesn't (don't skip ahead)
+      - add history messages from the **most recent backwards** while they fit, then restore their order
+      - reserve 20% of the budget for the answer: never plan to use more than 80% of it
+      - return `{"parts": [...], "used": int, "dropped": {"chunks": n, "history": n}}` where `parts` is the
+        ordered list of strings that make up the prompt
+    starter: |
+      def build_context(budget, system, notes, chunks, history, estimate):
+          return {"parts": [], "used": 0, "dropped": {"chunks": 0, "history": 0}}
+    checks:
+      - name: "order is system, notes, chunks, history"
+        code: |
+          est = lambda t: len(t)
+          out = student.build_context(1000, "SYS", "NOTES", ["c1", "c2"], ["h1", "h2"], est)
+          assert out["parts"] == ["SYS", "NOTES", "c1", "c2", "h1", "h2"], f"got {out['parts']}"
+          assert out["used"] == sum(len(p) for p in out["parts"])
+          assert out["dropped"] == {"chunks": 0, "history": 0}
+      - name: "the answer reserve is respected"
+        code: |
+          est = lambda t: len(t)
+          out = student.build_context(100, "S" * 10, "N" * 10, ["C" * 40, "C" * 40], [], est)
+          assert out["used"] <= 80, f"used {out['used']} of a 100-token budget (80% cap)"
+          assert out["dropped"]["chunks"] == 1, f"got {out['dropped']}"
+      - name: "history is dropped oldest-first but stays in order"
+        code: |
+          est = lambda t: len(t)
+          # budget 60 -> 48 usable; system 10 + "new" 3 + "mid"*5 15 = 28, and "old"*10 (30) no longer fits
+          out = student.build_context(60, "S" * 10, "", [], ["old" * 10, "mid" * 5, "new"], est)
+          parts = out["parts"]
+          assert "new" in parts and parts[-1] == "new", f"got {parts}"
+          assert not any(p.startswith("oldold") for p in parts), "the oldest message should be dropped first"
+          assert out["dropped"]["history"] >= 1
+    hints:
+      - "`usable = int(budget * 0.8)`; track `used` as you append."
+      - "For history, iterate `reversed(history)` collecting what fits, then reverse the collected list."
+    solution: |
+      ```python
+      def build_context(budget, system, notes, chunks, history, estimate):
+          usable = int(budget * 0.8)
+          parts, used = [system], estimate(system)
+          dropped = {"chunks": 0, "history": 0}
+
+          if notes and used + estimate(notes) <= usable:
+              parts.append(notes)
+              used += estimate(notes)
+
+          for i, chunk in enumerate(chunks):
+              cost = estimate(chunk)
+              if used + cost > usable:
+                  dropped["chunks"] = len(chunks) - i
+                  break
+              parts.append(chunk)
+              used += cost
+
+          recent = []
+          for message in reversed(history):
+              cost = estimate(message)
+              if used + cost > usable:
+                  dropped["history"] += 1
+                  continue
+              recent.append(message)
+              used += cost
+          parts.extend(reversed(recent))
+
+          return {"parts": parts, "used": used, "dropped": dropped}
+      ```
+
+      Two deliberate asymmetries: chunks are added best-first and stop at the first that doesn't fit
+      (they're already ranked), while history is added newest-first because recency matters most there.
+      Returning `dropped` is what makes the whole thing debuggable — when an answer is wrong, the first
+      question is what never made it into the prompt.

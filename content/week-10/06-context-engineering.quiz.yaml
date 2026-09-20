@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is 'context rot'?"
+    choices: ["Old documents becoming stale", "As context grows, the model's ability to accurately recall information from it decreases",
+              "Tokenizer drift between versions", "Memory leaking between sessions"]
+    answer: 1
+    explain: "It's a gradient, not a cliff: long-context models stay capable but lose precision."
+    source: {id: anthropic-context-engineering, scope: "Why context engineering is important", page: 3}
+
+  - id: q2
+    type: mcq
+    prompt: "Which architectural fact underlies the attention budget?"
+    choices: ["Softmax is expensive", "Every token attends to every other: n tokens give n² pairwise relationships",
+              "Tokenizers are lossy", "Embeddings are fixed-size"]
+    answer: 1
+    explain: "Attention is spread thinner as context grows, and training data favours shorter sequences."
+
+  - id: q3
+    type: mcq
+    prompt: "A system prompt full of hardcoded if-this-then-that rules is..."
+    choices: ["Ideal: maximally specific", "Too low an altitude: brittle and hard to maintain",
+              "Too high an altitude", "Required for tool use"]
+    answer: 1
+    explain: "The Goldilocks zone is specific guidance a competent new colleague could follow."
+
+  - id: q4
+    type: short
+    prompt: "What is the technique of summarising a long conversation and restarting the context with the summary called?"
+    answer: ["compaction", "compacting", "context compaction"]
+    explain: "Keep decisions, unresolved bugs and recent state; drop redundant tool outputs."
+
+  - id: q5
+    type: mcq
+    prompt: "What's the lightest-touch, nearly free form of compaction?"
+    choices: ["Dropping the system prompt", "Clearing old tool results from deep in the history",
+              "Reducing the number of tools", "Shortening the user's messages"]
+    answer: 1
+    explain: "Once a tool call is far back, the raw result rarely needs to stay in context."
+
+  - id: q6
+    type: multi
+    prompt: "Which fit the components of a context budget? (choose all that apply)"
+    choices: ["Reserve room for the answer itself", "Retrieved documents are usually the biggest variable cost",
+              "Tool definitions are paid on every call", "Conversation history shrinks naturally over time"]
+    answer: [0, 1, 2]
+    explain: "History grows without limit; that's exactly what compaction and note-taking are for."

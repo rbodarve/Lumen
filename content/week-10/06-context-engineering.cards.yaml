@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Context engineering in one sentence"
+    back: "Find the smallest set of high-signal tokens that maximise the chance of the outcome you want."
+  - id: c2
+    front: "Context rot"
+    back: "Recall accuracy drops as context length grows — a gradient, not a cliff. Context is a finite attention budget."
+  - id: c3
+    front: "The right altitude for a system prompt"
+    back: "Between brittle hardcoded logic and vague platitudes: specific guidance a competent new colleague could follow."
+  - id: c4
+    front: "Components of a context budget"
+    back: "System + tools (fixed), retrieved documents (biggest variable), history (grows), memory (capped), and room reserved for the answer."
+  - id: c5
+    front: "What compaction keeps and drops"
+    back: "Keeps decisions, unresolved problems, recent state; drops redundant tool outputs and superseded messages. Tune recall first, then precision."
+  - id: c6
+    front: "Three long-horizon strategies and their fits"
+    back: "Compaction: conversational back-and-forth. Note-taking: milestone-driven work. Sub-agents: parallel research with isolated contexts."
