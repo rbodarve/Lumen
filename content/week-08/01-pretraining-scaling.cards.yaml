@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Training compute rule"
+    back: "$C \\approx 6ND$ FLOPs (N parameters, D tokens); GPU-hours = C / (FLOP/s × utilisation) / 3600."
+  - id: c2
+    front: "Chinchilla ratio"
+    back: "~20 tokens per parameter is compute-optimal for training; today's models overtrain far past it."
+  - id: c3
+    front: "Why overtrain a small model?"
+    back: "Inference cost dominates in production, so a smaller, longer-trained model is cheaper to serve."
+  - id: c4
+    front: "Inference memory per parameter"
+    back: "bf16: 2 bytes; int8: 1; int4: 0.5. A 7B model is 14 GB in bf16, 3.5 GB at int4 (plus KV cache)."
+  - id: c5
+    front: "Full AdamW fine-tuning memory"
+    back: "~16 bytes/parameter: 2 weights + 2 gradients + 4 fp32 master + 8 optimiser moments (plus activations)."
+  - id: c6
+    front: "Pretraining data pipeline stages"
+    back: "Gather → extract/clean → quality-filter → deduplicate → decontaminate → tokenize and pack."

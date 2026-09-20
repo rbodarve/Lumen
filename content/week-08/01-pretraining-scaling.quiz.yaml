@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Roughly how many FLOPs does it take to train a model with N parameters on D tokens?"
+    choices: ["N + D", "2ND", "6ND", "N × D²"]
+    answer: 2
+    explain: "About 2N per token forward and 4N backward, so 6ND overall."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the Chinchilla compute-optimal rule of thumb?"
+    choices: ["1 token per parameter", "about 20 tokens per parameter", "about 1,000 tokens per parameter", "as few tokens as possible"]
+    answer: 1
+    explain: "For a fixed training-compute budget, split it as ~20 tokens per parameter."
+
+  - id: q3
+    type: mcq
+    prompt: "Llama 3 8B was trained on 15T tokens, about 1,875 per parameter. Why go so far past compute-optimal?"
+    choices: ["A mistake", "To make a small model as capable as possible, since inference cost dominates in deployment",
+              "Chinchilla was disproven", "To use up the data"]
+    answer: 1
+    explain: "Overtraining a small model buys a cheaper, faster model to serve."
+
+  - id: q4
+    type: short
+    prompt: "About how many GB does a 7B-parameter model need for inference in bf16?"
+    answer: ["14", "14 gb", "about 14"]
+    explain: "2 bytes per parameter: 14 GB, plus the KV cache."
+
+  - id: q5
+    type: mcq
+    prompt: "Why is full AdamW fine-tuning about 16 bytes per parameter?"
+    choices: ["Weights only", "Weights + gradients + fp32 master weights + two optimiser moments",
+              "Because of the tokenizer", "Because of the KV cache"]
+    answer: 1
+    explain: "2 + 2 + 4 + 8 bytes, plus activations: ~112 GB for a 7B model."
+
+  - id: q6
+    type: multi
+    prompt: "Which are parts of building a pretraining corpus? (choose all that apply)"
+    choices: ["Deduplication", "Removing documents that overlap evaluation benchmarks", "Quality filtering",
+              "Hand-labelling every document with its topic"]
+    answer: [0, 1, 2]
+    explain: "Pretraining is self-supervised: no hand labels. Decontamination prevents eval leakage."
+    source: {id: fsdl-train-your-own-llm, scope: "Data pipeline", page: 1}
