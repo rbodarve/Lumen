@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The three evaluation levels"
+    back: "Assertions (free, deterministic) → LLM-as-judge (scales judgement, needs calibration) → human review (ground truth, sampled)."
+  - id: c2
+    front: "What belongs in assertions?"
+    back: "Format, required content, prohibitions (PII, promises), shape (length, language), behaviour (abstention, tool choice), cost."
+  - id: c3
+    front: "Why order the levels by cost?"
+    back: "Cases failing a cheap check never reach the judge, and the failure reason is far more specific."
+  - id: c4
+    front: "Offline evaluation vs online signals"
+    back: "Offline: a fixed set, comparable across versions — how you develop. Online: thumbs, rephrasing, edits, escalations, outcomes — whether it really works."
+  - id: c5
+    front: "The most honest online signals"
+    back: "Implicit behaviour: retrying, rephrasing, editing the output, escalating, abandoning."
+  - id: c6
+    front: "Four habits that keep an eval set honest"
+    back: "Hold out a slice, never use cases as prompt examples, re-check labels as requirements change, version the set with the code."

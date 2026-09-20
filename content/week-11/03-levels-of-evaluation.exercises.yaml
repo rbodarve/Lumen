@@ -1,0 +1,281 @@
+exercises:
+  - id: e1
+    title: "An assertion library"
+    minutes: 25
+    prompt: |
+      Write four checks, each returning `(passed, message)` with an empty message on success:
+
+      - `is_valid_json(text)`: parses as a JSON **object**
+      - `has_valid_citations(text, n_sources)`: every `[k]` citation in the text has `1 <= k <= n_sources`;
+        passes when there are no citations at all
+      - `no_contact_details(text)`: no email address and no run of 9+ digits (allowing spaces or dashes
+        inside the run)
+      - `within_words(text, limit)`: at most `limit` whitespace-separated words
+
+      Then `run_assertions(text, checks)` where `checks` is a list of `(name, callable)` pairs, returning
+      `{"passed": bool, "failed": [(name, message), ...]}`.
+    starter: |
+      import json
+      import re
+
+
+      def is_valid_json(text):
+          return True, ""
+
+
+      def has_valid_citations(text, n_sources):
+          return True, ""
+
+
+      def no_contact_details(text):
+          return True, ""
+
+
+      def within_words(text, limit):
+          return True, ""
+
+
+      def run_assertions(text, checks):
+          return {"passed": True, "failed": []}
+    checks:
+      - name: "json"
+        code: |
+          assert student.is_valid_json('{"a": 1}')[0] is True
+          bad, msg = student.is_valid_json("{not json")
+          assert bad is False and msg, "a failure needs a message"
+          arr, _ = student.is_valid_json('[1, 2]')
+          assert arr is False, "a top-level array is not an object"
+      - name: "citations"
+        code: |
+          assert student.has_valid_citations("Yes [1] and [2].", 2)[0] is True
+          assert student.has_valid_citations("No citations here.", 2)[0] is True
+          bad, msg = student.has_valid_citations("See [3].", 2)
+          assert bad is False and "3" in msg, f"got {(bad, msg)}"
+          assert student.has_valid_citations("See [0].", 2)[0] is False
+      - name: "contact details"
+        code: |
+          assert student.no_contact_details("Call the office.")[0] is True
+          assert student.no_contact_details("write to ada@example.com")[0] is False
+          assert student.no_contact_details("ring 0917 555 1234 today")[0] is False
+          assert student.no_contact_details("order ORD-123456 shipped")[0] is True, "6 digits is fine"
+      - name: "word limit and the runner"
+        code: |
+          assert student.within_words("one two three", 3)[0] is True
+          assert student.within_words("one two three four", 3)[0] is False
+          checks = [("json", student.is_valid_json), ("words", lambda t: student.within_words(t, 2))]
+          out = student.run_assertions("not json at all", checks)
+          assert out["passed"] is False
+          names = [n for n, _ in out["failed"]]
+          assert names == ["json", "words"], f"got {names}"
+          assert student.run_assertions('{"a": 1}', [("json", student.is_valid_json)])["passed"] is True
+    hints:
+      - "Citations: `re.findall(r\"\\[(\\d+)\\]\", text)`."
+      - "Digit runs: `re.search(r\"(?:\\d[\\s-]?){9,}\", text)` catches 9+ digits with spaces or dashes."
+    solution: |
+      ```python
+      import json
+      import re
+
+
+      def is_valid_json(text):
+          try:
+              value = json.loads(text)
+          except json.JSONDecodeError as e:
+              return False, f"invalid JSON: {e}"
+          if not isinstance(value, dict):
+              return False, f"expected a JSON object, got {type(value).__name__}"
+          return True, ""
+
+
+      def has_valid_citations(text, n_sources):
+          bad = [c for c in re.findall(r"\[(\d+)\]", text) if not 1 <= int(c) <= n_sources]
+          if bad:
+              return False, f"citation(s) out of range with {n_sources} sources: {', '.join(bad)}"
+          return True, ""
+
+
+      def no_contact_details(text):
+          if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
+              return False, "contains an email address"
+          if re.search(r"(?:\d[\s-]?){9,}", text):
+              return False, "contains a long digit sequence (possible phone number)"
+          return True, ""
+
+
+      def within_words(text, limit):
+          count = len(text.split())
+          if count > limit:
+              return False, f"{count} words (limit {limit})"
+          return True, ""
+
+
+      def run_assertions(text, checks):
+          failed = []
+          for name, check in checks:
+              ok, message = check(text)
+              if not ok:
+                  failed.append((name, message))
+          return {"passed": not failed, "failed": failed}
+      ```
+
+      Every one of these catches a real class of production bug, costs nothing to run, and gives a message
+      precise enough to act on without opening the trace.
+
+  - id: e2
+    title: "Tier the evaluation"
+    minutes: 20
+    prompt: |
+      Write `tiered_eval(cases, system, assertions_for, judge)`:
+
+      - for each case, produce the output with `system(case["input"])`
+      - run `assertions_for(case)` (a list of `(name, callable)` pairs) via `run_assertions` (copy it in)
+      - if any assertion fails, record `{"id", "passed": False, "level": "assertion", "reasons": [...]}`
+        and **do not call the judge**
+      - otherwise call `judge(case, output)` → `{"passed": bool, "critique": str}` and record it with
+        `"level": "judge"`
+      - return `{"results": [...], "judge_calls": int, "saved_calls": int}`
+    starter: |
+      def tiered_eval(cases, system, assertions_for, judge):
+          return {"results": [], "judge_calls": 0, "saved_calls": 0}
+    checks:
+      - name: "assertion failures skip the judge"
+        code: |
+          calls = []
+          def judge(case, output):
+              calls.append(case["id"])
+              return {"passed": True, "critique": "fine"}
+          cases = [{"id": "a", "input": "x"}, {"id": "b", "input": "y"}]
+          system = lambda q: "" if q == "x" else "good answer"
+          assertions_for = lambda case: [("nonempty", lambda t: (bool(t), "empty output"))]
+          out = student.tiered_eval(cases, system, assertions_for, judge)
+          assert calls == ["b"], f"the judge saw {calls}"
+          assert out["judge_calls"] == 1 and out["saved_calls"] == 1, f"got {out}"
+          assert out["results"][0]["level"] == "assertion" and out["results"][0]["passed"] is False
+          assert out["results"][1]["level"] == "judge" and out["results"][1]["passed"] is True
+      - name: "assertion reasons are kept"
+        code: |
+          judge = lambda case, output: {"passed": True, "critique": ""}
+          cases = [{"id": "a", "input": "x"}]
+          assertions_for = lambda case: [("len", lambda t: (False, "too long"))]
+          out = student.tiered_eval(cases, lambda q: "anything", assertions_for, judge)
+          assert out["results"][0]["reasons"] == ["too long"], f"got {out['results'][0]}"
+      - name: "a failing judge verdict is recorded with its critique"
+        code: |
+          judge = lambda case, output: {"passed": False, "critique": "did not answer the question"}
+          cases = [{"id": "a", "input": "x"}]
+          out = student.tiered_eval(cases, lambda q: "hello", lambda case: [], judge)
+          assert out["results"][0] == {"id": "a", "passed": False, "level": "judge",
+                                       "reasons": ["did not answer the question"]}, f"got {out['results'][0]}"
+    hints:
+      - "`saved_calls` is just the number of cases that failed at the assertion level."
+    solution: |
+      ```python
+      def run_assertions(text, checks):
+          failed = []
+          for name, check in checks:
+              ok, message = check(text)
+              if not ok:
+                  failed.append((name, message))
+          return {"passed": not failed, "failed": failed}
+
+
+      def tiered_eval(cases, system, assertions_for, judge):
+          results, judge_calls, saved = [], 0, 0
+          for case in cases:
+              output = system(case["input"])
+              checked = run_assertions(output, assertions_for(case))
+              if not checked["passed"]:
+                  saved += 1
+                  results.append({"id": case["id"], "passed": False, "level": "assertion",
+                                  "reasons": [m for _, m in checked["failed"]]})
+                  continue
+              verdict = judge(case, output)
+              judge_calls += 1
+              results.append({"id": case["id"], "passed": verdict["passed"], "level": "judge",
+                              "reasons": [verdict["critique"]]})
+          return {"results": results, "judge_calls": judge_calls, "saved_calls": saved}
+      ```
+
+  - id: e3
+    title: "Read the online signals"
+    minutes: 20
+    prompt: |
+      Write `online_metrics(sessions)` over sessions like
+      `{"id", "thumbs": "up"|"down"|None, "rephrased": bool, "edited": bool, "escalated": bool, "resolved": bool}`:
+
+      returning a dict with `"n"`, `"thumbs_down_rate"`, `"rephrase_rate"`, `"edit_rate"`,
+      `"escalation_rate"`, `"resolution_rate"` and `"dissatisfaction_rate"` (the share of sessions with
+      **any** of: thumbs down, rephrase, edit, escalation). Rates over all sessions, 0.0 when empty.
+
+      Then `alert(current, baseline, tolerance=0.05)`: the sorted list of metric names that moved in the
+      **bad** direction by more than `tolerance` (higher is bad for every rate except `resolution_rate`).
+    starter: |
+      def online_metrics(sessions):
+          return {}
+
+
+      def alert(current, baseline, tolerance=0.05):
+          return []
+    checks:
+      - name: "rates"
+        code: |
+          sessions = [
+            {"id": 1, "thumbs": "down", "rephrased": False, "edited": False, "escalated": False, "resolved": True},
+            {"id": 2, "thumbs": None, "rephrased": True, "edited": True, "escalated": False, "resolved": True},
+            {"id": 3, "thumbs": "up", "rephrased": False, "edited": False, "escalated": True, "resolved": False},
+            {"id": 4, "thumbs": None, "rephrased": False, "edited": False, "escalated": False, "resolved": True},
+          ]
+          m = student.online_metrics(sessions)
+          assert m["n"] == 4
+          assert abs(m["thumbs_down_rate"] - 0.25) < 1e-9 and abs(m["rephrase_rate"] - 0.25) < 1e-9
+          assert abs(m["escalation_rate"] - 0.25) < 1e-9 and abs(m["resolution_rate"] - 0.75) < 1e-9
+          assert abs(m["dissatisfaction_rate"] - 0.75) < 1e-9, f"got {m['dissatisfaction_rate']}"
+      - name: "empty input"
+        code: |
+          m = student.online_metrics([])
+          assert m["n"] == 0 and all(v == 0.0 for k, v in m.items() if k != "n"), f"got {m}"
+      - name: "alerts point the right way"
+        code: |
+          base = {"thumbs_down_rate": 0.10, "escalation_rate": 0.10, "resolution_rate": 0.80}
+          curr = {"thumbs_down_rate": 0.20, "escalation_rate": 0.11, "resolution_rate": 0.60}
+          assert student.alert(curr, base) == ["resolution_rate", "thumbs_down_rate"], student.alert(curr, base)
+          assert student.alert(base, base) == []
+          better = {"thumbs_down_rate": 0.01, "escalation_rate": 0.01, "resolution_rate": 0.95}
+          assert student.alert(better, base) == []
+    hints:
+      - "For resolution_rate the bad direction is a *drop*: `baseline - current > tolerance`."
+    solution: |
+      ```python
+      def online_metrics(sessions):
+          n = len(sessions)
+          if not n:
+              return {"n": 0, "thumbs_down_rate": 0.0, "rephrase_rate": 0.0, "edit_rate": 0.0,
+                      "escalation_rate": 0.0, "resolution_rate": 0.0, "dissatisfaction_rate": 0.0}
+          share = lambda predicate: sum(1 for s in sessions if predicate(s)) / n
+          return {
+              "n": n,
+              "thumbs_down_rate": share(lambda s: s["thumbs"] == "down"),
+              "rephrase_rate": share(lambda s: s["rephrased"]),
+              "edit_rate": share(lambda s: s["edited"]),
+              "escalation_rate": share(lambda s: s["escalated"]),
+              "resolution_rate": share(lambda s: s["resolved"]),
+              "dissatisfaction_rate": share(lambda s: s["thumbs"] == "down" or s["rephrased"]
+                                            or s["edited"] or s["escalated"]),
+          }
+
+
+      def alert(current, baseline, tolerance=0.05):
+          moved = []
+          for name, base in baseline.items():
+              if name not in current:
+                  continue
+              delta = current[name] - base
+              bad = (base - current[name]) if name == "resolution_rate" else delta
+              if bad > tolerance:
+                  moved.append(name)
+          return sorted(moved)
+      ```
+
+      `dissatisfaction_rate` is deliberately generous: any of the four signals counts. It's a blunt number
+      that moves when something real breaks, which makes it a good dashboard metric — and a bad one to
+      optimise directly, since you can lower it by removing the escalate button.

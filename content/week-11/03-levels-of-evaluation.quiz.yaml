@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which requirement belongs at the assertion level?"
+    choices: ["Is the tone appropriately empathetic?", "Does the output parse as JSON matching the schema?",
+              "Is the summary complete?", "Is the answer faithful to the sources?"]
+    answer: 1
+    explain: "Anything mechanically checkable is free, instant and never disagrees with itself."
+
+  - id: q2
+    type: mcq
+    prompt: "Why run assertions before the judge?"
+    choices: ["Judges are inaccurate", "Cases that already fail a cheap check need no expensive call, and the failure reason is more precise",
+              "The judge can't read JSON", "To avoid rate limits only"]
+    answer: 1
+    explain: "'Missing citation' is a better failure message than 'unsatisfactory', and it costs nothing."
+
+  - id: q3
+    type: mcq
+    prompt: "What is the role of human review in the pyramid?"
+    choices: ["To replace assertions", "Ground truth: calibrate the judge, find unknown failure modes, decide risky launches",
+              "To label every case", "To write the prompts"]
+    answer: 1
+    explain: "It's the narrow top: expensive, sampled, and what keeps the lower levels honest."
+
+  - id: q4
+    type: short
+    prompt: "Name one *implicit* online signal that a user was unhappy with an answer."
+    answer: ["rephrase", "retry", "edit", "escalation", "escalate", "abandon", "abandonment", "rephrased the question"]
+    explain: "Rephrasing, editing, escalating to a human or abandoning: more honest than thumbs, and more work to instrument."
+
+  - id: q5
+    type: mcq
+    prompt: "Why must eval cases never be used as examples in the prompt?"
+    choices: ["It makes prompts long", "It's leakage: scores look great while nothing improved",
+              "The model memorises tokens", "It breaks the schema"]
+    answer: 1
+    explain: "Week 5's train/test discipline, applied to prompts."
+
+  - id: q6
+    type: multi
+    prompt: "Which keep an evaluation set honest over time? (choose all that apply)"
+    choices: ["A held-out slice you rarely tune against", "Versioning the set with the code",
+              "Re-checking labels as requirements change", "Deleting cases that keep failing"]
+    answer: [0, 1, 2]
+    explain: "Deleting inconvenient failures is how an eval set becomes decoration."
