@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Language model skeleton"
+    back: "Token embedding + positional embedding → transformer blocks → LayerNorm → linear head over the vocabulary."
+  - id: c2
+    front: "How next-token training data is made"
+    back: "Cut a window of tokens; the target is the same window shifted one position to the right."
+  - id: c3
+    front: "Why produce logits at every position?"
+    back: "Each position predicts its own next token, so one forward pass gives T training signals (safe thanks to the causal mask)."
+  - id: c4
+    front: "Perplexity"
+    back: "$e^{\\text{cross-entropy}}$: roughly the number of options the model is choosing between."
+  - id: c5
+    front: "Autoregressive generation loop"
+    back: "Take last-position logits → choose a token → append → repeat, keeping only the last ctx tokens as input."
+  - id: c6
+    front: "What separates a tiny LM from a frontier model?"
+    back: "Scale (parameters, data, context) and post-training; the architecture and loss are the same."

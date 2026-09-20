@@ -1,0 +1,353 @@
+exercises:
+  - id: e1
+    title: "Character data and batches"
+    minutes: 15
+    prompt: |
+      Write `make_vocab(text)` returning `(chars, stoi)` (sorted distinct characters and the character → ID dict),
+      `encode(text, stoi)` returning a 1-D int64 tensor, `decode(ids, chars)` returning a string, and
+      `get_batch(data, batch_size, ctx, gen)` returning `(x, y)` of shape `(batch_size, ctx)`, where `y` is `x`
+      shifted one position to the right. Use `torch.randint(..., generator=gen)` so batches are repeatable.
+    starter: |
+      import torch
+
+
+      def make_vocab(text):
+          return [], {}
+
+
+      def encode(text, stoi):
+          return torch.zeros(len(text), dtype=torch.long)
+
+
+      def decode(ids, chars):
+          return ""
+
+
+      def get_batch(data, batch_size, ctx, gen):
+          return torch.zeros(batch_size, ctx, dtype=torch.long), torch.zeros(batch_size, ctx, dtype=torch.long)
+    checks:
+      - name: "vocab, encode and decode round-trip"
+        code: |
+          import torch
+          chars, stoi = student.make_vocab("banana")
+          assert chars == ["a", "b", "n"] and stoi["a"] == 0
+          ids = student.encode("banana", stoi)
+          assert ids.dtype == torch.long and ids.tolist() == [1, 0, 2, 0, 2, 0]
+          assert student.decode(ids.tolist(), chars) == "banana"
+      - name: "batches have the right shape and the shift-by-one property"
+        code: |
+          import torch
+          data = torch.arange(100)
+          x, y = student.get_batch(data, 8, 5, torch.Generator().manual_seed(0))
+          assert x.shape == (8, 5) and y.shape == (8, 5), f"shapes {x.shape}, {y.shape}"
+          assert torch.equal(y[:, :-1], x[:, 1:]), "y must be x shifted by one"
+          assert torch.equal(y, x + 1), "with data = arange, each target is the next value"
+      - name: "the same generator seed gives the same batch"
+        code: |
+          import torch
+          data = torch.arange(100)
+          a = student.get_batch(data, 4, 3, torch.Generator().manual_seed(7))
+          b = student.get_batch(data, 4, 3, torch.Generator().manual_seed(7))
+          assert torch.equal(a[0], b[0]) and torch.equal(a[1], b[1])
+    hints:
+      - "`ix = torch.randint(len(data) - ctx - 1, (batch_size,), generator=gen)`, then stack slices."
+    solution: |
+      ```python
+      import torch
+
+
+      def make_vocab(text):
+          chars = sorted(set(text))
+          return chars, {c: i for i, c in enumerate(chars)}
+
+
+      def encode(text, stoi):
+          return torch.tensor([stoi[c] for c in text], dtype=torch.long)
+
+
+      def decode(ids, chars):
+          return "".join(chars[int(i)] for i in ids)
+
+
+      def get_batch(data, batch_size, ctx, gen):
+          ix = torch.randint(len(data) - ctx - 1, (batch_size,), generator=gen)
+          x = torch.stack([data[i:i + ctx] for i in ix])
+          y = torch.stack([data[i + 1:i + ctx + 1] for i in ix])
+          return x, y
+      ```
+
+  - id: e2
+    title: "The TinyLM module"
+    minutes: 20
+    prompt: |
+      Write `TinyLM(nn.Module)` exactly as in the lesson: `__init__(self, vocab_size, d_model=64, n_heads=4,
+      n_layers=2, ctx=16)` with `self.ctx`, token and positional embeddings, `nn.ModuleList` of blocks,
+      a final LayerNorm and a linear head. `forward(idx)` returns logits of shape `(B, T, vocab_size)`.
+
+      Copy your `MultiHeadAttention` and `Block` from lesson 4 into the file.
+    starter: |
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      class TinyLM(nn.Module):
+          def __init__(self, vocab_size, d_model=64, n_heads=4, n_layers=2, ctx=16):
+              super().__init__()
+              self.ctx = ctx
+
+          def forward(self, idx):
+              return torch.zeros(*idx.shape, 1)
+    checks:
+      - name: "output shape and parameter count"
+        code: |
+          import torch
+          m = student.TinyLM(22)
+          out = m(torch.randint(0, 22, (2, 16)))
+          assert out.shape == (2, 16, 22), f"shape {out.shape}"
+          n = sum(p.numel() for p in m.parameters())
+          assert n == 103958, f"got {n:,} parameters (expected 103,958 for the lesson's configuration)"
+      - name: "uses positions: repeated tokens get different predictions"
+        code: |
+          import torch
+          torch.manual_seed(0)
+          m = student.TinyLM(22).eval()
+          with torch.no_grad():
+              out = m(torch.zeros(1, 8, dtype=torch.long))
+          assert not torch.allclose(out[0, 0], out[0, 5], atol=1e-5), "identical tokens give identical outputs: are positional embeddings added?"
+      - name: "causal: later tokens don't affect earlier outputs"
+        code: |
+          import torch
+          torch.manual_seed(0)
+          m = student.TinyLM(22).eval()
+          a = torch.randint(0, 22, (1, 10)); b = a.clone(); b[0, 6:] = (b[0, 6:] + 3) % 22
+          with torch.no_grad():
+              assert torch.allclose(m(a)[0, :6], m(b)[0, :6], atol=1e-6), "the model is not causal"
+    hints:
+      - "`x = self.tok(idx) + self.pos(torch.arange(T))`"
+      - "Blocks in an `nn.ModuleList`, then `self.head(self.ln(x))`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      class MultiHeadAttention(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.h, self.dk = n_heads, d_model // n_heads
+              self.qkv = nn.Linear(d_model, 3 * d_model)
+              self.out = nn.Linear(d_model, d_model)
+
+          def forward(self, x):
+              B, T, D = x.shape
+              q, k, v = self.qkv(x).split(D, dim=2)
+              q, k, v = [t.view(B, T, self.h, self.dk).transpose(1, 2) for t in (q, k, v)]
+              o = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+              return self.out(o.transpose(1, 2).reshape(B, T, D))
+
+
+      class Block(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.ln1 = nn.LayerNorm(d_model)
+              self.attn = MultiHeadAttention(d_model, n_heads)
+              self.ln2 = nn.LayerNorm(d_model)
+              self.mlp = nn.Sequential(nn.Linear(d_model, 4 * d_model), nn.GELU(),
+                                       nn.Linear(4 * d_model, d_model))
+
+          def forward(self, x):
+              x = x + self.attn(self.ln1(x))
+              return x + self.mlp(self.ln2(x))
+
+
+      class TinyLM(nn.Module):
+          def __init__(self, vocab_size, d_model=64, n_heads=4, n_layers=2, ctx=16):
+              super().__init__()
+              self.ctx = ctx
+              self.tok = nn.Embedding(vocab_size, d_model)
+              self.pos = nn.Embedding(ctx, d_model)
+              self.blocks = nn.ModuleList(Block(d_model, n_heads) for _ in range(n_layers))
+              self.ln = nn.LayerNorm(d_model)
+              self.head = nn.Linear(d_model, vocab_size)
+
+          def forward(self, idx):
+              B, T = idx.shape
+              x = self.tok(idx) + self.pos(torch.arange(T))
+              for block in self.blocks:
+                  x = block(x)
+              return self.head(self.ln(x))
+      ```
+
+  - id: e3
+    title: "Train it and generate"
+    minutes: 25
+    prompt: |
+      Put it together (copy in your work from exercises 1-2):
+
+      - `train(text, steps=400, lr=3e-3, batch_size=32, seed=0)`: build the vocabulary and data, seed with
+        `torch.manual_seed(seed)`, create `TinyLM`, train with AdamW and cross-entropy, and return
+        `(model, chars, stoi, losses)`.
+      - `generate(model, idx, n_new, chars, temperature=1.0, gen=None)`: sample `n_new` tokens autoregressively
+        and return the decoded string (prompt included).
+      - `greedy(model, prompt, n_new, chars, stoi)`: the same but always taking the most likely token.
+
+      Then try different prompts and temperatures, and watch what a 104k-parameter model can do.
+    starter: |
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      def train(text, steps=400, lr=3e-3, batch_size=32, seed=0):
+          return None, [], {}, []
+
+
+      def generate(model, idx, n_new, chars, temperature=1.0, gen=None):
+          return ""
+
+
+      def greedy(model, prompt, n_new, chars, stoi):
+          return prompt
+    checks:
+      - name: "training drives the loss well below the log-vocabulary baseline"
+        code: |
+          import math
+          text = ("the cat sat on the mat . the dog sat on the rug . a cat chased a dog . " * 12 +
+                  "the kitten drank milk . the puppy drank water . the man fed the cat . " * 12)
+          model, chars, stoi, losses = student.train(text, steps=400)
+          assert len(losses) == 400 and losses[0] > 2.5, f"first loss {losses[0]}"
+          assert min(losses[-20:]) < 0.6, f"last losses {[round(l, 3) for l in losses[-5:]]} (log 22 = {math.log(22):.2f})"
+      - name: "greedy continuations follow the corpus"
+        code: |
+          text = ("the cat sat on the mat . the dog sat on the rug . a cat chased a dog . " * 12 +
+                  "the kitten drank milk . the puppy drank water . the man fed the cat . " * 12)
+          model, chars, stoi, losses = student.train(text, steps=400)
+          out = student.greedy(model, "the cat sat on the ", 3, chars, stoi)
+          assert out.startswith("the cat sat on the ") and out[-3:] in ("mat", "rug"), f"got {out!r}"
+          out2 = student.greedy(model, "the man fed the ", 3, chars, stoi)
+          assert out2[-3:] in ("cat", "kit"), f"got {out2!r}"
+      - name: "sampling is repeatable with a seeded generator and respects the context window"
+        code: |
+          import torch
+          text = "abc " * 200
+          model, chars, stoi, losses = student.train(text, steps=50)
+          idx = torch.tensor([[stoi["a"]]])
+          a = student.generate(model, idx, 30, chars, gen=torch.Generator().manual_seed(1))
+          b = student.generate(model, idx, 30, chars, gen=torch.Generator().manual_seed(1))
+          assert a == b and len(a) == 31, f"{a!r} vs {b!r}"
+    hints:
+      - "Flatten for the loss: `F.cross_entropy(logits.view(-1, V), yb.reshape(-1))`."
+      - "In generate, feed only `idx[:, -model.ctx:]` and take `logits[:, -1]`."
+    solution: |
+      ```python
+      import torch
+      from torch import nn
+      import torch.nn.functional as F
+
+
+      def make_vocab(text):
+          chars = sorted(set(text))
+          return chars, {c: i for i, c in enumerate(chars)}
+
+
+      def encode(text, stoi):
+          return torch.tensor([stoi[c] for c in text], dtype=torch.long)
+
+
+      def get_batch(data, batch_size, ctx, gen):
+          ix = torch.randint(len(data) - ctx - 1, (batch_size,), generator=gen)
+          x = torch.stack([data[i:i + ctx] for i in ix])
+          y = torch.stack([data[i + 1:i + ctx + 1] for i in ix])
+          return x, y
+
+
+      class MultiHeadAttention(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.h, self.dk = n_heads, d_model // n_heads
+              self.qkv = nn.Linear(d_model, 3 * d_model)
+              self.out = nn.Linear(d_model, d_model)
+
+          def forward(self, x):
+              B, T, D = x.shape
+              q, k, v = self.qkv(x).split(D, dim=2)
+              q, k, v = [t.view(B, T, self.h, self.dk).transpose(1, 2) for t in (q, k, v)]
+              o = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+              return self.out(o.transpose(1, 2).reshape(B, T, D))
+
+
+      class Block(nn.Module):
+          def __init__(self, d_model, n_heads):
+              super().__init__()
+              self.ln1 = nn.LayerNorm(d_model)
+              self.attn = MultiHeadAttention(d_model, n_heads)
+              self.ln2 = nn.LayerNorm(d_model)
+              self.mlp = nn.Sequential(nn.Linear(d_model, 4 * d_model), nn.GELU(),
+                                       nn.Linear(4 * d_model, d_model))
+
+          def forward(self, x):
+              x = x + self.attn(self.ln1(x))
+              return x + self.mlp(self.ln2(x))
+
+
+      class TinyLM(nn.Module):
+          def __init__(self, vocab_size, d_model=64, n_heads=4, n_layers=2, ctx=16):
+              super().__init__()
+              self.ctx = ctx
+              self.tok = nn.Embedding(vocab_size, d_model)
+              self.pos = nn.Embedding(ctx, d_model)
+              self.blocks = nn.ModuleList(Block(d_model, n_heads) for _ in range(n_layers))
+              self.ln = nn.LayerNorm(d_model)
+              self.head = nn.Linear(d_model, vocab_size)
+
+          def forward(self, idx):
+              B, T = idx.shape
+              x = self.tok(idx) + self.pos(torch.arange(T))
+              for block in self.blocks:
+                  x = block(x)
+              return self.head(self.ln(x))
+
+
+      def train(text, steps=400, lr=3e-3, batch_size=32, seed=0):
+          chars, stoi = make_vocab(text)
+          data = encode(text, stoi)
+          torch.manual_seed(seed)
+          gen = torch.Generator().manual_seed(seed)
+          model = TinyLM(len(chars))
+          opt = torch.optim.AdamW(model.parameters(), lr=lr)
+          losses = []
+          for _ in range(steps):
+              xb, yb = get_batch(data, batch_size, model.ctx, gen)
+              opt.zero_grad()
+              loss = F.cross_entropy(model(xb).view(-1, len(chars)), yb.reshape(-1))
+              loss.backward()
+              opt.step()
+              losses.append(loss.item())
+          return model, chars, stoi, losses
+
+
+      @torch.no_grad()
+      def generate(model, idx, n_new, chars, temperature=1.0, gen=None):
+          model.eval()
+          for _ in range(n_new):
+              logits = model(idx[:, -model.ctx:])[:, -1] / temperature
+              probs = torch.softmax(logits, dim=-1)
+              idx = torch.cat([idx, torch.multinomial(probs, 1, generator=gen)], dim=1)
+          return "".join(chars[int(i)] for i in idx[0])
+
+
+      @torch.no_grad()
+      def greedy(model, prompt, n_new, chars, stoi):
+          model.eval()
+          idx = torch.tensor([[stoi[c] for c in prompt]])
+          for _ in range(n_new):
+              nxt = model(idx[:, -model.ctx:])[:, -1].argmax(dim=-1, keepdim=True)
+              idx = torch.cat([idx, nxt], dim=1)
+          return "".join(chars[int(i)] for i in idx[0])
+      ```
+
+      Sampling from "the" gave: `the cat sat on the mat . the dog sat on the rug . a cat chased`.
+      With 104k parameters and four seconds of CPU training, that's the entire idea behind LLMs, at a scale
+      you can inspect.

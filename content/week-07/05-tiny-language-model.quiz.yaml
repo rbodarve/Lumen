@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "How are the targets built for next-token training?"
+    choices: ["Hand-labelled by annotators", "The input sequence shifted by one position",
+              "Random tokens", "The reversed sequence"]
+    answer: 1
+    explain: "Text labels itself, which is why pre-training scales to trillions of tokens."
+
+  - id: q2
+    type: mcq
+    prompt: "A model's output for a batch has shape (B, T, vocab_size). Why logits at every position?"
+    choices: ["A bug", "Each position predicts its own next token, giving T training signals per sequence",
+              "To save memory", "Because of the softmax"]
+    answer: 1
+    explain: "The causal mask makes this valid: no position can see its own answer."
+
+  - id: q3
+    type: short
+    prompt: "A character-level model over 22 characters starts training. What loss value would uniform guessing give? (2 decimals)"
+    answer: ["3.09", "3.1", "log 22", "ln 22"]
+    explain: "log(22) ≈ 3.09."
+
+  - id: q4
+    type: mcq
+    prompt: "What is perplexity?"
+    choices: ["The number of parameters", "e raised to the cross-entropy loss: roughly how many options the model is choosing between",
+              "The accuracy", "The context length"]
+    answer: 1
+    explain: "Loss 0.17 is a perplexity of about 1.2: nearly certain."
+
+  - id: q5
+    type: mcq
+    prompt: "During generation, which logits do you use to pick the next token?"
+    choices: ["The first position's", "The last position's", "The mean over positions", "All of them at once"]
+    answer: 1
+    explain: "The last position holds the prediction for what comes next; then you append and repeat."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true of this tiny model compared with a frontier LLM? (choose all that apply)"
+    choices: ["The architecture is essentially the same", "The training objective is the same",
+              "Frontier models add post-training stages such as instruction tuning", "It differs mainly in using a different loss function"]
+    answer: [0, 1, 2]
+    explain: "Same cross-entropy loss; the differences are scale, data and post-training."
+    source: {id: fsdl-llm-foundations, scope: "Pre-training objective", page: 1}
