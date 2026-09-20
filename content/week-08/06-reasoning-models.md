@@ -58,8 +58,9 @@ preferences at all, and the reward is much harder to hack than a learned reward 
 Two ways to convert extra samples into accuracy:
 
 **Self-consistency (majority voting).** Sample $n$ answers at a non-zero temperature and take the most
-common. If a single answer is correct with probability $p$ and the errors are independent, the majority is
-correct with probability $\sum_{k>n/2} \binom{n}{k}p^k(1-p)^{n-k}$:
+common. Take the hardest case first: independent samples, correct with probability $p$, and every error
+landing on the *same* wrong answer. Then the correct answer needs an outright majority, which happens with
+probability $\sum_{k>n/2} \binom{n}{k}p^k(1-p)^{n-k}$:
 
 | $p$ | $n=1$ | $n=5$ | $n=11$ | $n=21$ |
 |---|---|---|---|---|
@@ -67,8 +68,17 @@ correct with probability $\sum_{k>n/2} \binom{n}{k}p^k(1-p)^{n-k}$:
 | 0.6 | 0.60 | 0.683 | 0.754 | 0.826 |
 | 0.4 | 0.40 | 0.317 | 0.247 | 0.174 |
 
-Note the last row: voting **amplifies** whatever the model tends to do. Below 50% it makes things worse, and
-in reality errors correlate, so gains are smaller than this table suggests.
+Note the last row: when all the errors agree, voting **amplifies** whatever the model tends to do, and below
+50% it makes things worse.
+
+Real problems are usually kinder than that. On a maths or coding question the wrong answers **scatter**
+across many different values, so the correct answer only needs a *plurality*, not a majority. Simulate 15
+samples that are correct 35% of the time, with each error landing on one of ten different wrong values:
+the vote is right about **85%** of the time, while the strict-majority formula above would predict 11%.
+That's why self-consistency helps on benchmarks where single-sample accuracy is well under 50%. The
+table above is the pessimistic bound; the optimistic case is one dominant correct answer against scattered
+noise. What breaks both is **correlated** errors: if the model misreads the question the same way every
+time, no amount of sampling fixes it.
 
 **Best-of-n with a verifier.** If you can *check* answers (tests pass, the equation balances, a schema
 validates), keep any correct one: the success rate is $1 - (1-p)^n$, which is much better: 0.6 → 0.97 at
@@ -98,7 +108,7 @@ reached its answer. Traces can be unfaithful, so don't treat them as an audit tr
 - Writing steps gives a model more computation and an external scratchpad; reasoning models are trained to do it at length.
 - Built by: inference-time scaling, pure RL on verifiable rewards, SFT + RL, or distilling traces into a smaller model.
 - RLVR checks correctness with a program, so there's no reward model to hack.
-- Self-consistency: majority of $n$ samples, only helpful when $p > 0.5$. Best-of-$n$ with a verifier: $1 - (1-p)^n$, far stronger.
+- Self-consistency: take the most common of $n$ samples. It needs a plurality, so it helps below 50% accuracy when wrong answers scatter, and fails when errors agree. Best-of-$n$ with a verifier: $1 - (1-p)^n$, far stronger.
 - Use reasoning models for multi-step, checkable problems; avoid for simple, latency-sensitive or retrieval-bound tasks. Watch for overthinking and unfaithful traces.
 
 **Read next:** Sebastian Raschka's "Understanding Reasoning LLMs"; Lilian Weng's "Why We Think" (chain-of-thought and test-time compute sections).

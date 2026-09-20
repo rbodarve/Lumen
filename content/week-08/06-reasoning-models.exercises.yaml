@@ -30,7 +30,7 @@ exercises:
           assert abs(student.majority_correct_prob(0.6, 5) - 0.68256) < 1e-5
           assert abs(student.majority_correct_prob(0.8, 11) - 0.98835) < 1e-5
           assert abs(student.majority_correct_prob(0.6, 1) - 0.6) < 1e-12
-      - name: "below 50% voting makes it worse"
+      - name: "below 50%, needing a strict majority makes it worse"
         code: |
           assert student.majority_correct_prob(0.4, 21) < 0.4
           assert abs(student.majority_correct_prob(0.4, 21) - 0.17438) < 1e-4
@@ -55,6 +55,13 @@ exercises:
       def majority_correct_prob(p, n):
           return sum(comb(n, k) * p ** k * (1 - p) ** (n - k) for k in range(n // 2 + 1, n + 1))
       ```
+
+      Remember what this formula assumes: that the correct answer needs a **strict majority**, which is the
+      case only when all the wrong answers agree with each other. `majority_vote` itself needs just a
+      plurality, so on a question where errors scatter across many different wrong answers it can pick the
+      right one even when p is well under 0.5. Try it: simulate 15 samples where the correct answer appears
+      with probability 0.35 and each error is drawn from 10 distinct wrong values, and count how often the
+      vote is right.
 
   - id: e2
     title: "Best-of-n and what it costs"

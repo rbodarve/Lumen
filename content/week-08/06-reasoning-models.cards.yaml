@@ -10,7 +10,7 @@ cards:
     back: "Inference-time scaling; pure RL; SFT on traces + RL; distillation of traces into a smaller model."
   - id: c4
     front: "Self-consistency (majority voting)"
-    back: "Sample n answers, take the most common. Helps only when single-answer accuracy > 50%; it amplifies the model's tendency."
+    back: "Sample n answers, take the most common. It needs only a plurality, so it helps well below 50% accuracy when wrong answers scatter; it fails when the errors agree with each other."
   - id: c5
     front: "Best-of-n with a verifier"
     back: "Success = 1 − (1 − p)ⁿ (p=0.6, n=4 → 0.97): possible only when answers can be checked."
