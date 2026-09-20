@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The rule of thumb for choosing between fine-tuning and RAG is..."
+    choices: ["Fine-tuning for facts, RAG for style", "Fine-tuning for form (syntax, style, format, rules), RAG for facts",
+              "Always fine-tune first", "They're interchangeable"]
+    answer: 1
+    explain: "Facts change and are better retrieved; form is better baked into the weights."
+    source: {id: hamel-finetuning-valuable, scope: "Where fine-tuning works well", page: 2}
+
+  - id: q2
+    type: mcq
+    prompt: "Why set the prompt tokens' labels to -100 during SFT?"
+    choices: ["To save memory", "So the loss is computed only on the assistant's response, not on the instruction",
+              "To mark padding", "To stop the tokenizer merging them"]
+    answer: 1
+    explain: "PyTorch's cross-entropy ignores -100; otherwise the model learns to generate your prompts."
+
+  - id: q3
+    type: mcq
+    prompt: "What makes template mismatch between training and inference so dangerous?"
+    choices: ["It raises an error", "It silently degrades quality, since the model sees a format it never trained on",
+              "It doubles the cost", "It changes the tokenizer"]
+    answer: 1
+    explain: "Nothing crashes; the model just gets worse, which is hard to debug."
+    source: {id: mllm-when-why-finetune, scope: "Template consistency", page: 5}
+
+  - id: q4
+    type: short
+    prompt: "According to Hamel Husain, what must exist before fine-tuning can be done effectively?"
+    answer: ["an eval system", "evals", "evaluation", "eval harness", "a domain-specific eval"]
+    explain: "Without evaluation you can't tell whether the fine-tune helped."
+
+  - id: q5
+    type: mcq
+    prompt: "Which situation argues AGAINST fine-tuning?"
+    choices: ["A niche query language's exact syntax", "Requirements that change every week",
+              "An idiosyncratic output format", "Needing a smaller, cheaper model for one narrow task"]
+    answer: 1
+    explain: "Every requirement change means retraining and re-validating."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true about fine-tuning data? (choose all that apply)"
+    choices: ["A few hundred consistent examples can be enough", "Contradictory examples actively hurt",
+              "Coverage of edge cases matters", "More noisy data always beats less clean data"]
+    answer: [0, 1, 2]
+    explain: "Quality and consistency dominate; noise teaches inconsistency."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Supervised fine-tuning (SFT)"
+    back: "Continue next-token training on instruction/response pairs wrapped in a fixed chat template."
+  - id: c2
+    front: "Fine-tuning vs RAG, in one line"
+    back: "Fine-tuning teaches form (syntax, style, format, rules); RAG supplies facts."
+  - id: c3
+    front: "Label masking in SFT"
+    back: "Set prompt-token labels to -100 so the loss counts only the assistant's tokens."
+  - id: c4
+    front: "The prerequisite for fine-tuning"
+    back: "A domain-specific evaluation system; otherwise you can't tell whether it helped."
+  - id: c5
+    front: "Four signs fine-tuning is the right tool"
+    back: "Exact idiosyncratic format; a ballooning prompt of rules; latency/cost pressure; data that must stay in-house."
+  - id: c6
+    front: "The hidden cost of fine-tuning"
+    back: "Operational: training pipeline, versioning, serving, monitoring, retraining when anything changes."

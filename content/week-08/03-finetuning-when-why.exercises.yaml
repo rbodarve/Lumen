@@ -1,0 +1,153 @@
+exercises:
+  - id: e1
+    title: "Build a chat template"
+    minutes: 15
+    prompt: |
+      Write `format_example(system, user, assistant)` producing a ChatML-style string:
+
+      ```
+      <|im_start|>system
+      {system}<|im_end|>
+      <|im_start|>user
+      {user}<|im_end|>
+      <|im_start|>assistant
+      {assistant}<|im_end|>
+      ```
+
+      (each block ends with a newline after `<|im_end|>` except the last, which has none), and
+      `format_prompt(system, user)` producing the same thing up to and including the opening
+      `<|im_start|>assistant\n` — what you send at inference time.
+
+      Note that `format_example(s, u, a)` must equal `format_prompt(s, u) + a + "<|im_end|>"`: training and
+      inference must agree exactly.
+    starter: |
+      def format_example(system, user, assistant):
+          return ""
+
+
+      def format_prompt(system, user):
+          return ""
+    checks:
+      - name: "exact formatting"
+        code: |
+          got = student.format_example("S", "U", "A")
+          want = "<|im_start|>system\nS<|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\nA<|im_end|>"
+          assert got == want, f"got {got!r}"
+      - name: "the prompt is a prefix of the full example"
+        code: |
+          p = student.format_prompt("S", "U")
+          assert p == "<|im_start|>system\nS<|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\n", f"got {p!r}"
+          assert student.format_example("S", "U", "A") == p + "A" + "<|im_end|>", "training and inference formats disagree"
+      - name: "multi-line content survives"
+        code: |
+          got = student.format_example("sys", "line1\nline2", "ans")
+          assert "line1\nline2<|im_end|>" in got, f"got {got!r}"
+    hints:
+      - "Build it from one f-string; be careful with the trailing newlines."
+    solution: |
+      ```python
+      def format_prompt(system, user):
+          return (f"<|im_start|>system\n{system}<|im_end|>\n"
+                  f"<|im_start|>user\n{user}<|im_end|>\n"
+                  f"<|im_start|>assistant\n")
+
+
+      def format_example(system, user, assistant):
+          return format_prompt(system, user) + assistant + "<|im_end|>"
+      ```
+
+      Defining the full example *in terms of* the prompt is the simplest way to guarantee that training and
+      inference can't drift apart.
+
+  - id: e2
+    title: "Mask the prompt tokens"
+    minutes: 20
+    prompt: |
+      Write `make_labels(prompt_ids, response_ids, ignore_index=-100)` returning `(input_ids, labels)`:
+      `input_ids` is the concatenation, and `labels` is the same length with the prompt positions replaced
+      by `ignore_index`.
+
+      Then write `masked_loss(logits, labels)` using `torch.nn.functional.cross_entropy` with
+      `ignore_index=-100`, and check that changing the model's opinion about prompt tokens doesn't change
+      the loss.
+    starter: |
+      import torch
+      import torch.nn.functional as F
+
+
+      def make_labels(prompt_ids, response_ids, ignore_index=-100):
+          return [], []
+
+
+      def masked_loss(logits, labels):
+          return torch.tensor(0.0)
+    checks:
+      - name: "labels mask exactly the prompt"
+        code: |
+          ids, labels = student.make_labels([5, 6, 7], [8, 9])
+          assert list(ids) == [5, 6, 7, 8, 9], f"ids {ids}"
+          assert list(labels) == [-100, -100, -100, 8, 9], f"labels {labels}"
+      - name: "loss ignores masked positions"
+        code: |
+          import torch
+          torch.manual_seed(0)
+          logits = torch.randn(5, 10)
+          labels = torch.tensor([-100, -100, -100, 8, 9])
+          a = student.masked_loss(logits, labels)
+          logits2 = logits.clone(); logits2[:3] = torch.randn(3, 10) * 5      # change prompt predictions only
+          b = student.masked_loss(logits2, labels)
+          assert torch.allclose(a, b), "the loss changed although only masked positions changed"
+      - name: "matches cross_entropy on the response positions alone"
+        code: |
+          import torch
+          import torch.nn.functional as F
+          torch.manual_seed(1)
+          logits = torch.randn(6, 12)
+          labels = torch.tensor([-100, -100, 3, 4, 5, 6])
+          want = F.cross_entropy(logits[2:], labels[2:])
+          assert torch.allclose(student.masked_loss(logits, labels), want, atol=1e-6)
+    hints:
+      - "`labels = [ignore_index] * len(prompt_ids) + list(response_ids)`"
+      - "`F.cross_entropy(logits, labels, ignore_index=-100)`"
+    solution: |
+      ```python
+      import torch
+      import torch.nn.functional as F
+
+
+      def make_labels(prompt_ids, response_ids, ignore_index=-100):
+          input_ids = list(prompt_ids) + list(response_ids)
+          labels = [ignore_index] * len(prompt_ids) + list(response_ids)
+          return input_ids, labels
+
+
+      def masked_loss(logits, labels):
+          return F.cross_entropy(logits, torch.as_tensor(labels), ignore_index=-100)
+      ```
+
+      (In a real trainer the logits are also shifted by one, since position i predicts token i+1; the masking
+      idea is the same.)
+
+  - id: e3
+    title: "Prompt, retrieve or fine-tune?"
+    minutes: 15
+    prompt: |
+      For each case, choose prompting, RAG, fine-tuning, or a combination, and justify it in one or two sentences.
+
+      1. A support bot must answer from a product manual that changes every release.
+      2. A model must output your company's internal query language, which isn't in any public dataset.
+      3. Classifying 2 million support emails per month; a frontier model works but costs too much.
+      4. A legal assistant that must cite the exact clause it used from a 900-page contract.
+      5. A startup two weeks in, with no evaluation set, wanting "better answers".
+    solution: |
+      1. **RAG.** The facts change per release; retrieval keeps them current without retraining. A prompt that
+         defines the tone is enough on top.
+      2. **Fine-tuning.** That's form, not facts: exact syntax the model has never seen. This is the Honeycomb
+         case from the reading. Add a few retrieved schema details if the fields vary.
+      3. **Fine-tune a small open model** on labels from the frontier model (distillation), then serve it
+         yourself. Classification is narrow and high-volume, exactly where a fine-tuned 7B beats a large
+         generalist on cost and latency. Keep a held-out labelled set to prove it didn't get worse.
+      4. **RAG**, with the clause text returned as a citation. Fine-tuning would teach the format of citations
+         but can't guarantee the quoted text; retrieval can.
+      5. **Prompting, and build the evaluation set first.** Without a way to measure "better", neither
+         fine-tuning nor RAG can be justified, and prompt engineering will stress-test the eval.
