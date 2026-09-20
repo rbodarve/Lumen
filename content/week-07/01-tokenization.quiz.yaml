@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why do modern LLMs use subword tokens rather than words?"
+    choices: ["Subwords are faster to type", "A word vocabulary can't cover unknown words, misspellings, names or code; subwords always can",
+              "Subwords make sequences shorter than words", "Word tokenizers need a GPU"]
+    answer: 1
+    explain: "Subwords fall back to characters or bytes, so nothing is out-of-vocabulary."
+
+  - id: q2
+    type: mcq
+    prompt: "In BPE training, which pair gets merged at each step?"
+    choices: ["A random pair", "The most frequent adjacent pair in the corpus", "The longest pair", "The alphabetically first pair"]
+    answer: 1
+    explain: "Merge the most frequent adjacent pair, record it, repeat."
+
+  - id: q3
+    type: short
+    prompt: "Roughly how many tokens is a 400-word English email? (nearest 100)"
+    answer: ["500", "about 500", "~500"]
+    explain: "About 0.75 words per token, so 400 / 0.75 ≈ 530."
+
+  - id: q4
+    type: mcq
+    prompt: "Why is 'how many r's are in strawberry?' unusually hard for an LLM?"
+    choices: ["The word is rare", "It sees tokens, not letters, so individual characters aren't directly visible",
+              "Counting is impossible for neural networks", "The tokenizer removes duplicate letters"]
+    answer: 1
+    explain: "Character-level questions fight the tokenizer."
+
+  - id: q5
+    type: mcq
+    prompt: "Is `enc(\"Ok\\n\") + enc(\"<|im_start|>\")` the same as `enc(\"Ok\\n<|im_start|>\")`?"
+    choices: ["Always the same", "Not necessarily: the tokenizer may merge across the boundary, so concatenating token lists can differ",
+              "Only for chat models", "Only if the strings are short"]
+    answer: 1
+    explain: "Build the string first, then encode once; that's Hamel's tokenization gotcha."
+    source: {id: hamel-tokenizer-gotchas, scope: "Concatenating tokens vs strings", page: 1}
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["A trailing space in a prompt can hurt output quality", "The same text in some languages costs 2-3× more tokens",
+              "Context windows are measured in tokens", "Character-level vocabularies make sequences shorter"]
+    answer: [0, 1, 2]
+    explain: "Character-level vocabularies are tiny but make sequences much longer."

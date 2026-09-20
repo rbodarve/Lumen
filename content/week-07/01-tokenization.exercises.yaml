@@ -1,0 +1,206 @@
+exercises:
+  - id: e1
+    title: "Count pairs and merge them"
+    minutes: 15
+    prompt: |
+      Two building blocks of BPE, on lists of string pieces:
+
+      - `pair_counts(seqs)`: given a list of sequences (each a list of pieces), return a dict mapping each
+        adjacent pair `(a, b)` to how often it occurs across all sequences.
+      - `merge_pair(seq, pair)`: return a new sequence with every non-overlapping occurrence of `pair`
+        replaced by the joined string `a + b`, scanning left to right.
+    starter: |
+      def pair_counts(seqs):
+          return {}
+
+
+      def merge_pair(seq, pair):
+          return list(seq)
+    checks:
+      - name: "counts adjacent pairs"
+        code: |
+          got = student.pair_counts([list("lower")])
+          assert dict(got) == {("l", "o"): 1, ("o", "w"): 1, ("w", "e"): 1, ("e", "r"): 1}, f"got {dict(got)}"
+          got2 = student.pair_counts([list("aba"), list("ab")])
+          assert dict(got2) == {("a", "b"): 2, ("b", "a"): 1}, f"got {dict(got2)}"
+      - name: "merges left to right, without overlapping"
+        code: |
+          assert student.merge_pair(list("aaabaa"), ("a", "a")) == ["aa", "a", "b", "aa"], f"got {student.merge_pair(list('aaabaa'), ('a', 'a'))}"
+          assert student.merge_pair(["l", "o", "w", "er"], ("w", "er")) == ["l", "o", "wer"]
+      - name: "leaves other sequences untouched and doesn't modify the input"
+        code: |
+          seq = ["x", "y"]
+          assert student.merge_pair(seq, ("a", "b")) == ["x", "y"] and seq == ["x", "y"]
+    hints:
+      - "`for a, b in zip(seq, seq[1:])` gives the adjacent pairs."
+      - "Use a while loop with an index so you can skip two positions after a merge."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def pair_counts(seqs):
+          counts = Counter()
+          for seq in seqs:
+              for pair in zip(seq, seq[1:]):
+                  counts[pair] += 1
+          return counts
+
+
+      def merge_pair(seq, pair):
+          out, i = [], 0
+          while i < len(seq):
+              if i + 1 < len(seq) and (seq[i], seq[i + 1]) == pair:
+                  out.append(seq[i] + seq[i + 1])
+                  i += 2
+              else:
+                  out.append(seq[i])
+                  i += 1
+          return out
+      ```
+
+  - id: e2
+    title: "Train BPE"
+    minutes: 20
+    prompt: |
+      Write `train_bpe(words, num_merges)`: `words` is a list of words (repeated as often as they occur).
+      Split each into characters, then repeat `num_merges` times: count pairs, merge the most frequent one
+      everywhere, and record it. Break ties by taking the alphabetically smallest pair, and stop early if no
+      pairs remain. Return the list of merges in order.
+
+      Copy your `pair_counts` and `merge_pair` into this file.
+    starter: |
+      def train_bpe(words, num_merges):
+          return []
+    checks:
+      - name: "the lesson's toy corpus"
+        code: |
+          corpus = ["lower"] * 5 + ["lowest"] * 2 + ["newer"] * 6 + ["wider"] * 3
+          got = student.train_bpe(corpus, 6)
+          want = [("e", "r"), ("w", "er"), ("l", "o"), ("e", "wer"), ("n", "ewer"), ("lo", "wer")]
+          assert [tuple(m) for m in got] == want, f"got {got}"
+      - name: "ties broken alphabetically"
+        code: |
+          got = student.train_bpe(["ab", "cd"], 1)
+          assert [tuple(m) for m in got] == [("a", "b")], f"got {got}"
+      - name: "stops when nothing is left to merge"
+        code: |
+          got = student.train_bpe(["ab"], 10)
+          assert len(got) == 1 and tuple(got[0]) == ("a", "b"), f"got {got}"
+    hints:
+      - "`best = max(sorted(counts), key=lambda p: counts[p])` picks the most frequent pair, alphabetically first on ties."
+      - "Re-count the pairs after each merge: the sequences changed."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def pair_counts(seqs):
+          counts = Counter()
+          for seq in seqs:
+              for pair in zip(seq, seq[1:]):
+                  counts[pair] += 1
+          return counts
+
+
+      def merge_pair(seq, pair):
+          out, i = [], 0
+          while i < len(seq):
+              if i + 1 < len(seq) and (seq[i], seq[i + 1]) == pair:
+                  out.append(seq[i] + seq[i + 1])
+                  i += 2
+              else:
+                  out.append(seq[i])
+                  i += 1
+          return out
+
+
+      def train_bpe(words, num_merges):
+          seqs = [list(w) for w in words]
+          merges = []
+          for _ in range(num_merges):
+              counts = pair_counts(seqs)
+              if not counts:
+                  break
+              best = max(sorted(counts), key=lambda p: counts[p])
+              merges.append(best)
+              seqs = [merge_pair(s, best) for s in seqs]
+          return merges
+      ```
+
+  - id: e3
+    title: "Encode, decode and count"
+    minutes: 15
+    prompt: |
+      With the merges from exercise 2:
+
+      - `encode(word, merges)`: split the word into characters and replay every merge in order; return the list of pieces.
+      - `to_ids(pieces, vocab)`: map pieces to their index in the list `vocab` (assume every piece is present).
+      - `tokens_per_word(words, merges)`: the average number of pieces per word.
+
+      Notice which words become one token and which fall apart.
+    starter: |
+      def encode(word, merges):
+          return list(word)
+
+
+      def to_ids(pieces, vocab):
+          return []
+
+
+      def tokens_per_word(words, merges):
+          return 0.0
+    checks:
+      - name: "encodes the lesson's examples"
+        code: |
+          merges = [("e", "r"), ("w", "er"), ("l", "o"), ("e", "wer"), ("n", "ewer"), ("lo", "wer")]
+          assert student.encode("lower", merges) == ["lower"], f"got {student.encode('lower', merges)}"
+          assert student.encode("slower", merges) == ["s", "lower"], f"got {student.encode('slower', merges)}"
+          assert student.encode("newest", merges) == list("newest"), f"got {student.encode('newest', merges)}"
+          assert student.encode("newer", merges) == ["newer"]
+      - name: "ids and averages"
+        code: |
+          merges = [("e", "r"), ("w", "er"), ("l", "o"), ("e", "wer"), ("n", "ewer"), ("lo", "wer")]
+          vocab = ["s", "lower", "newer"]
+          assert student.to_ids(["s", "lower"], vocab) == [0, 1]
+          got = student.tokens_per_word(["lower", "slower"], merges)
+          assert abs(got - 1.5) < 1e-12, f"got {got}"
+      - name: "order of merges matters"
+        code: |
+          # applying the merges in the wrong order can't build 'lower'
+          assert student.encode("lower", [("lo", "wer")]) == list("lower")
+    hints:
+      - "`for m in merges: seq = merge_pair(seq, m)`"
+      - "`vocab.index(piece)`"
+    solution: |
+      ```python
+      def merge_pair(seq, pair):
+          out, i = [], 0
+          while i < len(seq):
+              if i + 1 < len(seq) and (seq[i], seq[i + 1]) == pair:
+                  out.append(seq[i] + seq[i + 1])
+                  i += 2
+              else:
+                  out.append(seq[i])
+                  i += 1
+          return out
+
+
+      def encode(word, merges):
+          seq = list(word)
+          for m in merges:
+              seq = merge_pair(seq, tuple(m))
+          return seq
+
+
+      def to_ids(pieces, vocab):
+          return [vocab.index(p) for p in pieces]
+
+
+      def tokens_per_word(words, merges):
+          return sum(len(encode(w, merges)) for w in words) / len(words)
+      ```
+
+      "lower" and "newer" are single tokens because they were frequent in the training corpus, while
+      "newest" survives as six characters. That's why a model's tokenizer reflects the data it was trained
+      on, and why unusual text (code, names, other languages) costs more tokens.
