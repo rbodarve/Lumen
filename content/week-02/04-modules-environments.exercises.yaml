@@ -114,4 +114,6 @@ exercises:
       You should see `base`, `datasci`, `ml` and others, with `datasci` active after step 2, running
       Python 3.12 from `.../miniconda/envs/datasci/bin/python`. Pinning a version means the project gets
       exactly the library behaviour it was written for; an unpinned `pandas` might install a newer version
-      with a changed API (pandas 3.0 changed some defaults, for example) and break old code.
+      with a changed API or different defaults, and break working code. Major version bumps (the first
+      number) are exactly where libraries are allowed to make such changes, so `pandas==2.3.3` is a
+      promise that today's behaviour is what you'll get tomorrow.
