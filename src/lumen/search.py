@@ -18,6 +18,23 @@ from lumen.content import Course
 CHUNK_WORDS = 400  # source texts are split into passages so results point near the right place
 
 
+def plain_text(md: str) -> str:
+    """Strip Markdown so result snippets read as prose.
+
+    Matching is unaffected (FTS5 splits on punctuation either way); this is purely so a snippet reads
+    "the weights computed from the content itself" instead of "**weights** | $\\alpha$ | ## Heading".
+    """
+    t = re.sub(r"```[a-zA-Z]*\n(.*?)```", r"\1", md, flags=re.S)   # keep the code, drop the fences
+    t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)               # links and images -> their text
+    t = re.sub(r"^\s{0,3}#{1,6}\s*", "", t, flags=re.M)            # headings
+    t = re.sub(r"^\s*[-*+]\s+", "", t, flags=re.M)                 # bullet markers
+    t = re.sub(r"^\s*\|?[-: |]{6,}\|?\s*$", " ", t, flags=re.M)    # table rules and horizontal rules
+    t = t.replace("|", " ")                                        # table cell separators
+    t = re.sub(r"[*_`]{1,3}", "", t)                               # emphasis and inline code
+    t = t.replace("$", "")                                         # math delimiters, keeping the maths
+    return re.sub(r"[ \t]+", " ", t).strip()
+
+
 class SearchIndex:
     def __init__(self, path: Path | str):
         if str(path) != ":memory:":
@@ -39,15 +56,19 @@ class SearchIndex:
         with self.conn:
             self.conn.execute("DELETE FROM docs WHERE kind IN ('lesson', 'question', 'card', 'exercise')")
             for l in course.lessons:
-                self.conn.execute("INSERT INTO docs VALUES ('lesson', ?, '', ?, ?)", (l.id, l.title, l.body))
+                body = plain_text(l.body)
+                if body.startswith(l.title):  # the body opens with the title as an H1; don't say it twice
+                    body = body[len(l.title):].lstrip()
+                self.conn.execute("INSERT INTO docs VALUES ('lesson', ?, '', ?, ?)", (l.id, l.title, body))
                 for q in l.questions:
                     self.conn.execute("INSERT INTO docs VALUES ('question', ?, '', ?, ?)",
-                                      (l.id, l.title, q.prompt + "\n" + " ".join(q.choices) + "\n" + q.explain))
+                                      (l.id, l.title, plain_text(q.prompt + "\n" + " ".join(q.choices) + "\n" + q.explain)))
                 for c in l.cards:
-                    self.conn.execute("INSERT INTO docs VALUES ('card', ?, '', ?, ?)", (l.id, l.title, c.front + "\n" + c.back))
+                    self.conn.execute("INSERT INTO docs VALUES ('card', ?, '', ?, ?)",
+                                      (l.id, l.title, plain_text(c.front + "\n" + c.back)))
                 for x in l.exercises:
                     self.conn.execute("INSERT INTO docs VALUES ('exercise', ?, '', ?, ?)",
-                                      (l.id, l.title, x.title + "\n" + x.prompt + "\n" + "\n".join(x.hints)))
+                                      (l.id, l.title, plain_text(x.title + "\n" + x.prompt + "\n" + "\n".join(x.hints))))
 
     def index_sources(self, course: Course, force: bool = False) -> int:
         """(Re)index sources/text if sources/index.yaml changed. Returns passages indexed (0 = up to date)."""

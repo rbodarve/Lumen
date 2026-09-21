@@ -59,8 +59,14 @@ class CardsWidget(QWidget):
 
     def _show_front(self) -> None:
         if not self.queue:
-            show_html(self.view, page(f"<h1>All done for now</h1><p>You reviewed {self.done} card(s). "
-                                      "Come back when more are due.</p>", title="Flashcards"))
+            if self.done:
+                body = (f"<h1>All done for now</h1><p>You reviewed {self.done} card(s). "
+                        "Come back when more are due.</p>")
+            else:  # nothing was due in the first place: say why, rather than implying you just finished
+                body = ("<h1>No cards due</h1><p>A lesson's flashcards join your review schedule when you "
+                        "<b>mark the lesson complete</b> (Ctrl+D). After that they come back on the "
+                        "spaced-repetition schedule: a day later, then a few days, then weeks.</p>")
+            show_html(self.view, page(body, title="Flashcards"))
             self.progress.setText("No cards due")
             self.btn_show.setEnabled(False)
             for b in self.grade_buttons.values():

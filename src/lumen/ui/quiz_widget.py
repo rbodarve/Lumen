@@ -49,9 +49,23 @@ class QuizWidget(QWidget):
         for b in (self.btn_back, self.btn_check, self.btn_next):
             buttons.addWidget(b)
         lay = QVBoxLayout(self)
-        lay.addWidget(self.view, 1)
+        lay.addWidget(self.view)
         lay.addLayout(self.inputs)
+        lay.addStretch(1)  # spare space goes BELOW the choices, not between them and the question
         lay.addLayout(buttons)
+
+        # The question is a line or two; letting the view expand would strand the choices at the bottom
+        # of the window, half a screen from the question they belong to. Give it a bounded share of the
+        # height instead. (Measuring the rendered content doesn't work here: the page's CSS makes its
+        # height follow the viewport, so each adjustment reports a bigger size than the last.)
+        self._fit_view()
+
+    def _fit_view(self) -> None:
+        self.view.setFixedHeight(max(200, min(int(self.height() * 0.32), 340)))
+
+    def resizeEvent(self, event):  # noqa: N802
+        super().resizeEvent(event)
+        self._fit_view()
 
     # ---------- flow ----------
     def start(self, questions: list[Question], title: str) -> None:
