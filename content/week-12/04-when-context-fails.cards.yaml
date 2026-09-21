@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Context poisoning"
+    back: "An error or hallucination enters the context and is referenced repeatedly; the agent fixates. Fix: validate writes, allow resets."
+  - id: c2
+    front: "Context distraction"
+    back: "A long history makes the model repeat past actions instead of planning. Fix: compaction and a small working set."
+  - id: c3
+    front: "Context confusion"
+    back: "Superfluous content (often too many tool definitions) gets used and degrades the answer. Fix: per-request tool loadouts."
+  - id: c4
+    front: "Context clash"
+    back: "New information contradicts what's already in context. Fix: remove superseded content; resolve on write; restart with a summary."
+  - id: c5
+    front: "Observed distraction thresholds"
+    back: "Gemini agent: repetition beyond ~100k tokens. Llama 3.1 405B: correctness falling from ~32k, and earlier for smaller models."
+  - id: c6
+    front: "The four mitigation verbs"
+    back: "Write (externalise), select (retrieve only what's relevant), compress (summarise/compact), isolate (sub-agents with clean contexts)."

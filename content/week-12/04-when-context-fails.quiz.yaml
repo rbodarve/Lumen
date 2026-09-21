@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An agent keeps pursuing a goal that's impossible, and correcting it in chat doesn't help. Which failure?"
+    choices: ["Context distraction", "Context poisoning", "Context confusion", "Context clash"]
+    answer: 1
+    explain: "A wrong fact entered the context (or notes) and keeps being referenced; it must be removed, not argued with."
+    source: {id: breunig-contexts-fail, scope: "Context Poisoning", page: 3}
+
+  - id: q2
+    type: mcq
+    prompt: "Beyond about 100k tokens, the Gemini agent playing Pokémon tended to..."
+    choices: ["Forget the goal entirely", "Repeat actions from its history rather than form new plans",
+              "Crash", "Answer faster"]
+    answer: 1
+    explain: "Context distraction: over-focusing on accumulated history instead of what it learned in training."
+
+  - id: q3
+    type: mcq
+    prompt: "You attach twenty MCP servers and answers get worse, with odd tool calls. Which failure, and which fix?"
+    choices: ["Clash; restart the session", "Confusion; select a small per-request tool loadout",
+              "Poisoning; validate memory", "Distraction; summarise"]
+    answer: 1
+    explain: "Superfluous tool definitions get used because they're there. Retrieve the relevant few."
+
+  - id: q4
+    type: short
+    prompt: "In the write/select/compress/isolate framing, which verb covers summarising and clearing old tool results?"
+    answer: ["compress", "compression", "compressing"]
+    explain: "Write = externalise, select = retrieve relevant, compress = summarise/compact, isolate = sub-agents."
+
+  - id: q5
+    type: mcq
+    prompt: "Why doesn't a million-token window solve these problems?"
+    choices: ["It always costs too much", "Long context serves retrieval and summarisation well, but multi-step reasoning degrades well before the window is full",
+              "Models refuse long inputs", "Tokenizers break"]
+    answer: 1
+    explain: "Correctness fell from around 32k for Llama 3.1 405B, and earlier for smaller models."
+
+  - id: q6
+    type: multi
+    prompt: "Which are symptoms of context clash? (choose all that apply)"
+    choices: ["Hedging and inconsistency between turns", "Mixing an old requirement with a new one",
+              "Repeating a past action verbatim", "Reconciling two tools with overlapping purposes"]
+    answer: [0, 1, 3]
+    explain: "Verbatim repetition is distraction; clash is about contradiction."

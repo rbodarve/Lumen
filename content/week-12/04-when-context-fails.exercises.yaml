@@ -1,0 +1,233 @@
+exercises:
+  - id: e1
+    title: "Catch a poisoned context"
+    minutes: 20
+    prompt: |
+      Write `find_poison(turns, verified_facts)` over turns `{"turn": int, "role": str, "text": str}`.
+      A turn is **suspect** when it states a `key: value` pair (format `"key=value"` anywhere in the text)
+      whose value contradicts `verified_facts` (a dict of key → true value).
+
+      Return `{"first_bad_turn", "propagated_to", "keys"}`:
+      - `first_bad_turn`: the earliest suspect turn number, or `None`
+      - `propagated_to`: the later turn numbers that repeat any bad value
+      - `keys`: sorted list of the contradicted keys
+    starter: |
+      import re
+
+
+      def find_poison(turns, verified_facts):
+          return {"first_bad_turn": None, "propagated_to": [], "keys": []}
+    checks:
+      - name: "finds the first bad statement and its echoes"
+        code: |
+          turns = [
+            {"turn": 1, "role": "user", "text": "what is the refund window?"},
+            {"turn": 2, "role": "assistant", "text": "refund_days=45 according to policy"},
+            {"turn": 3, "role": "assistant", "text": "since refund_days=45 we can offer an extension"},
+            {"turn": 4, "role": "assistant", "text": "shipping_days=3 as usual"},
+          ]
+          out = student.find_poison(turns, {"refund_days": "30", "shipping_days": "3"})
+          assert out["first_bad_turn"] == 2, f"got {out}"
+          assert out["propagated_to"] == [3], f"got {out}"
+          assert out["keys"] == ["refund_days"], f"got {out}"
+      - name: "a clean context reports nothing"
+        code: |
+          turns = [{"turn": 1, "role": "assistant", "text": "refund_days=30 and shipping_days=3"}]
+          out = student.find_poison(turns, {"refund_days": "30", "shipping_days": "3"})
+          assert out == {"first_bad_turn": None, "propagated_to": [], "keys": []}, f"got {out}"
+      - name: "unknown keys are ignored; several bad keys are collected"
+        code: |
+          turns = [
+            {"turn": 1, "role": "assistant", "text": "mood=cheerful"},
+            {"turn": 2, "role": "assistant", "text": "refund_days=45 and shipping_days=9"},
+          ]
+          out = student.find_poison(turns, {"refund_days": "30", "shipping_days": "3"})
+          assert out["keys"] == ["refund_days", "shipping_days"] and out["first_bad_turn"] == 2, f"got {out}"
+    hints:
+      - "`re.findall(r\"(\\w+)=(\\w+)\", text)` gives the pairs."
+    solution: |
+      ```python
+      import re
+
+      PAIR = re.compile(r"(\w+)=(\w+)")
+
+
+      def find_poison(turns, verified_facts):
+          bad_turns, keys = [], set()
+          for turn in turns:
+              contradictions = [(k, v) for k, v in PAIR.findall(turn["text"])
+                                if k in verified_facts and v != verified_facts[k]]
+              if contradictions:
+                  bad_turns.append(turn["turn"])            # the turn is counted once
+                  keys.update(k for k, _ in contradictions)  # but every bad key is recorded
+          if not bad_turns:
+              return {"first_bad_turn": None, "propagated_to": [], "keys": []}
+          return {"first_bad_turn": bad_turns[0], "propagated_to": bad_turns[1:], "keys": sorted(keys)}
+      ```
+
+      `propagated_to` is the part that matters operationally: it shows the error being *reused*, which is
+      the definition of poisoning and the reason a correction in chat doesn't help. The fix is to remove
+      the statement from the context and any note derived from it.
+
+  - id: e2
+    title: "Choose a tool loadout"
+    minutes: 20
+    prompt: |
+      Too many tools cause confusion. Write `select_tools(query, tools, k=5, always=())`:
+
+      - score each tool by word overlap between the query and the tool's `"description"`
+        (lowercased words longer than 3 characters; score = number of shared words)
+      - always include the names in `always` (they don't need to score)
+      - fill the rest of the `k` slots with the highest-scoring tools with a score above 0, best first,
+        ties alphabetical
+      - return the selected names, with the `always` ones first (in their given order)
+
+      Then `confusion_risk(n_tools)`: `"low"` below 10, `"medium"` under 25, `"high"` otherwise.
+    starter: |
+      def select_tools(query, tools, k=5, always=()):
+          return []
+
+
+      def confusion_risk(n_tools):
+          return "low"
+    checks:
+      - name: "picks the relevant tools"
+        code: |
+          tools = {
+            "search_docs": {"description": "search the product documentation for policy answers"},
+            "create_ticket": {"description": "create a support ticket for an issue"},
+            "refund": {"description": "issue a refund to a customer order"},
+            "weather": {"description": "current weather forecast for a city"},
+          }
+          got = student.select_tools("what is the refund policy in the documentation?", tools, k=2)
+          assert set(got) == {"search_docs", "refund"}, f"got {got}"
+      - name: "always-on tools come first and don't need to match"
+        code: |
+          tools = {"a": {"description": "alpha things"}, "b": {"description": "beta things"},
+                   "log": {"description": "zzz"}}
+          got = student.select_tools("alpha", tools, k=2, always=("log",))
+          assert got[0] == "log" and "a" in got and len(got) == 2, f"got {got}"
+      - name: "no match means no padding with irrelevant tools"
+        code: |
+          tools = {"weather": {"description": "current weather forecast"}}
+          assert student.select_tools("refund policy", tools, k=5) == [], "never include zero-scoring tools"
+      - name: "confusion risk bands"
+        code: |
+          assert student.confusion_risk(4) == "low" and student.confusion_risk(15) == "medium"
+          assert student.confusion_risk(40) == "high" and student.confusion_risk(10) == "medium"
+    hints:
+      - "Score with set intersection, then `sorted(candidates, key=lambda n: (-score[n], n))`."
+    solution: |
+      ```python
+      def _words(text):
+          return {w for w in text.lower().split() if len(w) > 3}
+
+
+      def select_tools(query, tools, k=5, always=()):
+          query_words = _words(query)
+          scored = {}
+          for name, tool in tools.items():
+              if name in always:
+                  continue
+              overlap = len(query_words & _words(tool["description"]))
+              if overlap:
+                  scored[name] = overlap
+          ranked = sorted(scored, key=lambda n: (-scored[n], n))
+          slots = max(0, k - len(always))
+          return list(always) + ranked[:slots]
+
+
+      def confusion_risk(n_tools):
+          if n_tools < 10:
+              return "low"
+          if n_tools < 25:
+              return "medium"
+          return "high"
+      ```
+
+      The third check encodes the rule that matters: **never pad the loadout**. An irrelevant tool in the
+      prompt is an invitation to call it, which is precisely the confusion failure.
+
+  - id: e3
+    title: "Resolve a context clash"
+    minutes: 20
+    prompt: |
+      Write `resolve_clashes(statements)` over `{"turn": int, "key": str, "value": str}` items:
+
+      - return `{"resolved", "clashes"}` where `resolved` maps each key to its **latest** value
+      - `clashes` lists, for each key with more than one distinct value, a dict
+        `{"key", "values": [...], "kept": latest_value, "superseded_turns": [...]}`
+      - values in the order they appeared; clash entries sorted by key
+
+      Then `rebuild_context(statements)` returning the lines `"key=value"` for the resolved values only,
+      sorted by key — the superseded statements are **removed**, not corrected in place.
+    starter: |
+      def resolve_clashes(statements):
+          return {"resolved": {}, "clashes": []}
+
+
+      def rebuild_context(statements):
+          return []
+    checks:
+      - name: "latest value wins and the clash is described"
+        code: |
+          statements = [
+            {"turn": 1, "key": "deadline", "value": "friday"},
+            {"turn": 2, "key": "owner", "value": "ada"},
+            {"turn": 5, "key": "deadline", "value": "monday"},
+          ]
+          out = student.resolve_clashes(statements)
+          assert out["resolved"] == {"deadline": "monday", "owner": "ada"}, f"got {out['resolved']}"
+          assert len(out["clashes"]) == 1, f"got {out['clashes']}"
+          clash = out["clashes"][0]
+          assert clash["key"] == "deadline" and clash["values"] == ["friday", "monday"]
+          assert clash["kept"] == "monday" and clash["superseded_turns"] == [1], f"got {clash}"
+      - name: "repeating the same value is not a clash"
+        code: |
+          statements = [{"turn": 1, "key": "k", "value": "v"}, {"turn": 2, "key": "k", "value": "v"}]
+          out = student.resolve_clashes(statements)
+          assert out["clashes"] == [] and out["resolved"] == {"k": "v"}, f"got {out}"
+      - name: "the rebuilt context contains only current values"
+        code: |
+          statements = [
+            {"turn": 1, "key": "deadline", "value": "friday"},
+            {"turn": 5, "key": "deadline", "value": "monday"},
+            {"turn": 3, "key": "owner", "value": "ada"},
+          ]
+          assert student.rebuild_context(statements) == ["deadline=monday", "owner=ada"], student.rebuild_context(statements)
+    hints:
+      - "Sort by turn first, then walk once keeping the last value per key and the turns you passed."
+    solution: |
+      ```python
+      def resolve_clashes(statements):
+          ordered = sorted(statements, key=lambda s: s["turn"])
+          history = {}
+          for s in ordered:
+              history.setdefault(s["key"], []).append(s)
+
+          resolved, clashes = {}, []
+          for key in sorted(history):
+              entries = history[key]
+              resolved[key] = entries[-1]["value"]
+              values = []
+              for e in entries:
+                  if e["value"] not in values:
+                      values.append(e["value"])
+              if len(values) > 1:
+                  clashes.append({
+                      "key": key,
+                      "values": values,
+                      "kept": entries[-1]["value"],
+                      "superseded_turns": [e["turn"] for e in entries[:-1]],
+                  })
+          return {"resolved": resolved, "clashes": clashes}
+
+
+      def rebuild_context(statements):
+          resolved = resolve_clashes(statements)["resolved"]
+          return [f"{key}={resolved[key]}" for key in sorted(resolved)]
+      ```
+
+      `rebuild_context` is the important half. Appending "actually, the deadline is Monday" leaves both
+      dates in the context for the model to reconcile; rebuilding leaves only one. When requirements
+      change materially, a clean context plus a summary beats a long thread of corrections.
