@@ -6,7 +6,7 @@ questions:
               "A hash", "The gradient"]
     answer: 1
     explain: "Symmetric keeps zero at zero; asymmetric adds a zero-point for off-centre distributions."
-    source: {id: grootendorst-quantization, scope: "Symmetric and asymmetric quantization", page: 10}
+    source: {id: grootendorst-quantization, scope: "Symmetric Quantization (asymmetric follows on p.14)", page: 10}
 
   - id: q2
     type: short

@@ -63,8 +63,8 @@ shared across requests — and cached input is billed at a tenth of the normal p
                        per request  = $0.006855   →  $6,855/month
 ```
 
-A **35% saving** for a configuration change. Note what the caching *can't* touch: the output tokens, still
-$6,000 of that bill.
+A **34.7% saving** ($3,645 a month) for a configuration change — the number the exercise asks you to
+compute. Note what the caching *can't* touch: the output tokens, still $6,000 of that bill.
 
 Do this arithmetic *before* building. A feature that costs $0.01 per request is fine for 10,000 requests a
 month and a serious business decision at 10 million.

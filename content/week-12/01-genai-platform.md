@@ -52,7 +52,7 @@ falls back to another provider, and gives you one place to log every call.
 **Step 4: reduce latency with caches.** Three kinds, in increasing cleverness and risk:
 - **Prompt cache** (provider-side): reuse of a long shared prefix — a big win when your system prompt and tools are large.
 - **Exact cache**: identical request → stored response. Trivial and safe, and surprisingly effective for repeated queries (embeddings too).
-- **Semantic cache**: *similar* request → stored response, matched by embedding similarity. Saves the most and is the one that will serve a wrong answer if the threshold is loose. Chip is explicit that it's risky; treat the threshold as a tuned parameter with its own evaluation.
+- **Semantic cache**: *similar* request → stored response, matched by embedding similarity. It catches rephrasings an exact cache misses, but Chip rates its value as "more dubious": it needs good embeddings, a working vector search and a threshold found by trial and error, the vector search itself costs time, and a false match returns someone else's answer. Treat the threshold as a tuned parameter with its own evaluation.
 
 **Step 5: add complex logic and write actions.** Loops, branches, agents (week 10) and actions that
 change the world. Write actions are where the guardrails and human approval from week 11 stop being

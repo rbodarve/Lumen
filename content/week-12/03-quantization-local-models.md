@@ -11,7 +11,12 @@ objectives:
   - run a local model with Ollama and choose its context length deliberately
   - decide when local inference beats an API
 sources:
-  - {id: grootendorst-quantization, scope: "A visual guide to quantization: data types, symmetric/asymmetric, post-training quantization, 4-bit", page: 1}
+  - {id: grootendorst-quantization, scope: "Common data types and memory constraints", page: 8}
+  - {id: grootendorst-quantization, scope: "Symmetric quantization", page: 10}
+  - {id: grootendorst-quantization, scope: "Asymmetric quantization; range mapping, clipping and calibration", page: 14}
+  - {id: grootendorst-quantization, scope: "Post-training quantization: dynamic and static", page: 20}
+  - {id: grootendorst-quantization, scope: "The realm of 4-bit quantization", page: 23}
+  - {id: grootendorst-quantization, scope: "Quantization-aware training; the 1-bit and 1.58-bit work", page: 28}
   - {id: ollama-docs, scope: "Get started, chat, REST API, Modelfile reference", page: 1}
 verified: false
 ---
@@ -66,6 +71,10 @@ The KV cache is the part people forget (week 8): 128 KB per token for a Llama-3-
 | 1B | 0.5 GB | ~0.7 GB | comfortable |
 | 3B | 1.5 GB | ~1.9 GB | comfortable |
 | 7-8B | 3.5-4 GB | 4.5 GB+ | doesn't fit; offload to CPU and it crawls |
+
+The KV column uses each model's *own* shape, not a flat 128 KB per token: KV per token scales with layers
+× KV heads × head dimension, so a 1B model costs roughly 32 KB per token and a 3B one roughly 112 KB.
+(The exercise uses 128 KB as its default, which is the 8B figure — pass a smaller rate for smaller models.)
 
 So: 1-3B models on the GPU, larger ones on the CPU at a few tokens per second, or rent a GPU by the hour
 when you need one. That's a real constraint, and it's also why "which model can I actually run?" is a

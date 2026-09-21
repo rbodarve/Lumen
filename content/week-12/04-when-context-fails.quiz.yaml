@@ -5,7 +5,7 @@ questions:
     choices: ["Context distraction", "Context poisoning", "Context confusion", "Context clash"]
     answer: 1
     explain: "A wrong fact entered the context (or notes) and keeps being referenced; it must be removed, not argued with."
-    source: {id: breunig-contexts-fail, scope: "Context Poisoning", page: 3}
+    source: {id: breunig-contexts-fail, scope: "Context Poisoning", page: 2}
 
   - id: q2
     type: mcq

@@ -83,9 +83,11 @@ your project's limits is honest, not weak.
 
 ## After the course
 
-Keeping up is a habit, not a sprint: build small things at a steady rate, write up what you learn (it
-forces the gaps into the open), read deliberately rather than by feed, and revisit this course's
-flashcards on the schedule Lumen gives you. The field's half-life is short, but the fundamentals you
+Keeping up is a habit, not a sprint. Eugene Yan's advice is worth copying directly: pick a **sustainable
+pace** rather than as many projects as possible, choose a personal project that stretches you (a good one
+is slightly scary), **write up** what you learned at the end of each, and **read papers consistently** —
+a short literature review at the start of each project is the easiest way to build that habit. Add
+Lumen's flashcard schedule to that and the course keeps paying out. The field's half-life is short, but the fundamentals you
 built in weeks 3–8 — arrays, gradients, attention, tokenization — are the slow-moving part.
 
 ## Summary

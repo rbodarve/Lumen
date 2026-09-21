@@ -11,7 +11,10 @@ objectives:
   - explain why a large context window doesn't remove the problem
   - keep tool loadouts small and relevant
 sources:
-  - {id: breunig-contexts-fail, scope: "Context poisoning, distraction, confusion and clash", page: 1}
+  - {id: breunig-contexts-fail, scope: "Context poisoning (the Gemini Pokémon goals example)", page: 2}
+  - {id: breunig-contexts-fail, scope: "Context distraction: the 100k-token observation and the Databricks 32k finding", page: 3}
+  - {id: breunig-contexts-fail, scope: "Context confusion: too many tools", page: 4}
+  - {id: breunig-contexts-fail, scope: "Context clash", page: 6}
   - {id: lmartin-context-engineering, scope: "Write, select, compress, isolate (the mitigation families)", page: 1}
 verified: false
 ---
@@ -26,9 +29,9 @@ symptoms you'll actually observe.
 **A hallucination or error enters the context and is then referenced again and again.**
 
 The clearest documented example comes from the Gemini 2.5 technical report on an agent playing Pokémon:
-when the *goals* section of its context was poisoned with misinformation about the game state, the agent
-"became fixated on achieving impossible or irrelevant goals", and the report notes it can "take a very
-long time to undo".
+when parts of its context (goals, summary) are poisoned with misinformation about the game state, the
+model "can become fixated on achieving impossible or irrelevant goals" — and the report notes that this
+"can often take a very long time to undo".
 
 - **Symptom**: the agent pursues something that makes no sense, repeats it, and restating the truth
   doesn't fix it because the bad fact is still in the context (or in its notes and memory, week 10).
