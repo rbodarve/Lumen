@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "What quantization does"
+    back: "Stores weights as smaller integers plus a scale; symmetric (zero maps to zero) or asymmetric (separate zero-point)."
+  - id: c2
+    front: "PTQ vs QAT"
+    back: "Post-training: quantise a finished model (cheap, standard, may need calibration). Quantization-aware training: train with it simulated (better, costly)."
+  - id: c3
+    front: "Bytes per parameter by precision"
+    back: "fp32 4, bf16 2, int8 1, int4 0.5 — so a 7B model is 28 / 14 / 7 / 3.5 GB of weights."
+  - id: c4
+    front: "Where does low-bit quality loss appear first?"
+    back: "Rare knowledge, multi-step reasoning and code; least on simple classification and chat. Evaluate on your own task."
+  - id: c5
+    front: "VRAM budget for local inference"
+    back: "weights + KV cache + activations + framework overhead — the KV cache is the forgotten term."
+  - id: c6
+    front: "When does local beat an API?"
+    back: "Privacy, high-volume simple tasks, offline use, latency floor, and control over model versions."

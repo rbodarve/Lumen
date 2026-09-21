@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does quantization store instead of a 16-bit float weight?"
+    choices: ["A compressed string", "A smaller integer plus a scale that maps it back to the original range",
+              "A hash", "The gradient"]
+    answer: 1
+    explain: "Symmetric keeps zero at zero; asymmetric adds a zero-point for off-centre distributions."
+    source: {id: grootendorst-quantization, scope: "Symmetric and asymmetric quantization", page: 10}
+
+  - id: q2
+    type: short
+    prompt: "How many GB do a 7B model's weights need at int4? (1 decimal)"
+    answer: ["3.5", "3.5 gb", "about 3.5"]
+    explain: "0.5 bytes per parameter. Add the KV cache and overhead before deciding it fits."
+
+  - id: q3
+    type: mcq
+    prompt: "Which is PTQ?"
+    choices: ["Training with quantization simulated in the forward pass", "Quantising an already-trained model, optionally with a calibration set",
+              "Pruning weights to zero", "Distilling into a smaller model"]
+    answer: 1
+    explain: "Post-training quantization is cheap and standard; QAT is the training-time variant."
+
+  - id: q4
+    type: mcq
+    prompt: "Where does 4-bit quality loss show up first?"
+    choices: ["Simple classification", "Rare long-tail knowledge, careful reasoning and code",
+              "Response length", "Tokenization"]
+    answer: 1
+    explain: "Which is why you evaluate the quantised model on your own task rather than trusting a table."
+
+  - id: q5
+    type: mcq
+    prompt: "On a 4 GB GPU, what's a realistic local model size at int4?"
+    choices: ["70B", "13B", "1-3B", "None; 4 GB can't run anything"]
+    answer: 2
+    explain: "7-8B needs ~3.5-4 GB for weights alone, leaving nothing for the KV cache and overhead."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good reasons to run locally? (choose all that apply)"
+    choices: ["Data must not leave the machine", "High volume of simple requests",
+              "You need frontier-level reasoning", "No network is available"]
+    answer: [0, 1, 3]
+    explain: "Frontier reasoning, very long contexts and spiky traffic still favour an API."

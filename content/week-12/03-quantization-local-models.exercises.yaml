@@ -1,0 +1,248 @@
+exercises:
+  - id: e1
+    title: "Quantise and dequantise"
+    minutes: 25
+    prompt: |
+      Implement symmetric quantization on a NumPy array:
+
+      - `quantize_symmetric(x, bits=8)`: scale = `max(abs(x)) / (2**(bits-1) - 1)`; return
+        `(q, scale)` where `q` holds the rounded integers clipped to
+        `[-(2**(bits-1) - 1), 2**(bits-1) - 1]`. An all-zero input gives scale 1.0.
+      - `dequantize(q, scale)`: `q * scale`.
+      - `quantization_error(x, bits)`: the mean absolute error between `x` and its round trip.
+
+      Then check how the error grows as bits fall.
+    starter: |
+      import numpy as np
+
+
+      def quantize_symmetric(x, bits=8):
+          return np.zeros_like(x, dtype=int), 1.0
+
+
+      def dequantize(q, scale):
+          return q * scale
+
+
+      def quantization_error(x, bits):
+          return 0.0
+    checks:
+      - name: "round trip keeps the extremes"
+        code: |
+          import numpy as np
+          x = np.array([-1.0, -0.5, 0.0, 0.25, 1.0])
+          q, scale = student.quantize_symmetric(x, bits=8)
+          assert abs(scale - 1.0 / 127) < 1e-12, f"scale {scale}"
+          assert q.max() == 127 and q.min() == -127, f"got {q}"
+          back = student.dequantize(q, scale)
+          assert np.allclose(back, x, atol=1e-2), f"got {back}"
+      - name: "fewer bits, more error"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          x = rng.normal(size=2000)
+          errors = [student.quantization_error(x, b) for b in (8, 4, 2)]
+          assert errors[0] < errors[1] < errors[2], f"got {errors}"
+          assert errors[0] < 0.01, f"8-bit error {errors[0]} should be tiny"
+      - name: "all zeros doesn't divide by zero"
+        code: |
+          import numpy as np
+          q, scale = student.quantize_symmetric(np.zeros(5), bits=4)
+          assert scale == 1.0 and (q == 0).all()
+      - name: "an outlier costs precision everywhere"
+        code: |
+          import numpy as np
+          normal = np.array([0.1, -0.2, 0.15, -0.05])
+          with_outlier = np.array([0.1, -0.2, 0.15, -0.05, 50.0])
+          e1 = student.quantization_error(normal, 4)
+          e2 = student.quantization_error(with_outlier[:4], 4)
+          assert e2 == e1, "sanity: same values, same error"
+          q, scale = student.quantize_symmetric(with_outlier, bits=4)
+          back = student.dequantize(q, scale)
+          # scale becomes 50/7 ≈ 7.1, so every small value rounds to the same bucket: zero
+          assert (back[:4] == 0).all(), f"got {back[:4]}: one huge value stretches the scale and erases the small ones"
+          assert abs(back[4] - 50.0) < 1.0, "the outlier itself survives"
+    hints:
+      - "`np.round(x / scale).clip(-qmax, qmax).astype(int)` with `qmax = 2**(bits-1) - 1`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def quantize_symmetric(x, bits=8):
+          x = np.asarray(x, dtype=float)
+          qmax = 2 ** (bits - 1) - 1
+          peak = np.abs(x).max()
+          scale = peak / qmax if peak > 0 else 1.0
+          q = np.round(x / scale).clip(-qmax, qmax).astype(int)
+          return q, scale
+
+
+      def dequantize(q, scale):
+          return q * scale
+
+
+      def quantization_error(x, bits):
+          q, scale = quantize_symmetric(x, bits)
+          return float(np.mean(np.abs(np.asarray(x, dtype=float) - dequantize(q, scale))))
+      ```
+
+      The last check is the real lesson: a single outlier stretches the scale so every ordinary weight
+      loses precision. That's why real schemes quantise in small blocks with their own scales, and why
+      outlier handling is most of what separates a good 4-bit method from a bad one.
+
+  - id: e2
+    title: "Will it fit?"
+    minutes: 20
+    prompt: |
+      Write `fits_in_vram(params_b, bits, context_tokens, vram_gb, kv_kb_per_token=128, overhead_gb=0.8)`:
+
+      - weights GB = `params_b * 1e9 * bits / 8 / 1e9`
+      - KV GB = `context_tokens * kv_kb_per_token * 1024 / 1e9`
+      - total = weights + KV + overhead
+      - return `{"weights_gb", "kv_gb", "total_gb", "fits"}`, each GB value rounded to 2 decimals
+
+      Then `largest_that_fits(vram_gb, bits, context_tokens, **kwargs)`: the biggest whole number of
+      billions of parameters that fits (0 if even 1B doesn't).
+    starter: |
+      def fits_in_vram(params_b, bits, context_tokens, vram_gb, kv_kb_per_token=128, overhead_gb=0.8):
+          return {}
+
+
+      def largest_that_fits(vram_gb, bits, context_tokens, kv_kb_per_token=128, overhead_gb=0.8):
+          return 0
+    checks:
+      - name: "an 8B model at int4 does not fit a 4 GB card"
+        code: |
+          out = student.fits_in_vram(8, 4, 4096, 4.0)
+          assert out["weights_gb"] == 4.0, f"got {out}"
+          assert abs(out["kv_gb"] - 0.54) < 0.01, f"got {out['kv_gb']}"
+          assert out["fits"] is False, f"got {out}"
+      - name: "a 3B model at int4 fits comfortably"
+        code: |
+          out = student.fits_in_vram(3, 4, 4096, 4.0)
+          assert out["weights_gb"] == 1.5 and out["fits"] is True, f"got {out}"
+          assert out["total_gb"] < 3.0, f"got {out['total_gb']}"
+      - name: "bigger context can tip it over"
+        code: |
+          small_ctx = student.fits_in_vram(3, 4, 4096, 4.0)
+          big_ctx = student.fits_in_vram(3, 4, 32768, 4.0)
+          assert small_ctx["fits"] is True and big_ctx["fits"] is False, f"got {small_ctx} / {big_ctx}"
+      - name: "largest that fits"
+        code: |
+          assert student.largest_that_fits(4.0, 4, 4096) == 5, student.largest_that_fits(4.0, 4, 4096)
+          assert student.largest_that_fits(24.0, 16, 8192) == 11, student.largest_that_fits(24.0, 16, 8192)
+          assert student.largest_that_fits(1.0, 16, 4096) == 0
+    hints:
+      - "Count upward from 1 while `fits_in_vram(n, ...)[\"fits\"]`."
+    solution: |
+      ```python
+      def fits_in_vram(params_b, bits, context_tokens, vram_gb, kv_kb_per_token=128, overhead_gb=0.8):
+          weights = params_b * 1e9 * bits / 8 / 1e9
+          kv = context_tokens * kv_kb_per_token * 1024 / 1e9
+          total = weights + kv + overhead_gb
+          return {
+              "weights_gb": round(weights, 2),
+              "kv_gb": round(kv, 2),
+              "total_gb": round(total, 2),
+              "fits": total <= vram_gb,
+          }
+
+
+      def largest_that_fits(vram_gb, bits, context_tokens, kv_kb_per_token=128, overhead_gb=0.8):
+          n = 0
+          while fits_in_vram(n + 1, bits, context_tokens, vram_gb, kv_kb_per_token, overhead_gb)["fits"]:
+              n += 1
+          return n
+      ```
+
+      Run it for your own card before downloading anything. The third check is the one that surprises
+      people: the same model fits at 4k context and doesn't at 32k, because the KV cache scales with
+      context while the weights don't.
+
+  - id: e3
+    title: "Local or API?"
+    minutes: 20
+    prompt: |
+      Write `break_even_requests(api_cost_per_request, hourly_gpu_cost, requests_per_hour)`: how many
+      requests per month make a rented GPU cheaper than the API, assuming the GPU runs continuously
+      (730 hours/month) and can serve `requests_per_hour`. Return `None` when the GPU can never win
+      (its cost per request is already higher).
+
+      Then `recommend(profile)` over a dict with `"privacy_required"` (bool), `"offline"` (bool),
+      `"needs_frontier_reasoning"` (bool), `"monthly_requests"` (int) and `"break_even"` (int or None),
+      returning `"local"`, `"api"` or `"either"` by these rules, in order:
+
+      1. offline or privacy_required → `"local"`
+      2. needs_frontier_reasoning → `"api"`
+      3. break_even is None → `"api"`
+      4. monthly_requests >= 2 × break_even → `"local"`
+      5. monthly_requests <= break_even → `"api"`
+      6. otherwise → `"either"`
+    starter: |
+      def break_even_requests(api_cost_per_request, hourly_gpu_cost, requests_per_hour):
+          return None
+
+
+      def recommend(profile):
+          return "either"
+    checks:
+      - name: "break-even arithmetic"
+        code: |
+          # GPU: $1/h × 730 h = $730/month, serving 3600 req/h = 2,628,000 requests
+          # API at $0.01 → the GPU is cheaper once 73,000 requests would cost more than $730
+          got = student.break_even_requests(0.01, 1.0, 3600)
+          assert got == 73000, f"got {got}"
+      - name: "a GPU that can never win"
+        code: |
+          assert student.break_even_requests(0.0001, 2.0, 100) is None, "2 $/h over 100 req/h is $0.02 per request"
+      - name: "capacity caps the benefit"
+        code: |
+          # the GPU costs $730/month but can only serve 73,000 requests, i.e. $0.01 each: exactly break-even
+          got = student.break_even_requests(0.01, 1.0, 100)
+          assert got is None, f"got {got}: no volume makes it cheaper"
+      - name: "recommendations"
+        code: |
+          base = {"privacy_required": False, "offline": False, "needs_frontier_reasoning": False,
+                  "monthly_requests": 100_000, "break_even": 73_000}
+          assert student.recommend(dict(base, offline=True)) == "local"
+          assert student.recommend(dict(base, privacy_required=True)) == "local"
+          assert student.recommend(dict(base, needs_frontier_reasoning=True)) == "api"
+          assert student.recommend(dict(base, break_even=None)) == "api"
+          assert student.recommend(dict(base, monthly_requests=200_000)) == "local"
+          assert student.recommend(dict(base, monthly_requests=50_000)) == "api"
+          assert student.recommend(base) == "either", "between 1x and 2x break-even"
+    hints:
+      - "Monthly GPU cost / api_cost_per_request gives the break-even volume; compare it with the GPU's monthly capacity."
+    solution: |
+      ```python
+      HOURS_PER_MONTH = 730
+
+
+      def break_even_requests(api_cost_per_request, hourly_gpu_cost, requests_per_hour):
+          monthly_gpu_cost = hourly_gpu_cost * HOURS_PER_MONTH
+          capacity = requests_per_hour * HOURS_PER_MONTH
+          volume = monthly_gpu_cost / api_cost_per_request
+          if volume >= capacity:                 # the GPU runs out of throughput before it saves money
+              return None
+          return int(volume)
+
+
+      def recommend(profile):
+          if profile["offline"] or profile["privacy_required"]:
+              return "local"
+          if profile["needs_frontier_reasoning"]:
+              return "api"
+          if profile["break_even"] is None:
+              return "api"
+          if profile["monthly_requests"] >= 2 * profile["break_even"]:
+              return "local"
+          if profile["monthly_requests"] <= profile["break_even"]:
+              return "api"
+          return "either"
+      ```
+
+      The capacity check in rule 3 is the one people miss: a cheap GPU that can only serve 100 requests an
+      hour never becomes cheaper, no matter the volume, because you'd need more GPUs. And the "2×" margin
+      exists because self-hosting has costs this model ignores — your time, on-call, and the upgrade you'll
+      do six months from now.
