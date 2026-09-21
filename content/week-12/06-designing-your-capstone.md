@@ -11,8 +11,8 @@ objectives:
   - choose an evaluation set first, as week 11 taught
   - plan what to keep learning after the course ends
 sources:
-  - {id: chip-genai-platform, scope: "The build order: context → guardrails → routing → caching → complex logic", page: 1}
-  - {id: hamel-field-guide, scope: "Start with error analysis and a small eval set, not tooling", page: 1}
+  - {id: chip-genai-platform, scope: "The build order from Step 1: context -> guardrails -> routing -> caching -> complex logic", page: 2}
+  - {id: hamel-field-guide, scope: "The most common mistake: skipping error analysis; the error analysis process", page: 2}
   - {id: chip-open-challenges, scope: "Open problems worth a project: hallucination, context construction, agents", page: 1}
   - {id: eyan-how-to-keep-learning, scope: "Keeping up after a course: projects, writing, reading deliberately", page: 1}
 verified: false

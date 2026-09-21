@@ -12,7 +12,7 @@ objectives:
   - judge when pretraining, fine-tuning or prompting is the right tool
 sources:
   - {id: fsdl-train-your-own-llm, scope: "Whole talk: what it takes to train an LLM in practice", page: 1}
-  - {id: lilog-scaling-laws, scope: "Scaling laws and compute-optimal training (optional but relevant)", page: 1}
+  - {id: lilog-scaling-laws, scope: "Kaplan scaling laws; Chinchilla and compute-optimal training on p.6", page: 4}
 verified: false
 ---
 # Pretraining and scaling laws

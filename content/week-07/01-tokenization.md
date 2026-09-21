@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: hamel-tokenizer-gotchas, scope: "Whole note: concatenating tokens vs strings, add_special_tokens, chat templates", page: 1}
   - {id: llmeng-token-counter, scope: "Token counter script (needs tiktoken and an internet connection on first run; optional)"}
-  - {id: fsdl-llm-foundations, scope: "Tokenization section of the LLM foundations lecture", page: 1}
+  - {id: fsdl-llm-foundations, scope: "Inputs and input embedding (the tokenization part of the lecture)", page: 5}
 verified: false
 ---
 # Tokenization

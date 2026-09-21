@@ -12,7 +12,7 @@ objectives:
   - red-team your own system and keep each attack as a regression case
 sources:
   - {id: llmeng-security-checklist, scope: "Whole checklist: OWASP LLM Top 10, defence in depth, red team", page: 1}
-  - {id: lilog-adversarial, scope: "Prompt injection and jailbreak sections", page: 1}
+  - {id: lilog-adversarial, scope: "Jailbreak prompting; token manipulation on p.3", page: 14}
 verified: false
 ---
 # Safety: injection, jailbreaks and guardrails

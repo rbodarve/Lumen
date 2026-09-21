@@ -12,7 +12,7 @@ objectives:
   - recognise reward hacking and the limits of alignment
 sources:
   - {id: chip-rlhf, scope: "Whole post: RLHF, reward model, and the three phases", page: 1}
-  - {id: lilog-reward-hacking, scope: "Reward hacking (optional)", page: 1}
+  - {id: lilog-reward-hacking, scope: "Defining reward hacking; hacking RLHF of LLMs on p.10 (optional)", page: 3}
   - {id: mllm-when-why-finetune, scope: "Direct Preference Optimization", page: 5}
 verified: false
 ---

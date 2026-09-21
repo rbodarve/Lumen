@@ -12,7 +12,7 @@ objectives:
   - account for a real model's parameters from its config
 sources:
   - {id: umar-llama-explained, scope: "Whole video: RMSNorm, RoPE, SwiGLU, grouped-query attention, KV cache (online)"}
-  - {id: fsdl-llm-foundations, scope: "Architecture variations across model families", page: 1}
+  - {id: fsdl-llm-foundations, scope: "Notable LLMs: BERT, T5, GPT, Chinchilla, LLaMA (architecture variations)", page: 12}
 verified: false
 ---
 # A modern LLM architecture

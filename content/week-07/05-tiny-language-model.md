@@ -11,7 +11,7 @@ objectives:
   - generate text autoregressively, one token at a time
   - relate this 100k-parameter model to real LLM training
 sources:
-  - {id: fsdl-llm-foundations, scope: "Pre-training objective and the shape of LLM training", page: 1}
+  - {id: fsdl-llm-foundations, scope: "Transformer hyperparameters and why they work so well", page: 11}
   - {id: umar-attention-is-all-you-need, scope: "Putting the pieces together (online)"}
 verified: false
 ---

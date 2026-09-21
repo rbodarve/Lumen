@@ -11,8 +11,8 @@ objectives:
   - design the observability that makes the system debuggable
   - resist adding layers before the measurement says you need them
 sources:
-  - {id: chip-genai-platform, scope: "Steps 1-5: enhance context, guardrails, router and gateway, cache, complex logic; observability and orchestration", page: 1}
-  - {id: fsdl-l5-deployment, scope: "Deployment patterns and architecture (dated: principles, not tooling)", page: 1}
+  - {id: chip-genai-platform, scope: "Steps 1-5 from Enhance Context (p.2) through complex logic; observability and orchestration", page: 2}
+  - {id: fsdl-l5-deployment, scope: "Build a prototype; separate model from UI on p.5 (dated: principles, not tooling)", page: 2}
 verified: false
 ---
 # The architecture of a GenAI platform

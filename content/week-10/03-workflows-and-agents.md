@@ -12,7 +12,7 @@ objectives:
   - decide when the simplest option really is a single well-built LLM call
 sources:
   - {id: anthropic-building-effective-agents, scope: "What are agents; when (and when not) to use them; frameworks; the five workflow patterns; agents", page: 2}
-  - {id: chip-agents, scope: "Planning, reflection and failure modes", page: 1}
+  - {id: chip-agents, scope: "Planning overview; foundation models as planners on p.10", page: 7}
 verified: false
 ---
 # Workflows and agents

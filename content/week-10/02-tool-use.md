@@ -12,7 +12,7 @@ objectives:
   - decide when a tool beats retrieval or prompting
 sources:
   - {id: anthropic-building-effective-agents, scope: "Building block: the augmented LLM; Appendix 2: prompt engineering your tools", page: 3}
-  - {id: chip-agents, scope: "Tools and planning sections", page: 1}
+  - {id: chip-agents, scope: "Tools: knowledge augmentation, capability extension, write actions", page: 4}
 verified: false
 ---
 # Tool use and function calling

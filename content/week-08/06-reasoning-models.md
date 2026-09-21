@@ -12,7 +12,7 @@ objectives:
   - recognise overthinking, unfaithful reasoning traces and the cost of thinking tokens
 sources:
   - {id: raschka-reasoning-llms, scope: "Whole post: defining reasoning models, when to use them, the four ways to build them", page: 1}
-  - {id: lilog-why-we-think, scope: "Chain-of-thought and test-time compute", page: 1}
+  - {id: lilog-why-we-think, scope: "Computation as a resource; thinking in tokens; branching and editing on p.3", page: 2}
 verified: false
 ---
 # Reasoning models and test-time compute

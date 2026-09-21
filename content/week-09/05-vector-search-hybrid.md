@@ -12,7 +12,7 @@ objectives:
   - apply metadata filters, reranking and diversity selection
 sources:
   - {id: mllm-rag-basics, scope: "Retrieval: vector search, hybrid search and reranking", page: 1}
-  - {id: eyan-search-query-matching, scope: "Lexical vs semantic matching in search systems (optional)", page: 1}
+  - {id: eyan-search-query-matching, scope: "Embedding-based matching; its pitfalls and 'start lexical, then embeddings' on p.12 (optional)", page: 7}
 verified: false
 ---
 # Vector search and hybrid retrieval

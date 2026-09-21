@@ -15,7 +15,7 @@ sources:
   - {id: breunig-contexts-fail, scope: "Context distraction: the 100k-token observation and the Databricks 32k finding", page: 3}
   - {id: breunig-contexts-fail, scope: "Context confusion: too many tools", page: 4}
   - {id: breunig-contexts-fail, scope: "Context clash", page: 6}
-  - {id: lmartin-context-engineering, scope: "Write, select, compress, isolate (the mitigation families)", page: 1}
+  - {id: lmartin-context-engineering, scope: "Write context; select p.4; compress p.6; isolate p.7", page: 3}
 verified: false
 ---
 # When context fails

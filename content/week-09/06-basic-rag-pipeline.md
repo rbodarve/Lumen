@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: mllm-rag-basics, scope: "Whole talk: the RAG pipeline end to end", page: 1}
   - {id: umar-rag, scope: "Whole video walkthrough (online)"}
-  - {id: fsdl-augmented-lms, scope: "Retrieval-augmented generation", page: 1}
+  - {id: fsdl-augmented-lms, scope: "Why retrieval augmentation; patterns and case studies on p.8", page: 2}
 verified: false
 ---
 # A basic RAG pipeline

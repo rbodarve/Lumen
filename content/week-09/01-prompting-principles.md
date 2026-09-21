@@ -11,8 +11,8 @@ objectives:
   - treat prompts as code: templates, versions, logging the rendered prompt, tests
   - reduce hallucination with explicit "I don't know" instructions and grounding
 sources:
-  - {id: eyan-prompting, scope: "Prompts as conditioning; roles; structured input and output; context placement; crafting instructions; hallucinations; what doesn't matter", page: 1}
-  - {id: hamel-show-me-the-prompt, scope: "Log and inspect the rendered prompt your framework actually sends (optional)", page: 1}
+  - {id: eyan-prompting, scope: "Assign roles; structured input and output; instructions on p.8", page: 2}
+  - {id: hamel-show-me-the-prompt, scope: "Intercepting LLM API calls to see the rendered prompt (optional)", page: 3}
 verified: false
 ---
 # Prompting principles

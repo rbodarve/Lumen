@@ -12,7 +12,7 @@ objectives:
   - recognise stale, contradictory and poisoned memory, and design against it
 sources:
   - {id: anthropic-context-engineering, scope: "Structured note-taking; sub-agent architectures; choosing between approaches", page: 9}
-  - {id: lilog-agents, scope: "Memory section", page: 1}
+  - {id: lilog-agents, scope: "Component two: memory, types of memory, MIPS on p.9", page: 7}
 verified: false
 ---
 # Agent memory

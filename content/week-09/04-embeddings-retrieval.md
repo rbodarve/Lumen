@@ -12,7 +12,7 @@ objectives:
   - know when lexical search still beats embeddings
 sources:
   - {id: mllm-rag-basics, scope: "Embeddings and chunking sections of the talk", page: 1}
-  - {id: fsdl-augmented-lms, scope: "Retrieval: embeddings and vector search", page: 1}
+  - {id: fsdl-augmented-lms, scope: "Embeddings for retrieval; relevance and indexes on p.5", page: 4}
 verified: false
 ---
 # Embeddings for retrieval

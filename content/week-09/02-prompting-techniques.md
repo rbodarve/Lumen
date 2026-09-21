@@ -11,7 +11,7 @@ objectives:
   - split a catch-all prompt into a pipeline of smaller ones
   - recognise prompt injection and apply the available defences
 sources:
-  - {id: lilog-prompt-engineering, scope: "Zero-shot, few-shot, instruction prompting, self-consistency, chain-of-thought", page: 1}
+  - {id: lilog-prompt-engineering, scope: "Few-shot; instruction prompting p.3; self-consistency and CoT p.5", page: 2}
   - {id: instructor-prompting-guide, scope: "zero_shot, few_shot and thought_generation technique pages"}
   - {id: eyan-prompting, scope: "n-shot prompting; splitting catch-all prompts; chain-of-thought", page: 4}
 verified: false

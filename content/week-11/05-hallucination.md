@@ -11,8 +11,8 @@ objectives:
   - use sampling-based consistency checks to flag likely hallucinations
   - combine the mitigations that actually work, and drop the ones that don't
 sources:
-  - {id: lilog-hallucination, scope: "What causes hallucinations (pre-training data, fine-tuning new knowledge); hallucination detection (retrieval-augmented evaluation, sampling-based detection)", page: 1}
-  - {id: eyan-abstractive, scope: "Faithfulness in summarisation (optional)", page: 1}
+  - {id: lilog-hallucination, scope: "Fine-tuning new knowledge; hallucination detection on p.3", page: 2}
+  - {id: eyan-abstractive, scope: "Context-based (reference-free) faithfulness metrics (optional)", page: 4}
 verified: false
 ---
 # Hallucination and faithfulness

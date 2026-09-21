@@ -12,7 +12,7 @@ objectives:
   - decide when a judge is the wrong tool
 sources:
   - {id: hamel-llm-judge, scope: "The whole critique-shadowing process, steps 1-7; agreement, TPR and TNR", page: 1}
-  - {id: eyan-llm-evaluators, scope: "LLM evaluators: design and pitfalls (optional)", page: 1}
+  - {id: eyan-llm-evaluators, scope: "Key considerations before adopting an LLM-evaluator; prompting techniques on p.12 (optional)", page: 2}
 verified: false
 ---
 # LLM-as-judge
