@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Shadow vs canary"
+    back: "Shadow: run the new version on real traffic but serve the old one (zero risk, full comparison). Canary: serve a small traffic slice and watch."
+  - id: c2
+    front: "The monitoring layers, outside in"
+    back: "Outcomes → user behaviour → quality proxies → system metrics → input distribution (where shift shows first)."
+  - id: c3
+    front: "Covariate vs label shift vs concept drift"
+    back: "Inputs change; the mix of correct outputs changes; the correct answer itself changes (stale corpus)."
+  - id: c4
+    front: "Cheapest LLM shift monitor"
+    back: "The share of queries retrieving nothing above the score threshold — it rises when people ask about what you don't have."
+  - id: c5
+    front: "Degenerate feedback loop"
+    back: "Your outputs become your inputs (suggested phrasings, machine-written docs). Keep un-influenced holdouts and mark generated content."
+  - id: c6
+    front: "Pre-launch essentials"
+    back: "Tested rollback, two or three meaningful alerts, a read-only kill switch for tools, logs with request ids, a named owner."

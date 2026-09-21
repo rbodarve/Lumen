@@ -1,0 +1,231 @@
+exercises:
+  - id: e1
+    title: "Decide the canary"
+    minutes: 25
+    prompt: |
+      Write `canary_decision(control, treatment, rules)` where `control` and `treatment` are metric dicts
+      and `rules` maps each metric to `{"direction": "up"|"down", "tolerance": float}` — `direction` is the
+      **good** direction, and `tolerance` is the relative change (as a fraction of the control value)
+      allowed in the bad direction.
+
+      Return `{"decision", "violations"}` where `decision` is `"rollback"` when any metric moves in the
+      bad direction by more than its tolerance, `"hold"` when nothing is violated but no metric improved,
+      and `"promote"` when nothing is violated and at least one metric improved. Violations are
+      `(metric, control_value, treatment_value)`, sorted by metric.
+    starter: |
+      def canary_decision(control, treatment, rules):
+          return {"decision": "hold", "violations": []}
+    checks:
+      - name: "a clear improvement is promoted"
+        code: |
+          rules = {"pass_rate": {"direction": "up", "tolerance": 0.02},
+                   "p95_ms": {"direction": "down", "tolerance": 0.10}}
+          out = student.canary_decision({"pass_rate": 0.80, "p95_ms": 2000},
+                                        {"pass_rate": 0.86, "p95_ms": 1900}, rules)
+          assert out == {"decision": "promote", "violations": []}, f"got {out}"
+      - name: "latency regression triggers rollback"
+        code: |
+          rules = {"pass_rate": {"direction": "up", "tolerance": 0.02},
+                   "p95_ms": {"direction": "down", "tolerance": 0.10}}
+          out = student.canary_decision({"pass_rate": 0.80, "p95_ms": 2000},
+                                        {"pass_rate": 0.90, "p95_ms": 2400}, rules)
+          assert out["decision"] == "rollback", f"got {out}"
+          assert out["violations"] == [("p95_ms", 2000, 2400)], f"got {out['violations']}"
+      - name: "within tolerance and unchanged means hold"
+        code: |
+          rules = {"pass_rate": {"direction": "up", "tolerance": 0.05}}
+          out = student.canary_decision({"pass_rate": 0.80}, {"pass_rate": 0.80}, rules)
+          assert out["decision"] == "hold" and out["violations"] == [], f"got {out}"
+          small_drop = student.canary_decision({"pass_rate": 0.80}, {"pass_rate": 0.78}, rules)
+          assert small_drop["decision"] == "hold", f"got {small_drop}: 2.5% drop is inside a 5% tolerance"
+      - name: "metrics without rules are ignored"
+        code: |
+          rules = {"pass_rate": {"direction": "up", "tolerance": 0.02}}
+          out = student.canary_decision({"pass_rate": 0.8, "tokens": 100}, {"pass_rate": 0.85, "tokens": 900}, rules)
+          assert out["decision"] == "promote", f"got {out}"
+    hints:
+      - "Relative change = (treatment - control) / control; flip the sign when the good direction is 'down'."
+    solution: |
+      ```python
+      def canary_decision(control, treatment, rules):
+          violations, improved = [], False
+          for metric, rule in sorted(rules.items()):
+              if metric not in control or metric not in treatment:
+                  continue
+              base, new = control[metric], treatment[metric]
+              change = (new - base) / base if base else 0.0
+              good = change if rule["direction"] == "up" else -change
+              if good < -rule["tolerance"]:
+                  violations.append((metric, base, new))
+              elif good > 0:
+                  improved = True
+          if violations:
+              return {"decision": "rollback", "violations": violations}
+          return {"decision": "promote" if improved else "hold", "violations": []}
+      ```
+
+      Note the second check: the pass rate rose 10 points and it still rolls back, because latency blew
+      its budget. Writing the rules down *before* the canary is what stops "well, the quality is better
+      though" from becoming the decision.
+
+  - id: e2
+    title: "Detect the shift"
+    minutes: 25
+    prompt: |
+      Write `distribution_report(reference, current, bins)` where `reference` and `current` are lists of
+      category labels and `bins` is the list of expected categories:
+
+      - `"reference_share"` and `"current_share"`: category → share (0.0 for a category with no items)
+      - `"biggest_move"`: the category whose share changed most in absolute terms, with its delta,
+        as `(category, delta)` rounded to 3 decimals
+      - `"unseen"`: sorted categories present in `current` but absent from `bins` (new topics)
+      - `"total_variation"`: half the sum of absolute share differences over `bins`, rounded to 3
+
+      Then `retrieval_miss_alert(scores, threshold, baseline_rate, tolerance=0.05)`: the share of `scores`
+      below `threshold`, and whether it exceeds `baseline_rate + tolerance`.
+    starter: |
+      def distribution_report(reference, current, bins):
+          return {}
+
+
+      def retrieval_miss_alert(scores, threshold, baseline_rate, tolerance=0.05):
+          return {}
+    checks:
+      - name: "shares and the biggest move"
+        code: |
+          ref = ["billing"] * 50 + ["bug"] * 30 + ["howto"] * 20
+          cur = ["billing"] * 20 + ["bug"] * 30 + ["howto"] * 50
+          out = student.distribution_report(ref, cur, ["billing", "bug", "howto"])
+          assert abs(out["reference_share"]["billing"] - 0.5) < 1e-9
+          assert out["biggest_move"][0] in ("billing", "howto") and abs(abs(out["biggest_move"][1]) - 0.3) < 1e-9, f"got {out['biggest_move']}"
+          assert abs(out["total_variation"] - 0.3) < 1e-9, f"got {out['total_variation']}"
+      - name: "new categories are flagged"
+        code: |
+          out = student.distribution_report(["a", "a", "b"], ["a", "c", "d"], ["a", "b"])
+          assert out["unseen"] == ["c", "d"], f"got {out['unseen']}"
+          assert out["current_share"]["b"] == 0.0, f"got {out['current_share']}"
+      - name: "retrieval miss alerting"
+        code: |
+          scores = [0.9, 0.8, 0.05, 0.02, 0.7]
+          out = student.retrieval_miss_alert(scores, threshold=0.1, baseline_rate=0.1)
+          assert abs(out["miss_rate"] - 0.4) < 1e-9 and out["alert"] is True, f"got {out}"
+          quiet = student.retrieval_miss_alert([0.9, 0.8], threshold=0.1, baseline_rate=0.1)
+          assert quiet["miss_rate"] == 0.0 and quiet["alert"] is False, f"got {quiet}"
+    hints:
+      - "Total variation distance = 0.5 × Σ |p_ref - p_cur| over the known bins."
+    solution: |
+      ```python
+      def _shares(items, bins):
+          total = len(items)
+          counts = {b: 0 for b in bins}
+          for item in items:
+              if item in counts:
+                  counts[item] += 1
+          return {b: (counts[b] / total if total else 0.0) for b in bins}
+
+
+      def distribution_report(reference, current, bins):
+          ref_share = _shares(reference, bins)
+          cur_share = _shares(current, bins)
+          moves = [(b, cur_share[b] - ref_share[b]) for b in bins]
+          biggest = max(moves, key=lambda pair: abs(pair[1]))
+          tv = 0.5 * sum(abs(cur_share[b] - ref_share[b]) for b in bins)
+          unseen = sorted({c for c in current if c not in bins})
+          return {
+              "reference_share": ref_share,
+              "current_share": cur_share,
+              "biggest_move": (biggest[0], round(biggest[1], 3)),
+              "unseen": unseen,
+              "total_variation": round(tv, 3),
+          }
+
+
+      def retrieval_miss_alert(scores, threshold, baseline_rate, tolerance=0.05):
+          miss_rate = sum(1 for s in scores if s < threshold) / len(scores) if scores else 0.0
+          return {"miss_rate": miss_rate, "alert": miss_rate > baseline_rate + tolerance}
+      ```
+
+      `unseen` is the covariate-shift alarm in its cheapest form: categories nobody planned for, appearing
+      in live traffic. Pair it with the retrieval-miss rate and you have a shift monitor that costs
+      nothing and fires before your quality metrics move.
+
+  - id: e3
+    title: "Spot the feedback loop"
+    minutes: 20
+    prompt: |
+      Write `feedback_loop_report(documents, queries)` where each document is
+      `{"id", "machine_generated": bool, "retrieved_count": int}` and `queries` is a list of
+      `{"text", "from_suggestion": bool}`:
+
+      - `"machine_share"`: share of documents that are machine-generated
+      - `"machine_retrieval_share"`: share of **retrievals** (summed `retrieved_count`) going to
+        machine-generated documents
+      - `"suggested_query_share"`: share of queries that came from the system's own suggestions
+      - `"concentration"`: the share of all retrievals taken by the single most-retrieved document
+      - `"risk"`: `"high"` when machine_retrieval_share > 0.5 or concentration > 0.5,
+        `"medium"` when either exceeds 0.3, else `"low"`
+
+      All shares 0.0 when the denominator is 0, rounded to 3 decimals.
+    starter: |
+      def feedback_loop_report(documents, queries):
+          return {}
+    checks:
+      - name: "a healthy corpus"
+        code: |
+          docs = [{"id": i, "machine_generated": False, "retrieved_count": 10} for i in range(5)]
+          qs = [{"text": "q", "from_suggestion": False} for _ in range(10)]
+          out = student.feedback_loop_report(docs, qs)
+          assert out["machine_share"] == 0.0 and out["concentration"] == 0.2 and out["risk"] == "low", f"got {out}"
+      - name: "machine-written docs dominating retrieval is high risk"
+        code: |
+          docs = [{"id": 1, "machine_generated": True, "retrieved_count": 60},
+                  {"id": 2, "machine_generated": False, "retrieved_count": 20},
+                  {"id": 3, "machine_generated": False, "retrieved_count": 20}]
+          out = student.feedback_loop_report(docs, [{"text": "q", "from_suggestion": True}])
+          assert out["machine_retrieval_share"] == 0.6 and out["concentration"] == 0.6, f"got {out}"
+          assert out["risk"] == "high" and out["suggested_query_share"] == 1.0, f"got {out}"
+      - name: "moderate concentration is medium risk"
+        code: |
+          docs = [{"id": 1, "machine_generated": False, "retrieved_count": 40},
+                  {"id": 2, "machine_generated": False, "retrieved_count": 30},
+                  {"id": 3, "machine_generated": False, "retrieved_count": 30}]
+          out = student.feedback_loop_report(docs, [])
+          assert out["risk"] == "medium" and out["suggested_query_share"] == 0.0, f"got {out}"
+      - name: "empty inputs don't crash"
+        code: |
+          out = student.feedback_loop_report([], [])
+          assert out["risk"] == "low" and out["concentration"] == 0.0 and out["machine_share"] == 0.0, f"got {out}"
+    hints:
+      - "Sum `retrieved_count` once and reuse it for both the machine share and the concentration."
+    solution: |
+      ```python
+      def feedback_loop_report(documents, queries):
+          total_retrievals = sum(d["retrieved_count"] for d in documents)
+          machine_retrievals = sum(d["retrieved_count"] for d in documents if d["machine_generated"])
+          machine_docs = sum(1 for d in documents if d["machine_generated"])
+          top = max((d["retrieved_count"] for d in documents), default=0)
+
+          share = lambda part, whole: round(part / whole, 3) if whole else 0.0
+          machine_retrieval_share = share(machine_retrievals, total_retrievals)
+          concentration = share(top, total_retrievals)
+          suggested = share(sum(1 for q in queries if q["from_suggestion"]), len(queries))
+
+          if machine_retrieval_share > 0.5 or concentration > 0.5:
+              risk = "high"
+          elif machine_retrieval_share > 0.3 or concentration > 0.3:
+              risk = "medium"
+          else:
+              risk = "low"
+
+          return {
+              "machine_share": share(machine_docs, len(documents)),
+              "machine_retrieval_share": machine_retrieval_share,
+              "suggested_query_share": suggested,
+              "concentration": concentration,
+              "risk": risk,
+          }
+      ```
+
+      The two numbers to watch over months are `machine_retrieval_share` and `suggested_query_share`. When
+      both climb, your system is increasingly answering from its own past output and being asked its own
+      suggested questions — a loop that looks like excellent engagement right up until it doesn't.

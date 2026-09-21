@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In shadow mode, which version's output is served to users?"
+    choices: ["The new one", "The old one; the new one only runs and logs",
+              "Both, alternating", "Neither"]
+    answer: 1
+    explain: "You get real inputs and both outputs to compare, with zero user risk."
+
+  - id: q2
+    type: mcq
+    prompt: "The refund window changes from 30 days to 14. Which shift is this?"
+    choices: ["Covariate shift", "Label shift", "Concept drift", "Feedback loop"]
+    answer: 2
+    explain: "The same question should now get a different answer — and every stale document is now wrong."
+    source: {id: chip-distribution-shifts, scope: "Concept Drift", page: 15}
+
+  - id: q3
+    type: mcq
+    prompt: "A cheap, effective early warning that users are asking about something you don't have?"
+    choices: ["Average response length", "The share of queries whose retrieval scores fall below the threshold",
+              "GPU temperature", "Token price"]
+    answer: 1
+    explain: "It rises sharply on covariate shift, before quality metrics move."
+
+  - id: q4
+    type: short
+    prompt: "What kind of loop forms when a system's own outputs become the inputs it later learns from?"
+    answer: ["degenerate feedback loop", "feedback loop", "degenerate feedback"]
+    explain: "Keep un-influenced holdouts, add randomisation, and mark machine-generated content."
+
+  - id: q5
+    type: mcq
+    prompt: "Which monitoring layer is the truest signal, and hardest to instrument?"
+    choices: ["Latency percentiles", "Outcomes: was the ticket actually resolved?",
+              "Token counts", "Cache hit rate"]
+    answer: 1
+    explain: "Work outside in: outcomes → behaviour → quality proxies → system metrics → input distribution."
+
+  - id: q6
+    type: multi
+    prompt: "Which belong in a pre-launch checklist? (choose all that apply)"
+    choices: ["A rollback tested at least once", "A read-only kill switch for tool actions",
+              "Alerts on two or three meaningful metrics", "An alert for every metric you collect"]
+    answer: [0, 1, 2]
+    explain: "Too many alerts get ignored, which is the same as having none."
