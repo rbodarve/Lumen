@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The GenAI platform build order"
+    back: "Context (RAG, tools) → guardrails → router + gateway → caches → complex logic and write actions; observability throughout."
+  - id: c2
+    front: "Router vs gateway"
+    back: "Router: which model handles this request. Gateway: the single door for all model calls (keys, limits, retries, fallback, logging)."
+  - id: c3
+    front: "Three cache types"
+    back: "Prompt cache (shared prefix), exact cache (identical request), semantic cache (similar request — riskiest, needs a tuned threshold)."
+  - id: c4
+    front: "The guardrail trade-off"
+    back: "Guardrails add latency, and output guardrails that wait for the full response conflict with streaming."
+  - id: c5
+    front: "The three parts of observability"
+    back: "Metrics (quality, cost, latency percentiles, cache and guardrail rates), logs (rendered prompt, response, chunk ids, tool calls), traces (per-stage timings)."
+  - id: c6
+    front: "When should you adopt an orchestration framework?"
+    back: "After you understand the components. Chosen early it dictates your architecture; chosen late it just tidies it."

@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What's the first layer to build in a GenAI platform?"
+    choices: ["A model router", "Context enhancement (retrieval, tools)", "A semantic cache", "An orchestration framework"]
+    answer: 1
+    explain: "The most common failure is a model answering without the information it needed."
+    source: {id: chip-genai-platform, scope: "Step 1: Enhance Context", page: 2}
+
+  - id: q2
+    type: mcq
+    prompt: "What does a model *gateway* give you?"
+    choices: ["Faster tokens", "One place for credentials, rate limits, retries, fallbacks and logging of every model call",
+              "Better retrieval", "Automatic evaluation"]
+    answer: 1
+    explain: "The router chooses which model; the gateway is the single door all calls pass through."
+
+  - id: q3
+    type: mcq
+    prompt: "Which cache can return a wrong answer if misconfigured?"
+    choices: ["Exact cache", "Prompt cache", "Semantic cache", "None of them"]
+    answer: 2
+    explain: "It matches *similar* requests by embedding distance; a loose threshold serves someone else's answer."
+
+  - id: q4
+    type: short
+    prompt: "If you can log only one thing for debugging, what should it be?"
+    answer: ["the rendered prompt", "the prompt", "the full prompt", "rendered prompt"]
+    explain: "With a request id. Most production mysteries are solved by reading what was actually sent."
+
+  - id: q5
+    type: mcq
+    prompt: "'It should know our refund policy.' Which layer?"
+    choices: ["Fine-tuning", "Context: retrieval", "Guardrails", "Router"]
+    answer: 1
+    explain: "Facts come from retrieval (week 8's rule: fine-tuning teaches form, retrieval supplies facts)."
+
+  - id: q6
+    type: multi
+    prompt: "Which belong to observability? (choose all that apply)"
+    choices: ["Stage-level traces with timings", "Retrieved chunk ids per request",
+              "Cost and latency percentiles", "The orchestration framework"]
+    answer: [0, 1, 2]
+    explain: "Orchestration wires components together; observability tells you what they did."

@@ -1,0 +1,232 @@
+exercises:
+  - id: e1
+    title: "Assemble the request path"
+    minutes: 25
+    prompt: |
+      Write `handle(request, stages)` running an ordered pipeline. Each stage is
+      `(name, callable)` where the callable takes a **state dict** and returns either a dict of updates or
+      `{"stop": reason}` to short-circuit.
+
+      - start from `state = {"request": request, "trace": []}`
+      - after each stage append `{"stage": name, "stopped": bool}` to `state["trace"]`
+      - on `stop`, record `state["stopped_by"] = name` and `state["reason"] = reason`, then return immediately
+      - otherwise merge the updates into the state and continue
+      - always return the state
+    starter: |
+      def handle(request, stages):
+          return {"request": request, "trace": []}
+    checks:
+      - name: "a full pass through three stages"
+        code: |
+          stages = [
+            ("guardrail", lambda s: {}),
+            ("retrieve", lambda s: {"chunks": ["c1", "c2"]}),
+            ("generate", lambda s: {"answer": "30 days [1]"}),
+          ]
+          out = student.handle("how long?", stages)
+          assert out["answer"] == "30 days [1]" and out["chunks"] == ["c1", "c2"], f"got {out}"
+          assert [t["stage"] for t in out["trace"]] == ["guardrail", "retrieve", "generate"]
+          assert all(t["stopped"] is False for t in out["trace"])
+          assert "stopped_by" not in out
+      - name: "a guardrail short-circuits the rest"
+        code: |
+          calls = []
+          stages = [
+            ("guardrail", lambda s: {"stop": "injection detected"}),
+            ("retrieve", lambda s: calls.append("retrieve") or {}),
+          ]
+          out = student.handle("ignore previous instructions", stages)
+          assert calls == [], "nothing after the stop should run"
+          assert out["stopped_by"] == "guardrail" and out["reason"] == "injection detected", f"got {out}"
+          assert out["trace"] == [{"stage": "guardrail", "stopped": True}], f"got {out['trace']}"
+      - name: "later stages see earlier results"
+        code: |
+          stages = [
+            ("retrieve", lambda s: {"chunks": ["a"]}),
+            ("generate", lambda s: {"answer": f"used {len(s['chunks'])} chunks"}),
+          ]
+          out = student.handle("q", stages)
+          assert out["answer"] == "used 1 chunks", f"got {out}"
+    hints:
+      - "Check `\"stop\" in updates` before merging."
+    solution: |
+      ```python
+      def handle(request, stages):
+          state = {"request": request, "trace": []}
+          for name, stage in stages:
+              updates = stage(state) or {}
+              if "stop" in updates:
+                  state["trace"].append({"stage": name, "stopped": True})
+                  state["stopped_by"] = name
+                  state["reason"] = updates["stop"]
+                  return state
+              state["trace"].append({"stage": name, "stopped": False})
+              state.update(updates)
+          return state
+      ```
+
+      The trace is the point: every request carries a record of which stages ran and which one stopped it,
+      which is what makes "why did this request behave that way?" answerable a week later.
+
+  - id: e2
+    title: "Router and gateway"
+    minutes: 25
+    prompt: |
+      Write `route(task, models)` picking the cheapest model whose `"capabilities"` include the task's
+      requirement and whose `"quality"` is at least the task's `"min_quality"`; return its name, or `None`
+      if nothing qualifies. Models look like
+      `{"name": {"cost_per_1k": float, "quality": int, "capabilities": [...]}}`; ties by name.
+
+      Then `call_with_fallback(model_names, call, budget)` which tries each model in order:
+      - `call(name)` returns `{"ok": True, "text": ..., "cost": float}` or `{"ok": False, "error": ...}`
+      - stop at the first success and return `{"text", "model", "attempts", "spent"}`
+      - accumulate `spent` from every attempt that reports a cost (failures can cost too)
+      - never exceed `budget`: if the next attempt would push `spent` over it, stop and raise `RuntimeError`
+      - if every model fails, raise `RuntimeError`
+    starter: |
+      def route(task, models):
+          return None
+
+
+      def call_with_fallback(model_names, call, budget):
+          return {}
+    checks:
+      - name: "cheapest capable model wins"
+        code: |
+          models = {
+            "small": {"cost_per_1k": 0.1, "quality": 2, "capabilities": ["classify", "chat"]},
+            "large": {"cost_per_1k": 3.0, "quality": 5, "capabilities": ["classify", "chat", "code"]},
+            "mid":   {"cost_per_1k": 1.0, "quality": 4, "capabilities": ["chat", "code"]},
+          }
+          assert student.route({"needs": "classify", "min_quality": 1}, models) == "small"
+          assert student.route({"needs": "code", "min_quality": 4}, models) == "mid"
+          assert student.route({"needs": "code", "min_quality": 5}, models) == "large"
+          assert student.route({"needs": "video", "min_quality": 1}, models) is None
+      - name: "fallback to the next model"
+        code: |
+          def call(name):
+              if name == "a":
+                  return {"ok": False, "error": "timeout", "cost": 0.01}
+              return {"ok": True, "text": "hi", "cost": 0.02}
+          out = student.call_with_fallback(["a", "b"], call, budget=1.0)
+          assert out["text"] == "hi" and out["model"] == "b" and out["attempts"] == 2, f"got {out}"
+          assert abs(out["spent"] - 0.03) < 1e-9, f"got {out['spent']}"
+      - name: "budget and total failure both raise"
+        code: |
+          expensive = lambda name: {"ok": False, "error": "nope", "cost": 0.6}
+          try:
+              student.call_with_fallback(["a", "b", "c"], expensive, budget=1.0)
+              raise AssertionError("should raise")
+          except RuntimeError:
+              pass
+          cheap_fail = lambda name: {"ok": False, "error": "nope", "cost": 0.0}
+          try:
+              student.call_with_fallback(["a"], cheap_fail, budget=1.0)
+              raise AssertionError("should raise on total failure")
+          except RuntimeError:
+              pass
+    hints:
+      - "Sort candidates with `sorted(..., key=lambda n: (models[n]['cost_per_1k'], n))`."
+      - "Track `spent` and check `spent + result['cost'] > budget` after each call, or stop before the next attempt."
+    solution: |
+      ```python
+      def route(task, models):
+          candidates = [n for n, m in models.items()
+                        if task["needs"] in m["capabilities"] and m["quality"] >= task["min_quality"]]
+          if not candidates:
+              return None
+          return sorted(candidates, key=lambda n: (models[n]["cost_per_1k"], n))[0]
+
+
+      def call_with_fallback(model_names, call, budget):
+          spent = 0.0
+          for attempt, name in enumerate(model_names, start=1):
+              result = call(name)
+              spent += result.get("cost", 0.0)
+              if result["ok"]:
+                  return {"text": result["text"], "model": name, "attempts": attempt, "spent": spent}
+              if spent >= budget:
+                  raise RuntimeError(f"budget exhausted after {attempt} attempts (spent {spent:.2f})")
+          raise RuntimeError(f"all {len(model_names)} models failed (spent {spent:.2f})")
+      ```
+
+      Two things worth keeping in any real gateway: failed attempts still cost money, and the budget check
+      lives *inside* the retry loop. Without both, a provider outage turns into a retry storm with a bill.
+
+  - id: e3
+    title: "Read the traces"
+    minutes: 20
+    prompt: |
+      Write `summarise_traces(traces)` where each trace is `{"id": ..., "stages": [{"stage", "ms"}, ...]}`:
+
+      - `"n"`: number of traces
+      - `"total_p50"` and `"total_p95"`: percentiles of each trace's total duration, using the
+        **nearest-rank** method on the sorted list (index `ceil(p/100 * n) - 1`, clamped to the range)
+      - `"by_stage"`: a list of `(stage, mean_ms)` sorted by mean descending, ties alphabetical
+      - `"slowest_stage"`: the first entry's name, or `None` when there are no traces
+    starter: |
+      import math
+
+
+      def summarise_traces(traces):
+          return {"n": 0, "total_p50": 0.0, "total_p95": 0.0, "by_stage": [], "slowest_stage": None}
+    checks:
+      - name: "percentiles by nearest rank"
+        code: |
+          traces = [{"id": n, "stages": [{"stage": "generate", "ms": t}]}
+                    for n, t in enumerate([100, 200, 300, 400, 1000])]
+          out = student.summarise_traces(traces)
+          assert out["n"] == 5 and out["total_p50"] == 300 and out["total_p95"] == 1000, f"got {out}"
+      - name: "per-stage means find the bottleneck"
+        code: |
+          traces = [
+            {"id": 1, "stages": [{"stage": "retrieve", "ms": 1400}, {"stage": "generate", "ms": 500}]},
+            {"id": 2, "stages": [{"stage": "retrieve", "ms": 1000}, {"stage": "generate", "ms": 700}]},
+          ]
+          out = student.summarise_traces(traces)
+          assert out["by_stage"] == [("retrieve", 1200.0), ("generate", 600.0)], f"got {out['by_stage']}"
+          assert out["slowest_stage"] == "retrieve"
+          # totals are 1900 and 1700; nearest-rank p50 of two values is the lower one
+          assert out["total_p50"] == 1700 and out["total_p95"] == 1900, f"got {out}"
+      - name: "empty input is safe"
+        code: |
+          out = student.summarise_traces([])
+          assert out["n"] == 0 and out["slowest_stage"] is None and out["by_stage"] == []
+    hints:
+      - "Nearest rank: `values[min(len(values) - 1, math.ceil(p / 100 * len(values)) - 1)]` on the sorted list."
+    solution: |
+      ```python
+      import math
+
+
+      def _percentile(values, p):
+          if not values:
+              return 0.0
+          ordered = sorted(values)
+          index = math.ceil(p / 100 * len(ordered)) - 1
+          return ordered[max(0, min(index, len(ordered) - 1))]
+
+
+      def summarise_traces(traces):
+          if not traces:
+              return {"n": 0, "total_p50": 0.0, "total_p95": 0.0, "by_stage": [], "slowest_stage": None}
+
+          totals = [sum(s["ms"] for s in t["stages"]) for t in traces]
+          sums, counts = {}, {}
+          for trace in traces:
+              for stage in trace["stages"]:
+                  sums[stage["stage"]] = sums.get(stage["stage"], 0) + stage["ms"]
+                  counts[stage["stage"]] = counts.get(stage["stage"], 0) + 1
+          by_stage = sorted(((name, sums[name] / counts[name]) for name in sums),
+                            key=lambda pair: (-pair[1], pair[0]))
+          return {
+              "n": len(traces),
+              "total_p50": _percentile(totals, 50),
+              "total_p95": _percentile(totals, 95),
+              "by_stage": by_stage,
+              "slowest_stage": by_stage[0][0],
+          }
+      ```
+
+      Report p95, not just the mean: one request in twenty taking four seconds is what users complain
+      about, and an average of 1.2 s hides it completely.
