@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The capstone scope test"
+    back: "Can you demo it in ninety seconds, and did it take under fifteen hours? If not, cut."
+  - id: c2
+    front: "The six design-doc sections"
+    back: "Problem/user, evaluation, architecture, data and sources, risks, milestones."
+  - id: c3
+    front: "Why the eval set comes before the code"
+    back: "If you can't write 20-50 examples with what a good output looks like, the problem isn't defined yet."
+  - id: c4
+    front: "How to order milestones"
+    back: "Riskiest assumption first, in half-day units, each with something demoable."
+  - id: c5
+    front: "Define done"
+    back: "Numbers you can lose against: eval score ≥ X, p95 < Y, one-command run from a clean checkout, README with a real example."
+  - id: c6
+    front: "The last half-day"
+    back: "The write-up: what it does, a transcript, the eval numbers, what didn't work, what you'd do next."

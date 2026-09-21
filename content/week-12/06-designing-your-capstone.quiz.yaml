@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which section of the design doc should be written before any code?"
+    choices: ["The architecture diagram", "The evaluation set and how you'll score it",
+              "The UI mockup", "The deployment plan"]
+    answer: 1
+    explain: "If you can't write the eval, the problem isn't defined yet — week 11's rule applied to your own project."
+
+  - id: q2
+    type: mcq
+    prompt: "Milestones should be ordered so that..."
+    choices: ["the easiest work comes first for momentum",
+              "the riskiest assumption is tested first",
+              "the UI is built first so it looks finished",
+              "the write-up comes first"]
+    answer: 1
+    explain: "Early failure is cheap; discovering in the last hours that retrieval never worked is not."
+
+  - id: q3
+    type: multi
+    prompt: "Which are sensible scope cuts for a one-week capstone? (choose all that apply)"
+    choices: ["One user, one task", "A fixed corpus already on disk",
+              "One model call in the critical path to start", "A multi-agent system for generality"]
+    answer: [0, 1, 2]
+    explain: "Add agents only when the simple version measurably fails."
+
+  - id: q4
+    type: short
+    prompt: "How much of the final day should be reserved for the write-up rather than code?"
+    answer: ["half a day", "half-day", "a half day", "final half-day", "half"]
+    explain: "The write-up carries the eval numbers, what didn't work, and what you'd do next."
+
+  - id: q5
+    type: mcq
+    prompt: "Which capstone is more impressive to a reader?"
+    choices: ["One that claims to work and was never measured",
+              "One scoring 72% with error analysis and a named next fix",
+              "One with the most features", "One using the newest model"]
+    answer: 1
+    explain: "Honest measurement plus judgement about the remaining errors is the signal."
+
+  - id: q6
+    type: mcq
+    prompt: "Following Chip's build order, what comes first when designing the architecture?"
+    choices: ["Routing and caching", "Enhancing context (retrieval, tools)",
+              "A fine-tune", "Complex agent logic"]
+    answer: 1
+    explain: "Context → guardrails → routing/gateway → caches → complex logic, with observability throughout."

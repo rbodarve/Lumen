@@ -1,0 +1,223 @@
+exercises:
+  - id: e1
+    title: "Score your scope"
+    minutes: 20
+    prompt: |
+      Write `scope_score(proposal)` over a dict with the keys `users`, `tasks`, `corpus_ready`,
+      `model_calls`, `estimated_hours`, `demo_seconds`. Apply these rules **in this order**, appending the
+      quoted cut for each one that fires:
+
+      1. `users > 1` → `"narrow to one user"`
+      2. `tasks > 1` → `"narrow to one task"`
+      3. `corpus_ready` is false → `"use a corpus you already have on disk"`
+      4. `model_calls > 1` → `"start with one model call in the critical path"`
+      5. `estimated_hours > 15` → `"cut until it fits fifteen hours"`
+      6. `demo_seconds > 90` → `"shorten the demo to ninety seconds"`
+
+      Return `{"cuts": [...], "verdict": v}` where `v` is `"ready"` with no cuts, `"trim"` with one or two,
+      and `"rescope"` with three or more. The boundaries themselves (15 hours, 90 seconds) are fine.
+    starter: |
+      def scope_score(proposal):
+          return {"cuts": [], "verdict": "ready"}
+    checks:
+      - name: "a well-scoped proposal is ready"
+        code: |
+          p = {"users": 1, "tasks": 1, "corpus_ready": True,
+               "model_calls": 1, "estimated_hours": 12, "demo_seconds": 60}
+          assert student.scope_score(p) == {"cuts": [], "verdict": "ready"}, student.scope_score(p)
+      - name: "one violation means trim"
+        code: |
+          p = {"users": 1, "tasks": 1, "corpus_ready": True,
+               "model_calls": 3, "estimated_hours": 12, "demo_seconds": 60}
+          out = student.scope_score(p)
+          assert out["verdict"] == "trim", f"got {out}"
+          assert out["cuts"] == ["start with one model call in the critical path"], f"got {out['cuts']}"
+      - name: "an ambitious proposal is rescoped, cuts in rule order"
+        code: |
+          p = {"users": 3, "tasks": 4, "corpus_ready": False,
+               "model_calls": 5, "estimated_hours": 40, "demo_seconds": 300}
+          out = student.scope_score(p)
+          assert out["verdict"] == "rescope" and len(out["cuts"]) == 6, f"got {out}"
+          assert out["cuts"][0] == "narrow to one user" and out["cuts"][-1] == "shorten the demo to ninety seconds", f"got {out['cuts']}"
+      - name: "the boundaries are allowed"
+        code: |
+          p = {"users": 1, "tasks": 1, "corpus_ready": True,
+               "model_calls": 1, "estimated_hours": 15, "demo_seconds": 90}
+          assert student.scope_score(p)["verdict"] == "ready", "15 h and 90 s are inside the limits"
+    hints:
+      - "Build a list of (condition, message) pairs and walk it in order."
+    solution: |
+      ```python
+      def scope_score(proposal):
+          rules = [
+              (proposal["users"] > 1, "narrow to one user"),
+              (proposal["tasks"] > 1, "narrow to one task"),
+              (not proposal["corpus_ready"], "use a corpus you already have on disk"),
+              (proposal["model_calls"] > 1, "start with one model call in the critical path"),
+              (proposal["estimated_hours"] > 15, "cut until it fits fifteen hours"),
+              (proposal["demo_seconds"] > 90, "shorten the demo to ninety seconds"),
+          ]
+          cuts = [message for fired, message in rules if fired]
+          if not cuts:
+              verdict = "ready"
+          elif len(cuts) <= 2:
+              verdict = "trim"
+          else:
+              verdict = "rescope"
+          return {"cuts": cuts, "verdict": verdict}
+      ```
+
+      Run this on your real proposal before week 13. "Rescope" is not a failing grade — it's the cheapest
+      hour you'll spend, because every cut here is a day you don't lose later.
+
+  - id: e2
+    title: "Pack the milestones"
+    minutes: 25
+    prompt: |
+      Write `plan_milestones(tasks, hours_available, reserve_hours=4)` over tasks
+      `{"name", "hours", "risk"}` with risk `"high"`, `"medium"` or `"low"`:
+
+      - usable time is `hours_available - reserve_hours` (the reserve is the write-up)
+      - order by risk, highest first; tasks of equal risk keep their input order
+      - walk that order and place each task at the current cursor if it **fits** in the usable time;
+        otherwise defer it and carry on, so a later small task can still fit
+      - return `{"plan": [{"name", "start", "end"}], "deferred": [names], "slack": usable - planned}`
+    starter: |
+      def plan_milestones(tasks, hours_available, reserve_hours=4):
+          return {"plan": [], "deferred": [], "slack": 0}
+    checks:
+      - name: "risk order and back-to-back scheduling"
+        code: |
+          tasks = [{"name": "retrieval spike", "hours": 4, "risk": "high"},
+                   {"name": "ui", "hours": 4, "risk": "low"},
+                   {"name": "eval set", "hours": 4, "risk": "medium"}]
+          out = student.plan_milestones(tasks, 16, reserve_hours=4)
+          assert [m["name"] for m in out["plan"]] == ["retrieval spike", "eval set", "ui"], f"got {out['plan']}"
+          assert out["plan"][1] == {"name": "eval set", "start": 4, "end": 8}, f"got {out['plan'][1]}"
+          assert out["deferred"] == [] and out["slack"] == 0, f"got {out}"
+      - name: "what does not fit is deferred"
+        code: |
+          tasks = [{"name": "retrieval spike", "hours": 4, "risk": "high"},
+                   {"name": "ui", "hours": 4, "risk": "low"},
+                   {"name": "eval set", "hours": 4, "risk": "medium"}]
+          out = student.plan_milestones(tasks, 12, reserve_hours=4)
+          assert out["deferred"] == ["ui"], f"got {out['deferred']}"
+          assert [m["name"] for m in out["plan"]] == ["retrieval spike", "eval set"], f"got {out['plan']}"
+      - name: "a small task still fits after a big one is deferred"
+        code: |
+          tasks = [{"name": "big", "hours": 10, "risk": "high"},
+                   {"name": "small", "hours": 2, "risk": "low"}]
+          out = student.plan_milestones(tasks, 10, reserve_hours=4)
+          assert out["deferred"] == ["big"], f"got {out['deferred']}"
+          assert out["plan"] == [{"name": "small", "start": 0, "end": 2}], f"got {out['plan']}"
+          assert out["slack"] == 4, f"got {out['slack']}: usable 6 minus 2 planned"
+      - name: "equal risk keeps the input order"
+        code: |
+          tasks = [{"name": "b", "hours": 1, "risk": "high"}, {"name": "a", "hours": 1, "risk": "high"}]
+          out = student.plan_milestones(tasks, 8, reserve_hours=0)
+          assert [m["name"] for m in out["plan"]] == ["b", "a"], f"got {out['plan']}: sorting must be stable"
+    hints:
+      - "`sorted` is stable, so sorting by a risk rank alone preserves the input order within a rank."
+    solution: |
+      ```python
+      RANK = {"high": 0, "medium": 1, "low": 2}
+
+
+      def plan_milestones(tasks, hours_available, reserve_hours=4):
+          usable = hours_available - reserve_hours
+          ordered = sorted(tasks, key=lambda t: RANK[t["risk"]])  # stable: ties keep input order
+
+          plan, deferred, cursor = [], [], 0
+          for task in ordered:
+              end = cursor + task["hours"]
+              if end <= usable:
+                  plan.append({"name": task["name"], "start": cursor, "end": end})
+                  cursor = end
+              else:
+                  deferred.append(task["name"])
+          return {"plan": plan, "deferred": deferred, "slack": usable - cursor}
+      ```
+
+      Two details carry the lesson. `reserve_hours` defaults to the write-up half-day, so the plan can
+      never quietly eat it. And deferring rather than stopping means the schedule degrades into "the
+      risky work got done, the polish didn't" — which is the right way for a capstone to run out of time.
+
+  - id: e3
+    title: "Review the doc, then the result"
+    minutes: 20
+    prompt: |
+      Write `doc_gaps(doc)`: `doc` maps section name → text. The required sections are `problem`,
+      `evaluation`, `architecture`, `data`, `risks`, `milestones`. A section is a gap when it is missing,
+      or its text (stripped) is shorter than 20 characters — a stub counts as missing. Return the gaps
+      sorted alphabetically.
+
+      Then `acceptance_met(results, criteria)`, where each criterion is `{"min": x}`, `{"max": x}` or
+      `{"is": value}`. A criterion fails when its key is absent from `results` or the value misses the
+      bound (`min`/`max` are inclusive). Return `{"passed": bool, "failures": [keys sorted]}`.
+    starter: |
+      def doc_gaps(doc):
+          return []
+
+
+      def acceptance_met(results, criteria):
+          return {"passed": True, "failures": []}
+    checks:
+      - name: "a complete doc has no gaps"
+        code: |
+          doc = {s: "a real paragraph of at least twenty characters" for s in
+                 ["problem", "evaluation", "architecture", "data", "risks", "milestones"]}
+          assert student.doc_gaps(doc) == [], student.doc_gaps(doc)
+      - name: "stubs and missing sections are both gaps"
+        code: |
+          doc = {"problem": "answer questions about my own notes, offline",
+                 "evaluation": "30 queries with expected snippets, scored by recall@3",
+                 "architecture": "chunk, embed, retrieve top 3, one model call",
+                 "data": "tbd",
+                 "milestones": "   "}
+          out = student.doc_gaps(doc)
+          assert out == ["data", "milestones", "risks"], f"got {out}"
+      - name: "acceptance criteria met"
+        code: |
+          criteria = {"eval_score": {"min": 0.70}, "p95_ms": {"max": 3000}, "one_command": {"is": True}}
+          out = student.acceptance_met({"eval_score": 0.72, "p95_ms": 2500, "one_command": True}, criteria)
+          assert out == {"passed": True, "failures": []}, f"got {out}"
+          edge = student.acceptance_met({"eval_score": 0.70, "p95_ms": 3000, "one_command": True}, criteria)
+          assert edge["passed"] is True, f"got {edge}: the bounds are inclusive"
+      - name: "misses and absent keys both fail"
+        code: |
+          criteria = {"eval_score": {"min": 0.70}, "p95_ms": {"max": 3000}, "one_command": {"is": True}}
+          out = student.acceptance_met({"eval_score": 0.61, "p95_ms": 4000, "one_command": True}, criteria)
+          assert out["failures"] == ["eval_score", "p95_ms"] and out["passed"] is False, f"got {out}"
+          absent = student.acceptance_met({"eval_score": 0.9, "p95_ms": 100}, criteria)
+          assert absent["failures"] == ["one_command"], f"got {absent}"
+    hints:
+      - "For each criterion, collect the reasons it could fail and treat an absent key as one of them."
+    solution: |
+      ```python
+      REQUIRED = ("problem", "evaluation", "architecture", "data", "risks", "milestones")
+
+
+      def doc_gaps(doc):
+          return sorted(s for s in REQUIRED if len(doc.get(s, "").strip()) < 20)
+
+
+      def acceptance_met(results, criteria):
+          failures = []
+          for key in sorted(criteria):
+              rule = criteria[key]
+              if key not in results:
+                  failures.append(key)
+                  continue
+              value = results[key]
+              if "min" in rule and value < rule["min"]:
+                  failures.append(key)
+              elif "max" in rule and value > rule["max"]:
+                  failures.append(key)
+              elif "is" in rule and value != rule["is"]:
+                  failures.append(key)
+          return {"passed": not failures, "failures": failures}
+      ```
+
+      Run `doc_gaps` on your design doc now and `acceptance_met` on the last day of week 13. The second
+      one is the honest part: it reports what you shipped against what you promised yourself, and a
+      failure list is the outline of your "what I'd do next" section.
