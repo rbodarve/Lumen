@@ -1,0 +1,221 @@
+exercises:
+  - id: e1
+    title: "Cost model with caching"
+    minutes: 20
+    prompt: |
+      Write `request_cost(input_tokens, output_tokens, price_in, price_out, cached_input_tokens=0, cache_discount=0.9)`
+      where prices are dollars per **million** tokens and cached input tokens are billed at
+      `(1 - cache_discount)` of the input price.
+
+      Then `monthly(cost_per_request, requests)` and
+      `savings(before, after)` returning `(absolute, percent)` rounded to 2 and 1 decimals respectively.
+    starter: |
+      def request_cost(input_tokens, output_tokens, price_in, price_out, cached_input_tokens=0, cache_discount=0.9):
+          return 0.0
+
+
+      def monthly(cost_per_request, requests):
+          return 0.0
+
+
+      def savings(before, after):
+          return 0.0, 0.0
+    checks:
+      - name: "the lesson's worked example"
+        code: |
+          c = student.request_cost(1500, 400, 3.0, 15.0)
+          assert abs(c - 0.0105) < 1e-9, f"got {c}"
+          assert abs(student.monthly(c, 1_000_000) - 10500) < 1e-6
+      - name: "caching 90% of the input"
+        code: |
+          c = student.request_cost(1500, 400, 3.0, 15.0, cached_input_tokens=1350)
+          # 150×$3/M + 1350×$3/M×0.1 + 400×$15/M = 0.00045 + 0.000405 + 0.006
+          assert abs(c - 0.006855) < 1e-9, f"got {c}: 150 full-price + 1350 at 10% + 400 output"
+          assert abs(student.monthly(c, 1_000_000) - 6855) < 1e-6
+      - name: "savings"
+        code: |
+          a, p = student.savings(10500, 6855)
+          assert a == 3645.0 and p == 34.7, f"got {(a, p)}"
+      - name: "cached tokens can't exceed the input"
+        code: |
+          full = student.request_cost(100, 0, 3.0, 15.0)
+          capped = student.request_cost(100, 0, 3.0, 15.0, cached_input_tokens=1000)
+          assert capped < full and capped > 0, f"got {capped}"
+          assert abs(capped - 100 * 0.1 * 3.0 / 1e6) < 1e-12, "all 100 tokens cached, none double-counted"
+    hints:
+      - "Uncached input = max(0, input_tokens - cached_input_tokens), and cap cached at input_tokens."
+    solution: |
+      ```python
+      def request_cost(input_tokens, output_tokens, price_in, price_out,
+                       cached_input_tokens=0, cache_discount=0.9):
+          cached = min(cached_input_tokens, input_tokens)
+          uncached = input_tokens - cached
+          cost = uncached / 1e6 * price_in
+          cost += cached / 1e6 * price_in * (1 - cache_discount)
+          cost += output_tokens / 1e6 * price_out
+          return cost
+
+
+      def monthly(cost_per_request, requests):
+          return cost_per_request * requests
+
+
+      def savings(before, after):
+          absolute = round(before - after, 2)
+          percent = round((before - after) / before * 100, 1) if before else 0.0
+          return absolute, percent
+      ```
+
+      The 34.7% saving comes from a caching flag, not a rewrite. Run this calculation before building
+      anything: at a million requests a month, the difference between $10,500 and $6,855 is a salary —
+      and note that caching can't touch the $6,000 of output tokens, which is why "shorter answers" is
+      the first lever in the lesson.
+
+  - id: e2
+    title: "Latency budget and TTFT"
+    minutes: 25
+    prompt: |
+      Write `latency_report(stages, budgets, output_tokens, ms_per_token)`:
+
+      - `stages` is an ordered list of `(name, ms)` for everything before generation *plus* a `"ttft"` entry
+      - `total_ms` = sum of stage times + `output_tokens * ms_per_token`
+      - `"over_budget"`: sorted list of `(name, ms, budget)` for stages exceeding their budget
+        (stages with no budget never count)
+      - `"perceived_ms"`: the time until the user sees something — the sum of every stage up to and
+        including `"ttft"` (streaming), or `total_ms` when `"ttft"` isn't present (no streaming)
+      - `"generation_share"`: generation time / total, rounded to 2 decimals
+    starter: |
+      def latency_report(stages, budgets, output_tokens, ms_per_token):
+          return {}
+    checks:
+      - name: "totals, perceived time and share"
+        code: |
+          stages = [("guardrail", 40), ("retrieval", 320), ("ttft", 700)]
+          budgets = {"guardrail": 50, "retrieval": 300, "ttft": 800}
+          out = student.latency_report(stages, budgets, output_tokens=400, ms_per_token=8)
+          assert out["total_ms"] == 40 + 320 + 700 + 3200, f"got {out['total_ms']}"
+          assert out["perceived_ms"] == 1060, f"got {out['perceived_ms']}"
+          assert out["generation_share"] == 0.75, f"got {out['generation_share']}"
+      - name: "over-budget stages are listed"
+        code: |
+          stages = [("guardrail", 40), ("retrieval", 320), ("ttft", 900)]
+          budgets = {"guardrail": 50, "retrieval": 300, "ttft": 800}
+          out = student.latency_report(stages, budgets, 100, 8)
+          assert out["over_budget"] == [("retrieval", 320, 300), ("ttft", 900, 800)], f"got {out['over_budget']}"
+      - name: "without streaming the user waits for everything"
+        code: |
+          stages = [("guardrail", 40), ("retrieval", 320)]
+          out = student.latency_report(stages, {}, output_tokens=200, ms_per_token=10)
+          assert out["perceived_ms"] == out["total_ms"] == 40 + 320 + 2000, f"got {out}"
+          assert out["over_budget"] == []
+    hints:
+      - "Walk the stages once, accumulating, and note the index of 'ttft' as you pass it."
+    solution: |
+      ```python
+      def latency_report(stages, budgets, output_tokens, ms_per_token):
+          generation_ms = output_tokens * ms_per_token
+          stage_ms = sum(ms for _, ms in stages)
+          total = stage_ms + generation_ms
+
+          perceived, running, seen_ttft = total, 0, False
+          for name, ms in stages:
+              running += ms
+              if name == "ttft":
+                  perceived, seen_ttft = running, True
+                  break
+
+          over = sorted((name, ms, budgets[name]) for name, ms in stages
+                        if name in budgets and ms > budgets[name])
+          return {
+              "total_ms": total,
+              "perceived_ms": perceived if seen_ttft else total,
+              "over_budget": over,
+              "generation_share": round(generation_ms / total, 2) if total else 0.0,
+          }
+      ```
+
+      `generation_share` of 0.75 says the pipeline isn't the problem: shortening the answer would help far
+      more than shaving the guardrail. That's the number that stops people optimising the wrong stage.
+
+  - id: e3
+    title: "What does routing save?"
+    minutes: 20
+    prompt: |
+      Write `simulate_routing(requests, models, router)` where each request is
+      `{"id", "input_tokens", "output_tokens", "needs", "min_quality"}`, `models` is lesson 1's registry
+      plus `"price_out"` and `"price_in"` per million, and `router(request, models)` returns a model name
+      or `None`.
+
+      Return `{"total_cost", "by_model", "unrouted"}`: the summed cost (reuse `request_cost`, copied in,
+      with no caching), a dict of model name → number of requests, and the ids with no suitable model.
+      Then `compare_to_single(requests, models, model_name, router)` returning
+      `(routed_cost, single_model_cost, saved_percent)` rounded to 1 decimal for the percent.
+    starter: |
+      def simulate_routing(requests, models, router):
+          return {"total_cost": 0.0, "by_model": {}, "unrouted": []}
+
+
+      def compare_to_single(requests, models, model_name, router):
+          return 0.0, 0.0, 0.0
+    checks:
+      - name: "routes a mixed workload"
+        code: |
+          models = {
+            "small": {"price_in": 0.2, "price_out": 0.6, "quality": 2, "capabilities": ["classify", "chat"]},
+            "large": {"price_in": 3.0, "price_out": 15.0, "quality": 5, "capabilities": ["classify", "chat", "code"]},
+          }
+          router = lambda r, m: ("small" if r["min_quality"] <= 2 and r["needs"] in m["small"]["capabilities"]
+                                 else ("large" if r["needs"] in m["large"]["capabilities"] else None))
+          reqs = [{"id": 1, "input_tokens": 1000, "output_tokens": 50, "needs": "classify", "min_quality": 1},
+                  {"id": 2, "input_tokens": 2000, "output_tokens": 500, "needs": "code", "min_quality": 5},
+                  {"id": 3, "input_tokens": 100, "output_tokens": 10, "needs": "video", "min_quality": 1}]
+          out = student.simulate_routing(reqs, models, router)
+          assert out["by_model"] == {"small": 1, "large": 1}, f"got {out['by_model']}"
+          assert out["unrouted"] == [3], f"got {out['unrouted']}"
+          expected = (1000*0.2 + 50*0.6)/1e6 + (2000*3.0 + 500*15.0)/1e6
+          assert abs(out["total_cost"] - expected) < 1e-12, f"got {out['total_cost']} vs {expected}"
+      - name: "routing beats one big model"
+        code: |
+          models = {
+            "small": {"price_in": 0.2, "price_out": 0.6, "quality": 2, "capabilities": ["chat"]},
+            "large": {"price_in": 3.0, "price_out": 15.0, "quality": 5, "capabilities": ["chat"]},
+          }
+          router = lambda r, m: "small" if r["min_quality"] <= 2 else "large"
+          reqs = [{"id": i, "input_tokens": 1000, "output_tokens": 100, "needs": "chat",
+                   "min_quality": 1 if i < 9 else 5} for i in range(10)]
+          routed, single, saved = student.compare_to_single(reqs, models, "large", router)
+          assert single > routed and 70 < saved < 90, f"got routed {routed}, single {single}, saved {saved}%"
+    hints:
+      - "For the single-model comparison, cost every request with that model's prices."
+    solution: |
+      ```python
+      def request_cost(input_tokens, output_tokens, price_in, price_out):
+          return input_tokens / 1e6 * price_in + output_tokens / 1e6 * price_out
+
+
+      def simulate_routing(requests, models, router):
+          total, by_model, unrouted = 0.0, {}, []
+          for request in requests:
+              name = router(request, models)
+              if name is None:
+                  unrouted.append(request["id"])
+                  continue
+              model = models[name]
+              total += request_cost(request["input_tokens"], request["output_tokens"],
+                                    model["price_in"], model["price_out"])
+              by_model[name] = by_model.get(name, 0) + 1
+          return {"total_cost": total, "by_model": by_model, "unrouted": unrouted}
+
+
+      def compare_to_single(requests, models, model_name, router):
+          routed = simulate_routing(requests, models, router)["total_cost"]
+          model = models[model_name]
+          single = sum(request_cost(r["input_tokens"], r["output_tokens"],
+                                    model["price_in"], model["price_out"]) for r in requests)
+          saved = round((single - routed) / single * 100, 1) if single else 0.0
+          return routed, single, saved
+      ```
+
+      When 90% of traffic is easy, routing saves most of the bill — and the cost of getting it wrong is a
+      worse answer on a request that needed the strong model, which is exactly what your eval set (week 11)
+      is for. Never route by cost alone; route by cost subject to a measured quality floor.

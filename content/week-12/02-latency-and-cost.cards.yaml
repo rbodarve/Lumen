@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Prefill vs decode"
+    back: "Prefill processes the prompt in parallel (cheap in time); decode emits output tokens one at a time, so latency scales with output length."
+  - id: c2
+    front: "TTFT vs total time"
+    back: "Time to first token (prefill + queueing + your pipeline) and total (TTFT + output tokens × time per token). Track both."
+  - id: c3
+    front: "What does streaming change?"
+    back: "Perceived latency only — and a whole-response output guardrail cancels the benefit."
+  - id: c4
+    front: "Cost per request formula"
+    back: "input_tokens × input_price + output_tokens × output_price. Output is usually the majority of the bill."
+  - id: c5
+    front: "Latency and cost levers, in order"
+    back: "Fewer output tokens → route to a smaller model → cache → shorten input → parallelise → stream."
+  - id: c6
+    front: "Why p95, and what causes the tail?"
+    back: "Users feel the tail. Causes: retries, unusually long outputs, cold caches, queueing under load."

@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which lengthens response time the most?"
+    choices: ["A long prompt", "A long output", "A large vocabulary", "Streaming"]
+    answer: 1
+    explain: "Prefill processes the prompt in parallel; decode emits output tokens one at a time."
+
+  - id: q2
+    type: mcq
+    prompt: "What does streaming actually improve?"
+    choices: ["Total generation time", "Time to first token as experienced by the user",
+              "Token cost", "Model quality"]
+    answer: 1
+    explain: "Nothing gets faster; the wait becomes visible progress. Whole-response output guardrails undo it."
+
+  - id: q3
+    type: short
+    prompt: "1,500 input tokens at $3/M and 400 output tokens at $15/M. What is the cost per request, in dollars? (4 decimals)"
+    answer: ["0.0105", "$0.0105", ".0105"]
+    explain: "0.0045 + 0.0060 = 0.0105, so a million requests a month is $10,500."
+
+  - id: q4
+    type: mcq
+    prompt: "Which lever reduces latency AND cost together?"
+    choices: ["A bigger context window", "Producing fewer output tokens", "More retrieved chunks", "More retries"]
+    answer: 1
+    explain: "Shorter answers, structured output and max_tokens hit both at once."
+
+  - id: q5
+    type: mcq
+    prompt: "Why report p95 latency rather than the mean?"
+    choices: ["It's easier to compute", "The tail is what users complain about; an average hides one slow request in twenty",
+              "Means are biased low", "p95 is cheaper to log"]
+    answer: 1
+    explain: "Tail causes: retries, long outputs, cold caches, queueing."
+
+  - id: q6
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices: ["Output tokens usually cost more per token than input", "Prompt caching can cut a large share of input cost",
+              "Published serving-tool benchmarks age quickly", "Longer prompts are the main driver of latency"]
+    answer: [0, 1, 2]
+    explain: "Prompt length is mostly a cost lever; output length drives latency."
