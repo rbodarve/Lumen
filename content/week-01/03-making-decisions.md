@@ -20,6 +20,10 @@ So far every line of a program runs, top to bottom. Real programs need to **choo
 shipping only under a certain total, warn if a value is out of range, label a score. That needs
 questions whose answer is yes or no.
 
+Deciding what runs next — this lesson's `if`/`elif`/`else`, and the loops in the next one — is called
+**control flow**: the order in which statements execute, rather than the data they work on. You'll meet
+the term constantly, and it means nothing more complicated than that.
+
 ## Booleans and comparisons
 
 The type `bool` has exactly two values: `True` and `False` (capitalised). Comparisons produce them:
