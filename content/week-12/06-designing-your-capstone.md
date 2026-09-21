@@ -14,7 +14,9 @@ sources:
   - {id: chip-genai-platform, scope: "The build order from Step 1: context -> guardrails -> routing -> caching -> complex logic", page: 2}
   - {id: hamel-field-guide, scope: "The most common mistake: skipping error analysis; the error analysis process", page: 2}
   - {id: chip-open-challenges, scope: "Open problems worth a project: hallucination, context construction, agents", page: 1}
-  - {id: eyan-how-to-keep-learning, scope: "Keeping up after a course: projects, writing, reading deliberately", page: 1}
+  - {id: eyan-ml-design-docs, scope: "The Why and What of design docs; framing via Why, What, How", page: 1}
+  - {id: eyan-ml-design-docs, scope: "Methodology and implementation sections; alternatives considered and rejected, and the two-stage review, on p.4", page: 2}
+  - {id: eyan-how-to-keep-learning, scope: "Sustainable pace, personal projects, writing up what you learned, reading papers consistently", page: 1}
 verified: false
 ---
 # Designing your capstone
@@ -62,6 +64,16 @@ Six sections. Keep each to a short paragraph or a list.
    early. "Retrieval might not find the right chunk" → test it on ten queries before building the rest.
 6. **Milestones.** Half-day units with a demoable artefact each. Ordered so the riskiest thing is first.
 
+Eugene Yan's design-doc guide (this week's reading) frames the same thing as **Why, What, How** — why the
+problem is worth solving, what the system does, how it works in *methodology* (data and approach) and
+*implementation* (how you build and operate it). Two of his habits are worth stealing:
+
+- **Alternatives considered and rejected.** One line each for the approaches you didn't take, with the
+  reason. "Fine-tune instead of retrieval — rejected, facts change weekly." This is often the most
+  informative part of the doc, and it stops a reviewer re-proposing what you already thought through.
+- **Review in two stages.** Get the *methodology* agreed before you write the implementation section; it
+  is much cheaper to change approach at that point than after you've built it.
+
 ## Define done
 
 Write the acceptance line into the doc before you start:
@@ -93,9 +105,9 @@ built in weeks 3–8 — arrays, gradients, attention, tokenization — are the 
 ## Summary
 
 - Scope to one user and one task, a fixed corpus, one model call, and a demo you can give in ninety seconds.
-- The design doc: problem/user, evaluation, architecture, data, risks, milestones — evals written before code.
+- The design doc: problem/user, evaluation, architecture, data, risks, milestones — evals written before code; Eugene Yan's Why/What/How framing, plus "alternatives considered and rejected" and a two-stage review (methodology agreed before implementation).
 - Order milestones so the riskiest assumption is tested first, in half-day units with a demoable artefact.
 - Define done as numbers you can lose against; an honest score plus error analysis beats an unmeasured claim.
 - Reserve the last half-day for the write-up, including what didn't work and what you'd do next.
 
-**Read next:** Chip's open challenges for project ideas and honest limits; Eugene Yan on how to keep learning; the interview questions in week 13 as a self-test.
+**Read next:** Eugene Yan's "How to Write Design Docs for Machine Learning Systems" before you write yours; Chip's open challenges for project ideas and honest limits; Eugene Yan on how to keep learning; the interview questions in week 13 as a self-test.
