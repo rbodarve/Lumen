@@ -74,7 +74,7 @@ def run_checks(path: Path, checks: list[dict], timeout: int = TIMEOUT_S) -> dict
                               timeout=timeout, cwd=str(path.parent), env=env)
     except subprocess.TimeoutExpired:
         return {"passed": 0, "total": total, "results": [], "output": "",
-                "error": f"Your code took longer than {timeout} s. Is there an endless loop, or an input() waiting for typing?"}
+                "error": f"Your code took longer than {timeout} s. Check for an endless loop or a very slow computation."}
     try:
         data = json.loads(proc.stdout.strip().splitlines()[-1])
     except (IndexError, json.JSONDecodeError):

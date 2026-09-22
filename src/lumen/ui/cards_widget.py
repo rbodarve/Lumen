@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 from lumen.db import Database
 from lumen.render import markdown_to_html, page
 from lumen.study import GRADES, Card, sm2
-from lumen.ui.common import show_html, web_view
+from lumen.ui.common import fit_view_height, show_html, web_view
 
 
 def _days(n: int) -> str:
@@ -43,9 +43,21 @@ class CardsWidget(QWidget):
             b.clicked.connect(lambda _=False, n=name: self._grade(n))
             self.grade_buttons[name] = b
             row.addWidget(b)
+        # Centered as one block (view + buttons), same reasoning as QuizWidget: a card is a few lines of
+        # text, so letting the view fill the window strands the grading buttons far below it.
         lay = QVBoxLayout(self)
-        lay.addWidget(self.view, 1)
+        lay.addStretch(1)
+        lay.addWidget(self.view)
         lay.addLayout(row)
+        lay.addStretch(1)
+        self._fit_view()
+
+    def _fit_view(self) -> None:
+        fit_view_height(self.view, self.height(), minimum=220, maximum=420, fraction=0.4)
+
+    def resizeEvent(self, event):  # noqa: N802
+        super().resizeEvent(event)
+        self._fit_view()
 
     def start(self, cards: list[Card]) -> None:
         self.queue, self.done, self.relearn = list(cards), 0, set()

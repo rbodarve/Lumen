@@ -29,6 +29,21 @@ from lumen.ui.quiz_widget import QuizWidget
 ROLE_KIND, ROLE_ID = Qt.ItemDataRole.UserRole, Qt.ItemDataRole.UserRole + 1
 
 
+def _shorten_label(text: str, limit: int) -> str:
+    """Shorten a long tree label to a word boundary with an ellipsis, rather than letting Qt cut it
+    mid-word wherever the column's pixel width happens to run out (the full title is still the tooltip)."""
+    if len(text) <= limit:
+        return text
+    cut = text.rfind(" ", 0, limit)
+    return (text[:cut] if cut > 0 else text[:limit]).rstrip(",") + "…"
+
+
+def _sync_toggle_label(action: QAction, off: str, on: str) -> None:
+    """Make a checkable action's own text say which state it's in (checked-button styling alone is easy
+    to miss on a plain text toolbar button)."""
+    action.setText(on if action.isChecked() else off)
+
+
 def open_folder(folder) -> None:
     """Show a folder in Windows Explorer (from WSL), else the Linux default file manager."""
     try:
@@ -51,13 +66,13 @@ class MainWindow(QMainWindow):
 
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
-        self.tree.setMinimumWidth(300)
+        self.tree.setMinimumWidth(340)
         self.tree.setColumnCount(2)  # title | progress bar (weeks only)
         head = self.tree.header()
         head.setStretchLastSection(False)
         head.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         head.setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
-        head.resizeSection(1, 64)
+        head.resizeSection(1, 46)  # just enough for "N/M"; the rest goes to the title column
         self.tree.itemSelectionChanged.connect(self._on_select)
 
         self.view = web_view()
@@ -81,7 +96,7 @@ class MainWindow(QMainWindow):
         split.addWidget(self.tree)
         split.addWidget(self.stack)
         split.setStretchFactor(1, 1)
-        split.setSizes([330, 990])
+        split.setSizes([420, 900])
         self.setCentralWidget(split)
 
         # notes panel (one note per lesson, saved automatically)
@@ -101,7 +116,7 @@ class MainWindow(QMainWindow):
         self.act_library = QAction("Library", self, triggered=self.show_library)
         self.act_complete = QAction("Mark complete", self, checkable=True, shortcut=QKeySequence("Ctrl+D"))
         self.act_complete.toggled.connect(self._toggle_complete)
-        self.act_verified = QAction("Verified ✓", self, checkable=True)
+        self.act_verified = QAction("Verify against sources", self, checkable=True)
         self.act_verified.setToolTip("Tick once you've checked this lesson against its sources")
         self.act_verified.toggled.connect(self._toggle_verified)
         self.act_bookmark = QAction("☆ Bookmark", self, checkable=True, shortcut=QKeySequence("Ctrl+B"))
@@ -313,12 +328,14 @@ class MainWindow(QMainWindow):
         done = self.db.completed_ids()
         for w in self.course.weeks:
             n_done = sum(1 for l in w.lessons if l.id in done)
-            wi = QTreeWidgetItem([f"Week {w.number}: {w.title}"])
-            wi.setToolTip(0, f"Week {w.number}: {w.title}" + (f" ({n_done} of {len(w.lessons)} lessons done)" if w.lessons else ""))
+            title = f"Week {w.number}: {w.title}"
+            wi = QTreeWidgetItem([_shorten_label(title, 46)])
+            wi.setToolTip(0, title + (f" ({n_done} of {len(w.lessons)} lessons done)" if w.lessons else ""))
             wi.setData(0, ROLE_KIND, "week")
             wi.setData(0, ROLE_ID, w.number)
             for l in w.lessons:
-                li = QTreeWidgetItem([("✓ " if l.id in done else "    ") + l.title])
+                prefix = "✓ " if l.id in done else "    "
+                li = QTreeWidgetItem([_shorten_label(prefix + l.title, 40)])
                 li.setToolTip(0, l.title)
                 li.setData(0, ROLE_KIND, "lesson")
                 li.setData(0, ROLE_ID, l.id)
@@ -369,7 +386,9 @@ class MainWindow(QMainWindow):
             a.blockSignals(True)
             a.setChecked(lesson_id in ids if lesson_id else False)
             a.blockSignals(False)
-        self.act_bookmark.setText("★ Bookmarked" if self.act_bookmark.isChecked() else "☆ Bookmark")
+        _sync_toggle_label(self.act_complete, "Mark complete", "✓ Completed")
+        _sync_toggle_label(self.act_verified, "Verify against sources", "✓ Verified")
+        _sync_toggle_label(self.act_bookmark, "☆ Bookmark", "★ Bookmarked")
         self.notes.blockSignals(True)
         self.notes.setPlainText(self.db.get_note(lesson_id) if lesson_id else "")
         self.notes.setReadOnly(lesson_id is None)
@@ -384,20 +403,22 @@ class MainWindow(QMainWindow):
             self.db.set_note(self._note_lesson, self.notes.toPlainText())
 
     def _toggle_complete(self, checked: bool) -> None:
+        _sync_toggle_label(self.act_complete, "Mark complete", "✓ Completed")
         if self.current_lesson:
             self.db.set_completed(self.current_lesson, checked)
             self._activate_cards()
             self._refresh()
 
     def _toggle_verified(self, checked: bool) -> None:
+        _sync_toggle_label(self.act_verified, "Verify against sources", "✓ Verified")
         if self.current_lesson:
             self.db.set_verified(self.current_lesson, checked)
             self._refresh()
 
-    def _toggle_bookmark(self, _checked: bool) -> None:
+    def _toggle_bookmark(self, checked: bool) -> None:
+        _sync_toggle_label(self.act_bookmark, "☆ Bookmark", "★ Bookmarked")
         if self.current_lesson:
-            on = self.db.toggle_bookmark(self.current_lesson)
-            self.act_bookmark.setText("★ Bookmarked" if on else "☆ Bookmark")
+            self.db.toggle_bookmark(self.current_lesson)
 
     def _report(self) -> None:
         if not self.current_lesson:

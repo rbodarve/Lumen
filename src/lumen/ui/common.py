@@ -26,3 +26,10 @@ def web_view(parent=None) -> QWebEngineView:
 def show_html(view: QWebEngineView, html: str) -> None:
     # base URL = assets folder, so katex/ and lumen.css resolve locally
     view.setHtml(html, QUrl.fromLocalFile(str(paths.ASSETS) + "/"))
+
+
+def fit_view_height(view: QWebEngineView, container_height: int, minimum: int = 200, maximum: int = 340,
+                     fraction: float = 0.32) -> None:
+    """Bound a web view to a share of its container's height (a question or card is a line or two of text;
+    letting the view expand would strand the controls below it far from what they act on)."""
+    view.setFixedHeight(max(minimum, min(int(container_height * fraction), maximum)))

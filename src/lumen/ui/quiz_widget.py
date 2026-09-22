@@ -12,7 +12,7 @@ from lumen.db import Database
 from lumen.render import markdown_to_html, page
 from lumen.views import _q
 from lumen.study import Question, grade
-from lumen.ui.common import show_html, web_view
+from lumen.ui.common import fit_view_height, show_html, web_view
 
 
 def _answer_text(q: Question) -> str:
@@ -48,20 +48,24 @@ class QuizWidget(QWidget):
         buttons.addWidget(self.progress, 1)
         for b in (self.btn_back, self.btn_check, self.btn_next):
             buttons.addWidget(b)
+        # The question+choices+buttons form one block, centered in the window rather than pinned to the
+        # top with the buttons stranded at the bottom edge (a stretch on both sides keeps it compact and
+        # keeps the buttons close to the choices they act on, however tall or short the window is).
         lay = QVBoxLayout(self)
+        lay.addStretch(1)
         lay.addWidget(self.view)
         lay.addLayout(self.inputs)
-        lay.addStretch(1)  # spare space goes BELOW the choices, not between them and the question
         lay.addLayout(buttons)
+        lay.addStretch(1)
 
-        # The question is a line or two; letting the view expand would strand the choices at the bottom
-        # of the window, half a screen from the question they belong to. Give it a bounded share of the
-        # height instead. (Measuring the rendered content doesn't work here: the page's CSS makes its
-        # height follow the viewport, so each adjustment reports a bigger size than the last.)
+        # The question is a line or two; letting the view expand would strand the choices far from the
+        # question they belong to. Give it a bounded share of the height instead. (Measuring the rendered
+        # content doesn't work here: the page's CSS makes its height follow the viewport, so each
+        # adjustment reports a bigger size than the last.)
         self._fit_view()
 
     def _fit_view(self) -> None:
-        self.view.setFixedHeight(max(200, min(int(self.height() * 0.32), 340)))
+        fit_view_height(self.view, self.height())
 
     def resizeEvent(self, event):  # noqa: N802
         super().resizeEvent(event)

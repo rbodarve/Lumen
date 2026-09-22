@@ -4,7 +4,7 @@ Usage (always in the conda env "datasci"):
 """
 import sys
 from pathlib import Path
-from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api import IpBlocked, RequestBlocked, YouTubeTranscriptApi
 
 OUT = Path(__file__).resolve().parent / "transcripts"
 OUT.mkdir(exist_ok=True)
@@ -23,6 +23,11 @@ for arg in sys.argv[1:]:
     name, vid = arg.split("=", 1)
     try:
         rows = fetch(vid)
+    except (IpBlocked, RequestBlocked) as e:
+        # Stop the whole batch, not just this video: retrying the rest immediately would hit the same
+        # block harder. Never work around this - wait and retry later, slowly.
+        print(f"{name}: BLOCKED ({type(e).__name__}) - stopping here, not trying the rest of this batch")
+        break
     except Exception as e:
         print(f"{name}: FAILED ({type(e).__name__})")
         continue

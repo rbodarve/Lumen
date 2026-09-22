@@ -11,35 +11,37 @@ from pathlib import Path
 
 MIGRATIONS = [
     # 1: A1 foundations (+ tables used in A2/A3, created now so the schema stays stable)
+    # IF NOT EXISTS everywhere: executescript() commits DDL as it goes, separately from the PRAGMA
+    # user_version bump below, so a migration interrupted in between must be safe to retry.
     """
-    CREATE TABLE lesson_progress (
+    CREATE TABLE IF NOT EXISTS lesson_progress (
         lesson_id TEXT PRIMARY KEY,
         status TEXT NOT NULL CHECK (status IN ('started', 'completed')),
         started_at TEXT, completed_at TEXT, seconds_spent INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE lesson_verified (lesson_id TEXT PRIMARY KEY, verified_at TEXT NOT NULL);
-    CREATE TABLE notes (id INTEGER PRIMARY KEY, lesson_id TEXT NOT NULL, body TEXT NOT NULL,
+    CREATE TABLE IF NOT EXISTS lesson_verified (lesson_id TEXT PRIMARY KEY, verified_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, lesson_id TEXT NOT NULL, body TEXT NOT NULL,
         created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
-    CREATE TABLE bookmarks (lesson_id TEXT PRIMARY KEY, created_at TEXT NOT NULL);
-    CREATE TABLE error_reports (id INTEGER PRIMARY KEY, lesson_id TEXT NOT NULL, body TEXT NOT NULL,
+    CREATE TABLE IF NOT EXISTS bookmarks (lesson_id TEXT PRIMARY KEY, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS error_reports (id INTEGER PRIMARY KEY, lesson_id TEXT NOT NULL, body TEXT NOT NULL,
         created_at TEXT NOT NULL, resolved_at TEXT);
-    CREATE TABLE quiz_attempts (id INTEGER PRIMARY KEY, lesson_id TEXT NOT NULL, question_id TEXT NOT NULL,
+    CREATE TABLE IF NOT EXISTS quiz_attempts (id INTEGER PRIMARY KEY, lesson_id TEXT NOT NULL, question_id TEXT NOT NULL,
         correct INTEGER NOT NULL, answered_at TEXT NOT NULL);
-    CREATE TABLE cards (card_id TEXT PRIMARY KEY, lesson_id TEXT NOT NULL, ease REAL NOT NULL DEFAULT 2.5,
+    CREATE TABLE IF NOT EXISTS cards (card_id TEXT PRIMARY KEY, lesson_id TEXT NOT NULL, ease REAL NOT NULL DEFAULT 2.5,
         interval_days INTEGER NOT NULL DEFAULT 0, repetitions INTEGER NOT NULL DEFAULT 0, due_on TEXT);
-    CREATE TABLE card_reviews (id INTEGER PRIMARY KEY, card_id TEXT NOT NULL, grade INTEGER NOT NULL,
+    CREATE TABLE IF NOT EXISTS card_reviews (id INTEGER PRIMARY KEY, card_id TEXT NOT NULL, grade INTEGER NOT NULL,
         reviewed_at TEXT NOT NULL);
-    CREATE TABLE study_log (day TEXT PRIMARY KEY, seconds INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT);
+    CREATE TABLE IF NOT EXISTS study_log (day TEXT PRIMARY KEY, seconds INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
     """,
     # 2: A3 one note per lesson
     """
-    CREATE UNIQUE INDEX notes_one_per_lesson ON notes(lesson_id);
+    CREATE UNIQUE INDEX IF NOT EXISTS notes_one_per_lesson ON notes(lesson_id);
     """,
     # 3: exercise tracking + auto-check runs
     """
-    CREATE TABLE exercise_progress (exercise_key TEXT PRIMARY KEY, lesson_id TEXT NOT NULL,
+    CREATE TABLE IF NOT EXISTS exercise_progress (exercise_key TEXT PRIMARY KEY, lesson_id TEXT NOT NULL,
         status TEXT NOT NULL CHECK (status IN ('done', 'needed_solution')), updated_at TEXT NOT NULL);
-    CREATE TABLE exercise_runs (id INTEGER PRIMARY KEY, exercise_key TEXT NOT NULL, lesson_id TEXT NOT NULL,
+    CREATE TABLE IF NOT EXISTS exercise_runs (id INTEGER PRIMARY KEY, exercise_key TEXT NOT NULL, lesson_id TEXT NOT NULL,
         passed INTEGER NOT NULL, total INTEGER NOT NULL, details TEXT NOT NULL, ran_at TEXT NOT NULL);
     """,
 ]

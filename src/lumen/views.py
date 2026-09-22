@@ -117,7 +117,7 @@ def exercises_html(lesson: Lesson, state: dict | None = None) -> str:
             if path:
                 out.append(f"<p class='meta'>Your file: <code>{e(path)}</code> · "
                            f"<a href='lumen:exfolder?{base}'>open its folder</a></p>"
-                           f"<p><a class='btn' href='lumen:excheck?{base}'>▶ Run checks</a></p>")
+                           f"<p><a class='btn primary' href='lumen:excheck?{base}'>▶ Run checks</a></p>")
             else:
                 out.append(f"<p><a class='btn' href='lumen:exfile?{base}'>Create my file</a> "
                            "<span class='note'>starter code goes into your work folder; edit it in any editor</span></p>")
@@ -127,8 +127,8 @@ def exercises_html(lesson: Lesson, state: dict | None = None) -> str:
             out.append(f"<details class='hint'><summary>Hint {i}</summary>{markdown_to_html(h)}</details>")
         if x.solution:
             out.append(f"<details class='solution'><summary>Show solution</summary>{markdown_to_html(x.solution)}</details>")
-        actions = [f"<a class='btn' href='lumen:exercise?{base}&status=done'>✓ Done</a>",
-                   f"<a class='btn' href='lumen:exercise?{base}&status=needed_solution'>Needed the solution</a>"]
+        actions = [f"<a class='btn ok' href='lumen:exercise?{base}&status=done'>✓ Done</a>",
+                   f"<a class='btn warn' href='lumen:exercise?{base}&status=needed_solution'>Needed the solution</a>"]
         if status:
             actions.append(f"<a class='tag' href='lumen:exercise?{base}&status=clear'>undo</a>")
         out.append(f"<p class='ex-actions'>{' '.join(actions)}</p></div>")
