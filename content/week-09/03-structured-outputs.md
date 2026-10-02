@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: instructor-learning-path, scope: "Getting started, response models, validation and retries"}
   - {id: instructor-concepts, scope: "Concepts: models, validation, retrying (optional)"}
-verified: false
+verified: true
 ---
 # Structured outputs with Pydantic
 

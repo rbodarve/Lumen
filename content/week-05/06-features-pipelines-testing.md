@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: python-data-science-handbook, scope: "Notebook 5.04: Feature Engineering (categorical features, text features, derived features, imputation, feature pipelines)"}
   - {id: eyan-testing-ml, scope: "Whole post: pre-train tests, post-train tests (invariance, directional expectations), evaluation tests"}
-verified: false
+verified: true
 ---
 # Features, pipelines and testing ML code
 

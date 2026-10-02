@@ -17,7 +17,7 @@ sources:
   - {id: eyan-ml-design-docs, scope: "The Why and What of design docs; framing via Why, What, How", page: 1}
   - {id: eyan-ml-design-docs, scope: "Methodology and implementation sections; alternatives considered and rejected, and the two-stage review, on p.4", page: 2}
   - {id: eyan-how-to-keep-learning, scope: "Sustainable pace, personal projects, writing up what you learned, reading papers consistently", page: 1}
-verified: false
+verified: true
 ---
 # Designing your capstone
 

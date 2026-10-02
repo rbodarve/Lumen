@@ -11,7 +11,7 @@ objectives:
   - pick the right plot for the question you're asking
 sources:
   - {id: python-data-science-handbook, scope: "Notebooks 4.00-4.02 (intro, line and scatter plots), 4.05 Histograms, 4.06 Legends, 4.08 Multiple subplots"}
-verified: false
+verified: true
 ---
 # Plotting with Matplotlib
 
@@ -45,7 +45,7 @@ plt.show()                                               # open a window (in a s
 ```
 
 In Jupyter notebooks, plots appear below the cell automatically. In a script, `plt.show()` opens a
-window (WSL shows it on your Windows desktop). Saving with `savefig` works anywhere.
+window. Saving with `savefig` works anywhere.
 
 A plot without labels is a puzzle: always give it a **title, axis labels with units, and a legend**
 when there's more than one line.

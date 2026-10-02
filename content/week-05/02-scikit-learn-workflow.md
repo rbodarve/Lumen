@@ -12,7 +12,7 @@ objectives:
   - write a tiny estimator of your own that follows the same API
 sources:
   - {id: python-data-science-handbook, scope: "Notebook 5.02: Introducing Scikit-Learn (data representation, the estimator API, supervised and unsupervised examples)"}
-verified: false
+verified: true
 ---
 # The scikit-learn workflow
 

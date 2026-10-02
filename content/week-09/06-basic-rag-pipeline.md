@@ -14,7 +14,7 @@ sources:
   - {id: mllm-rag-basics, scope: "Whole talk: the RAG pipeline end to end", page: 1}
   - {id: umar-rag, scope: "Whole video walkthrough (online)"}
   - {id: fsdl-augmented-lms, scope: "Why retrieval augmentation; patterns and case studies on p.8", page: 2}
-verified: false
+verified: true
 ---
 # A basic RAG pipeline
 

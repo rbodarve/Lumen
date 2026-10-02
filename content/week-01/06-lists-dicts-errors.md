@@ -15,7 +15,7 @@ sources:
   - {id: python-tutorial-312, scope: "Section 5.5 Dictionaries", page: 45}
   - {id: python-tutorial-312, scope: "Chapter 8 Errors and Exceptions (8.1-8.3)", page: 67}
   - {id: think-python-3e, scope: "3.7 Tracebacks; the Debugging sections of chapters 1-3"}
-verified: false
+verified: true
 ---
 # Lists, dictionaries and reading errors
 

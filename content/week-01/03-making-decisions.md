@@ -12,7 +12,7 @@ objectives:
 sources:
   - {id: think-python-3e, scope: "Chapter 5 (5.1-5.7: modulus, boolean expressions, logical operators, if/else, chained and nested conditionals)"}
   - {id: python-tutorial-312, scope: "Section 4.1 if Statements", page: 23}
-verified: false
+verified: true
 ---
 # Making decisions: booleans and if
 

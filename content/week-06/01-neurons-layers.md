@@ -14,7 +14,7 @@ sources:
   - {id: yt-3b1b-what-is-a-neural-network, scope: "Whole video: neurons as numbers, layers, weights and biases, sigmoid vs ReLU"}
   - {id: lilog-dl-overview, scope: "Why does deep learning work now?", page: 1}
   - {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation (deep networks as function composition)", page: 165}
-verified: false
+verified: true
 ---
 # Neurons, layers and activations
 

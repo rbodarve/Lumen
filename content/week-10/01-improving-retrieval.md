@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: mllm-rag-systematic, scope: "Whole talk: systematically improving RAG applications", page: 1}
   - {id: hamel-rag-not-dead, scope: "Why retrieval quality, not context length, is usually the bottleneck (optional)", page: 1}
-verified: false
+verified: true
 ---
 # Improving retrieval
 

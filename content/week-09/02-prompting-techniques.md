@@ -14,7 +14,7 @@ sources:
   - {id: lilog-prompt-engineering, scope: "Few-shot; instruction prompting p.3; self-consistency and CoT p.5", page: 2}
   - {id: instructor-prompting-guide, scope: "zero_shot, few_shot and thought_generation technique pages"}
   - {id: eyan-prompting, scope: "n-shot prompting; splitting catch-all prompts; chain-of-thought", page: 4}
-verified: false
+verified: true
 ---
 # Prompting techniques
 

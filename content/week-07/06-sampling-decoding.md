@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: chip-sampling, scope: "Temperature, top-k, top-p, stopping condition", page: 2}
   - {id: chip-sampling, scope: "Structured outputs and constraint sampling", page: 9}
-verified: false
+verified: true
 ---
 # Sampling and decoding
 

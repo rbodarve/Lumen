@@ -15,7 +15,7 @@ sources:
   - {id: mml-book, scope: "2.2 Matrices (multiplication, inverse, transpose)", page: 28}
   - {id: mml-book, scope: "2.3 Solving Systems of Linear Equations", page: 33}
   - {id: mml-book, scope: "2.7 Linear Mappings", page: 54}
-verified: false
+verified: true
 ---
 # Matrices as transformations
 

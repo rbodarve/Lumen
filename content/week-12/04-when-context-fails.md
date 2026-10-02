@@ -16,7 +16,7 @@ sources:
   - {id: breunig-contexts-fail, scope: "Context confusion: too many tools", page: 4}
   - {id: breunig-contexts-fail, scope: "Context clash", page: 6}
   - {id: lmartin-context-engineering, scope: "Write context; select p.4; compress p.6; isolate p.7", page: 3}
-verified: false
+verified: true
 ---
 # When context fails
 

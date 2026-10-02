@@ -11,7 +11,7 @@ objectives:
   - use fancy indexing and sorting (argsort) to pick and order data
 sources:
   - {id: python-data-science-handbook, scope: "Notebooks 2.04-2.08: aggregations, broadcasting, boolean masks, fancy indexing, sorting"}
-verified: false
+verified: true
 ---
 # Broadcasting, masks and aggregations
 

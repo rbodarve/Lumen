@@ -11,7 +11,7 @@ objectives:
   - summarise with groupby and combine tables with merge
 sources:
   - {id: python-data-science-handbook, scope: "Notebooks 3.01-3.04 (objects, indexing and selection, operations, missing values), 3.07 Merge and join, 3.08 Aggregation and grouping"}
-verified: false
+verified: true
 ---
 # pandas DataFrames
 

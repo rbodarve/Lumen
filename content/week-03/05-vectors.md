@@ -13,7 +13,7 @@ sources:
   - {id: yt-3b1b-essence-linear-algebra, scope: "Chapters 1-2 (vectors; linear combinations, span and basis) and the dot-product chapter"}
   - {id: mml-book, scope: "2.4-2.6 Vector spaces, linear independence, basis and rank", page: 41}
   - {id: mml-book, scope: "3.1-3.4 Norms, inner products, lengths and distances, angles", page: 77}
-verified: false
+verified: true
 ---
 # Vectors: dot products, norms and similarity
 

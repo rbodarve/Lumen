@@ -4,13 +4,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import subprocess
 import sys
 from datetime import date, timedelta
 from urllib.parse import parse_qs
 
 from PySide6.QtCore import QTimer, QUrl, Qt
-from PySide6.QtGui import QAction, QKeySequence
+from PySide6.QtGui import QAction, QDesktopServices, QKeySequence
 from PySide6.QtWebEngineCore import QWebEngineSettings
 from PySide6.QtWidgets import (QApplication, QDockWidget, QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow,
                                QMessageBox, QPlainTextEdit, QProgressBar, QSplitter, QStackedWidget, QToolBar, QTreeWidget,
@@ -45,13 +44,8 @@ def _sync_toggle_label(action: QAction, off: str, on: str) -> None:
 
 
 def open_folder(folder) -> None:
-    """Show a folder in Windows Explorer (from WSL), else the Linux default file manager."""
-    try:
-        win = subprocess.run(["wslpath", "-w", str(folder)], capture_output=True, text=True, timeout=5).stdout.strip()
-        subprocess.Popen(["explorer.exe", win], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except (OSError, subprocess.SubprocessError):
-        from PySide6.QtGui import QDesktopServices
-        QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
+    """Show a folder in the system file manager (Windows Explorer)."""
+    QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
 TICK_SECONDS = 60  # study time is counted in 1-minute steps while the window is active
 
 
@@ -371,7 +365,7 @@ class MainWindow(QMainWindow):
         self.db.mark_started(lesson_id)
         self._set_context(lesson_id, lesson.week)
         self._page(views.lesson_page(self.course, lesson, lesson_id in self.db.completed_ids(),
-                                     lesson_id in self.db.verified_ids(), self._ex_state(lesson)))
+                                     lesson.verified or lesson_id in self.db.verified_ids(), self._ex_state(lesson)))
 
     def _set_context(self, lesson_id: str | None, week: int | None) -> None:
         if self._note_timer.isActive():  # save pending edits for the previous lesson

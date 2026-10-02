@@ -2580,7 +2580,7 @@ resources:
     local_file: library/ollama-docs/
     level: core
     weeks: [12]
-    notes: "Ollama is already installed in WSL. Use 3-4B models on this PC (GTX 1650 Ti 4 GB, 15 GB RAM)."
+    notes: "Ollama is already installed on Windows. Use 3-4B models on this PC (GTX 1650 Ti 4 GB, 32 GB RAM)."
     cost: free
     downloaded: true
 

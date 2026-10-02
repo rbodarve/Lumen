@@ -14,7 +14,7 @@ sources:
   - {id: eyan-attention, scope: "Whole post: what's the big deal about attention; query, key and value vectors", page: 1}
   - {id: fsdl-llm-foundations, scope: "The transformer architecture; masked multi-head attention on p.7", page: 4}
   - {id: umar-attention-is-all-you-need, scope: "Whole video walkthrough of the paper (online)"}
-verified: false
+verified: true
 ---
 # Attention
 

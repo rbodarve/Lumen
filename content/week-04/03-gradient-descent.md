@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: mml-book, scope: "7.1 Optimization Using Gradient Descent (step size, momentum, stochastic GD)", page: 233}
   - {id: mml-book, scope: "7.3 Convex Optimization (what convexity guarantees)", page: 242}
-verified: false
+verified: true
 ---
 # Gradient descent
 

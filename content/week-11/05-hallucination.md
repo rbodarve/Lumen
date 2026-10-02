@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: lilog-hallucination, scope: "Fine-tuning new knowledge; hallucination detection on p.3", page: 2}
   - {id: eyan-abstractive, scope: "Context-based (reference-free) faithfulness metrics (optional)", page: 4}
-verified: false
+verified: true
 ---
 # Hallucination and faithfulness
 

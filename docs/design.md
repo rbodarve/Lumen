@@ -8,7 +8,6 @@ An offline desktop app for self-studying AI engineering over 12+1 weeks.
 lumen/
   src/lumen/            app code (Python 3.12, PySide6)
     __main__.py         entry point: python -m lumen
-    qtenv.py            Qt settings for WSL (Wayland, no GPU), applied BEFORE PySide6 is imported
     paths.py            project folders
     content.py          loads curriculum.yaml, resources.yaml, lessons + quiz/cards/exercises side files
     render.py           Markdown -> HTML (Pygments code, KaTeX math, no remote URLs)
@@ -83,8 +82,7 @@ Schema version in `PRAGMA user_version`; each migration is a numbered SQL block 
 - Private copies and library files are opened for reading only and never exported or uploaded.
 - Everything below the UI (content, render, db) is testable without a window.
 
-## WSL notes
-qtenv.py sets QT_QPA_PLATFORM=wayland (Qt's X11 plugin needs libxcb-cursor0, not installed) and disables
-the GPU for Chromium (none in WSL; software rendering is fine). Keep datasci free of a second Qt:
-conda's PyQt 6.9 was removed on 2026-09-19 because its qt6.conf redirected PySide6's plugin paths.
-If PySide6 ever says "no Qt platform plugin", check for a stray qt.conf/qt6.conf in the env's bin/.
+## Qt environment notes
+Keep datasci free of a second Qt: conda's PyQt 6.9 was removed on 2026-09-19 because its qt6.conf
+redirected PySide6's plugin paths. If PySide6 ever says "no Qt platform plugin", check the env for a
+stray qt.conf/qt6.conf.

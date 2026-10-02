@@ -11,7 +11,7 @@ objectives:
   - check an analytic derivative against a numerical one (gradient checking)
 sources:
   - {id: mml-book, scope: "5.1 Differentiation of Univariate Functions (difference quotient, Taylor series, rules)", page: 147}
-verified: false
+verified: true
 ---
 # Derivatives, and computing them numerically
 

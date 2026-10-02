@@ -15,7 +15,7 @@ sources:
   - {id: python-tutorial-312, scope: "Section 5.1.3 List Comprehensions", page: 41}
   - {id: python-tutorial-312, scope: "Section 5.3 Tuples and Sequences", page: 44}
   - {id: python-tutorial-312, scope: "Section 5.6 Looping Techniques", page: 46}
-verified: false
+verified: true
 ---
 # Lists in depth, tuples and looping tools
 

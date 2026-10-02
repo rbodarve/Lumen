@@ -14,7 +14,7 @@ sources:
   - {id: eyan-attention, scope: "Why have multiple attention heads? Why multiple layers? Why skip connections?", page: 2}
   - {id: fsdl-llm-foundations, scope: "Transformer decoder overview; skip connections, layer norm and feed-forward on p.9-10", page: 4}
   - {id: umar-attention-is-all-you-need, scope: "Multi-head attention, positional encoding, encoder and decoder (online)"}
-verified: false
+verified: true
 ---
 # Multi-head attention and the transformer block
 

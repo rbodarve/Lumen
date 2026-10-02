@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: yt-loeber-pytorch-tutorials, scope: "Videos 5-8: training pipeline, linear and logistic regression, the nn module (online; transcripts pending)"}
   - {id: lilog-dl-overview, scope: "Toolkits and libraries", page: 11}
-verified: false
+verified: true
 ---
 # Modules, losses and optimisers
 

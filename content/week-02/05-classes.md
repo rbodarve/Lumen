@@ -14,7 +14,7 @@ sources:
   - {id: think-python-3e, scope: "Chapter 14 Classes and Functions (14.1-14.6: programmer-defined types, attributes, mutability, copying, pure functions)"}
   - {id: python-tutorial-312, scope: "Section 9.3 A First Look at Classes", page: 79}
   - {id: python-tutorial-312, scope: "Section 9.5 Inheritance", page: 84}
-verified: false
+verified: true
 ---
 # Classes and objects
 

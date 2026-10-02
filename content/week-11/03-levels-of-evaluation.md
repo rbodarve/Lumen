@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: eyan-evals, scope: "Whole post: evaluation methods and when each applies", page: 1}
   - {id: mllm-inspect-evals, scope: "Getting started with Inspect; evaluation components on p.5", page: 4}
-verified: false
+verified: true
 ---
 # Three levels of evaluation
 

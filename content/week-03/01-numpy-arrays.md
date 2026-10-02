@@ -12,7 +12,7 @@ objectives:
 sources:
   - {id: python-data-science-handbook, scope: "Notebooks 2.01-2.03: data types, basics of NumPy arrays, ufuncs"}
   - {id: yt-3b1b-essence-linear-algebra, scope: "Chapter 1: Vectors (the list-of-numbers view)"}
-verified: false
+verified: true
 ---
 # NumPy arrays and vectorized computing
 

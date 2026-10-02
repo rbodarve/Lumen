@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: llmeng-security-checklist, scope: "Whole checklist: OWASP LLM Top 10, defence in depth, red team", page: 1}
   - {id: lilog-adversarial, scope: "Jailbreak prompting; token manipulation on p.3", page: 14}
-verified: false
+verified: true
 ---
 # Safety: injection, jailbreaks and guardrails
 

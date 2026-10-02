@@ -17,7 +17,7 @@ sources:
   - {id: chip-distribution-shifts, scope: "Monitoring and observability: what to track", page: 23}
   - {id: fsdl-l5-deployment, scope: "Build a prototype; separate your model from your UI; model-as-service (2022, principles only)", page: 2}
   - {id: chip-pitfalls, scope: "Common pitfalls when building with LLMs", page: 1}
-verified: false
+verified: true
 ---
 # Deployment and monitoring
 

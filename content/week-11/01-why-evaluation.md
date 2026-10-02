@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: hamel-your-product-needs-evals, scope: "Whole post: why evals, the iteration loop, and what teams get wrong", page: 1}
   - {id: eyan-product-evals, scope: "Whole post: evals that reflect the product, not the benchmark", page: 1}
-verified: false
+verified: true
 ---
 # Why evaluation comes first
 

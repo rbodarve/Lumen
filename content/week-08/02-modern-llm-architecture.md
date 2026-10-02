@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: umar-llama-explained, scope: "Whole video: RMSNorm, RoPE, SwiGLU, grouped-query attention, KV cache (online)"}
   - {id: fsdl-llm-foundations, scope: "Notable LLMs: BERT, T5, GPT, Chinchilla, LLaMA (architecture variations)", page: 12}
-verified: false
+verified: true
 ---
 # A modern LLM architecture
 

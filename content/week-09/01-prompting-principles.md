@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: eyan-prompting, scope: "Assign roles; structured input and output; instructions on p.8", page: 2}
   - {id: hamel-show-me-the-prompt, scope: "Intercepting LLM API calls to see the rendered prompt (optional)", page: 3}
-verified: false
+verified: true
 ---
 # Prompting principles
 

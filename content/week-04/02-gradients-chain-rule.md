@@ -13,7 +13,7 @@ sources:
   - {id: mml-book, scope: "5.2 Partial Differentiation and Gradients", page: 152}
   - {id: mml-book, scope: "5.3 Gradients of Vector-Valued Functions (Jacobian)", page: 155}
   - {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation", page: 165}
-verified: false
+verified: true
 ---
 # Gradients and the chain rule
 

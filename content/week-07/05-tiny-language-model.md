@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: fsdl-llm-foundations, scope: "Transformer hyperparameters and why they work so well", page: 11}
   - {id: umar-attention-is-all-you-need, scope: "Putting the pieces together (online)"}
-verified: false
+verified: true
 ---
 # A tiny language model
 

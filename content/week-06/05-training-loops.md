@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: yt-loeber-pytorch-tutorials, scope: "Videos 9-12: Dataset and DataLoader, transforms, softmax and cross-entropy, a feed-forward network on MNIST (online; transcripts pending)"}
   - {id: fsdl-l3-troubleshooting, scope: "2.3 Use memorization testing on training", page: 11}
-verified: false
+verified: true
 ---
 # Training loops, data loaders and evaluation
 

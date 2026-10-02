@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: hamel-field-guide, scope: "The error analysis process; bottom-up vs top-down analysis", page: 2}
   - {id: hamel-llm-judge, scope: "Steps 1-3: the principal domain expert, dataset dimensions, pass/fail with critiques", page: 2}
-verified: false
+verified: true
 ---
 # Error analysis
 

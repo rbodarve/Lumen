@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: fsdl-train-your-own-llm, scope: "Whole talk: what it takes to train an LLM in practice", page: 1}
   - {id: lilog-scaling-laws, scope: "Kaplan scaling laws; Chinchilla and compute-optimal training on p.6", page: 4}
-verified: false
+verified: true
 ---
 # Pretraining and scaling laws
 

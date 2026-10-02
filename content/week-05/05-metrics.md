@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: python-data-science-handbook, scope: "Notebooks 5.02-5.03 (accuracy_score, confusion matrix) and 5.05 Naive Bayes (confusion matrix example)"}
   - {id: eyan-testing-ml, scope: "Evaluation as part of testing an ML system"}
-verified: false
+verified: true
 ---
 # Metrics: judging a model
 

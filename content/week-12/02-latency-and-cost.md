@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: hamel-llm-latency, scope: "Background and method: hold variables fixed and benchmark (the 2023 tool rankings are dated)", page: 2}
   - {id: chip-genai-platform, scope: "Step 4: reduce latency with cache; router and gateway", page: 17}
-verified: false
+verified: true
 ---
 # Latency and cost
 

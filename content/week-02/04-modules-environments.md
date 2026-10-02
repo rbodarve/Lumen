@@ -14,7 +14,7 @@ sources:
   - {id: python-tutorial-312, scope: "Chapter 12 Virtual Environments and Packages", page: 105}
   - {id: eyan-setting-up-python-project-for-automation, scope: "Whole post: project layout, tooling, automation"}
   - {id: think-python-3e, scope: "2.4 The import statement"}
-verified: false
+verified: true
 ---
 # Modules, packages and environments
 

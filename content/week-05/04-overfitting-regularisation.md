@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: python-data-science-handbook, scope: "Notebook 5.03: the bias-variance trade-off, validation curves, learning curves"}
   - {id: python-data-science-handbook, scope: "Notebook 5.06: In Depth: Linear Regression (basis functions, ridge and lasso regularization)"}
-verified: false
+verified: true
 ---
 # Overfitting and regularisation
 

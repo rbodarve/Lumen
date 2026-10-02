@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: python-data-science-handbook, scope: "Notebook 5.03: Hyperparameters and Model Validation (holdout sets, cross-validation, the validation curve)"}
   - {id: dlai-mly, scope: "Chapters on setting up development and test sets (after you download the PDF)"}
-verified: false
+verified: true
 ---
 # Train, validation and test sets; cross-validation
 

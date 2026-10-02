@@ -14,7 +14,7 @@ sources:
   - {id: python-data-science-handbook, scope: "Notebook 5.01: What Is Machine Learning? (supervised vs unsupervised, the four example tasks)"}
   - {id: fsdl-l1-when-to-use-ml, scope: "Section 2: when to use ML at all; picking high-impact, low-cost problems"}
   - {id: eyan-first-rule-of-ml, scope: "Whole post: start with heuristics and a look at the data"}
-verified: false
+verified: true
 ---
 # What machine learning is, and when not to use it
 

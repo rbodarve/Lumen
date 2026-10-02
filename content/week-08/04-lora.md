@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: umar-lora, scope: "Whole video: LoRA maths and implementation (online)"}
   - {id: mlabonne-nb-12-fine-tune-mistral-7b-with-qlora, scope: "QLoRA notebook (Colab, needs a GPU; read the config section)"}
-verified: false
+verified: true
 ---
 # LoRA and parameter-efficient fine-tuning
 

@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: mml-book, scope: "4.2 Eigenvalues and Eigenvectors (and 4.4 eigendecomposition, 10.1-10.2 PCA for later)", page: 111}
   - {id: yt-3b1b-essence-linear-algebra, scope: "Chapter 13: change of basis (transcript 3b1b-linalg-13); chapter 14: eigenvectors and eigenvalues (transcript 3b1b-linalg-14)"}
-verified: false
+verified: true
 ---
 # Eigenvectors and change of basis
 

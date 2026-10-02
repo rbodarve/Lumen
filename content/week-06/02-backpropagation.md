@@ -14,7 +14,7 @@ sources:
   - {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation", page: 165}
   - {id: yt-3b1b-what-is-a-neural-network, scope: "Background; 3Blue1Brown's follow-up videos on gradient descent and backpropagation continue it (online)"}
   - {id: dlai-slides-dls, scope: "Course 1 slides on forward and backward propagation (after you download the PDF)"}
-verified: false
+verified: true
 ---
 # Backpropagation through a network
 

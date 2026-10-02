@@ -14,7 +14,7 @@ sources:
   - {id: fsdl-l3-troubleshooting, scope: "3 Troubleshooting models: make it run, make it fast, make it right", page: 17}
   - {id: fsdl-l3-troubleshooting, scope: "2.3 Use memorization testing on training", page: 11}
   - {id: lilog-overfit, scope: "Deep NN can learn random noise; modern risk curve for deep learning", page: 6}
-verified: false
+verified: true
 ---
 # Debugging training
 

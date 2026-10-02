@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: mllm-when-why-finetune, scope: "Notes: fine-tuning vs prompt engineering, when not to fine-tune, data requirements, when to fine-tune", page: 5}
   - {id: hamel-finetuning-valuable, scope: "Whole note: where fine-tuning works, and why an eval system comes first", page: 2}
-verified: false
+verified: true
 ---
 # Fine-tuning: when, why and with what data
 

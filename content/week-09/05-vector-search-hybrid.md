@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: mllm-rag-basics, scope: "Retrieval: vector search, hybrid search and reranking", page: 1}
   - {id: eyan-search-query-matching, scope: "Embedding-based matching; its pitfalls and 'start lexical, then embeddings' on p.12 (optional)", page: 7}
-verified: false
+verified: true
 ---
 # Vector search and hybrid retrieval
 

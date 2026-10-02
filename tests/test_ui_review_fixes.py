@@ -4,9 +4,6 @@ import os
 import pytest
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"  # must be set before Qt starts
-from lumen import qtenv  # noqa: E402
-
-qtenv.configure()
 QtWidgets = pytest.importorskip("PySide6.QtWidgets")
 
 from lumen.content import load_course  # noqa: E402

@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: anthropic-building-effective-agents, scope: "Building block: the augmented LLM; Appendix 2: prompt engineering your tools", page: 3}
   - {id: chip-agents, scope: "Tools: knowledge augmentation, capability extension, write actions", page: 4}
-verified: false
+verified: true
 ---
 # Tool use and function calling
 

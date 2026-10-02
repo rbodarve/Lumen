@@ -15,7 +15,7 @@ sources:
   - {id: python-tutorial-312, scope: "Section 4.3 The range() Function", page: 24}
   - {id: python-tutorial-312, scope: "Section 4.4 break and continue", page: 25}
   - {id: python-tutorial-312, scope: "Section 3.2 First Steps Towards Programming (a while loop)", page: 20}
-verified: false
+verified: true
 ---
 # Repeating with loops
 

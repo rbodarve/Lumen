@@ -14,7 +14,7 @@ sources:
   - {id: think-python-3e, scope: "Chapter 3 (3.1-3.5, 3.8) and Chapter 6 (6.1-6.4 return values, None, incremental development); 4.8 Docstrings"}
   - {id: python-tutorial-312, scope: "Section 4.7 Defining Functions", page: 29}
   - {id: python-tutorial-312, scope: "Section 4.8 More on Defining Functions (defaults, keyword arguments, docstrings)", page: 31}
-verified: false
+verified: true
 ---
 # Functions
 

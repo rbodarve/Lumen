@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: anthropic-context-engineering, scope: "Why context engineering matters; the anatomy of effective context; compaction; note-taking; sub-agents", page: 1}
   - {id: breunig-contexts-fail, scope: "How long contexts fail (optional)", page: 1}
-verified: false
+verified: true
 ---
 # Context engineering
 

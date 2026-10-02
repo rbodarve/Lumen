@@ -12,7 +12,7 @@ objectives:
 sources:
   - {id: think-python-3e, scope: "Chapter 1 (1.1-1.5 arithmetic, expressions, strings, values and types)"}
   - {id: python-tutorial-312, scope: "Section 3.1.1 Numbers", page: 13}
-verified: false
+verified: true
 ---
 # First steps: running Python, values and types
 

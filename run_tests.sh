@@ -1,4 +1,4 @@
 #!/bin/bash
 # Run the test suite in conda env "datasci".
 cd "$(dirname "$0")"
-exec /home/rbo/miniconda/bin/conda run --no-capture-output -n datasci env PYTHONPATH=src python -m pytest -q "$@"
+PYTHONPATH=src exec "$HOME/miniforge3/Scripts/conda.exe" run --no-capture-output -n datasci python -m pytest -q "$@"

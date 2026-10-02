@@ -51,8 +51,6 @@ def test_backup_includes_content_notes_and_reports(tmp_path):
 
 def test_list_reports_cli(tmp_path, capsys):
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    from lumen import qtenv
-    qtenv.configure()
     from lumen.ui.main_window import run
     db = Database(tmp_path / "l.db")
     db.add_error_report("w01-00-welcome", "formula typo")

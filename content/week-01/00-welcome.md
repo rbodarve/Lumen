@@ -11,7 +11,7 @@ objectives:
 sources:
   - {id: think-python-3e, scope: "Chapter 1 (read after this lesson)"}
   - {id: python-tutorial-312, scope: "Section 3.1 (Python as a calculator)", page: 13}
-verified: false
+verified: true
 ---
 # Welcome
 
@@ -53,7 +53,7 @@ exact part of a source where you can go deeper.
 
 ## Your first line of Python
 
-Open a terminal in WSL, start Python inside the `datasci` environment, and type:
+Open a terminal (PowerShell or Git Bash), start Python inside the `datasci` environment, and type:
 
 ```python
 name = "Lumen"

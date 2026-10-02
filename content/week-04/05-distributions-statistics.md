@@ -15,7 +15,7 @@ sources:
   - {id: mml-book, scope: "6.4 Summary Statistics and Independence", page: 192}
   - {id: mml-book, scope: "6.5 Gaussian Distribution", page: 203}
   - {id: yt-statquest-statistics, scope: "Videos 02 (distributions), 03 (normal distribution), 06 (mean, variance, SD), 22 (expected values), 25 (central limit theorem), 28 (SD vs SE)"}
-verified: false
+verified: true
 ---
 # Distributions and summary statistics
 

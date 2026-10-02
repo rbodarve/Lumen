@@ -13,7 +13,7 @@ sources:
   - {id: think-python-3e, scope: "Chapter 10 Dictionaries (10.1-10.8) and Chapter 12 Text Analysis (12.1-12.5)"}
   - {id: python-tutorial-312, scope: "Section 5.4 Sets", page: 45}
   - {id: python-tutorial-312, scope: "Section 5.5 Dictionaries", page: 45}
-verified: false
+verified: true
 ---
 # Dictionaries, sets and working with text
 

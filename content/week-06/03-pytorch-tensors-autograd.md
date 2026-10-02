@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: yt-loeber-pytorch-tutorials, scope: "Videos 2-4: tensor basics, autograd, backpropagation (online; transcripts pending)"}
   - {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation (automatic differentiation)", page: 165}
-verified: false
+verified: true
 ---
 # PyTorch tensors and autograd
 

@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: raschka-reasoning-llms, scope: "Whole post: defining reasoning models, when to use them, the four ways to build them", page: 1}
   - {id: lilog-why-we-think, scope: "Computation as a resource; thinking in tokens; branching and editing on p.3", page: 2}
-verified: false
+verified: true
 ---
 # Reasoning models and test-time compute
 

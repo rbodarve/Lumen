@@ -14,7 +14,7 @@ sources:
   - {id: web-alammar-illustrated-word2vec, scope: "Whole article: embeddings, skip-gram, negative sampling (online)"}
   - {id: web-voita-word-embeddings, scope: "First half: count-based methods, PMI, word2vec (online)"}
   - {id: mml-book, scope: "4.5 Singular Value Decomposition (used here to compress the co-occurrence matrix)", page: 119}
-verified: false
+verified: true
 ---
 # Word embeddings
 

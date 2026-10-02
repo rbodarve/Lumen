@@ -15,7 +15,7 @@ sources:
   - {id: mml-book, scope: "6.3 Sum Rule, Product Rule, and Bayes' Theorem", page: 189}
   - {id: yt-statquest-statistics, scope: "Video 21: Bayes' theorem (transcript statquest-stats-21)"}
   - {id: web-seeing-theory, scope: "Chapters 1 (Basic Probability) and 2 (Compound Probability); interactive, online only"}
-verified: false
+verified: true
 ---
 # Probability and Bayes' rule
 

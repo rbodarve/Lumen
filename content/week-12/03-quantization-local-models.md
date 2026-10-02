@@ -19,7 +19,7 @@ sources:
   - {id: grootendorst-quantization, scope: "Quantization-aware training; the 1-bit and 1.58-bit work", page: 28}
   - {id: ollama-docs, scope: "Get started, chat, REST API, Modelfile reference", page: 1}
   - {id: umar-quantization, scope: "Video walkthrough of quantization (online; this one has no offline transcript)"}
-verified: false
+verified: true
 ---
 # Quantization and local models
 

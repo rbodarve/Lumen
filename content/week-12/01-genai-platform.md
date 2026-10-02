@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: chip-genai-platform, scope: "Steps 1-5 from Enhance Context (p.2) through complex logic; observability and orchestration", page: 2}
   - {id: fsdl-l5-deployment, scope: "Build a prototype; separate model from UI on p.5 (dated: principles, not tooling)", page: 2}
-verified: false
+verified: true
 ---
 # The architecture of a GenAI platform
 

@@ -13,7 +13,7 @@ sources:
   - {id: think-python-3e, scope: "Chapter 2 (2.1-2.8 variables, names, statements, print, comments); 1.4 Strings"}
   - {id: python-tutorial-312, scope: "Section 3.1.2 Text", page: 15}
   - {id: python-tutorial-312, scope: "Section 7.1.1 Formatted string literals", page: 60}
-verified: false
+verified: true
 ---
 # Variables and strings
 

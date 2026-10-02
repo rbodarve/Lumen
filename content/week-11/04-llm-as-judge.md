@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: hamel-llm-judge, scope: "The whole critique-shadowing process, steps 1-7; agreement, TPR and TNR", page: 1}
   - {id: eyan-llm-evaluators, scope: "Key considerations before adopting an LLM-evaluator; prompting techniques on p.12 (optional)", page: 2}
-verified: false
+verified: true
 ---
 # LLM-as-judge
 

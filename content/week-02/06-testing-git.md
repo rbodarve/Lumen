@@ -15,7 +15,7 @@ sources:
   - {id: pro-git-2e, scope: "Ch. 2 Git Basics (getting a repo, recording changes, history, undoing)", page: 32}
   - {id: pro-git-2e, scope: "Ch. 3.1-3.2 Branches in a nutshell, basic branching and merging", page: 69}
   - {id: eyan-setting-up-python-project-for-automation, scope: "Sections on testing and automation"}
-verified: false
+verified: true
 ---
 # Testing with pytest, and Git basics
 

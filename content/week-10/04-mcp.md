@@ -13,7 +13,7 @@ objectives:
 sources:
   - {id: mcp-docs, scope: "Introduction; architecture; understanding MCP servers (tools, resources, prompts); transports", page: 1}
   - {id: mcp-python-sdk, scope: "Server quickstart (read the structure; running it needs the SDK, which isn't installed offline)", page: 1}
-verified: false
+verified: true
 ---
 # MCP: connecting tools and data
 

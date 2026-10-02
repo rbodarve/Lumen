@@ -14,7 +14,7 @@ sources:
   - {id: python-tutorial-312, scope: "Section 7.2 Reading and Writing Files", page: 63}
   - {id: python-tutorial-312, scope: "Section 7.2.2 Saving structured data with json", page: 65}
   - {id: python-tutorial-312, scope: "Sections 8.3-8.5 Handling, raising and clean-up of exceptions", page: 68}
-verified: false
+verified: true
 ---
 # Files and exceptions
 
