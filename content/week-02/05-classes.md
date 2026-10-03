@@ -98,9 +98,10 @@ Point(1, 2) == Point(1, 2)   # True: compares the fields
 The `x: float` lines are **type hints**. They document what each field should hold (Python doesn't enforce
 them). You'll see type hints all over modern code; the structured-output tools in week 9 are built on them.
 
-## Objects are mutable, so watch out for sharing
+## Your objects are mutable, so watch out for sharing
 
-Like lists, objects can be changed, and assignment shares them (aliasing):
+Like lists, instances of your own classes can be changed, and assignment shares them (aliasing).
+Not every object is mutable: tuples, strings and numbers are immutable.
 
 ```python
 a = Point(1, 1)
@@ -143,6 +144,6 @@ need behaviour, a plain function is enough. Don't make classes just because you 
 - `obj.method(x)` passes `obj` as `self`; attributes are `self.name`.
 - `__repr__` / `__str__` give readable output; dunder methods hook into built-in behaviour.
 - `@dataclass` writes the boilerplate for data-holding classes; type hints document fields.
-- Objects are mutable and can be aliased; inheritance reuses a parent class via `super()`.
+- Instances of your classes are mutable and can be aliased; inheritance reuses a parent class via `super()`.
 
 **Read next:** Think Python chapter 14 and the Python Tutorial sections 9.3 and 9.5.
