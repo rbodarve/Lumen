@@ -40,14 +40,19 @@ class QuizWidget(QWidget):
         self.btn_check = QPushButton("Check answer")
         self.btn_next = QPushButton("Next")
         self.btn_back = QPushButton("Back")
+        self.btn_yes = QPushButton("Yes, I was right")
+        self.btn_no = QPushButton("No")
         self.btn_check.clicked.connect(self._check)
         self.btn_next.clicked.connect(self._next)
         self.btn_back.clicked.connect(self.finished.emit)
+        self.btn_yes.clicked.connect(lambda: self._record(True))
+        self.btn_no.clicked.connect(lambda: self._record(False))
 
         buttons = QHBoxLayout()
         buttons.addWidget(self.progress, 1)
-        for b in (self.btn_back, self.btn_check, self.btn_next):
+        for b in (self.btn_back, self.btn_yes, self.btn_no, self.btn_check, self.btn_next):
             buttons.addWidget(b)
+        self._show_verdict_buttons(False)
         # The question+choices+buttons form one block, centered in the window rather than pinned to the
         # top with the buttons stranded at the bottom edge (a stretch on both sides keeps it compact and
         # keeps the buttons close to the choices they act on, however tall or short the window is).
@@ -80,6 +85,7 @@ class QuizWidget(QWidget):
     def _show_question(self) -> None:
         self._clear_inputs()
         self.checked = False
+        self._show_verdict_buttons(False)
         q = self.questions[self.i]
         self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")
         body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt)
@@ -121,6 +127,24 @@ class QuizWidget(QWidget):
             return
         ok = grade(q, response)
         self.checked = True
+        for b in (getattr(self, "group", None) and self.group.buttons()) or []:
+            b.setEnabled(False)
+        if q.type == "short":
+            self.line.setEnabled(False)
+        self.btn_check.setEnabled(False)
+        if q.type == "short" and not ok:
+            # Exact match missed, but a paraphrase may still be right: the learner decides.
+            body = (f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt)
+                    + f"<p>Your answer: <b>{html.escape(response)}</b></p>"
+                    + f"<p>Accepted answer: <b>{html.escape(_answer_text(q))}</b></p><p>Was I right?</p>")
+            show_html(self.view, page(body, title=self.title))
+            self._show_verdict_buttons(True)
+            return
+        self._record(ok)
+
+    def _record(self, ok: bool) -> None:
+        q = self.questions[self.i]
+        self._show_verdict_buttons(False)
         self.score += int(ok)
         self.db.record_answer(q.lesson_id, q.id, ok)
         verdict = "<p style='color:#1a7f37;font-weight:600'>✓ Correct</p>" if ok else \
@@ -135,13 +159,13 @@ class QuizWidget(QWidget):
             extra += f"<p class='meta'>See: {link}{': ' + html.escape(q.source.get('scope', '')) if q.source.get('scope') else ''}</p>"
         body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt) + verdict + extra
         show_html(self.view, page(body, title=self.title))
-        for b in (getattr(self, "group", None) and self.group.buttons()) or []:
-            b.setEnabled(False)
-        if q.type == "short":
-            self.line.setEnabled(False)
-        self.btn_check.setEnabled(False)
         self.btn_next.setEnabled(True)
         self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")
+
+    def _show_verdict_buttons(self, on: bool) -> None:
+        self.btn_yes.setVisible(on)
+        self.btn_no.setVisible(on)
+        self.btn_check.setVisible(not on)
 
     def _next(self) -> None:
         self.i += 1

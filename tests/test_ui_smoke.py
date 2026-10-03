@@ -57,6 +57,35 @@ def test_quiz_ignores_empty_answer(win):
     assert win.db.quiz_accuracy_by_lesson() == {}  # nothing recorded
 
 
+def _short_quiz(win, typed):
+    from lumen.study import Question
+    q = Question(id="s1", lesson_id="w01-00-welcome", type="short", prompt="Name it.", choices=[], answer=["for loop"])
+    win.quiz.start([q], "t")
+    win.quiz.line.setText(typed)
+    win.quiz._check()
+    return win.quiz
+
+
+def test_short_exact_match_needs_no_verdict(win):
+    quiz = _short_quiz(win, "For loop.")
+    assert quiz.score == 1 and quiz.btn_next.isEnabled() and quiz.btn_yes.isHidden()
+    assert win.db.quiz_accuracy_by_lesson() == {"w01-00-welcome": (1, 1)}
+
+
+def test_short_miss_waits_for_verdict(win):
+    quiz = _short_quiz(win, "a loop over items")
+    assert not quiz.btn_yes.isHidden() and not quiz.btn_next.isEnabled()
+    assert win.db.quiz_accuracy_by_lesson() == {}  # nothing recorded until the verdict
+
+
+@pytest.mark.parametrize("right", [True, False])
+def test_short_miss_records_verdict(win, right):
+    quiz = _short_quiz(win, "a loop over items")
+    (quiz.btn_yes if right else quiz.btn_no).click()
+    assert quiz.score == int(right) and quiz.btn_next.isEnabled() and quiz.btn_yes.isHidden()
+    assert win.db.wrong_questions() == ([] if right else [("w01-00-welcome", "s1")])
+
+
 def test_week_quiz_returns_to_week(win):
     win.tree.setCurrentItem(win.tree.topLevelItem(0))  # week 1
     assert win.current_week == 1 and win.current_lesson is None
