@@ -6,9 +6,9 @@ order: 1
 minutes: 50
 objectives:
   - explain why models work on tokens, and compare character, word and subword vocabularies
-  - describe byte-pair encoding: training merges and applying them to encode text
+  - "describe byte-pair encoding: training merges and applying them to encode text"
   - estimate token counts, and connect them to context limits and cost
-  - recognise tokenizer gotchas: leading spaces, numbers, other languages, special tokens
+  - "recognise tokenizer gotchas: leading spaces, numbers, other languages, special tokens"
   - avoid the training/inference mismatch caused by concatenating token lists
 sources:
   - {id: hamel-tokenizer-gotchas, scope: "Whole note: concatenating tokens vs strings, add_special_tokens, chat templates", page: 1}

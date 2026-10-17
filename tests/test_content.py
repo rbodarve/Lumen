@@ -35,6 +35,6 @@ def test_front_matter_split():
 
 def test_lesson_missing_fields_raises(tmp_path: Path):
     f = tmp_path / "01-bad.md"
-    f.write_text("---\ntitle: no id\n---\nbody\n")
+    f.write_text("---\ntitle: no id\n---\nbody\n", encoding="utf-8")
     with pytest.raises(ValueError):
         load_lesson(f)

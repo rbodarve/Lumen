@@ -7,6 +7,7 @@ from urllib.parse import quote
 
 from lumen import library, paths
 from lumen.content import Course, Lesson, Week
+from lumen.db import local_date
 from lumen.render import markdown_to_html, page
 
 
@@ -347,7 +348,7 @@ def reports_page(course: Course, reports: list) -> str:
     for r in reports:
         title = getattr(course.lesson(r["lesson_id"]), "title", r["lesson_id"])
         body.append(f"<div class='meta' style='margin:.8em 0'><b><a href='lumen:lesson?id={_q(r['lesson_id'])}'>{e(title)}</a></b>"
-                    f" · {e(r['created_at'][:10])}<br>{e(r['body'])}<br><a href='lumen:resolve?id={r['id']}'>Mark resolved</a></div>")
+                    f" · {e(local_date(r['created_at']))}<br>{e(r['body'])}<br><a href='lumen:resolve?id={r['id']}'>Mark resolved</a></div>")
     return page("".join(body), title="Problem reports")
 
 

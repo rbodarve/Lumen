@@ -61,7 +61,8 @@ def test_streak():
 
 def test_sample_quiz_and_cards_load():
     lesson = load_course(paths.CONTENT).lesson("w01-00-welcome")
-    assert len(lesson.questions) == 3 and len(lesson.cards) == 3
+    assert lesson.questions and lesson.cards
+    assert all(c.lesson_id == lesson.id for c in lesson.cards)
 
 
 def test_db_cards_quiz_time_settings():

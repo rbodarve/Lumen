@@ -5,7 +5,7 @@ week: 11
 order: 6
 minutes: 50
 objectives:
-  - write a threat model: who attacks, through which surface, to what end
+  - "write a threat model: who attacks, through which surface, to what end"
   - distinguish direct from indirect prompt injection, and jailbreaks from both
   - apply defence in depth instead of trusting a filter
   - treat model output as untrusted before rendering or executing it

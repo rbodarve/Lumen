@@ -1,5 +1,5 @@
 """Tests for the second gap check: progress bars, page links from sources, quiz source links, study time, backup."""
-import os
+import pytest
 
 from lumen import backup, paths, views
 from lumen.content import load_course
@@ -14,10 +14,11 @@ def test_bar_html():
 def test_lesson_source_links_open_at_page():
     course = load_course(paths.CONTENT)
     html = views.lesson_page(course, course.lesson("w01-00-welcome"), False, False)
-    if (paths.ROOT / "library/python-docs/python-3.12-tutorial.pdf").exists():  # library is git-ignored
-        assert "lumen:open?id=python-tutorial-312&page=13" in html and "open p. 13" in html
     assert views.open_link(course, "web-khan-calculus") == ""  # online-only: nothing to open
     assert views.open_link(course, "no-such-id") == ""
+    if not (paths.ROOT / "library/python-docs/python-3.12-tutorial.pdf").exists():
+        pytest.skip("library/ is git-ignored: the page link needs the local PDF")
+    assert "lumen:open?id=python-tutorial-312&page=13" in html and "open p. 13" in html
 
 
 def test_week_and_home_pages_show_bars():
@@ -50,7 +51,6 @@ def test_backup_includes_content_notes_and_reports(tmp_path):
 
 
 def test_list_reports_cli(tmp_path, capsys):
-    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from lumen.ui.main_window import run
     db = Database(tmp_path / "l.db")
     db.add_error_report("w01-00-welcome", "formula typo")

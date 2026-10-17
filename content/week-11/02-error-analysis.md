@@ -5,7 +5,7 @@ week: 11
 order: 2
 minutes: 50
 objectives:
-  - run the error-analysis process: sample, annotate, build a taxonomy, count
+  - "run the error-analysis process: sample, annotate, build a taxonomy, count"
   - write open-ended failure notes before choosing categories
   - sample traces across features, scenarios and personas
   - know when you've annotated enough

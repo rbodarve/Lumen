@@ -1,34 +1,10 @@
 """Offscreen smoke test of the real main window: clicks through the main actions with no visible window."""
-import os
+import re
 from datetime import date
 
 import pytest
 
-os.environ["QT_QPA_PLATFORM"] = "offscreen"  # must be set before Qt starts
-QtWidgets = pytest.importorskip("PySide6.QtWidgets")
-
-from lumen.content import load_course  # noqa: E402
-from lumen.db import Database  # noqa: E402
-from lumen.search import SearchIndex  # noqa: E402
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
-
-
-@pytest.fixture
-def win(app, tmp_path):
-    from lumen.ui.main_window import MainWindow
-    course = load_course()
-    db = Database(tmp_path / "t.db")
-    si = SearchIndex(tmp_path / "s.db")
-    si.index_course(course)
-    w = MainWindow(course, db, si)
-    yield w
-    w.close()
-    db.close()
-    si.close()
+pytest.importorskip("PySide6.QtWidgets")
 
 
 def test_complete_note_bookmark_and_time(win):
@@ -38,7 +14,7 @@ def test_complete_note_bookmark_and_time(win):
     win.act_complete.trigger()
     assert lid in db.completed_ids()
     assert win.current_lesson == lid  # marking complete keeps you on the lesson
-    assert win.act_cards.text() == "Review cards (3)"
+    assert win.act_cards.text() == f"Review cards ({len(win.course.lesson(lid).cards)})"
     win.act_bookmark.trigger()
     assert db.bookmarked_ids() == [lid]
     win.notes.setPlainText("remember f-strings")
@@ -46,7 +22,7 @@ def test_complete_note_bookmark_and_time(win):
     assert db.get_note(lid) == "remember f-strings"
     win.isActiveWindow = lambda: True
     win._tick()
-    assert db.seconds_on(date.today().isoformat()) == 60
+    assert db.total_seconds() == 60  # no date lookup: safe across midnight
 
 
 def test_quiz_ignores_empty_answer(win):
@@ -120,20 +96,24 @@ def test_exercise_tracking_and_auto_check(win, tmp_path, monkeypatch):
     from PySide6.QtCore import QUrl
     from lumen import checker
     monkeypatch.setattr(checker, "work_file", lambda lid, week, eid, root=None: tmp_path / "work" / f"{lid}__{eid}.py")
-    lid = "w01-00-welcome"
+    lesson = win.course.lesson("w01-00-welcome")
+    lid = lesson.id
+    auto = next(x for x in lesson.exercises if x.auto_checked)
+    m1, m2 = [x.id for x in lesson.exercises if x is not auto][:2]
+    key = f"{lid}:{auto.id}"
     win._select_lesson(lid)
     link = lambda s: win._on_link(QUrl(s))  # noqa: E731
-    link(f"lumen:exercise?lesson={lid}&id=e1&status=done")
-    link(f"lumen:exercise?lesson={lid}&id=e2&status=needed_solution")
-    assert win.db.exercise_statuses() == {f"{lid}:e1": "done", f"{lid}:e2": "needed_solution"}
-    link(f"lumen:exfile?lesson={lid}&id=e3")
-    f = tmp_path / "work" / f"{lid}__e3.py"
-    assert f.exists() and "def mean" in f.read_text()
-    link(f"lumen:excheck?lesson={lid}&id=e3")  # starter only: checks fail, not marked done
-    assert win.db.latest_runs()[f"{lid}:e3"]["passed"] < 3 and f"{lid}:e3" not in win.db.exercise_statuses()
-    f.write_text("def mean(xs):\n    return sum(xs) / len(xs) if xs else 0.0\n")
-    link(f"lumen:excheck?lesson={lid}&id=e3")  # all checks pass -> marked done automatically
-    assert win.db.latest_runs()[f"{lid}:e3"]["passed"] == 3 and win.db.exercise_statuses()[f"{lid}:e3"] == "done"
+    link(f"lumen:exercise?lesson={lid}&id={m1}&status=done")
+    link(f"lumen:exercise?lesson={lid}&id={m2}&status=needed_solution")
+    assert win.db.exercise_statuses() == {f"{lid}:{m1}": "done", f"{lid}:{m2}": "needed_solution"}
+    link(f"lumen:exfile?lesson={lid}&id={auto.id}")
+    f = tmp_path / "work" / f"{lid}__{auto.id}.py"
+    assert f.exists() and auto.starter.strip() in f.read_text(encoding="utf-8")
+    link(f"lumen:excheck?lesson={lid}&id={auto.id}")  # starter only: checks fail, not marked done
+    assert win.db.latest_runs()[key]["passed"] < len(auto.checks) and key not in win.db.exercise_statuses()
+    f.write_text("\n\n".join(re.findall(r"```python\n(.*?)```", auto.solution, re.S)), encoding="utf-8")
+    link(f"lumen:excheck?lesson={lid}&id={auto.id}")  # all checks pass -> marked done automatically
+    assert win.db.latest_runs()[key]["passed"] == len(auto.checks) and win.db.exercise_statuses()[key] == "done"
     assert win.stats()["exercises_attempted"] == 3
 
 

@@ -2,6 +2,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+import pytest
+
 from lumen import library, paths, views
 from lumen.content import load_course
 from lumen.db import Database
@@ -32,8 +34,9 @@ def test_notebook_and_mdx_conversion(tmp_path: Path):
 def test_transcript_lookup_for_a_series():
     course = load_course(paths.CONTENT)
     files = library.transcript_files(course.resources["yt-3b1b-essence-linear-algebra"])
-    if files:  # transcripts are git-ignored; only present on the study machine
-        assert files[0].name.startswith("3b1b-linalg-")
+    if not files:
+        pytest.skip("transcripts are git-ignored: only present on the study machine")
+    assert files[0].name.startswith("3b1b-linalg-")
 
 
 def test_fts_query_is_safe():

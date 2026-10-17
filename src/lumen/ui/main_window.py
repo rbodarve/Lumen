@@ -152,6 +152,10 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(self.view)
         show_html(self.view, html)
 
+    def _exercise_keys(self) -> set[str]:
+        """Keys of the exercises in the current content (stored rows may name removed ones)."""
+        return {views.exercise_key(l, x) for l in self.course.lessons for x in l.exercises}
+
     def stats(self) -> dict:
         today = date.today()
         start, total_weeks, per_week = pace_settings(self.db)
@@ -160,7 +164,7 @@ class MainWindow(QMainWindow):
         act = actual_week([[l.id for l in w.lessons] for w in self.course.weeks], done)
         days = {date.fromisoformat(d) for d in self.db.study_days()}
         monday = today - timedelta(days=today.weekday())
-        ex_keys = {views.exercise_key(l, x) for l in self.course.lessons for x in l.exercises}
+        ex_keys = self._exercise_keys()
         ex_status = {k: s for k, s in self.db.exercise_statuses().items() if k in ex_keys}
         return {"expected_week": exp, "actual_week": act, "pace": pace_message(exp, act, per_week),
                 "streak": streak(days, today), "minutes_today": self.db.seconds_on(today.isoformat()) // 60,
@@ -173,8 +177,9 @@ class MainWindow(QMainWindow):
     def show_home(self) -> None:
         self.tree.clearSelection()
         self._set_context(None, None)
-        weak = weak_lessons(self.db.quiz_accuracy_by_lesson(), self.db.card_lapses_by_lesson(), self.db.exercise_stats_by_lesson())
         known = {(q.lesson_id, q.id) for l in self.course.lessons for q in l.questions}
+        weak = weak_lessons(self.db.quiz_accuracy_by_lesson(known), self.db.card_lapses_by_lesson(),
+                            self.db.exercise_stats_by_lesson(self._exercise_keys()))
         n_wrong = sum(1 for k in self.db.wrong_questions() if k in known)
         extra = views.weak_topics_html(self.course, weak, n_wrong) + views.bookmarks_html(self.course, self.db.bookmarked_ids())
         self._page(views.welcome_page(self.course, self.db.completed_ids(), self.stats(), extra))
@@ -205,12 +210,12 @@ class MainWindow(QMainWindow):
                 self._open_path(p, rid)
         elif action == "transcript":
             files = library.transcript_files(self.course.resources.get(rid, {}))
-            n = int(q.get("n", 0))
-            if 0 <= n < len(files):
-                self._page(views.transcript_page(self.course, rid, files[n]))
+            n = q.get("n", "0")
+            if n.isdigit() and int(n) < len(files):  # a hand-made link may carry a non-number
+                self._page(views.transcript_page(self.course, rid, files[int(n)]))
         elif action == "lesson":
             self._select_lesson(rid)
-        elif action == "resolve":
+        elif action == "resolve" and rid.isdigit():
             self.db.resolve_error_report(int(rid))
             self.show_reports()
         elif action == "reports":
@@ -249,7 +254,8 @@ class MainWindow(QMainWindow):
             finally:
                 QApplication.restoreOverrideCursor()
             self.db.record_run(key, lesson.id, run["passed"], run["total"], json.dumps(run))
-            if run["total"] and run["passed"] == run["total"] and not run.get("error"):
+            passed = run["total"] and run["passed"] == run["total"] and not run.get("error")
+            if passed and self.db.exercise_statuses().get(key) != "needed_solution":  # passing after the solution is still "needed"
                 self.db.set_exercise_status(key, lesson.id, "done")
         self._scroll_to = f"ex-{ex.id}"
         self.open_lesson(lesson.id)

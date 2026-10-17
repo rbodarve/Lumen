@@ -96,7 +96,8 @@ class QuizWidget(QWidget):
             self.group = QButtonGroup(self)
             self.group.setExclusive(q.type == "mcq")
             for n, c in enumerate(q.choices):
-                w = QRadioButton(c) if q.type == "mcq" else QCheckBox(c)
+                label = c.replace("&", "&&")  # Qt reads a single & as a keyboard-shortcut marker and hides it
+                w = QRadioButton(label) if q.type == "mcq" else QCheckBox(label)
                 self.group.addButton(w, n)
                 self.inputs.addWidget(w)
         else:

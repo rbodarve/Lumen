@@ -51,6 +51,11 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def local_date(ts: str) -> str:
+    """The learner's calendar date of a stored UTC timestamp."""
+    return datetime.fromisoformat(ts).astimezone().date().isoformat()
+
+
 class Database:
     def __init__(self, path: Path | str):
         if str(path) != ":memory:":
@@ -119,14 +124,17 @@ class Database:
             self.conn.execute("INSERT INTO quiz_attempts (lesson_id, question_id, correct, answered_at) VALUES (?, ?, ?, ?)",
                               (lesson_id, question_id, int(correct), now()))
 
-    def quiz_accuracy_by_lesson(self) -> dict[str, tuple[int, int]]:
-        """lesson_id -> (correct, total) using each question's most recent answer."""
-        rows = self.conn.execute(
-            "SELECT lesson_id, SUM(correct), COUNT(*) FROM ("
-            "  SELECT lesson_id, question_id, correct FROM quiz_attempts a WHERE id = ("
-            "    SELECT MAX(id) FROM quiz_attempts b WHERE b.lesson_id = a.lesson_id AND b.question_id = a.question_id))"
-            " GROUP BY lesson_id")
-        return {r[0]: (int(r[1]), int(r[2])) for r in rows}
+    def quiz_accuracy_by_lesson(self, keep: set[tuple[str, str]] | None = None) -> dict[str, tuple[int, int]]:
+        """lesson_id -> (correct, total) using each question's most recent answer.
+        keep: only these (lesson_id, question_id) pairs, so removed questions stop counting."""
+        out: dict[str, tuple[int, int]] = {}
+        for lid, qid, ok in self.conn.execute(
+                "SELECT lesson_id, question_id, correct FROM quiz_attempts a WHERE id = ("
+                " SELECT MAX(id) FROM quiz_attempts b WHERE b.lesson_id = a.lesson_id AND b.question_id = a.question_id)"):
+            if keep is None or (lid, qid) in keep:
+                c, t = out.get(lid, (0, 0))
+                out[lid] = (c + ok, t + 1)
+        return out
 
     def wrong_questions(self) -> list[tuple[str, str]]:
         """(lesson_id, question_id) pairs whose most recent answer was wrong."""
@@ -146,10 +154,14 @@ class Database:
     def exercise_statuses(self) -> dict[str, str]:
         return {r[0]: r[1] for r in self.conn.execute("SELECT exercise_key, status FROM exercise_progress")}
 
-    def exercise_stats_by_lesson(self) -> dict[str, tuple[int, int]]:
-        """lesson_id -> (needed_solution, attempted)."""
-        rows = self.conn.execute("SELECT lesson_id, SUM(status='needed_solution'), COUNT(*) FROM exercise_progress GROUP BY lesson_id")
-        return {r[0]: (int(r[1]), int(r[2])) for r in rows}
+    def exercise_stats_by_lesson(self, keep: set[str] | None = None) -> dict[str, tuple[int, int]]:
+        """lesson_id -> (needed_solution, attempted). keep: only these exercise keys."""
+        out: dict[str, tuple[int, int]] = {}
+        for key, lid, status in self.conn.execute("SELECT exercise_key, lesson_id, status FROM exercise_progress"):
+            if keep is None or key in keep:
+                n, t = out.get(lid, (0, 0))
+                out[lid] = (n + (status == "needed_solution"), t + 1)
+        return out
 
     def record_run(self, key: str, lesson_id: str, passed: int, total: int, details: str) -> None:
         with self.conn:
@@ -235,8 +247,9 @@ class Database:
     def search_notes(self, words: list[str]) -> list[sqlite3.Row]:
         if not words:
             return []
-        where = " AND ".join("body LIKE ?" for _ in words)
-        return list(self.conn.execute(f"SELECT * FROM notes WHERE {where}", [f"%{w}%" for w in words]))
+        where = " AND ".join("body LIKE ? ESCAPE '\\'" for _ in words)  # escaped so % and _ match literally
+        esc = [w.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") for w in words]
+        return list(self.conn.execute(f"SELECT * FROM notes WHERE {where}", [f"%{w}%" for w in esc]))
 
     def toggle_bookmark(self, lesson_id: str) -> bool:
         with self.conn:

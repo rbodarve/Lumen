@@ -8,7 +8,7 @@ objectives:
   - create tensors, and know their dtype, shape and device
   - move between NumPy and PyTorch, and know when memory is shared
   - compute gradients automatically with requires_grad and backward()
-  - avoid the classic autograd traps: accumulating .grad, tracking what shouldn't be tracked, .item() and .detach()
+  - "avoid the classic autograd traps: accumulating .grad, tracking what shouldn't be tracked, .item() and .detach()"
   - check that autograd reproduces the backprop you wrote by hand
 sources:
   - {id: yt-loeber-pytorch-tutorials, scope: "Videos 2-4: tensor basics, autograd, backpropagation (online; transcripts pending)"}

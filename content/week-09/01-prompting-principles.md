@@ -6,9 +6,9 @@ order: 1
 minutes: 50
 objectives:
   - think of a prompt as conditioning the model's distribution, not as a magic incantation
-  - structure a prompt: role, context, instructions, format, examples
+  - "structure a prompt: role, context, instructions, format, examples"
   - use delimiters to separate data from instructions
-  - treat prompts as code: templates, versions, logging the rendered prompt, tests
+  - "treat prompts as code: templates, versions, logging the rendered prompt, tests"
   - reduce hallucination with explicit "I don't know" instructions and grounding
 sources:
   - {id: eyan-prompting, scope: "Assign roles; structured input and output; instructions on p.8", page: 2}

@@ -6,13 +6,13 @@ from lumen.content import load_course, load_exercises
 def test_sample_exercises_load_and_render():
     course = load_course(paths.CONTENT)
     lesson = course.lesson("w01-00-welcome")
-    assert [x.id for x in lesson.exercises] == ["e1", "e2", "e3"]
-    assert lesson.exercises[1].minutes == 10 and len(lesson.exercises[1].hints) == 2
-    assert not lesson.exercises[0].auto_checked and lesson.exercises[2].auto_checked
+    exs = lesson.exercises
+    assert any(x.auto_checked for x in exs) and not all(x.auto_checked for x in exs)  # the sample shows both kinds
     html = views.lesson_page(course, lesson, completed=False, verified=False)
     assert "<h2 id='exercises'>Exercises</h2>" in html
-    assert html.count("<details class='hint'>") == 5 and html.count("<details class='solution'>") == 3
-    assert html.count("status=done") == 3 and "lumen:exfile?" in html  # tracking buttons + create-file for e3
+    assert html.count("<details class='hint'>") == sum(len(x.hints) for x in exs)
+    assert html.count("<details class='solution'>") == sum(1 for x in exs if x.solution)
+    assert html.count("status=done") == len(exs) and "lumen:exfile?" in html  # tracking buttons + create-file
 
 
 def test_exercise_duplicate_ids_rejected(tmp_path):

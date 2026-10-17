@@ -6,7 +6,7 @@ order: 6
 minutes: 50
 objectives:
   - scope a capstone you can actually finish in the buffer week
-  - write a design doc: problem, users, evals, architecture, risks, milestones
+  - "write a design doc: problem, users, evals, architecture, risks, milestones"
   - define done before you start building
   - choose an evaluation set first, as week 11 taught
   - plan what to keep learning after the course ends

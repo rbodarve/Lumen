@@ -1,19 +1,10 @@
 """Fixes from the UI/UX review (2026-09-21)."""
-import os
-
 import pytest
 
-os.environ["QT_QPA_PLATFORM"] = "offscreen"  # must be set before Qt starts
-QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+pytest.importorskip("PySide6.QtWidgets")
 
 from lumen.content import load_course  # noqa: E402
-from lumen.db import Database  # noqa: E402
 from lumen.search import SearchIndex, plain_text  # noqa: E402
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 def test_plain_text_strips_markdown_for_snippets():
@@ -41,14 +32,8 @@ def test_lesson_snippets_have_no_markdown(tmp_path):
     si.close()
 
 
-def test_quiz_choices_sit_near_the_question(app, tmp_path):
+def test_quiz_choices_sit_near_the_question(app, win):
     """The question view must not eat the spare height, stranding the choices at the window bottom."""
-    from lumen.ui.main_window import MainWindow
-    course = load_course()
-    db = Database(tmp_path / "t.db")
-    si = SearchIndex(tmp_path / "s.db")
-    si.index_course(course)
-    win = MainWindow(course, db, si)
     win.resize(1400, 900)
     win._select_lesson("w01-04-loops")
     win.act_quiz.trigger()
@@ -60,7 +45,3 @@ def test_quiz_choices_sit_near_the_question(app, tmp_path):
     win.resize(1000, 600)  # the bound follows the window down
     app.processEvents()
     assert quiz.view.height() <= 340
-
-    win.close()
-    db.close()
-    si.close()

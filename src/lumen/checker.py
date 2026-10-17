@@ -20,6 +20,7 @@ from lumen import paths
 
 TIMEOUT_S = 20  # PyTorch alone can take 3-5 s to import cold
 
+_MARKER = "@@lumen-result@@"  # the runner prints this right before its JSON line
 _RUNNER = r"""
 import contextlib, importlib.util, io, json, sys, traceback
 spec = json.load(sys.stdin)
@@ -44,7 +45,7 @@ for c in spec["checks"]:
         results.append({"name": c["name"], "ok": False, "msg": str(e) or "check failed"})
     except BaseException as e:
         results.append({"name": c["name"], "ok": False, "msg": f"{type(e).__name__}: {e}"})
-print(json.dumps({"results": results, "error": error, "output": output[-2000:]}))
+print("\n" + spec["marker"] + json.dumps({"results": results, "error": error, "output": output[-2000:]}), flush=True)
 """
 
 
@@ -67,7 +68,7 @@ def run_checks(path: Path, checks: list[dict], timeout: int = TIMEOUT_S) -> dict
     total = len(checks)
     if not path.exists():
         return {"passed": 0, "total": total, "results": [], "error": "Your file doesn't exist yet: press 'Create my file' first.", "output": ""}
-    payload = json.dumps({"path": str(path), "checks": checks})
+    payload = json.dumps({"path": str(path), "checks": checks, "marker": _MARKER})
     env = {**os.environ, "MPLBACKEND": "Agg"}  # plotting exercises draw off-screen: no windows pop up during checks
     try:
         proc = subprocess.run([sys.executable, "-c", _RUNNER], input=payload, capture_output=True, text=True,
@@ -76,7 +77,7 @@ def run_checks(path: Path, checks: list[dict], timeout: int = TIMEOUT_S) -> dict
         return {"passed": 0, "total": total, "results": [], "output": "",
                 "error": f"Your code took longer than {timeout} s. Check for an endless loop or a very slow computation."}
     try:
-        data = json.loads(proc.stdout.strip().splitlines()[-1])
+        data = json.loads(proc.stdout.rpartition(_MARKER)[2].splitlines()[0])  # learner output may follow (atexit, threads)
     except (IndexError, json.JSONDecodeError):
         return {"passed": 0, "total": total, "results": [], "output": "", "error": (proc.stderr or "The checker failed.")[-1500:]}
     data["passed"] = sum(1 for r in data["results"] if r["ok"])

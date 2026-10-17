@@ -6,7 +6,7 @@ order: 2
 minutes: 50
 objectives:
   - explain why one-hot vectors are a poor representation and what dense embeddings fix
-  - state the distributional idea: a word is described by the contexts it appears in
+  - "state the distributional idea: a word is described by the contexts it appears in"
   - describe word2vec (skip-gram with negative sampling) and what its vector arithmetic showed
   - build embeddings from a co-occurrence matrix with PPMI and SVD, and rank words by cosine similarity
   - distinguish static embeddings from the contextual vectors inside a transformer

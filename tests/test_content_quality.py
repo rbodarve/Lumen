@@ -25,11 +25,11 @@ def test_solution_passes_and_starter_fails(lesson, ex, tmp_path):
     blocks = CODE.findall(ex.solution)
     assert blocks, "an auto-checked exercise needs a ```python solution block"
     f = tmp_path / "solution.py"
-    f.write_text("\n\n".join(blocks))
+    f.write_text("\n\n".join(blocks), encoding="utf-8")
     run = checker.run_checks(f, ex.checks)
     assert run["error"] is None, run["error"]
     assert run["passed"] == run["total"], [r for r in run["results"] if not r["ok"]]
-    f.write_text(ex.starter or "\n")
+    f.write_text(ex.starter or "\n", encoding="utf-8")
     starter_run = checker.run_checks(f, ex.checks)
     assert starter_run["passed"] < starter_run["total"], "the starter code already passes every check"
 

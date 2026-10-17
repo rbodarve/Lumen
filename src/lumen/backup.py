@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from lumen.content import Course
-from lumen.db import Database
+from lumen.db import Database, local_date
 
 
 def reports_markdown(db: Database, course: Course) -> str:
@@ -15,7 +15,7 @@ def reports_markdown(db: Database, course: Course) -> str:
     out = [f"# Open problem reports ({len(rows)})\n"]
     for r in rows:
         title = getattr(course.lesson(r["lesson_id"]), "title", r["lesson_id"])
-        out.append(f"## {title}\n\n- lesson id: `{r['lesson_id']}`\n- report #{r['id']}, {r['created_at'][:10]}\n\n{r['body']}\n")
+        out.append(f"## {title}\n\n- lesson id: `{r['lesson_id']}`\n- report #{r['id']}, {local_date(r['created_at'])}\n\n{r['body']}\n")
     return "\n".join(out)
 
 

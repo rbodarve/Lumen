@@ -5,7 +5,7 @@ week: 6
 order: 6
 minutes: 50
 objectives:
-  - run the standard sanity checks: initial loss, overfit one batch, loss curves
+  - "run the standard sanity checks: initial loss, overfit one batch, loss curves"
   - diagnose a learning rate that's too low, good, too high or divergent
   - recognise the silent bugs (double softmax, missing zero_grad, broadcasting shapes, wrong mode)
   - handle NaNs and exploding gradients with checks and gradient clipping

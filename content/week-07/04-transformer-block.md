@@ -7,7 +7,7 @@ minutes: 55
 objectives:
   - explain why attention is split into several heads, and how the split is implemented
   - describe positional encodings, and why they're needed
-  - assemble a transformer block: attention, feed-forward, residuals and layer norm
+  - "assemble a transformer block: attention, feed-forward, residuals and layer norm"
   - distinguish encoder-only, decoder-only and encoder-decoder models
   - count a model's parameters and say where they live
 sources:

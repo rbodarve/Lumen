@@ -8,7 +8,7 @@ objectives:
   - explain why output tokens dominate both latency and cost
   - compute cost per request and project it to a monthly bill
   - budget latency per stage and report percentiles, not averages
-  - apply the levers in order of effect: fewer output tokens, routing, caching, streaming
+  - "apply the levers in order of effect: fewer output tokens, routing, caching, streaming"
   - benchmark before optimising, and distrust aging tool comparisons
 sources:
   - {id: hamel-llm-latency, scope: "Background and method: hold variables fixed and benchmark (the 2023 tool rankings are dated)", page: 2}

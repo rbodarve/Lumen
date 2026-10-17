@@ -24,7 +24,7 @@ class CardsWidget(QWidget):
         super().__init__(parent)
         self.db = db
         self.queue: list[Card] = []
-        self.done = 0
+        self.seen: set[str] = set()  # cards graded this session; a repeat after "Again" counts once
         self.relearn: set[str] = set()
 
         self.view = web_view(self)
@@ -60,7 +60,7 @@ class CardsWidget(QWidget):
         self._fit_view()
 
     def start(self, cards: list[Card]) -> None:
-        self.queue, self.done, self.relearn = list(cards), 0, set()
+        self.queue, self.relearn, self.seen = list(cards), set(), set()
         self._show_front()
 
     def _card_html(self, c: Card, back: bool) -> str:
@@ -71,8 +71,8 @@ class CardsWidget(QWidget):
 
     def _show_front(self) -> None:
         if not self.queue:
-            if self.done:
-                body = (f"<h1>All done for now</h1><p>You reviewed {self.done} card(s). "
+            if self.seen:
+                body = (f"<h1>All done for now</h1><p>You reviewed {len(self.seen)} card(s). "
                         "Come back when more are due.</p>")
             else:  # nothing was due in the first place: say why, rather than implying you just finished
                 body = ("<h1>No cards due</h1><p>A lesson's flashcards join your review schedule when you "
@@ -86,7 +86,7 @@ class CardsWidget(QWidget):
             return
         c = self.queue[0]
         show_html(self.view, self._card_html(c, back=False))
-        self.progress.setText(f"{len(self.queue)} left · {self.done} reviewed")
+        self.progress.setText(f"{len(self.queue)} left · {len(self.seen)} reviewed")
         self.btn_show.setEnabled(True)
         for b in self.grade_buttons.values():
             b.setEnabled(False)
@@ -110,6 +110,6 @@ class CardsWidget(QWidget):
         if q < 3 and c.key not in self.relearn:  # missed: see it once more in this session
             self.relearn.add(c.key)
             self.queue.append(c)
-        self.done += 1
+        self.seen.add(c.key)
         self.reviewed.emit()
         self._show_front()

@@ -6,7 +6,7 @@ order: 3
 minutes: 55
 objectives:
   - explain why parsing free text is fragile and structured output isn't
-  - define a schema with Pydantic: types, constraints, enums, optional fields
+  - "define a schema with Pydantic: types, constraints, enums, optional fields"
   - add field and model validators that encode business rules
   - generate a JSON schema for an API's structured-output or tool-calling feature
   - implement the retry-on-validation-error loop that Instructor popularised
