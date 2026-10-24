@@ -50,7 +50,7 @@ sources:                        # ids from resources.yaml + which part (+ option
   - {id: mml-book, scope: "7.1 Gradient descent", page: 236}
 verified: false                 # set true once you've checked it against the sources
 ---
-Markdown body. Inline math $a^2+b^2=c^2$, display math $$\sum_i x_i$$, fenced ```python code.
+Markdown body. Inline math $a^2+b^2=c^2$, display math $$\sum_i x_i$$, fenced ```python code blocks.
 ```
 
 Side files next to a lesson (all optional): `NN-slug.quiz.yaml` (mcq / multi / short questions),
