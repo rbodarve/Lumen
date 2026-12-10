@@ -13,6 +13,21 @@ def test_every_curriculum_loads_without_problems():
         assert course.problems == []
 
 
+def test_legacy_data_moves_into_default_curriculum_once(tmp_path, capsys):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "lumen.db").write_text("old progress")
+    (tmp_path / "data" / "search.db").write_text("old index")
+    paths.move_legacy_data(tmp_path)
+    new = tmp_path / "data" / paths.DEFAULT_CURRICULUM
+    assert (new / "lumen.db").read_text() == "old progress" and (new / "search.db").read_text() == "old index"
+    assert not (tmp_path / "data" / "lumen.db").exists()
+    # a second old copy never overwrites the moved one; it stays and is reported
+    (tmp_path / "data" / "lumen.db").write_text("stray copy")
+    paths.move_legacy_data(tmp_path)
+    assert (new / "lumen.db").read_text() == "old progress"
+    assert (tmp_path / "data" / "lumen.db").exists() and "was not moved" in capsys.readouterr().err
+
+
 def test_last_completed():
     db = Database(":memory:")
     assert db.last_completed() is None

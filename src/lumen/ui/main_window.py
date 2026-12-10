@@ -529,16 +529,20 @@ class MainWindow(QMainWindow):
 def run(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lumen")
     parser.add_argument("--open", help="lesson id to open at start")
-    parser.add_argument("--screenshot", help="save a PNG of the window after loading, then quit (for testing)")
+    parser.add_argument("--screenshot", help="save a PNG after loading, then quit (for testing). Shows the picker "
+                        "unless --curriculum, --open, --action or --db opens a curriculum directly")
     parser.add_argument("--scroll", type=int, default=0, help="with --screenshot: scroll the page down this many pixels first")
-    parser.add_argument("--db", help="use this database file instead of data/lumen.db (for testing)")
+    parser.add_argument("--db", help="use this database file instead of data/<curriculum>/lumen.db (for testing). "
+                        "One file holds one curriculum, so --db opens it directly and turns off switching")
     parser.add_argument("--action", choices=["quiz", "cards", "week", "library", "search", "resource", "open", "link"],
                         help="with --screenshot: open this screen first")
     parser.add_argument("--arg", default="", help="argument for --action (search text or resource id)")
-    parser.add_argument("--curriculum", help="open this curriculum (folder name under content/) without the picker")
+    parser.add_argument("--curriculum", help="open this curriculum (folder name under content/) without the picker; "
+                        f"--open, --action, --db and --list-reports use {paths.DEFAULT_CURRICULUM} when it is left out")
     parser.add_argument("--list-reports", action="store_true",
                         help="print open problem reports as Markdown and exit (for content sessions; no window)")
     args, qt_args = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
+    paths.move_legacy_data()
     if args.list_reports:
         cid = args.curriculum or paths.DEFAULT_CURRICULUM
         db = Database(args.db or paths.db_path(cid))
@@ -553,7 +557,8 @@ def run(argv: list[str] | None = None) -> int:
         course = load_course(paths.content_dir(cid))
         search = SearchIndex(paths.data_dir(cid) / "search.db")  # creates data/<cid>/ on first use
         search.index_course(course)
-        win = MainWindow(course, Database(args.db or paths.db_path(cid)), search, on_switch=lambda: show_picker(win))
+        win = MainWindow(course, Database(args.db or paths.db_path(cid)), search,
+                         on_switch=None if args.db else lambda: show_picker(win))
         win.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)  # a switch frees the old window and its web view
         win.show()
         if pickers:
@@ -568,7 +573,7 @@ def run(argv: list[str] | None = None) -> int:
             win.db.close()
             win.search.close()
 
-    if not (args.curriculum or args.open or args.action):
+    if not (args.curriculum or args.open or args.action or args.db):
         show_picker()
         if args.screenshot:
             QTimer.singleShot(1500, lambda: (pickers[-1].grab().save(args.screenshot), app.quit()))

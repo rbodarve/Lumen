@@ -1,4 +1,4 @@
-"""SQLite storage for personal study data (data/lumen.db). No Qt here (testable).
+"""SQLite storage for personal study data (data/<curriculum>/lumen.db). No Qt here (testable).
 
 Migrations are numbered; PRAGMA user_version records how many have been applied.
 Never edit an old migration: add a new one.

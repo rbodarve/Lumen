@@ -17,7 +17,7 @@ lumen/
     library.py          how to open each resource (PDF, HTML book, docs folder, notebook, transcript)
     search.py           FTS5 index in data/search.db (lessons, exercises, cards, quiz, library text)
     backup.py           personal backups + problem-report export
-    db.py               SQLite (data/lumen.db) with numbered migrations
+    db.py               SQLite (data/<curriculum>/lumen.db) with numbered migrations
     offline.py          blocks every http(s) request from the web view; opens web links in the browser
     ui/                 Qt widgets (start picker, main window, quiz, flashcards, pace dialog)
     assets/             lumen.css, katex/ (vendored, MIT)
@@ -65,7 +65,7 @@ Internal links usable inside lesson Markdown (handled by the app, never go onlin
 `[MML ch. 7](lumen:open?id=mml-book&page=236)` opens a PDF at a page;
 `[card](lumen:resource?id=chip-agents)` shows a resource card; `[lesson](lumen:lesson?id=w01-02-...)` jumps to a lesson.
 
-## Database (SQLite, data/lumen.db)
+## Database (SQLite, data/<curriculum>/lumen.db; one per curriculum)
 Schema version in `PRAGMA user_version`; each migration is a numbered SQL block applied once.
 - `lesson_progress(lesson_id PK, status, started_at, completed_at, seconds_spent)`
 - `lesson_verified(lesson_id PK, verified_at)`
@@ -76,6 +76,15 @@ Schema version in `PRAGMA user_version`; each migration is a numbered SQL block 
 - `study_log(day, seconds)`, `settings(key PK, value)`  (pace, target, UI state)
 - `exercise_progress(exercise_key PK, lesson_id, status done|needed_solution, updated_at)`,
   `exercise_runs(id, exercise_key, lesson_id, passed, total, details JSON, ran_at)`  (migration 3)
+
+A database from before curricula (data/lumen.db, data/search.db) moves into data/ai-ml-engineering/ at
+start (paths.move_legacy_data); it never overwrites, and a second copy stays in place with a warning.
+
+## Command line (`./run_lumen.sh --help`)
+- No options: the picker. `--curriculum <id>` opens one curriculum directly.
+- `--open`, `--action`, `--list-reports` and `--db` use ai-ml-engineering unless `--curriculum` names another.
+- `--screenshot x.png` saves the picker, or the curriculum window when one of the options above opens it.
+- `--db <file>` (testing): one file = one curriculum, so it opens directly and "Switch curriculum" is off.
 
 ## Rules the code must keep
 - Offline: the web view may only load local files and inline data; http(s) is blocked (offline.py).
