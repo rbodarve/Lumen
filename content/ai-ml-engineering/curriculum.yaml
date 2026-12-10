@@ -1,6 +1,8 @@
 # Lumen curriculum: weekly core sets (~6h of outside material) + optional extras.
 # Generated 2026-09-19 from resources.yaml. Edit freely; ids must exist in resources.yaml.
 version: 1
+name: AI/ML Engineering
+intro: "Your offline AI engineering course: 12 weeks plus a buffer week."
 updated: '2026-09-19'
 budget:
   hours_per_day: 3
@@ -36,12 +38,11 @@ weeks:
   - id: python-tutorial-312
     scope: Sections 3-5 (reference while coding)
     est_hours: 1.5
-  - id: dlai-ai-python-beginners
-    scope: Course 1 modules that match the lessons (online)
+  - id: yt-fcc-learn-python
+    scope: Sections that match the week's lessons (video; transcript pending)
     est_hours: 1.5
     online_or_pending: true
   optional:
-  - yt-fcc-learn-python
   - web-real-python
 - week: 2
   title: Python foundations II + tooling
@@ -67,7 +68,6 @@ weeks:
     est_hours: 0.4
     dated: true
   optional:
-  - dlai-ai-python-beginners
   - fsdl-l2-dev-infra
   - yt-fcc-learn-python
   - web-real-python
@@ -91,8 +91,6 @@ weeks:
     scope: Chapter 2 (linear algebra), selected sections
     est_hours: 1.2
   optional:
-  - dlai-slides-math
-  - dlai-math-for-ml
   - mlabonne-llm-course
   - web-immersive-linear-algebra
   - web-khan-linear-algebra
@@ -120,8 +118,6 @@ weeks:
     est_hours: 0.5
     online_or_pending: true
   optional:
-  - dlai-slides-math
-  - dlai-math-for-ml
   - mlabonne-llm-course
   - web-immersive-linear-algebra
   - web-khan-calculus
@@ -134,7 +130,7 @@ weeks:
   - overfitting and regularisation
   - metrics
   - scikit-learn workflow
-  core_hours_est: 5.5
+  core_hours_est: 4.5
   core:
   - id: python-data-science-handbook
     scope: Chapter 5 (machine learning), selected sections
@@ -151,13 +147,7 @@ weeks:
     scope: Whole post
     est_hours: 0.4
     dated: true
-  - id: dlai-mly
-    scope: Chapters on dev/test sets and error analysis (after download)
-    est_hours: 1.0
-    online_or_pending: true
   optional:
-  - dlai-slides-mls
-  - dlai-ml-specialization
   - eyan-unit-testing-ml
   - eyan-design-patterns
   - mlabonne-llm-course
@@ -172,7 +162,7 @@ weeks:
   - tensors and autograd
   - training loops
   - debugging training
-  core_hours_est: 5.5
+  core_hours_est: 5.0
   core:
   - id: yt-3b1b-what-is-a-neural-network
     scope: Whole video
@@ -188,16 +178,14 @@ weeks:
     scope: Lecture notes
     est_hours: 0.5
     dated: true
-  - id: dlai-slides-dls
-    scope: Course 1 slides (after download)
-    est_hours: 1.5
-    online_or_pending: true
+  - id: mml-book
+    scope: Section 5.6 Backpropagation and Automatic Differentiation
+    est_hours: 1.0
   - id: lilog-overfit
     scope: Sections 1-2
     est_hours: 0.4
     dated: true
   optional:
-  - dlai-dl-specialization
   - mlabonne-llm-course
   - yt-fcc-deep-learning-crash-course
   - web-fastai-practical-dl
@@ -209,7 +197,7 @@ weeks:
   - attention
   - the transformer
   - 'sampling: temperature, top-k, top-p'
-  core_hours_est: 5.1
+  core_hours_est: 4.8
   core:
   - id: hamel-tokenizer-gotchas
     scope: Whole note
@@ -230,10 +218,10 @@ weeks:
     est_hours: 1.0
     online_or_pending: true
     dated: true
-  - id: dlai-attention-transformers
-    scope: Whole short course (online)
-    est_hours: 1.3
-    online_or_pending: true
+  - id: lilog-attention
+    scope: Sections on self-attention and the transformer
+    est_hours: 1.0
+    dated: true
   - id: fsdl-llm-foundations
     scope: Whole lecture
     est_hours: 0.8
@@ -245,10 +233,7 @@ weeks:
     scope: First half
     est_hours: 0.4
   optional:
-  - dlai-slides-nlp
-  - dlai-nlp-guide
   - lilog-word-embedding
-  - lilog-attention
   - lilog-generalized-lm
   - lilog-transformer-family-v2
   - fsdl-l7-foundation-models
@@ -303,8 +288,6 @@ weeks:
     scope: Sections on chain-of-thought and test-time compute
     est_hours: 0.5
   optional:
-  - dlai-genai-with-llms
-  - dlai-post-training
   - lilog-scaling-laws
   - lilog-human-data
   - lilog-reward-hacking
@@ -378,8 +361,6 @@ weeks:
     est_hours: 0.6
     dated: true
   optional:
-  - dlai-pydantic-llm
-  - dlai-rag
   - lilog-odqa
   - hamel-show-me-the-prompt
   - hamel-rag-not-dead
@@ -434,9 +415,6 @@ weeks:
     est_hours: 0.5
     dated: true
   optional:
-  - dlai-rag
-  - dlai-advanced-retrieval-chroma
-  - dlai-agentic-ai
   - lilog-harness
   - hamel-rag-not-dead
   - mllm-function-calling
@@ -455,9 +433,7 @@ weeks:
   - instructor-tutorials
   - instructor-docs
   - chip-llm-engineering
-  - dlai-mcp-anthropic
   - memgpt-paper
-  - dlai-agentic-memory-langgraph
 - week: 11
   title: Evaluation, safety, and reliability
   topics:
@@ -498,8 +474,6 @@ weeks:
     scope: First half
     est_hours: 0.4
   optional:
-  - dlai-mly
-  - dlai-guardrails
   - lilog-toxicity
   - hamel-evals-faq
   - hamel-eval-smell
@@ -576,8 +550,6 @@ weeks:
     est_hours: 0.4
     dated: true
   optional:
-  - dlai-mlops
-  - dlai-vllm
   - lilog-inference-opt
   - lilog-train-large
   - hamel-vllm-large-models

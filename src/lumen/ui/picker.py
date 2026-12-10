@@ -1,0 +1,112 @@
+"""Start screen in the style of a Windows sign-in screen: one round tile per curriculum."""
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Callable
+
+from PySide6.QtCore import QTimer, Qt
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+
+from lumen import __version__, paths
+from lumen.content import Course, list_curricula, load_course
+from lumen.db import Database, local_date
+from lumen.study import progress_line
+
+STYLE = """
+#picker { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #0b2a4a, stop:0.55 #134a7c, stop:1 #0a1f36); }
+#picker QLabel { color: white; background: transparent; }
+#clock { font-size: 64px; font-weight: 300; }
+#date { font-size: 20px; }
+#tile { background: transparent; border: none; border-radius: 12px; }
+#tile:hover, #tile:focus { background: rgba(255, 255, 255, 0.12); }
+#picker QLabel#avatar { background: rgba(255, 255, 255, 0.22); border-radius: 80px; font-size: 52px; font-weight: 300; }
+#picker QLabel#name { font-size: 22px; }
+#picker QLabel#progress { font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+"""
+
+
+def curriculum_progress(cid: str, course: Course) -> str:
+    """Progress line for a tile, read from that curriculum's own database."""
+    f = paths.data_dir(cid) / "lumen.db"
+    total = len(course.lessons)
+    if not f.exists():
+        return progress_line(total, 0, None, None)
+    db = Database(f)
+    try:
+        done = len(db.completed_ids() & {l.id for l in course.lessons})
+        last = db.last_completed()
+        if last:
+            lesson = course.lesson(last["lesson_id"])
+            return progress_line(total, done, lesson.title if lesson else last["lesson_id"], local_date(last["completed_at"]))
+        return progress_line(total, done, None, db.last_study_day())
+    finally:
+        db.close()
+
+
+def initials(name: str) -> str:
+    return "".join(w[0] for w in name.split()[:2]).upper()
+
+
+class CurriculumPicker(QWidget):
+    def __init__(self, on_choose: Callable[[str], None]):
+        super().__init__()
+        self.on_choose = on_choose
+        self.setObjectName("picker")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setStyleSheet(STYLE)
+        self.setWindowTitle(f"Lumen {__version__}")
+        self.resize(1320, 840)
+
+        self.clock = QLabel(objectName="clock")
+        self.date = QLabel(objectName="date")
+        corner = QVBoxLayout()
+        corner.addWidget(self.clock)
+        corner.addWidget(self.date)
+        self.tiles = QHBoxLayout()
+        self.tiles.setSpacing(32)
+
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(56, 40, 56, 56)
+        outer.addLayout(corner)
+        outer.addStretch(1)
+        row = QHBoxLayout()
+        row.addStretch(1)
+        row.addLayout(self.tiles)
+        row.addStretch(1)
+        outer.addLayout(row)
+        outer.addStretch(2)
+
+        self._tick()
+        timer = QTimer(self, interval=30_000, timeout=self._tick)
+        timer.start()
+        self.refresh()
+
+    def _tick(self) -> None:
+        now = datetime.now()
+        self.clock.setText(now.strftime("%H:%M"))
+        self.date.setText(now.strftime("%A, %d %B"))
+
+    def refresh(self) -> None:
+        """Rebuild the tiles, so each progress line is current."""
+        while self.tiles.count():
+            self.tiles.takeAt(0).widget().deleteLater()
+        for cid in list_curricula():
+            course = load_course(paths.content_dir(cid))
+            self.tiles.addWidget(self._tile(cid, course.name, curriculum_progress(cid, course)))
+
+    def _tile(self, cid: str, name: str, progress: str) -> QPushButton:
+        tile = QPushButton(objectName="tile")
+        tile.setCursor(Qt.CursorShape.PointingHandCursor)
+        tile.setFixedWidth(280)
+        tile.clicked.connect(lambda: self.on_choose(cid))
+        lay = QVBoxLayout(tile)
+        lay.setContentsMargins(16, 20, 16, 20)
+        avatar = QLabel(initials(name), objectName="avatar", alignment=Qt.AlignmentFlag.AlignCenter)
+        avatar.setFixedSize(160, 160)
+        lay.addWidget(avatar, alignment=Qt.AlignmentFlag.AlignHCenter)
+        lay.addSpacing(12)
+        for text, obj in ((name, "name"), (progress, "progress")):
+            label = QLabel(text, objectName=obj, alignment=Qt.AlignmentFlag.AlignCenter, wordWrap=True)
+            lay.addWidget(label)
+        tile.setFixedHeight(lay.sizeHint().height() + 24)  # a QPushButton's own size hint ignores its layout
+        return tile

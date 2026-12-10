@@ -74,6 +74,9 @@ class Course:
     principles: list[str]
     budget: dict
     problems: list[str]
+    name: str = ""
+    intro: str = ""
+    content_dir: Path | None = None
 
     def lesson(self, lesson_id: str) -> Lesson | None:
         return next((l for w in self.weeks for l in w.lessons if l.id == lesson_id), None)
@@ -209,4 +212,10 @@ def load_course(content_dir: Path | None = None) -> Course:
     for w in weeks:
         w.lessons.sort(key=lambda l: (l.order, l.id))
     return Course(weeks=weeks, resources=resources, principles=list(cur.get("principles", [])),
-                  budget=dict(cur.get("budget", {})), problems=problems)
+                  budget=dict(cur.get("budget", {})), problems=problems, name=str(cur.get("name", content_dir.name)),
+                  intro=str(cur.get("intro", "")), content_dir=content_dir)
+
+
+def list_curricula() -> list[str]:
+    """Ids of every curriculum: each folder under content/ that has a curriculum.yaml."""
+    return [f.parent.name for f in sorted(paths.CURRICULA.glob("*/curriculum.yaml"))]

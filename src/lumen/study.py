@@ -151,3 +151,15 @@ def streak(days_studied: set[date], today: date) -> int:
         n += 1
         d -= timedelta(days=1)
     return n
+
+
+def progress_line(total: int, done: int, last_lesson: str | None, last_day: str | None) -> str:
+    """The small line under a curriculum tile. last_day is the date of last_lesson, else the last study day."""
+    pct = round(100 * done / total) if total else 0
+    if last_lesson:
+        when = f"last done: {last_lesson} ({last_day})"
+    elif last_day:
+        when = f"last studied {last_day}"
+    else:
+        when = "not started"
+    return f"{pct}% finished · {when}"

@@ -1,0 +1,191 @@
+# Lumen curriculum: DeepLearning.AI material, grouped by topic. Incomplete; more material will be added.
+# Ids must exist in resources.yaml. est_hours 0 = not estimated yet.
+version: 1
+name: DeepLearning.AI
+intro: "DeepLearning.AI courses, slides and books, grouped by topic. Incomplete: more material will be added. Offline items (PDFs) come first; videos need internet."
+updated: '2026-12-11'
+principles:
+- 'Offline first: download the PDFs with the site''s own download buttons into library/deeplearning-ai/.'
+- Stream videos on deeplearning.ai; never scrape or fetch their transcripts (site terms).
+weeks:
+- week: 1
+  title: Python for AI
+  topics:
+  - Python basics for AI work
+  core_hours_est: 11.5
+  core:
+  - id: dlai-ai-python-beginners
+    scope: Whole course (online)
+    est_hours: 11.5
+    online_or_pending: true
+  optional: []
+- week: 2
+  title: Mathematics for ML
+  topics:
+  - linear algebra
+  - calculus
+  - probability and statistics
+  core_hours_est: 0
+  core:
+  - id: dlai-slides-math
+    scope: Course slides (after you download the PDF)
+    est_hours: 0
+    online_or_pending: true
+  - id: dlai-math-for-ml
+    scope: Modules you choose (online; hours not estimated yet)
+    est_hours: 0
+    online_or_pending: true
+  optional: []
+- week: 3
+  title: Machine learning
+  topics:
+  - supervised learning
+  - dev/test sets
+  - error analysis
+  core_hours_est: 1.0
+  core:
+  - id: dlai-slides-mls
+    scope: Course slides (after you download the PDF)
+    est_hours: 0
+    online_or_pending: true
+  - id: dlai-mly
+    scope: Chapters on dev/test sets and error analysis (after you download the PDF)
+    est_hours: 1.0
+    online_or_pending: true
+  - id: dlai-ml-specialization
+    scope: Modules you choose (online; hours not estimated yet)
+    est_hours: 0
+    online_or_pending: true
+  optional: []
+- week: 4
+  title: Deep learning
+  topics:
+  - neural networks
+  - forward and backward propagation
+  core_hours_est: 1.5
+  core:
+  - id: dlai-slides-dls
+    scope: Course 1 slides (after you download the PDF)
+    est_hours: 1.5
+    online_or_pending: true
+  - id: dlai-dl-specialization
+    scope: Mainly Course 1 (online; hours not estimated yet)
+    est_hours: 0
+    online_or_pending: true
+  optional: []
+- week: 5
+  title: NLP and transformers
+  topics:
+  - text processing
+  - attention
+  - the transformer
+  core_hours_est: 1.3
+  core:
+  - id: dlai-slides-nlp
+    scope: Course slides (after you download the PDF)
+    est_hours: 0
+    online_or_pending: true
+  - id: dlai-nlp-guide
+    scope: Whole guide (save with Print to PDF)
+    est_hours: 0
+    online_or_pending: true
+  - id: dlai-attention-transformers
+    scope: Whole short course (online)
+    est_hours: 1.3
+    online_or_pending: true
+  optional: []
+- week: 6
+  title: Large language models
+  topics:
+  - pretraining
+  - fine-tuning
+  - post-training
+  core_hours_est: 14.7
+  core:
+  - id: dlai-genai-with-llms
+    scope: Whole course (online)
+    est_hours: 13.3
+    online_or_pending: true
+  - id: dlai-post-training
+    scope: Whole short course (online)
+    est_hours: 1.4
+    online_or_pending: true
+  optional: []
+- week: 7
+  title: Building with LLMs
+  topics:
+  - structured outputs
+  - retrieval-augmented generation
+  core_hours_est: 28.9
+  core:
+  - id: dlai-pydantic-llm
+    scope: Whole short course (online)
+    est_hours: 1.8
+    online_or_pending: true
+  - id: dlai-rag
+    scope: Whole course (online)
+    est_hours: 26.1
+    online_or_pending: true
+  - id: dlai-advanced-retrieval-chroma
+    scope: Whole short course (online)
+    est_hours: 1.0
+    online_or_pending: true
+  optional: []
+- week: 8
+  title: Agents, MCP, and memory
+  topics:
+  - agent loops and tools
+  - MCP
+  - agent memory
+  core_hours_est: 13.3
+  core:
+  - id: dlai-agentic-ai
+    scope: Whole course (online)
+    est_hours: 9.9
+    online_or_pending: true
+  - id: dlai-mcp-anthropic
+    scope: Whole short course (online)
+    est_hours: 2.0
+    online_or_pending: true
+  - id: dlai-agentic-memory-langgraph
+    scope: Whole short course (online)
+    est_hours: 1.4
+    online_or_pending: true
+  optional: []
+- week: 9
+  title: Reliability and production
+  topics:
+  - guardrails
+  - MLOps
+  - LLM serving
+  core_hours_est: 3.3
+  core:
+  - id: dlai-guardrails
+    scope: Whole short course (online)
+    est_hours: 1.7
+    online_or_pending: true
+  - id: dlai-mlops
+    scope: Whole book (after you download the PDF)
+    est_hours: 0
+    online_or_pending: true
+  - id: dlai-vllm
+    scope: Whole short course (online)
+    est_hours: 1.6
+    online_or_pending: true
+  optional: []
+- week: 10
+  title: Coding with agents
+  topics:
+  - agentic coding assistants
+  - spec-driven development
+  core_hours_est: 3.3
+  core:
+  - id: dlai-claude-code
+    scope: Whole short course (online)
+    est_hours: 2.0
+    online_or_pending: true
+  - id: dlai-spec-driven
+    scope: Whole short course (online)
+    est_hours: 1.3
+    online_or_pending: true
+  optional: []

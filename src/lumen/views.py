@@ -188,7 +188,7 @@ def _hm(minutes: int) -> str:
 def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = None, extra_html: str = "") -> str:
     total = len(course.lessons)
     done = sum(1 for l in course.lessons if l.id in completed_ids)
-    body = ["<h1>Lumen</h1><p>Your offline AI engineering course: 12 weeks plus a buffer week.</p>",
+    body = [f"<h1>{html.escape(course.name or 'Lumen')}</h1><p>{html.escape(course.intro)}</p>",
             bar_html(done, total, "Lessons completed")]
     if stats:
         body.append(

@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from datetime import date, timedelta
+from typing import Callable
 from urllib.parse import parse_qs
 
 from PySide6.QtCore import QTimer, QUrl, Qt
@@ -23,6 +24,7 @@ from lumen.study import actual_week, expected_week, pace_message, streak, weak_l
 from lumen.ui.cards_widget import CardsWidget
 from lumen.ui.common import show_html, web_view
 from lumen.ui.pace_dialog import PaceDialog, pace_settings
+from lumen.ui.picker import CurriculumPicker
 from lumen.ui.quiz_widget import QuizWidget
 
 ROLE_KIND, ROLE_ID = Qt.ItemDataRole.UserRole, Qt.ItemDataRole.UserRole + 1
@@ -50,12 +52,12 @@ TICK_SECONDS = 60  # study time is counted in 1-minute steps while the window is
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, course: Course, db: Database, search: SearchIndex):
+    def __init__(self, course: Course, db: Database, search: SearchIndex, on_switch: Callable[[], None] | None = None):
         super().__init__()
         self.course, self.db, self.search = course, db, search
         self.current_lesson: str | None = None
         self.current_week: int | None = None
-        self.setWindowTitle(f"Lumen {__version__}")
+        self.setWindowTitle(f"Lumen {__version__} · {course.name}")
         self.resize(1320, 840)
 
         self.tree = QTreeWidget()
@@ -136,6 +138,9 @@ class MainWindow(QMainWindow):
         menu.addSeparator()
         menu.addAction(QAction("Back up my data", self, triggered=self._backup))
         menu.addAction(QAction("Rebuild search index", self, triggered=lambda: self._ensure_source_index(force=True)))
+        if on_switch:
+            menu.addSeparator()
+            menu.addAction(QAction("Switch curriculum…", self, triggered=on_switch))
         self.status = QLabel()
         self.statusBar().addPermanentWidget(self.status)
 
@@ -509,7 +514,7 @@ class MainWindow(QMainWindow):
     def _backup(self) -> None:
         """A personal copy on this disk (never uploaded): progress database, notes, problem reports, course content."""
         self._save_note()
-        files = backup.make_backup(self.db, self.course, paths.CONTENT, paths.ROOT / "backups")
+        files = backup.make_backup(self.db, self.course, self.course.content_dir, paths.ROOT / "backups")
         QMessageBox.information(self, "Backed up", "Saved to " + str(paths.ROOT / "backups") + ":\n" +
                                 "\n".join(f"  {k}: {p.name}" for k, p in files.items()))
 
@@ -527,22 +532,46 @@ def run(argv: list[str] | None = None) -> int:
     parser.add_argument("--action", choices=["quiz", "cards", "week", "library", "search", "resource", "open", "link"],
                         help="with --screenshot: open this screen first")
     parser.add_argument("--arg", default="", help="argument for --action (search text or resource id)")
+    parser.add_argument("--curriculum", help="open this curriculum (folder name under content/) without the picker")
     parser.add_argument("--list-reports", action="store_true",
                         help="print open problem reports as Markdown and exit (for content sessions; no window)")
     args, qt_args = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
     if args.list_reports:
-        db = Database(args.db or paths.DB_PATH)
-        print(backup.reports_markdown(db, load_course()))
+        cid = args.curriculum or paths.DEFAULT_CURRICULUM
+        db = Database(args.db or paths.data_dir(cid) / "lumen.db")
+        print(backup.reports_markdown(db, load_course(paths.content_dir(cid))))
         db.close()
         return 0
     app = QApplication([sys.argv[0], *qt_args])
     app.setApplicationName("Lumen")
-    course = load_course()
-    db = Database(args.db or paths.DB_PATH)
-    search = SearchIndex(paths.DATA / "search.db")
-    search.index_course(course)
-    win = MainWindow(course, db, search)
-    win.show()
+    state: dict[str, MainWindow] = {}
+
+    def open_curriculum(cid: str) -> MainWindow:
+        course = load_course(paths.content_dir(cid))
+        paths.data_dir(cid).mkdir(parents=True, exist_ok=True)
+        search = SearchIndex(paths.data_dir(cid) / "search.db")
+        search.index_course(course)
+        win = state["win"] = MainWindow(course, Database(args.db or paths.data_dir(cid) / "lumen.db"), search,
+                                        on_switch=switch)
+        win.show()
+        picker.hide()
+        return win
+
+    def switch() -> None:
+        win = state.pop("win")
+        picker.refresh()
+        picker.show()  # before closing the window, so the app never has zero windows and quits
+        win.close()
+        win.db.close()
+        win.search.close()
+
+    picker = CurriculumPicker(open_curriculum)
+    if not (args.curriculum or args.open or args.action):
+        picker.show()
+        if args.screenshot:
+            QTimer.singleShot(1500, lambda: (picker.grab().save(args.screenshot), app.quit()))
+        return app.exec()
+    win = open_curriculum(args.curriculum or paths.DEFAULT_CURRICULUM)
     if args.open:
         win._select_lesson(args.open)
     if args.action == "quiz":
@@ -570,6 +599,7 @@ def run(argv: list[str] | None = None) -> int:
             QTimer.singleShot(4000, lambda: win.view.page().runJavaScript(f"window.scrollTo(0, {args.scroll})"))
         QTimer.singleShot(6500, snap)
     code = app.exec()
-    db.close()
-    search.close()
+    if "win" in state:
+        state["win"].db.close()
+        state["win"].search.close()
     return code

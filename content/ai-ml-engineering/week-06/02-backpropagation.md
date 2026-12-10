@@ -13,7 +13,6 @@ objectives:
 sources:
   - {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation", page: 165}
   - {id: yt-3b1b-what-is-a-neural-network, scope: "Background; 3Blue1Brown's follow-up videos on gradient descent and backpropagation continue it (online)"}
-  - {id: dlai-slides-dls, scope: "Course 1 slides on forward and backward propagation (after you download the PDF)"}
 verified: true
 ---
 # Backpropagation through a network
@@ -133,4 +132,4 @@ through many layers. PyTorch's layers do this for you.
 - Backward costs about 2× forward, so training is about 3× inference per example.
 - Initialise randomly (with the right scale) to break symmetry.
 
-**Read next:** MML section 5.6; the DeepLearning.AI course 1 slides on backpropagation (after download).
+**Read next:** MML section 5.6.

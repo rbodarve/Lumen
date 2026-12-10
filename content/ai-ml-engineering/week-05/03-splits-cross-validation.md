@@ -12,7 +12,6 @@ objectives:
   - apply the same discipline to evaluating prompts and LLM systems
 sources:
   - {id: python-data-science-handbook, scope: "Notebook 5.03: Hyperparameters and Model Validation (holdout sets, cross-validation, the validation curve)"}
-  - {id: dlai-mly, scope: "Chapters on setting up development and test sets (after you download the PDF)"}
 verified: true
 ---
 # Train, validation and test sets; cross-validation
@@ -124,4 +123,4 @@ real-world examples over time. The words change (evals, golden sets) but the dis
 - Leakage: preprocessing outside the pipeline, duplicates, random splits of time-ordered or grouped data, and features known only afterwards.
 - Iterating on prompts against a fixed question set overfits too; keep a held-out set.
 
-**Read next:** PDSH notebook 5.03 (through the validation curve); *Machine Learning Yearning*'s dev/test chapters once the PDF is downloaded.
+**Read next:** PDSH notebook 5.03 (through the validation curve).

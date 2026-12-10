@@ -1,0 +1,277 @@
+# Lumen: DeepLearning.AI curriculum resources (moved from ai-ml-engineering 2026-12-11).
+# Incomplete: more material will be added. Offline items (PDFs) first; videos need internet.
+# weeks = module numbers in this curriculum's curriculum.yaml.
+#
+# DeepLearning.AI terms (checked 2026-09-19): private, non-commercial use only; no copying,
+# redistribution or derivative works; no obtaining material by means the site does not offer.
+# So: stream videos on their site, download only via their own download buttons,
+# never scrape or fetch transcripts from it. Lumen lessons are original explanations
+# that cite these by course/module/slide number.
+
+resources:
+
+  # ---------- Offline reading: free PDFs from deeplearning.ai/resources ----------
+  # Download them yourself with the site's download buttons, then save into library/deeplearning-ai/
+
+  - id: dlai-slides-math
+    weeks: [2]
+    title: "Mathematics for Machine Learning & Data Science: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/math-for-ml-slides.pdf
+    cost: free
+    downloaded: false
+
+  - id: dlai-slides-mls
+    weeks: [3]
+    title: "Machine Learning Specialization: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/ml-specialization-slides.pdf
+    cost: free
+    downloaded: false
+
+  - id: dlai-slides-dls
+    weeks: [4]
+    title: "Deep Learning Specialization: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/deep-learning-specialization-slides.pdf
+    cost: free
+    downloaded: false
+
+  - id: dlai-slides-nlp
+    weeks: [5]
+    title: "Natural Language Processing Specialization: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/nlp-specialization-slides.pdf
+    cost: free
+    downloaded: false
+
+  - id: dlai-mly
+    weeks: [3]
+    title: "Machine Learning Yearning"
+    author: Andrew Ng
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/machine-learning-yearning.pdf
+    notes: "Practical advice on error analysis and structuring ML projects. Fits evaluation (week 11)."
+    cost: free
+    downloaded: false
+
+  - id: dlai-mlops
+    weeks: [9]
+    title: "MLOps: From Model-centric to Data-centric AI"
+    author: Andrew Ng
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/mlops-data-centric-ai.pdf
+    cost: free
+    downloaded: false
+
+  - id: dlai-nlp-guide
+    weeks: [5]
+    title: "A Complete Guide to Natural Language Processing"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: web article
+    url: https://www.deeplearning.ai/resources/natural-language-processing
+    local_file: library/deeplearning-ai/nlp-guide.pdf   # save with your browser's "Print to PDF"
+    cost: free
+    downloaded: false
+
+  # ---------- Video companions (online; watch on deeplearning.ai) ----------
+  # Large specializations: follow only the modules matching the week's lessons.
+
+  - id: dlai-ai-python-beginners
+    weeks: [1]
+    title: "AI Python for Beginners"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "11h30m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/ai-python-for-beginners
+    cost: check
+
+  - id: dlai-math-for-ml
+    weeks: [2]
+    title: "Mathematics for Machine Learning and Data Science"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "94h29m (use selectively)"
+    level: beginner
+    url: https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science
+    notes: "Too long to take in full at your pace. Use only the modules matching each lesson."
+    cost: check
+
+  - id: dlai-ml-specialization
+    weeks: [3]
+    title: "Machine Learning Specialization"
+    provider: DeepLearning.AI + Stanford Online
+    role: video_companion
+    length: "94h58m (use selectively)"
+    level: beginner
+    url: https://www.deeplearning.ai/specializations/machine-learning
+    cost: check
+
+  - id: dlai-dl-specialization
+    weeks: [4]
+    title: "Deep Learning Specialization"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "127h29m (use selectively, mainly Course 1)"
+    level: intermediate
+    url: https://www.deeplearning.ai/specializations/deep-learning
+    cost: check
+
+  - id: dlai-attention-transformers
+    weeks: [5]
+    title: "Attention in Transformers: Concepts and Code in PyTorch"
+    provider: DeepLearning.AI + StatQuest
+    role: video_companion
+    length: "1h16m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/attention-in-transformers-concepts-and-code-in-pytorch
+    cost: check
+
+  - id: dlai-genai-with-llms
+    weeks: [6]
+    title: "Generative AI with Large Language Models"
+    provider: DeepLearning.AI + AWS
+    role: video_companion
+    length: "13h18m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/generative-ai-with-llms
+    cost: check
+
+  - id: dlai-post-training
+    weeks: [6]
+    title: "Post-training of LLMs"
+    provider: DeepLearning.AI + University of Washington, NexusFlow
+    role: video_companion
+    length: "1h26m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/post-training-of-llms
+    cost: check
+
+  - id: dlai-pydantic-llm
+    weeks: [7]
+    title: "Pydantic for LLM Workflows"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "1h50m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/pydantic-for-llm-workflows
+    notes: "Structured outputs. Notebooks may need paid API access to run, so watch and read the code only."
+    cost: check
+
+  - id: dlai-rag
+    weeks: [7]
+    title: "Retrieval Augmented Generation (RAG)"
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "26h3m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
+    cost: check
+
+  - id: dlai-advanced-retrieval-chroma
+    weeks: [7]
+    title: "Advanced Retrieval for AI with Chroma"
+    provider: DeepLearning.AI + Chroma
+    role: video_companion
+    length: "1h2m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/advanced-retrieval-for-ai
+    cost: check
+
+  - id: dlai-agentic-ai
+    weeks: [8]
+    title: "Agentic AI"
+    provider: DeepLearning.AI (Andrew Ng)
+    role: video_companion
+    length: "9h55m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/agentic-ai
+    cost: check
+
+  - id: dlai-guardrails
+    weeks: [9]
+    title: "Safe and Reliable AI via Guardrails"
+    provider: DeepLearning.AI + GuardrailsAI
+    role: video_companion
+    length: "1h42m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails
+    cost: check
+
+  - id: dlai-vllm
+    weeks: [9]
+    title: "Fast & Efficient LLM Inference with vLLM"
+    provider: DeepLearning.AI + Red Hat
+    role: video_companion
+    length: "1h38m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/fast-and-efficient-llm-inference-with-vllm
+    cost: check
+
+  # ---------- For building the app (for you, not course content) ----------
+
+  - id: dlai-claude-code
+    weeks: [10]
+    title: "Claude Code: A Highly Agentic Coding Assistant"
+    provider: DeepLearning.AI + Anthropic
+    role: app_building
+    length: "2h"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant
+    notes: "Watch before Phase A. Helps you steer our build sessions and use fewer Pro limits."
+    cost: check
+
+  - id: dlai-spec-driven
+    weeks: [10]
+    title: "Spec-Driven Development with Coding Agents"
+    provider: DeepLearning.AI + JetBrains
+    role: app_building
+    length: "1h16m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents
+    notes: "Writing clear specs before coding. Fits the plan-first build approach."
+    cost: check
+
+  # ---------- Short courses on agents and memory (online) ----------
+
+  - id: dlai-mcp-anthropic
+    weeks: [8]
+    title: "MCP: Build Rich-Context AI Apps with Anthropic"
+    author: "DeepLearning.AI + Anthropic"
+    role: video_companion
+    url: https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic
+    level: optional
+    notes: "1h58m short course. Online only; cost: check."
+    cost: check
+    downloaded: false
+
+  - id: dlai-agentic-memory-langgraph
+    weeks: [8]
+    title: "Long-Term Agentic Memory With LangGraph"
+    author: "DeepLearning.AI + LangChain"
+    role: video_companion
+    url: https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph
+    level: optional
+    notes: "1h24m short course: semantic, episodic, procedural memory. Online only; cost: check."
+    cost: check
+    downloaded: false
