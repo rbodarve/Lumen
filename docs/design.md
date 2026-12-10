@@ -19,17 +19,19 @@ lumen/
     backup.py           personal backups + problem-report export
     db.py               SQLite (data/lumen.db) with numbered migrations
     offline.py          blocks every http(s) request from the web view; opens web links in the browser
-    ui/                 Qt widgets (main window, quiz, flashcards, pace dialog)
+    ui/                 Qt widgets (start picker, main window, quiz, flashcards, pace dialog)
     assets/             lumen.css, katex/ (vendored, MIT)
-  content/              course content (committed; original text only)
-    resources.yaml      every source: role, license, local file, weeks
-    curriculum.yaml     per week: topics, ~6h core set (id + scope + hours), optional list
-    week-01/NN-slug.md  lessons (YAML front matter + Markdown)
-    week-01/NN-slug.quiz.yaml, .cards.yaml, .exercises.yaml   side files (see below)
+  content/              course content (committed; original text only), one folder per curriculum:
+    ai-ml-engineering/  the main course; dlai/ = DeepLearning.AI material (incomplete)
+      resources.yaml      every source: role, license, local file, weeks
+      curriculum.yaml     name, intro; per week: topics, ~6h core set (id + scope + hours), optional list
+      week-01/NN-slug.md  lessons (YAML front matter + Markdown)
+      week-01/NN-slug.quiz.yaml, .cards.yaml, .exercises.yaml   side files (see below)
   sources/              build_sources.py, fetch_transcripts.py, index.yaml (committed)
     text/ maps/ transcripts/   derived from copyrighted sources (git-ignored)
   library/ private-copies/     downloaded sources (git-ignored, personal use)
-  data/                 lumen.db (personal progress), search.db (git-ignored)
+  data/<curriculum>/    lumen.db (personal progress), search.db (git-ignored); one pair per curriculum
+                        The app opens on a picker (one tile per curriculum, with % finished and last done).
   work/                 your exercise files, one per auto-checked exercise (git-ignored)
   backups/              Study > Back up my data (git-ignored)
   tests/                pytest
