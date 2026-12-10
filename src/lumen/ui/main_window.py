@@ -163,7 +163,7 @@ class MainWindow(QMainWindow):
 
     def stats(self) -> dict:
         today = date.today()
-        start, total_weeks, per_week = pace_settings(self.db)
+        start, total_weeks, per_week = pace_settings(self.db, len(self.course.weeks))
         done = self.db.completed_ids()
         exp = expected_week(start, today, per_week, total_weeks)
         act = actual_week([[l.id for l in w.lessons] for w in self.course.weeks], done)
@@ -504,7 +504,7 @@ class MainWindow(QMainWindow):
 
     # ---------- pace, time, backup ----------
     def _set_pace(self) -> None:
-        if PaceDialog(self.db, self).exec() and not self.current_lesson and not self.current_week:
+        if PaceDialog(self.db, len(self.course.weeks), self).exec() and not self.current_lesson and not self.current_week:
             self.show_home()
 
     def _tick(self) -> None:
@@ -538,38 +538,36 @@ def run(argv: list[str] | None = None) -> int:
     args, qt_args = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
     if args.list_reports:
         cid = args.curriculum or paths.DEFAULT_CURRICULUM
-        db = Database(args.db or paths.data_dir(cid) / "lumen.db")
+        db = Database(args.db or paths.db_path(cid))
         print(backup.reports_markdown(db, load_course(paths.content_dir(cid))))
         db.close()
         return 0
     app = QApplication([sys.argv[0], *qt_args])
     app.setApplicationName("Lumen")
-    state: dict[str, MainWindow] = {}
+    pickers: list[CurriculumPicker] = []  # the picker on screen, if any (a fresh one each time, so progress is current)
 
     def open_curriculum(cid: str) -> MainWindow:
         course = load_course(paths.content_dir(cid))
-        paths.data_dir(cid).mkdir(parents=True, exist_ok=True)
-        search = SearchIndex(paths.data_dir(cid) / "search.db")
+        search = SearchIndex(paths.data_dir(cid) / "search.db")  # creates data/<cid>/ on first use
         search.index_course(course)
-        win = state["win"] = MainWindow(course, Database(args.db or paths.data_dir(cid) / "lumen.db"), search,
-                                        on_switch=switch)
+        win = MainWindow(course, Database(args.db or paths.db_path(cid)), search, on_switch=lambda: show_picker(win))
         win.show()
-        picker.hide()
+        if pickers:
+            pickers.pop().close()
         return win
 
-    def switch() -> None:
-        win = state.pop("win")
-        picker.refresh()
-        picker.show()  # before closing the window, so the app never has zero windows and quits
-        win.close()
-        win.db.close()
-        win.search.close()
+    def show_picker(win: MainWindow | None = None) -> None:
+        pickers.append(CurriculumPicker(open_curriculum))
+        pickers[-1].show()  # before closing the window, so the app never has zero windows and quits
+        if win:
+            win.close()
+            win.db.close()
+            win.search.close()
 
-    picker = CurriculumPicker(open_curriculum)
     if not (args.curriculum or args.open or args.action):
-        picker.show()
+        show_picker()
         if args.screenshot:
-            QTimer.singleShot(1500, lambda: (picker.grab().save(args.screenshot), app.quit()))
+            QTimer.singleShot(1500, lambda: (pickers[-1].grab().save(args.screenshot), app.quit()))
         return app.exec()
     win = open_curriculum(args.curriculum or paths.DEFAULT_CURRICULUM)
     if args.open:
@@ -598,8 +596,4 @@ def run(argv: list[str] | None = None) -> int:
         if args.scroll:
             QTimer.singleShot(4000, lambda: win.view.page().runJavaScript(f"window.scrollTo(0, {args.scroll})"))
         QTimer.singleShot(6500, snap)
-    code = app.exec()
-    if "win" in state:
-        state["win"].db.close()
-        state["win"].search.close()
-    return code
+    return app.exec()  # the open window's databases close with the process; every write is already committed

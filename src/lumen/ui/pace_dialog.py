@@ -8,24 +8,25 @@ from PySide6.QtWidgets import QDateEdit, QDialog, QDialogButtonBox, QFormLayout,
 
 from lumen.db import Database
 
-DEFAULTS = {"total_weeks": "13", "days_per_week": "6"}
+DEFAULT_DAYS_PER_WEEK = "6"
 
 
-def pace_settings(db: Database) -> tuple[date, int, int]:
+def pace_settings(db: Database, course_weeks: int) -> tuple[date, int, int]:
+    """course_weeks (the curriculum's week count) is the plan length until the learner sets one."""
     start = db.get_setting("start_date")
     if not start:  # first run: start today
         start = date.today().isoformat()
         db.set_setting("start_date", start)
-    return (date.fromisoformat(start), int(db.get_setting("total_weeks", DEFAULTS["total_weeks"])),
-            int(db.get_setting("days_per_week", DEFAULTS["days_per_week"])))
+    return (date.fromisoformat(start), int(db.get_setting("total_weeks", str(course_weeks))),
+            int(db.get_setting("days_per_week", DEFAULT_DAYS_PER_WEEK)))
 
 
 class PaceDialog(QDialog):
-    def __init__(self, db: Database, parent=None):
+    def __init__(self, db: Database, course_weeks: int, parent=None):
         super().__init__(parent)
         self.db = db
         self.setWindowTitle("Study pace")
-        start, weeks, days = pace_settings(db)
+        start, weeks, days = pace_settings(db, course_weeks)
         self.start = QDateEdit(QDate(start.year, start.month, start.day))
         self.start.setCalendarPopup(True)
         self.weeks = QSpinBox(minimum=4, maximum=40, value=weeks)

@@ -13,13 +13,11 @@ def test_every_curriculum_loads_without_problems():
         assert course.problems == []
 
 
-def test_last_completed_and_last_study_day():
+def test_last_completed():
     db = Database(":memory:")
-    assert db.last_completed() is None and db.last_study_day() is None
+    assert db.last_completed() is None
     db.set_completed("w01-01")
-    db.add_study_time("2026-12-01", 60)
     assert db.last_completed()["lesson_id"] == "w01-01"
-    assert db.last_study_day() == "2026-12-01"
 
 
 def test_picker_tile_opens_its_curriculum(app):

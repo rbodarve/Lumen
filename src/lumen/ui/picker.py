@@ -27,7 +27,7 @@ STYLE = """
 
 def curriculum_progress(cid: str, course: Course) -> str:
     """Progress line for a tile, read from that curriculum's own database."""
-    f = paths.data_dir(cid) / "lumen.db"
+    f = paths.db_path(cid)
     total = len(course.lessons)
     if not f.exists():
         return progress_line(total, 0, None, None)
@@ -38,7 +38,7 @@ def curriculum_progress(cid: str, course: Course) -> str:
         if last:
             lesson = course.lesson(last["lesson_id"])
             return progress_line(total, done, lesson.title if lesson else last["lesson_id"], local_date(last["completed_at"]))
-        return progress_line(total, done, None, db.last_study_day())
+        return progress_line(total, done, None, max(db.study_days(1), default=None))
     finally:
         db.close()
 
@@ -79,20 +79,14 @@ class CurriculumPicker(QWidget):
         self._tick()
         timer = QTimer(self, interval=30_000, timeout=self._tick)
         timer.start()
-        self.refresh()
+        for cid in list_curricula():
+            course = load_course(paths.content_dir(cid))
+            self.tiles.addWidget(self._tile(cid, course.name, curriculum_progress(cid, course)))
 
     def _tick(self) -> None:
         now = datetime.now()
         self.clock.setText(now.strftime("%H:%M"))
         self.date.setText(now.strftime("%A, %d %B"))
-
-    def refresh(self) -> None:
-        """Rebuild the tiles, so each progress line is current."""
-        while self.tiles.count():
-            self.tiles.takeAt(0).widget().deleteLater()
-        for cid in list_curricula():
-            course = load_course(paths.content_dir(cid))
-            self.tiles.addWidget(self._tile(cid, course.name, curriculum_progress(cid, course)))
 
     def _tile(self, cid: str, name: str, progress: str) -> QPushButton:
         tile = QPushButton(objectName="tile")

@@ -100,10 +100,6 @@ class Database:
     def last_completed(self) -> sqlite3.Row | None:
         return self.conn.execute("SELECT lesson_id, completed_at FROM lesson_progress WHERE status='completed' "
                                  "ORDER BY completed_at DESC LIMIT 1").fetchone()
-
-    def last_study_day(self) -> str | None:
-        return self.conn.execute("SELECT MAX(day) FROM study_log WHERE seconds > 0").fetchone()[0]
-
     # --- verification ("I checked this lesson against its sources") ---
     def set_verified(self, lesson_id: str, verified: bool = True) -> None:
         with self.conn:

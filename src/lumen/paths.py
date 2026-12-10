@@ -17,6 +17,8 @@ def data_dir(cid: str) -> Path:
     return ROOT / "data" / cid
 
 
+def db_path(cid: str) -> Path:
+    return data_dir(cid) / "lumen.db"
+
+
 CONTENT = content_dir(DEFAULT_CURRICULUM)
-DATA = data_dir(DEFAULT_CURRICULUM)
-DB_PATH = DATA / "lumen.db"
