@@ -2228,3 +2228,1335 @@ resources:
     published: '2019-09-11'
     cost: free
     downloaded: false
+
+  - id: tb-a-single-decoder-turns-small-models-into-action
+    weeks: [4]
+    title: "Small cross-attention encoders can replace an LLM in robot control"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-single-decoder-turns-small-models-into-action
+    local_file: library/deeplearning-ai/the-batch/a-single-decoder-turns-small-models-into-action.pdf   # save with your browser's "Print to PDF"
+    published: '2026-10-23'
+    cost: free
+    downloaded: false
+
+  - id: tb-video-models-steer-robots
+    weeks: [4]
+    title: "Video-generation model drives robots by predicting actions and frames"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/video-models-steer-robots
+    local_file: library/deeplearning-ai/the-batch/video-models-steer-robots.pdf   # save with your browser's "Print to PDF"
+    published: '2026-10-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-planning-generated-images-in-stages
+    weeks: [4]
+    title: "Image generator trained to plan, sketch, check, and revise"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/planning-generated-images-in-stages
+    local_file: library/deeplearning-ai/the-batch/planning-generated-images-in-stages.pdf   # save with your browser's "Print to PDF"
+    published: '2026-05-29'
+    cost: free
+    downloaded: false
+
+  - id: tb-sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting
+    weeks: [4]
+    title: "Robots learn sequential tasks with less forgetting"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting
+    local_file: library/deeplearning-ai/the-batch/sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting.pdf   # save with your browser's "Print to PDF"
+    published: '2026-05-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem
+    weeks: [4]
+    title: "Physics transformer reduces error buildup via random input shifts"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem
+    local_file: library/deeplearning-ai/the-batch/a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem.pdf   # save with your browser's "Print to PDF"
+    published: '2026-04-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects
+    weeks: [4]
+    title: "One tokenizer covers images, videos, and 3D for generation and recognition"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects
+    local_file: library/deeplearning-ai/the-batch/apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects.pdf   # save with your browser's "Print to PDF"
+    published: '2026-03-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed
+    weeks: [4]
+    title: "Diffusion generator denoises shrunken DINOv2 embeddings for faster training"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed
+    local_file: library/deeplearning-ai/the-batch/inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed.pdf   # save with your browser's "Print to PDF"
+    published: '2026-03-16'
+    cost: free
+    downloaded: false
+
+  - id: tb-tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze
+    weeks: [4]
+    title: "Tiny network iteratively refines puzzle answers, beating LLMs"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze
+    local_file: library/deeplearning-ai/the-batch/tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze.pdf   # save with your browser's "Print to PDF"
+    published: '2025-12-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots
+    weeks: [4]
+    title: "GNN plus RL coordinates eight-arm robot motion collision-free"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots
+    local_file: library/deeplearning-ai/the-batch/google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots.pdf   # save with your browser's "Print to PDF"
+    published: '2025-12-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions
+    weeks: [4]
+    title: "Robot policy predicts depth and motion-path tokens before acting"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions
+    local_file: library/deeplearning-ai/the-batch/molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions.pdf   # save with your browser's "Print to PDF"
+    published: '2025-10-15'
+    cost: free
+    downloaded: false
+
+  - id: tb-metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance
+    weeks: [4]
+    title: "Self-supervised vision model gets patch-similarity regularization loss"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance
+    local_file: library/deeplearning-ai/the-batch/metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance.pdf   # save with your browser's "Print to PDF"
+    published: '2025-08-27'
+    cost: free
+    downloaded: false
+
+  - id: tb-alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs
+    weeks: [4]
+    title: "Video models route denoising steps to experts by noise level"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs
+    local_file: library/deeplearning-ai/the-batch/alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs.pdf   # save with your browser's "Print to PDF"
+    published: '2025-08-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture
+    weeks: [4]
+    title: "Generated video guides 3D human-object animation without motion capture"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture
+    local_file: library/deeplearning-ai/the-batch/stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture.pdf   # save with your browser's "Print to PDF"
+    published: '2025-04-02'
+    cost: free
+    downloaded: false
+
+  - id: tb-pretrained-embeddings-accelerate-diffusion-transformers-learning
+    weeks: [4]
+    title: "Alignment loss makes diffusion transformers learn faster"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/pretrained-embeddings-accelerate-diffusion-transformers-learning
+    local_file: library/deeplearning-ai/the-batch/pretrained-embeddings-accelerate-diffusion-transformers-learning.pdf   # save with your browser's "Print to PDF"
+    published: '2025-03-26'
+    cost: free
+    downloaded: false
+
+  - id: tb-x-clr-an-approach-to-contrastive-learning-for-better-vision-models
+    weeks: [4]
+    title: "X-CLR: softer contrastive loss using caption-based similarity scores"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/x-clr-an-approach-to-contrastive-learning-for-better-vision-models
+    local_file: library/deeplearning-ai/the-batch/x-clr-an-approach-to-contrastive-learning-for-better-vision-models.pdf   # save with your browser's "Print to PDF"
+    published: '2025-01-15'
+    cost: free
+    downloaded: false
+
+  - id: tb-p0-a-machine-learning-system-for-household-robotics
+    weeks: [4]
+    title: "pi0: flow-matching vision-language model for household robot control"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/p0-a-machine-learning-system-for-household-robotics
+    local_file: library/deeplearning-ai/the-batch/p0-a-machine-learning-system-for-household-robotics.pdf   # save with your browser's "Print to PDF"
+    published: '2024-11-27'
+    cost: free
+    downloaded: false
+
+  - id: tb-ai-creates-an-interactive-minecraft-like-world-in-real-time
+    weeks: [4]
+    title: "Oasis: real-time game world generated frame by frame"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/ai-creates-an-interactive-minecraft-like-world-in-real-time
+    local_file: library/deeplearning-ai/the-batch/ai-creates-an-interactive-minecraft-like-world-in-real-time.pdf   # save with your browser's "Print to PDF"
+    published: '2024-11-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators
+    weeks: [4]
+    title: "Pyramidal Flow Matching: cheaper video generator training via multi-resolution pyramids"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators
+    local_file: library/deeplearning-ai/the-batch/pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators.pdf   # save with your browser's "Print to PDF"
+    published: '2024-10-23'
+    cost: free
+    downloaded: false
+
+  - id: tb-efficient-subject-consistency-for-stable-diffusion
+    weeks: [4]
+    title: "HyperDreamBooth: hypernetwork-predicted weights make subject customization 25x faster"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/efficient-subject-consistency-for-stable-diffusion
+    local_file: library/deeplearning-ai/the-batch/efficient-subject-consistency-for-stable-diffusion.pdf   # save with your browser's "Print to PDF"
+    published: '2024-07-16'
+    cost: free
+    downloaded: false
+
+  - id: tb-metas-emu-edit-improves-text-to-image-generation-with-task-classification
+    weeks: [4]
+    title: "Emu Edit: task labels for instruction-based image editing outperform baselines"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/metas-emu-edit-improves-text-to-image-generation-with-task-classification
+    local_file: library/deeplearning-ai/the-batch/metas-emu-edit-improves-text-to-image-generation-with-task-classification.pdf   # save with your browser's "Print to PDF"
+    published: '2024-05-22'
+    cost: free
+    downloaded: false
+
+  - id: tb-a-3d-model-from-one-2d-image
+    weeks: [4]
+    title: "SV3D: video diffusion orbit frames feed NeRF for single-image 3D meshes"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-3d-model-from-one-2d-image
+    local_file: library/deeplearning-ai/the-batch/a-3d-model-from-one-2d-image.pdf   # save with your browser's "Print to PDF"
+    published: '2024-04-24'
+    cost: free
+    downloaded: false
+
+  - id: tb-a-method-to-reduce-memory-needs-when-fine-tuning-ai-models
+    weeks: [4]
+    title: "LOMO: layer-by-layer gradient updates cut memory for full fine-tuning"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-method-to-reduce-memory-needs-when-fine-tuning-ai-models
+    local_file: library/deeplearning-ai/the-batch/a-method-to-reduce-memory-needs-when-fine-tuning-ai-models.pdf   # save with your browser's "Print to PDF"
+    published: '2024-02-22'
+    cost: free
+    downloaded: false
+
+  - id: tb-wurstchen-a-speedy-high-quality-image-generation-breakthrough
+    weeks: [4]
+    title: "Wuerstchen: stacked latent diffusion models cut image generator training cost"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/wurstchen-a-speedy-high-quality-image-generation-breakthrough
+    local_file: library/deeplearning-ai/the-batch/wurstchen-a-speedy-high-quality-image-generation-breakthrough.pdf   # save with your browser's "Print to PDF"
+    published: '2024-02-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole
+    weeks: [4]
+    title: "I-JEPA: self-supervised vision pretraining by predicting block embeddings"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole
+    local_file: library/deeplearning-ai/the-batch/i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole.pdf   # save with your browser's "Print to PDF"
+    published: '2023-12-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-multitask-vision-transformer
+    weeks: [4]
+    title: "DINOv2: self-supervised vision transformer pretrained on retrieved diverse web images"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/multitask-vision-transformer
+    local_file: library/deeplearning-ai/the-batch/multitask-vision-transformer.pdf   # save with your browser's "Print to PDF"
+    published: '2023-12-06'
+    cost: free
+    downloaded: false
+
+  - id: tb-stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion
+    weeks: [4]
+    title: "StableRep: contrastive training of ViTs on Stable Diffusion generated images"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion
+    local_file: library/deeplearning-ai/the-batch/stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion.pdf   # save with your browser's "Print to PDF"
+    published: '2023-11-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-openai-researchers-improved-text-to-image-prompt-following-with-generated-captions
+    weeks: [4]
+    title: "Training text-to-image models on detailed synthetic captions improves prompt following"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/openai-researchers-improved-text-to-image-prompt-following-with-generated-captions
+    local_file: library/deeplearning-ai/the-batch/openai-researchers-improved-text-to-image-prompt-following-with-generated-captions.pdf   # save with your browser's "Print to PDF"
+    published: '2023-11-01'
+    cost: free
+    downloaded: false
+
+  - id: tb-new-understanding-whats-happening-inside-transformers
+    weeks: [4]
+    title: "Visualizing ViT neurons with activation maximization reveals hierarchical features"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/new-understanding-whats-happening-inside-transformers
+    local_file: library/deeplearning-ai/the-batch/new-understanding-whats-happening-inside-transformers.pdf   # save with your browser's "Print to PDF"
+    published: '2023-09-27'
+    cost: free
+    downloaded: false
+
+  - id: tb-convnext-v2-the-new-model-family-that-boosts-convnet-performance
+    weeks: [4]
+    title: "Pure convnet pretrained with masked images matches transformers on ImageNet"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/convnext-v2-the-new-model-family-that-boosts-convnet-performance
+    local_file: library/deeplearning-ai/the-batch/convnext-v2-the-new-model-family-that-boosts-convnet-performance.pdf   # save with your browser's "Print to PDF"
+    published: '2023-09-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size
+    weeks: [4]
+    title: "FlexiViT: one vision transformer that runs at any patch size"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size
+    local_file: library/deeplearning-ai/the-batch/flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size.pdf   # save with your browser's "Print to PDF"
+    published: '2023-08-23'
+    cost: free
+    downloaded: false
+
+  - id: tb-a-new-class-of-diffusion-models-based-on-the-transformer-architecture
+    weeks: [4]
+    title: "Diffusion Transformer swaps the U-Net for a transformer denoiser"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-new-class-of-diffusion-models-based-on-the-transformer-architecture
+    local_file: library/deeplearning-ai/the-batch/a-new-class-of-diffusion-models-based-on-the-transformer-architecture.pdf   # save with your browser's "Print to PDF"
+    published: '2023-08-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters
+    weeks: [4]
+    title: "VeLO: a learned optimizer that needs no tuned hyperparameters"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters
+    local_file: library/deeplearning-ai/the-batch/velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters.pdf   # save with your browser's "Print to PDF"
+    published: '2023-07-19'
+    cost: free
+    downloaded: false
+
+  - id: tb-instructpix2pix-for-text-to-image-editing-explained
+    weeks: [4]
+    title: "Editing images from plain instructions by fine-tuning Stable Diffusion"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/instructpix2pix-for-text-to-image-editing-explained
+    local_file: library/deeplearning-ai/the-batch/instructpix2pix-for-text-to-image-editing-explained.pdf   # save with your browser's "Print to PDF"
+    published: '2023-05-31'
+    cost: free
+    downloaded: false
+
+  - id: tb-how-dreamfusion-generates-3d-images-from-text
+    weeks: [4]
+    title: "Text-to-3D by distilling a 2D diffusion model into a NeRF"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/how-dreamfusion-generates-3d-images-from-text
+    local_file: library/deeplearning-ai/the-batch/how-dreamfusion-generates-3d-images-from-text.pdf   # save with your browser's "Print to PDF"
+    published: '2023-05-17'
+    cost: free
+    downloaded: false
+
+  - id: tb-training-on-a-single-loss-function-improves-multimodal-ai
+    weeks: [4]
+    title: "One masked-prediction loss pretrains a shared multimodal transformer"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/training-on-a-single-loss-function-improves-multimodal-ai
+    local_file: library/deeplearning-ai/the-batch/training-on-a-single-loss-function-improves-multimodal-ai.pdf   # save with your browser's "Print to PDF"
+    published: '2023-03-15'
+    cost: free
+    downloaded: false
+
+  - id: tb-new-method-removes-useless-machine-learning-data
+    weeks: [4]
+    title: "Unsupervised data pruning with k-means clustering of self-supervised features"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/new-method-removes-useless-machine-learning-data
+    local_file: library/deeplearning-ai/the-batch/new-method-removes-useless-machine-learning-data.pdf   # save with your browser's "Print to PDF"
+    published: '2023-02-15'
+    cost: free
+    downloaded: false
+
+  - id: tb-improved-unsupervised-learning-for-semantic-segmentation
+    weeks: [4]
+    title: "Unsupervised semantic segmentation by clustering self-supervised pixel features"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/improved-unsupervised-learning-for-semantic-segmentation
+    local_file: library/deeplearning-ai/the-batch/improved-unsupervised-learning-for-semantic-segmentation.pdf   # save with your browser's "Print to PDF"
+    published: '2023-01-11'
+    cost: free
+    downloaded: false
+
+  - id: tb-transformers-predict-future-video-frames
+    weeks: [4]
+    title: "MaskViT predicts video frames in parallel by masked token decoding"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/transformers-predict-future-video-frames
+    local_file: library/deeplearning-ai/the-batch/transformers-predict-future-video-frames.pdf   # save with your browser's "Print to PDF"
+    published: '2022-12-07'
+    cost: free
+    downloaded: false
+
+  - id: tb-using-nerf-algorithms-to-quickly-generate-new-3d-views
+    weeks: [4]
+    title: "Hash-encoded multiresolution grids speed NeRF training from hours to minutes"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/using-nerf-algorithms-to-quickly-generate-new-3d-views
+    local_file: library/deeplearning-ai/the-batch/using-nerf-algorithms-to-quickly-generate-new-3d-views.pdf   # save with your browser's "Print to PDF"
+    published: '2022-11-30'
+    cost: free
+    downloaded: false
+
+  - id: tb-a-formula-for-training-vision-transformers
+    weeks: [4]
+    title: "A training recipe that makes plain ViTs stronger on ImageNet"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-formula-for-training-vision-transformers
+    local_file: library/deeplearning-ai/the-batch/a-formula-for-training-vision-transformers.pdf   # save with your browser's "Print to PDF"
+    published: '2022-09-28'
+    cost: free
+    downloaded: false
+
+  - id: tb-new-ml-method-produces-image-mattes-easier
+    weeks: [4]
+    title: "Single network that predicts trimaps and alpha mattes together"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/new-ml-method-produces-image-mattes-easier
+    local_file: library/deeplearning-ai/the-batch/new-ml-method-produces-image-mattes-easier.pdf   # save with your browser's "Print to PDF"
+    published: '2022-09-21'
+    cost: free
+    downloaded: false
+
+  - id: tb-transformer-object
+    weeks: [4]
+    title: "Object detection straight from a plain pretrained ViT backbone"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/transformer-object
+    local_file: library/deeplearning-ai/the-batch/transformer-object.pdf   # save with your browser's "Print to PDF"
+    published: '2022-08-31'
+    cost: free
+    downloaded: false
+
+  - id: tb-learning-from-metadata
+    weeks: [4]
+    title: "Metadata Groups Improve Contrastive Learning for Image Classifiers"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/learning-from-metadata
+    local_file: library/deeplearning-ai/the-batch/learning-from-metadata.pdf   # save with your browser's "Print to PDF"
+    published: '2022-07-29'
+    cost: free
+    downloaded: false
+
+  - id: tb-who-was-that-masked-input
+    weeks: [4]
+    title: "Masked Autoencoders Pretrain Vision Models Faster With Heavy Masking"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/who-was-that-masked-input
+    local_file: library/deeplearning-ai/the-batch/who-was-that-masked-input.pdf   # save with your browser's "Print to PDF"
+    published: '2022-07-06'
+    cost: free
+    downloaded: false
+
+  - id: tb-a-transformer-for-graphs
+    weeks: [4]
+    title: "Graph Transformer Uses Local Attention and Positional Vectors"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-transformer-for-graphs
+    local_file: library/deeplearning-ai/the-batch/a-transformer-for-graphs.pdf   # save with your browser's "Print to PDF"
+    published: '2022-06-29'
+    cost: free
+    downloaded: false
+
+  - id: tb-tech-imitates-life-life-imitates-art
+    weeks: [4]
+    title: "Variational Neural Cellular Automata Generate Images Pixel by Pixel"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/tech-imitates-life-life-imitates-art
+    local_file: library/deeplearning-ai/the-batch/tech-imitates-life-life-imitates-art.pdf   # save with your browser's "Print to PDF"
+    published: '2022-06-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-upgrade-for-vision-transformers
+    weeks: [4]
+    title: "Convolutional Linear-Attention Transformers Cut Vision Model Costs"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/upgrade-for-vision-transformers
+    local_file: library/deeplearning-ai/the-batch/upgrade-for-vision-transformers.pdf   # save with your browser's "Print to PDF"
+    published: '2022-05-18'
+    cost: free
+    downloaded: false
+
+  - id: tb-image-generation-probabilities
+    weeks: [4]
+    title: "Embedded-Model Flows Add Probabilistic Programs to Normalizing Flows"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/image-generation-probabilities
+    local_file: library/deeplearning-ai/the-batch/image-generation-probabilities.pdf   # save with your browser's "Print to PDF"
+    published: '2022-05-11'
+    cost: free
+    downloaded: false
+
+  - id: tb-less-data-for-vision-transformers
+    weeks: [4]
+    title: "Two Tweaks Help Vision Transformers Learn From Less Data"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/less-data-for-vision-transformers
+    local_file: library/deeplearning-ai/the-batch/less-data-for-vision-transformers.pdf   # save with your browser's "Print to PDF"
+    published: '2022-05-04'
+    cost: free
+    downloaded: false
+
+  - id: tb-more-realistic-pictures-from-text
+    weeks: [4]
+    title: "GLIDE: Text-Guided Diffusion With Classifier-Free Guidance"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/more-realistic-pictures-from-text
+    local_file: library/deeplearning-ai/the-batch/more-realistic-pictures-from-text.pdf   # save with your browser's "Print to PDF"
+    published: '2022-04-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-who-needs-training
+    weeks: [4]
+    title: "Graph Hypernetwork Predicts Neural Network Weights in One Pass"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/who-needs-training
+    local_file: library/deeplearning-ai/the-batch/who-needs-training.pdf   # save with your browser's "Print to PDF"
+    published: '2022-03-16'
+    cost: free
+    downloaded: false
+
+  - id: tb-transformers-see-in-3d
+    weeks: [4]
+    title: "Transformers Plus 3D CNNs Reconstruct Scenes From Video"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/transformers-see-in-3d
+    local_file: library/deeplearning-ai/the-batch/transformers-see-in-3d.pdf   # save with your browser's "Print to PDF"
+    published: '2022-01-26'
+    cost: free
+    downloaded: false
+
+  - id: tb-high-accuracy-at-low-power
+    weeks: [4]
+    title: "Mobile-Former Blends MobileNet and Transformers for Efficient Vision"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/high-accuracy-at-low-power
+    local_file: library/deeplearning-ai/the-batch/high-accuracy-at-low-power.pdf   # save with your browser's "Print to PDF"
+    published: '2022-01-26'
+    cost: free
+    downloaded: false
+
+  - id: tb-more-learning-with-less-memory
+    weeks: [4]
+    title: "8-Bit Optimizers Cut Training Memory Without Losing Accuracy"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/more-learning-with-less-memory
+    local_file: library/deeplearning-ai/the-batch/more-learning-with-less-memory.pdf   # save with your browser's "Print to PDF"
+    published: '2022-01-12'
+    cost: free
+    downloaded: false
+
+  - id: tb-image-transformations-unmasked
+    weeks: [4]
+    title: "Pooling That Preserves Shifts and Rotations in CNNs"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/image-transformations-unmasked
+    local_file: library/deeplearning-ai/the-batch/image-transformations-unmasked.pdf   # save with your browser's "Print to PDF"
+    published: '2021-12-15'
+    cost: free
+    downloaded: false
+
+  - id: tb-reinforcement-learning-transformed
+    weeks: [4]
+    title: "Decision Transformer Recasts Reinforcement Learning as Sequence Prediction"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/reinforcement-learning-transformed
+    local_file: library/deeplearning-ai/the-batch/reinforcement-learning-transformed.pdf   # save with your browser's "Print to PDF"
+    published: '2021-12-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-graph-neural-networks
+    weeks: [4]
+    title: "Deeper graph neural networks keep improving up to 104 layers"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/graph-neural-networks
+    local_file: library/deeplearning-ai/the-batch/graph-neural-networks.pdf   # save with your browser's "Print to PDF"
+    published: '2021-12-01'
+    cost: free
+    downloaded: false
+
+  - id: tb-richer-video-representations
+    weeks: [4]
+    title: "MERLOT pretrains video models with contrastive and temporal objectives"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/richer-video-representations
+    local_file: library/deeplearning-ai/the-batch/richer-video-representations.pdf   # save with your browser's "Print to PDF"
+    published: '2021-11-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-different-strokes-for-robot-folks
+    weeks: [4]
+    title: "Paint Transformer learns to paint from self-generated random strokes"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/different-strokes-for-robot-folks
+    local_file: library/deeplearning-ai/the-batch/different-strokes-for-robot-folks.pdf   # save with your browser's "Print to PDF"
+    published: '2021-10-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-solve-rl-with-this-one-weird-trick
+    weeks: [4]
+    title: "Spectral normalization on one RL layer beats Rainbow on Atari"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/solve-rl-with-this-one-weird-trick
+    local_file: library/deeplearning-ai/the-batch/solve-rl-with-this-one-weird-trick.pdf   # save with your browser's "Print to PDF"
+    published: '2021-08-18'
+    cost: free
+    downloaded: false
+
+  - id: tb-upgrade-for-relu
+    weeks: [4]
+    title: "Sine activations as a ReLU alternative for derivative-heavy problems"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/upgrade-for-relu
+    local_file: library/deeplearning-ai/the-batch/upgrade-for-relu.pdf   # save with your browser's "Print to PDF"
+    published: '2021-08-05'
+    cost: free
+    downloaded: false
+
+  - id: tb-revenge-of-the-perceptrons
+    weeks: [4]
+    title: "MLP-Mixer: plain MLPs with patch token and channel mixing"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/revenge-of-the-perceptrons
+    local_file: library/deeplearning-ai/the-batch/revenge-of-the-perceptrons.pdf   # save with your browser's "Print to PDF"
+    published: '2021-08-04'
+    cost: free
+    downloaded: false
+
+  - id: tb-i-know-it-when-i-see-it
+    weeks: [4]
+    title: "ViLD distills CLIP into a detector for unseen object classes"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/i-know-it-when-i-see-it
+    local_file: library/deeplearning-ai/the-batch/i-know-it-when-i-see-it.pdf   # save with your browser's "Print to PDF"
+    published: '2021-07-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-synthetic-videos-on-the-double
+    weeks: [4]
+    title: "VideoGPT generates video by modeling VQ-VAE compressed latents"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/synthetic-videos-on-the-double
+    local_file: library/deeplearning-ai/the-batch/synthetic-videos-on-the-double.pdf   # save with your browser's "Print to PDF"
+    published: '2021-06-23'
+    cost: free
+    downloaded: false
+
+  - id: tb-one-model-for-vision-language
+    weeks: [4]
+    title: "GPV-I: one architecture handles captioning, VQA, localization, classification"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/one-model-for-vision-language
+    local_file: library/deeplearning-ai/the-batch/one-model-for-vision-language.pdf   # save with your browser's "Print to PDF"
+    published: '2021-06-02'
+    cost: free
+    downloaded: false
+
+  - id: tb-what-machines-want-to-see
+    weeks: [4]
+    title: "Learned image resizer trained jointly improves classifier accuracy"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/what-machines-want-to-see
+    local_file: library/deeplearning-ai/the-batch/what-machines-want-to-see.pdf   # save with your browser's "Print to PDF"
+    published: '2021-05-26'
+    cost: free
+    downloaded: false
+
+  - id: tb-image-generation-transformed-3
+    weeks: [4]
+    title: "TransGAN: a GAN built entirely from transformer layers"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/image-generation-transformed-3
+    local_file: library/deeplearning-ai/the-batch/image-generation-transformed-3.pdf   # save with your browser's "Print to PDF"
+    published: '2021-04-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-attention-for-image-generation
+    weeks: [4]
+    title: "GANsformer: duplex attention inside a StyleGAN-style generator"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/attention-for-image-generation
+    local_file: library/deeplearning-ai/the-batch/attention-for-image-generation.pdf   # save with your browser's "Print to PDF"
+    published: '2021-04-07'
+    cost: free
+    downloaded: false
+
+  - id: tb-pretraining-on-uncurated-data
+    weeks: [4]
+    title: "SEER: self-supervised pretraining on uncurated random web images"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/pretraining-on-uncurated-data
+    local_file: library/deeplearning-ai/the-batch/pretraining-on-uncurated-data.pdf   # save with your browser's "Print to PDF"
+    published: '2021-04-07'
+    cost: free
+    downloaded: false
+
+  - id: tb-same-patient-different-views
+    weeks: [4]
+    title: "MICLe: contrastive pretraining on multiple images per patient"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/same-patient-different-views
+    local_file: library/deeplearning-ai/the-batch/same-patient-different-views.pdf   # save with your browser's "Print to PDF"
+    published: '2021-03-31'
+    cost: free
+    downloaded: false
+
+  - id: tb-vision-models-get-some-attention
+    weeks: [4]
+    title: "Adding self-attention layers to a ResNet for detection and segmentation"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/vision-models-get-some-attention
+    local_file: library/deeplearning-ai/the-batch/vision-models-get-some-attention.pdf   # save with your browser's "Print to PDF"
+    published: '2021-03-31'
+    cost: free
+    downloaded: false
+
+  - id: tb-good-labels-for-cropped-images
+    weeks: [4]
+    title: "Relabeling random image crops with a teacher's label map"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/good-labels-for-cropped-images
+    local_file: library/deeplearning-ai/the-batch/good-labels-for-cropped-images.pdf   # save with your browser's "Print to PDF"
+    published: '2021-03-17'
+    cost: free
+    downloaded: false
+
+  - id: tb-imagenet-performance-no-panacea
+    weeks: [4]
+    title: "ImageNet accuracy does not predict fine-tuned medical X-ray performance"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/imagenet-performance-no-panacea
+    local_file: library/deeplearning-ai/the-batch/imagenet-performance-no-panacea.pdf   # save with your browser's "Print to PDF"
+    published: '2021-03-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-images-from-noise
+    weeks: [4]
+    title: "Deriving noise hyperparameters for score-based image generation"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/images-from-noise
+    local_file: library/deeplearning-ai/the-batch/images-from-noise.pdf   # save with your browser's "Print to PDF"
+    published: '2021-01-27'
+    cost: free
+    downloaded: false
+
+  - id: tb-adversarial-helper
+    weeks: [4]
+    title: "Adversarial training improves vision-and-language transformer models"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/adversarial-helper
+    local_file: library/deeplearning-ai/the-batch/adversarial-helper.pdf   # save with your browser's "Print to PDF"
+    published: '2021-01-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-its-a-small-world-model-after-all
+    weeks: [4]
+    title: "Discrete latent world models cut reinforcement learning model size"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/its-a-small-world-model-after-all
+    local_file: library/deeplearning-ai/the-batch/its-a-small-world-model-after-all.pdf   # save with your browser's "Print to PDF"
+    published: '2021-01-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-learning-from-words-and-pictures
+    weeks: [4]
+    title: "Contrastive image-text pretraining for medical X-ray models"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/learning-from-words-and-pictures
+    local_file: library/deeplearning-ai/the-batch/learning-from-words-and-pictures.pdf   # save with your browser's "Print to PDF"
+    published: '2020-12-02'
+    cost: free
+    downloaded: false
+
+  - id: tb-life-is-easier-for-big-networks
+    weeks: [4]
+    title: "Larger networks learn a deterministic task more reliably"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/life-is-easier-for-big-networks
+    local_file: library/deeplearning-ai/the-batch/life-is-easier-for-big-networks.pdf   # save with your browser's "Print to PDF"
+    published: '2020-11-04'
+    cost: free
+    downloaded: false
+
+  - id: tb-what-one-neuron-knows
+    weeks: [4]
+    title: "Network dissection finds single units encoding specific objects"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/what-one-neuron-knows
+    local_file: library/deeplearning-ai/the-batch/what-one-neuron-knows.pdf   # save with your browser's "Print to PDF"
+    published: '2020-10-21'
+    cost: free
+    downloaded: false
+
+  - id: tb-gans-for-smaller-data
+    weeks: [4]
+    title: "Adaptive discriminator augmentation keeps GANs from overfitting small datasets"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/gans-for-smaller-data
+    local_file: library/deeplearning-ai/the-batch/gans-for-smaller-data.pdf   # save with your browser's "Print to PDF"
+    published: '2020-10-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-more-efficient-action-recognition
+    weeks: [4]
+    title: "RubiksShift: efficient shift convolutions extended to video"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/more-efficient-action-recognition
+    local_file: library/deeplearning-ai/the-batch/more-efficient-action-recognition.pdf   # save with your browser's "Print to PDF"
+    published: '2020-10-07'
+    cost: free
+    downloaded: false
+
+  - id: tb-making-gans-more-inclusive
+    weeks: [4]
+    title: "IMLE-GAN adds a diversity loss so GANs cover rare attributes"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/making-gans-more-inclusive
+    local_file: library/deeplearning-ai/the-batch/making-gans-more-inclusive.pdf   # save with your browser's "Print to PDF"
+    published: '2020-09-30'
+    cost: free
+    downloaded: false
+
+  - id: tb-fewer-labels-more-learning
+    weeks: [4]
+    title: "SimCLRv2: self-supervised pretraining, fine-tuning, then distillation with few labels"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/fewer-labels-more-learning
+    local_file: library/deeplearning-ai/the-batch/fewer-labels-more-learning.pdf   # save with your browser's "Print to PDF"
+    published: '2020-09-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-dropout-with-a-difference
+    weeks: [4]
+    title: "SliceOut: contiguous-slice dropout that trains faster than standard dropout"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/dropout-with-a-difference
+    local_file: library/deeplearning-ai/the-batch/dropout-with-a-difference.pdf   # save with your browser's "Print to PDF"
+    published: '2020-09-02'
+    cost: free
+    downloaded: false
+
+  - id: tb-experience-counts
+    weeks: [4]
+    title: "Replay ratio: a neglected hyperparameter for experience replay"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/experience-counts
+    local_file: library/deeplearning-ai/the-batch/experience-counts.pdf   # save with your browser's "Print to PDF"
+    published: '2020-08-26'
+    cost: free
+    downloaded: false
+
+  - id: tb-same-job-different-scenery
+    weeks: [4]
+    title: "Adapting RL policies to visual changes after deployment"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/same-job-different-scenery
+    local_file: library/deeplearning-ai/the-batch/same-job-different-scenery.pdf   # save with your browser's "Print to PDF"
+    published: '2020-08-19'
+    cost: free
+    downloaded: false
+
+  - id: tb-transforming-pixels
+    weeks: [4]
+    title: "iGPT: GPT-style pretraining applied to raw pixels"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/transforming-pixels
+    local_file: library/deeplearning-ai/the-batch/transforming-pixels.pdf   # save with your browser's "Print to PDF"
+    published: '2020-08-05'
+    cost: free
+    downloaded: false
+
+  - id: tb-eyes-on-the-prize
+    weeks: [4]
+    title: "Attention over image patches for vision-only RL"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/eyes-on-the-prize
+    local_file: library/deeplearning-ai/the-batch/eyes-on-the-prize.pdf   # save with your browser's "Print to PDF"
+    published: '2020-07-29'
+    cost: free
+    downloaded: false
+
+  - id: tb-seeing-straight-at-any-rotation
+    weeks: [4]
+    title: "Dense steerable filters for rotation-consistent CNN features"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/seeing-straight-at-any-rotation
+    local_file: library/deeplearning-ai/the-batch/seeing-straight-at-any-rotation.pdf   # save with your browser's "Print to PDF"
+    published: '2020-07-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-computer-vision-transformed
+    weeks: [4]
+    title: "DETR: transformer object detection with set prediction"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/computer-vision-transformed
+    local_file: library/deeplearning-ai/the-batch/computer-vision-transformed.pdf   # save with your browser's "Print to PDF"
+    published: '2020-07-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-visual-strategies-for-rl
+    weeks: [4]
+    title: "Plan2Vec: embedding states to plan shortest paths"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/visual-strategies-for-rl
+    local_file: library/deeplearning-ai/the-batch/visual-strategies-for-rl.pdf   # save with your browser's "Print to PDF"
+    published: '2020-06-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-when-models-take-shortcuts
+    weeks: [4]
+    title: "Why neural networks learn shortcuts and how to test"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/when-models-take-shortcuts
+    local_file: library/deeplearning-ai/the-batch/when-models-take-shortcuts.pdf   # save with your browser's "Print to PDF"
+    published: '2020-06-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-small-data-the-simple-way
+    weeks: [4]
+    title: "Shared feature extractors beat complex few-shot methods"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/small-data-the-simple-way
+    local_file: library/deeplearning-ai/the-batch/small-data-the-simple-way.pdf   # save with your browser's "Print to PDF"
+    published: '2020-05-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-flexible-teachers-smarter-students
+    weeks: [4]
+    title: "Meta Pseudo Labels: teachers adapt to student feedback"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/flexible-teachers-smarter-students
+    local_file: library/deeplearning-ai/the-batch/flexible-teachers-smarter-students.pdf   # save with your browser's "Print to PDF"
+    published: '2020-05-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-rl-and-feature-extraction-combined
+    weeks: [4]
+    title: "CURL: contrastive learning trained jointly with RL"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/rl-and-feature-extraction-combined
+    local_file: library/deeplearning-ai/the-batch/rl-and-feature-extraction-combined.pdf   # save with your browser's "Print to PDF"
+    published: '2020-05-06'
+    cost: free
+    downloaded: false
+
+  - id: tb-fake-detector
+    weeks: [4]
+    title: "One GAN discriminator detects fakes from other generators"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/fake-detector
+    local_file: library/deeplearning-ai/the-batch/fake-detector.pdf   # save with your browser's "Print to PDF"
+    published: '2020-05-06'
+    cost: free
+    downloaded: false
+
+  - id: tb-preserving-detail-in-image-inputs
+    weeks: [4]
+    title: "Frequency-domain input compression to keep image detail"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/preserving-detail-in-image-inputs
+    local_file: library/deeplearning-ai/the-batch/preserving-detail-in-image-inputs.pdf   # save with your browser's "Print to PDF"
+    published: '2020-04-22'
+    cost: free
+    downloaded: false
+
+  - id: tb-outside-the-norm
+    weeks: [4]
+    title: "Batch norm scale and shift parameters carry much accuracy"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/outside-the-norm
+    local_file: library/deeplearning-ai/the-batch/outside-the-norm.pdf   # save with your browser's "Print to PDF"
+    published: '2020-04-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-self-supervised-simplicity
+    weeks: [4]
+    title: "SimCLR contrastive learning from augmented image pairs"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/self-supervised-simplicity
+    local_file: library/deeplearning-ai/the-batch/self-supervised-simplicity.pdf   # save with your browser's "Print to PDF"
+    published: '2020-03-18'
+    cost: free
+    downloaded: false
+
+  - id: tb-old-tools-for-new-synths
+    weeks: [4]
+    title: "Differentiable DSP oscillators and filters inside neural networks"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/old-tools-for-new-synths
+    local_file: library/deeplearning-ai/the-batch/old-tools-for-new-synths.pdf   # save with your browser's "Print to PDF"
+    published: '2020-02-05'
+    cost: free
+    downloaded: false
+
+  - id: tb-protein-shapes-revealed
+    weeks: [4]
+    title: "AlphaFold: predicting residue distances, optimizing structure by gradient descent"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/protein-shapes-revealed
+    local_file: library/deeplearning-ai/the-batch/protein-shapes-revealed.pdf   # save with your browser's "Print to PDF"
+    published: '2020-02-05'
+    cost: free
+    downloaded: false
+
+  - id: tb-better-than-backprop
+    weeks: [4]
+    title: "Greedy InfoMax: training each layer separately without end-to-end backprop"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/better-than-backprop
+    local_file: library/deeplearning-ai/the-batch/better-than-backprop.pdf   # save with your browser's "Print to PDF"
+    published: '2020-01-22'
+    cost: free
+    downloaded: false
+
+  - id: tb-two-way-winner
+    weeks: [4]
+    title: "MuZero: one learned model planning for both board and video games"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/two-way-winner
+    local_file: library/deeplearning-ai/the-batch/two-way-winner.pdf   # save with your browser's "Print to PDF"
+    published: '2020-01-15'
+    cost: free
+    downloaded: false
+
+  - id: tb-easy-on-the-eyes
+    weeks: [4]
+    title: "EfficientDet: BiFPN feature fusion for efficient object detection"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/easy-on-the-eyes
+    local_file: library/deeplearning-ai/the-batch/easy-on-the-eyes.pdf   # save with your browser's "Print to PDF"
+    published: '2020-01-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-different-skills-from-different-demos
+    weeks: [4]
+    title: "IRIS: learning subgoals to combine skills from mixed demonstrations"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/different-skills-from-different-demos
+    local_file: library/deeplearning-ai/the-batch/different-skills-from-different-demos.pdf   # save with your browser's "Print to PDF"
+    published: '2019-12-18'
+    cost: free
+    downloaded: false
+
+  - id: tb-self-training-for-sharper-vision
+    weeks: [4]
+    title: "Noisy Student: teacher-student self-training with pseudo-labels and noise"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/self-training-for-sharper-vision
+    local_file: library/deeplearning-ai/the-batch/self-training-for-sharper-vision.pdf   # save with your browser's "Print to PDF"
+    published: '2019-12-18'
+    cost: free
+    downloaded: false
+
+  - id: tb-seeing-the-world-blindfolded
+    weeks: [4]
+    title: "Observational dropout: agents learn world models by randomly losing observations"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/seeing-the-world-blindfolded
+    local_file: library/deeplearning-ai/the-batch/seeing-the-world-blindfolded.pdf   # save with your browser's "Print to PDF"
+    published: '2019-12-11'
+    cost: free
+    downloaded: false
+
+  - id: tb-melding-transformers-with-rl
+    weeks: [4]
+    title: "GTrXL: gated transformer that replaces LSTMs in RL"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/melding-transformers-with-rl
+    local_file: library/deeplearning-ai/the-batch/melding-transformers-with-rl.pdf   # save with your browser's "Print to PDF"
+    published: '2019-11-27'
+    cost: free
+    downloaded: false
+
+  - id: tb-beyond-the-bounding-box
+    weeks: [4]
+    title: "RepPoints: learned object keypoints replace bounding boxes"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/beyond-the-bounding-box
+    local_file: library/deeplearning-ai/the-batch/beyond-the-bounding-box.pdf   # save with your browser's "Print to PDF"
+    published: '2019-11-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-convolution-revolution
+    weeks: [4]
+    title: "OctConv: octave convolutions separating low and high frequencies"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/convolution-revolution
+    local_file: library/deeplearning-ai/the-batch/convolution-revolution.pdf   # save with your browser's "Print to PDF"
+    published: '2019-11-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-working-through-uncertainty
+    weeks: [4]
+    title: "Probabilistic state descriptions for one-shot meta-learning planning"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/working-through-uncertainty
+    local_file: library/deeplearning-ai/the-batch/working-through-uncertainty.pdf   # save with your browser's "Print to PDF"
+    published: '2019-09-18'
+    cost: free
+    downloaded: false

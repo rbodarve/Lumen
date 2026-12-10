@@ -245,7 +245,7 @@ weeks:
   topics:
   - neural networks
   - forward and backward propagation
-  core_hours_est: 2.4
+  core_hours_est: 8.6
   core:
   - id: dlai-slides-dls
     scope: Course 1 slides (after you download the PDF)
@@ -263,6 +263,538 @@ weeks:
   - id: dlai-ai-notes-optimization
     scope: Whole note (try the widgets online when you can)
     est_hours: 0.5
+    dated: true
+    online_or_pending: true
+  - id: tb-a-single-decoder-turns-small-models-into-action
+    scope: "Fusing vision and text via cross-attention in a small robot policy"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-video-models-steer-robots
+    scope: "Diffusion transformer jointly denoises action tokens and future video, replanning every few actions"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-planning-generated-images-in-stages
+    scope: "Fine-tuning a multimodal model to correct image composition step by step"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting
+    scope: "LoRA plus on-policy RL (GRPO) limits weight drift during sequential VLA fine-tuning"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem
+    scope: "Random input shifts, undone after each token, spread aliasing errors across time steps"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects
+    scope: "Shared 4D-positioned tokenizer trained with reconstruction and text-alignment losses serves both tasks"
+    est_hours: 0.1
+    online_or_pending: true
+  - id: tb-inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed
+    scope: "Small encoder compresses vision embeddings so diffusion learns faster, then decoders expand them"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze
+    scope: "Recursive refinement with a learned context embedding, backpropagated through iterations, solves grid puzzles"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots
+    scope: "Graph network trained with TD3 and hindsight replay plans collision-free multi-arm trajectories"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions
+    scope: "Predicts depth map and visual motion path before joint actions, letting users redraw paths"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance
+    scope: "Penalizes patch embeddings that grow too similar, keeping dense features useful during long training"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs
+    scope: "Mixture-of-experts flow matching hands off to a low-noise expert at a noise threshold"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture
+    scope: "Optimizes 3D human and object poses to match generated video frames, refining contact"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-pretrained-embeddings-accelerate-diffusion-transformers-learning
+    scope: "Adds an alignment loss matching eighth-layer features to DINOv2, speeding training"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-x-clr-an-approach-to-contrastive-learning-for-better-vision-models
+    scope: "Contrastive loss using continuous caption similarity scores instead of binary similar/dissimilar labels"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-p0-a-machine-learning-system-for-household-robotics
+    scope: "Flow matching over robot action tokens, built on a pretrained VLM with mixture-of-experts"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-ai-creates-an-interactive-minecraft-like-world-in-real-time
+    scope: "Next-frame diffusion with diffusion forcing; noise on context frames prevents glitch snowballing"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators
+    scope: "Denoise coarse-to-fine pyramids of latents during flow matching to cut training compute"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-efficient-subject-consistency-for-stable-diffusion
+    scope: "Hypernetwork predicts LoRA-style weight changes as a starting point for fast subject fine-tuning"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-metas-emu-edit-improves-text-to-image-generation-with-task-classification
+    scope: "Task-labeled edit data and a Flan-T5 task classifier improve instruction-following image editing"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-a-3d-model-from-one-2d-image
+    scope: "Generate orbital views with video diffusion, fit NeRF, refine mesh with diffusion"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-a-method-to-reduce-memory-needs-when-fine-tuning-ai-models
+    scope: "Update each layer during backprop so only one layer's gradients live in memory"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-wurstchen-a-speedy-high-quality-image-generation-breakthrough
+    scope: "Two-stage latent diffusion: a tiny-latent model guides a larger-latent model, cutting training compute"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole
+    scope: "Predict embeddings of masked target blocks from context embeddings; no hand-made augmentations"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-multitask-vision-transformer
+    scope: "Self-supervised ViT training: self-distillation and masked-patch losses on retrieval-curated web images"
+    est_hours: 0.08
+    dated: true
+    online_or_pending: true
+  - id: tb-stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion
+    scope: "Use same-prompt generated images as contrastive positives to train vision transformers"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-openai-researchers-improved-text-to-image-prompt-following-with-generated-captions
+    scope: "Recaption training images with a fine-tuned captioner to improve text-to-image prompt adherence"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-new-understanding-whats-happening-inside-transformers
+    scope: "Activation maximization on ViT neurons shows fully connected layers learn edge-to-object hierarchies"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-convnext-v2-the-new-model-family-that-boosts-convnet-performance
+    scope: "Masked image pretraining plus GRN lets pure convnets match transformers on ImageNet"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size
+    scope: "Training on random patch sizes and resizing embedding matrices via PI-resize"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-a-new-class-of-diffusion-models-based-on-the-transformer-architecture
+    scope: "Transformer backbone for latent diffusion; compute scale improves FID"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters
+    scope: "Meta-learned optimizer generated by an LSTM, trained via evolution, benchmarked against Adam"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-instructpix2pix-for-text-to-image-editing-explained
+    scope: "Synthetic instruction dataset built with GPT-3 and Prompt-to-Prompt, then fine-tuning"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-how-dreamfusion-generates-3d-images-from-text
+    scope: "NeRF trained against a frozen text-to-image model's denoising output, no 3D data"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-training-on-a-single-loss-function-improves-multimodal-ai
+    scope: "Mixture-of-modality-experts with shared self-attention and a single masked-token loss"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-new-method-removes-useless-machine-learning-data
+    scope: "Prune easy or hard examples depending on dataset size; no labels needed"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-improved-unsupervised-learning-for-semantic-segmentation
+    scope: "Contrastive neighbor-based training of a small head over frozen DINO features"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-transformers-predict-future-video-frames
+    scope: "Variable-rate masking up to 100 percent during training matches iterative inference"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-using-nerf-algorithms-to-quickly-generate-new-3d-views
+    scope: "Multiresolution hash encoding: hashed feature tables replace dense grids for fast rendering"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-a-formula-for-training-vision-transformers
+    scope: "Augmentation, cropping, stochastic depth, and LayerScale for vision transformer training"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-new-ml-method-produces-image-mattes-easier
+    scope: "Trimap-free matting with branches for coarse trimap and detail transparency estimation"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-transformer-object
+    scope: "Windowed attention plus simple multiscale heads on plain ViT, no hierarchical redesign"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-learning-from-metadata
+    scope: "Metadata-defined groups as positive pairs in contrastive pretraining, then linear fine-tuning."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-who-was-that-masked-input
+    scope: "Masking 75 percent of image patches so an encoder-decoder learns to reconstruct them."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-a-transformer-for-graphs
+    scope: "Restricting attention to graph neighbors plus positional encodings to keep transformers efficient on graphs."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-tech-imitates-life-life-imitates-art
+    scope: "A VAE whose decoder is a neural cellular automaton, evaluated by log-likelihood in nats."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-upgrade-for-vision-transformers
+    scope: "Adding convolutions and linear attention to ViT to reduce compute and memory, with benchmarks."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-image-generation-probabilities
+    scope: "A probabilistic-program layer built from CDFs inside an invertible normalizing flow."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-less-data-for-vision-transformers
+    scope: "Shifted patch tokenization and locality self-attention improve transformer accuracy on small datasets."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-more-realistic-pictures-from-text
+    scope: "Text-conditioned diffusion image generation and how classifier-free guidance amplifies the text signal."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-who-needs-training
+    scope: "A graph neural network that outputs weights for arbitrary architectures, skipping iterative training."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-transformers-see-in-3d
+    scope: "Transformers select informative frames, then coarse-to-fine 3D CNNs refine voxel surface predictions."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-high-accuracy-at-low-power
+    scope: "Bridging convolutional and transformer branches with a few learned tokens instead of full self-attention."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-more-learning-with-less-memory
+    scope: "Block-wise quantization of optimizer gradient statistics to 8 bits, keeping training accuracy."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-image-transformations-unmasked
+    scope: "Tracking pooling shifts so CNN encoder-decoders generalize to translated and rotated inputs."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-reinforcement-learning-transformed
+    scope: "Return-conditioned sequence modeling of state, action, and reward tokens with a transformer."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-graph-neural-networks
+    scope: "Deep message-passing GNNs improve with depth until a saturation point"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-richer-video-representations
+    scope: "Self-supervised video pretraining combining contrastive frame-text matching with frame-order prediction"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-different-strokes-for-robot-folks
+    scope: "Self-supervised stroke prediction by reproducing random stroke canvases, no paired data"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-solve-rl-with-this-one-weird-trick
+    scope: "Constraining one layer's weight norm improves C51 reinforcement learning performance"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-upgrade-for-relu
+    scope: "Sine networks need frequency-preserving initialization; they fit derivatives and signals well"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-revenge-of-the-perceptrons
+    scope: "Alternating token-mixing and channel-mixing MLPs classify images without convolution or attention"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-i-know-it-when-i-see-it
+    scope: "Knowledge distillation from CLIP region embeddings enables zero-shot object detection on novel classes"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-synthetic-videos-on-the-double
+    scope: "Two-stage video generation: VQ-VAE compression, then autoregressive transformer over latent codes"
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-one-model-for-vision-language
+    scope: "Encoding the task as text lets one vision-language architecture produce text and boxes"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-what-machines-want-to-see
+    scope: "Jointly training a learnable resizer with a classifier beats fixed bilinear downsampling"
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-image-generation-transformed-3
+    scope: "Transformer GAN with patch sequences and an expanding locality mask replacing convolutions"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-attention-for-image-generation
+    scope: "Bidirectional attention between latent and image features gives linear cost and fewer iterations"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-pretraining-on-uncurated-data
+    scope: "Self-supervised SwAV pretraining on a billion unlabeled images beats curated-data pretraining"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-same-patient-different-views
+    scope: "Contrastive pretraining treating same-patient images as positives improves skin-condition classification"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-vision-models-get-some-attention
+    scope: "Combining self-attention with convolution in a backbone improves detection and segmentation."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-good-labels-for-cropped-images
+    scope: "Relabeling crops via a grid-based label map from a teacher model."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-imagenet-performance-no-panacea
+    scope: "Pretraining accuracy may not predict fine-tuned transfer to a different domain."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-images-from-noise
+    scope: "Derive noise-range and step hyperparameters analytically rather than tuning manually."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-adversarial-helper
+    scope: "Perturbing image and text embeddings adversarially to improve multimodal transformer training."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-its-a-small-world-model-after-all
+    scope: "Vector-quantized latent world models with small components can match larger RL models."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-learning-from-words-and-pictures
+    scope: "Contrastive image-text pretraining on unlabeled paired data for medical image models."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-life-is-easier-for-big-networks
+    scope: "Larger networks are more reliably trained, consistent with the lottery ticket hypothesis."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-what-one-neuron-knows
+    scope: "Method to identify neurons that encode objects, measured by ablation effects."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-gans-for-smaller-data
+    scope: "Adjusting augmentation probability from an overfitting signal to train GANs on small data."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-more-efficient-action-recognition
+    scope: "Extending shift-filter training to video using integer shifts for efficient 4D convolution."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-making-gans-more-inclusive
+    scope: "Sampling minority examples in an IMLE-style loss to better cover rare attributes."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-fewer-labels-more-learning
+    scope: "Self-supervised contrastive pretraining, deep fine-tuning, then distillation to a smaller model."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-dropout-with-a-difference
+    scope: "Dropping contiguous feature slices to speed dropout on GPUs."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-experience-counts
+    scope: "Replay ratio, not just buffer capacity, controls RL agent performance."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-same-job-different-scenery
+    scope: "Self-supervised adaptation of feature extractors at deployment, without rewards."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-transforming-pixels
+    scope: "Pixel-sequence pretraining, then evaluating frozen intermediate features for classification."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-eyes-on-the-prize
+    scope: "Self-attention ranks image patches so an LSTM policy uses few inputs."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-seeing-straight-at-any-rotation
+    scope: "Steerable, weight-shared filters give rotation-consistent outputs without rotated training data."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-computer-vision-transformed
+    scope: "Transformers with Hungarian matching predict all objects in one pass."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-visual-strategies-for-rl
+    scope: "Learn a state graph from sequences, then plan shortest paths over it."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-when-models-take-shortcuts
+    scope: "Shortcut-learning causes, plus OOD, augmented, and adversarial tests to expose them."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-small-data-the-simple-way
+    scope: "Pretrained shared feature extractor plus logistic regression for few-shot tasks."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-flexible-teachers-smarter-students
+    scope: "Teacher adjusts soft pseudo labels by minimizing student validation loss."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-rl-and-feature-extraction-combined
+    scope: "Contrastive augmentation-pair objective learned alongside an RL agent."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-fake-detector
+    scope: "Discriminator trained on diverse GAN outputs generalizes to unseen generators."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-preserving-detail-in-image-inputs
+    scope: "Frequency-domain channel pruning keeps detail when downsampling CNN image inputs."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-outside-the-norm
+    scope: "Batch norm scale and shift parameters alone can yield high accuracy."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-self-supervised-simplicity
+    scope: "Learn features invariant to augmentations; linear probe matches supervised ResNet on ImageNet."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-old-tools-for-new-synths
+    scope: "Embed classic signal-processing modules in networks so backprop trains their controls."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-protein-shapes-revealed
+    scope: "Combine learned distance/angle predictions with differentiable physics to fold proteins."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-better-than-backprop
+    scope: "Self-supervised per-layer mutual-information objective; no end-to-end gradients or labels needed."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-two-way-winner
+    scope: "Learned dynamics and value/policy model with AlphaGo Zero-style search, no given rules."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-easy-on-the-eyes
+    scope: "Learnable-weight bidirectional feature fusion that boosts accuracy while cutting compute."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-different-skills-from-different-demos
+    scope: "Batch RL with learned subgoals and controller to stitch the best parts of demonstrations."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-self-training-for-sharper-vision
+    scope: "Pseudo-label unlabeled data; train larger noised student; iterate teacher-student cycles."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-seeing-the-world-blindfolded
+    scope: "Randomly masking observations forces agents to predict missing inputs, forming internal world models."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-melding-transformers-with-rl
+    scope: "Gated residuals and layer-norm placement make transformers stable enough for RL memory."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-beyond-the-bounding-box
+    scope: "Deformable convolutions predict adaptive point sets; boxes derived from points improve detection."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-convolution-revolution
+    scope: "Split feature maps into low- and high-frequency channels to cut compute and memory."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-working-through-uncertainty
+    scope: "Use model confidence over configurations as state, letting planners handle contradictory beliefs."
+    est_hours: 0.05
     dated: true
     online_or_pending: true
   optional: []
