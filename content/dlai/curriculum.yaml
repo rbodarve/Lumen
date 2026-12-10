@@ -272,7 +272,7 @@ weeks:
   - text processing
   - attention
   - the transformer
-  core_hours_est: 1.8
+  core_hours_est: 3.6
   core:
   - id: dlai-slides-nlp
     scope: Course slides (after you download the PDF)
@@ -287,6 +287,154 @@ weeks:
     scope: Whole short course (online)
     est_hours: 1.3
     online_or_pending: true
+  - id: tb-agents-come-to-speech-recognition
+    scope: "Decomposing transcript corrections into locate, interpret, and edit steps; S2ER metric"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token
+    scope: "Energy-based next-token prediction, iterative refinement, and perplexity comparison versus transformers"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens
+    scope: "Test-time weight-updating memory module replacing attention for very long context"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources
+    scope: "Product-key memory layers: factored half-key lookup scales to millions of trainable keys"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation
+    scope: "Entropy-driven dynamic byte patching as a tokenizer-free alternative to subword tokens"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-mamba-a-new-approach-that-may-outperform-transformers
+    scope: "Selective SSMs: input-dependent parameters let a recurrent model ignore irrelevant tokens"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-agent-develops-language-skills-through-simulated-exploration-tasks
+    scope: "Language grounding via RL exploration; algorithm choice (DREAM) determined whether language emerged"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-researchers-find-new-strategies-to-accelerate-transformer-architecture
+    scope: "Sparse, factorized, and memory-augmented attention variants and their speed-accuracy tradeoffs"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-machine-learning-model-trained-to-translate-1-000-languages
+    scope: "Monolingual denoising plus back-translation and language-ID filtering for low-resource translation"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-nlp-model-translates-200-different-languages
+    scope: "Teacher-student embedding mining for parallel data; mixture-of-experts layers per language"
+    est_hours: 0.1
+    dated: true
+    online_or_pending: true
+  - id: tb-ai-learns-to-mimic-conversational-pauses-and-interruptions
+    scope: "Cross-attention between two speaker streams; duration modeling to remove repeated tokens"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-pale-transformer
+    scope: "Row-and-column strided self-attention patterns for cheaper vision transformers"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-pile-on-the-layers
+    scope: "Residual scaling and init to prevent large early updates, enabling very deep transformers"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-from-sequences-to-symbols
+    scope: "Train a transformer to map number sequences to expressions; evaluate by predicted terms."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-perceptrons-are-all-you-need
+    scope: "Gated MLP block replaces self-attention; roughly matches BERT on language and vision."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-transformers-smarter-than-you-think
+    scope: "Freeze core transformer layers and tune only edge parameters; works cross-domain."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-what-ai-knows-about-proteins
+    scope: "Filter self-attention weights to find amino-acid pairs that match structural contacts."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-transformer-variants-head-to-head
+    scope: "Six long-sequence tasks standardize comparisons; Pathfinder-X stumped all tested models."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-sharper-eyes-for-vision-language
+    scope: "Further pretrain the vision backbone on object tags; gains come from better image features."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-better-zero-shot-translations
+    scope: "Dropping a middle encoder residual connection breaks word-order bias; raises zero-shot BLEU."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-better-language-through-vision
+    scope: "Retrieve images for tokens via nearest neighbor, then pretrain BERT to predict them too."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-the-measure-of-a-muppet
+    scope: "Linear probes on frozen embeddings test whether models encode object mass, length, price."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-do-muppet-have-common-sense
+    scope: "Measure attention weights and gradient attributions between question concepts and correct answers."
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-transformers-transformed
+    scope: "Reversible residual layers and LSH-bucketed attention reduce memory and compute for long sequences."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-upgrading-softmax
+    scope: "Sigmoid-tree weights in one softmax approximate mixture-of-softmaxes at near-softmax training cost."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-neural-networks-study-math
+    scope: "Encode expression trees as token sequences; use beam search and verify outputs."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-language-modeling-on-one-gpu
+    scope: "Single-head attention and simplified feed-forward can yield competitive language models."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-finer-tuning
+    scope: "Linearly aligning general and domain word embeddings outperforms fine-tuning, especially with small data."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-two-steps-to-better-summaries
+    scope: "Feeding an extractive summary to a GPT-style model improves abstractive summarization quality."
+    est_hours: 0.03
+    dated: true
+    online_or_pending: true
+  - id: tb-speech-recognition-with-an-accent
+    scope: "Fine-tuning the layers nearest the input adapts speech models to accents and ALS speech."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-bert-is-back
+    scope: "Training data, batch size, steps, and dropping NSP can matter more than architecture changes."
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
   optional: []
 - week: 6
   title: Large language models
@@ -294,7 +442,7 @@ weeks:
   - pretraining
   - fine-tuning
   - post-training
-  core_hours_est: 14.7
+  core_hours_est: 17.5
   core:
   - id: dlai-genai-with-llms
     scope: Whole course (online)
@@ -303,6 +451,191 @@ weeks:
   - id: dlai-post-training
     scope: Whole short course (online)
     est_hours: 1.4
+    online_or_pending: true
+  - id: tb-llms-can-fine-tune-neural-networks
+    scope: "Prompting an LLM with weights and a goal can directly edit small networks."
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-data-mixing-minus-the-guesswork
+    scope: "Estimate mixture's marginal gain by removing quality effects, then choose the best mixtures."
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-better-reward-models-for-robots
+    scope: "Synthesizing negative robot examples by relabeling and trimming trains better progress-score reward models."
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-reinforcement-learning-with-hints
+    scope: "Mixing solution-prefix hinted and unhinted prompts during GRPO improves hard-problem exploration."
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view
+    scope: "Evolving code that writes persona prompts, optimized for attitude-coverage diversity metrics."
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs
+    scope: "Meta-learned test-time weight updates on chunks keep long-context inference time constant."
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-canadian-researchers-find-capping-context-helps-models-better-retrieve-data
+    scope: "Training reasoning models to carry over a fixed-size tail of thoughts cuts long-chain compute."
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples
+    scope: "Projector plus LoRA generator to add modalities from few examples"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall
+    scope: "Simulated-search RL with GRPO masking self-generated information from loss"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions
+    scope: "Hypernetwork maps task-description embeddings to LoRA weights, approximating per-task adapters"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-new-technique-auto-selects-training-examples-to-speed-up-fine-tuning
+    scope: "Sorting training examples by gradient-magnitude proxy gives about 2.5x faster GRPO"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets
+    scope: "Measuring memorization via likelihood gap against reference model"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models
+    scope: "FP8 mixed-precision training, node-limited MoE routing, multi-head latent attention for smaller KV cache"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning
+    scope: "Staged SFT, DPO, then RL for reasoning; reward shaping on length; instability lessons"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples
+    scope: "Small SFT on curated chain-of-thought data; forcing Wait extends test-time reasoning"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-llms-learn-to-caption-images-video-and-audio-without-further-training
+    scope: "Training-free captioning: LLM refines captions guided by embedding similarity score"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning
+    scope: "Replacement-model attribution graphs with sparse features to interpret model computation"
+    est_hours: 0.1
+    online_or_pending: true
+  - id: tb-meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction
+    scope: "Staged curriculum replacing reasoning sentences with continuous thought vectors"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-active-inheritance-a-smarter-way-to-train-models-with-synthetic-data
+    scope: "Select best-of-N synthetic responses per trait to steer fine-tuning data"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning
+    scope: "RL on reasoning chains; SFT warmup before RL; second RL round shortens responses"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models
+    scope: "Sparse task-vector pruning, then stitching non-overlapping weights; beats averaging merges"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-could-training-on-generated-output-doom-ais-future
+    scope: "Model collapse from synthetic-only training; mixing in ~10% real data curbs decline"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy
+    scope: "Hash-based token masking in next-token loss prevents verbatim memorization of repeated passages"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-automated-method-organizes-large-datasets-for-more-representative-training-data
+    scope: "Iterated k-means clustering to sample balanced pretraining data across category levels"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training
+    scope: "Repeated examples lose utility; fit scaling curves to choose data-quality cutoff"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets
+    scope: "Generate prompts from raw text with agent teams, then produce responses"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms
+    scope: "Project gradients to low rank, update Adam states in that subspace, refresh projection periodically"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-researchers-developed-automated-system-for-efficient-model-merging
+    scope: "CMA-ES searches merge recipes combining TIES, DARE, and layer stacking"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-better-teachers-make-better-students
+    scope: "Distill teacher outputs using each student's best-performing reasoning strategy"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback
+    scope: "Build DPO preference pairs from automated factuality scores, no human labels"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-toward-safer-more-helpful-models
+    scope: "Self-critique and revision in supervised stage; AI-labeled preferences train RL reward model"
+    est_hours: 0.08
+    online_or_pending: true
+  - id: tb-schooling-language-models-in-math
+    scope: "Decompose multiplication and division into partial products as synthetic training chains"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-human-feedback-without-reinforcement-learning
+    scope: "Preference pairs train the model directly via supervised-style loss, skipping reward model and RL"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems
+    scope: "LM proposes auxiliary constructions, symbolic engine deduces; alternate until proof found"
+    est_hours: 0.05
+    online_or_pending: true
+  - id: tb-gill-an-innovative-approach-to-multimodal-model-training
+    scope: "Map image embeddings into LLM token space; learned token decides retrieve versus generate"
+    est_hours: 0.07
+    online_or_pending: true
+  - id: tb-study-reveals-serious-defects-in-models-trained-on-their-own-content
+    scope: "Recursive training on model outputs loses tail data; perplexity worsens; mixing original data helps"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-surgical-fine-tuning-modifies-layers-based-on-data-differences
+    scope: "Choose which layers to update based on input shift; relative gradients set per-layer learning rates"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-large-nlp-models-struggle-with-logical-reasoning
+    scope: "Build diverse logic benchmark; fine-tuned encoders and few-shot LLMs score modestly"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-finding-the-best-data-to-parameter-ratio-for-nlp-models
+    scope: "Fixed compute: scale tokens and parameters together; Chinchilla 70B beat 280B Gopher"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-update-any-language-model
+    scope: "Store edits in memory; scope classifier routes relevant queries to counterfactual model"
+    est_hours: 0.07
+    dated: true
+    online_or_pending: true
+  - id: tb-the-limits-of-pretraining
+    scope: "Meta-analysis: fine-tuned accuracy plateaus as pretrained accuracy rises; extrapolate from existing experiments"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-more-reliable-pretraining
+    scope: "Self-supervised loss with variance, invariance, covariance terms; no contrastive negatives needed"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-rightsizing-neural-nets
+    scope: "Fitted equation predicts test error from model and dataset size; task-specific constants via regression"
+    est_hours: 0.05
+    dated: true
+    online_or_pending: true
+  - id: tb-what-language-models-know
+    scope: "Cloze-style probing measures factual knowledge in pretrained models without fine-tuning"
+    est_hours: 0.05
+    dated: true
     online_or_pending: true
   optional: []
 - week: 7

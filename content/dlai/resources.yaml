@@ -1328,3 +1328,903 @@ resources:
     published: '2024-11-06'
     cost: free
     downloaded: false
+
+  - id: tb-agents-come-to-speech-recognition
+    weeks: [5]
+    title: "Agentic ASR fixes transcripts through multi-turn LLM-based corrections"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/agents-come-to-speech-recognition
+    local_file: library/deeplearning-ai/the-batch/agents-come-to-speech-recognition.pdf   # save with your browser's "Print to PDF"
+    published: '2026-08-21'
+    cost: free
+    downloaded: false
+
+  - id: tb-energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token
+    weeks: [5]
+    title: "Energy-Based Transformers refine next-token predictions via iterative gradient descent"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token
+    local_file: library/deeplearning-ai/the-batch/energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token.pdf   # save with your browser's "Print to PDF"
+    published: '2025-09-17'
+    cost: free
+    downloaded: false
+
+  - id: tb-atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens
+    weeks: [5]
+    title: "ATLAS uses trainable memory updated at inference for 10-million-token context"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens
+    local_file: library/deeplearning-ai/the-batch/atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens.pdf   # save with your browser's "Print to PDF"
+    published: '2025-09-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources
+    weeks: [5]
+    title: "Memory layers add trainable key-value lookup for more factual LLM output"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources
+    local_file: library/deeplearning-ai/the-batch/meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources.pdf   # save with your browser's "Print to PDF"
+    published: '2025-05-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation
+    weeks: [5]
+    title: "Byte Latent Transformer groups bytes by entropy, beating Llama 3 on noise"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation
+    local_file: library/deeplearning-ai/the-batch/new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation.pdf   # save with your browser's "Print to PDF"
+    published: '2025-04-16'
+    cost: free
+    downloaded: false
+
+  - id: tb-mamba-a-new-approach-that-may-outperform-transformers
+    weeks: [5]
+    title: "Mamba's selective state space models rival transformers with linear-time scaling"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/mamba-a-new-approach-that-may-outperform-transformers
+    local_file: library/deeplearning-ai/the-batch/mamba-a-new-approach-that-may-outperform-transformers.pdf   # save with your browser's "Print to PDF"
+    published: '2024-04-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-agent-develops-language-skills-through-simulated-exploration-tasks
+    weeks: [5]
+    title: "RL agent learns to read instruction words while navigating grid-world rooms"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/agent-develops-language-skills-through-simulated-exploration-tasks
+    local_file: library/deeplearning-ai/the-batch/agent-develops-language-skills-through-simulated-exploration-tasks.pdf   # save with your browser's "Print to PDF"
+    published: '2024-03-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-researchers-find-new-strategies-to-accelerate-transformer-architecture
+    weeks: [5]
+    title: "Survey of ways to make transformer attention faster and cheaper"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/researchers-find-new-strategies-to-accelerate-transformer-architecture
+    local_file: library/deeplearning-ai/the-batch/researchers-find-new-strategies-to-accelerate-transformer-architecture.pdf   # save with your browser's "Print to PDF"
+    published: '2023-11-22'
+    cost: free
+    downloaded: false
+
+  - id: tb-machine-learning-model-trained-to-translate-1-000-languages
+    weeks: [5]
+    title: "Translation model covers 1,000 languages using filtered monolingual web text"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/machine-learning-model-trained-to-translate-1-000-languages
+    local_file: library/deeplearning-ai/the-batch/machine-learning-model-trained-to-translate-1-000-languages.pdf   # save with your browser's "Print to PDF"
+    published: '2022-11-02'
+    cost: free
+    downloaded: false
+
+  - id: tb-nlp-model-translates-200-different-languages
+    weeks: [5]
+    title: "NLLB-200 translates 200 languages using mined web data and sparse experts"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/nlp-model-translates-200-different-languages
+    local_file: library/deeplearning-ai/the-batch/nlp-model-translates-200-different-languages.pdf   # save with your browser's "Print to PDF"
+    published: '2022-10-19'
+    cost: free
+    downloaded: false
+
+  - id: tb-ai-learns-to-mimic-conversational-pauses-and-interruptions
+    weeks: [5]
+    title: "Two cross-attending transformers model spoken turn-taking without text"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/ai-learns-to-mimic-conversational-pauses-and-interruptions
+    local_file: library/deeplearning-ai/the-batch/ai-learns-to-mimic-conversational-pauses-and-interruptions.pdf   # save with your browser's "Print to PDF"
+    published: '2022-10-06'
+    cost: free
+    downloaded: false
+
+  - id: tb-pale-transformer
+    weeks: [5]
+    title: "Pale-shaped attention cuts vision transformer cost while beating ImageNet baselines"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/pale-transformer
+    local_file: library/deeplearning-ai/the-batch/pale-transformer.pdf   # save with your browser's "Print to PDF"
+    published: '2022-09-07'
+    cost: free
+    downloaded: false
+
+  - id: tb-pile-on-the-layers
+    weeks: [5]
+    title: "DeepNorm rescaled residuals let transformers train stably at 1,000 layers"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/pile-on-the-layers
+    local_file: library/deeplearning-ai/the-batch/pile-on-the-layers.pdf   # save with your browser's "Print to PDF"
+    published: '2022-06-22'
+    cost: free
+    downloaded: false
+
+  - id: tb-from-sequences-to-symbols
+    weeks: [5]
+    title: "Transformers Turn Number Sequences Into Math Expressions"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/from-sequences-to-symbols
+    local_file: library/deeplearning-ai/the-batch/from-sequences-to-symbols.pdf   # save with your browser's "Print to PDF"
+    published: '2022-04-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-perceptrons-are-all-you-need
+    weeks: [5]
+    title: "Gated MLPs Can Match Transformer Attention on Some Tasks"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/perceptrons-are-all-you-need
+    local_file: library/deeplearning-ai/the-batch/perceptrons-are-all-you-need.pdf   # save with your browser's "Print to PDF"
+    published: '2021-09-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-transformers-smarter-than-you-think
+    weeks: [5]
+    title: "Frozen Language Transformers Transfer to Vision and Math Tasks"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/transformers-smarter-than-you-think
+    local_file: library/deeplearning-ai/the-batch/transformers-smarter-than-you-think.pdf   # save with your browser's "Print to PDF"
+    published: '2021-07-28'
+    cost: free
+    downloaded: false
+
+  - id: tb-what-ai-knows-about-proteins
+    weeks: [5]
+    title: "Protein Transformer Attention Reveals Contacts and Binding Sites"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/what-ai-knows-about-proteins
+    local_file: library/deeplearning-ai/the-batch/what-ai-knows-about-proteins.pdf   # save with your browser's "Print to PDF"
+    published: '2021-06-02'
+    cost: free
+    downloaded: false
+
+  - id: tb-transformer-variants-head-to-head
+    weeks: [5]
+    title: "Long-Range Arena: Benchmarking Efficient Transformer Variants"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/transformer-variants-head-to-head
+    local_file: library/deeplearning-ai/the-batch/transformer-variants-head-to-head.pdf   # save with your browser's "Print to PDF"
+    published: '2021-03-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-sharper-eyes-for-vision-language
+    weeks: [5]
+    title: "Oscar+ Pretraining Boosts Vision-Language Matching Tasks"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/sharper-eyes-for-vision-language
+    local_file: library/deeplearning-ai/the-batch/sharper-eyes-for-vision-language.pdf   # save with your browser's "Print to PDF"
+    published: '2021-02-24'
+    cost: free
+    downloaded: false
+
+  - id: tb-better-zero-shot-translations
+    weeks: [5]
+    title: "Removing One Residual Connection Improves Zero-Shot Translation"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/better-zero-shot-translations
+    local_file: library/deeplearning-ai/the-batch/better-zero-shot-translations.pdf   # save with your browser's "Print to PDF"
+    published: '2021-02-17'
+    cost: free
+    downloaded: false
+
+  - id: tb-better-language-through-vision
+    weeks: [5]
+    title: "Visual Tokens (Vokens) Improve BERT Language Pretraining"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/better-language-through-vision
+    local_file: library/deeplearning-ai/the-batch/better-language-through-vision.pdf   # save with your browser's "Print to PDF"
+    published: '2021-02-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-the-measure-of-a-muppet
+    weeks: [5]
+    title: "Probing Pretrained Embeddings for Object Mass and Size"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/the-measure-of-a-muppet
+    local_file: library/deeplearning-ai/the-batch/the-measure-of-a-muppet.pdf   # save with your browser's "Print to PDF"
+    published: '2020-12-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-do-muppet-have-common-sense
+    weeks: [5]
+    title: "Probing BERT Attention Heads for Common-Sense Knowledge"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/do-muppet-have-common-sense
+    local_file: library/deeplearning-ai/the-batch/do-muppet-have-common-sense.pdf   # save with your browser's "Print to PDF"
+    published: '2020-09-16'
+    cost: free
+    downloaded: false
+
+  - id: tb-transformers-transformed
+    weeks: [5]
+    title: "Reformer: Cheaper Transformers via Reversible Layers and Hashing"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/transformers-transformed
+    local_file: library/deeplearning-ai/the-batch/transformers-transformed.pdf   # save with your browser's "Print to PDF"
+    published: '2020-03-04'
+    cost: free
+    downloaded: false
+
+  - id: tb-upgrading-softmax
+    weeks: [5]
+    title: "Mixtape: A Faster Alternative to Mixture-of-Softmax Outputs"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/upgrading-softmax
+    local_file: library/deeplearning-ai/the-batch/upgrading-softmax.pdf   # save with your browser's "Print to PDF"
+    published: '2020-01-22'
+    cost: free
+    downloaded: false
+
+  - id: tb-neural-networks-study-math
+    weeks: [5]
+    title: "Transformers Solve Integrals and Differential Equations as Sequences"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/neural-networks-study-math
+    local_file: library/deeplearning-ai/the-batch/neural-networks-study-math.pdf   # save with your browser's "Print to PDF"
+    published: '2020-01-15'
+    cost: free
+    downloaded: false
+
+  - id: tb-language-modeling-on-one-gpu
+    weeks: [5]
+    title: "Single-Headed Attention RNN Rivals Transformers on One GPU"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/language-modeling-on-one-gpu
+    local_file: library/deeplearning-ai/the-batch/language-modeling-on-one-gpu.pdf   # save with your browser's "Print to PDF"
+    published: '2020-01-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-finer-tuning
+    weeks: [5]
+    title: "Aligning Word Vectors Beats Fine-Tuning for Specialized Domains"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/finer-tuning
+    local_file: library/deeplearning-ai/the-batch/finer-tuning.pdf   # save with your browser's "Print to PDF"
+    published: '2019-11-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-two-steps-to-better-summaries
+    weeks: [5]
+    title: "Extractive Sentences Guide Abstractive Summary Generation"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/two-steps-to-better-summaries
+    local_file: library/deeplearning-ai/the-batch/two-steps-to-better-summaries.pdf   # save with your browser's "Print to PDF"
+    published: '2019-10-16'
+    cost: free
+    downloaded: false
+
+  - id: tb-speech-recognition-with-an-accent
+    weeks: [5]
+    title: "Fine-Tuning Early ASR Layers for Accented and Impaired Speech"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/speech-recognition-with-an-accent
+    local_file: library/deeplearning-ai/the-batch/speech-recognition-with-an-accent.pdf   # save with your browser's "Print to PDF"
+    published: '2019-09-18'
+    cost: free
+    downloaded: false
+
+  - id: tb-bert-is-back
+    weeks: [5]
+    title: "RoBERTa: Training Recipe Changes Beat BERT Architecture Gains"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/bert-is-back
+    local_file: library/deeplearning-ai/the-batch/bert-is-back.pdf   # save with your browser's "Print to PDF"
+    published: '2019-08-21'
+    cost: free
+    downloaded: false
+
+  - id: tb-llms-can-fine-tune-neural-networks
+    weeks: [6]
+    title: "LLM Edits a Small Network's Weights to Improve Performance"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/llms-can-fine-tune-neural-networks
+    local_file: library/deeplearning-ai/the-batch/llms-can-fine-tune-neural-networks.pdf   # save with your browser's "Print to PDF"
+    published: '2026-11-13'
+    cost: free
+    downloaded: false
+
+  - id: tb-data-mixing-minus-the-guesswork
+    weeks: [6]
+    title: "CausalMix Separates Data Mixture From Quality for Fine-Tuning"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/data-mixing-minus-the-guesswork
+    local_file: library/deeplearning-ai/the-batch/data-mixing-minus-the-guesswork.pdf   # save with your browser's "Print to PDF"
+    published: '2026-10-16'
+    cost: free
+    downloaded: false
+
+  - id: tb-better-reward-models-for-robots
+    weeks: [6]
+    title: "RoboReward Trains Vision-Language Reward Models for Robots"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/better-reward-models-for-robots
+    local_file: library/deeplearning-ai/the-batch/better-reward-models-for-robots.pdf   # save with your browser's "Print to PDF"
+    published: '2026-07-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-reinforcement-learning-with-hints
+    weeks: [6]
+    title: "POPE: Appending Solution Prefixes to Guide GRPO Exploration"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/reinforcement-learning-with-hints
+    local_file: library/deeplearning-ai/the-batch/reinforcement-learning-with-hints.pdf   # save with your browser's "Print to PDF"
+    published: '2026-06-19'
+    cost: free
+    downloaded: false
+
+  - id: tb-persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view
+    weeks: [6]
+    title: "Evolving Persona Generators for Diverse Simulated Respondents"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view
+    local_file: library/deeplearning-ai/the-batch/persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view.pdf   # save with your browser's "Print to PDF"
+    published: '2026-04-17'
+    cost: free
+    downloaded: false
+
+  - id: tb-test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs
+    weeks: [6]
+    title: "TTT-E2E: Learning Long Context by Updating Weights at Inference"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs
+    local_file: library/deeplearning-ai/the-batch/test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs.pdf   # save with your browser's "Print to PDF"
+    published: '2026-04-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-canadian-researchers-find-capping-context-helps-models-better-retrieve-data
+    weeks: [6]
+    title: "Delethink: RL Trains Reasoning in Fixed-Size Chunks"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/canadian-researchers-find-capping-context-helps-models-better-retrieve-data
+    local_file: library/deeplearning-ai/the-batch/canadian-researchers-find-capping-context-helps-models-better-retrieve-data.pdf   # save with your browser's "Print to PDF"
+    published: '2026-01-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples
+    weeks: [6]
+    title: "SEMI adapts LLMs to new data types with few examples"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples
+    local_file: library/deeplearning-ai/the-batch/semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples.pdf   # save with your browser's "Print to PDF"
+    published: '2025-12-17'
+    cost: free
+    downloaded: false
+
+  - id: tb-researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall
+    weeks: [6]
+    title: "Self-search RL trains LLMs to simulate search over their own knowledge"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall
+    local_file: library/deeplearning-ai/the-batch/researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall.pdf   # save with your browser's "Print to PDF"
+    published: '2025-11-19'
+    cost: free
+    downloaded: false
+
+  - id: tb-text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions
+    weeks: [6]
+    title: "Hypernetwork generates LoRA adapters from task descriptions alone"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions
+    local_file: library/deeplearning-ai/the-batch/text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions.pdf   # save with your browser's "Print to PDF"
+    published: '2025-10-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-new-technique-auto-selects-training-examples-to-speed-up-fine-tuning
+    weeks: [6]
+    title: "Ordering RL fine-tuning examples by token-angle concentration speeds training"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/new-technique-auto-selects-training-examples-to-speed-up-fine-tuning
+    local_file: library/deeplearning-ai/the-batch/new-technique-auto-selects-training-examples-to-speed-up-fine-tuning.pdf   # save with your browser's "Print to PDF"
+    published: '2025-09-24'
+    cost: free
+    downloaded: false
+
+  - id: tb-researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets
+    weeks: [6]
+    title: "Bits memorized scale linearly with parameter count, about 3.6 per parameter"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets
+    local_file: library/deeplearning-ai/the-batch/researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets.pdf   # save with your browser's "Print to PDF"
+    published: '2025-08-20'
+    cost: free
+    downloaded: false
+
+  - id: tb-researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models
+    weeks: [6]
+    title: "DeepSeek's FP8 mixed precision, MoE routing, and latent attention explained"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models
+    local_file: library/deeplearning-ai/the-batch/researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models.pdf   # save with your browser's "Print to PDF"
+    published: '2025-05-28'
+    cost: free
+    downloaded: false
+
+  - id: tb-microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning
+    weeks: [6]
+    title: "Microsoft's recipe for training small reasoning models via SFT, DPO, RL"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning
+    local_file: library/deeplearning-ai/the-batch/microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning.pdf   # save with your browser's "Print to PDF"
+    published: '2025-05-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples
+    weeks: [6]
+    title: "1,000 curated examples plus Wait tokens yield reasoning gains"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples
+    local_file: library/deeplearning-ai/the-batch/researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples.pdf   # save with your browser's "Print to PDF"
+    published: '2025-05-07'
+    cost: free
+    downloaded: false
+
+  - id: tb-llms-learn-to-caption-images-video-and-audio-without-further-training
+    weeks: [6]
+    title: "LLM iterates captions scored by multimodal embeddings, no training"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/llms-learn-to-caption-images-video-and-audio-without-further-training
+    local_file: library/deeplearning-ai/the-batch/llms-learn-to-caption-images-video-and-audio-without-further-training.pdf   # save with your browser's "Print to PDF"
+    published: '2025-04-23'
+    cost: free
+    downloaded: false
+
+  - id: tb-anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning
+    weeks: [6]
+    title: "Cross-layer transcoders reveal implicit multi-step reasoning inside an LLM"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning
+    local_file: library/deeplearning-ai/the-batch/anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning.pdf   # save with your browser's "Print to PDF"
+    published: '2025-04-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction
+    weeks: [6]
+    title: "Coconut trains LLMs to reason in continuous hidden vectors"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction
+    local_file: library/deeplearning-ai/the-batch/meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction.pdf   # save with your browser's "Print to PDF"
+    published: '2025-02-26'
+    cost: free
+    downloaded: false
+
+  - id: tb-active-inheritance-a-smarter-way-to-train-models-with-synthetic-data
+    weeks: [6]
+    title: "Sample many synthetic responses, fine-tune on the best-scoring ones"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/active-inheritance-a-smarter-way-to-train-models-with-synthetic-data
+    local_file: library/deeplearning-ai/the-batch/active-inheritance-a-smarter-way-to-train-models-with-synthetic-data.pdf   # save with your browser's "Print to PDF"
+    published: '2025-01-29'
+    cost: free
+    downloaded: false
+
+  - id: tb-how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning
+    weeks: [6]
+    title: "DeepSeek-R1 and Kimi k1.5 train reasoning with reinforcement learning"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning
+    local_file: library/deeplearning-ai/the-batch/how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning.pdf   # save with your browser's "Print to PDF"
+    published: '2025-01-29'
+    cost: free
+    downloaded: false
+
+  - id: tb-localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models
+    weeks: [6]
+    title: "Localize-and-Stitch merges fine-tuned models by keeping task-specific weights"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models
+    local_file: library/deeplearning-ai/the-batch/localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models.pdf   # save with your browser's "Print to PDF"
+    published: '2025-01-08'
+    cost: free
+    downloaded: false
+
+  - id: tb-could-training-on-generated-output-doom-ais-future
+    weeks: [6]
+    title: "Recursive training on generated data degrades models; real data curbs it"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/could-training-on-generated-output-doom-ais-future
+    local_file: library/deeplearning-ai/the-batch/could-training-on-generated-output-doom-ais-future.pdf   # save with your browser's "Print to PDF"
+    published: '2024-10-30'
+    cost: free
+    downloaded: false
+
+  - id: tb-a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy
+    weeks: [6]
+    title: "Goldfish loss masks tokens to reduce LLM memorization"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy
+    local_file: library/deeplearning-ai/the-batch/a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy.pdf   # save with your browser's "Print to PDF"
+    published: '2024-09-18'
+    cost: free
+    downloaded: false
+
+  - id: tb-automated-method-organizes-large-datasets-for-more-representative-training-data
+    weeks: [6]
+    title: "Hierarchical k-means balances web datasets for better pretraining"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/automated-method-organizes-large-datasets-for-more-representative-training-data
+    local_file: library/deeplearning-ai/the-batch/automated-method-organizes-large-datasets-for-more-representative-training-data.pdf   # save with your browser's "Print to PDF"
+    published: '2024-09-11'
+    cost: free
+    downloaded: false
+
+  - id: tb-scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training
+    weeks: [6]
+    title: "Compute budget decides how much top-quality data to filter"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training
+    local_file: library/deeplearning-ai/the-batch/scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training.pdf   # save with your browser's "Print to PDF"
+    published: '2024-08-21'
+    cost: free
+    downloaded: false
+
+  - id: tb-researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets
+    weeks: [6]
+    title: "AgentInstruct builds diverse synthetic fine-tuning data via agentic workflows"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets
+    local_file: library/deeplearning-ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets.pdf   # save with your browser's "Print to PDF"
+    published: '2024-07-31'
+    cost: free
+    downloaded: false
+
+  - id: tb-galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms
+    weeks: [6]
+    title: "GaLore cuts optimizer memory via low-rank gradient projection for pretraining"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms
+    local_file: library/deeplearning-ai/the-batch/galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms.pdf   # save with your browser's "Print to PDF"
+    published: '2024-07-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-researchers-developed-automated-system-for-efficient-model-merging
+    weeks: [6]
+    title: "Evolutionary search automates merging of LLMs across tasks"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/researchers-developed-automated-system-for-efficient-model-merging
+    local_file: library/deeplearning-ai/the-batch/researchers-developed-automated-system-for-efficient-model-merging.pdf   # save with your browser's "Print to PDF"
+    published: '2024-07-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-better-teachers-make-better-students
+    weeks: [6]
+    title: "Orca 2 teaches small models to pick reasoning strategies per task"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/better-teachers-make-better-students
+    local_file: library/deeplearning-ai/the-batch/better-teachers-make-better-students.pdf   # save with your browser's "Print to PDF"
+    published: '2024-06-05'
+    cost: free
+    downloaded: false
+
+  - id: tb-facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback
+    weeks: [6]
+    title: "FactTune uses automated fact-checking and DPO to improve factuality"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback
+    local_file: library/deeplearning-ai/the-batch/facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback.pdf   # save with your browser's "Print to PDF"
+    published: '2024-04-03'
+    cost: free
+    downloaded: false
+
+  - id: tb-toward-safer-more-helpful-models
+    weeks: [6]
+    title: "Constitutional AI replaces human harm labels with self-critique and principles"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/toward-safer-more-helpful-models
+    local_file: library/deeplearning-ai/the-batch/toward-safer-more-helpful-models.pdf   # save with your browser's "Print to PDF"
+    published: '2024-03-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-schooling-language-models-in-math
+    weeks: [6]
+    title: "GOAT fine-tunes LLaMA on step-by-step arithmetic traces"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/schooling-language-models-in-math
+    local_file: library/deeplearning-ai/the-batch/schooling-language-models-in-math.pdf   # save with your browser's "Print to PDF"
+    published: '2024-03-06'
+    cost: free
+    downloaded: false
+
+  - id: tb-human-feedback-without-reinforcement-learning
+    weeks: [6]
+    title: "Direct Preference Optimization fine-tunes language models on preferences without RL"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/human-feedback-without-reinforcement-learning
+    local_file: library/deeplearning-ai/the-batch/human-feedback-without-reinforcement-learning.pdf   # save with your browser's "Print to PDF"
+    published: '2024-02-29'
+    cost: free
+    downloaded: false
+
+  - id: tb-alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems
+    weeks: [6]
+    title: "AlphaGeometry pairs a language model with a symbolic geometry proof engine"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems
+    local_file: library/deeplearning-ai/the-batch/alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems.pdf   # save with your browser's "Print to PDF"
+    published: '2024-01-24'
+    cost: free
+    downloaded: false
+
+  - id: tb-gill-an-innovative-approach-to-multimodal-model-training
+    weeks: [6]
+    title: "GILL trains an LLM to either retrieve or generate images"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/gill-an-innovative-approach-to-multimodal-model-training
+    local_file: library/deeplearning-ai/the-batch/gill-an-innovative-approach-to-multimodal-model-training.pdf   # save with your browser's "Print to PDF"
+    published: '2024-01-10'
+    cost: free
+    downloaded: false
+
+  - id: tb-study-reveals-serious-defects-in-models-trained-on-their-own-content
+    weeks: [6]
+    title: "Recursive training on generated data causes model collapse"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/study-reveals-serious-defects-in-models-trained-on-their-own-content
+    local_file: library/deeplearning-ai/the-batch/study-reveals-serious-defects-in-models-trained-on-their-own-content.pdf   # save with your browser's "Print to PDF"
+    published: '2023-10-11'
+    cost: free
+    downloaded: false
+
+  - id: tb-surgical-fine-tuning-modifies-layers-based-on-data-differences
+    weeks: [6]
+    title: "Surgical fine-tuning updates only layers matched to data shift"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/surgical-fine-tuning-modifies-layers-based-on-data-differences
+    local_file: library/deeplearning-ai/the-batch/surgical-fine-tuning-modifies-layers-based-on-data-differences.pdf   # save with your browser's "Print to PDF"
+    published: '2023-06-28'
+    cost: free
+    downloaded: false
+
+  - id: tb-large-nlp-models-struggle-with-logical-reasoning
+    weeks: [6]
+    title: "FOLIO benchmark shows language models struggle with logical reasoning"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/large-nlp-models-struggle-with-logical-reasoning
+    local_file: library/deeplearning-ai/the-batch/large-nlp-models-struggle-with-logical-reasoning.pdf   # save with your browser's "Print to PDF"
+    published: '2023-02-01'
+    cost: free
+    downloaded: false
+
+  - id: tb-finding-the-best-data-to-parameter-ratio-for-nlp-models
+    weeks: [6]
+    title: "Compute-optimal scaling: double parameters, double training tokens"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/finding-the-best-data-to-parameter-ratio-for-nlp-models
+    local_file: library/deeplearning-ai/the-batch/finding-the-best-data-to-parameter-ratio-for-nlp-models.pdf   # save with your browser's "Print to PDF"
+    published: '2022-11-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-update-any-language-model
+    weeks: [6]
+    title: "SERAC adds an edit memory to update models without retraining"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/update-any-language-model
+    local_file: library/deeplearning-ai/the-batch/update-any-language-model.pdf   # save with your browser's "Print to PDF"
+    published: '2022-09-14'
+    cost: free
+    downloaded: false
+
+  - id: tb-the-limits-of-pretraining
+    weeks: [6]
+    title: "Higher pretraining accuracy yields diminishing fine-tuning gains"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/the-limits-of-pretraining
+    local_file: library/deeplearning-ai/the-batch/the-limits-of-pretraining.pdf   # save with your browser's "Print to PDF"
+    published: '2022-02-09'
+    cost: free
+    downloaded: false
+
+  - id: tb-more-reliable-pretraining
+    weeks: [6]
+    title: "VICReg avoids collapse with variance, invariance, covariance loss terms"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/more-reliable-pretraining
+    local_file: library/deeplearning-ai/the-batch/more-reliable-pretraining.pdf   # save with your browser's "Print to PDF"
+    published: '2021-08-25'
+    cost: free
+    downloaded: false
+
+  - id: tb-rightsizing-neural-nets
+    weeks: [6]
+    title: "Error-landscape equation predicts error from model and data size"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/rightsizing-neural-nets
+    local_file: library/deeplearning-ai/the-batch/rightsizing-neural-nets.pdf   # save with your browser's "Print to PDF"
+    published: '2020-03-25'
+    cost: free
+    downloaded: false
+
+  - id: tb-what-language-models-know
+    weeks: [6]
+    title: "LAMA probes show BERT recalls facts without task-specific training"
+    provider: "DeepLearning.AI (The Batch)"
+    role: further_reading
+    format: web article
+    url: https://www.deeplearning.ai/the-batch/what-language-models-know
+    local_file: library/deeplearning-ai/the-batch/what-language-models-know.pdf   # save with your browser's "Print to PDF"
+    published: '2019-09-11'
+    cost: free
+    downloaded: false
