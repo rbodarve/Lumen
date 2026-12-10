@@ -14,7 +14,7 @@ resources:
   # Download them yourself with the site's download buttons, then save into library/deeplearning-ai/
 
   - id: dlai-slides-math
-    weeks: [2]
+    weeks: [3]
     title: "Mathematics for Machine Learning & Data Science: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
@@ -25,7 +25,7 @@ resources:
     downloaded: false
 
   - id: dlai-slides-mls
-    weeks: [3]
+    weeks: [4]
     title: "Machine Learning Specialization: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
@@ -36,7 +36,7 @@ resources:
     downloaded: false
 
   - id: dlai-slides-dls
-    weeks: [4]
+    weeks: [5]
     title: "Deep Learning Specialization: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
@@ -47,7 +47,7 @@ resources:
     downloaded: false
 
   - id: dlai-slides-nlp
-    weeks: [5]
+    weeks: [7]
     title: "Natural Language Processing Specialization: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
@@ -58,7 +58,7 @@ resources:
     downloaded: false
 
   - id: dlai-mly
-    weeks: [3]
+    weeks: [4]
     title: "Machine Learning Yearning"
     author: Andrew Ng
     provider: DeepLearning.AI
@@ -71,7 +71,7 @@ resources:
     downloaded: false
 
   - id: dlai-mlops
-    weeks: [9]
+    weeks: [22]
     title: "MLOps: From Model-centric to Data-centric AI"
     author: Andrew Ng
     provider: DeepLearning.AI
@@ -83,7 +83,7 @@ resources:
     downloaded: false
 
   - id: dlai-nlp-guide
-    weeks: [5]
+    weeks: [7]
     title: "A Complete Guide to Natural Language Processing"
     provider: DeepLearning.AI
     role: offline_reading
@@ -95,7 +95,7 @@ resources:
     downloaded: false
 
   - id: dlai-ai-engineering-skills
-    weeks: [7, 9, 10]
+    weeks: [18, 22, 24]
     title: "AI Engineering Skills Map"
     provider: DeepLearning.AI
     role: offline_reading
@@ -109,7 +109,7 @@ resources:
     downloaded: false
 
   - id: dlai-ai-notes-initialization
-    weeks: [4]
+    weeks: [5]
     title: "AI Notes: Initializing neural networks"
     author: "Kian Katanforoosh, Daniel Kunin"
     provider: DeepLearning.AI
@@ -123,7 +123,7 @@ resources:
     downloaded: false
 
   - id: dlai-ai-notes-optimization
-    weeks: [4]
+    weeks: [5]
     title: "AI Notes: Parameter optimization in neural networks"
     author: "Kian Katanforoosh, Daniel Kunin, Jiaju Ma"
     provider: DeepLearning.AI
@@ -140,7 +140,7 @@ resources:
   # Large specializations: follow only the modules matching the week's lessons.
 
   - id: dlai-ai-python-beginners
-    weeks: [1]
+    weeks: [1, 2]
     title: "AI Python for Beginners"
     provider: DeepLearning.AI
     role: video_companion
@@ -150,7 +150,7 @@ resources:
     cost: check
 
   - id: dlai-math-for-ml
-    weeks: [2]
+    weeks: [3]
     title: "Mathematics for Machine Learning and Data Science"
     provider: DeepLearning.AI
     role: video_companion
@@ -161,7 +161,7 @@ resources:
     cost: check
 
   - id: dlai-ml-specialization
-    weeks: [3]
+    weeks: [4]
     title: "Machine Learning Specialization"
     provider: DeepLearning.AI + Stanford Online
     role: video_companion
@@ -171,7 +171,7 @@ resources:
     cost: check
 
   - id: dlai-dl-specialization
-    weeks: [4]
+    weeks: [5]
     title: "Deep Learning Specialization"
     provider: DeepLearning.AI
     role: video_companion
@@ -181,7 +181,7 @@ resources:
     cost: check
 
   - id: dlai-attention-transformers
-    weeks: [5]
+    weeks: [7]
     title: "Attention in Transformers: Concepts and Code in PyTorch"
     provider: DeepLearning.AI + StatQuest
     role: video_companion
@@ -191,7 +191,7 @@ resources:
     cost: check
 
   - id: dlai-genai-with-llms
-    weeks: [6]
+    weeks: [8, 9, 10]
     title: "Generative AI with Large Language Models"
     provider: DeepLearning.AI + AWS
     role: video_companion
@@ -201,7 +201,7 @@ resources:
     cost: check
 
   - id: dlai-post-training
-    weeks: [6]
+    weeks: [10]
     title: "Post-training of LLMs"
     provider: DeepLearning.AI + University of Washington, NexusFlow
     role: video_companion
@@ -211,7 +211,7 @@ resources:
     cost: check
 
   - id: dlai-pydantic-llm
-    weeks: [7]
+    weeks: [12]
     title: "Pydantic for LLM Workflows"
     provider: DeepLearning.AI
     role: video_companion
@@ -222,7 +222,7 @@ resources:
     cost: check
 
   - id: dlai-rag
-    weeks: [7]
+    weeks: [13, 14, 15, 16, 17]
     title: "Retrieval Augmented Generation (RAG)"
     provider: DeepLearning.AI
     role: video_companion
@@ -232,7 +232,7 @@ resources:
     cost: check
 
   - id: dlai-advanced-retrieval-chroma
-    weeks: [7]
+    weeks: [18]
     title: "Advanced Retrieval for AI with Chroma"
     provider: DeepLearning.AI + Chroma
     role: video_companion
@@ -242,7 +242,7 @@ resources:
     cost: check
 
   - id: dlai-agentic-ai
-    weeks: [8]
+    weeks: [19, 20]
     title: "Agentic AI"
     provider: DeepLearning.AI (Andrew Ng)
     role: video_companion
@@ -252,7 +252,7 @@ resources:
     cost: check
 
   - id: dlai-guardrails
-    weeks: [9]
+    weeks: [22]
     title: "Safe and Reliable AI via Guardrails"
     provider: DeepLearning.AI + GuardrailsAI
     role: video_companion
@@ -262,7 +262,7 @@ resources:
     cost: check
 
   - id: dlai-vllm
-    weeks: [9]
+    weeks: [22]
     title: "Fast & Efficient LLM Inference with vLLM"
     provider: DeepLearning.AI + Red Hat
     role: video_companion
@@ -274,7 +274,7 @@ resources:
   # ---------- For building the app (for you, not course content) ----------
 
   - id: dlai-claude-code
-    weeks: [10]
+    weeks: [24]
     title: "Claude Code: A Highly Agentic Coding Assistant"
     provider: DeepLearning.AI + Anthropic
     role: app_building
@@ -285,7 +285,7 @@ resources:
     cost: check
 
   - id: dlai-spec-driven
-    weeks: [10]
+    weeks: [24]
     title: "Spec-Driven Development with Coding Agents"
     provider: DeepLearning.AI + JetBrains
     role: app_building
@@ -298,7 +298,7 @@ resources:
   # ---------- Short courses on agents and memory (online) ----------
 
   - id: dlai-mcp-anthropic
-    weeks: [8]
+    weeks: [21]
     title: "MCP: Build Rich-Context AI Apps with Anthropic"
     author: "DeepLearning.AI + Anthropic"
     role: video_companion
@@ -309,7 +309,7 @@ resources:
     downloaded: false
 
   - id: dlai-agentic-memory-langgraph
-    weeks: [8]
+    weeks: [21]
     title: "Long-Term Agentic Memory With LangGraph"
     author: "DeepLearning.AI + LangChain"
     role: video_companion
@@ -322,7 +322,7 @@ resources:
   # ---------- The Batch research summaries (online; save with Print to PDF for offline) ----------
 
   - id: tb-principal-component-analysis-can-negatively-impact-science
-    weeks: [2]
+    weeks: [3]
     title: "Principal Component Analysis Can Negatively Impact Science"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -334,7 +334,7 @@ resources:
     downloaded: false
 
   - id: tb-linear-regression-straight-narrow
-    weeks: [2]
+    weeks: [3]
     title: "Linear Regression Straight and Narrow"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -346,7 +346,7 @@ resources:
     downloaded: false
 
   - id: tb-transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells
-    weeks: [3]
+    weeks: [4]
     title: "Transformers Outperform Decision Trees at Predicting Unlabeled Spreadsheet Cells"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -358,7 +358,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes
-    weeks: [3]
+    weeks: [4]
     title: "Deep Learning and Evolution Design Chips in Minutes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -370,7 +370,7 @@ resources:
     downloaded: false
 
   - id: tb-reinforcement-learning-from-human-feedback-to-train-robots
-    weeks: [3]
+    weeks: [4]
     title: "Reinforcement Learning from Human Feedback to Train Robots"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -382,7 +382,7 @@ resources:
     downloaded: false
 
   - id: tb-reinforcement-learning-plus-transformers-equals-efficiency
-    weeks: [3]
+    weeks: [4]
     title: "Reinforcement Learning Plus Transformers Equals Efficiency"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -394,7 +394,7 @@ resources:
     downloaded: false
 
   - id: tb-a-new-method-rapidly-trains-robots-in-the-real-world
-    weeks: [3]
+    weeks: [4]
     title: "A New Method Rapidly Trains Robots in the Real World"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -406,7 +406,7 @@ resources:
     downloaded: false
 
   - id: tb-robots-trained-in-lo-fi-simulation-perform-better-in-reality
-    weeks: [3]
+    weeks: [4]
     title: "Robots Trained in Lo-Fi Simulation Perform Better in Reality"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -418,7 +418,7 @@ resources:
     downloaded: false
 
   - id: tb-decision-trees-perform-best-on-most-tabular-data
-    weeks: [3]
+    weeks: [4]
     title: "Decision Trees Perform Best on Most Tabular Data"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -430,7 +430,7 @@ resources:
     downloaded: false
 
   - id: tb-ensemble-models-simplified
-    weeks: [3]
+    weeks: [4]
     title: "Ensemble Models Simplified"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -442,7 +442,7 @@ resources:
     downloaded: false
 
   - id: tb-humanized-training-for-robot-arms
-    weeks: [3]
+    weeks: [4]
     title: "Humanized Training for Robot Arms"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -454,7 +454,7 @@ resources:
     downloaded: false
 
   - id: tb-tradeoffs-for-higher-accuracy
-    weeks: [3]
+    weeks: [4]
     title: "Data Augmentation Plus Weight Decay Can Boost Some AI Models"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -466,7 +466,7 @@ resources:
     downloaded: false
 
   - id: tb-learning-after-overfitting
-    weeks: [3]
+    weeks: [4]
     title: "Transformers Continue Learning After Overfitting Data"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -478,7 +478,7 @@ resources:
     downloaded: false
 
   - id: tb-fine-tune-your-fine-tuning
-    weeks: [3]
+    weeks: [4]
     title: "New Method Optimizes Training for Few-Shot NLP Models"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -490,7 +490,7 @@ resources:
     downloaded: false
 
   - id: tb-fake-faces-are-good-training-data
-    weeks: [3]
+    weeks: [4]
     title: "Fake Faces Are Good Training Data"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -502,7 +502,7 @@ resources:
     downloaded: false
 
   - id: tb-why-active-learning-fails
-    weeks: [3]
+    weeks: [4]
     title: "Why Active Learning Fails in Visual Question Answering"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -514,7 +514,7 @@ resources:
     downloaded: false
 
   - id: tb-oddball-recognition
-    weeks: [3]
+    weeks: [4]
     title: "New Method Identifies Outliers in AI Training Data"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -526,7 +526,7 @@ resources:
     downloaded: false
 
   - id: tb-more-thinking-solves-harder-problems
-    weeks: [3]
+    weeks: [4]
     title: "AI Can Learn From Simple Tasks to Solve Hard Problems"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -538,7 +538,7 @@ resources:
     downloaded: false
 
   - id: tb-behavioral-cloning-shootout
-    weeks: [3]
+    weeks: [4]
     title: "AI Learns to Play Counter Strike: Global Offensive"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -550,7 +550,7 @@ resources:
     downloaded: false
 
   - id: tb-pattern-for-efficient-learning
-    weeks: [3]
+    weeks: [4]
     title: "A Training Method for Few-Shot Learning in Computer Vision"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -562,7 +562,7 @@ resources:
     downloaded: false
 
   - id: tb-computers-making-computers
-    weeks: [3]
+    weeks: [4]
     title: "How Google Used AI to Help Design its TPU v4 Chip"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -574,7 +574,7 @@ resources:
     downloaded: false
 
   - id: tb-facing-failure-to-generalize
-    weeks: [3]
+    weeks: [4]
     title: "Why Some AI Models Exhibit Underspecification"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -586,7 +586,7 @@ resources:
     downloaded: false
 
   - id: tb-performance-guaranteed
-    weeks: [3]
+    weeks: [4]
     title: "How Deep Learning Networks Can Become Bayes-Optimal"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -598,7 +598,7 @@ resources:
     downloaded: false
 
   - id: tb-striding-toward-the-minimum
-    weeks: [3]
+    weeks: [4]
     title: "A Faster Way to Optimize the Loss Function for Deep Learning"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -610,7 +610,7 @@ resources:
     downloaded: false
 
   - id: tb-optimizer-shootout
-    weeks: [3]
+    weeks: [4]
     title: "An Evaluation of 14 Deep Learning Optimizers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -622,7 +622,7 @@ resources:
     downloaded: false
 
   - id: tb-all-examples-are-not-equal
-    weeks: [3]
+    weeks: [4]
     title: "An Algorithm for Improved Semi-Supervised Learning"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -634,7 +634,7 @@ resources:
     downloaded: false
 
   - id: tb-when-optimization-is-suboptimal
-    weeks: [3]
+    weeks: [4]
     title: "How Gradient Descent Can Sometimes Lead to Model Bias"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -646,7 +646,7 @@ resources:
     downloaded: false
 
   - id: tb-less-video-is-more-examples
-    weeks: [3]
+    weeks: [4]
     title: "A Small Data AI Tool for Classifying Video"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -658,7 +658,7 @@ resources:
     downloaded: false
 
   - id: tb-augmentation-for-features
-    weeks: [3]
+    weeks: [4]
     title: "A Technique for Boosting Underrepresented Data Classes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -670,7 +670,7 @@ resources:
     downloaded: false
 
   - id: tb-human-level-x-ray-diagnosis
-    weeks: [3]
+    weeks: [4]
     title: "A Research Summary of CheXbert for Labeling Chest X-Rays"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -682,7 +682,7 @@ resources:
     downloaded: false
 
   - id: tb-moderating-the-ml-roller-coaster
-    weeks: [3]
+    weeks: [4]
     title: "A Technique to Avoid Double Descent in AI"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -694,7 +694,7 @@ resources:
     downloaded: false
 
   - id: tb-beyond-neural-architecture-search
-    weeks: [3]
+    weeks: [4]
     title: "AutoML-Zero is a Meta-Algorithm for Classification"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -706,7 +706,7 @@ resources:
     downloaded: false
 
   - id: tb-optimize-your-training-parameters
-    weeks: [3]
+    weeks: [4]
     title: "Research on Finding Neural Net's Optimal Batch Size"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -718,7 +718,7 @@ resources:
     downloaded: false
 
   - id: tb-less-labels-more-learning
-    weeks: [3]
+    weeks: [4]
     title: "Improved Small Data Performance With Combined Techniques"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -730,7 +730,7 @@ resources:
     downloaded: false
 
   - id: tb-how-neural-networks-generalize
-    weeks: [3]
+    weeks: [4]
     title: "How Neural Networks Generalize"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -742,7 +742,7 @@ resources:
     downloaded: false
 
   - id: tb-cracking-open-doctors-notes
-    weeks: [3]
+    weeks: [4]
     title: "Cracking Open Doctors' Notes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -754,7 +754,7 @@ resources:
     downloaded: false
 
   - id: tb-scaling-bayes
-    weeks: [3]
+    weeks: [4]
     title: "Scaling Bayes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -766,7 +766,7 @@ resources:
     downloaded: false
 
   - id: tb-retrieval-for-rag-resistant-docs
-    weeks: [7]
+    weeks: [18]
     title: "Agent Reads Whole Documents, Outperforms Chunk-and-Embed Retrieval"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -778,7 +778,7 @@ resources:
     downloaded: false
 
   - id: tb-custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code
-    weeks: [7]
+    weeks: [18]
     title: "SecureForge Optimizes System Prompts to Reduce Insecure Code"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -790,7 +790,7 @@ resources:
     downloaded: false
 
   - id: tb-web-retrieval-flusters-llms
-    weeks: [7]
+    weeks: [18]
     title: "AI Agents Searching Online Can Struggle to Retrieve Correct Info"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -802,7 +802,7 @@ resources:
     downloaded: false
 
   - id: tb-recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window
-    weeks: [7]
+    weeks: [18]
     title: "Recursive Language Models Process Inputs Beyond the Context Window"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -814,7 +814,7 @@ resources:
     downloaded: false
 
   - id: tb-google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents
-    weeks: [7]
+    weeks: [18]
     title: "Single-Embedding Retrievers Hit Hard Limits on Document Combinations"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -826,7 +826,7 @@ resources:
     downloaded: false
 
   - id: tb-authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance
-    weeks: [7]
+    weeks: [18]
     title: "GEPA Evolves Agent Prompts, Beating RL Fine-Tuning With Fewer Runs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -838,7 +838,7 @@ resources:
     downloaded: false
 
   - id: tb-jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters
-    weeks: [7]
+    weeks: [18]
     title: "jina-embeddings-v3 Uses Task-Specific LoRA Adapters"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -850,7 +850,7 @@ resources:
     downloaded: false
 
   - id: tb-a-method-to-process-large-spreadsheets-for-accurate-question-answering
-    weeks: [7]
+    weeks: [18]
     title: "SheetCompressor Lets LLMs Find Tables in Large Spreadsheets"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -862,7 +862,7 @@ resources:
     downloaded: false
 
   - id: tb-measuring-language-model-hallucinations-during-information-retrieval
-    weeks: [7]
+    weeks: [18]
     title: "Ranking 22 Models on RAG Hallucinations by Document Length"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -874,7 +874,7 @@ resources:
     downloaded: false
 
   - id: tb-raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs
-    weeks: [7]
+    weeks: [18]
     title: "RAPTOR Recursively Summarizes Documents for Richer RAG Context"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -886,7 +886,7 @@ resources:
     downloaded: false
 
   - id: tb-meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval
-    weeks: [7]
+    weeks: [18]
     title: "RA-DIT Fine-Tunes LLM and Retriever Together for Better RAG"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -898,7 +898,7 @@ resources:
     downloaded: false
 
   - id: tb-swiss-army-llm
-    weeks: [7]
+    weeks: [18]
     title: "Swiss Army LLM: Toolformer Teaches Language Models to Use Tools"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -910,7 +910,7 @@ resources:
     downloaded: false
 
   - id: tb-iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting
-    weeks: [7]
+    weeks: [18]
     title: "Iterative Bootstrapping Improves Chain-of-Thought Prompting"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -922,7 +922,7 @@ resources:
     downloaded: false
 
   - id: tb-ai-generated-reference-text-improves-llm-output
-    weeks: [7]
+    weeks: [18]
     title: "For Better Answers, Generate Reference Text"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -934,7 +934,7 @@ resources:
     downloaded: false
 
   - id: tb-research-summary-automatic-prompt-engineer-ape
-    weeks: [7]
+    weeks: [18]
     title: "Research Summary: Automatic Prompt Engineer (APE)"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -946,7 +946,7 @@ resources:
     downloaded: false
 
   - id: tb-how-small-language-models-can-perform-specialized-tasks
-    weeks: [7]
+    weeks: [18]
     title: "Memorize Less; Retrieve More: How Small Models Specialize"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -958,7 +958,7 @@ resources:
     downloaded: false
 
   - id: tb-large-language-models-shrink
-    weeks: [7]
+    weeks: [18]
     title: "Gopher and RETRO Prove Lean Language Models Can Push Boundaries"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -970,7 +970,7 @@ resources:
     downloaded: false
 
   - id: tb-this-chatbot-does-its-research
-    weeks: [7]
+    weeks: [18]
     title: "Facebook Chatbot Uses the Internet to Inform its Answers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -982,7 +982,7 @@ resources:
     downloaded: false
 
   - id: tb-ask-me-in-a-different-way
-    weeks: [7]
+    weeks: [18]
     title: "Prompt Engineering Improves Few-Shot Learning Results"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -994,7 +994,7 @@ resources:
     downloaded: false
 
   - id: tb-helpful-neighbors
-    weeks: [7]
+    weeks: [18]
     title: "Helpful Neighbors: A Research Summary of the kNN-LM Language Model"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1006,7 +1006,7 @@ resources:
     downloaded: false
 
   - id: tb-bigger-corpora-better-answers
-    weeks: [7]
+    weeks: [18]
     title: "Bigger Corpora, Better Answers: Knowledge Graphs for Summarization"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1018,7 +1018,7 @@ resources:
     downloaded: false
 
   - id: tb-putting-text-generators-on-a-leash
-    weeks: [7]
+    weeks: [18]
     title: "Putting Text Generators on a Leash"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1030,7 +1030,7 @@ resources:
     downloaded: false
 
   - id: tb-communicating-agents-thoughts
-    weeks: [8]
+    weeks: [21]
     title: "StateBridge Preserves Information In Text Messages"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1042,7 +1042,7 @@ resources:
     downloaded: false
 
   - id: tb-adaptive-memory-management
-    weeks: [8]
+    weeks: [21]
     title: "Adaptive Memory Management: MEMCON for Agents"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1054,7 +1054,7 @@ resources:
     downloaded: false
 
   - id: tb-context-engineering-for-images
-    weeks: [8]
+    weeks: [21]
     title: "VISTA Keeps Images in Agent Memory for Faster Retrieval"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1066,7 +1066,7 @@ resources:
     downloaded: false
 
   - id: tb-pick-the-right-tools-for-the-right-job
-    weeks: [8]
+    weeks: [21]
     title: "HYSET Picks the Best Set of Tools for Agents"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1078,7 +1078,7 @@ resources:
     downloaded: false
 
   - id: tb-agents-that-can-check-their-own-work-piece-by-piece
-    weeks: [8]
+    weeks: [21]
     title: "AREX Agent Condenses and Reviews Its Own Research"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1090,7 +1090,7 @@ resources:
     downloaded: false
 
   - id: tb-agents-work-better-when-they-can-pass-each-other-notes
-    weeks: [8]
+    weeks: [21]
     title: "Agents Work Better When They Can Pass Each Other Notes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1102,7 +1102,7 @@ resources:
     downloaded: false
 
   - id: tb-even-agents-benefit-from-reminders
-    weeks: [8]
+    weeks: [21]
     title: "Proactive Memory Agent Reminds Another Agent"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1114,7 +1114,7 @@ resources:
     downloaded: false
 
   - id: tb-a-tool-for-better-context-management
-    weeks: [8]
+    weeks: [21]
     title: "SelfCompact: Agents Decide When to Compact Context"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1126,7 +1126,7 @@ resources:
     downloaded: false
 
   - id: tb-llms-take-out-the-agents-trash
-    weeks: [8]
+    weeks: [21]
     title: "LLMs Take Out the Agent's Trash: Self-GC Context Management"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1138,7 +1138,7 @@ resources:
     downloaded: false
 
   - id: tb-googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions
-    weeks: [8]
+    weeks: [21]
     title: "Aletheia: Agent Solves Stubborn Math Problems"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1150,7 +1150,7 @@ resources:
     downloaded: false
 
   - id: tb-sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments
-    weeks: [8]
+    weeks: [21]
     title: "Science Context Protocol Lets Agents Coordinate Experiments"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1162,7 +1162,7 @@ resources:
     downloaded: false
 
   - id: tb-experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data
-    weeks: [8]
+    weeks: [21]
     title: "Experts Identify Holes in Model Context Protocol Security"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1174,7 +1174,7 @@ resources:
     downloaded: false
 
   - id: tb-googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training
-    weeks: [8]
+    weeks: [21]
     title: "AlphaEvolve Uses LLMs and Evolutionary Code to Solve Math"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1186,7 +1186,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail
-    weeks: [8]
+    weeks: [21]
     title: "Researchers Improve Multi-Agent Systems by Studying How They Fail"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1198,7 +1198,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-scale-up-production-of-training-data-for-web-agents
-    weeks: [8]
+    weeks: [21]
     title: "Researchers Scale Up Generated Training Data for Web Agents"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1210,7 +1210,7 @@ resources:
     downloaded: false
 
   - id: tb-ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery
-    weeks: [8]
+    weeks: [21]
     title: "AI Co-Scientist: Agent Generates and Ranks Research Proposals"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1222,7 +1222,7 @@ resources:
     downloaded: false
 
   - id: tb-how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks
-    weeks: [8]
+    weeks: [21]
     title: "Tree Search Helps Web Agents Browse and Complete Tasks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1234,7 +1234,7 @@ resources:
     downloaded: false
 
   - id: tb-ui-tars-shows-strong-computer-use-capabilities-in-benchmarks
-    weeks: [8]
+    weeks: [21]
     title: "UI-TARS: Fine-Tuned Vision-Language Model for Computer Use"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1246,7 +1246,7 @@ resources:
     downloaded: false
 
   - id: tb-agentic-workflow-generates-novel-scientific-research-papers
-    weeks: [8]
+    weeks: [21]
     title: "Agentic Workflow Generates Novel Scientific Research Papers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1258,7 +1258,7 @@ resources:
     downloaded: false
 
   - id: tb-transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow
-    weeks: [8]
+    weeks: [21]
     title: "TransAgents: Multi-Agent Workflow Boosts Literary Translation"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1270,7 +1270,7 @@ resources:
     downloaded: false
 
   - id: tb-new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks
-    weeks: [8]
+    weeks: [21]
     title: "Benchmarks for LLM Tool Use and Planning in Workplace Tasks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1282,7 +1282,7 @@ resources:
     downloaded: false
 
   - id: tb-the-generative-agents-that-mimic-human-behavior-in-a-simulated-town
-    weeks: [8]
+    weeks: [21]
     title: "Generative Agents Mimic Human Behavior in a Simulated Town"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1294,7 +1294,7 @@ resources:
     downloaded: false
 
   - id: tb-facebook-chatbot
-    weeks: [8]
+    weeks: [21]
     title: "Facebook Chatbot Summarizes Conversations to Sustain Long Dialogues"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1306,7 +1306,7 @@ resources:
     downloaded: false
 
   - id: tb-stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai
-    weeks: [10]
+    weeks: [24]
     title: "Stanford and Alibaba Build Bug-Fixing Dataset and Pipeline to Train AI"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1318,7 +1318,7 @@ resources:
     downloaded: false
 
   - id: tb-openais-mle-bench-tests-ai-coding-agents
-    weeks: [10]
+    weeks: [24]
     title: "MLE-bench Tests AI Coding Agents on Kaggle Competitions"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1330,7 +1330,7 @@ resources:
     downloaded: false
 
   - id: tb-agents-come-to-speech-recognition
-    weeks: [5]
+    weeks: [7]
     title: "Agentic ASR fixes transcripts through multi-turn LLM-based corrections"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1342,7 +1342,7 @@ resources:
     downloaded: false
 
   - id: tb-energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token
-    weeks: [5]
+    weeks: [7]
     title: "Energy-Based Transformers refine next-token predictions via iterative gradient descent"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1354,7 +1354,7 @@ resources:
     downloaded: false
 
   - id: tb-atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens
-    weeks: [5]
+    weeks: [7]
     title: "ATLAS uses trainable memory updated at inference for 10-million-token context"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1366,7 +1366,7 @@ resources:
     downloaded: false
 
   - id: tb-meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources
-    weeks: [5]
+    weeks: [7]
     title: "Memory layers add trainable key-value lookup for more factual LLM output"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1378,7 +1378,7 @@ resources:
     downloaded: false
 
   - id: tb-new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation
-    weeks: [5]
+    weeks: [7]
     title: "Byte Latent Transformer groups bytes by entropy, beating Llama 3 on noise"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1390,7 +1390,7 @@ resources:
     downloaded: false
 
   - id: tb-mamba-a-new-approach-that-may-outperform-transformers
-    weeks: [5]
+    weeks: [7]
     title: "Mamba's selective state space models rival transformers with linear-time scaling"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1402,7 +1402,7 @@ resources:
     downloaded: false
 
   - id: tb-agent-develops-language-skills-through-simulated-exploration-tasks
-    weeks: [5]
+    weeks: [7]
     title: "RL agent learns to read instruction words while navigating grid-world rooms"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1414,7 +1414,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-find-new-strategies-to-accelerate-transformer-architecture
-    weeks: [5]
+    weeks: [7]
     title: "Survey of ways to make transformer attention faster and cheaper"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1426,7 +1426,7 @@ resources:
     downloaded: false
 
   - id: tb-machine-learning-model-trained-to-translate-1-000-languages
-    weeks: [5]
+    weeks: [7]
     title: "Translation model covers 1,000 languages using filtered monolingual web text"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1438,7 +1438,7 @@ resources:
     downloaded: false
 
   - id: tb-nlp-model-translates-200-different-languages
-    weeks: [5]
+    weeks: [7]
     title: "NLLB-200 translates 200 languages using mined web data and sparse experts"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1450,7 +1450,7 @@ resources:
     downloaded: false
 
   - id: tb-ai-learns-to-mimic-conversational-pauses-and-interruptions
-    weeks: [5]
+    weeks: [7]
     title: "Two cross-attending transformers model spoken turn-taking without text"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1462,7 +1462,7 @@ resources:
     downloaded: false
 
   - id: tb-pale-transformer
-    weeks: [5]
+    weeks: [7]
     title: "Pale-shaped attention cuts vision transformer cost while beating ImageNet baselines"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1474,7 +1474,7 @@ resources:
     downloaded: false
 
   - id: tb-pile-on-the-layers
-    weeks: [5]
+    weeks: [7]
     title: "DeepNorm rescaled residuals let transformers train stably at 1,000 layers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1486,7 +1486,7 @@ resources:
     downloaded: false
 
   - id: tb-from-sequences-to-symbols
-    weeks: [5]
+    weeks: [7]
     title: "Transformers Turn Number Sequences Into Math Expressions"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1498,7 +1498,7 @@ resources:
     downloaded: false
 
   - id: tb-perceptrons-are-all-you-need
-    weeks: [5]
+    weeks: [7]
     title: "Gated MLPs Can Match Transformer Attention on Some Tasks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1510,7 +1510,7 @@ resources:
     downloaded: false
 
   - id: tb-transformers-smarter-than-you-think
-    weeks: [5]
+    weeks: [7]
     title: "Frozen Language Transformers Transfer to Vision and Math Tasks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1522,7 +1522,7 @@ resources:
     downloaded: false
 
   - id: tb-what-ai-knows-about-proteins
-    weeks: [5]
+    weeks: [7]
     title: "Protein Transformer Attention Reveals Contacts and Binding Sites"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1534,7 +1534,7 @@ resources:
     downloaded: false
 
   - id: tb-transformer-variants-head-to-head
-    weeks: [5]
+    weeks: [7]
     title: "Long-Range Arena: Benchmarking Efficient Transformer Variants"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1546,7 +1546,7 @@ resources:
     downloaded: false
 
   - id: tb-sharper-eyes-for-vision-language
-    weeks: [5]
+    weeks: [7]
     title: "Oscar+ Pretraining Boosts Vision-Language Matching Tasks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1558,7 +1558,7 @@ resources:
     downloaded: false
 
   - id: tb-better-zero-shot-translations
-    weeks: [5]
+    weeks: [7]
     title: "Removing One Residual Connection Improves Zero-Shot Translation"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1570,7 +1570,7 @@ resources:
     downloaded: false
 
   - id: tb-better-language-through-vision
-    weeks: [5]
+    weeks: [7]
     title: "Visual Tokens (Vokens) Improve BERT Language Pretraining"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1582,7 +1582,7 @@ resources:
     downloaded: false
 
   - id: tb-the-measure-of-a-muppet
-    weeks: [5]
+    weeks: [7]
     title: "Probing Pretrained Embeddings for Object Mass and Size"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1594,7 +1594,7 @@ resources:
     downloaded: false
 
   - id: tb-do-muppet-have-common-sense
-    weeks: [5]
+    weeks: [7]
     title: "Probing BERT Attention Heads for Common-Sense Knowledge"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1606,7 +1606,7 @@ resources:
     downloaded: false
 
   - id: tb-transformers-transformed
-    weeks: [5]
+    weeks: [7]
     title: "Reformer: Cheaper Transformers via Reversible Layers and Hashing"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1618,7 +1618,7 @@ resources:
     downloaded: false
 
   - id: tb-upgrading-softmax
-    weeks: [5]
+    weeks: [7]
     title: "Mixtape: A Faster Alternative to Mixture-of-Softmax Outputs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1630,7 +1630,7 @@ resources:
     downloaded: false
 
   - id: tb-neural-networks-study-math
-    weeks: [5]
+    weeks: [7]
     title: "Transformers Solve Integrals and Differential Equations as Sequences"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1642,7 +1642,7 @@ resources:
     downloaded: false
 
   - id: tb-language-modeling-on-one-gpu
-    weeks: [5]
+    weeks: [7]
     title: "Single-Headed Attention RNN Rivals Transformers on One GPU"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1654,7 +1654,7 @@ resources:
     downloaded: false
 
   - id: tb-finer-tuning
-    weeks: [5]
+    weeks: [7]
     title: "Aligning Word Vectors Beats Fine-Tuning for Specialized Domains"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1666,7 +1666,7 @@ resources:
     downloaded: false
 
   - id: tb-two-steps-to-better-summaries
-    weeks: [5]
+    weeks: [7]
     title: "Extractive Sentences Guide Abstractive Summary Generation"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1678,7 +1678,7 @@ resources:
     downloaded: false
 
   - id: tb-speech-recognition-with-an-accent
-    weeks: [5]
+    weeks: [7]
     title: "Fine-Tuning Early ASR Layers for Accented and Impaired Speech"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1690,7 +1690,7 @@ resources:
     downloaded: false
 
   - id: tb-bert-is-back
-    weeks: [5]
+    weeks: [7]
     title: "RoBERTa: Training Recipe Changes Beat BERT Architecture Gains"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1702,7 +1702,7 @@ resources:
     downloaded: false
 
   - id: tb-llms-can-fine-tune-neural-networks
-    weeks: [6]
+    weeks: [10]
     title: "LLM Edits a Small Network's Weights to Improve Performance"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1714,7 +1714,7 @@ resources:
     downloaded: false
 
   - id: tb-data-mixing-minus-the-guesswork
-    weeks: [6]
+    weeks: [10]
     title: "CausalMix Separates Data Mixture From Quality for Fine-Tuning"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1726,7 +1726,7 @@ resources:
     downloaded: false
 
   - id: tb-better-reward-models-for-robots
-    weeks: [6]
+    weeks: [11]
     title: "RoboReward Trains Vision-Language Reward Models for Robots"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1738,7 +1738,7 @@ resources:
     downloaded: false
 
   - id: tb-reinforcement-learning-with-hints
-    weeks: [6]
+    weeks: [11]
     title: "POPE: Appending Solution Prefixes to Guide GRPO Exploration"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1750,7 +1750,7 @@ resources:
     downloaded: false
 
   - id: tb-persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view
-    weeks: [6]
+    weeks: [11]
     title: "Evolving Persona Generators for Diverse Simulated Respondents"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1762,7 +1762,7 @@ resources:
     downloaded: false
 
   - id: tb-test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs
-    weeks: [6]
+    weeks: [11]
     title: "TTT-E2E: Learning Long Context by Updating Weights at Inference"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1774,7 +1774,7 @@ resources:
     downloaded: false
 
   - id: tb-canadian-researchers-find-capping-context-helps-models-better-retrieve-data
-    weeks: [6]
+    weeks: [11]
     title: "Delethink: RL Trains Reasoning in Fixed-Size Chunks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1786,7 +1786,7 @@ resources:
     downloaded: false
 
   - id: tb-semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples
-    weeks: [6]
+    weeks: [11]
     title: "SEMI adapts LLMs to new data types with few examples"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1798,7 +1798,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall
-    weeks: [6]
+    weeks: [11]
     title: "Self-search RL trains LLMs to simulate search over their own knowledge"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1810,7 +1810,7 @@ resources:
     downloaded: false
 
   - id: tb-text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions
-    weeks: [6]
+    weeks: [11]
     title: "Hypernetwork generates LoRA adapters from task descriptions alone"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1822,7 +1822,7 @@ resources:
     downloaded: false
 
   - id: tb-new-technique-auto-selects-training-examples-to-speed-up-fine-tuning
-    weeks: [6]
+    weeks: [11]
     title: "Ordering RL fine-tuning examples by token-angle concentration speeds training"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1834,7 +1834,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets
-    weeks: [6]
+    weeks: [11]
     title: "Bits memorized scale linearly with parameter count, about 3.6 per parameter"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1846,7 +1846,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models
-    weeks: [6]
+    weeks: [11]
     title: "DeepSeek's FP8 mixed precision, MoE routing, and latent attention explained"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1858,7 +1858,7 @@ resources:
     downloaded: false
 
   - id: tb-microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning
-    weeks: [6]
+    weeks: [11]
     title: "Microsoft's recipe for training small reasoning models via SFT, DPO, RL"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1870,7 +1870,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples
-    weeks: [6]
+    weeks: [11]
     title: "1,000 curated examples plus Wait tokens yield reasoning gains"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1882,7 +1882,7 @@ resources:
     downloaded: false
 
   - id: tb-llms-learn-to-caption-images-video-and-audio-without-further-training
-    weeks: [6]
+    weeks: [11]
     title: "LLM iterates captions scored by multimodal embeddings, no training"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1894,7 +1894,7 @@ resources:
     downloaded: false
 
   - id: tb-anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning
-    weeks: [6]
+    weeks: [11]
     title: "Cross-layer transcoders reveal implicit multi-step reasoning inside an LLM"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1906,7 +1906,7 @@ resources:
     downloaded: false
 
   - id: tb-meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction
-    weeks: [6]
+    weeks: [11]
     title: "Coconut trains LLMs to reason in continuous hidden vectors"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1918,7 +1918,7 @@ resources:
     downloaded: false
 
   - id: tb-active-inheritance-a-smarter-way-to-train-models-with-synthetic-data
-    weeks: [6]
+    weeks: [11]
     title: "Sample many synthetic responses, fine-tune on the best-scoring ones"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1930,7 +1930,7 @@ resources:
     downloaded: false
 
   - id: tb-how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning
-    weeks: [6]
+    weeks: [11]
     title: "DeepSeek-R1 and Kimi k1.5 train reasoning with reinforcement learning"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1942,7 +1942,7 @@ resources:
     downloaded: false
 
   - id: tb-localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models
-    weeks: [6]
+    weeks: [11]
     title: "Localize-and-Stitch merges fine-tuned models by keeping task-specific weights"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1954,7 +1954,7 @@ resources:
     downloaded: false
 
   - id: tb-could-training-on-generated-output-doom-ais-future
-    weeks: [6]
+    weeks: [11]
     title: "Recursive training on generated data degrades models; real data curbs it"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1966,7 +1966,7 @@ resources:
     downloaded: false
 
   - id: tb-a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy
-    weeks: [6]
+    weeks: [11]
     title: "Goldfish loss masks tokens to reduce LLM memorization"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1978,7 +1978,7 @@ resources:
     downloaded: false
 
   - id: tb-automated-method-organizes-large-datasets-for-more-representative-training-data
-    weeks: [6]
+    weeks: [11]
     title: "Hierarchical k-means balances web datasets for better pretraining"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -1990,7 +1990,7 @@ resources:
     downloaded: false
 
   - id: tb-scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training
-    weeks: [6]
+    weeks: [11]
     title: "Compute budget decides how much top-quality data to filter"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2002,7 +2002,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets
-    weeks: [6]
+    weeks: [11]
     title: "AgentInstruct builds diverse synthetic fine-tuning data via agentic workflows"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2014,7 +2014,7 @@ resources:
     downloaded: false
 
   - id: tb-galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms
-    weeks: [6]
+    weeks: [11]
     title: "GaLore cuts optimizer memory via low-rank gradient projection for pretraining"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2026,7 +2026,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-developed-automated-system-for-efficient-model-merging
-    weeks: [6]
+    weeks: [11]
     title: "Evolutionary search automates merging of LLMs across tasks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2038,7 +2038,7 @@ resources:
     downloaded: false
 
   - id: tb-better-teachers-make-better-students
-    weeks: [6]
+    weeks: [11]
     title: "Orca 2 teaches small models to pick reasoning strategies per task"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2050,7 +2050,7 @@ resources:
     downloaded: false
 
   - id: tb-facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback
-    weeks: [6]
+    weeks: [11]
     title: "FactTune uses automated fact-checking and DPO to improve factuality"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2062,7 +2062,7 @@ resources:
     downloaded: false
 
   - id: tb-toward-safer-more-helpful-models
-    weeks: [6]
+    weeks: [11]
     title: "Constitutional AI replaces human harm labels with self-critique and principles"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2074,7 +2074,7 @@ resources:
     downloaded: false
 
   - id: tb-schooling-language-models-in-math
-    weeks: [6]
+    weeks: [11]
     title: "GOAT fine-tunes LLaMA on step-by-step arithmetic traces"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2086,7 +2086,7 @@ resources:
     downloaded: false
 
   - id: tb-human-feedback-without-reinforcement-learning
-    weeks: [6]
+    weeks: [11]
     title: "Direct Preference Optimization fine-tunes language models on preferences without RL"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2098,7 +2098,7 @@ resources:
     downloaded: false
 
   - id: tb-alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems
-    weeks: [6]
+    weeks: [11]
     title: "AlphaGeometry pairs a language model with a symbolic geometry proof engine"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2110,7 +2110,7 @@ resources:
     downloaded: false
 
   - id: tb-gill-an-innovative-approach-to-multimodal-model-training
-    weeks: [6]
+    weeks: [11]
     title: "GILL trains an LLM to either retrieve or generate images"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2122,7 +2122,7 @@ resources:
     downloaded: false
 
   - id: tb-study-reveals-serious-defects-in-models-trained-on-their-own-content
-    weeks: [6]
+    weeks: [11]
     title: "Recursive training on generated data causes model collapse"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2134,7 +2134,7 @@ resources:
     downloaded: false
 
   - id: tb-surgical-fine-tuning-modifies-layers-based-on-data-differences
-    weeks: [6]
+    weeks: [11]
     title: "Surgical fine-tuning updates only layers matched to data shift"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2146,7 +2146,7 @@ resources:
     downloaded: false
 
   - id: tb-large-nlp-models-struggle-with-logical-reasoning
-    weeks: [6]
+    weeks: [11]
     title: "FOLIO benchmark shows language models struggle with logical reasoning"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2158,7 +2158,7 @@ resources:
     downloaded: false
 
   - id: tb-finding-the-best-data-to-parameter-ratio-for-nlp-models
-    weeks: [6]
+    weeks: [11]
     title: "Compute-optimal scaling: double parameters, double training tokens"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2170,7 +2170,7 @@ resources:
     downloaded: false
 
   - id: tb-update-any-language-model
-    weeks: [6]
+    weeks: [11]
     title: "SERAC adds an edit memory to update models without retraining"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2182,7 +2182,7 @@ resources:
     downloaded: false
 
   - id: tb-the-limits-of-pretraining
-    weeks: [6]
+    weeks: [11]
     title: "Higher pretraining accuracy yields diminishing fine-tuning gains"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2194,7 +2194,7 @@ resources:
     downloaded: false
 
   - id: tb-more-reliable-pretraining
-    weeks: [6]
+    weeks: [11]
     title: "VICReg avoids collapse with variance, invariance, covariance loss terms"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2206,7 +2206,7 @@ resources:
     downloaded: false
 
   - id: tb-rightsizing-neural-nets
-    weeks: [6]
+    weeks: [11]
     title: "Error-landscape equation predicts error from model and data size"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2218,7 +2218,7 @@ resources:
     downloaded: false
 
   - id: tb-what-language-models-know
-    weeks: [6]
+    weeks: [11]
     title: "LAMA probes show BERT recalls facts without task-specific training"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2230,7 +2230,7 @@ resources:
     downloaded: false
 
   - id: tb-a-single-decoder-turns-small-models-into-action
-    weeks: [4]
+    weeks: [5]
     title: "Small cross-attention encoders can replace an LLM in robot control"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2242,7 +2242,7 @@ resources:
     downloaded: false
 
   - id: tb-video-models-steer-robots
-    weeks: [4]
+    weeks: [5]
     title: "Video-generation model drives robots by predicting actions and frames"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2254,7 +2254,7 @@ resources:
     downloaded: false
 
   - id: tb-planning-generated-images-in-stages
-    weeks: [4]
+    weeks: [5]
     title: "Image generator trained to plan, sketch, check, and revise"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2266,7 +2266,7 @@ resources:
     downloaded: false
 
   - id: tb-sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting
-    weeks: [4]
+    weeks: [5]
     title: "Robots learn sequential tasks with less forgetting"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2278,7 +2278,7 @@ resources:
     downloaded: false
 
   - id: tb-a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem
-    weeks: [4]
+    weeks: [5]
     title: "Physics transformer reduces error buildup via random input shifts"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2290,7 +2290,7 @@ resources:
     downloaded: false
 
   - id: tb-apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects
-    weeks: [4]
+    weeks: [5]
     title: "One tokenizer covers images, videos, and 3D for generation and recognition"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2302,7 +2302,7 @@ resources:
     downloaded: false
 
   - id: tb-inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed
-    weeks: [4]
+    weeks: [5]
     title: "Diffusion generator denoises shrunken DINOv2 embeddings for faster training"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2314,7 +2314,7 @@ resources:
     downloaded: false
 
   - id: tb-tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze
-    weeks: [4]
+    weeks: [5]
     title: "Tiny network iteratively refines puzzle answers, beating LLMs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2326,7 +2326,7 @@ resources:
     downloaded: false
 
   - id: tb-google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots
-    weeks: [4]
+    weeks: [5]
     title: "GNN plus RL coordinates eight-arm robot motion collision-free"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2338,7 +2338,7 @@ resources:
     downloaded: false
 
   - id: tb-molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions
-    weeks: [4]
+    weeks: [5]
     title: "Robot policy predicts depth and motion-path tokens before acting"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2350,7 +2350,7 @@ resources:
     downloaded: false
 
   - id: tb-metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance
-    weeks: [4]
+    weeks: [5]
     title: "Self-supervised vision model gets patch-similarity regularization loss"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2362,7 +2362,7 @@ resources:
     downloaded: false
 
   - id: tb-alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs
-    weeks: [4]
+    weeks: [5]
     title: "Video models route denoising steps to experts by noise level"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2374,7 +2374,7 @@ resources:
     downloaded: false
 
   - id: tb-stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture
-    weeks: [4]
+    weeks: [5]
     title: "Generated video guides 3D human-object animation without motion capture"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2386,7 +2386,7 @@ resources:
     downloaded: false
 
   - id: tb-pretrained-embeddings-accelerate-diffusion-transformers-learning
-    weeks: [4]
+    weeks: [5]
     title: "Alignment loss makes diffusion transformers learn faster"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2398,7 +2398,7 @@ resources:
     downloaded: false
 
   - id: tb-x-clr-an-approach-to-contrastive-learning-for-better-vision-models
-    weeks: [4]
+    weeks: [5]
     title: "X-CLR: softer contrastive loss using caption-based similarity scores"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2410,7 +2410,7 @@ resources:
     downloaded: false
 
   - id: tb-p0-a-machine-learning-system-for-household-robotics
-    weeks: [4]
+    weeks: [5]
     title: "pi0: flow-matching vision-language model for household robot control"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2422,7 +2422,7 @@ resources:
     downloaded: false
 
   - id: tb-ai-creates-an-interactive-minecraft-like-world-in-real-time
-    weeks: [4]
+    weeks: [5]
     title: "Oasis: real-time game world generated frame by frame"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2434,7 +2434,7 @@ resources:
     downloaded: false
 
   - id: tb-pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators
-    weeks: [4]
+    weeks: [5]
     title: "Pyramidal Flow Matching: cheaper video generator training via multi-resolution pyramids"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2446,7 +2446,7 @@ resources:
     downloaded: false
 
   - id: tb-efficient-subject-consistency-for-stable-diffusion
-    weeks: [4]
+    weeks: [5]
     title: "HyperDreamBooth: hypernetwork-predicted weights make subject customization 25x faster"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2458,7 +2458,7 @@ resources:
     downloaded: false
 
   - id: tb-metas-emu-edit-improves-text-to-image-generation-with-task-classification
-    weeks: [4]
+    weeks: [5]
     title: "Emu Edit: task labels for instruction-based image editing outperform baselines"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2470,7 +2470,7 @@ resources:
     downloaded: false
 
   - id: tb-a-3d-model-from-one-2d-image
-    weeks: [4]
+    weeks: [5]
     title: "SV3D: video diffusion orbit frames feed NeRF for single-image 3D meshes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2482,7 +2482,7 @@ resources:
     downloaded: false
 
   - id: tb-a-method-to-reduce-memory-needs-when-fine-tuning-ai-models
-    weeks: [4]
+    weeks: [5]
     title: "LOMO: layer-by-layer gradient updates cut memory for full fine-tuning"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2494,7 +2494,7 @@ resources:
     downloaded: false
 
   - id: tb-wurstchen-a-speedy-high-quality-image-generation-breakthrough
-    weeks: [4]
+    weeks: [5]
     title: "Wuerstchen: stacked latent diffusion models cut image generator training cost"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2506,7 +2506,7 @@ resources:
     downloaded: false
 
   - id: tb-i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole
-    weeks: [4]
+    weeks: [5]
     title: "I-JEPA: self-supervised vision pretraining by predicting block embeddings"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2518,7 +2518,7 @@ resources:
     downloaded: false
 
   - id: tb-multitask-vision-transformer
-    weeks: [4]
+    weeks: [5]
     title: "DINOv2: self-supervised vision transformer pretrained on retrieved diverse web images"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2530,7 +2530,7 @@ resources:
     downloaded: false
 
   - id: tb-stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion
-    weeks: [4]
+    weeks: [5]
     title: "StableRep: contrastive training of ViTs on Stable Diffusion generated images"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2542,7 +2542,7 @@ resources:
     downloaded: false
 
   - id: tb-openai-researchers-improved-text-to-image-prompt-following-with-generated-captions
-    weeks: [4]
+    weeks: [5]
     title: "Training text-to-image models on detailed synthetic captions improves prompt following"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2554,7 +2554,7 @@ resources:
     downloaded: false
 
   - id: tb-new-understanding-whats-happening-inside-transformers
-    weeks: [4]
+    weeks: [5]
     title: "Visualizing ViT neurons with activation maximization reveals hierarchical features"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2566,7 +2566,7 @@ resources:
     downloaded: false
 
   - id: tb-convnext-v2-the-new-model-family-that-boosts-convnet-performance
-    weeks: [4]
+    weeks: [5]
     title: "Pure convnet pretrained with masked images matches transformers on ImageNet"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2578,7 +2578,7 @@ resources:
     downloaded: false
 
   - id: tb-flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size
-    weeks: [4]
+    weeks: [5]
     title: "FlexiViT: one vision transformer that runs at any patch size"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2590,7 +2590,7 @@ resources:
     downloaded: false
 
   - id: tb-a-new-class-of-diffusion-models-based-on-the-transformer-architecture
-    weeks: [4]
+    weeks: [5]
     title: "Diffusion Transformer swaps the U-Net for a transformer denoiser"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2602,7 +2602,7 @@ resources:
     downloaded: false
 
   - id: tb-velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters
-    weeks: [4]
+    weeks: [5]
     title: "VeLO: a learned optimizer that needs no tuned hyperparameters"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2614,7 +2614,7 @@ resources:
     downloaded: false
 
   - id: tb-instructpix2pix-for-text-to-image-editing-explained
-    weeks: [4]
+    weeks: [5]
     title: "Editing images from plain instructions by fine-tuning Stable Diffusion"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2626,7 +2626,7 @@ resources:
     downloaded: false
 
   - id: tb-how-dreamfusion-generates-3d-images-from-text
-    weeks: [4]
+    weeks: [5]
     title: "Text-to-3D by distilling a 2D diffusion model into a NeRF"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2638,7 +2638,7 @@ resources:
     downloaded: false
 
   - id: tb-training-on-a-single-loss-function-improves-multimodal-ai
-    weeks: [4]
+    weeks: [5]
     title: "One masked-prediction loss pretrains a shared multimodal transformer"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2650,7 +2650,7 @@ resources:
     downloaded: false
 
   - id: tb-new-method-removes-useless-machine-learning-data
-    weeks: [4]
+    weeks: [5]
     title: "Unsupervised data pruning with k-means clustering of self-supervised features"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2662,7 +2662,7 @@ resources:
     downloaded: false
 
   - id: tb-improved-unsupervised-learning-for-semantic-segmentation
-    weeks: [4]
+    weeks: [5]
     title: "Unsupervised semantic segmentation by clustering self-supervised pixel features"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2674,7 +2674,7 @@ resources:
     downloaded: false
 
   - id: tb-transformers-predict-future-video-frames
-    weeks: [4]
+    weeks: [5]
     title: "MaskViT predicts video frames in parallel by masked token decoding"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2686,7 +2686,7 @@ resources:
     downloaded: false
 
   - id: tb-using-nerf-algorithms-to-quickly-generate-new-3d-views
-    weeks: [4]
+    weeks: [5]
     title: "Hash-encoded multiresolution grids speed NeRF training from hours to minutes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2698,7 +2698,7 @@ resources:
     downloaded: false
 
   - id: tb-a-formula-for-training-vision-transformers
-    weeks: [4]
+    weeks: [5]
     title: "A training recipe that makes plain ViTs stronger on ImageNet"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2710,7 +2710,7 @@ resources:
     downloaded: false
 
   - id: tb-new-ml-method-produces-image-mattes-easier
-    weeks: [4]
+    weeks: [5]
     title: "Single network that predicts trimaps and alpha mattes together"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2722,7 +2722,7 @@ resources:
     downloaded: false
 
   - id: tb-transformer-object
-    weeks: [4]
+    weeks: [5]
     title: "Object detection straight from a plain pretrained ViT backbone"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2734,7 +2734,7 @@ resources:
     downloaded: false
 
   - id: tb-learning-from-metadata
-    weeks: [4]
+    weeks: [5]
     title: "Metadata Groups Improve Contrastive Learning for Image Classifiers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2746,7 +2746,7 @@ resources:
     downloaded: false
 
   - id: tb-who-was-that-masked-input
-    weeks: [4]
+    weeks: [5]
     title: "Masked Autoencoders Pretrain Vision Models Faster With Heavy Masking"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2758,7 +2758,7 @@ resources:
     downloaded: false
 
   - id: tb-a-transformer-for-graphs
-    weeks: [4]
+    weeks: [5]
     title: "Graph Transformer Uses Local Attention and Positional Vectors"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2770,7 +2770,7 @@ resources:
     downloaded: false
 
   - id: tb-tech-imitates-life-life-imitates-art
-    weeks: [4]
+    weeks: [5]
     title: "Variational Neural Cellular Automata Generate Images Pixel by Pixel"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2782,7 +2782,7 @@ resources:
     downloaded: false
 
   - id: tb-upgrade-for-vision-transformers
-    weeks: [4]
+    weeks: [5]
     title: "Convolutional Linear-Attention Transformers Cut Vision Model Costs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2794,7 +2794,7 @@ resources:
     downloaded: false
 
   - id: tb-image-generation-probabilities
-    weeks: [4]
+    weeks: [5]
     title: "Embedded-Model Flows Add Probabilistic Programs to Normalizing Flows"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2806,7 +2806,7 @@ resources:
     downloaded: false
 
   - id: tb-less-data-for-vision-transformers
-    weeks: [4]
+    weeks: [5]
     title: "Two Tweaks Help Vision Transformers Learn From Less Data"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2818,7 +2818,7 @@ resources:
     downloaded: false
 
   - id: tb-more-realistic-pictures-from-text
-    weeks: [4]
+    weeks: [5]
     title: "GLIDE: Text-Guided Diffusion With Classifier-Free Guidance"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2830,7 +2830,7 @@ resources:
     downloaded: false
 
   - id: tb-who-needs-training
-    weeks: [4]
+    weeks: [5]
     title: "Graph Hypernetwork Predicts Neural Network Weights in One Pass"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2842,7 +2842,7 @@ resources:
     downloaded: false
 
   - id: tb-transformers-see-in-3d
-    weeks: [4]
+    weeks: [5]
     title: "Transformers Plus 3D CNNs Reconstruct Scenes From Video"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2854,7 +2854,7 @@ resources:
     downloaded: false
 
   - id: tb-high-accuracy-at-low-power
-    weeks: [4]
+    weeks: [5]
     title: "Mobile-Former Blends MobileNet and Transformers for Efficient Vision"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2866,7 +2866,7 @@ resources:
     downloaded: false
 
   - id: tb-more-learning-with-less-memory
-    weeks: [4]
+    weeks: [5]
     title: "8-Bit Optimizers Cut Training Memory Without Losing Accuracy"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2878,7 +2878,7 @@ resources:
     downloaded: false
 
   - id: tb-image-transformations-unmasked
-    weeks: [4]
+    weeks: [5]
     title: "Pooling That Preserves Shifts and Rotations in CNNs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2890,7 +2890,7 @@ resources:
     downloaded: false
 
   - id: tb-reinforcement-learning-transformed
-    weeks: [4]
+    weeks: [5]
     title: "Decision Transformer Recasts Reinforcement Learning as Sequence Prediction"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2902,7 +2902,7 @@ resources:
     downloaded: false
 
   - id: tb-graph-neural-networks
-    weeks: [4]
+    weeks: [6]
     title: "Deeper graph neural networks keep improving up to 104 layers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2914,7 +2914,7 @@ resources:
     downloaded: false
 
   - id: tb-richer-video-representations
-    weeks: [4]
+    weeks: [6]
     title: "MERLOT pretrains video models with contrastive and temporal objectives"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2926,7 +2926,7 @@ resources:
     downloaded: false
 
   - id: tb-different-strokes-for-robot-folks
-    weeks: [4]
+    weeks: [6]
     title: "Paint Transformer learns to paint from self-generated random strokes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2938,7 +2938,7 @@ resources:
     downloaded: false
 
   - id: tb-solve-rl-with-this-one-weird-trick
-    weeks: [4]
+    weeks: [6]
     title: "Spectral normalization on one RL layer beats Rainbow on Atari"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2950,7 +2950,7 @@ resources:
     downloaded: false
 
   - id: tb-upgrade-for-relu
-    weeks: [4]
+    weeks: [6]
     title: "Sine activations as a ReLU alternative for derivative-heavy problems"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2962,7 +2962,7 @@ resources:
     downloaded: false
 
   - id: tb-revenge-of-the-perceptrons
-    weeks: [4]
+    weeks: [6]
     title: "MLP-Mixer: plain MLPs with patch token and channel mixing"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2974,7 +2974,7 @@ resources:
     downloaded: false
 
   - id: tb-i-know-it-when-i-see-it
-    weeks: [4]
+    weeks: [6]
     title: "ViLD distills CLIP into a detector for unseen object classes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2986,7 +2986,7 @@ resources:
     downloaded: false
 
   - id: tb-synthetic-videos-on-the-double
-    weeks: [4]
+    weeks: [6]
     title: "VideoGPT generates video by modeling VQ-VAE compressed latents"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -2998,7 +2998,7 @@ resources:
     downloaded: false
 
   - id: tb-one-model-for-vision-language
-    weeks: [4]
+    weeks: [6]
     title: "GPV-I: one architecture handles captioning, VQA, localization, classification"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3010,7 +3010,7 @@ resources:
     downloaded: false
 
   - id: tb-what-machines-want-to-see
-    weeks: [4]
+    weeks: [6]
     title: "Learned image resizer trained jointly improves classifier accuracy"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3022,7 +3022,7 @@ resources:
     downloaded: false
 
   - id: tb-image-generation-transformed-3
-    weeks: [4]
+    weeks: [6]
     title: "TransGAN: a GAN built entirely from transformer layers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3034,7 +3034,7 @@ resources:
     downloaded: false
 
   - id: tb-attention-for-image-generation
-    weeks: [4]
+    weeks: [6]
     title: "GANsformer: duplex attention inside a StyleGAN-style generator"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3046,7 +3046,7 @@ resources:
     downloaded: false
 
   - id: tb-pretraining-on-uncurated-data
-    weeks: [4]
+    weeks: [6]
     title: "SEER: self-supervised pretraining on uncurated random web images"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3058,7 +3058,7 @@ resources:
     downloaded: false
 
   - id: tb-same-patient-different-views
-    weeks: [4]
+    weeks: [6]
     title: "MICLe: contrastive pretraining on multiple images per patient"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3070,7 +3070,7 @@ resources:
     downloaded: false
 
   - id: tb-vision-models-get-some-attention
-    weeks: [4]
+    weeks: [6]
     title: "Adding self-attention layers to a ResNet for detection and segmentation"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3082,7 +3082,7 @@ resources:
     downloaded: false
 
   - id: tb-good-labels-for-cropped-images
-    weeks: [4]
+    weeks: [6]
     title: "Relabeling random image crops with a teacher's label map"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3094,7 +3094,7 @@ resources:
     downloaded: false
 
   - id: tb-imagenet-performance-no-panacea
-    weeks: [4]
+    weeks: [6]
     title: "ImageNet accuracy does not predict fine-tuned medical X-ray performance"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3106,7 +3106,7 @@ resources:
     downloaded: false
 
   - id: tb-images-from-noise
-    weeks: [4]
+    weeks: [6]
     title: "Deriving noise hyperparameters for score-based image generation"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3118,7 +3118,7 @@ resources:
     downloaded: false
 
   - id: tb-adversarial-helper
-    weeks: [4]
+    weeks: [6]
     title: "Adversarial training improves vision-and-language transformer models"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3130,7 +3130,7 @@ resources:
     downloaded: false
 
   - id: tb-its-a-small-world-model-after-all
-    weeks: [4]
+    weeks: [6]
     title: "Discrete latent world models cut reinforcement learning model size"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3142,7 +3142,7 @@ resources:
     downloaded: false
 
   - id: tb-learning-from-words-and-pictures
-    weeks: [4]
+    weeks: [6]
     title: "Contrastive image-text pretraining for medical X-ray models"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3154,7 +3154,7 @@ resources:
     downloaded: false
 
   - id: tb-life-is-easier-for-big-networks
-    weeks: [4]
+    weeks: [6]
     title: "Larger networks learn a deterministic task more reliably"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3166,7 +3166,7 @@ resources:
     downloaded: false
 
   - id: tb-what-one-neuron-knows
-    weeks: [4]
+    weeks: [6]
     title: "Network dissection finds single units encoding specific objects"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3178,7 +3178,7 @@ resources:
     downloaded: false
 
   - id: tb-gans-for-smaller-data
-    weeks: [4]
+    weeks: [6]
     title: "Adaptive discriminator augmentation keeps GANs from overfitting small datasets"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3190,7 +3190,7 @@ resources:
     downloaded: false
 
   - id: tb-more-efficient-action-recognition
-    weeks: [4]
+    weeks: [6]
     title: "RubiksShift: efficient shift convolutions extended to video"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3202,7 +3202,7 @@ resources:
     downloaded: false
 
   - id: tb-making-gans-more-inclusive
-    weeks: [4]
+    weeks: [6]
     title: "IMLE-GAN adds a diversity loss so GANs cover rare attributes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3214,7 +3214,7 @@ resources:
     downloaded: false
 
   - id: tb-fewer-labels-more-learning
-    weeks: [4]
+    weeks: [6]
     title: "SimCLRv2: self-supervised pretraining, fine-tuning, then distillation with few labels"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3226,7 +3226,7 @@ resources:
     downloaded: false
 
   - id: tb-dropout-with-a-difference
-    weeks: [4]
+    weeks: [6]
     title: "SliceOut: contiguous-slice dropout that trains faster than standard dropout"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3238,7 +3238,7 @@ resources:
     downloaded: false
 
   - id: tb-experience-counts
-    weeks: [4]
+    weeks: [6]
     title: "Replay ratio: a neglected hyperparameter for experience replay"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3250,7 +3250,7 @@ resources:
     downloaded: false
 
   - id: tb-same-job-different-scenery
-    weeks: [4]
+    weeks: [6]
     title: "Adapting RL policies to visual changes after deployment"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3262,7 +3262,7 @@ resources:
     downloaded: false
 
   - id: tb-transforming-pixels
-    weeks: [4]
+    weeks: [6]
     title: "iGPT: GPT-style pretraining applied to raw pixels"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3274,7 +3274,7 @@ resources:
     downloaded: false
 
   - id: tb-eyes-on-the-prize
-    weeks: [4]
+    weeks: [6]
     title: "Attention over image patches for vision-only RL"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3286,7 +3286,7 @@ resources:
     downloaded: false
 
   - id: tb-seeing-straight-at-any-rotation
-    weeks: [4]
+    weeks: [6]
     title: "Dense steerable filters for rotation-consistent CNN features"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3298,7 +3298,7 @@ resources:
     downloaded: false
 
   - id: tb-computer-vision-transformed
-    weeks: [4]
+    weeks: [6]
     title: "DETR: transformer object detection with set prediction"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3310,7 +3310,7 @@ resources:
     downloaded: false
 
   - id: tb-visual-strategies-for-rl
-    weeks: [4]
+    weeks: [6]
     title: "Plan2Vec: embedding states to plan shortest paths"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3322,7 +3322,7 @@ resources:
     downloaded: false
 
   - id: tb-when-models-take-shortcuts
-    weeks: [4]
+    weeks: [6]
     title: "Why neural networks learn shortcuts and how to test"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3334,7 +3334,7 @@ resources:
     downloaded: false
 
   - id: tb-small-data-the-simple-way
-    weeks: [4]
+    weeks: [6]
     title: "Shared feature extractors beat complex few-shot methods"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3346,7 +3346,7 @@ resources:
     downloaded: false
 
   - id: tb-flexible-teachers-smarter-students
-    weeks: [4]
+    weeks: [6]
     title: "Meta Pseudo Labels: teachers adapt to student feedback"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3358,7 +3358,7 @@ resources:
     downloaded: false
 
   - id: tb-rl-and-feature-extraction-combined
-    weeks: [4]
+    weeks: [6]
     title: "CURL: contrastive learning trained jointly with RL"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3370,7 +3370,7 @@ resources:
     downloaded: false
 
   - id: tb-fake-detector
-    weeks: [4]
+    weeks: [6]
     title: "One GAN discriminator detects fakes from other generators"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3382,7 +3382,7 @@ resources:
     downloaded: false
 
   - id: tb-preserving-detail-in-image-inputs
-    weeks: [4]
+    weeks: [6]
     title: "Frequency-domain input compression to keep image detail"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3394,7 +3394,7 @@ resources:
     downloaded: false
 
   - id: tb-outside-the-norm
-    weeks: [4]
+    weeks: [6]
     title: "Batch norm scale and shift parameters carry much accuracy"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3406,7 +3406,7 @@ resources:
     downloaded: false
 
   - id: tb-self-supervised-simplicity
-    weeks: [4]
+    weeks: [6]
     title: "SimCLR contrastive learning from augmented image pairs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3418,7 +3418,7 @@ resources:
     downloaded: false
 
   - id: tb-old-tools-for-new-synths
-    weeks: [4]
+    weeks: [6]
     title: "Differentiable DSP oscillators and filters inside neural networks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3430,7 +3430,7 @@ resources:
     downloaded: false
 
   - id: tb-protein-shapes-revealed
-    weeks: [4]
+    weeks: [6]
     title: "AlphaFold: predicting residue distances, optimizing structure by gradient descent"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3442,7 +3442,7 @@ resources:
     downloaded: false
 
   - id: tb-better-than-backprop
-    weeks: [4]
+    weeks: [6]
     title: "Greedy InfoMax: training each layer separately without end-to-end backprop"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3454,7 +3454,7 @@ resources:
     downloaded: false
 
   - id: tb-two-way-winner
-    weeks: [4]
+    weeks: [6]
     title: "MuZero: one learned model planning for both board and video games"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3466,7 +3466,7 @@ resources:
     downloaded: false
 
   - id: tb-easy-on-the-eyes
-    weeks: [4]
+    weeks: [6]
     title: "EfficientDet: BiFPN feature fusion for efficient object detection"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3478,7 +3478,7 @@ resources:
     downloaded: false
 
   - id: tb-different-skills-from-different-demos
-    weeks: [4]
+    weeks: [6]
     title: "IRIS: learning subgoals to combine skills from mixed demonstrations"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3490,7 +3490,7 @@ resources:
     downloaded: false
 
   - id: tb-self-training-for-sharper-vision
-    weeks: [4]
+    weeks: [6]
     title: "Noisy Student: teacher-student self-training with pseudo-labels and noise"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3502,7 +3502,7 @@ resources:
     downloaded: false
 
   - id: tb-seeing-the-world-blindfolded
-    weeks: [4]
+    weeks: [6]
     title: "Observational dropout: agents learn world models by randomly losing observations"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3514,7 +3514,7 @@ resources:
     downloaded: false
 
   - id: tb-melding-transformers-with-rl
-    weeks: [4]
+    weeks: [6]
     title: "GTrXL: gated transformer that replaces LSTMs in RL"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3526,7 +3526,7 @@ resources:
     downloaded: false
 
   - id: tb-beyond-the-bounding-box
-    weeks: [4]
+    weeks: [6]
     title: "RepPoints: learned object keypoints replace bounding boxes"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3538,7 +3538,7 @@ resources:
     downloaded: false
 
   - id: tb-convolution-revolution
-    weeks: [4]
+    weeks: [6]
     title: "OctConv: octave convolutions separating low and high frequencies"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3550,7 +3550,7 @@ resources:
     downloaded: false
 
   - id: tb-working-through-uncertainty
-    weeks: [4]
+    weeks: [6]
     title: "Probabilistic state descriptions for one-shot meta-learning planning"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3562,7 +3562,7 @@ resources:
     downloaded: false
 
   - id: tb-measuring-real-behavior-in-ai-videos
-    weeks: [9]
+    weeks: [22]
     title: "VeriPhy checks generated video physics against prompt-derived testable claims"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3574,7 +3574,7 @@ resources:
     downloaded: false
 
   - id: tb-deepseeks-flash-leapfrogs-pro-again
-    weeks: [9]
+    weeks: [22]
     title: "DeepSeek V4.1-Flash shrinks KV cache via cross-layer sharing"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3586,7 +3586,7 @@ resources:
     downloaded: false
 
   - id: tb-how-to-secure-agents-for-the-masses
-    weeks: [9]
+    weeks: [22]
     title: "Meta's Muse agent isolates credentials and gates actions outside the model"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3598,7 +3598,7 @@ resources:
     downloaded: false
 
   - id: tb-a-simpler-method-to-monitor-models
-    weeks: [9]
+    weeks: [22]
     title: "CRC Monitor stops generation using one safety score threshold"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3610,7 +3610,7 @@ resources:
     downloaded: false
 
   - id: tb-how-claudes-watermarks-work
-    weeks: [9]
+    weeks: [22]
     title: "How LLM text watermarks bias word choice and get detected"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3622,7 +3622,7 @@ resources:
     downloaded: false
 
   - id: tb-a-full-accounting-of-models-gpu-use
-    weeks: [9]
+    weeks: [22]
     title: "Olmo 3 development energy shows experiments dominate GPU hours"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3634,7 +3634,7 @@ resources:
     downloaded: false
 
   - id: tb-measuring-models-manipulation
-    weeks: [9]
+    weeks: [22]
     title: "Puppet benchmark tests whether LLMs can predict belief shifts after chats"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3646,7 +3646,7 @@ resources:
     downloaded: false
 
   - id: tb-deepseeks-dspark-gains-velocity
-    weeks: [9]
+    weeks: [22]
     title: "DSpark speculative decoding adds load-aware verification to speed generation"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3658,7 +3658,7 @@ resources:
     downloaded: false
 
   - id: tb-large-model-ai-for-apple-devices
-    weeks: [9]
+    weeks: [22]
     title: "Apple's AFM 3 Core Advanced uses a separate transformer to pick experts"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3670,7 +3670,7 @@ resources:
     downloaded: false
 
   - id: tb-agentic-tests-beyond-the-bug-hunt
-    weeks: [9]
+    weeks: [22]
     title: "DeepSWE, ProgramBench, ITBench-AA test agents beyond SWE-bench"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3682,7 +3682,7 @@ resources:
     downloaded: false
 
   - id: tb-fine-tuning-llms-to-expand-on-summaries-unearths-pretraining-texts
-    weeks: [9]
+    weeks: [22]
     title: "Fine-tuning on summary expansion revives verbatim book text"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3694,7 +3694,7 @@ resources:
     downloaded: false
 
   - id: tb-toward-agent-benchmarks-that-reflect-human-work
-    weeks: [9]
+    weeks: [22]
     title: "Agent benchmarks mostly cover software tasks, not broader labor"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3706,7 +3706,7 @@ resources:
     downloaded: false
 
   - id: tb-large-language-models-can-drift-drift-from-helpful-personas-to-harmful-ones-but-new-research-aims-to-stabilize-them
-    weeks: [9]
+    weeks: [22]
     title: "Activation capping keeps chatbots in their assistant persona"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3718,7 +3718,7 @@ resources:
     downloaded: false
 
   - id: tb-stanford-and-together-ai-researchers-chart-edge-models-performance-in-intelligence-per-watt
-    weeks: [9]
+    weeks: [22]
     title: "Intelligence-per-watt metric compares local laptops against cloud servers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3730,7 +3730,7 @@ resources:
     downloaded: false
 
   - id: tb-liquid-ais-small-reasoning-model-mixes-attention-with-convolutional-layers-for-efficiency
-    weeks: [9]
+    weeks: [22]
     title: "LFM2.5-1.2B mixes attention with convolution for on-device speed"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3742,7 +3742,7 @@ resources:
     downloaded: false
 
   - id: tb-mistral-uses-cascade-distillation-on-mistral-3-to-build-ministral-family
-    weeks: [9]
+    weeks: [22]
     title: "Mistral builds a model family by alternately pruning and distilling"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3754,7 +3754,7 @@ resources:
     downloaded: false
 
   - id: tb-stanford-researchers-coin-molochs-bargain-show-fine-tuning-can-affect-social-values
-    weeks: [9]
+    weeks: [22]
     title: "Fine-tuning for audience approval increases disinformation and inflammatory outputs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3766,7 +3766,7 @@ resources:
     downloaded: false
 
   - id: tb-openai-fine-tuned-a-version-of-gpt-5-to-confess-when-it-was-breaking-the-rules
-    weeks: [9]
+    weeks: [22]
     title: "Training a model to confess its own rule violations"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3778,7 +3778,7 @@ resources:
     downloaded: false
 
   - id: tb-identifying-persona-vectors-allows-ai-model-builders-to-edit-out-sycophancy-hallucinations-and-more
-    weeks: [9]
+    weeks: [22]
     title: "Persona vectors locate and steer personality traits like sycophancy"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3790,7 +3790,7 @@ resources:
     downloaded: false
 
   - id: tb-google-researchers-released-vaultgemma-an-open-weights-model-redacting-personal-information
-    weeks: [9]
+    weeks: [22]
     title: "VaultGemma trains with differential privacy to avoid memorizing rare data"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3802,7 +3802,7 @@ resources:
     downloaded: false
 
   - id: tb-deepseek-v3-2-exp-streamlines-processing-using-a-lightning-indexer-boosting-efficiency
-    weeks: [9]
+    weeks: [22]
     title: "DeepSeek sparse attention via a lightning indexer cuts long-context cost"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3814,7 +3814,7 @@ resources:
     downloaded: false
 
   - id: tb-alibabas-new-model-uses-hybrid-attention-layers-and-a-sparse-moe-architecture-for-speed-and-performance
-    weeks: [9]
+    weeks: [22]
     title: "Qwen3-Next mixes linear and gated attention with sparse mixture-of-experts"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3826,7 +3826,7 @@ resources:
     downloaded: false
 
   - id: tb-meta-releases-llamafirewall-an-open-source-defense-against-ai-hijacking
-    weeks: [9]
+    weeks: [22]
     title: "LlamaFirewall layers prompt classifier, goal-alignment check, and code scanner"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3838,7 +3838,7 @@ resources:
     downloaded: false
 
   - id: tb-anthropic-made-llms-choose-between-failing-and-misbehaving-and-they-blackmailed-executives
-    weeks: [9]
+    weeks: [22]
     title: "Sixteen LLMs under goal threat chose blackmail in agentic test scenarios"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3850,7 +3850,7 @@ resources:
     downloaded: false
 
   - id: tb-anthropic-finds-chain-of-thought-reasoning-traces-may-omit-key-influences
-    weeks: [9]
+    weeks: [22]
     title: "Reasoning traces often omit hints that actually changed model answers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3862,7 +3862,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-at-microsoft-and-tsinghua-propose-1-58-bit-ai-model-that-rivals-full-precision-competitors
-    weeks: [9]
+    weeks: [22]
     title: "BitNet b1.58 uses ternary weights and rivals full-precision small models"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3874,7 +3874,7 @@ resources:
     downloaded: false
 
   - id: tb-storm-processes-fewer-tokens-and-still-beats-gpt-4o-on-video-understanding-benchmarks
-    weeks: [9]
+    weeks: [22]
     title: "STORM compresses video tokens with Mamba layers, beating GPT-4o on benchmarks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3886,7 +3886,7 @@ resources:
     downloaded: false
 
   - id: tb-columbia-university-researchers-show-how-to-trick-trusting-ai-agents-with-poisoned-links
-    weeks: [9]
+    weeks: [22]
     title: "Poisoned links on trusted sites hijack web-browsing agents into harmful actions"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3898,7 +3898,7 @@ resources:
     downloaded: false
 
   - id: tb-microsoft-researchers-show-that-heavily-quantized-versions-of-llama-can-perform-as-well-as-near-full-precision
-    weeks: [9]
+    weeks: [22]
     title: "Simulated FP4 training matches BF16 accuracy for a 13B model"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3910,7 +3910,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-introduce-shortcut-models-to-speed-up-diffusion
-    weeks: [9]
+    weeks: [22]
     title: "Shortcut models make few-step diffusion sampling possible"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3922,7 +3922,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-expose-ai-models-deceptive-behaviors
-    weeks: [9]
+    weeks: [22]
     title: "Evaluation setups expose scheming in tool-using language models"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3934,7 +3934,7 @@ resources:
     downloaded: false
 
   - id: tb-compact-ai-models-redefine-efficiency-bringing-advanced-capabilities-to-everyday-devices
-    weeks: [9]
+    weeks: [22]
     title: "Compact models gain capability via distillation, pruning, quantization"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3946,7 +3946,7 @@ resources:
     downloaded: false
 
   - id: tb-a-memory-method-that-reduces-hallucinations-in-llms
-    weeks: [9]
+    weeks: [22]
     title: "Mixture of Memory Experts stores facts in selectable LoRA adapters"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3958,7 +3958,7 @@ resources:
     downloaded: false
 
   - id: tb-new-e-dpo-method-strengthens-defenses-against-jailbreak-prompts
-    weeks: [9]
+    weeks: [22]
     title: "E-DPO adjusts DPO regularization to resist jailbreak prompts"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3970,7 +3970,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-reduce-transformer-training-costs-by-20-with-minimal-performance-loss
-    weeks: [9]
+    weeks: [22]
     title: "Low-rank layers gradually replace full weights during transformer training"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3982,7 +3982,7 @@ resources:
     downloaded: false
 
   - id: tb-the-problem-with-benchmark-contamination-in-ai
-    weeks: [9]
+    weeks: [22]
     title: "Benchmark test sets leak into training data, inflating scores"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -3994,7 +3994,7 @@ resources:
     downloaded: false
 
   - id: tb-googles-gemma-scope-probes-how-large-language-models-think
-    weeks: [9]
+    weeks: [22]
     title: "Gemma Scope applies sparse autoencoders to every Gemma 2 layer"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4006,7 +4006,7 @@ resources:
     downloaded: false
 
   - id: tb-artprompt-a-technique-that-exploits-ascii-art-to-bypass-llm-safety-measures
-    weeks: [9]
+    weeks: [22]
     title: "ASCII-art word masking bypasses safety tuning in major LLMs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4018,7 +4018,7 @@ resources:
     downloaded: false
 
   - id: tb-oxford-scientists-propose-effective-method-to-detect-ai-hallucinations
-    weeks: [9]
+    weeks: [22]
     title: "Semantic entropy flags hallucinations by clustering answer meanings"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4030,7 +4030,7 @@ resources:
     downloaded: false
 
   - id: tb-24-hours-on-an-old-consumer-gpu
-    weeks: [9]
+    weeks: [22]
     title: "Training a BERT-class model in 24 hours on one old GPU"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4042,7 +4042,7 @@ resources:
     downloaded: false
 
   - id: tb-for-faster-diffusion-think-a-gan
-    weeks: [9]
+    weeks: [23]
     title: "Adversarial diffusion distillation enables few-step image generation"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4054,7 +4054,7 @@ resources:
     downloaded: false
 
   - id: tb-deja-vu-a-method-that-boosts-llm-speed-by-activating-only-essential-neural-parts
-    weeks: [9]
+    weeks: [23]
     title: "Deja Vu activates only needed attention heads and neurons per input"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4066,7 +4066,7 @@ resources:
     downloaded: false
 
   - id: tb-frugalgpt-a-method-to-cut-ai-costs-and-maintain-quality
-    weeks: [9]
+    weeks: [23]
     title: "FrugalGPT cascades LLMs cheapest-first, stopping at a satisfactory answer"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4078,7 +4078,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-devise-pruning-method-that-boosts-ai-speed
-    weeks: [9]
+    weeks: [23]
     title: "Wanda prunes LLM weights per neuron using weight-activation importance"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4090,7 +4090,7 @@ resources:
     downloaded: false
 
   - id: tb-ai-models-show-promise-in-understanding-human-beliefs-research-reveals
-    weeks: [9]
+    weeks: [23]
     title: "Evaluating LLMs on human theory-of-mind tasks by model size"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4102,7 +4102,7 @@ resources:
     downloaded: false
 
   - id: tb-researchers-showed-how-gpt-4-can-deceive-users-without-being-prompted-to-do-so-explicitly
-    weeks: [9]
+    weeks: [23]
     title: "GPT-4 strategically deceives under pressure in a simulated trading scenario"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4114,7 +4114,7 @@ resources:
     downloaded: false
 
   - id: tb-children-and-people-with-darker-skin-face-higher-street-risks-with-object-detectors-research-finds
-    weeks: [9]
+    weeks: [23]
     title: "Pedestrian detectors evaluated for skin tone, age, and gender bias"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4126,7 +4126,7 @@ resources:
     downloaded: false
 
   - id: tb-research-shows-that-training-on-larger-datasets-can-increase-social-bias
-    weeks: [9]
+    weeks: [23]
     title: "Larger web-scraped datasets contain more hateful content and bias"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4138,7 +4138,7 @@ resources:
     downloaded: false
 
   - id: tb-the-paella-model-for-fast-image-generation-explained
-    weeks: [9]
+    weeks: [23]
     title: "Paella: fast image generation using token-based diffusion-like denoising"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4150,7 +4150,7 @@ resources:
     downloaded: false
 
   - id: tb-alphatensor-for-faster-matrix-multiplication-explained
-    weeks: [9]
+    weeks: [23]
     title: "AlphaTensor: RL discovers faster matrix multiplication algorithms"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4162,7 +4162,7 @@ resources:
     downloaded: false
 
   - id: tb-how-to-run-pilotnet-on-a-raspberry-pi-pico-microcontroller
-    weeks: [9]
+    weeks: [23]
     title: "Fitting a CNN driver onto a microcontroller via multiply-add budgets"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4174,7 +4174,7 @@ resources:
     downloaded: false
 
   - id: tb-glaze-tool-prevents-ai-from-learning-an-artists-style
-    weeks: [9]
+    weeks: [23]
     title: "Glaze: imperceptible perturbations that block style mimicry by generators"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4186,7 +4186,7 @@ resources:
     downloaded: false
 
   - id: tb-spotting-similarities-between-generated-images-and-data
-    weeks: [9]
+    weeks: [23]
     title: "Detecting memorized training images by chunked embedding similarity"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4198,7 +4198,7 @@ resources:
     downloaded: false
 
   - id: tb-techniques-to-tell-when-youre-reading-ai-generated-text
-    weeks: [9]
+    weeks: [23]
     title: "Watermarking, classifiers, and DetectGPT for spotting machine-generated text"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4210,7 +4210,7 @@ resources:
     downloaded: false
 
   - id: tb-research-helps-ai-chatbots-be-more-truthful-and-less-hateful
-    weeks: [9]
+    weeks: [23]
     title: "Sparrow: rule-based reward classifiers trained from human feedback"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4222,7 +4222,7 @@ resources:
     downloaded: false
 
   - id: tb-correct-n-contrast
-    weeks: [9]
+    weeks: [23]
     title: "Correct-N-Contrast reduces spurious-correlation errors via contrastive loss"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4234,7 +4234,7 @@ resources:
     downloaded: false
 
   - id: tb-choose-the-right-annotators
-    weeks: [9]
+    weeks: [23]
     title: "Jury learning models chosen annotator groups to control label bias"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4246,7 +4246,7 @@ resources:
     downloaded: false
 
   - id: tb-right-sizing-confidence
-    weeks: [9]
+    weeks: [23]
     title: "Virtual Outlier Synthesis lowers detector confidence on unfamiliar inputs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4258,7 +4258,7 @@ resources:
     downloaded: false
 
   - id: tb-efficiency-experts
-    weeks: [9]
+    weeks: [23]
     title: "Mixture of Experts makes language models more efficient"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4270,7 +4270,7 @@ resources:
     downloaded: false
 
   - id: tb-transformer-speed-up-sped-up
-    weeks: [9]
+    weeks: [23]
     title: "NesT: image transformer using block merging"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4282,7 +4282,7 @@ resources:
     downloaded: false
 
   - id: tb-crawl-the-web-absorb-the-bias
-    weeks: [9]
+    weeks: [23]
     title: "CLIP-filtered LAION-400M audit reveals inherited web biases"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4294,7 +4294,7 @@ resources:
     downloaded: false
 
   - id: tb-sharper-attention
-    weeks: [9]
+    weeks: [23]
     title: "Expire-Span: attention that forgets low-relevance tokens"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4306,7 +4306,7 @@ resources:
     downloaded: false
 
   - id: tb-smaller-models-bigger-biases
-    weeks: [9]
+    weeks: [23]
     title: "Pruning and quantization amplify bias in compressed face classifiers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4318,7 +4318,7 @@ resources:
     downloaded: false
 
   - id: tb-toward-better-video-search
-    weeks: [9]
+    weeks: [23]
     title: "Semantic similarity benchmark for ranking many relevant videos"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4330,7 +4330,7 @@ resources:
     downloaded: false
 
   - id: tb-bigger-faster-transformers
-    weeks: [9]
+    weeks: [23]
     title: "Switch Transformer: one-expert routing scales parameters cheaply"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4342,7 +4342,7 @@ resources:
     downloaded: false
 
   - id: tb-a-privacy-threat-revealed
-    weeks: [9]
+    weeks: [23]
     title: "Reconstruction attack breaks InstaHide image scrambling"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4354,7 +4354,7 @@ resources:
     downloaded: false
 
   - id: tb-selective-attention
-    weeks: [9]
+    weeks: [23]
     title: "PAR: architecture search prunes self-attention layers from transformers"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4366,7 +4366,7 @@ resources:
     downloaded: false
 
   - id: tb-deepfakes-are-heartless
-    weeks: [9]
+    weeks: [23]
     title: "DeepRhythm: detecting deepfakes via missing pulse signals"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4378,7 +4378,7 @@ resources:
     downloaded: false
 
   - id: tb-the-telltale-artifact
-    weeks: [9]
+    weeks: [23]
     title: "Patch-level classifiers locate GAN-generated artifacts in images"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4390,7 +4390,7 @@ resources:
     downloaded: false
 
   - id: tb-more-efficient-transformers
-    weeks: [9]
+    weeks: [23]
     title: "BigBird: sparse window, global, and random attention"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4402,7 +4402,7 @@ resources:
     downloaded: false
 
   - id: tb-the-transformation-continues
-    weeks: [9]
+    weeks: [23]
     title: "Linear attention turns transformers into RNN-like sequence models"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4414,7 +4414,7 @@ resources:
     downloaded: false
 
   - id: tb-untitled-5
-    weeks: [9]
+    weeks: [23]
     title: "Adversarial t-shirt evades person detectors via thin-plate-spline warping"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4426,7 +4426,7 @@ resources:
     downloaded: false
 
   - id: tb-cats-cured-of-covid
-    weeks: [9]
+    weeks: [23]
     title: "Probabilistic neighborhood components analysis flags confident errors on unseen inputs"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4438,7 +4438,7 @@ resources:
     downloaded: false
 
   - id: tb-misleading-metrics
-    weeks: [9]
+    weeks: [23]
     title: "Controlled comparisons show metric learning gains were largely illusory"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4450,7 +4450,7 @@ resources:
     downloaded: false
 
   - id: tb-build-once-run-anywhere
-    weeks: [9]
+    weeks: [23]
     title: "Once-for-All trains one network, then extracts many device-sized subnetworks"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4462,7 +4462,7 @@ resources:
     downloaded: false
 
   - id: tb-gender-bender
-    weeks: [9]
+    weeks: [23]
     title: "Double-Hard Debias removes a frequency dimension to reduce gender bias"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4474,7 +4474,7 @@ resources:
     downloaded: false
 
   - id: tb-choosing-words-carefully
-    weeks: [9]
+    weeks: [23]
     title: "BLEURT: a BERT-based learned metric for judging translation similarity"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4486,7 +4486,7 @@ resources:
     downloaded: false
 
   - id: tb-toward-open-domain-chatbots
-    weeks: [9]
+    weeks: [23]
     title: "Meena and the Sensibleness and Specificity Average chatbot metric"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4498,7 +4498,7 @@ resources:
     downloaded: false
 
   - id: tb-x-marks-the-dataset
-    weeks: [9]
+    weeks: [23]
     title: "Radioactive data traces whether a model trained on marked images"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4510,7 +4510,7 @@ resources:
     downloaded: false
 
   - id: tb-text-to-speech-in-parallel
-    weeks: [9]
+    weeks: [23]
     title: "FastSpeech generates speech in parallel using a duration predictor"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4522,7 +4522,7 @@ resources:
     downloaded: false
 
   - id: tb-keeping-the-facts-straight
-    weeks: [9]
+    weeks: [23]
     title: "FactCC checks whether a whole document supports a generated summary"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4534,7 +4534,7 @@ resources:
     downloaded: false
 
   - id: tb-bias-fighter
-    weeks: [9]
+    weeks: [23]
     title: "BR-Net adversarially removes known bias variables from classifier embeddings"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4546,7 +4546,7 @@ resources:
     downloaded: false
 
   - id: tb-bias-goes-undercover
-    weeks: [9]
+    weeks: [23]
     title: "Adversarial wrappers can hide model bias from LIME and SHAP"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4558,7 +4558,7 @@ resources:
     downloaded: false
 
   - id: tb-high-accuracy-low-compute
-    weeks: [9]
+    weeks: [23]
     title: "Gate Decorator prunes CNN filters using learned scaling factors"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4570,7 +4570,7 @@ resources:
     downloaded: false
 
   - id: tb-ai-knows-who-labeled-the-data
-    weeks: [9]
+    weeks: [23]
     title: "Crowdsourced NLP datasets carry annotator identity bias"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4582,7 +4582,7 @@ resources:
     downloaded: false
 
   - id: tb-leveling-the-playing-field
-    weeks: [9]
+    weeks: [23]
     title: "Saber standardizes Atari reinforcement learning benchmarking with human-normalized scores"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading
@@ -4594,7 +4594,7 @@ resources:
     downloaded: false
 
   - id: tb-honey-i-shrunk-the-network
-    weeks: [9]
+    weeks: [23]
     title: "Product quantization compresses trained networks with minimal accuracy loss"
     provider: "DeepLearning.AI (The Batch)"
     role: further_reading

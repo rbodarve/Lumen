@@ -9,30 +9,41 @@ principles:
 - Stream videos on deeplearning.ai; never scrape or fetch their transcripts (site terms).
 weeks:
 - week: 1
-  title: Python for AI
+  title: "Python for AI (1/2)"
   topics:
-  - Python basics for AI work
-  core_hours_est: 11.5
+  - "Python basics for AI work"
+  core_hours_est: 5.8
   core:
   - id: dlai-ai-python-beginners
-    scope: Whole course (online)
-    est_hours: 11.5
+    scope: "Part 1 of 2, in course order: Whole course (online)"
+    est_hours: 5.75
     online_or_pending: true
   optional: []
 - week: 2
-  title: Mathematics for ML
+  title: "Python for AI (2/2)"
   topics:
-  - linear algebra
-  - calculus
-  - probability and statistics
+  - "Python basics for AI work"
+  core_hours_est: 5.8
+  core:
+  - id: dlai-ai-python-beginners
+    scope: "Part 2 of 2, in course order: Whole course (online)"
+    est_hours: 5.75
+    online_or_pending: true
+  optional: []
+- week: 3
+  title: "Mathematics for ML"
+  topics:
+  - "linear algebra"
+  - "calculus"
+  - "probability and statistics"
   core_hours_est: 0.1
   core:
   - id: dlai-slides-math
-    scope: Course slides (after you download the PDF)
+    scope: "Course slides (after you download the PDF)"
     est_hours: 0
     online_or_pending: true
   - id: dlai-math-for-ml
-    scope: Modules you choose (online; hours not estimated yet)
+    scope: "Modules you choose (online; hours not estimated yet)"
     est_hours: 0
     online_or_pending: true
   - id: tb-principal-component-analysis-can-negatively-impact-science
@@ -46,24 +57,24 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 3
-  title: Machine learning
+- week: 4
+  title: "Machine learning"
   topics:
-  - supervised learning
-  - dev/test sets
-  - error analysis
+  - "supervised learning"
+  - "dev/test sets"
+  - "error analysis"
   core_hours_est: 3.0
   core:
   - id: dlai-slides-mls
-    scope: Course slides (after you download the PDF)
+    scope: "Course slides (after you download the PDF)"
     est_hours: 0
     online_or_pending: true
   - id: dlai-mly
-    scope: Chapters on dev/test sets and error analysis (after you download the PDF)
+    scope: "Chapters on dev/test sets and error analysis (after you download the PDF)"
     est_hours: 1.0
     online_or_pending: true
   - id: dlai-ml-specialization
-    scope: Modules you choose (online; hours not estimated yet)
+    scope: "Modules you choose (online; hours not estimated yet)"
     est_hours: 0
     online_or_pending: true
   - id: tb-transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells
@@ -240,28 +251,28 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 4
-  title: Deep learning
+- week: 5
+  title: "Deep learning (1/2)"
   topics:
-  - neural networks
-  - forward and backward propagation
-  core_hours_est: 8.6
+  - "neural networks"
+  - "forward and backward propagation"
+  core_hours_est: 6.0
   core:
   - id: dlai-slides-dls
-    scope: Course 1 slides (after you download the PDF)
+    scope: "Course 1 slides (after you download the PDF)"
     est_hours: 1.5
     online_or_pending: true
   - id: dlai-dl-specialization
-    scope: Mainly Course 1 (online; hours not estimated yet)
+    scope: "Mainly Course 1 (online; hours not estimated yet)"
     est_hours: 0
     online_or_pending: true
   - id: dlai-ai-notes-initialization
-    scope: Whole note (try the widgets online when you can)
+    scope: "Whole note (try the widgets online when you can)"
     est_hours: 0.4
     dated: true
     online_or_pending: true
   - id: dlai-ai-notes-optimization
-    scope: Whole note (try the widgets online when you can)
+    scope: "Whole note (try the widgets online when you can)"
     est_hours: 0.5
     dated: true
     online_or_pending: true
@@ -522,6 +533,14 @@ weeks:
     est_hours: 0.07
     dated: true
     online_or_pending: true
+  optional: []
+- week: 6
+  title: "Deep learning (2/2)"
+  topics:
+  - "neural networks"
+  - "forward and backward propagation"
+  core_hours_est: 2.6
+  core:
   - id: tb-graph-neural-networks
     scope: "Deep message-passing GNNs improve with depth until a saturation point"
     est_hours: 0.05
@@ -798,25 +817,25 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 5
-  title: NLP and transformers
+- week: 7
+  title: "NLP and transformers"
   topics:
-  - text processing
-  - attention
-  - the transformer
+  - "text processing"
+  - "attention"
+  - "the transformer"
   core_hours_est: 3.6
   core:
   - id: dlai-slides-nlp
-    scope: Course slides (after you download the PDF)
+    scope: "Course slides (after you download the PDF)"
     est_hours: 0
     online_or_pending: true
   - id: dlai-nlp-guide
-    scope: Whole guide (save with Print to PDF)
+    scope: "Whole guide (save with Print to PDF)"
     est_hours: 0.5
     dated: true
     online_or_pending: true
   - id: dlai-attention-transformers
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.3
     online_or_pending: true
   - id: tb-agents-come-to-speech-recognition
@@ -968,20 +987,46 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 6
-  title: Large language models
+- week: 8
+  title: "Large language models (1/4)"
   topics:
-  - pretraining
-  - fine-tuning
-  - post-training
-  core_hours_est: 17.5
+  - "pretraining"
+  - "fine-tuning"
+  - "post-training"
+  core_hours_est: 4.4
   core:
   - id: dlai-genai-with-llms
-    scope: Whole course (online)
-    est_hours: 13.3
+    scope: "Part 1 of 3, in course order: Whole course (online)"
+    est_hours: 4.43
+    online_or_pending: true
+  optional: []
+- week: 9
+  title: "Large language models (2/4)"
+  topics:
+  - "pretraining"
+  - "fine-tuning"
+  - "post-training"
+  core_hours_est: 4.4
+  core:
+  - id: dlai-genai-with-llms
+    scope: "Part 2 of 3, in course order: Whole course (online)"
+    est_hours: 4.43
+    online_or_pending: true
+  optional: []
+- week: 10
+  title: "Large language models (3/4)"
+  topics:
+  - "pretraining"
+  - "fine-tuning"
+  - "post-training"
+  core_hours_est: 5.9
+  core:
+  - id: dlai-genai-with-llms
+    scope: "Part 3 of 3, in course order: Whole course (online)"
+    est_hours: 4.43
     online_or_pending: true
   - id: dlai-post-training
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.4
     online_or_pending: true
   - id: tb-llms-can-fine-tune-neural-networks
@@ -992,6 +1037,15 @@ weeks:
     scope: "Estimate mixture's marginal gain by removing quality effects, then choose the best mixtures."
     est_hours: 0.07
     online_or_pending: true
+  optional: []
+- week: 11
+  title: "Large language models (4/4)"
+  topics:
+  - "pretraining"
+  - "fine-tuning"
+  - "post-training"
+  core_hours_est: 2.7
+  core:
   - id: tb-better-reward-models-for-robots
     scope: "Synthesizing negative robot examples by relabeling and trimming trains better progress-score reward models."
     est_hours: 0.07
@@ -1170,23 +1224,87 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 7
-  title: Building with LLMs
+- week: 12
+  title: "Building with LLMs (1/7)"
   topics:
-  - structured outputs
-  - retrieval-augmented generation
-  core_hours_est: 30.3
+  - "structured outputs"
+  - "retrieval-augmented generation"
+  core_hours_est: 1.8
   core:
   - id: dlai-pydantic-llm
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.8
     online_or_pending: true
+  optional: []
+- week: 13
+  title: "Building with LLMs (2/7)"
+  topics:
+  - "structured outputs"
+  - "retrieval-augmented generation"
+  core_hours_est: 5.2
+  core:
   - id: dlai-rag
-    scope: Whole course (online)
-    est_hours: 26.1
+    scope: "Part 1 of 5, in course order: Whole course (online)"
+    est_hours: 5.22
     online_or_pending: true
+  optional: []
+- week: 14
+  title: "Building with LLMs (3/7)"
+  topics:
+  - "structured outputs"
+  - "retrieval-augmented generation"
+  core_hours_est: 5.2
+  core:
+  - id: dlai-rag
+    scope: "Part 2 of 5, in course order: Whole course (online)"
+    est_hours: 5.22
+    online_or_pending: true
+  optional: []
+- week: 15
+  title: "Building with LLMs (4/7)"
+  topics:
+  - "structured outputs"
+  - "retrieval-augmented generation"
+  core_hours_est: 5.2
+  core:
+  - id: dlai-rag
+    scope: "Part 3 of 5, in course order: Whole course (online)"
+    est_hours: 5.22
+    online_or_pending: true
+  optional: []
+- week: 16
+  title: "Building with LLMs (5/7)"
+  topics:
+  - "structured outputs"
+  - "retrieval-augmented generation"
+  core_hours_est: 5.2
+  core:
+  - id: dlai-rag
+    scope: "Part 4 of 5, in course order: Whole course (online)"
+    est_hours: 5.22
+    online_or_pending: true
+  optional: []
+- week: 17
+  title: "Building with LLMs (6/7)"
+  topics:
+  - "structured outputs"
+  - "retrieval-augmented generation"
+  core_hours_est: 5.2
+  core:
+  - id: dlai-rag
+    scope: "Part 5 of 5, in course order: Whole course (online)"
+    est_hours: 5.22
+    online_or_pending: true
+  optional: []
+- week: 18
+  title: "Building with LLMs (7/7)"
+  topics:
+  - "structured outputs"
+  - "retrieval-augmented generation"
+  core_hours_est: 2.4
+  core:
   - id: dlai-advanced-retrieval-chroma
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.0
     online_or_pending: true
   - id: dlai-ai-engineering-skills
@@ -1292,24 +1410,46 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 8
-  title: Agents, MCP, and memory
+- week: 19
+  title: "Agents, MCP, and memory (1/3)"
   topics:
-  - agent loops and tools
-  - MCP
-  - agent memory
-  core_hours_est: 15.0
+  - "agent loops and tools"
+  - "MCP"
+  - "agent memory"
+  core_hours_est: 5.0
   core:
   - id: dlai-agentic-ai
-    scope: Whole course (online)
-    est_hours: 9.9
+    scope: "Part 1 of 2, in course order: Whole course (online)"
+    est_hours: 4.95
     online_or_pending: true
+  optional: []
+- week: 20
+  title: "Agents, MCP, and memory (2/3)"
+  topics:
+  - "agent loops and tools"
+  - "MCP"
+  - "agent memory"
+  core_hours_est: 5.0
+  core:
+  - id: dlai-agentic-ai
+    scope: "Part 2 of 2, in course order: Whole course (online)"
+    est_hours: 4.95
+    online_or_pending: true
+  optional: []
+- week: 21
+  title: "Agents, MCP, and memory (3/3)"
+  topics:
+  - "agent loops and tools"
+  - "MCP"
+  - "agent memory"
+  core_hours_est: 5.1
+  core:
   - id: dlai-mcp-anthropic
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 2.0
     online_or_pending: true
   - id: dlai-agentic-memory-langgraph
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.4
     online_or_pending: true
   - id: tb-communicating-agents-thoughts
@@ -1407,24 +1547,24 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 9
-  title: Reliability and production
+- week: 22
+  title: "Reliability and production (1/2)"
   topics:
-  - guardrails
-  - MLOps
-  - LLM serving
-  core_hours_est: 8.4
+  - "guardrails"
+  - "MLOps"
+  - "LLM serving"
+  core_hours_est: 6.0
   core:
   - id: dlai-guardrails
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.7
     online_or_pending: true
   - id: dlai-mlops
-    scope: Whole book (after you download the PDF)
+    scope: "Whole book (after you download the PDF)"
     est_hours: 0
     online_or_pending: true
   - id: dlai-vllm
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.6
     online_or_pending: true
   - id: dlai-ai-engineering-skills
@@ -1591,6 +1731,15 @@ weeks:
     scope: "Architecture, data filtering, and hyperparameters drive gains under tight compute budgets"
     est_hours: 0.05
     online_or_pending: true
+  optional: []
+- week: 23
+  title: "Reliability and production (2/2)"
+  topics:
+  - "guardrails"
+  - "MLOps"
+  - "LLM serving"
+  core_hours_est: 2.4
+  core:
   - id: tb-for-faster-diffusion-think-a-gan
     scope: "Distill a diffusion teacher into a student trained with a discriminator loss"
     est_hours: 0.05
@@ -1821,19 +1970,19 @@ weeks:
     dated: true
     online_or_pending: true
   optional: []
-- week: 10
-  title: Coding with agents
+- week: 24
+  title: "Coding with agents"
   topics:
-  - agentic coding assistants
-  - spec-driven development
+  - "agentic coding assistants"
+  - "spec-driven development"
   core_hours_est: 3.6
   core:
   - id: dlai-claude-code
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 2.0
     online_or_pending: true
   - id: dlai-spec-driven
-    scope: Whole short course (online)
+    scope: "Whole short course (online)"
     est_hours: 1.3
     online_or_pending: true
   - id: dlai-ai-engineering-skills
