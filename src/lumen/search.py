@@ -84,9 +84,9 @@ class SearchIndex:
             self.conn.execute("DELETE FROM docs WHERE kind='source'")
             for rid, info in index.items():
                 f = paths.ROOT / info["text"]
-                if not f.exists():
+                if not f.exists() or rid not in course.resources:  # sources of other curricula stay out
                     continue
-                title = course.resources.get(rid, {}).get("title", rid)
+                title = course.resources[rid].get("title", rid)
                 loc, buf, words = "", [], 0
                 for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
                     m = re.match(r"^=== (PAGE \d+|FILE .+) ===$", line)

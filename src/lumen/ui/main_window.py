@@ -514,11 +514,14 @@ class MainWindow(QMainWindow):
     def _backup(self) -> None:
         """A personal copy on this disk (never uploaded): progress database, notes, problem reports, course content."""
         self._save_note()
-        files = backup.make_backup(self.db, self.course, self.course.content_dir, paths.ROOT / "backups")
-        QMessageBox.information(self, "Backed up", "Saved to " + str(paths.ROOT / "backups") + ":\n" +
+        dest = paths.ROOT / "backups" / self.course.content_dir.name  # one folder per curriculum
+        files = backup.make_backup(self.db, self.course, self.course.content_dir, dest)
+        QMessageBox.information(self, "Backed up", "Saved to " + str(dest) + ":\n" +
                                 "\n".join(f"  {k}: {p.name}" for k, p in files.items()))
 
     def closeEvent(self, event) -> None:  # noqa: N802
+        self._note_timer.stop()  # no timer may write after a curriculum switch closes the databases
+        self.timer.stop()
         self._save_note()
         super().closeEvent(event)
 
@@ -551,6 +554,7 @@ def run(argv: list[str] | None = None) -> int:
         search = SearchIndex(paths.data_dir(cid) / "search.db")  # creates data/<cid>/ on first use
         search.index_course(course)
         win = MainWindow(course, Database(args.db or paths.db_path(cid)), search, on_switch=lambda: show_picker(win))
+        win.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)  # a switch frees the old window and its web view
         win.show()
         if pickers:
             pickers.pop().close()

@@ -48,3 +48,10 @@ def test_progress_line():
     assert progress_line(0, 0, None, None) == "0% finished · not started"
     assert progress_line(73, 0, None, "2026-12-01") == "0% finished · last studied 2026-12-01"
     assert progress_line(4, 1, "Backpropagation", "2026-12-02") == "25% finished · last done: Backpropagation (2026-12-02)"
+    assert progress_line(200, 199, None, None).startswith("99%")
+
+
+def test_closing_a_window_stops_its_timers(win):
+    win._note_timer.start()
+    win.close()
+    assert not win._note_timer.isActive() and not win.timer.isActive()
