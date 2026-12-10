@@ -19,7 +19,7 @@ def test_open_kind_and_root_guard(tmp_path: Path):
     assert library.open_kind(tmp_path / "c.ipynb") == "notebook"
     assert library.open_kind(tmp_path) == "folder"
     assert not library.inside_root(Path("/etc/passwd"))
-    assert library.inside_root(paths.ROOT / "content" / "resources.yaml")
+    assert library.inside_root(paths.CONTENT / "resources.yaml")
 
 
 def test_notebook_and_mdx_conversion(tmp_path: Path):

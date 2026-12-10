@@ -1,6 +1,6 @@
 """Convert and map every downloaded resource (no AI, free). Replaces convert_pdfs.sh + build_maps.py.
 
-For each resource in content/resources.yaml with downloaded: true and a local_file:
+For each resource in content/*/resources.yaml (every curriculum) with downloaded: true and a local_file:
   sources/text/<id>.txt      plain text with location markers (=== PAGE n === or === FILE path ===)
   sources/maps/<id>.map.txt  headings with their page or file, for picking just the parts a lesson needs
   sources/index.yaml         id -> text, map, size, method
@@ -149,7 +149,7 @@ def convert(r):
 
 def main():
     TEXT.mkdir(parents=True, exist_ok=True); MAPS.mkdir(parents=True, exist_ok=True)
-    res = yaml.safe_load((ROOT / "content/resources.yaml").open())["resources"]
+    res = [r for f in sorted(ROOT.glob("content/*/resources.yaml")) for r in yaml.safe_load(f.open())["resources"]]
     index, fails, skipped = {}, [], 0
     for r in res:
         if not (r.get("downloaded") and r.get("local_file")):
