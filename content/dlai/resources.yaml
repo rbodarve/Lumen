@@ -90,6 +90,49 @@ resources:
     format: web article
     url: https://www.deeplearning.ai/resources/natural-language-processing
     local_file: library/deeplearning-ai/nlp-guide.pdf   # save with your browser's "Print to PDF"
+    notes: "About 5,500 words, last updated 2023-01-11 (dated: classic NLP before LLMs). Static page, prints fully."
+    cost: free
+    downloaded: false
+
+  - id: dlai-ai-engineering-skills
+    weeks: [7, 9, 10]
+    title: "AI Engineering Skills Map"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: web article
+    url: https://www.deeplearning.ai/resources/ai-engineering-skills
+    local_file: library/deeplearning-ai/ai-engineering-skills.pdf   # save with your browser's "Print to PDF"
+    notes: "About 4,000 words, updated 2026-09-17. Four pillars: 01 building and deploying AI applications,
+      02 software engineering fundamentals, 03 using coding agents, 04 shaping the build. The clickable
+      skills map does not survive printing; the text does."
+    cost: free
+    downloaded: false
+
+  - id: dlai-ai-notes-initialization
+    weeks: [4]
+    title: "AI Notes: Initializing neural networks"
+    author: "Kian Katanforoosh, Daniel Kunin"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: web article
+    url: https://www.deeplearning.ai/ai-notes/initialization/index.html
+    local_file: library/deeplearning-ai/ai-notes-initialization.pdf   # save with your browser's "Print to PDF"
+    notes: "About 2,500 words (2019). Why initialization matters, vanishing/exploding gradients, Xavier/He.
+      The interactive training widgets need the online page; the printed text and math stay."
+    cost: free
+    downloaded: false
+
+  - id: dlai-ai-notes-optimization
+    weeks: [4]
+    title: "AI Notes: Parameter optimization in neural networks"
+    author: "Kian Katanforoosh, Daniel Kunin, Jiaju Ma"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: web article
+    url: https://www.deeplearning.ai/ai-notes/optimization/index.html
+    local_file: library/deeplearning-ai/ai-notes-optimization.pdf   # save with your browser's "Print to PDF"
+    notes: "About 3,000 words (2019). Loss and cost, gradient descent, learning rate, batch size, momentum,
+      RMSprop, Adam. The interactive optimizer comparisons need the online page."
     cost: free
     downloaded: false
 

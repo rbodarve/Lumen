@@ -25,7 +25,7 @@ weeks:
   - linear algebra
   - calculus
   - probability and statistics
-  core_hours_est: 0
+  core_hours_est: 0.0
   core:
   - id: dlai-slides-math
     scope: Course slides (after you download the PDF)
@@ -62,7 +62,7 @@ weeks:
   topics:
   - neural networks
   - forward and backward propagation
-  core_hours_est: 1.5
+  core_hours_est: 2.4
   core:
   - id: dlai-slides-dls
     scope: Course 1 slides (after you download the PDF)
@@ -72,6 +72,16 @@ weeks:
     scope: Mainly Course 1 (online; hours not estimated yet)
     est_hours: 0
     online_or_pending: true
+  - id: dlai-ai-notes-initialization
+    scope: Whole note (try the widgets online when you can)
+    est_hours: 0.4
+    dated: true
+    online_or_pending: true
+  - id: dlai-ai-notes-optimization
+    scope: Whole note (try the widgets online when you can)
+    est_hours: 0.5
+    dated: true
+    online_or_pending: true
   optional: []
 - week: 5
   title: NLP and transformers
@@ -79,7 +89,7 @@ weeks:
   - text processing
   - attention
   - the transformer
-  core_hours_est: 1.3
+  core_hours_est: 1.8
   core:
   - id: dlai-slides-nlp
     scope: Course slides (after you download the PDF)
@@ -87,7 +97,8 @@ weeks:
     online_or_pending: true
   - id: dlai-nlp-guide
     scope: Whole guide (save with Print to PDF)
-    est_hours: 0
+    est_hours: 0.5
+    dated: true
     online_or_pending: true
   - id: dlai-attention-transformers
     scope: Whole short course (online)
@@ -116,7 +127,7 @@ weeks:
   topics:
   - structured outputs
   - retrieval-augmented generation
-  core_hours_est: 28.9
+  core_hours_est: 29.0
   core:
   - id: dlai-pydantic-llm
     scope: Whole short course (online)
@@ -129,6 +140,10 @@ weeks:
   - id: dlai-advanced-retrieval-chroma
     scope: Whole short course (online)
     est_hours: 1.0
+    online_or_pending: true
+  - id: dlai-ai-engineering-skills
+    scope: "Pillar 01: building and deploying AI applications"
+    est_hours: 0.1
     online_or_pending: true
   optional: []
 - week: 8
@@ -158,7 +173,7 @@ weeks:
   - guardrails
   - MLOps
   - LLM serving
-  core_hours_est: 3.3
+  core_hours_est: 3.4
   core:
   - id: dlai-guardrails
     scope: Whole short course (online)
@@ -172,13 +187,17 @@ weeks:
     scope: Whole short course (online)
     est_hours: 1.6
     online_or_pending: true
+  - id: dlai-ai-engineering-skills
+    scope: "Pillar 02: software engineering fundamentals"
+    est_hours: 0.1
+    online_or_pending: true
   optional: []
 - week: 10
   title: Coding with agents
   topics:
   - agentic coding assistants
   - spec-driven development
-  core_hours_est: 3.3
+  core_hours_est: 3.5
   core:
   - id: dlai-claude-code
     scope: Whole short course (online)
@@ -187,5 +206,9 @@ weeks:
   - id: dlai-spec-driven
     scope: Whole short course (online)
     est_hours: 1.3
+    online_or_pending: true
+  - id: dlai-ai-engineering-skills
+    scope: "Pillars 03-04: using coding agents; shaping the build"
+    est_hours: 0.2
     online_or_pending: true
   optional: []
