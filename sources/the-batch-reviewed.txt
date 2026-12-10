@@ -1,0 +1,89 @@
+# The Batch posts read (PLAN step 3). One line per post: KEEP|slug|headline|minutes|what it teaches  or  SKIP|slug|reason
+# Module and date come from sources/the-batch-shortlist.md. tools/add_batch_posts.py turns KEEPs into DLAI core items.
+# Round 1 (2026-12-11): modules 2, 3, 7, 8, 10.
+KEEP|principal-component-analysis-can-negatively-impact-science|Principal Component Analysis Can Negatively Impact Science|3|PCA can yield unstable clusters, undermining conclusions from low-dimensional visualizations
+KEEP|linear-regression-straight-narrow|Linear Regression Straight and Narrow|3|Least-squares slope and bias, plus ridge, lasso, and elastic net regularization
+KEEP|transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells|Transformers Outperform Decision Trees at Predicting Unlabeled Spreadsheet Cells|5|TabPFN, pretrained on synthetic datasets, predicts labels for new tables without weight updates
+KEEP|researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes|Deep Learning and Evolution Design Chips in Minutes|3|CNN surrogate models score candidate layouts inside an evolutionary search loop
+KEEP|reinforcement-learning-from-human-feedback-to-train-robots|Reinforcement Learning from Human Feedback to Train Robots|4|Learned reward models pretrained on generated data, fine-tuned with few human labels
+KEEP|reinforcement-learning-plus-transformers-equals-efficiency|Reinforcement Learning Plus Transformers Equals Efficiency|4|A transformer world model simulates Atari games to train an RL agent
+KEEP|a-new-method-rapidly-trains-robots-in-the-real-world|A New Method Rapidly Trains Robots in the Real World|4|Actor-critic with a layer-normalized critic trains a quadruped on real terrain
+KEEP|robots-trained-in-lo-fi-simulation-perform-better-in-reality|Robots Trained in Lo-Fi Simulation Perform Better in Reality|3|Separating high-level planning from low-level control helps sim-to-real transfer
+KEEP|decision-trees-perform-best-on-most-tabular-data|Decision Trees Perform Best on Most Tabular Data|4|A 45-dataset benchmark shows when trees beat neural networks, and why
+KEEP|ensemble-models-simplified|Ensemble Models Simplified|3|Averaging fine-tuned weights (model soup) matches ensembles at no inference cost
+KEEP|humanized-training-for-robot-arms|Humanized Training for Robot Arms|4|Masked visual pretraining on human videos yields representations for robot control
+KEEP|tradeoffs-for-higher-accuracy|Data Augmentation Plus Weight Decay Can Boost Some AI Models|4|Augmentation and weight decay raise average accuracy but can hurt specific classes
+KEEP|learning-after-overfitting|Transformers Continue Learning After Overfitting Data|3|Grokking: models can generalize long after overfitting small algorithmic tasks
+KEEP|fine-tune-your-fine-tuning|New Method Optimizes Training for Few-Shot NLP Models|4|Data splits and hyperparameters per fine-tuning method change few-shot results
+KEEP|fake-faces-are-good-training-data|Fake Faces Are Good Training Data|4|Synthetic 3D faces with per-pixel labels can train face-part segmentation
+KEEP|why-active-learning-fails|Why Active Learning Fails in Visual Question Answering|3|Removing hard-to-learn examples lets active learning work with fewer labels
+KEEP|oddball-recognition|New Method Identifies Outliers in AI Training Data|3|A hierarchical outlier-detection loss teaches classifiers to flag out-of-distribution inputs
+KEEP|more-thinking-solves-harder-problems|AI Can Learn From Simple Tasks to Solve Hard Problems|3|Re-running a shared network block more times solves harder task versions
+KEEP|behavioral-cloning-shootout|AI Learns to Play Counter Strike: Global Offensive|3|Behavioral cloning from recorded gameplay trains a game-playing agent
+KEEP|pattern-for-efficient-learning|A Training Method for Few-Shot Learning in Computer Vision|4|FLUTE: shared and swappable FiLM layers for few-shot classification
+KEEP|computers-making-computers|How Google Used AI to Help Design its TPU v4 Chip|2|RL with a pretrained graph network optimizes chip layout in hours
+KEEP|facing-failure-to-generalize|Why Some AI Models Exhibit Underspecification|3|Identically built models can differ widely on shifted data, so test many models
+KEEP|performance-guaranteed|How Deep Learning Networks Can Become Bayes-Optimal|3|Meta-trained RNNs converge to Bayes-optimal behavior on toy tasks
+KEEP|striding-toward-the-minimum|A Faster Way to Optimize the Loss Function for Deep Learning|3|AdaBelief scales steps by how far the gradient deviates from its expected value
+KEEP|optimizer-shootout|An Evaluation of 14 Deep Learning Optimizers|3|Fourteen optimizers compared; Adam is a sound default; tuning helps
+KEEP|all-examples-are-not-equal|An Algorithm for Improved Semi-Supervised Learning|3|Weighting unlabeled examples by their influence on validation loss
+KEEP|when-optimization-is-suboptimal|How Gradient Descent Can Sometimes Lead to Model Bias|4|Optimizer and hyperparameter choices can bias models, even with infinite data
+KEEP|less-video-is-more-examples|A Small Data AI Tool for Classifying Video|4|Few-shot video classification by aligning frames of new and training videos
+KEEP|augmentation-for-features|A Technique for Boosting Underrepresented Data Classes|3|Synthesizing features so rare classes match common classes' feature spread
+KEEP|human-level-x-ray-diagnosis|A Research Summary of CheXbert for Labeling Chest X-Rays|2|A language model trained on rule-based labels labels X-ray reports
+KEEP|moderating-the-ml-roller-coaster|A Technique to Avoid Double Descent in AI|3|Regularization can prevent double descent in linear regression
+KEEP|beyond-neural-architecture-search|AutoML-Zero is a Meta-Algorithm for Classification|3|Evolutionary search over learning algorithms rediscovers gradient descent and ReLU
+KEEP|optimize-your-training-parameters|Research on Finding Neural Net's Optimal Batch Size|3|Scaling laws for parameters, data, and batch size
+KEEP|less-labels-more-learning|Improved Small Data Performance With Combined Techniques|3|Pseudo labeling plus consistency regularization for semi-supervised classification
+KEEP|how-neural-networks-generalize|How Neural Networks Generalize|3|Measuring systematic generalization of RL agents to unseen objects and places
+KEEP|cracking-open-doctors-notes|Cracking Open Doctors' Notes|3|Weak supervision with labeling functions to label clinical notes
+KEEP|scaling-bayes|Scaling Bayes|3|Bayesian uncertainty via SG-MCMC scaled to ImageNet
+KEEP|retrieval-for-rag-resistant-docs|Agent Reads Whole Documents, Outperforms Chunk-and-Embed Retrieval|3|Keyword, outline, and line-reader tools beat chunk-embedding retrieval on long documents
+KEEP|custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code|SecureForge Optimizes System Prompts to Reduce Insecure Code|5|Optimizing system prompts with static-analysis feedback to cut code vulnerabilities
+KEEP|web-retrieval-flusters-llms|AI Agents Searching Online Can Struggle to Retrieve Correct Info|4|Most web-search QA errors come from retrieval, not reasoning
+KEEP|recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window|Recursive Language Models Process Inputs Beyond the Context Window|4|Offload long prompts to a Python REPL and recursively call submodels on chunks
+KEEP|google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents|Single-Embedding Retrievers Hit Hard Limits on Document Combinations|5|Fixed embedding size limits which document sets a single-vector retriever can return
+KEEP|authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance|GEPA Evolves Agent Prompts, Beating RL Fine-Tuning With Fewer Runs|4|Evolving and reflecting on prompts from agent traces can beat RL fine-tuning
+KEEP|jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters|jina-embeddings-v3 Uses Task-Specific LoRA Adapters|5|LoRA adapters specialize one embedding model for retrieval, clustering, and classification
+KEEP|a-method-to-process-large-spreadsheets-for-accurate-question-answering|SheetCompressor Lets LLMs Find Tables in Large Spreadsheets|5|Compressing spreadsheets so LLMs can locate and answer from tables
+KEEP|measuring-language-model-hallucinations-during-information-retrieval|Ranking 22 Models on RAG Hallucinations by Document Length|3|Hallucination rates in RAG vary with context length
+KEEP|raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs|RAPTOR Recursively Summarizes Documents for Richer RAG Context|4|Cluster and recursively summarize excerpts into a tree for retrieval at several levels
+KEEP|meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval|RA-DIT Fine-Tunes LLM and Retriever Together for Better RAG|4|Fine-tune the LLM to use retrieved text, then the retriever to select it
+KEEP|swiss-army-llm|Swiss Army LLM: Toolformer Teaches Language Models to Use Tools|3|Self-supervised tool use: keep inserted API calls that improve prediction
+KEEP|iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting|Iterative Bootstrapping Improves Chain-of-Thought Prompting|4|Reuse self-generated, verified chain-of-thought examples in prompts
+KEEP|ai-generated-reference-text-improves-llm-output|For Better Answers, Generate Reference Text|4|Generate question-focused reference documents, then answer from them
+KEEP|research-summary-automatic-prompt-engineer-ape|Research Summary: Automatic Prompt Engineer (APE)|4|An LLM proposes instructions from examples, then refines the best-scoring one
+KEEP|how-small-language-models-can-perform-specialized-tasks|Memorize Less; Retrieve More: How Small Models Specialize|4|A retriever lets a small model beat a much larger one on knowledge tasks
+KEEP|large-language-models-shrink|Gopher and RETRO Prove Lean Language Models Can Push Boundaries|2|Retrieval from a text database lets a 7B model approach a 280B one
+KEEP|this-chatbot-does-its-research|Facebook Chatbot Uses the Internet to Inform its Answers|2|Generate search queries from dialogue, then condition replies on results
+KEEP|ask-me-in-a-different-way|Prompt Engineering Improves Few-Shot Learning Results|3|Few-shot accuracy depends heavily on prompt format
+KEEP|helpful-neighbors|Helpful Neighbors: A Research Summary of the kNN-LM Language Model|3|Mix the LM's prediction with nearest-neighbor votes from training contexts
+KEEP|bigger-corpora-better-answers|Bigger Corpora, Better Answers: Knowledge Graphs for Summarization|3|Compress documents into knowledge-graph triplets, then attend to salient parts
+KEEP|putting-text-generators-on-a-leash|Putting Text Generators on a Leash|2|Control codes steer generated text without fine-tuning (CTRL)
+KEEP|communicating-agents-thoughts|StateBridge Preserves Information In Text Messages|5|Sending hidden states between same-model agents beats sending text
+KEEP|adaptive-memory-management|Adaptive Memory Management: MEMCON for Agents|5|A bandit controller learns per-task memory settings for agents
+KEEP|context-engineering-for-images|VISTA Keeps Images in Agent Memory for Faster Retrieval|4|Store all frames and retrieve them with a tool instead of keeping them in context
+KEEP|pick-the-right-tools-for-the-right-job|HYSET Picks the Best Set of Tools for Agents|4|Score whole tool sets for compatibility instead of ranking tools one by one
+KEEP|agents-that-can-check-their-own-work-piece-by-piece|AREX Agent Condenses and Reviews Its Own Research|5|Fine-tuning on decision points in traces improves research agents
+KEEP|agents-work-better-when-they-can-pass-each-other-notes|Agents Work Better When They Can Pass Each Other Notes|5|Agents messaging each other directly can beat a central coordinator
+KEEP|even-agents-benefit-from-reminders|Proactive Memory Agent Reminds Another Agent|4|A separate memory agent gives timely reminders to an acting agent
+KEEP|a-tool-for-better-context-management|SelfCompact: Agents Decide When to Compact Context|3|A rubric lets the model decide when to compact its context
+KEEP|llms-take-out-the-agents-trash|LLMs Take Out the Agent's Trash: Self-GC Context Management|5|An LLM folds, masks, or prunes context items to save tokens
+SKIP|fugu-blends-models-task-by-task|Mainly a product launch with pricing and availability
+KEEP|googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions|Aletheia: Agent Solves Stubborn Math Problems|4|A generator, verifier, and reviser loop iterates until a solution is verified
+KEEP|sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments|Science Context Protocol Lets Agents Coordinate Experiments|5|A standard protocol with hubs and records for agent-run experiments
+KEEP|experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data|Experts Identify Holes in Model Context Protocol Security|4|Risks grow as more MCP servers are combined
+KEEP|googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training|AlphaEvolve Uses LLMs and Evolutionary Code to Solve Math|4|An LLM mutates code; automated evaluation keeps the best variants
+KEEP|researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail|Researchers Improve Multi-Agent Systems by Studying How They Fail|4|A taxonomy of multi-agent failure modes and fixes
+KEEP|researchers-scale-up-production-of-training-data-for-web-agents|Researchers Scale Up Generated Training Data for Web Agents|4|Agents generate, attempt, and judge web tasks to create training data
+KEEP|ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery|AI Co-Scientist: Agent Generates and Ranks Research Proposals|5|Multi-agent generate, review, rank, and evolve loop with tournament ranking
+KEEP|how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks|Tree Search Helps Web Agents Browse and Complete Tasks|4|Search over action branches with value scoring and backtracking
+KEEP|ui-tars-shows-strong-computer-use-capabilities-in-benchmarks|UI-TARS: Fine-Tuned Vision-Language Model for Computer Use|4|Train a vision-language model on annotated actions, refined with DPO, for computer use
+SKIP|llms-evolve-with-agentic-workflows-enabling-autonomous-reasoning-and-collaboration|Year-in-review roundup, no specific method or finding
+KEEP|agentic-workflow-generates-novel-scientific-research-papers|Agentic Workflow Generates Novel Scientific Research Papers|4|A pipeline for ideas, novelty search, experiments, and paper writing
+KEEP|transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow|TransAgents: Multi-Agent Workflow Boosts Literary Translation|5|LLM roles in a simulated company translate novels chapter by chapter
+KEEP|new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks|Benchmarks for LLM Tool Use and Planning in Workplace Tasks|3|Benchmarks of LLM tool use and planning accuracy at work tasks
+KEEP|the-generative-agents-that-mimic-human-behavior-in-a-simulated-town|Generative Agents Mimic Human Behavior in a Simulated Town|5|Memory retrieval, reflection, and planning make agents behave believably
+KEEP|facebook-chatbot|Facebook Chatbot Summarizes Conversations to Sustain Long Dialogues|4|Per-turn summaries and retrieval keep context beyond the token window
+KEEP|stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai|Stanford and Alibaba Build Bug-Fixing Dataset and Pipeline to Train AI|4|Synthesize realistic bugs, validated by unit tests, as training data
+KEEP|openais-mle-bench-tests-ai-coding-agents|MLE-bench Tests AI Coding Agents on Kaggle Competitions|4|An offline Kaggle benchmark scores coding agents by medal rate
