@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Value function approximation"
+    back: "v̂(s, w) ≈ v_π(s) with far fewer weights than states; similar states share learning."
+  - id: c2
+    front: "Linear VFA update"
+    back: "w += α(target − x(S)·w) x(S). Target G (gradient MC) or R + γv̂(S') (semi-gradient TD)."
+  - id: c3
+    front: "Table lookup as linear VFA"
+    back: "One-hot features: one weight per state."
+  - id: c4
+    front: "19-state walk, gradient MC, 3 000 episodes"
+    back: "Table 0.087 (19 weights); 5-group aggregation 0.178 (5); bias + position 0.119 (2)."
+  - id: c5
+    front: "Approximation error vs estimation noise"
+    back: "What the features cannot represent vs jitter from finite data and step size."
+  - id: c6
+    front: "Deadly triad and DQN"
+    back: "Approximation + bootstrapping + off-policy can diverge. DQN: experience replay and fixed Q-targets."

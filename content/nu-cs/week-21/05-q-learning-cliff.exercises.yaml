@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: SARSA and Q-learning on the cliff
+    minutes: 25
+    prompt: |
+      Write `cliff_train(method, seed, eps=0.1, alpha=0.5, episodes=500)` with `method` "sarsa" or "q". Grid 4 × 12, states `(row,
+      col)`, start (3, 0), goal (3, 11). Actions 0 up, 1 down, 2 left, 3 right; moves are clipped to the grid. Entering (3, c) with
+      1 ≤ c ≤ 10 gives −100 and returns you to the start (not terminal); every other move gives −1; reaching the goal ends the episode.
+      Q is a numpy array of zeros, shape (4, 12, 4). Policy: `int(rng.integers(4)) if rng.random() < eps else int(np.argmax(Q[s]))`
+      with `rng = np.random.default_rng(seed)`. Choose A before the loop; each step: take A, observe R and S′, choose A′, update
+      (target R if done), then S, A ← S′, A′. Return `(Q, rewards)` where rewards is a numpy array of each episode's total reward.
+    starter: |
+      import numpy as np
+
+
+      def cliff_train(method, seed, eps=0.1, alpha=0.5, episodes=500):
+          return np.zeros((4, 12, 4)), np.zeros(episodes)
+    checks:
+      - name: "routes and rewards"
+        code: |
+          import numpy as np
+          def step(s, a):
+              r, c = s; dr, dc = [(-1, 0), (1, 0), (0, -1), (0, 1)][a]
+              r, c = min(max(r + dr, 0), 3), min(max(c + dc, 0), 11)
+              if r == 3 and 1 <= c <= 10: return (3, 0), -100.0, False
+              return (r, c), -1.0, (r, c) == (3, 11)
+          def greedy_len(Q):
+              s, n = (3, 0), 0
+              while s != (3, 11) and n < 100:
+                  s, _, _ = step(s, int(np.argmax(Q[s]))); n += 1
+              return n
+          Qq, rq = student.cliff_train("q", 0)
+          Qs, rs = student.cliff_train("sarsa", 2)
+          assert greedy_len(Qq) == 13 and greedy_len(Qs) == 17
+          assert rs[-100:].mean() > rq[-100:].mean()
+    hints:
+      - "Q-learning target: `r + Q[s2].max()`; SARSA target: `r + Q[s2][a2]` (γ = 1)."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def cliff_train(method, seed, eps=0.1, alpha=0.5, episodes=500):
+          rng = np.random.default_rng(seed)
+          Q = np.zeros((4, 12, 4))
+          moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+          def step(s, a):
+              r, c = s
+              r, c = min(max(r + moves[a][0], 0), 3), min(max(c + moves[a][1], 0), 11)
+              if r == 3 and 1 <= c <= 10:
+                  return (3, 0), -100.0, False
+              return (r, c), -1.0, (r, c) == (3, 11)
+
+          def pol(s):
+              return int(rng.integers(4)) if rng.random() < eps else int(np.argmax(Q[s]))
+
+          totals = []
+          for _ in range(episodes):
+              s, total = (3, 0), 0.0
+              a = pol(s)
+              while True:
+                  s2, r, done = step(s, a)
+                  total += r
+                  a2 = pol(s2)
+                  target = r if done else r + (Q[s2][a2] if method == "sarsa" else Q[s2].max())
+                  Q[s][a] += alpha * (target - Q[s][a])
+                  s, a = s2, a2
+                  if done:
+                      break
+              totals.append(total)
+          return Q, np.array(totals)
+      ```
+
+  - id: e2
+    title: The Q-learning update
+    minutes: 10
+    prompt: |
+      Write `q_update(Q, s, a, r, s2, alpha, gamma, done)` that updates `Q` in place with target r if `done` else
+      r + γ · max(Q[s2]) and returns the TD error.
+    starter: |
+      def q_update(Q, s, a, r, s2, alpha, gamma, done):
+          return 0.0
+    checks:
+      - name: "one update"
+        code: |
+          import numpy as np
+          Q = np.zeros((2, 3)); Q[1] = [1.0, 5.0, 2.0]
+          d = student.q_update(Q, 0, 2, -1.0, 1, 0.1, 0.9, False)
+          assert abs(d - 3.5) < 1e-12 and abs(Q[0, 2] - 0.35) < 1e-12
+          d = student.q_update(Q, 0, 2, 2.0, 1, 0.1, 0.9, True)
+          assert abs(d - 1.65) < 1e-12
+    hints:
+      - "`target = r if done else r + gamma * np.max(Q[s2])`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def q_update(Q, s, a, r, s2, alpha, gamma, done):
+          target = r if done else r + gamma * np.max(Q[s2])
+          err = target - Q[s][a]
+          Q[s][a] += alpha * err
+          return err
+      ```

@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "According to the Lai and Robbins lower bound, how must regret grow at best?"
+    choices: ["Not at all", "Logarithmically in T", "Linearly in T", "Quadratically"]
+    answer: 1
+    explain: "Greedy and fixed-ε methods grow linearly."
+
+  - id: q2
+    type: mcq
+    prompt: "Why can an arm have a high UCB1 score?"
+    choices:
+      - "Only because its estimate is high"
+      - "Its estimate is high, or it has been tried rarely so its bonus is large"
+      - "Because it was tried most"
+      - "At random"
+    answer: 1
+    explain: "Optimism in the face of uncertainty."
+
+  - id: q3
+    type: short
+    prompt: "A Bernoulli arm starts at Beta(1, 1) and gets 3 successes and 1 failure. What is the posterior mean? (3 decimals)"
+    answer: ["0.667"]
+    explain: "Beta(4, 2): 4/6."
+
+  - id: q4
+    type: mcq
+    prompt: "How does Thompson sampling choose an arm?"
+    choices:
+      - "Highest mean"
+      - "Highest mean + c·SD"
+      - "Draw one sample from each arm's posterior and take the largest"
+      - "Uniformly at random"
+    answer: 2
+    explain: "Each arm is chosen with the probability that it is best."
+
+  - id: q5
+    type: mcq
+    prompt: "UCB1 had higher regret than ε-greedy after 2 000 pulls. Why is that not a contradiction?"
+    choices:
+      - "UCB1 is broken"
+      - "Its bound is wide for these arms; its advantage (log vs linear regret) shows over longer horizons"
+      - "ε-greedy has a guarantee"
+      - "The arms were Gaussian"
+    answer: 1
+    explain: "The horizon matters as much as the algorithm."
+
+  - id: q6
+    type: short
+    prompt: "Which method had the lowest regret after 2 000 pulls in the table?"
+    answer: ["Bayesian UCB", "bayesian ucb", "Bayes UCB"]
+    explain: "50.5; Thompson sampling 55.5."

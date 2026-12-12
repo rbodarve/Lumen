@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: An ε-greedy agent
+    minutes: 20
+    prompt: |
+      Write `eps_greedy_run(probas, steps, eps, init, seed)` for a Bernoulli bandit. Use `rng = np.random.default_rng(seed)`. Each
+      step: if `rng.random() < eps` pick `rng.integers(K)`, else `int(np.argmax(Q))`; then reward = 1.0 if `rng.random() < probas[i]`
+      else 0.0; update the count and the incremental mean. Return `(Q, counts, regret)` where regret is the total of
+      `max(probas) - probas[i]` over the steps. Use exactly these random calls in this order.
+    starter: |
+      import numpy as np
+
+
+      def eps_greedy_run(probas, steps, eps, init, seed):
+          K = len(probas)
+          return np.full(K, init), np.zeros(K), 0.0
+    checks:
+      - name: "greedy locks in"
+        code: |
+          import numpy as np
+          p = [0.10, 0.50, 0.60, 0.80, 0.30, 0.20, 0.75, 0.40, 0.55, 0.35]
+          Q, n, reg = student.eps_greedy_run(p, 2000, 0.0, 0.0, 0)
+          assert n[0] == 2000 and abs(reg - 1400.0) < 1e-9
+      - name: "ε = 0.1 finds the best arm"
+        code: |
+          import numpy as np
+          p = [0.10, 0.50, 0.60, 0.80, 0.30, 0.20, 0.75, 0.40, 0.55, 0.35]
+          regs = [student.eps_greedy_run(p, 2000, 0.1, 0.0, s)[2] for s in range(30)]
+          Q, n, _ = student.eps_greedy_run(p, 2000, 0.1, 0.0, 0)
+          assert 100 < np.mean(regs) < 175 and int(np.argmax(n)) == 3
+    hints:
+      - "Regret per step is `max(probas) - probas[i]`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def eps_greedy_run(probas, steps, eps, init, seed):
+          rng = np.random.default_rng(seed)
+          K = len(probas)
+          Q, N, regret = np.full(K, float(init)), np.zeros(K), 0.0
+          best = max(probas)
+          for _ in range(steps):
+              i = rng.integers(K) if rng.random() < eps else int(np.argmax(Q))
+              r = 1.0 if rng.random() < probas[i] else 0.0
+              N[i] += 1
+              Q[i] += (r - Q[i]) / N[i]
+              regret += best - probas[i]
+          return Q, N, regret
+      ```
+
+  - id: e2
+    title: Regret from a list of choices
+    minutes: 10
+    prompt: |
+      Write `cumulative_regret(probas, actions)` that returns a numpy array whose t-th entry is the regret after the first t+1 actions.
+    starter: |
+      import numpy as np
+
+
+      def cumulative_regret(probas, actions):
+          return np.zeros(len(actions))
+    checks:
+      - name: "small example"
+        code: |
+          import numpy as np
+          r = student.cumulative_regret([0.2, 0.9, 0.5], [0, 1, 2, 1])
+          assert np.allclose(r, [0.7, 0.7, 1.1, 1.1])
+    hints:
+      - "`np.cumsum(max(probas) - np.asarray(probas)[actions])`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def cumulative_regret(probas, actions):
+          p = np.asarray(probas, float)
+          return np.cumsum(p.max() - p[np.asarray(actions)])
+      ```

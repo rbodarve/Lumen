@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A multi-armed bandit is an MDP with how many states?"
+    choices: ["None", "One", "Two", "One per arm"]
+    answer: 1
+    explain: "With no states to move between, it is pure exploration vs exploitation."
+
+  - id: q2
+    type: mcq
+    prompt: "What is regret?"
+    choices:
+      - "The number of bad arms"
+      - "The total over pulls of (best arm's value − chosen arm's value)"
+      - "The variance of the rewards"
+      - "The number of explorations"
+    answer: 1
+    explain: "Minimising regret equals maximising expected total reward."
+
+  - id: q3
+    type: short
+    prompt: "Greedy from zero estimates locked onto the θ = 0.1 arm while the best is 0.8. What is its regret after 2 000 pulls?"
+    answer: ["1400", "1 400", "1,400"]
+    explain: "0.7 per pull."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does ε-greedy with fixed ε still have regret that grows without end?"
+    choices:
+      - "Its estimates never converge"
+      - "It keeps exploring a fraction ε of the time, even after finding the best arm"
+      - "It never explores"
+      - "It forgets old rewards"
+    answer: 1
+    explain: "Linear regret, with a small slope."
+
+  - id: q5
+    type: mcq
+    prompt: "How do optimistic initial values make greedy play explore?"
+    choices:
+      - "They add random noise"
+      - "Untried arms look excellent, so each gets tried until real rewards pull its estimate down"
+      - "They raise ε"
+      - "They change the rewards"
+    answer: 1
+    explain: "Lowest regret in the table, but no guarantee of finding the best arm."
+
+  - id: q6
+    type: short
+    prompt: "Incremental mean: Q = 0.5 after 3 pulls; the 4th pull gives reward 1. What is the new Q?"
+    answer: ["0.625"]
+    explain: "0.5 + (1 − 0.5)/4."

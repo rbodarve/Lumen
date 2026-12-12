@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The code seeds with np.random.seed(int(time.time())). What is the consequence?"
+    choices:
+      - "Results are reproducible"
+      - "Each run uses a different seed, so nobody can rerun the exact experiment"
+      - "The bandit becomes deterministic"
+      - "Nothing"
+    answer: 1
+    explain: "Take a seed argument and use np.random.default_rng(seed)."
+
+  - id: q2
+    type: mcq
+    prompt: "Why do the solvers not have independent luck?"
+    choices:
+      - "They all reseed and draw from numpy's one global generator"
+      - "They use the same arm"
+      - "They share counts"
+      - "They are run in parallel"
+    answer: 0
+    explain: "Separate generators per bandit and per solver remove the coupling."
+
+  - id: q3
+    type: mcq
+    prompt: "main.py labels EpsilonGreedy(b, 0) 'Full-exploitation'. What is it really?"
+    choices:
+      - "Plain greedy"
+      - "Optimistic greedy, because estimates start at init_proba = 1.0"
+      - "Random play"
+      - "UCB1"
+    answer: 1
+    explain: "Plain greedy needs init_proba = 0."
+
+  - id: q4
+    type: short
+    prompt: "Random play on lesson 1's bandit (best θ 0.8, average θ 0.455): expected regret after 2 000 pulls?"
+    answer: ["690"]
+    explain: "0.345 per pull."
+
+  - id: q5
+    type: mcq
+    prompt: "Why give every algorithm the same 100 seeds?"
+    choices:
+      - "It is faster"
+      - "The comparison becomes paired: run k of every algorithm faces the same seed"
+      - "To make results identical"
+      - "Seeds do not matter"
+    answer: 1
+    explain: "Then report mean ± spread of the regret curves."
+
+  - id: q6
+    type: mcq
+    prompt: "The plot says 'Actions sorted by θ'. What does the code actually plot?"
+    choices: ["Sorted arms", "Arms in their original order", "Only the best arm", "Nothing"]
+    answer: 1
+    explain: "sorted_indices is computed but never used."

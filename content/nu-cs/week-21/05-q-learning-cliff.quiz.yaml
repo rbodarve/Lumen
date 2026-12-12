@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "How does the Q-learning target differ from SARSA's?"
+    choices:
+      - "It uses max over next actions instead of the next action taken"
+      - "It has no reward"
+      - "It uses the full return"
+      - "It uses the model"
+    answer: 0
+    explain: "R + γ max_a' Q(S', a')."
+
+  - id: q2
+    type: mcq
+    prompt: "Why is Q-learning off-policy?"
+    choices:
+      - "It never acts"
+      - "It learns the greedy (target) policy while following the ε-greedy (behaviour) policy"
+      - "It needs a second agent"
+      - "It ignores rewards"
+    answer: 1
+    explain: "Its target assumes greedy action from S′ on."
+
+  - id: q3
+    type: short
+    prompt: "Cliff walking: how many steps is Q-learning's greedy route?"
+    answer: ["13"]
+    explain: "Along the cliff edge: the shortest path."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does SARSA earn more reward per episode during training on the cliff?"
+    choices:
+      - "It finds a shorter path"
+      - "Its values include the ε-greedy slips, so it avoids the cliff edge"
+      - "It uses a larger α"
+      - "It does not explore"
+    answer: 1
+    explain: "−26.3 vs −53.2 per episode in the last 100 episodes."
+
+  - id: q5
+    type: mcq
+    prompt: "Q-learning is the sample version of which DP algorithm?"
+    choices: ["Policy evaluation", "Value iteration", "Policy iteration", "Monte Carlo"]
+    answer: 1
+    explain: "Both use the Bellman optimality equation; SARSA corresponds to policy evaluation."
+
+  - id: q6
+    type: mcq
+    prompt: "The final agent will keep exploring with ε = 0.1 in a slippery world. Which learner's route is preferable?"
+    choices: ["Q-learning's", "SARSA's", "Neither", "Both equal"]
+    answer: 1
+    explain: "SARSA's caution accounts for the slips."

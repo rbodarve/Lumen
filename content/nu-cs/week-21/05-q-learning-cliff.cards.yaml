@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Q-learning update"
+    back: "Q(S,A) += α[R + γ max_a' Q(S',a') − Q(S,A)]."
+  - id: c2
+    front: "Off-policy"
+    back: "Learn about a target policy (greedy) while following a behaviour policy (ε-greedy)."
+  - id: c3
+    front: "Cliff walking results (ε=0.1, α=0.5, 500 episodes)"
+    back: "SARSA −26.3 per episode, safe 17-step route; Q-learning −53.2, 13-step edge route."
+  - id: c4
+    front: "Why SARSA is safer on the cliff"
+    back: "On-policy values include exploratory slips, which are costly next to the cliff."
+  - id: c5
+    front: "DP vs TD table"
+    back: "Expectation: policy evaluation ↔ SARSA. Optimality: value iteration ↔ Q-learning."
+  - id: c6
+    front: "Check the extracted policy"
+    back: "SARSA's greedy policy looped in 5 of 20 runs with constant α = 0.5."

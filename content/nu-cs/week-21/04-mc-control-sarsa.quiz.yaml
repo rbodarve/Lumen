@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does model-free control estimate Q(s, a) instead of V(s)?"
+    choices:
+      - "Q is smaller"
+      - "Acting greedily on V needs the model; on Q it is just arg max over actions"
+      - "V cannot be estimated without a model"
+      - "Q is always exact"
+    answer: 1
+    explain: "From V you must know where each action leads."
+
+  - id: q2
+    type: short
+    prompt: "m = 4 actions, ε = 0.1. What is the probability of the greedy action under ε-greedy?"
+    answer: ["0.925"]
+    explain: "ε/m + 1 − ε = 0.025 + 0.9."
+
+  - id: q3
+    type: multi
+    prompt: "Which are the GLIE conditions? Select all."
+    choices:
+      - "Every state–action pair is tried infinitely often"
+      - "The policy becomes greedy in the limit"
+      - "ε stays constant"
+      - "The model is known"
+    answer: [0, 1]
+    explain: "ε_k = 1/k satisfies both."
+
+  - id: q4
+    type: mcq
+    prompt: "What does the name SARSA stand for?"
+    choices:
+      - "State, Action, Reward, next State, next Action"
+      - "Stochastic Approximate Reward Sampling Algorithm"
+      - "Sample, Average, Repeat, Sample, Average"
+      - "A person's name"
+    answer: 0
+    explain: "The five quantities one update uses."
+
+  - id: q5
+    type: mcq
+    prompt: "What does on-policy mean for SARSA?"
+    choices:
+      - "It learns the value of the policy it follows, exploration included"
+      - "It learns the greedy policy while following a random one"
+      - "It needs a model"
+      - "It never explores"
+    answer: 0
+    explain: "Its target uses the next action actually chosen."
+
+  - id: q6
+    type: mcq
+    prompt: "What is generalised policy iteration in Monte Carlo control?"
+    choices:
+      - "Evaluate to convergence, then improve"
+      - "Improve the policy a little after each episode, without full evaluation"
+      - "Value iteration with a model"
+      - "Random search"
+    answer: 1
+    explain: "Evaluation and improvement interleave."

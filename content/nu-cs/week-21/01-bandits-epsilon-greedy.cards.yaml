@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Multi-armed bandit"
+    back: "One state, K arms with unknown reward distributions; maximise total reward."
+  - id: c2
+    front: "Regret"
+    back: "Σ_t (v* − q(A_t)). Good algorithms' regret flattens; bad ones grow linearly."
+  - id: c3
+    front: "Incremental mean"
+    back: "Q(a) ← Q(a) + (R − Q(a)) / N(a)."
+  - id: c4
+    front: "Greedy from zero estimates"
+    back: "Can lock onto a bad arm forever: 1 400 regret after 2 000 pulls in the 10-arm test."
+  - id: c5
+    front: "ε-greedy"
+    back: "Random arm with probability ε, else greedy. ε = 0.1: regret 136 after 2 000; still linear growth."
+  - id: c6
+    front: "Optimistic initial values"
+    back: "Start estimates at the maximum reward; greedy play tries every arm. Regret 123 after 2 000, no guarantee."

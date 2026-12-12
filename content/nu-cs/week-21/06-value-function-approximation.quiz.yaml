@@ -1,0 +1,54 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why do large problems need value function approximation?"
+    choices:
+      - "Tables are slow to read"
+      - "There are too many states to store, and most are never visited, so nothing would be learned about them"
+      - "Rewards are continuous"
+      - "Approximation is always more accurate"
+    answer: 1
+    explain: "Similar states share what is learned."
+
+  - id: q2
+    type: mcq
+    prompt: "For a linear value function v̂(s, w) = x(s)·w, what is ∇_w v̂?"
+    choices: ["w", "x(s)", "1", "The TD error"]
+    answer: 1
+    explain: "So the update is w += α(target − x·w)x."
+
+  - id: q3
+    type: mcq
+    prompt: "Why is TD with approximation called semi-gradient?"
+    choices:
+      - "It uses half the gradient"
+      - "Its target depends on w, but the update ignores that dependence"
+      - "It updates every second step"
+      - "It uses Monte Carlo returns"
+    answer: 1
+    explain: "Gradient MC uses the return, which does not depend on w."
+
+  - id: q4
+    type: mcq
+    prompt: "Five aggregated groups learned a staircase on the 19-state walk. What error is that?"
+    choices: ["Estimation noise", "Approximation error that more training cannot remove", "A bug", "Exploration error"]
+    answer: 1
+    explain: "5 numbers cannot draw a sloping line through 19 states."
+
+  - id: q5
+    type: mcq
+    prompt: "The bias + position features can represent the true values exactly, yet RMS error was 0.119. Why?"
+    choices:
+      - "Approximation error"
+      - "Estimation noise from a constant step size"
+      - "The true values are not linear"
+      - "Too many features"
+    answer: 1
+    explain: "A decaying step size would shrink it."
+
+  - id: q6
+    type: multi
+    prompt: "Which two ideas made DQN stable? Select all."
+    choices: ["Experience replay", "Fixed Q-targets", "Tabular Q values", "Larger ε"]
+    answer: [0, 1]
+    explain: "Replay breaks correlations; fixed targets stop the target moving with every update."

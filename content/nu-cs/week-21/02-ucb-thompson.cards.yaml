@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Lai–Robbins lower bound"
+    back: "Regret must grow at least like log T; harder (closer) arms raise the constant."
+  - id: c2
+    front: "UCB1"
+    back: "arg max Q(a) + √(2 ln t / N(a)). Optimism in the face of uncertainty; log regret for any rewards in [0, 1]."
+  - id: c3
+    front: "Beta posterior for a Bernoulli arm"
+    back: "Start Beta(1,1); success α+1, failure β+1. Mean α/(α+β); SD √(αβ/((α+β)²(α+β+1)))."
+  - id: c4
+    front: "Thompson sampling"
+    back: "Sample θ̃ from each posterior, pull the largest: probability matching, no constant to tune."
+  - id: c5
+    front: "10-arm regret after 2 000 pulls"
+    back: "ε=0.1: 136; optimistic: 123; UCB1: 200; Bayesian UCB: 51; Thompson: 56."
+  - id: c6
+    front: "Course BayesianUCB comment"
+    back: "Says 'Gaussian posterior'; the code updates a Beta posterior."

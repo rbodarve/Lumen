@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Course bandit code structure"
+    back: "Bandit (rewards), Solver (counts, regret, run), one subclass per algorithm, experiment + plot in main.py."
+  - id: c2
+    front: "Seeding with time.time()"
+    back: "Not reproducible. Use a seed argument and np.random.default_rng(seed) per object."
+  - id: c3
+    front: "Global reseeding"
+    back: "All objects share numpy's global generator; reseeding couples their luck."
+  - id: c4
+    front: "'Full-exploitation' in main.py"
+    back: "EpsilonGreedy(b, 0) with init_proba = 1.0: optimistic greedy, not plain greedy."
+  - id: c5
+    front: "Random play regret"
+    back: "(best θ − mean θ) per pull: 0.345 × 2 000 = 690 for lesson 1's bandit."
+  - id: c6
+    front: "Fair bandit experiment"
+    back: "Same seeds for every algorithm, many runs, mean ± SD of cumulative regret, fixed and printed probabilities."

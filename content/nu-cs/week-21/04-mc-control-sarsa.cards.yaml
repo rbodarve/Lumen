@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why Q for model-free control"
+    back: "Greedy improvement on Q is arg max_a Q(s,a); on V it needs the model."
+  - id: c2
+    front: "ε-greedy action probabilities"
+    back: "Greedy action ε/m + 1 − ε; others ε/m. m=4, ε=0.1: 0.925 and 0.025."
+  - id: c3
+    front: "GLIE"
+    back: "All state–action pairs explored infinitely often; policy greedy in the limit (e.g. ε_k = 1/k)."
+  - id: c4
+    front: "Monte Carlo control"
+    back: "Each episode: ε-greedy play, update Q toward returns, improve. GLIE MC control converges to q*."
+  - id: c5
+    front: "SARSA update"
+    back: "Q(S,A) += α[R + γQ(S',A') − Q(S,A)], A' chosen by the ε-greedy policy."
+  - id: c6
+    front: "On-policy"
+    back: "Learn about the policy you follow, exploration included."
