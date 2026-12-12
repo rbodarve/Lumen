@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why are 74 of the notebook's 94 'Red' phones mislabelled?"
+    choices:
+      - "The CSV has wrong colours"
+      - "'red' is a substring of 'Redmi', and Red is checked first"
+      - "Red is the most common colour"
+      - "The regex ignores case"
+    answer: 1
+    explain: "Whole-word matching finds 21 red phones."
+
+  - id: q2
+    type: mcq
+    prompt: "The notebook fits MinMaxScaler on all phones before splitting. What does that change for linear regression?"
+    choices:
+      - "Its predictions get much better"
+      - "Nothing in predictions: a linear model can undo per-column rescaling, but the habit is still a leak"
+      - "It stops converging"
+      - "It removes outliers"
+    answer: 1
+    explain: "For KNN the leaked scaling changes the distances."
+
+  - id: q3
+    type: mcq
+    prompt: "The notebook reports a test MSE of 0.00883. Why is it hard to interpret?"
+    choices:
+      - "It is computed on the training set"
+      - "The target was min-max scaled, so the error is in fractions of the price range"
+      - "MSE cannot be used for regression"
+      - "It is a percentage"
+    answer: 1
+    explain: "Keep the target in its own units, or use TransformedTargetRegressor."
+
+  - id: q4
+    type: mcq
+    prompt: "What is wrong with choosing k by the lowest test MSE and then reporting that MSE?"
+    choices:
+      - "Nothing"
+      - "The test set chose the model, so its score is optimistic"
+      - "KNN needs an odd k"
+      - "MSE favours small k"
+    answer: 1
+    explain: "Choose k by cross-validation on the training rows."
+
+  - id: q5
+    type: short
+    prompt: "In the fair rebuild, what test R² did linear regression reach? Give 3 decimals."
+    answer: ["0.715"]
+    explain: "KNN with k = 6 chosen by CV reached 0.565; the mean baseline has RMSE 8 841."
+
+  - id: q6
+    type: multi
+    prompt: "Which changes are part of the fair rebuild? Select all."
+    choices:
+      - "Whole-word colour matching"
+      - "Preprocessing inside a ColumnTransformer fitted on training rows"
+      - "Choosing k with cross-validation"
+      - "Scaling the target to [0, 1]"
+    answer: [0, 1, 2]
+    explain: "The target stays in price units."

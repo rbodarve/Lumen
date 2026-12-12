@@ -1,0 +1,80 @@
+exercises:
+  - id: e1
+    title: A colour extractor that matches whole words
+    minutes: 15
+    prompt: |
+      Write `extract_color(model_name, colors)` that returns the first colour in the list `colors` that appears in `model_name` as a
+      whole word, ignoring case, or `None`. Return the colour as written in `colors`. Words are runs of letters, so "Redmi" is one
+      word and "Black (5033D)" contains the word "black".
+    starter: |
+      def extract_color(model_name, colors):
+          for c in colors:
+              if c.lower() in model_name.lower():
+                  return c
+          return None
+    checks:
+      - name: "Redmi is not red"
+        code: |
+          cols = ["Red", "Green", "Blue", "Black", "Gray"]
+          assert student.extract_color("Redmi Note 9 3/64GB Black", cols) == "Black"
+          assert student.extract_color("Redmi 9A 2/32GB Red", cols) == "Red"
+          assert student.extract_color("A80 2/16GB Red", cols) == "Red"
+          assert student.extract_color("1 1/8GB Bluish Black (5033D-2JALUAA)", cols) == "Black"
+          assert student.extract_color("Galaxy S21 8/128GB Phantom Violet", cols) is None
+          assert student.extract_color("P40 Lite 6/128GB GREEN", cols) == "Green"
+    hints:
+      - "`words = re.findall(r'[a-z]+', model_name.lower())`, then `c.lower() in words`."
+    solution: |
+      ```python
+      import re
+
+
+      def extract_color(model_name, colors):
+          words = re.findall(r"[a-z]+", model_name.lower())
+          for c in colors:
+              if c.lower() in words:
+                  return c
+          return None
+      ```
+
+  - id: e2
+    title: Choose k without touching the test set
+    minutes: 15
+    prompt: |
+      Write `choose_k(X_train, y_train, ks)` that returns the best `n_neighbors` from `ks` for
+      `make_pipeline(MinMaxScaler(), KNeighborsRegressor())`, chosen by `GridSearchCV` with
+      `cv=KFold(5, shuffle=True, random_state=0)` and `scoring="neg_mean_squared_error"`. The function receives only training data.
+    starter: |
+      def choose_k(X_train, y_train, ks):
+          return ks[0]
+    checks:
+      - name: "diabetes data"
+        code: |
+          from sklearn.datasets import load_diabetes
+          from sklearn.model_selection import train_test_split, GridSearchCV, KFold
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import MinMaxScaler
+          from sklearn.neighbors import KNeighborsRegressor
+          X, y = load_diabetes(return_X_y=True)
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42)
+          ks = list(range(1, 31))
+          g = GridSearchCV(make_pipeline(MinMaxScaler(), KNeighborsRegressor()), {"kneighborsregressor__n_neighbors": ks},
+                           cv=KFold(5, shuffle=True, random_state=0), scoring="neg_mean_squared_error").fit(Xtr, ytr)
+          k = student.choose_k(Xtr, ytr, ks)
+          assert k == g.best_params_["kneighborsregressor__n_neighbors"] and k != 1
+    hints:
+      - "The parameter name inside a pipeline is `kneighborsregressor__n_neighbors`."
+    solution: |
+      ```python
+      from sklearn.model_selection import GridSearchCV, KFold
+      from sklearn.neighbors import KNeighborsRegressor
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import MinMaxScaler
+
+
+      def choose_k(X_train, y_train, ks):
+          g = GridSearchCV(make_pipeline(MinMaxScaler(), KNeighborsRegressor()),
+                           {"kneighborsregressor__n_neighbors": list(ks)},
+                           cv=KFold(5, shuffle=True, random_state=0), scoring="neg_mean_squared_error")
+          return g.fit(X_train, y_train).best_params_["kneighborsregressor__n_neighbors"]
+      ```

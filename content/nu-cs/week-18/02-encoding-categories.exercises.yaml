@@ -1,0 +1,93 @@
+exercises:
+  - id: e1
+    title: One-hot with aligned columns
+    minutes: 15
+    prompt: |
+      Write `one_hot_aligned(train, test, cols)` that one-hot encodes the columns `cols` with `pd.get_dummies` and returns
+      `(train_enc, test_enc)` where `test_enc` has exactly the columns of `train_enc`, in the same order. Categories that only
+      appear in test are dropped; categories missing from test become columns of zeros (False).
+    starter: |
+      import pandas as pd
+
+
+      def one_hot_aligned(train, test, cols):
+          return pd.get_dummies(train, columns=cols), pd.get_dummies(test, columns=cols)
+    checks:
+      - name: "columns match"
+        code: |
+          import pandas as pd
+          tr = pd.DataFrame({"age": [20, 30, 40], "port": ["S", "C", "Q"]})
+          te = pd.DataFrame({"age": [50, 60], "port": ["S", "X"]})
+          a, b = student.one_hot_aligned(tr, te, ["port"])
+          assert list(a.columns) == ["age", "port_C", "port_Q", "port_S"]
+          assert list(b.columns) == list(a.columns)
+          assert b["port_S"].astype(int).tolist() == [1, 0]
+          assert b["port_C"].astype(int).tolist() == [0, 0] and b["port_Q"].astype(int).tolist() == [0, 0]
+    hints:
+      - "`test_enc.reindex(columns=train_enc.columns, fill_value=False)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def one_hot_aligned(train, test, cols):
+          a = pd.get_dummies(train, columns=cols)
+          b = pd.get_dummies(test, columns=cols).reindex(columns=a.columns, fill_value=False)
+          return a, b
+      ```
+
+  - id: e2
+    title: Out-of-fold target encoding
+    minutes: 20
+    prompt: |
+      Write `target_encode_oof(cats, y, k=5)` for a list of categories and a list of numbers. Split the row positions with
+      `KFold(k, shuffle=True, random_state=0)`. For the rows of each test fold, the encoding is the mean of `y` over the *other*
+      folds' rows with the same category; if the category does not appear there, use the mean of `y` over the other folds. Return a
+      numpy array of floats, one per row. (No shrinkage, unlike TargetEncoder.)
+    starter: |
+      import numpy as np
+
+
+      def target_encode_oof(cats, y, k=5):
+          return np.zeros(len(y))
+    checks:
+      - name: "never uses its own label"
+        code: |
+          import numpy as np
+          cats = ["a"] * 6 + ["b"] * 4 + ["z"]
+          y = [1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1]
+          e = student.target_encode_oof(cats, y, k=11)
+          # leave-one-out: row 0 is 'a' with y=1 -> mean of the other five a's = 2/5
+          assert abs(e[0] - 0.4) < 1e-9 and abs(e[3] - 0.6) < 1e-9
+          assert abs(e[6] - 1 / 3) < 1e-9
+          # 'z' appears once: falls back to the mean of the other ten labels
+          assert abs(e[10] - 0.5) < 1e-9
+      - name: "matches a 5-fold reference"
+        code: |
+          import numpy as np, pandas as pd
+          from sklearn.model_selection import KFold
+          rng = np.random.default_rng(1)
+          cats = rng.choice(list("abcdefg"), 200).tolist(); y = rng.normal(size=200)
+          ref = np.empty(200)
+          for tr, te in KFold(5, shuffle=True, random_state=0).split(np.zeros(200)):
+              m = pd.Series(y[tr]).groupby(np.array(cats)[tr]).mean()
+              ref[te] = pd.Series(np.array(cats)[te]).map(m).fillna(y[tr].mean()).to_numpy()
+          assert np.allclose(student.target_encode_oof(cats, y, 5), ref)
+    hints:
+      - "Loop over `KFold(...).split(np.zeros(n))`; compute `pd.Series(y[tr]).groupby(cats[tr]).mean()`."
+      - "Map the test rows' categories through those means, then `fillna(y[tr].mean())`."
+    solution: |
+      ```python
+      import numpy as np
+      import pandas as pd
+      from sklearn.model_selection import KFold
+
+
+      def target_encode_oof(cats, y, k=5):
+          cats, y = np.asarray(cats), np.asarray(y, dtype=float)
+          out = np.empty(len(y))
+          for tr, te in KFold(k, shuffle=True, random_state=0).split(np.zeros(len(y))):
+              means = pd.Series(y[tr]).groupby(cats[tr]).mean()
+              out[te] = pd.Series(cats[te]).map(means).fillna(y[tr].mean()).to_numpy()
+          return out
+      ```

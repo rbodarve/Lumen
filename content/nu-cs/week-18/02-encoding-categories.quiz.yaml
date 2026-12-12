@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does one-hot encoding tell a model about the categories?"
+    choices:
+      - "That they have an order"
+      - "Nothing about order: every pair is equally different"
+      - "Their average target value"
+      - "Their frequency"
+    answer: 1
+    explain: "That is why it is the safe default for nominal categories."
+
+  - id: q2
+    type: mcq
+    prompt: "The notebook codes damage as cracked screen = 0, dent = 1, water = 2. What does a linear model wrongly assume?"
+    choices:
+      - "That the classes are balanced"
+      - "That dent lies halfway between the others and water is twice a dent"
+      - "That damage is missing"
+      - "Nothing; integer codes are always safe"
+    answer: 1
+    explain: "Integer codes are read as amounts."
+
+  - id: q3
+    type: mcq
+    prompt: "What is scikit-learn's LabelEncoder meant for?"
+    choices: ["Ordered features", "Unordered features", "The target labels y", "Text"]
+    answer: 2
+    explain: "For features use OrdinalEncoder or OneHotEncoder."
+
+  - id: q4
+    type: short
+    prompt: "On pure-noise data, what training accuracy did naive target encoding reach? Give 3 decimals."
+    answer: ["0.743"]
+    explain: "Test accuracy was 0.537: nothing real was learned."
+
+  - id: q5
+    type: mcq
+    prompt: "How does TargetEncoder avoid the leak during fit_transform?"
+    choices:
+      - "It ignores rare categories"
+      - "It encodes each fold with means computed on the other folds"
+      - "It uses the test set"
+      - "It one-hot encodes first"
+    answer: 1
+    explain: "Cross-fitting: no row sees its own label. It also shrinks rare-level means towards the overall mean."
+
+  - id: q6
+    type: multi
+    prompt: "Why prefer OneHotEncoder(handle_unknown='ignore') to pd.get_dummies on separate frames? Select all."
+    choices:
+      - "It learns the categories from the training rows"
+      - "Any new frame gets the same columns"
+      - "An unseen category becomes all zeros instead of an error"
+      - "It produces fewer columns"
+    answer: [0, 1, 2]
+    explain: "It produces the same width as one-hot by get_dummies."

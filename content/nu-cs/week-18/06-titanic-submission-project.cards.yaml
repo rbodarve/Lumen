@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Titanic files"
+    back: "train.csv 891 rows with labels; test.csv 418 rows without; gender_submission.csv: the format, with a women-survive baseline."
+  - id: c2
+    front: "Preparing a test file"
+    back: "Use the training fill values, encodings and scaling, unchanged. Align columns to the training columns."
+  - id: c3
+    front: "get_dummies on separate files"
+    back: "Columns differ when a category is missing from one file → ValueError at predict. Fix: reindex or a fitted OneHotEncoder."
+  - id: c4
+    front: "Submission checklist"
+    back: "Right row count (418), exact header (PassengerId, Survived), 0/1 integers, IDs taken from test.csv."
+  - id: c5
+    front: "Solved model vs gender baseline"
+    back: "Validation accuracy 0.799; agrees with 'women survive' on 94% of test passengers."
+  - id: c6
+    front: "Course project requirements"
+    back: "Real data; compare with at least one other approach; notebook; ACM paper; ≥ 2 figures; ≥ 3 references; 5 rubric criteria × 20 points."

@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the Survived column in gender_submission.csv?"
+    choices:
+      - "The true answers for the test passengers"
+      - "A baseline rule: women survive, men do not"
+      - "The training labels"
+      - "Random guesses"
+    answer: 1
+    explain: "test.csv has no labels; the competition scores your uploaded file."
+
+  - id: q2
+    type: mcq
+    prompt: "Which mean should fill the missing test ages?"
+    choices: ["The test mean (30.27)", "The training mean (29.70)", "Zero", "The median of both files together"]
+    answer: 1
+    explain: "Apply the training-time preparation unchanged to new data."
+
+  - id: q3
+    type: mcq
+    prompt: "If the test file has no Queenstown passengers, what happens when get_dummies runs on each file separately?"
+    choices:
+      - "Nothing; predict still works"
+      - "The test frame lacks Embarked_Q and predict raises a ValueError about feature names"
+      - "Queenstown passengers are invented"
+      - "The model retrains"
+    answer: 1
+    explain: "Align with reindex(columns=train_columns, fill_value=False) or use a fitted OneHotEncoder."
+
+  - id: q4
+    type: short
+    prompt: "What exact column name does the sample submission use for the passenger number?"
+    answer: ["PassengerId"]
+    explain: "The notebook writes PassengerID, which differs by one capital letter."
+
+  - id: q5
+    type: mcq
+    prompt: "The project specification lets you compare existing algorithms. What must a project that proposes a new algorithm add?"
+    choices:
+      - "Nothing more"
+      - "A comparison with at least one other approach"
+      - "A toy dataset"
+      - "A video"
+    answer: 1
+    explain: "It also needs at least two figures and at least three references."
+
+  - id: q6
+    type: multi
+    prompt: "Which are requirements of the course project? Select all."
+    choices:
+      - "Realistic data, not toy datasets"
+      - "At least two figures of quantitative results"
+      - "At least three references to published work"
+      - "A deep neural network"
+    answer: [0, 1, 2]
+    explain: "Any algorithm is allowed; start simple."

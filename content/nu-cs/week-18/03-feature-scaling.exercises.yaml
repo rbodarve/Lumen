@@ -1,0 +1,83 @@
+exercises:
+  - id: e1
+    title: Three scalers by hand
+    minutes: 15
+    prompt: |
+      Write `scale(train, test, method)` for 1-D numpy arrays. `method` is "minmax", "zscore" or "robust". Compute the statistics
+      from `train` only (z-score uses the population SD, `np.std`; robust uses `np.percentile` at 25 and 75) and return
+      `(train_scaled, test_scaled)`.
+    starter: |
+      import numpy as np
+
+
+      def scale(train, test, method):
+          return np.asarray(train, float), np.asarray(test, float)
+    checks:
+      - name: "matches scikit-learn"
+        code: |
+          import numpy as np
+          from sklearn.preprocessing import MinMaxScaler, StandardScaler, RobustScaler
+          tr = np.r_[np.linspace(0, 40, 99), 100.0]; te = np.array([-5.0, 20.0, 150.0])
+          for m, S in [("minmax", MinMaxScaler), ("zscore", StandardScaler), ("robust", RobustScaler)]:
+              a, b = student.scale(tr, te, m)
+              s = S().fit(tr[:, None])
+              assert np.allclose(a, s.transform(tr[:, None]).ravel()) and np.allclose(b, s.transform(te[:, None]).ravel()), m
+      - name: "outlier positions"
+        code: |
+          import numpy as np
+          tr = np.r_[np.linspace(0, 40, 99), 100.0]
+          assert abs(student.scale(tr, tr, "zscore")[0][-1] - 5.628) < 0.001
+          assert abs(student.scale(tr, tr, "robust")[0][-1] - 3.949) < 0.001
+    hints:
+      - "Robust: `q1, q3 = np.percentile(train, [25, 75])`; divide by `q3 - q1` after subtracting `np.median(train)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def scale(train, test, method):
+          tr, te = np.asarray(train, float), np.asarray(test, float)
+          if method == "minmax":
+              c, s = tr.min(), tr.max() - tr.min()
+          elif method == "zscore":
+              c, s = tr.mean(), tr.std()
+          else:
+              q1, q3 = np.percentile(tr, [25, 75])
+              c, s = np.median(tr), q3 - q1
+          return (tr - c) / s, (te - c) / s
+      ```
+
+  - id: e2
+    title: Who needs scaling?
+    minutes: 10
+    prompt: |
+      Write `raw_vs_scaled(model, X, y)` that returns `(raw, scaled)`: the mean 5-fold `cross_val_score` of `model` on X, and of
+      `make_pipeline(StandardScaler(), model)`. On the wine data, KNN must gain a lot and a tree nothing.
+    starter: |
+      def raw_vs_scaled(model, X, y):
+          return 0.0, 0.0
+    checks:
+      - name: "wine"
+        code: |
+          from sklearn.datasets import load_wine
+          from sklearn.neighbors import KNeighborsClassifier
+          from sklearn.tree import DecisionTreeClassifier
+          X, y = load_wine(return_X_y=True)
+          r, s = student.raw_vs_scaled(KNeighborsClassifier(), X, y)
+          assert abs(r - 0.691) < 0.001 and abs(s - 0.949) < 0.001
+          r, s = student.raw_vs_scaled(DecisionTreeClassifier(random_state=0), X, y)
+          assert abs(r - s) < 1e-9
+    hints:
+      - "The pipeline refits the scaler inside each fold."
+    solution: |
+      ```python
+      from sklearn.model_selection import cross_val_score
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+
+
+      def raw_vs_scaled(model, X, y):
+          raw = cross_val_score(model, X, y, cv=5).mean()
+          scaled = cross_val_score(make_pipeline(StandardScaler(), model), X, y, cv=5).mean()
+          return float(raw), float(scaled)
+      ```

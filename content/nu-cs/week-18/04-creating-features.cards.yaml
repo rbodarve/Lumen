@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Interaction term"
+    back: "A product such as x1·x2, for when one feature's effect depends on another. Demo: R² 0.844 → 0.993."
+  - id: c2
+    front: "PolynomialFeatures(2) on two inputs"
+    back: "1, x1, x2, x1², x1·x2, x2²: six columns. Degree 2 on 30 features gives 496."
+  - id: c3
+    front: "Notebook toy features (x2 = 10·x1)"
+    back: "corr(x1, x2) = 1 and x1·x2 = 10·x1²: created columns that only duplicate existing information."
+  - id: c4
+    front: "Regex (\\d+)(?=GB) on '4/128GB'"
+    back: "Captures 128 (storage). For RAM and storage use (\\d+)/(\\d+)GB."
+  - id: c5
+    front: "Check an extractor"
+    back: "Compare with a trusted column: extracted memory equals memory_size in 904 of 908 phones, so it is storage."
+  - id: c6
+    front: "Age features"
+    back: "Subtract from a fixed, documented reference date, not datetime.now()."

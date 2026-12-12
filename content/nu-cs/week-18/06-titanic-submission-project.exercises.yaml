@@ -1,0 +1,82 @@
+exercises:
+  - id: e1
+    title: Prepare train and test the same way
+    minutes: 20
+    prompt: |
+      Write `prepare(train, test)` for Titanic-like DataFrames. Keep the columns Pclass, Sex, Age, SibSp, Parch and Embarked. Fill
+      missing Age in **both** frames with the mean age of `train`, one-hot encode Sex, Pclass and Embarked with `pd.get_dummies`, and
+      return `(X_train, X_test)` where `X_test` has exactly the columns of `X_train` in the same order (missing columns filled with
+      False, extra columns dropped).
+    starter: |
+      import pandas as pd
+
+
+      def prepare(train, test):
+          cols = ["Pclass", "Sex", "Age", "SibSp", "Parch", "Embarked"]
+          a = train[cols].fillna({"Age": train["Age"].mean()})
+          b = test[cols].fillna({"Age": test["Age"].mean()})
+          return (pd.get_dummies(a, columns=["Sex", "Pclass", "Embarked"]),
+                  pd.get_dummies(b, columns=["Sex", "Pclass", "Embarked"]))
+    checks:
+      - name: "training mean and aligned columns"
+        code: |
+          import numpy as np, pandas as pd
+          tr = pd.DataFrame({"Pclass": [1, 2, 3, 3], "Sex": ["male", "female", "male", "female"], "Age": [20.0, 40.0, np.nan, 30.0],
+                             "SibSp": [0, 1, 0, 0], "Parch": [0, 0, 1, 0], "Embarked": ["S", "C", "Q", "S"], "Survived": [0, 1, 0, 1]})
+          te = pd.DataFrame({"Pclass": [3, 1], "Sex": ["male", "male"], "Age": [np.nan, 80.0],
+                             "SibSp": [0, 0], "Parch": [0, 0], "Embarked": ["S", "S"]})
+          a, b = student.prepare(tr, te)
+          assert list(b.columns) == list(a.columns) and "Survived" not in a.columns
+          assert a["Age"].iloc[2] == 30.0 and b["Age"].iloc[0] == 30.0
+          assert b["Embarked_C"].astype(int).tolist() == [0, 0] and b["Pclass_2"].astype(int).tolist() == [0, 0]
+          assert len(a.columns) == 11
+    hints:
+      - "Compute `age = train['Age'].mean()` once and use it for both frames."
+      - "`b.reindex(columns=a.columns, fill_value=False)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def prepare(train, test):
+          cols = ["Pclass", "Sex", "Age", "SibSp", "Parch", "Embarked"]
+          age = train["Age"].mean()
+          enc = ["Sex", "Pclass", "Embarked"]
+          a = pd.get_dummies(train[cols].fillna({"Age": age}), columns=enc)
+          b = pd.get_dummies(test[cols].fillna({"Age": age}), columns=enc)
+          return a, b.reindex(columns=a.columns, fill_value=False)
+      ```
+
+  - id: e2
+    title: Write a valid submission
+    minutes: 10
+    prompt: |
+      Write `make_submission(test, preds)` that returns a DataFrame with exactly two columns, `PassengerId` (taken from
+      `test["PassengerId"]`) and `Survived` (the predictions as integers 0/1), one row per test passenger, in the test file's order.
+    starter: |
+      import pandas as pd
+
+
+      def make_submission(test, preds):
+          return pd.DataFrame({"PassengerID": range(len(preds)), "Survived": preds})
+    checks:
+      - name: "format"
+        code: |
+          import numpy as np, pandas as pd
+          te = pd.DataFrame({"PassengerId": [895, 892, 900], "Age": [1, 2, 3]})
+          s = student.make_submission(te, np.array([True, False, True]))
+          assert list(s.columns) == ["PassengerId", "Survived"]
+          assert s["PassengerId"].tolist() == [895, 892, 900]
+          assert s["Survived"].tolist() == [1, 0, 1] and str(s["Survived"].dtype).startswith("int")
+    hints:
+      - "`np.asarray(preds).astype(int)`; use `.to_numpy()` on the ID column to avoid index surprises."
+    solution: |
+      ```python
+      import numpy as np
+      import pandas as pd
+
+
+      def make_submission(test, preds):
+          return pd.DataFrame({"PassengerId": test["PassengerId"].to_numpy(),
+                               "Survived": np.asarray(preds).astype(int)})
+      ```

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Four feature types (notebook)"
+    back: "Numerical, categorical, text, time series."
+  - id: c2
+    front: "Feature selection vs feature engineering"
+    back: "Selection keeps useful columns; engineering creates or changes columns."
+  - id: c3
+    front: "Mean vs median imputation"
+    back: "Mean for symmetric data; median for skewed data or outliers. Mode for categories; interpolation for ordered rows."
+  - id: c4
+    front: "Where fill values come from"
+    back: "Training rows only. Apply the same values to test rows; put the imputer in a Pipeline."
+  - id: c5
+    front: "add_indicator=True"
+    back: "SimpleImputer adds a 0/1 column marking which values were missing, so the model can use missingness as a signal."
+  - id: c6
+    front: "Phone data: dropna() everywhere vs on used columns"
+    back: "780 vs 1 016 of 1 224 rows. 236 phones lost only to columns the model never used."

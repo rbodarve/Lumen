@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the difference between feature selection and feature engineering?"
+    choices:
+      - "They are the same thing"
+      - "Selection keeps the useful columns; engineering creates or changes columns"
+      - "Selection creates columns; engineering removes them"
+      - "Selection is for text; engineering is for numbers"
+    answer: 1
+    explain: "Both aim to give the model the signal in a usable form."
+
+  - id: q2
+    type: mcq
+    prompt: "Which fill value suits a skewed price column with a few very expensive phones?"
+    choices: ["Mean", "Median", "Mode", "Interpolation"]
+    answer: 1
+    explain: "The median barely moves when a few extreme values are added."
+
+  - id: q3
+    type: short
+    prompt: "Salaries 50 000, 60 000, 55 000, missing, 65 000. What does linear interpolation fill in?"
+    answer: ["60000", "60 000", "60,000"]
+    explain: "Halfway between its neighbours 55 000 and 65 000."
+
+  - id: q4
+    type: mcq
+    prompt: "From which rows should an imputer learn its fill values?"
+    choices: ["All rows", "The test rows", "The training rows only", "Any random half"]
+    answer: 2
+    explain: "Then apply the same values to validation, test and future rows."
+
+  - id: q5
+    type: short
+    prompt: "The phone table has 1 224 rows. How many survive df.dropna() on all columns?"
+    answer: ["780"]
+    explain: "Dropping only where used columns are missing keeps 1 016."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements are true? Select all."
+    choices:
+      - "SimpleImputer(add_indicator=True) adds a 0/1 'was missing' column"
+      - "Interpolation suits a shuffled table of phones"
+      - "Putting the imputer in a Pipeline refits it in each cross-validation round"
+      - "Mode imputation suits categorical columns"
+    answer: [0, 2, 3]
+    explain: "Interpolation needs a meaningful row order, such as time."

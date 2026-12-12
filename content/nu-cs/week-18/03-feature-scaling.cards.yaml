@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Min-max scaling"
+    back: "(x − min) / (max − min); training values in [0, 1]. Sensitive to outliers."
+  - id: c2
+    front: "Z-score scaling"
+    back: "(x − mean) / sd; mean 0, SD 1. Reduces but does not remove the effect of outliers."
+  - id: c3
+    front: "Robust scaling"
+    back: "(x − median) / IQR. One step, not iterative. Median and IQR barely move for a few outliers."
+  - id: c4
+    front: "99 values in 0–40 plus 100: where do they land?"
+    back: "Min-max 0–0.40 (outlier 1.0); z-score −1.48–1.36 (5.63); robust −1.00–0.98 (3.95)."
+  - id: c5
+    front: "Wine, 5-fold: KNN and tree, raw vs scaled"
+    back: "KNN 0.691 → 0.949. Tree 0.888 → 0.888."
+  - id: c6
+    front: "Which models need scaling?"
+    back: "Distance, variance or gradient based: KNN, SVM, k-means, PCA, regularised linear models, neural nets. Not trees or forests."

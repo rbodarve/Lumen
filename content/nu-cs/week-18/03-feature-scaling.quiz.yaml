@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Bedrooms range 1–5 and area 500–2 000 sq ft. Without scaling, what decides KNN distances?"
+    choices: ["Bedrooms", "Area", "Both equally", "Neither"]
+    answer: 1
+    explain: "Area differences are hundreds of units; bedroom differences are a few."
+
+  - id: q2
+    type: short
+    prompt: "Min-max scaling on training values min 10, max 50. What does 30 become?"
+    answer: ["0.5"]
+    explain: "(30 − 10) / (50 − 10) = 0.5."
+
+  - id: q3
+    type: mcq
+    prompt: "99 values in 0–40 plus one 100. Which scaler keeps the typical values in roughly −1 to 1 and is least moved by the outlier?"
+    choices: ["Min-max", "Z-score", "Robust (median and IQR)", "None of them"]
+    answer: 2
+    explain: "Robust: typical values −1.00 to 0.98; the outlier lands at 3.95."
+
+  - id: q4
+    type: mcq
+    prompt: "Does z-score scaling make an outlier harmless?"
+    choices:
+      - "Yes, the deck says it avoids the outlier issue"
+      - "No: the outlier still inflates the mean and SD and lands far out (5.6 here)"
+      - "Yes, because the mean is robust"
+      - "Only for trees"
+    answer: 1
+    explain: "It reduces the problem; robust scaling is the scaler designed for outliers."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does a decision tree not need scaling?"
+    choices:
+      - "Trees ignore numeric features"
+      - "A split only compares x with a threshold, and rescaling keeps the order of values"
+      - "Trees scale internally"
+      - "Trees use the median"
+    answer: 1
+    explain: "On wine, the tree scored 0.888 with and without scaling."
+
+  - id: q6
+    type: multi
+    prompt: "Which models usually need feature scaling? Select all."
+    choices: ["KNN", "SVM", "Random forest", "Logistic regression trained by gradient descent"]
+    answer: [0, 1, 3]
+    explain: "On wine, KNN went from 0.691 to 0.949 with scaling."

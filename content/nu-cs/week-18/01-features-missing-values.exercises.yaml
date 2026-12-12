@@ -1,0 +1,66 @@
+exercises:
+  - id: e1
+    title: Fill from the training rows
+    minutes: 15
+    prompt: |
+      Write `fill_missing(train, test, col, strategy)` for pandas DataFrames. `strategy` is "mean", "median" or "mode". Compute the
+      fill value from `train[col]` only, fill the gaps of `col` in copies of both frames, and return `(train_filled, test_filled)`.
+      Do not change the frames you were given.
+    starter: |
+      def fill_missing(train, test, col, strategy):
+          return train, test
+    checks:
+      - name: "uses training statistics"
+        code: |
+          import numpy as np, pandas as pd
+          tr = pd.DataFrame({"a": [1.0, 2.0, np.nan, 9.0]})
+          te = pd.DataFrame({"a": [np.nan, 100.0, 100.0]})
+          a, b = student.fill_missing(tr, te, "a", "mean")
+          assert a["a"].tolist() == [1.0, 2.0, 4.0, 9.0] and b["a"].tolist() == [4.0, 100.0, 100.0]
+          a, b = student.fill_missing(tr, te, "a", "median")
+          assert a["a"].iloc[2] == 2.0 and b["a"].iloc[0] == 2.0
+          assert np.isnan(tr["a"].iloc[2]) and np.isnan(te["a"].iloc[0])
+      - name: "mode for categories"
+        code: |
+          import numpy as np, pandas as pd
+          tr = pd.DataFrame({"c": ["S", "S", "C", None]})
+          te = pd.DataFrame({"c": [None, "Q"]})
+          a, b = student.fill_missing(tr, te, "c", "mode")
+          assert a["c"].tolist() == ["S", "S", "C", "S"] and b["c"].tolist() == ["S", "Q"]
+    hints:
+      - "`value = train[col].mean()`, `.median()`, or `.mode()[0]`."
+      - "`out = train.copy(); out[col] = out[col].fillna(value)`."
+    solution: |
+      ```python
+      def fill_missing(train, test, col, strategy):
+          s = train[col]
+          value = {"mean": s.mean, "median": s.median, "mode": lambda: s.mode()[0]}[strategy]()
+          a, b = train.copy(), test.copy()
+          a[col] = a[col].fillna(value)
+          b[col] = b[col].fillna(value)
+          return a, b
+      ```
+
+  - id: e2
+    title: Count the rows dropna costs
+    minutes: 10
+    prompt: |
+      Write `rows_kept(df, used)` that returns `(all_cols, used_cols)`: the number of rows left after `dropna()` on every column, and
+      after `dropna` only on the columns listed in `used`.
+    starter: |
+      def rows_kept(df, used):
+          return len(df), len(df)
+    checks:
+      - name: "toy table"
+        code: |
+          import numpy as np, pandas as pd
+          df = pd.DataFrame({"price": [1, 2, 3, 4, 5], "low": [np.nan, np.nan, 1, 2, np.nan], "size": [5, np.nan, 6, 6, 7]})
+          assert student.rows_kept(df, ["price", "size"]) == (2, 4)
+          assert student.rows_kept(df, ["price"]) == (2, 5)
+    hints:
+      - "`len(df.dropna(subset=used))`."
+    solution: |
+      ```python
+      def rows_kept(df, used):
+          return len(df.dropna()), len(df.dropna(subset=used))
+      ```

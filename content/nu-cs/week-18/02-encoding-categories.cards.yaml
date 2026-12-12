@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "One-hot encoding"
+    back: "One 0/1 column per category. No order implied. Safe default for nominal categories; wide for many levels."
+  - id: c2
+    front: "get_dummies vs OneHotEncoder"
+    back: "get_dummies builds columns from the frame it sees; OneHotEncoder learns categories on training rows and keeps columns aligned."
+  - id: c3
+    front: "When is an ordinal code right?"
+    back: "Only when the categories have a real order (small < medium < large). Use OrdinalEncoder with an explicit order."
+  - id: c4
+    front: "LabelEncoder"
+    back: "For the target y. Orders alphabetically. Not for features."
+  - id: c5
+    front: "Naive target encoding on noise"
+    back: "Train accuracy 0.743, test 0.537: each row's own label leaks into its encoding."
+  - id: c6
+    front: "TargetEncoder (sklearn ≥ 1.3)"
+    back: "Cross-fits during fit_transform (each fold encoded from other folds) and shrinks rare levels towards the overall mean."

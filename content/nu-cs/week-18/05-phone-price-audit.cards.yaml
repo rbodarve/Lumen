@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Phone notebook colour bug"
+    back: "Substring match: 'red' in 'Redmi'. 74 of 94 'Red' phones are Redmis. Whole-word matching: 21 red phones."
+  - id: c2
+    front: "Scaling before the split"
+    back: "Leaks test min/max into training. No effect on linear regression predictions; changes KNN distances."
+  - id: c3
+    front: "Scaled target"
+    back: "Errors come out in scaled units (MSE 0.00883). Keep the target in its units or use TransformedTargetRegressor."
+  - id: c4
+    front: "k chosen on the test set"
+    back: "The test score is then optimistic. Use GridSearchCV on training rows."
+  - id: c5
+    front: "Fair phone rebuild (1 016 phones)"
+    back: "Mean baseline RMSE 8 841; KNN (k=6) R² 0.565, RMSE 5 833; linear regression R² 0.715, RMSE 4 720."
+  - id: c6
+    front: "Log target on the phone prices"
+    back: "Test R² 0.643, worse than 0.715 on this split. Try transforms, but measure them."
