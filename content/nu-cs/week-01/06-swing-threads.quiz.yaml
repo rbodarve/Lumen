@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A button listener runs a loop that takes 5 seconds. What does the user see?"
+    choices:
+      - "The window keeps working; the loop runs in the background"
+      - "The window freezes for 5 seconds, because the listener runs on the event dispatch thread"
+      - "Java throws an exception after 1 second"
+      - "The loop is skipped"
+    answer: 1
+    explain: "Listeners run on the EDT, the only thread that repaints and handles clicks. Move slow work to a SwingWorker."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the difference between `t.start()` and `t.run()` on a Thread?"
+    choices:
+      - "None"
+      - "start() runs the task on a new thread; run() runs it on the current thread like a normal method"
+      - "run() is faster"
+      - "start() can only be called from main"
+    answer: 1
+    explain: "Only start() creates a new thread of execution."
+
+  - id: q3
+    type: multi
+    prompt: "Which keep a counter correct when many threads increment it? (choose all that apply)"
+    choices:
+      - "A synchronized increment method"
+      - "AtomicInteger.incrementAndGet()"
+      - "A plain int field with count++"
+      - "Making the field public"
+    answer: [0, 1]
+    explain: "count++ is read-add-write, so two threads can overwrite each other's update."
+
+  - id: q4
+    type: mcq
+    prompt: "Which layout manager places components in North, South, East, West and Center areas?"
+    choices: ["FlowLayout", "GridLayout", "BorderLayout", "BoxLayout"]
+    answer: 2
+    explain: "BorderLayout has five regions. It is the default layout of a JFrame's content pane."
+
+  - id: q5
+    type: mcq
+    prompt: "In a SwingWorker, which method runs on the event dispatch thread?"
+    choices: ["doInBackground()", "done()", "Both", "Neither"]
+    answer: 1
+    explain: "doInBackground() runs on a worker thread. done() runs on the EDT, so it may update components."
+
+  - id: q6
+    type: short
+    prompt: "Which method makes the current thread wait until thread `t` has finished? (method name only)"
+    answer: ["join", "join()", "t.join()"]
+    explain: "t.join() blocks until t terminates. It throws InterruptedException."

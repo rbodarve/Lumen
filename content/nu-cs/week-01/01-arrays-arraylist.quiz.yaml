@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "`list` is a `List<Integer>` holding `[5, 2, 9]`. What does `list.remove(2)` do?"
+    choices:
+      - "Removes the value 2, leaving [5, 9]"
+      - "Removes the element at index 2, leaving [5, 2]"
+      - "Throws an exception"
+      - "Removes every 2"
+    answer: 1
+    explain: "An `int` argument picks `remove(int index)`. To remove the value 2, call `remove(Integer.valueOf(2))`."
+
+  - id: q2
+    type: mcq
+    prompt: |
+      What does this print?
+
+      ```java
+      List<Integer> xs = new ArrayList<>(List.of(1000, 1000));
+      System.out.println(xs.get(0) == xs.get(1));
+      ```
+    choices: ["true", "false", "It does not compile", "It depends on the JVM, but usually true"]
+    answer: 1
+    explain: "`==` on two Integer objects compares identity. Only -128 to 127 are cached, so 1000 gives two different objects. Use equals()."
+
+  - id: q3
+    type: mcq
+    prompt: "A loop walks indexes 0 to size-1 and calls `list.remove(i)` on matches, then `i++`. What goes wrong?"
+    choices:
+      - "Nothing"
+      - "It throws ConcurrentModificationException"
+      - "After a removal, the next element shifts into index i and is skipped"
+      - "It removes the wrong element"
+    answer: 2
+    explain: "Removal shifts later elements left. Loop backwards, step i back after a removal, or use removeIf."
+
+  - id: q4
+    type: short
+    prompt: "`int[] xs = {1, 2};` What is `(double) (xs[0] + xs[1]) / xs.length`? (number only)"
+    answer: ["1.5"]
+    explain: "The cast makes the division real: 3.0 / 2 = 1.5. Without the cast, 3 / 2 is 1."
+
+  - id: q5
+    type: multi
+    prompt: "Which statements are true? (choose all that apply)"
+    choices:
+      - "An array's length can change after it is created"
+      - "An ArrayList can hold `int` values directly, without boxing"
+      - "`List.of(15).contains((short) 15)` is false"
+      - "Removing inside a for-each loop over a list throws ConcurrentModificationException"
+    answer: [2, 3]
+    explain: "Arrays are fixed-length. ArrayLists hold objects, so ints are boxed. A Short never equals an Integer."

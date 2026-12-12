@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Exception vs syntax error"
+    back: "An exception happens while the program runs. A syntax error is found by the compiler before it runs."
+  - id: c2
+    front: "How to read a stack trace"
+    back: "Top line: type and message. First `at` line: where it happened. Each later line: the caller of the line above."
+  - id: c3
+    front: "Checked vs unchecked exception"
+    back: "Checked (subclass of Exception, not RuntimeException): you must catch it or declare `throws`. Unchecked (RuntimeException): no rule, usually a bug."
+  - id: c4
+    front: "Order of catch blocks"
+    back: "Specific types first, general last. The first matching block runs; a general one first makes later ones unreachable."
+  - id: c5
+    front: "try-with-resources"
+    back: "`try (var r = ...) { }` closes r automatically (it must be AutoCloseable), even after an exception."
+  - id: c6
+    front: "How to write a custom checked exception"
+    back: "`class MyException extends Exception { MyException(String m) { super(m); } }`, then `throw new MyException(...)`."
+  - id: c7
+    front: "Why not validate user input with assert?"
+    back: "Assertions are off unless you run with -ea, so the check may never run. Use if + exception for input."

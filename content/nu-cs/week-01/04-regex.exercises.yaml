@@ -1,0 +1,58 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: Validate student numbers and passwords
+    minutes: 20
+    prompt: |
+      Write two methods and test each with the given inputs:
+      - `isStudentNo(String s)`: 4 digits, a dash, then 7 digits, for example `2023-1234567`.
+        Test: `2023-1234567` (true), `2023-123456` (false), `23-1234567` (false).
+      - `isStrongPassword(String s)`: at least 8 characters, with at least one digit, one lowercase and one
+        uppercase letter. Test: `Lumen2026` (true), `lumen2026` (false), `Lu2` (false).
+    hints:
+      - "Student number: `\\\\d{4}-\\\\d{7}` with matches()."
+      - "Password: one lookahead per rule, `(?=.*\\\\d)(?=.*[a-z])(?=.*[A-Z])`, then `.{8,}`."
+    solution: |
+      ```java
+      import java.util.regex.Pattern;
+
+      public class Main {
+          static final Pattern STUDENT = Pattern.compile("\\d{4}-\\d{7}");
+          static final Pattern STRONG = Pattern.compile("(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,}");
+
+          static boolean isStudentNo(String s) { return STUDENT.matcher(s).matches(); }
+          static boolean isStrongPassword(String s) { return STRONG.matcher(s).matches(); }
+
+          public static void main(String[] args) {
+              for (String s : new String[] {"2023-1234567", "2023-123456", "23-1234567"})
+                  System.out.println(s + " " + isStudentNo(s));        // true false false
+              for (String s : new String[] {"Lumen2026", "lumen2026", "Lu2"})
+                  System.out.println(s + " " + isStrongPassword(s));   // true false false
+          }
+      }
+      ```
+
+  - id: e2
+    title: Pull every date out of a text
+    minutes: 20
+    prompt: |
+      Given `"Prelims 2024-02-14, midterms 2024-03-20, finals 2024-04-30."`, print each date as
+      `month/day/year`, for example `02/14/2024`. Use `find()` in a loop and named groups.
+    hints:
+      - "Pattern: `(?<y>\\\\d{4})-(?<m>\\\\d{2})-(?<d>\\\\d{2})`."
+      - "`m.group(\"m\") + \"/\" + m.group(\"d\") + \"/\" + m.group(\"y\")`."
+    solution: |
+      ```java
+      import java.util.regex.*;
+
+      public class Main {
+          public static void main(String[] args) {
+              String text = "Prelims 2024-02-14, midterms 2024-03-20, finals 2024-04-30.";
+              Matcher m = Pattern.compile("(?<y>\\d{4})-(?<m>\\d{2})-(?<d>\\d{2})").matcher(text);
+              while (m.find()) {
+                  System.out.println(m.group("m") + "/" + m.group("d") + "/" + m.group("y"));
+              }
+              // 02/14/2024  03/20/2024  04/30/2024
+          }
+      }
+      ```

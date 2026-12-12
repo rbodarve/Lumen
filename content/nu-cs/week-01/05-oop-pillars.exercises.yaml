@@ -1,0 +1,89 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: An encapsulated bank account
+    minutes: 25
+    prompt: |
+      Write a class `Account` with a private `balance`. Give it `deposit(double)`, `withdraw(double)` and
+      `getBalance()`. Rules: amounts must be positive, and a withdrawal may not take the balance below 0.
+      Throw `IllegalArgumentException` (or `IllegalStateException` for too little money) when a rule is broken.
+      In `main`: deposit 500, withdraw 200, then try to withdraw 1000, and print the balance (300.0) and the error message.
+    hints:
+      - "Check the argument first: `if (amount <= 0) throw new IllegalArgumentException(...)`."
+      - "Catch the exception in main and print `e.getMessage()`."
+    solution: |
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              Account a = new Account();
+              a.deposit(500);
+              a.withdraw(200);
+              try {
+                  a.withdraw(1000);
+              } catch (IllegalStateException e) {
+                  System.out.println("Refused: " + e.getMessage());
+              }
+              System.out.println(a.getBalance());    // 300.0
+          }
+      }
+
+      class Account {
+          private double balance;
+
+          public double getBalance() { return balance; }
+
+          public void deposit(double amount) {
+              if (amount <= 0) throw new IllegalArgumentException("amount must be positive");
+              balance += amount;
+          }
+
+          public void withdraw(double amount) {
+              if (amount <= 0) throw new IllegalArgumentException("amount must be positive");
+              if (amount > balance) throw new IllegalStateException("not enough money (balance " + balance + ")");
+              balance -= amount;
+          }
+      }
+      ```
+
+  - id: e2
+    title: Shapes and polymorphism
+    minutes: 25
+    prompt: |
+      Write a parent class `Shape` with a method `double area()` that returns 0, and two subclasses `Circle(r)` and
+      `Rectangle(w, h)` that override it. Put one of each in a `List<Shape>`, loop over it, and print each area
+      and the total. There must be no `instanceof` in the loop.
+    hints:
+      - "Mark each override with `@Override`."
+      - "`Math.PI * r * r` for the circle. Print with `String.format(\"%.2f\", x)`."
+    solution: |
+      ```java
+      import java.util.List;
+
+      public class Main {
+          public static void main(String[] args) {
+              List<Shape> shapes = List.of(new Circle(1), new Rectangle(2, 3));
+              double total = 0;
+              for (Shape s : shapes) {
+                  System.out.println(s.getClass().getSimpleName() + " " + String.format("%.2f", s.area()));
+                  total += s.area();
+              }
+              System.out.println("total " + String.format("%.2f", total));   // Circle 3.14, Rectangle 6.00, total 9.14
+          }
+      }
+
+      class Shape {
+          double area() { return 0; }
+      }
+
+      class Circle extends Shape {
+          private final double r;
+          Circle(double r) { this.r = r; }
+          @Override double area() { return Math.PI * r * r; }
+      }
+
+      class Rectangle extends Shape {
+          private final double w, h;
+          Rectangle(double w, double h) { this.w = w; this.h = h; }
+          @Override double area() { return w * h; }
+      }
+      ```

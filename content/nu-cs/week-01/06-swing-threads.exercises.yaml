@@ -1,0 +1,92 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: See a lost update, then fix it
+    minutes: 25
+    prompt: |
+      Start 4 threads that each call `increment()` 100,000 times on one shared counter, then `join()` them all.
+      1. With a plain `count++`, print the result. Run it a few times: it is usually below 400,000.
+      2. Fix it twice: once with `synchronized`, once with `AtomicInteger`. Both must print exactly 400000.
+    hints:
+      - "Keep the threads in an array, so you can `start()` them all first and then `join()` them all."
+      - "`main` needs `throws InterruptedException` because of `join()`."
+    solution: |
+      ```java
+      import java.util.concurrent.atomic.AtomicInteger;
+
+      public class Main {
+          static int plain = 0;
+          static int synced = 0;
+          static final AtomicInteger atomic = new AtomicInteger();
+
+          static synchronized void syncedIncrement() { synced++; }
+
+          public static void main(String[] args) throws InterruptedException {
+              Thread[] ts = new Thread[4];
+              for (int i = 0; i < ts.length; i++) {
+                  ts[i] = new Thread(() -> {
+                      for (int k = 0; k < 100_000; k++) {
+                          plain++;                    // unsafe: read-add-write can interleave
+                          syncedIncrement();
+                          atomic.incrementAndGet();
+                      }
+                  });
+                  ts[i].start();
+              }
+              for (Thread t : ts) t.join();
+              System.out.println("plain  " + plain + " (usually < 400000)");
+              System.out.println("synced " + synced);           // 400000
+              System.out.println("atomic " + atomic.get());     // 400000
+          }
+      }
+      ```
+
+  - id: e2
+    title: A window that stays responsive
+    minutes: 35
+    prompt: |
+      Build a Swing window with a button `Compute` and a label. A click computes the sum of 1..2,000,000,000
+      (it takes a few seconds), then shows it in the label. While it runs, the window must still repaint,
+      and the button must be disabled. First write it the wrong way, with the loop inside the listener,
+      and see the freeze. Then fix it with `SwingWorker`. The sum is 2000000001000000000.
+    hints:
+      - "Build the frame inside `SwingUtilities.invokeLater(...)`, and use `EXIT_ON_CLOSE`."
+      - "`doInBackground()` returns the `Long`. `done()` calls `get()` and updates the label and button."
+      - "Use a `long` accumulator; an `int` overflows."
+    solution: |
+      ```java
+      import javax.swing.*;
+      import java.awt.*;
+
+      public class Main {
+          public static void main(String[] args) {
+              SwingUtilities.invokeLater(() -> {
+                  JFrame f = new JFrame("Responsive");
+                  JButton button = new JButton("Compute");
+                  JLabel label = new JLabel("Click Compute");
+                  button.addActionListener(e -> {
+                      button.setEnabled(false);
+                      label.setText("Working...");
+                      new SwingWorker<Long, Void>() {
+                          @Override protected Long doInBackground() {
+                              long sum = 0;
+                              for (long i = 1; i <= 2_000_000_000L; i++) sum += i;
+                              return sum;
+                          }
+                          @Override protected void done() {
+                              try { label.setText("Sum: " + get()); }
+                              catch (Exception ex) { label.setText("Failed: " + ex.getMessage()); }
+                              button.setEnabled(true);
+                          }
+                      }.execute();
+                  });
+                  f.setLayout(new FlowLayout());
+                  f.add(button);
+                  f.add(label);
+                  f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                  f.setSize(360, 100);
+                  f.setVisible(true);
+              });
+          }
+      }
+      ```

@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: |
+      What does this print?
+
+      ```java
+      class Person { void walk() { System.out.println("Can run"); } }
+      class Employee extends Person { @Override void walk() { System.out.println("Running fast"); } }
+      Person p = new Employee();
+      p.walk();
+      ```
+    choices: ["Can run", "Running fast", "Both lines", "Compile error"]
+    answer: 1
+    explain: "Dynamic dispatch: the object's class (Employee) decides which walk() runs, not the variable's type."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the main benefit of encapsulation?"
+    choices:
+      - "The code runs faster"
+      - "The class can guarantee its own rules (for example speed >= 0) and change its inside without breaking callers"
+      - "It lets a class extend two parents"
+      - "It removes the need for constructors"
+    answer: 1
+    explain: "Private fields plus checking methods keep every object valid, and hide details that may change."
+
+  - id: q3
+    type: multi
+    prompt: "Which are true about `super(name);` in a subclass constructor? (choose all that apply)"
+    choices:
+      - "It calls the parent class's constructor"
+      - "It must be the first statement of the constructor"
+      - "It can be called from any method"
+      - "It builds the parent part of the object before the child part"
+    answer: [0, 1, 3]
+    explain: "super(...) is only allowed as the first statement of a constructor."
+
+  - id: q4
+    type: mcq
+    prompt: "Two methods `area(int side)` and `area(int w, int h)` in one class are an example of:"
+    choices: ["Overriding", "Overloading", "Inheritance", "Encapsulation"]
+    answer: 1
+    explain: "Same name, different parameter lists, in one class: overloading. The compiler picks one from the arguments."
+
+  - id: q5
+    type: mcq
+    prompt: "A Car needs an Engine. What is the better design?"
+    choices:
+      - "class Car extends Engine"
+      - "class Engine extends Car"
+      - "Car has a private Engine field (composition)"
+      - "Make all Engine fields public"
+    answer: 2
+    explain: "Inheritance is for is-a. A car has an engine, so composition fits."

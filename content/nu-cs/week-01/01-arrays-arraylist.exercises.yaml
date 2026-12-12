@@ -1,0 +1,64 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+# Run a single file with: java Main.java   (JDK 21)
+exercises:
+  - id: e1
+    title: Remove every copy of a value
+    minutes: 20
+    prompt: |
+      Write `static void removeAll(List<Integer> list, int target)` that removes **every** element equal to
+      `target`. Test it in `main` with `[30, 15, 30, 30, 40]` and target `30`. The list must become `[15, 40]`.
+      Write it once with a backwards index loop. Then write it again with `removeIf`.
+    hints:
+      - "Start at `list.size() - 1` and count down to 0, so a removal never moves an unvisited element."
+      - "`list.get(i) == target` is safe here: `target` is an `int`, so the Integer is unboxed."
+    solution: |
+      ```java
+      import java.util.*;
+
+      public class Main {
+          static void removeAll(List<Integer> list, int target) {
+              for (int i = list.size() - 1; i >= 0; i--) {
+                  if (list.get(i) == target) list.remove(i);
+              }
+          }
+
+          public static void main(String[] args) {
+              List<Integer> a = new ArrayList<>(List.of(30, 15, 30, 30, 40));
+              removeAll(a, 30);
+              System.out.println(a);                 // [15, 40]
+
+              List<Integer> b = new ArrayList<>(List.of(30, 15, 30, 30, 40));
+              b.removeIf(v -> v == 30);
+              System.out.println(b);                 // [15, 40]
+          }
+      }
+      ```
+
+  - id: e2
+    title: Sum, average and product of an array
+    minutes: 20
+    prompt: |
+      Write a program that computes the sum, average and product of `int[] xs = {4, 8, 15, 16, 23, 42}`
+      in **one** loop. Print the average with 2 decimals. The product is 7,418,880. Check that it
+      would overflow an `int` if the array also held `1000`.
+    hints:
+      - "Keep `long sum` and `long product`, and start the product at 1."
+      - "`String.format(\"%.2f\", avg)` prints 2 decimals. Cast `sum` to `double` before dividing."
+      - "`Integer.MAX_VALUE` is 2,147,483,647."
+    solution: |
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              int[] xs = {4, 8, 15, 16, 23, 42};
+              long sum = 0, product = 1;
+              for (int v : xs) {
+                  sum += v;
+                  product *= v;
+              }
+              double avg = (double) sum / xs.length;
+              System.out.println("sum=" + sum + " avg=" + String.format("%.2f", avg) + " product=" + product);
+              // sum=108 avg=18.00 product=7418880
+              System.out.println(product * 1000 > Integer.MAX_VALUE);   // true: an int would overflow
+          }
+      }
+      ```

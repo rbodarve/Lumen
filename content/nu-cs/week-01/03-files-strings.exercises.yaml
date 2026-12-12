@@ -1,0 +1,70 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: Is the number in the file?
+    minutes: 20
+    prompt: |
+      Write `static boolean contains(Path file, int n)` that reads a file holding numbers separated by spaces
+      or line breaks, and returns whether `n` is one of them. A whole-number match counts; `86` is not found
+      in `186`. In `main`, write `10 12 15 11 86 25` to `numbers.txt` first, then test `86` (found) and `36` (not found).
+    hints:
+      - "`Files.readString(file).trim().split(\"\\\\s+\")` gives the tokens."
+      - "Compare with `Integer.parseInt(token) == n`, or compare strings with equals: `token.equals(String.valueOf(n))`."
+    solution: |
+      ```java
+      import java.io.IOException;
+      import java.nio.file.*;
+
+      public class Main {
+          static boolean contains(Path file, int n) throws IOException {
+              for (String t : Files.readString(file).trim().split("\\s+")) {
+                  if (Integer.parseInt(t) == n) return true;
+              }
+              return false;
+          }
+
+          public static void main(String[] args) throws IOException {
+              Path f = Path.of("numbers.txt");
+              Files.writeString(f, "10 12 15 11 86 25\n");
+              System.out.println(contains(f, 86) ? "Found" : "Not Found");   // Found
+              System.out.println(contains(f, 36) ? "Found" : "Not Found");   // Not Found
+          }
+      }
+      ```
+
+  - id: e2
+    title: Replace a name in a file
+    minutes: 30
+    prompt: |
+      `names.txt` holds `Juwan Limbo Al Joseph Laure`. Write `static boolean replaceWord(Path file, String old, String neu)`.
+      If `old` is one of the words, replace that word with `neu`, rewrite the file and return true.
+      Otherwise leave the file unchanged and return false. Test with `Juwan` → `Louis Gabriel` (file becomes
+      `Louis Gabriel Limbo Al Joseph Laure`) and with `Kenzo` (prints `Invalid text`).
+    hints:
+      - "Split into words, replace the matching array element, then `String.join(\" \", words)`."
+      - "Use a boolean flag to remember whether anything matched before you write."
+    solution: |
+      ```java
+      import java.io.IOException;
+      import java.nio.file.*;
+
+      public class Main {
+          static boolean replaceWord(Path file, String old, String neu) throws IOException {
+              String[] words = Files.readString(file).trim().split("\\s+");
+              boolean found = false;
+              for (int i = 0; i < words.length; i++) {
+                  if (words[i].equals(old)) { words[i] = neu; found = true; }
+              }
+              if (found) Files.writeString(file, String.join(" ", words) + "\n");
+              return found;
+          }
+
+          public static void main(String[] args) throws IOException {
+              Path f = Path.of("names.txt");
+              Files.writeString(f, "Juwan Limbo Al Joseph Laure\n");
+              replaceWord(f, "Juwan", "Louis Gabriel");
+              System.out.print(Files.readString(f));          // Louis Gabriel Limbo Al Joseph Laure
+              if (!replaceWord(f, "Kenzo", "X")) System.out.println("Invalid text");
+          }
+      }
+      ```

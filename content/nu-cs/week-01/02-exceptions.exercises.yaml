@@ -1,0 +1,94 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: A division program that never crashes
+    minutes: 25
+    stdin: "abc\n10\n0\n4\n"
+    prompt: |
+      Write a program that keeps asking for a numerator and a denominator, then prints the integer quotient.
+      - Bad input (`abc`) prints `Please type a whole number.` and asks again.
+      - A zero denominator prints `Cannot divide by zero.` and asks again.
+      - The program stops after the first successful division and prints `End of program` last.
+
+      Test input: `abc`, `10`, `0`, `4`. Expected: one bad-input message, one zero message, then `10 / 4 = 2`.
+    hints:
+      - "Use `while (true) { try { ...; break; } catch (...) { ... } }`."
+      - "In the InputMismatchException block, call `in.nextLine()` to drop the bad token."
+      - "Read the numerator once, outside the denominator loop, or ask for both again each time. Both are fine."
+    solution: |
+      ```java
+      import java.util.*;
+
+      public class Main {
+          public static void main(String[] args) {
+              Scanner in = new Scanner(System.in);
+              int num = 0;
+              while (true) {
+                  try {
+                      System.out.print("Numerator: ");
+                      num = in.nextInt();
+                      break;
+                  } catch (InputMismatchException e) {
+                      System.out.println("Please type a whole number.");
+                      in.nextLine();
+                  }
+              }
+              while (true) {
+                  try {
+                      System.out.print("Denominator: ");
+                      int den = in.nextInt();
+                      System.out.println(num + " / " + den + " = " + (num / den));
+                      break;
+                  } catch (InputMismatchException e) {
+                      System.out.println("Please type a whole number.");
+                      in.nextLine();
+                  } catch (ArithmeticException e) {
+                      System.out.println("Cannot divide by zero.");
+                  }
+              }
+              System.out.println("End of program");
+          }
+      }
+      ```
+
+  - id: e2
+    title: A custom exception for an employee number
+    minutes: 25
+    prompt: |
+      Employee numbers must have at most 3 digits (0 to 999). Write a checked exception
+      `InvalidEmployeeNumberException`, and a class `Employee` whose constructor throws it for a bad number.
+      In `main`, try to create employees `42` and `1234`. Print the created one, and print the exception
+      message for the bad one.
+    hints:
+      - "Extend `Exception` and call `super(\"...\")` with a clear message that includes the number."
+      - "The constructor header needs `throws InvalidEmployeeNumberException`."
+      - "Create each employee in its own try block, so the second failure does not hide the first success."
+    solution: |
+      ```java
+      public class Main {   // first in the file: `java Main.java` runs the first class
+          public static void main(String[] args) {
+              for (int n : new int[] {42, 1234}) {
+                  try {
+                      System.out.println("Created " + new Employee(n));
+                  } catch (InvalidEmployeeNumberException e) {
+                      System.out.println("Rejected: " + e.getMessage());
+                  }
+              }
+          }
+      }
+
+      class InvalidEmployeeNumberException extends Exception {
+          InvalidEmployeeNumberException(int n) {
+              super("Employee number " + n + " is not 0-999");
+          }
+      }
+
+      class Employee {
+          final int number;
+          Employee(int number) throws InvalidEmployeeNumberException {
+              if (number < 0 || number > 999) throw new InvalidEmployeeNumberException(number);
+              this.number = number;
+          }
+          public String toString() { return "Employee #" + number; }
+      }
+      ```

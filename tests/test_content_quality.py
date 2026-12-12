@@ -9,15 +9,17 @@ import re
 import pytest
 
 from lumen import checker, paths
-from lumen.content import load_course
+from lumen.content import list_curricula, load_course
 
-COURSE = load_course(paths.CONTENT)
-AUTO = [(l, x) for l in COURSE.lessons for x in l.exercises if x.auto_checked]
+COURSES = [load_course(paths.content_dir(cid)) for cid in list_curricula()]
+LESSONS = [l for c in COURSES for l in c.lessons]
+AUTO = [(l, x) for l in LESSONS for x in l.exercises if x.auto_checked]
 CODE = re.compile(r"```python\n(.*?)```", re.S)
 
 
-def test_content_loads_without_problems():
-    assert COURSE.problems == []
+@pytest.mark.parametrize("course", COURSES, ids=lambda c: c.content_dir.name)
+def test_content_loads_without_problems(course):
+    assert course.problems == []
 
 
 @pytest.mark.parametrize("lesson,ex", AUTO, ids=[f"{l.id}:{x.id}" for l, x in AUTO])
@@ -34,11 +36,13 @@ def test_solution_passes_and_starter_fails(lesson, ex, tmp_path):
     assert starter_run["passed"] < starter_run["total"], "the starter code already passes every check"
 
 
-@pytest.mark.parametrize("lesson", [l for l in COURSE.lessons if l.id != "w01-00-welcome"], ids=lambda l: l.id)
+@pytest.mark.parametrize("lesson", [l for l in LESSONS if l.id != "w01-00-welcome"],
+                         ids=lambda l: f"{l.path.parent.parent.name}:{l.id}")
 def test_every_lesson_is_complete(lesson):
     assert re.fullmatch(r"w\d{2}-\d{2}-[a-z0-9-]+", lesson.id)
     assert lesson.minutes > 0 and lesson.objectives and lesson.sources
     assert len(lesson.questions) >= 4, "at least 4 quiz questions"
     assert len(lesson.cards) >= 4, "at least 4 flashcards"
     assert len(lesson.exercises) >= 2, "at least 2 exercises"
-    assert any(x.auto_checked for x in lesson.exercises), "at least one auto-checked exercise"
+    if "```python" in lesson.body:  # the checker runs Python only; Java/networking lessons use self-checked exercises
+        assert any(x.auto_checked for x in lesson.exercises), "at least one auto-checked exercise"

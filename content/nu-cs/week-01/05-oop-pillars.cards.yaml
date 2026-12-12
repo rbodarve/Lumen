@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Class vs object"
+    back: "A class is the blueprint (fields + methods). An object is one instance made with new, with its own state."
+  - id: c2
+    front: "Encapsulation"
+    back: "Private fields, accessed only through methods that keep the object valid. Callers don't depend on the inside."
+  - id: c3
+    front: "Inheritance: keyword and rule of thumb"
+    back: "`class Child extends Parent`. Use it only for an is-a relation; for has-a, use composition (a field)."
+  - id: c4
+    front: "Polymorphism (dynamic dispatch)"
+    back: "A parent-type variable calls the method of the object's actual class at run time."
+  - id: c5
+    front: "Overloading vs overriding"
+    back: "Overloading: same name, different parameters, picked at compile time. Overriding: subclass replaces a method with the same signature, picked at run time."
+  - id: c6
+    front: "Why write @Override?"
+    back: "The compiler then checks that you really override a parent method; a typo becomes an error, not a new method."
+  - id: c7
+    front: "Java record"
+    back: "`record Point(int x, int y) {}`: an immutable data class with constructor, accessors, equals, hashCode and toString."

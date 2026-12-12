@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does `Pattern.matches(\"[a-zA-Z0-9]{6}\", \"java%c\")` return?"
+    choices: ["true", "false", "It throws PatternSyntaxException", "6"]
+    answer: 1
+    explain: "% is not a letter or digit, so the whole 6-character string does not match."
+
+  - id: q2
+    type: mcq
+    prompt: "`\"1234567\".matches(\"\\\\d{6}\")` returns false. Why?"
+    choices:
+      - "\\d does not match digits"
+      - "matches() needs the whole string to match, and it has 7 digits"
+      - "The quantifier means at least 6"
+      - "The backslash is wrong"
+    answer: 1
+    explain: "matches() is anchored at both ends. find() would succeed on the first 6 digits."
+
+  - id: q3
+    type: short
+    prompt: "Write the Java string literal for the regex that matches one literal dot."
+    answer: ["\"\\\\.\"", "\\\\.", "\"[.]\"", "[.]"]
+    explain: "The regex is \\. (escaped dot), and Java source doubles the backslash: \"\\\\.\". \"[.]\" also works."
+
+  - id: q4
+    type: multi
+    prompt: "Which strings match `[789]\\d{9}` with matches()? (choose all that apply)"
+    choices: ["9953038949", "6953038949", "99530389490", "8853038949"]
+    answer: [0, 3]
+    explain: "It must be exactly 10 digits starting with 7, 8 or 9. The second starts with 6, the third has 11 digits."
+
+  - id: q5
+    type: mcq
+    prompt: "After `m.find()` succeeds on `(\\d{4})-(\\d{2})` over \"on 2026-12\", what is `m.group(2)`?"
+    choices: ["2026-12", "2026", "12", "on"]
+    answer: 2
+    explain: "group(0) or group() is the whole match. group(1) is the first parenthesised part (2026), and group(2) is 12."
+
+  - id: q6
+    type: mcq
+    prompt: "What does `X{2,4}` mean?"
+    choices: ["2 or 4 times", "2 to 4 times, inclusive", "2 to 3 times", "at least 2 times"]
+    answer: 1
+    explain: "{n,m} is inclusive at both ends in Java regex."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why wrap FileReader in BufferedReader?"
+    back: "BufferedReader reads in large blocks (fewer disk accesses) and adds readLine()."
+  - id: c2
+    front: "End-of-file signals: readLine() vs read()"
+    back: "readLine() returns null. read() returns -1."
+  - id: c3
+    front: "How do you append with FileWriter?"
+    back: "new FileWriter(name, true). Without true, the file is overwritten."
+  - id: c4
+    front: "Shortest way to read a whole text file in modern Java"
+    back: "Files.readAllLines(Path.of(name)) for a List<String>, or Files.readString(...) for one String."
+  - id: c5
+    front: "Split a line on any amount of whitespace"
+    back: "line.trim().split(\"\\\\s+\") (the regex \\s+ in Java source)."
+  - id: c6
+    front: "Can you edit a line in the middle of a text file in place?"
+    back: "No. Read it all, change it in memory, and write the whole file again."

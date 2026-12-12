@@ -7,7 +7,7 @@ from pathlib import Path
 
 from lumen import paths
 
-VIEWABLE = {".pdf", ".html", ".htm", ".md", ".mdx", ".txt", ".ipynb", ".rst"}
+VIEWABLE = {".pdf", ".html", ".htm", ".md", ".mdx", ".txt", ".ipynb", ".rst", ".java", ".py", ".sql"}  # code opens as text
 SKIP_DIRS = {".git", "node_modules", "img", "images", "assets", "_images", "_static", "_sphinx_design_static",
              "javascripts", "overrides", "hooks", "_sources", ".well-known"}
 

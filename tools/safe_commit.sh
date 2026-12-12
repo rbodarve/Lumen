@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 msg=${1:?usage: tools/safe_commit.sh "message"}
-test_output=$(./run_tests.sh 2>&1)
+test_output=$(./run_tests.sh 2>&1) || true  # set -e would exit here silently on failing tests
 echo "$test_output" | tail -1
 if echo "$test_output" | grep -qE '(failed|error)'; then echo "TESTS FAILING - not committing"; exit 1; fi
 git add -A

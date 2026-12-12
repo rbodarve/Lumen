@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Swing's four building blocks"
+    back: "Containers (JFrame, JPanel), components (JButton, JLabel...), layout managers (Flow, Border, Grid), listeners (ActionListener...)."
+  - id: c2
+    front: "Event dispatch thread (EDT)"
+    back: "The single thread that runs all Swing painting and listeners. Touch components only there; never do slow work there."
+  - id: c3
+    front: "How to start a Swing UI correctly"
+    back: "SwingUtilities.invokeLater(() -> { build the frame; setVisible(true); });"
+  - id: c4
+    front: "Runnable vs extends Thread"
+    back: "Prefer Runnable: the task stays separate from the thread, and your class can still extend another class."
+  - id: c5
+    front: "Thread lifecycle states"
+    back: "NEW → RUNNABLE → (BLOCKED / WAITING / TIMED_WAITING) → TERMINATED."
+  - id: c6
+    front: "Why use an ExecutorService?"
+    back: "It reuses a pool of threads for many tasks and returns Futures for results; cheaper and simpler than new Thread per task."
+  - id: c7
+    front: "SwingWorker: which method where?"
+    back: "doInBackground() on a worker thread (slow work); done() on the EDT (update the UI)."

@@ -6,6 +6,7 @@ from PySide6.QtCore import QEvent, QTimer
 from PySide6.QtWidgets import QApplication
 
 from lumen import paths
+from lumen.content import list_curricula
 from lumen.ui import main_window as mw
 from lumen.ui.picker import CurriculumPicker
 
@@ -35,8 +36,8 @@ def test_switch_curriculum_round_trip(app, tmp_path, monkeypatch):
 
     def s1():
         p = visible(CurriculumPicker)
-        seen.append(("start: one picker, 2 tiles, no window",
-                     len(p) == 1 and p[0].tiles.count() == 2 and not visible(mw.MainWindow)))
+        seen.append(("start: one picker, one tile per curriculum, no window",
+                     len(p) == 1 and p[0].tiles.count() == len(list_curricula()) and not visible(mw.MainWindow)))
         p[0].tiles.itemAt(0).widget().click()
 
     def s2():

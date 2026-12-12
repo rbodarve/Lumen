@@ -23,6 +23,9 @@ lumen/
     assets/             lumen.css, katex/ (vendored, MIT)
   content/              course content (committed; original text only), one folder per curriculum:
     ai-ml-engineering/  the main course; dlai/ = DeepLearning.AI material (incomplete)
+                        nu-cs/ = the student's NU CS subjects: tools/nu_import.py copies the course files to
+                        library/nu-cs/ (office files -> PDF), tools/nu_build_curriculum.py packs them into ~6 h weeks.
+                        Java lessons have self-checked exercises (the checker runs Python only).
       resources.yaml      every source: role, license, local file, weeks
       curriculum.yaml     name, intro; per week: topics, ~6h core set (id + scope + hours), optional list
       week-01/NN-slug.md  lessons (YAML front matter + Markdown)

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Array vs ArrayList: size"
+    back: "An array's length is fixed at creation. An ArrayList grows and shrinks as you add and remove."
+  - id: c2
+    front: "What is autoboxing?"
+    back: "Java automatically wraps a primitive (int) in its object type (Integer) when an object is needed, e.g. list.add(5)."
+  - id: c3
+    front: "How do you compare two Integer objects by value?"
+    back: "a.equals(b), or unbox one side to int. `==` compares identity and only works by accident for -128..127."
+  - id: c4
+    front: "`list.remove(2)` vs `list.remove(Integer.valueOf(2))`"
+    back: "The first removes the element at index 2. The second removes the first element equal to 2."
+  - id: c5
+    front: "Two safe ways to remove matching elements from a list"
+    back: "Loop over the indexes backwards, or call list.removeIf(v -> condition)."
+  - id: c6
+    front: "Why cast before dividing for an average?"
+    back: "int / int drops the fraction. (double) sum / n gives the real average."

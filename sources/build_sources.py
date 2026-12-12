@@ -4,7 +4,7 @@ For each resource in content/*/resources.yaml (every curriculum) with downloaded
   sources/text/<id>.txt      plain text with location markers (=== PAGE n === or === FILE path ===)
   sources/maps/<id>.map.txt  headings with their page or file, for picking just the parts a lesson needs
   sources/index.yaml         id -> text, map, size, method
-Handles: PDF (bookmarks, else font-size headings), HTML books, Markdown/MDX/TXT, Jupyter notebooks, folders of these.
+Handles: PDF (bookmarks, else font-size headings), HTML books, Markdown/MDX/TXT, Jupyter notebooks, folders of these (PDFs too).
 Private working input only. Re-run any time (e.g. after downloading the DeepLearning.AI PDFs):
   conda run -n datasci python sources/build_sources.py
 """
@@ -113,12 +113,14 @@ def one_file(p: Path):
     if suf in TEXT_EXT: return md_file(p)
     if suf in (".html", ".htm"): return html_file(p)
     if suf == ".ipynb": return ipynb_file(p)
+    if suf == ".pdf":  # inside a folder (e.g. course slides): no PAGE markers, or search would lose the FILE location
+        return re.sub(r"^=== PAGE \d+ ===$", "", pdf_text(p), flags=re.M), [(0, h) for h in pdf_map(p)]
     return None
 
 
 def folder(d: Path):
     files = sorted(f for f in d.rglob("*") if f.is_file() and not (set(f.relative_to(d).parts[:-1]) & SKIP_DIRS)
-                   and f.suffix.lower() in TEXT_EXT | {".html", ".htm", ".ipynb"}
+                   and f.suffix.lower() in TEXT_EXT | {".html", ".htm", ".ipynb", ".pdf"}
                    and f.name not in ("search.html", "genindex.html", "blank.html"))
     texts, lines = [], []
     for f in files:

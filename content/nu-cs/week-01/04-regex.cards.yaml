@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Pattern vs Matcher"
+    back: "Pattern = the compiled regex (reuse it). Matcher = that pattern running over one input string."
+  - id: c2
+    front: "matches() vs find()"
+    back: "matches(): the whole input must match. find(): the next occurrence anywhere; loop to get all."
+  - id: c3
+    front: "\\d, \\s, \\w"
+    back: "Digit [0-9]; whitespace; word character [a-zA-Z_0-9]. Capitals negate: \\D, \\S, \\W."
+  - id: c4
+    front: "Quantifiers ? * + {n,m}"
+    back: "0-1; 0 or more; 1 or more; between n and m (inclusive)."
+  - id: c5
+    front: "Why \"\\\\d\" in Java source?"
+    back: "The regex is \\d. A Java string literal needs \\\\ to contain one backslash."
+  - id: c6
+    front: "What does group(1) return?"
+    back: "The text matched by the first pair of parentheses in the pattern. group() is the whole match."
