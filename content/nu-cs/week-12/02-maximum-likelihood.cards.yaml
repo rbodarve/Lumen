@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Logit of the observed labels"
+    back: "logit(1) = +∞, logit(0) = −∞: residuals are infinite, so no least squares."
+  - id: c2
+    front: "Likelihood of one observation"
+    back: "p if the label is 1; 1 − p if the label is 0."
+  - id: c3
+    front: "Slides' procedure for a candidate line"
+    back: "Project to log-odds, convert with the sigmoid, take p or 1 − p, multiply (or sum logs)."
+  - id: c4
+    front: "Maximum likelihood estimation"
+    back: "Choose the parameters that make the observed data most probable under the model."
+  - id: c5
+    front: "Sigmoid from the logit"
+    back: "ln(p/(1−p)) = z ⟹ p = eᶻ/(1+eᶻ) = 1/(1+e⁻ᶻ)."
+  - id: c6
+    front: "Slides' likelihood example"
+    back: "L ≈ 0.0210, ln L ≈ −3.87 for nine people."

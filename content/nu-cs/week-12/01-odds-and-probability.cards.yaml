@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Odds vs probability"
+    back: "Odds = happening : not happening = p / (1 − p); probability = happening / all outcomes."
+  - id: c2
+    front: "Probability from odds"
+    back: "p = odds / (1 + odds)."
+  - id: c3
+    front: "Grand Lotto 6/55 combinations"
+    back: "C(55, 6) = 28 989 675; jackpot probability ≈ 3.45 × 10⁻⁸."
+  - id: c4
+    front: "Why log-odds"
+    back: "Odds against lie in (0, 1), in favour in (1, ∞); the log makes them symmetric around 0."
+  - id: c5
+    front: "Logit"
+    back: "logit(p) = ln(p / (1 − p)); maps (0, 1) to (−∞, ∞); inverse of the sigmoid."
+  - id: c6
+    front: "Odds ratio of a logistic coefficient"
+    back: "e^w: the factor by which the odds multiply per unit increase of x."

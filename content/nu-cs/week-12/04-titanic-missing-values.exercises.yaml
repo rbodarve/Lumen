@@ -1,0 +1,96 @@
+exercises:
+  - id: e1
+    title: Missing-value audit
+    minutes: 15
+    prompt: |
+      Write `audit(df)`. Return a DataFrame with one row per column **that has at least one missing value**, indexed by column
+      name, with columns `missing` (count, int) and `share` (fraction of rows, float). Sort by `missing`, largest first.
+    starter: |
+      import pandas as pd
+
+
+      def audit(df):
+          return pd.DataFrame({"missing": df.isna().sum()})
+    checks:
+      - name: "Titanic-like frame"
+        code: |
+          import numpy as np
+          import pandas as pd
+          df = pd.DataFrame({
+              "Age": [22, np.nan, 26, np.nan, 35],
+              "Cabin": [np.nan, "C85", np.nan, np.nan, np.nan],
+              "Embarked": ["S", "C", "S", None, "S"],
+              "Fare": [7.25, 71.3, 7.9, 53.1, 8.05],
+          })
+          t = student.audit(df)
+          assert list(t.index) == ["Cabin", "Age", "Embarked"], list(t.index)
+          assert t.loc["Cabin", "missing"] == 4 and abs(t.loc["Age", "share"] - 0.4) < 1e-12
+          assert "Fare" not in t.index
+    hints:
+      - "`m = df.isna().sum()`; keep `m[m > 0]`; `share = m / len(df)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def audit(df):
+          m = df.isna().sum()
+          m = m[m > 0].sort_values(ascending=False)
+          return pd.DataFrame({"missing": m.astype(int), "share": m / len(df)})
+      ```
+
+  - id: e2
+    title: Group-wise age imputation without leakage
+    minutes: 25
+    prompt: |
+      Write `impute_age_by_title(train, test)`. Both DataFrames have `Name` (e.g. `"Braund, Mr. Owen Harris"`) and `Age`.
+
+      1. Extract the title: the text between the comma and the first full stop (`"Mr"`).
+      2. Compute the median age per title on **train only**, and the overall train median.
+      3. Fill missing ages in both frames with their title's train median; if the title never appears in train (or its median is
+         missing), use the overall train median.
+
+      Return `(train_filled, test_filled)` as new DataFrames (do not modify the inputs).
+    starter: |
+      import pandas as pd
+
+
+      def impute_age_by_title(train, test):
+          both = pd.concat([train, test])
+          med = both["Age"].median()
+          return train.fillna({"Age": med}), test.fillna({"Age": med})
+    checks:
+      - name: "uses training medians per title"
+        code: |
+          import numpy as np
+          import pandas as pd
+          train = pd.DataFrame({"Name": ["A, Mr. X", "B, Mr. Y", "C, Master. Z", "D, Master. W", "E, Mrs. V", "F, Mr. U"],
+                                "Age": [30, 40, 4, 2, 50, np.nan]})
+          test = pd.DataFrame({"Name": ["G, Master. T", "H, Dr. S", "I, Mrs. R"], "Age": [np.nan, np.nan, 99]})
+          tr, te = student.impute_age_by_title(train, test)
+          assert tr.loc[5, "Age"] == 35 and te.loc[0, "Age"] == 3
+          assert te.loc[1, "Age"] == 30, te
+          assert te.loc[2, "Age"] == 99
+          assert np.isnan(train.loc[5, "Age"]), "input was modified"
+    hints:
+      - "`title = df[\"Name\"].str.extract(r\",\\s*([^.]+)\\.\")[0]`."
+      - "`fill = title.map(medians).fillna(overall)`; `out[\"Age\"] = out[\"Age\"].fillna(fill)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def impute_age_by_title(train, test):
+          def title(df):
+              return df["Name"].str.extract(r",\s*([^.]+)\.")[0]
+
+          medians = train["Age"].groupby(title(train)).median()
+          overall = train["Age"].median()
+
+          def fill(df):
+              out = df.copy()
+              out["Age"] = out["Age"].fillna(title(df).map(medians).fillna(overall))
+              return out
+
+          return fill(train), fill(test)
+      ```

@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A coefficient is −2.523. What is its odds ratio? (3 decimals)"
+    answer: ["0.080", "0.08"]
+    explain: "e^(−2.523) ≈ 0.080."
+
+  - id: q2
+    type: mcq
+    prompt: "With drop_first=True on Sex and Pclass, what is the reference passenger?"
+    choices: ["Male, third class", "Female, first class", "The average passenger", "Male, first class"]
+    answer: 1
+    explain: "The first category alphabetically or numerically (female, class 1) is dropped and becomes the baseline."
+
+  - id: q3
+    type: mcq
+    prompt: "Age has odds ratio 0.964. What does that mean?"
+    choices:
+      - "Survival probability falls by 3.6 percentage points per year"
+      - "Each extra year multiplies the odds of survival by 0.964"
+      - "96.4% of older passengers died"
+      - "Age is not significant"
+    answer: 1
+    explain: "Odds ratios act on odds, not on probability."
+
+  - id: q4
+    type: multi
+    prompt: "Which statements about McFadden's pseudo-R² are true?"
+    choices:
+      - "It compares the model's log-likelihood with an intercept-only model's"
+      - "It is 0.329 for the Titanic model"
+      - "It can be compared directly with linear-regression R²"
+      - "It is based on log-likelihood, not sums of squares"
+    answer: [0, 1, 3]
+    explain: "Its scale differs from least-squares R²."
+
+  - id: q5
+    type: short
+    prompt: "Odds ratios 0.080 (male) and 0.076 (third class) combine to what odds ratio for a third-class man vs a first-class woman? (3 decimals)"
+    answer: ["0.006", "0.0061"]
+    explain: "Odds ratios multiply: 0.080 × 0.076 ≈ 0.006."
+
+  - id: q6
+    type: mcq
+    prompt: "Why is dropping rows with missing age risky?"
+    choices:
+      - "It makes the model nonlinear"
+      - "The missing rows are not random, so the remaining sample can be biased"
+      - "statsmodels cannot handle 714 rows"
+      - "Age is not a useful predictor"
+    answer: 1
+    explain: "Age is missing much more often for some groups of passengers."

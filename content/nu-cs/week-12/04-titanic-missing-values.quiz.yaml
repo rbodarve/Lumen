@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Cabin is missing for 97.6% of third-class but 18.5% of first-class passengers. What follows?"
+    choices:
+      - "Cabin is useless; drop it without thought"
+      - "Whether Cabin is missing carries information, so keep 'missing' as a category"
+      - "Fill Cabin with the mode"
+      - "Drop all rows with a missing Cabin"
+    answer: 1
+    explain: "The gap itself is almost a proxy for class."
+
+  - id: q2
+    type: mcq
+    prompt: "Which fill is best for a boy (title 'Master') with a missing age?"
+    choices: ["The overall median, 28", "The mean, 29.7", "The median age of 'Master' passengers, 3.5", "0"]
+    answer: 2
+    explain: "Group-wise imputation uses information in another column."
+
+  - id: q3
+    type: multi
+    prompt: "Which practices avoid leakage when imputing?"
+    choices:
+      - "Compute fill values on the training split only"
+      - "Put SimpleImputer inside a Pipeline used with cross-validation"
+      - "Concatenate train and test, then compute the median"
+      - "Fill test gaps with test-set means"
+    answer: [0, 1]
+    explain: "Statistics from test rows leak information into training."
+
+  - id: q4
+    type: mcq
+    prompt: "In the third notebook, data_3 fills embarked but the code continues from data_4. What is the effect?"
+    choices:
+      - "Nothing; both frames are the same object"
+      - "The two missing ports stay missing"
+      - "Age becomes missing again"
+      - "The notebook crashes"
+    answer: 1
+    explain: "fillna returns a new frame; data_3 is never used."
+
+  - id: q5
+    type: short
+    prompt: "What is the mode of Embarked in the Titanic training file? (one letter)"
+    answer: ["S", "s"]
+    explain: "644 of 889 known values are S; the notebook fills 'C' while its comment says 'mode'."
+
+  - id: q6
+    type: mcq
+    prompt: "Why is the median usually better than the mode for raw (unbinned) age?"
+    choices:
+      - "The mode of a continuous column is just the most repeated value, not a summary"
+      - "The median is always larger"
+      - "pandas cannot compute the mode"
+      - "The mode leaks test data"
+    answer: 0
+    explain: "Raw age's mode is 24; binning first makes a mode meaningful."

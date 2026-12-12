@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which fitting method does the slides' table give for logistic regression?"
+    choices: ["Least squares", "Maximum likelihood", "The normal equation", "k-means"]
+    answer: 1
+    explain: "There is no closed form, so the likelihood is maximised iteratively."
+
+  - id: q2
+    type: mcq
+    prompt: "What do the gradients of linear and logistic regression have in common?"
+    choices:
+      - "Both are Xᵀ(y − prediction)"
+      - "Both are zero at θ = 0"
+      - "Both use squared error"
+      - "Nothing"
+    answer: 0
+    explain: "Linear uses prediction Xθ; logistic uses σ(Xθ)."
+
+  - id: q3
+    type: multi
+    prompt: "Which metrics suit a yes/no logistic model?"
+    choices: ["ROC AUC from probabilities", "Precision and recall", "RMSE of the labels", "Log loss"]
+    answer: [0, 1, 3]
+    explain: "RMSE belongs to regression targets."
+
+  - id: q4
+    type: mcq
+    prompt: "Under which assumption is least squares the maximum-likelihood estimate?"
+    choices: ["Bernoulli labels", "Normally distributed noise", "No intercept", "Balanced classes"]
+    answer: 1
+    explain: "With normal noise, maximising likelihood equals minimising squared error."
+
+  - id: q5
+    type: mcq
+    prompt: "The slides say the estimation methods are used for 'estimation of accuracy'. What do they actually estimate?"
+    choices: ["The accuracy", "The coefficients", "The learning rate", "The test set"]
+    answer: 1
+    explain: "Accuracy is measured afterwards on held-out data."
+
+  - id: q6
+    type: short
+    prompt: "What is the link function of logistic regression called?"
+    answer: ["logit", "the logit"]
+    explain: "logit(p) = ln(p / (1 − p)) = b + w·x."

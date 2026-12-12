@@ -1,0 +1,101 @@
+exercises:
+  - id: e1
+    title: Build the Titanic pipeline
+    minutes: 25
+    prompt: |
+      Write `make_titanic_model()` returning an **unfitted** Pipeline that accepts a DataFrame with columns
+      `Pclass, Sex, Age, SibSp, Parch, Fare, Embarked` (raw, with missing values) and ends in
+      `LogisticRegression(max_iter=1000)`.
+
+      - Numeric `Age, SibSp, Parch, Fare`: median imputation, then standard scaling.
+      - Categorical `Pclass, Sex, Embarked`: most-frequent imputation, then one-hot encoding with `handle_unknown="ignore"`.
+    starter: |
+      from sklearn.linear_model import LogisticRegression
+
+
+      def make_titanic_model():
+          return LogisticRegression(max_iter=1000)
+    checks:
+      - name: "handles missing values and unseen categories"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          n = 400
+          X = pd.DataFrame({
+              "Pclass": rng.integers(1, 4, n), "Sex": rng.choice(["male", "female"], n),
+              "Age": np.where(rng.random(n) < 0.2, np.nan, rng.uniform(1, 70, n)),
+              "SibSp": rng.integers(0, 4, n), "Parch": rng.integers(0, 3, n), "Fare": rng.uniform(5, 100, n),
+              "Embarked": rng.choice(["S", "C", "Q", None], n, p=[0.7, 0.2, 0.09, 0.01]),
+          })
+          y = ((X.Sex == "female") | (X.Pclass == 1)).astype(int)
+          m = student.make_titanic_model().fit(X, y)
+          assert m.score(X, y) > 0.95
+          new = X.head(2).copy(); new["Embarked"] = ["Z", None]; new["Age"] = [np.nan, 30]
+          p = m.predict_proba(new)[:, 1]
+          assert p.shape == (2,) and np.all((p >= 0) & (p <= 1))
+      - name: "ends in LogisticRegression"
+        code: |
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.pipeline import Pipeline
+          m = student.make_titanic_model()
+          assert isinstance(m, Pipeline) and isinstance(m.steps[-1][1], LogisticRegression)
+    hints:
+      - "Use `make_column_transformer((numeric_pipe, numeric_cols), (categorical_pipe, categorical_cols))`."
+    solution: |
+      ```python
+      from sklearn.compose import make_column_transformer
+      from sklearn.impute import SimpleImputer
+      from sklearn.linear_model import LogisticRegression
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+
+      def make_titanic_model():
+          pre = make_column_transformer(
+              (make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), ["Age", "SibSp", "Parch", "Fare"]),
+              (make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")),
+               ["Pclass", "Sex", "Embarked"]),
+          )
+          return make_pipeline(pre, LogisticRegression(max_iter=1000))
+      ```
+
+  - id: e2
+    title: Baselines to beat
+    minutes: 15
+    prompt: |
+      Write `baselines(test_df, y_test)`. `test_df` has a `Sex` column (`"male"`/`"female"`) and `y_test` holds 0/1 survival.
+      Return a dict with:
+
+      - `"majority"`: accuracy of predicting the most common class of `y_test` for everyone;
+      - `"gender"`: accuracy of predicting 1 for females and 0 for males.
+    starter: |
+      def baselines(test_df, y_test):
+          return {"majority": 0.5, "gender": 0.5}
+    checks:
+      - name: "small example"
+        code: |
+          import pandas as pd
+          t = pd.DataFrame({"Sex": ["male", "female", "male", "male", "female"]})
+          y = pd.Series([0, 1, 1, 0, 0])
+          got = student.baselines(t, y)
+          assert abs(got["majority"] - 0.6) < 1e-12 and abs(got["gender"] - 0.6) < 1e-12, got
+      - name: "all-female survivors"
+        code: |
+          import pandas as pd
+          t = pd.DataFrame({"Sex": ["female", "female", "male"]})
+          got = student.baselines(t, pd.Series([1, 1, 0]))
+          assert got["gender"] == 1.0 and abs(got["majority"] - 2 / 3) < 1e-12
+    hints:
+      - "`y_test.value_counts(normalize=True).max()`; `((test_df.Sex == \"female\").astype(int) == y_test).mean()`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def baselines(test_df, y_test):
+          y = np.asarray(y_test)
+          majority = max(np.mean(y == 1), np.mean(y == 0))
+          gender = np.mean((np.asarray(test_df["Sex"]) == "female").astype(int) == y)
+          return {"majority": float(majority), "gender": float(gender)}
+      ```

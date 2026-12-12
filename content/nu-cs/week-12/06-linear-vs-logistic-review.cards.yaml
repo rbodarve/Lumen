@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Linear vs logistic: task and fitting"
+    back: "Regression with least squares vs classification with maximum likelihood."
+  - id: c2
+    front: "Generalised linear model"
+    back: "Linear score z = b + w·x through a link: identity (linear) or logit (logistic)."
+  - id: c3
+    front: "Shared gradient form"
+    back: "Xᵀ(y − prediction): prediction Xθ (linear) or σ(Xθ) (logistic)."
+  - id: c4
+    front: "Least squares as maximum likelihood"
+    back: "Equivalent when the noise is normally distributed."
+  - id: c5
+    front: "Baselines to report"
+    back: "Regression: mean-only. Classification: majority class and a one-line rule."
+  - id: c6
+    front: "Top three evaluation pitfalls (weeks 7-12)"
+    back: "Scoring on training rows; confusion_matrix argument order; ROC AUC from labels."

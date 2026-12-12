@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Odds ratio"
+    back: "e^w; multiplies the odds per unit of x, others held fixed; not a probability ratio."
+  - id: c2
+    front: "Dummy coefficient with drop_first"
+    back: "Log-odds difference between that category and the dropped reference category."
+  - id: c3
+    front: "Titanic odds ratios (age, sex, class model)"
+    back: "Male 0.080; 2nd class 0.27; 3rd class 0.076; age 0.964 per year (reference: female, 1st class)."
+  - id: c4
+    front: "McFadden's pseudo-R²"
+    back: "1 − ln L(model) / ln L(intercept only); 0.329 for the Titanic model."
+  - id: c5
+    front: "Communicating a logistic model"
+    back: "Give concrete probabilities: 30-year-old woman, 1st class 0.92; 60-year-old man, 3rd class 0.03."
+  - id: c6
+    front: "Titanic data offline"
+    back: "Read the Kaggle train.csv (891 rows); seaborn.load_dataset downloads from the internet."

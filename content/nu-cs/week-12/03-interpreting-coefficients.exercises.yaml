@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Odds-ratio table
+    minutes: 15
+    prompt: |
+      Write `odds_ratio_table(X, y)`. `X` is a DataFrame of numeric predictors and `y` a 0/1 Series. Fit
+      `statsmodels.api.Logit(y, sm.add_constant(X)).fit(disp=0)` and return a DataFrame indexed by term (including `const`) with
+      columns `coef`, `odds_ratio` and `p_value`.
+    starter: |
+      import pandas as pd
+      import statsmodels.api as sm
+
+
+      def odds_ratio_table(X, y):
+          return pd.DataFrame(columns=["coef", "odds_ratio", "p_value"])
+    checks:
+      - name: "recovers known odds ratios on simulated data"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          n = 5000
+          X = pd.DataFrame({"age": rng.uniform(0, 60, n), "male": rng.integers(0, 2, n).astype(float)})
+          z = 1.0 - 0.03 * X.age - 2.0 * X.male
+          y = pd.Series((rng.random(n) < 1 / (1 + np.exp(-z))).astype(int))
+          t = student.odds_ratio_table(X, y)
+          assert list(t.columns) == ["coef", "odds_ratio", "p_value"] and "const" in t.index
+          assert abs(t.loc["male", "odds_ratio"] - np.exp(-2.0)) < 0.03, t
+          assert np.allclose(t["odds_ratio"], np.exp(t["coef"]))
+          assert t.loc["male", "p_value"] < 1e-6
+    hints:
+      - "`res.params`, `np.exp(res.params)`, `res.pvalues`."
+    solution: |
+      ```python
+      import numpy as np
+      import pandas as pd
+      import statsmodels.api as sm
+
+
+      def odds_ratio_table(X, y):
+          res = sm.Logit(y, sm.add_constant(X)).fit(disp=0)
+          return pd.DataFrame({"coef": res.params, "odds_ratio": np.exp(res.params), "p_value": res.pvalues})
+      ```
+
+  - id: e2
+    title: McFadden's pseudo-R² by hand
+    minutes: 20
+    prompt: |
+      Write `mcfadden_r2(y, p)`. `y` holds 0/1 labels and `p` a fitted model's probabilities. Compute the model's log-likelihood
+      and that of the intercept-only model, which predicts the mean of y for everyone. Return 1 − ll_model / ll_null.
+    starter: |
+      import numpy as np
+
+
+      def mcfadden_r2(y, p):
+          y = np.asarray(y, float)
+          return float(1 - np.mean((y - np.asarray(p)) ** 2) / np.var(y))
+    checks:
+      - name: "matches statsmodels' prsquared"
+        code: |
+          import numpy as np
+          import statsmodels.api as sm
+          rng = np.random.default_rng(1)
+          X = rng.normal(size=(400, 2)); y = (rng.random(400) < 1 / (1 + np.exp(-(X @ [1.5, -1.0])))).astype(int)
+          res = sm.Logit(y, sm.add_constant(X)).fit(disp=0)
+          got = student.mcfadden_r2(y, res.predict(sm.add_constant(X)))
+          assert abs(got - res.prsquared) < 1e-9, (got, res.prsquared)
+      - name: "intercept-only model scores 0"
+        code: |
+          import numpy as np
+          y = np.array([0, 1, 1, 0, 1])
+          assert abs(student.mcfadden_r2(y, np.full(5, 0.6))) < 1e-12
+    hints:
+      - "`ll = np.sum(y * np.log(p) + (1 - y) * np.log(1 - p))`; the null model uses `p = y.mean()` for every row."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def mcfadden_r2(y, p):
+          y = np.asarray(y, float)
+          p = np.asarray(p, float)
+          ll = np.sum(y * np.log(p) + (1 - y) * np.log(1 - p))
+          m = y.mean()
+          ll0 = np.sum(y * np.log(m) + (1 - y) * np.log(1 - m))
+          return float(1 - ll / ll0)
+      ```

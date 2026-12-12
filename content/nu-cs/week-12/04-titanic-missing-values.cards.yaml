@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Titanic train.csv missing values"
+    back: "Age 177, Cabin 687, Embarked 2 (of 891)."
+  - id: c2
+    front: "First question for any missing value"
+    back: "Why is it missing? Non-random gaps can carry signal or bias."
+  - id: c3
+    front: "Median vs mean imputation"
+    back: "Median for skewed columns (resists outliers); mean only for symmetric ones."
+  - id: c4
+    front: "Group-wise imputation"
+    back: "Fill with a statistic per group (e.g. median age by title: Master 3.5, Mr 30)."
+  - id: c5
+    front: "Missing indicator"
+    back: "Extra 0/1 column marking imputed rows; SimpleImputer(add_indicator=True)."
+  - id: c6
+    front: "Column fillna with inplace=True"
+    back: "Chained assignment: FutureWarning in pandas 2.3, no effect under copy-on-write; assign the result instead."

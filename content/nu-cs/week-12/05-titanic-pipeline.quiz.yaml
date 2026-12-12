@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the correct argument order for sklearn.metrics.confusion_matrix?"
+    choices: ["(y_pred, y_true)", "(y_true, y_pred)", "Either; it is symmetric", "(model, X)"]
+    answer: 1
+    explain: "Swapping them transposes the matrix and swaps false positives with false negatives."
+
+  - id: q2
+    type: short
+    prompt: "confusion_matrix(y_test, y_pred) is [[78, 7], [17, 41]] with 1 = survived. How many survivors were predicted to die?"
+    answer: ["17"]
+    explain: "Row 'actual 1', column 'predicted 0'."
+
+  - id: q3
+    type: mcq
+    prompt: "Why treat Pclass as categorical (one-hot) rather than as the number 1, 2, 3?"
+    choices:
+      - "One-hot is always faster"
+      - "So each class gets its own effect instead of forcing equal steps 1→2 and 2→3"
+      - "Because Pclass has missing values"
+      - "LogisticRegression rejects integers"
+    answer: 1
+    explain: "A numeric Pclass assumes a linear trend across classes."
+
+  - id: q4
+    type: multi
+    prompt: "Which are good reasons to wrap preprocessing and the model in one Pipeline?"
+    choices:
+      - "Imputation values are learned from training folds only"
+      - "New raw rows can be passed straight to predict"
+      - "It guarantees higher accuracy"
+      - "Cross-validation evaluates the whole procedure"
+    answer: [0, 1, 3]
+    explain: "A pipeline makes evaluation honest, not automatically better."
+
+  - id: q5
+    type: mcq
+    prompt: "The 'women survive' rule scores 77.7% and the pipeline 79.3%. What does that suggest?"
+    choices:
+      - "The model is useless"
+      - "Most of the model's accuracy comes from sex; always report such baselines"
+      - "The test set is too large"
+      - "Logistic regression cannot use sex"
+    answer: 1
+    explain: "A one-line rule gets within two points."
+
+  - id: q6
+    type: mcq
+    prompt: "What did class_weight='balanced' do on the Titanic test split?"
+    choices:
+      - "Raised accuracy and recall"
+      - "Lowered accuracy by about 1 point and raised survivor recall from 0.638 to 0.739"
+      - "Changed nothing"
+      - "Removed the minority class"
+    answer: 1
+    explain: "It up-weights the minority class in the loss."

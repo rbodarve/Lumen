@@ -1,0 +1,47 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "The odds in favour are 1 to 4. What is the probability? (decimal)"
+    answer: ["0.2"]
+    explain: "p = odds / (1 + odds) = 0.25 / 1.25."
+
+  - id: q2
+    type: short
+    prompt: "A probability of 0.75 corresponds to what odds?"
+    answer: ["3", "3.0"]
+    explain: "0.75 / 0.25 = 3, i.e. 3 to 1."
+
+  - id: q3
+    type: mcq
+    prompt: "With one winning ticket among 28 989 675, which statement is exact?"
+    choices:
+      - "The odds are 1 to 28 989 675"
+      - "The probability is 1 in 28 989 675"
+      - "The probability is 1 to 28 989 674"
+      - "The odds equal the probability exactly"
+    answer: 1
+    explain: "The odds are 1 to 28 989 674 (wins to losses)."
+
+  - id: q4
+    type: mcq
+    prompt: "Why use log-odds instead of odds?"
+    choices:
+      - "Log-odds are always positive"
+      - "They make 'in favour' and 'against' symmetric around 0 and span the whole real line"
+      - "They equal the probability"
+      - "They remove the need for a sigmoid"
+    answer: 1
+    explain: "ln(6) = 1.79 and ln(1/6) = −1.79."
+
+  - id: q5
+    type: mcq
+    prompt: "What is logit(0.5)?"
+    choices: ["0", "0.5", "1", "−∞"]
+    answer: 0
+    explain: "ln(0.5 / 0.5) = ln 1 = 0."
+
+  - id: q6
+    type: short
+    prompt: "A logistic coefficient is w = ln 2. By what factor do the odds change per unit of x?"
+    answer: ["2", "2.0"]
+    explain: "The odds ratio is e^w = 2."

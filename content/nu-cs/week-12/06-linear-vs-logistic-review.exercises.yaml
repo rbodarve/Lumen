@@ -1,0 +1,86 @@
+exercises:
+  - id: e1
+    title: One gradient-descent loop for both models
+    minutes: 25
+    prompt: |
+      Write `glm_gd(X, y, link, lr, iters)`. Add a ones column, start from θ = 0, and repeat `iters` times:
+      `pred = h(Xb @ θ)`, then `θ += lr * Xb.T @ (y - pred) / n`, where `h` is the identity if `link == "identity"` and the
+      sigmoid if `link == "logit"`. Return θ.
+    starter: |
+      import numpy as np
+
+
+      def glm_gd(X, y, link, lr, iters):
+          Xb = np.c_[np.ones(len(X)), np.asarray(X, float)]
+          return np.zeros(Xb.shape[1])
+    checks:
+      - name: "identity link matches least squares"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X = rng.normal(size=(200, 2)); y = 1 + X @ [2.0, -1.0] + rng.normal(0, 0.1, 200)
+          th = student.glm_gd(X, y, "identity", 0.1, 2000)
+          ref = np.linalg.lstsq(np.c_[np.ones(200), X], y, rcond=None)[0]
+          assert np.allclose(th, ref, atol=1e-6), th
+      - name: "logit link matches unpenalised logistic regression"
+        code: |
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+          rng = np.random.default_rng(1)
+          X = rng.normal(size=(300, 2)); y = (rng.random(300) < 1 / (1 + np.exp(-(0.5 + X @ [1.0, -2.0])))).astype(int)
+          th = student.glm_gd(X, y, "logit", 0.5, 5000)
+          ref = LogisticRegression(penalty=None).fit(X, y)
+          assert np.allclose(th, np.r_[ref.intercept_, ref.coef_[0]], atol=0.01), th
+    hints:
+      - "`h = (lambda z: z) if link == \"identity\" else (lambda z: 1 / (1 + np.exp(-z)))`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def glm_gd(X, y, link, lr, iters):
+          Xb = np.c_[np.ones(len(X)), np.asarray(X, float)]
+          y = np.asarray(y, float)
+          h = (lambda z: z) if link == "identity" else (lambda z: 1 / (1 + np.exp(-z)))
+          theta = np.zeros(Xb.shape[1])
+          for _ in range(iters):
+              theta += lr * Xb.T @ (y - h(Xb @ theta)) / len(y)
+          return theta
+      ```
+
+  - id: e2
+    title: Pick model and metric
+    minutes: 10
+    prompt: |
+      Write `choose(y)`. Look at the target values `y` (a list or array):
+
+      - if all values are 0 or 1, return `("logistic", "roc_auc")`;
+      - else if they are integers or strings with at most 20 distinct values, return `("softmax", "accuracy")`;
+      - otherwise return `("linear", "rmse")`.
+    starter: |
+      def choose(y):
+          return ("linear", "rmse")
+    checks:
+      - name: "three kinds of target"
+        code: |
+          import numpy as np
+          assert student.choose([0, 1, 1, 0]) == ("logistic", "roc_auc")
+          assert student.choose(np.array([3, 1, 2, 9, 0])) == ("softmax", "accuracy")
+          assert student.choose(["cat", "dog", "cat"]) == ("softmax", "accuracy")
+          assert student.choose([350.0, 460.5, 300.25]) == ("linear", "rmse")
+          assert student.choose(list(range(100))) == ("linear", "rmse")
+    hints:
+      - "`v = np.asarray(y)`; `set(np.unique(v)) <= {0, 1}`; integers: `v.dtype.kind in \"iu\"`; strings: `\"UO\"`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def choose(y):
+          v = np.asarray(y)
+          if v.dtype.kind in "iub" and set(np.unique(v).tolist()) <= {0, 1}:
+              return ("logistic", "roc_auc")
+          if v.dtype.kind in "iuUO" and len(np.unique(v)) <= 20:
+              return ("softmax", "accuracy")
+          return ("linear", "rmse")
+      ```

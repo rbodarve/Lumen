@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "confusion_matrix argument order"
+    back: "confusion_matrix(y_true, y_pred): rows actual, columns predicted; swapping transposes it."
+  - id: c2
+    front: "Replacement for plot_confusion_matrix"
+    back: "ConfusionMatrixDisplay.from_estimator(model, X, y) or .from_predictions(y_true, y_pred) (removed in 1.2)."
+  - id: c3
+    front: "ColumnTransformer for mixed data"
+    back: "Numeric: impute median + scale; categorical: impute most_frequent + OneHotEncoder(handle_unknown='ignore')."
+  - id: c4
+    front: "Titanic baselines (test split)"
+    back: "Everyone dies 61.5%; women survive 77.7%; pipeline 79.3%."
+  - id: c5
+    front: "class_weight='balanced'"
+    back: "Weights classes inversely to their frequency; usually more minority recall, less precision."
+  - id: c6
+    front: "Single split vs cross-validation (Titanic small model)"
+    back: "83.2% on one split vs 78.6% 5-fold mean; trust the CV mean."
