@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Sigmoid function"
+    back: "σ(z) = 1 / (1 + e^(−z)); range (0, 1); σ(0) = 0.5; σ(−z) = 1 − σ(z)."
+  - id: c2
+    front: "Logistic regression model"
+    back: "p = P(y = 1 | x) = σ(b + w·x)."
+  - id: c3
+    front: "Log-odds form"
+    back: "ln(p / (1 − p)) = b + w·x; each wⱼ adds to the log-odds per unit of xⱼ."
+  - id: c4
+    front: "Decision boundary at threshold 0.5"
+    back: "Where z = b + w·x = 0; one feature: x = −b / w."
+  - id: c5
+    front: "Is logistic regression a linear classifier?"
+    back: "Yes: its boundary is a hyperplane, even though p follows an S-curve."
+  - id: c6
+    front: "predict_proba vs predict vs decision_function"
+    back: "Class probabilities; thresholded labels; the raw score z."

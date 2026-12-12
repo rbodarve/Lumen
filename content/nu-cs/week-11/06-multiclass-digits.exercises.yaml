@@ -1,0 +1,94 @@
+exercises:
+  - id: e1
+    title: Stable softmax
+    minutes: 15
+    prompt: |
+      Write `softmax(Z)` for a 2-D array of logits with shape (N, C). Return an (N, C) array whose rows are probabilities that sum
+      to 1. Subtract each row's maximum first, so that large logits do not overflow.
+    starter: |
+      import numpy as np
+
+
+      def softmax(Z):
+          Z = np.asarray(Z, float)
+          return np.exp(Z) / np.exp(Z).sum()
+    checks:
+      - name: "large logits"
+        code: |
+          import numpy as np
+          got = student.softmax(np.array([[1000.0, 1001, 1002]]))
+          assert np.allclose(got, [[0.090031, 0.244728, 0.665241]], atol=1e-6), got
+      - name: "rows sum to 1 and match scikit-learn"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_digits
+          from sklearn.linear_model import LogisticRegression
+          d = load_digits()
+          m = LogisticRegression(max_iter=2000).fit(d.data[:500] / 16, d.target[:500])
+          Z = m.decision_function(d.data[500:520] / 16)
+          got = student.softmax(Z)
+          assert got.shape == (20, 10) and np.allclose(got.sum(axis=1), 1)
+          assert np.allclose(got, m.predict_proba(d.data[500:520] / 16))
+    hints:
+      - "`Z - Z.max(axis=1, keepdims=True)`, then divide by the row sums with `keepdims=True`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def softmax(Z):
+          Z = np.asarray(Z, float)
+          E = np.exp(Z - Z.max(axis=1, keepdims=True))
+          return E / E.sum(axis=1, keepdims=True)
+      ```
+
+  - id: e2
+    title: One-vs-rest by hand
+    minutes: 25
+    prompt: |
+      Write `ovr_fit_predict(X_train, y_train, X_test)`. For each class k in `np.unique(y_train)`, fit
+      `LogisticRegression(max_iter=1000)` on the binary labels `(y_train == k)`. Collect each model's `predict_proba(X_test)[:, 1]`
+      as one column, and predict the class whose column is largest. Return the predicted labels as a NumPy array.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LogisticRegression
+
+
+      def ovr_fit_predict(X_train, y_train, X_test):
+          return np.zeros(len(X_test), dtype=int)
+    checks:
+      - name: "digits: about 95.6% accuracy on the lesson's split"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_digits
+          from sklearn.model_selection import train_test_split
+          d = load_digits()
+          xtr, xte, ytr, yte = train_test_split(d.data / 16.0, d.target, test_size=0.20, random_state=0)
+          pred = student.ovr_fit_predict(xtr, ytr, xte)
+          acc = np.mean(pred == yte)
+          assert abs(acc - 0.9556) < 0.006, acc
+      - name: "works with string labels"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_iris
+          iris = load_iris()
+          y = iris.target_names[iris.target]
+          pred = student.ovr_fit_predict(iris.data, y, iris.data)
+          assert pred.dtype.kind in "UO" and np.mean(pred == y) > 0.9
+    hints:
+      - "`classes = np.unique(y_train)`; build `P` with `np.column_stack`; return `classes[P.argmax(axis=1)]`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LogisticRegression
+
+
+      def ovr_fit_predict(X_train, y_train, X_test):
+          y_train = np.asarray(y_train)
+          classes = np.unique(y_train)
+          P = np.column_stack([
+              LogisticRegression(max_iter=1000).fit(X_train, y_train == k).predict_proba(X_test)[:, 1]
+              for k in classes
+          ])
+          return classes[P.argmax(axis=1)]
+      ```

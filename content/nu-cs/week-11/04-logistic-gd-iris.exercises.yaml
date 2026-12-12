@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: Batch gradient descent on log loss
+    minutes: 20
+    prompt: |
+      Write `logistic_gd(X, y, lr, iters)`. Add a ones column to `X`, start from θ = 0, and repeat `iters` times:
+      `p = σ(Xb @ θ)`, then `θ -= lr * Xb.T @ (p - y) / n`. Return θ (intercept first).
+    starter: |
+      import numpy as np
+
+
+      def logistic_gd(X, y, lr, iters):
+          Xb = np.c_[np.ones(len(X)), np.asarray(X, float)]
+          theta = np.zeros(Xb.shape[1])
+          for _ in range(iters):
+              theta -= lr * Xb.T @ (Xb @ theta - y) / len(y)
+          return theta
+    checks:
+      - name: "versicolor: loss about 0.516 after 1 000 iterations"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_iris
+          iris = load_iris(); y = (iris.target == 1).astype(int)
+          th = student.logistic_gd(iris.data, y, 0.1, 1000)
+          p = 1 / (1 + np.exp(-(np.c_[np.ones(150), iris.data] @ th)))
+          loss = -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
+          assert abs(loss - 0.5158) < 1e-3, loss
+          assert abs(np.linalg.norm(th) - 2.63) < 0.01, np.linalg.norm(th)
+      - name: "approaches scikit-learn's unpenalised fit on non-separable data"
+        code: |
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+          rng = np.random.default_rng(0)
+          X = rng.normal(size=(300, 2)); y = (X @ [1.0, -2.0] + 0.5 + rng.logistic(size=300) > 0).astype(int)
+          th = student.logistic_gd(X, y, 0.5, 5000)
+          ref = LogisticRegression(penalty=None).fit(X, y)
+          assert np.allclose(th, np.r_[ref.intercept_, ref.coef_[0]], atol=0.01), th
+    hints:
+      - "The starter forgot the sigmoid: p must be `1 / (1 + np.exp(-(Xb @ theta)))`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def logistic_gd(X, y, lr, iters):
+          Xb = np.c_[np.ones(len(X)), np.asarray(X, float)]
+          y = np.asarray(y, float)
+          theta = np.zeros(Xb.shape[1])
+          for _ in range(iters):
+              p = 1 / (1 + np.exp(-(Xb @ theta)))
+              theta -= lr * Xb.T @ (p - y) / len(y)
+          return theta
+      ```
+
+  - id: e2
+    title: Detect perfect separation
+    minutes: 15
+    prompt: |
+      Write `is_separable(X, y)`. Fit `LogisticRegression(C=1e6, max_iter=10000)` (almost no penalty) and return `True` if it
+      classifies every training row correctly, else `False`. This is a practical, not a proof-grade, check.
+    starter: |
+      from sklearn.linear_model import LogisticRegression
+
+
+      def is_separable(X, y):
+          return True
+    checks:
+      - name: "setosa vs rest is separable; versicolor vs rest is not"
+        code: |
+          from sklearn.datasets import load_iris
+          iris = load_iris()
+          assert student.is_separable(iris.data, (iris.target == 0).astype(int)) is True
+          assert student.is_separable(iris.data, (iris.target == 1).astype(int)) is False
+    hints:
+      - "Compare `model.score(X, y)` with 1.0, and return a plain bool."
+    solution: |
+      ```python
+      from sklearn.linear_model import LogisticRegression
+
+
+      def is_separable(X, y):
+          m = LogisticRegression(C=1e6, max_iter=10000).fit(X, y)
+          return bool(m.score(X, y) == 1.0)
+      ```

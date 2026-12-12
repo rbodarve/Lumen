@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In load_iris(), which species is class 0?"
+    choices: ["Versicolor", "Virginica", "Setosa", "None: classes start at 1"]
+    answer: 2
+    explain: "iris.target_names is ['setosa', 'versicolor', 'virginica']."
+
+  - id: q2
+    type: mcq
+    prompt: "What happens to .astype(np.int) in NumPy 2.x?"
+    choices: ["It works with a warning", "It raises AttributeError: np.int was removed", "It converts to int8", "It converts to float"]
+    answer: 1
+    explain: "Removed in NumPy 1.24; use the built-in int."
+
+  - id: q3
+    type: mcq
+    prompt: "Unpenalised logistic regression on perfectly separable data…"
+    choices:
+      - "converges to a finite θ quickly"
+      - "keeps increasing ‖θ‖ while the loss creeps towards 0"
+      - "gets stuck at 50% accuracy"
+      - "raises an error"
+    answer: 1
+    explain: "Larger weights always lower log loss a bit more once every point is correct."
+
+  - id: q4
+    type: multi
+    prompt: "What does C control in scikit-learn's LogisticRegression?"
+    choices:
+      - "The inverse of the regularisation strength"
+      - "Small C = strong penalty = smaller weights"
+      - "The number of classes"
+      - "The learning rate"
+    answer: [0, 1]
+    explain: "scikit-learn minimises C · Σ loss + ½‖w‖²."
+
+  - id: q5
+    type: mcq
+    prompt: "Why is a linear model poor at separating versicolor from the other two species?"
+    choices:
+      - "Versicolor has too few flowers"
+      - "Versicolor lies between the other two species, so one straight boundary cannot isolate it"
+      - "Its features are categorical"
+      - "The sigmoid cannot output values near 1"
+    answer: 1
+    explain: "Training accuracy stayed near 74% with a minimum loss of about 0.48."
+
+  - id: q6
+    type: short
+    prompt: "Is the intercept included in scikit-learn's L2 penalty for LogisticRegression? (yes/no)"
+    answer: ["no"]
+    explain: "Only the feature weights are penalised (with the default lbfgs solver)."

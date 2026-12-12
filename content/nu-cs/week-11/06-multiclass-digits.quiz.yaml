@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "How many binary models does one-vs-rest train for the 10 digit classes?"
+    answer: ["10"]
+    explain: "One 'this digit vs the rest' model per class."
+
+  - id: q2
+    type: mcq
+    prompt: "An 8-vs-rest model has 96.4% test accuracy. Eights are 10.8% of the test set. What should you check next?"
+    choices:
+      - "Nothing; 96% is excellent"
+      - "Recall for the 8 class, because always saying 'not 8' already scores 89.2%"
+      - "The intercept"
+      - "The number of iterations"
+    answer: 1
+    explain: "Its recall was 0.667: it missed a third of the eights."
+
+  - id: q3
+    type: mcq
+    prompt: "Why subtract the maximum logit before computing softmax?"
+    choices:
+      - "To change the predicted class"
+      - "To avoid overflow; softmax is unchanged by subtracting a constant"
+      - "To make the probabilities sum to 1"
+      - "To apply regularisation"
+    answer: 1
+    explain: "e^1000 overflows to inf and gives nan; shifted exponents stay ≤ 0."
+
+  - id: q4
+    type: multi
+    prompt: "Which statements about softmax regression are true?"
+    choices:
+      - "Its class probabilities sum to 1"
+      - "With two classes it reduces to the sigmoid"
+      - "Its weights form a matrix with one column (or row) per class"
+      - "It trains each class separately, like one-vs-rest"
+    answer: [0, 1, 2]
+    explain: "Softmax trains all classes jointly."
+
+  - id: q5
+    type: mcq
+    prompt: "For the digits data, what is the shape of LogisticRegression().coef_?"
+    choices: ["(64,)", "(10, 64)", "(64, 10)", "(1797, 64)"]
+    answer: 1
+    explain: "One row of 64 pixel weights per class."
+
+  - id: q6
+    type: mcq
+    prompt: "The notebook called 'MNIST' uses load_digits(). What does that load?"
+    choices:
+      - "70 000 images of 28 × 28 pixels"
+      - "1 797 images of 8 × 8 pixels"
+      - "10 000 test images only"
+      - "Colour images of digits"
+    answer: 1
+    explain: "Real MNIST is a separate, much larger download."

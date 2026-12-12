@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A true-1 example gets p = 0.5. What is its log loss, −ln p? (3 decimals)"
+    answer: ["0.693"]
+    explain: "−ln 0.5 = ln 2 ≈ 0.693."
+
+  - id: q2
+    type: mcq
+    prompt: "Why take the log of the likelihood?"
+    choices:
+      - "It changes the best parameters"
+      - "It turns a product into a sum, avoids underflow, and keeps the same maximiser"
+      - "It makes the model linear"
+      - "It removes the sigmoid"
+    answer: 1
+    explain: "ln is increasing, so the argmax is unchanged."
+
+  - id: q3
+    type: mcq
+    prompt: "What is the gradient of the log-likelihood with respect to the weights (ones column included)?"
+    choices: ["Xᵀ(y − p)", "Xᵀ(y − p)²", "X(p − y)", "σ'(Xθ)"]
+    answer: 0
+    explain: "Same shape as linear regression's gradient, with p = σ(Xθ)."
+
+  - id: q4
+    type: multi
+    prompt: "Why is log loss used instead of squared error for logistic regression?"
+    choices:
+      - "Log loss with a sigmoid is convex in the parameters"
+      - "It punishes confident wrong predictions without limit"
+      - "Squared error with a sigmoid has flat regions where gradient descent stalls"
+      - "Log loss has a closed-form solution"
+    answer: [0, 1, 2]
+    explain: "Neither has a closed form for logistic regression."
+
+  - id: q5
+    type: mcq
+    prompt: "In scikit-learn 1.7, how do you fit logistic regression with no regularisation?"
+    choices: ["penalty='none'", "penalty=None", "C=0", "regularize=False"]
+    answer: 1
+    explain: "The string 'none' was removed in 1.4 and raises InvalidParameterError."
+
+  - id: q6
+    type: mcq
+    prompt: "Gradient ascent on LL and gradient descent on log loss J…"
+    choices:
+      - "find different models"
+      - "are the same algorithm with the sign flipped"
+      - "differ because only one uses the sigmoid"
+      - "need different data"
+    answer: 1
+    explain: "J = −LL / n, so maximising one minimises the other."

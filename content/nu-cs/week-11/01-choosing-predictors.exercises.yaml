@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Find redundant predictor pairs
+    minutes: 15
+    prompt: |
+      Write `redundant_pairs(df, target, threshold=0.8)`. `df` holds numeric columns, one of which is `target`.
+      Return a sorted list of tuples `(a, b)` with `a < b` (alphabetically) for every pair of **predictors** whose absolute
+      Pearson correlation is at least `threshold`. Ignore the target column.
+    starter: |
+      def redundant_pairs(df, target, threshold=0.8):
+          return []
+    checks:
+      - name: "sneakers: orders and stock"
+        code: |
+          import pandas as pd
+          d = pd.DataFrame({"orders": [1, 2, 3, 4, 5], "stock": [5, 4, 3, 2, 1], "price": [2, 4, 5, 4, 5]})
+          assert student.redundant_pairs(d, "price") == [("orders", "stock")]
+      - name: "ignores the target and respects the threshold"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          a = rng.normal(size=200)
+          d = pd.DataFrame({"a": a, "b": a + rng.normal(0, 0.2, 200), "c": rng.normal(size=200), "y": a})
+          assert student.redundant_pairs(d, "y") == [("a", "b")]
+          assert student.redundant_pairs(d, "y", threshold=0.999) == []
+    hints:
+      - "`corr = df.drop(columns=target).corr()`; loop over pairs of column names with `itertools.combinations`."
+    solution: |
+      ```python
+      from itertools import combinations
+
+
+      def redundant_pairs(df, target, threshold=0.8):
+          corr = df.drop(columns=target).corr()
+          out = [tuple(sorted((a, b))) for a, b in combinations(corr.columns, 2) if abs(corr.loc[a, b]) >= threshold]
+          return sorted(out)
+      ```
+
+  - id: e2
+    title: Greedy pruning of redundant predictors
+    minutes: 20
+    prompt: |
+      Write `prune(df, target, threshold=0.8)` implementing steps 4-5. Rank predictors by absolute correlation with the target,
+      strongest first. Walk down that list and keep a predictor only if its absolute correlation with **every already kept**
+      predictor is below `threshold`. Return the list of kept predictor names in the order they were kept.
+    starter: |
+      def prune(df, target, threshold=0.8):
+          return [c for c in df.columns if c != target]
+    checks:
+      - name: "sneakers keep one of orders/stock"
+        code: |
+          import pandas as pd
+          d = pd.DataFrame({"orders": [1, 2, 3, 4, 5], "stock": [5, 4, 3, 2, 1], "price": [2, 4, 5, 4, 5]})
+          kept = student.prune(d, "price")
+          assert len(kept) == 1 and kept[0] in ("orders", "stock"), kept
+      - name: "keeps the stronger of a correlated pair and an unrelated predictor"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(1)
+          a = rng.normal(size=300); c = rng.normal(size=300)
+          d = pd.DataFrame({"a": a, "a_copy": a + rng.normal(0, 0.3, 300), "c": c})
+          d["y"] = 2 * a + 0.5 * c + rng.normal(0, 0.1, 300)
+          assert student.prune(d, "y") == ["a", "c"], student.prune(d, "y")
+    hints:
+      - "`order = corr[target].drop(target).abs().sort_values(ascending=False).index`."
+    solution: |
+      ```python
+      def prune(df, target, threshold=0.8):
+          corr = df.corr()
+          order = corr[target].drop(target).abs().sort_values(ascending=False).index
+          kept = []
+          for c in order:
+              if all(abs(corr.loc[c, k]) < threshold for k in kept):
+                  kept.append(c)
+          return kept
+      ```

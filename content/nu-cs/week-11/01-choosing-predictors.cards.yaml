@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Seven steps for multiple regression (slides)"
+    back: "List variables, collect data, check predictor–target, check predictor–predictor, drop redundant, fit best model, predict."
+  - id: c2
+    front: "Ideal predictors"
+    back: "Each correlates with the target, but not with the other predictors."
+  - id: c3
+    front: "Correlation of ±1 between predictors"
+    back: "One is an exact linear function of the other; keep one, or XᵀX is singular."
+  - id: c4
+    front: "Sneaker data correlations"
+    back: "orders–stock −1; orders–price 0.77; stock–price −0.77."
+  - id: c5
+    front: "Limits of correlation"
+    back: "Linear only (a U-shape can give r = 0); pairwise r can miss redundancy among 3+ predictors."
+  - id: c6
+    front: "R² for one predictor"
+    back: "R² = r²; sneakers: 0.7746² ≈ 0.6."

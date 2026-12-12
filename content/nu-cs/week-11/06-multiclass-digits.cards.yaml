@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "One-vs-rest (OvR)"
+    back: "One binary model per class; predict the class with the highest score; probabilities not coordinated."
+  - id: c2
+    front: "Softmax"
+    back: "softmax(z)ⱼ = e^(zⱼ) / Σₖ e^(zₖ); positive, sums to 1; two classes → sigmoid."
+  - id: c3
+    front: "Stable softmax"
+    back: "Subtract max(z) first; the result is unchanged and nothing overflows."
+  - id: c4
+    front: "scikit-learn multiclass LogisticRegression"
+    back: "Softmax (multinomial) with lbfgs when y has > 2 classes; coef_ shape (n_classes, n_features)."
+  - id: c5
+    front: "load_digits"
+    back: "1 797 images, 8 × 8 pixels, values 0-16, 64 features, 10 balanced classes; not MNIST."
+  - id: c6
+    front: "scikit-learn four-step pattern"
+    back: "Create the model, fit, predict, score."

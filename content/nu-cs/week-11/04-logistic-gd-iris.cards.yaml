@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Log-loss gradient for descent"
+    back: "(1/n) Xᵀ(σ(Xθ) − y)."
+  - id: c2
+    front: "Perfect separation"
+    back: "Unpenalised weights grow without limit; loss → 0 but never reaches it; predictions become overconfident."
+  - id: c3
+    front: "C in LogisticRegression"
+    back: "Inverse L2 strength; default 1.0; small C = strong penalty; tune with cross-validation."
+  - id: c4
+    front: "Iris class 0"
+    back: "Setosa (linearly separable from the other two); class 1 versicolor, class 2 virginica."
+  - id: c5
+    front: "np.int replacement"
+    back: "Use built-in int (np.int removed in NumPy 1.24)."
+  - id: c6
+    front: "Sign of perfect separation during training"
+    back: "Weights keep growing while training accuracy is already 100%."

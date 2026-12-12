@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: A numerically safe sigmoid
+    minutes: 15
+    prompt: |
+      Write `sigmoid(z)` for a NumPy array (or a scalar). The plain formula `1 / (1 + np.exp(-z))` overflows for very negative z
+      and prints a warning. Make it safe: for z ≥ 0 use `1 / (1 + exp(−z))`, and for z < 0 use `exp(z) / (1 + exp(z))`.
+      Both are the same function. Return an array of the same shape.
+    starter: |
+      import numpy as np
+
+
+      def sigmoid(z):
+          return 1 / (1 + np.exp(z))
+    checks:
+      - name: "table values"
+        code: |
+          import numpy as np
+          got = student.sigmoid(np.array([-4.0, -2, -1, 0, 1, 2, 4]))
+          assert np.allclose(got, [0.017986, 0.119203, 0.268941, 0.5, 0.731059, 0.880797, 0.982014], atol=1e-6), got
+      - name: "no overflow warning for z = −1000 and 1000"
+        code: |
+          import warnings
+          import numpy as np
+          with warnings.catch_warnings():
+              warnings.simplefilter("error")
+              got = student.sigmoid(np.array([-1000.0, 1000.0]))
+          assert np.allclose(got, [0.0, 1.0]), got
+      - name: "symmetry σ(−z) = 1 − σ(z)"
+        code: |
+          import numpy as np
+          z = np.linspace(-30, 30, 61)
+          assert np.allclose(student.sigmoid(-z), 1 - student.sigmoid(z))
+    hints:
+      - "`out = np.empty_like(z)`; fill `out[z >= 0]` and `out[z < 0]` separately."
+      - "Start with `z = np.asarray(z, float)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def sigmoid(z):
+          z = np.asarray(z, float)
+          out = np.empty_like(z)
+          pos = z >= 0
+          out[pos] = 1 / (1 + np.exp(-z[pos]))
+          ez = np.exp(z[~pos])
+          out[~pos] = ez / (1 + ez)
+          return out
+      ```
+
+  - id: e2
+    title: Probability, odds and the boundary
+    minutes: 15
+    prompt: |
+      Write three small functions for a one-feature logistic model with intercept `b` and weight `w`:
+
+      - `prob(b, w, x)`: P(y = 1) at x.
+      - `odds(p)`: p / (1 − p).
+      - `boundary(b, w)`: the x where P(y = 1) = 0.5.
+    starter: |
+      import numpy as np
+
+
+      def prob(b, w, x):
+          return b + w * x
+
+
+      def odds(p):
+          return p
+
+
+      def boundary(b, w):
+          return 0.0
+    checks:
+      - name: "toy-data model b = 5.00, w = −3.98"
+        code: |
+          import numpy as np
+          assert abs(student.boundary(4.99842, -3.98384) - 1.25467) < 1e-4
+          assert abs(student.prob(4.99842, -3.98384, student.boundary(4.99842, -3.98384)) - 0.5) < 1e-9
+          assert abs(student.prob(0, 1, 2) - 0.880797) < 1e-6
+      - name: "odds and log-odds"
+        code: |
+          import numpy as np
+          assert abs(student.odds(0.8) - 4) < 1e-9
+          p = student.prob(1.0, 0.5, 3.0)
+          assert abs(np.log(student.odds(p)) - 2.5) < 1e-9
+    hints:
+      - "The boundary solves b + w·x = 0."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def prob(b, w, x):
+          return 1 / (1 + np.exp(-(b + w * x)))
+
+
+      def odds(p):
+          return p / (1 - p)
+
+
+      def boundary(b, w):
+          return -b / w
+      ```

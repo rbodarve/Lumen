@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is σ(0)?"
+    answer: ["0.5", "1/2"]
+    explain: "1 / (1 + e⁰) = 1/2."
+
+  - id: q2
+    type: mcq
+    prompt: "σ(2) ≈ 0.881. What is σ(−2)?"
+    choices: ["−0.881", "0.119", "0.5", "1.881"]
+    answer: 1
+    explain: "σ(−z) = 1 − σ(z)."
+
+  - id: q3
+    type: multi
+    prompt: "Why is linear regression on 0/1 labels a poor classifier?"
+    choices:
+      - "Its outputs can fall outside [0, 1]"
+      - "Far-away, easy points can move its 0.5 crossing"
+      - "It cannot be fitted with the normal equation"
+      - "It always predicts 0.5"
+    answer: [0, 1]
+    explain: "On the toy data one point at x = 15 moved the crossing from 1.32 to 1.53."
+
+  - id: q4
+    type: short
+    prompt: "A model has b = 5 and w = −4 for one feature. At which x is the decision boundary? (decimal)"
+    answer: ["1.25"]
+    explain: "z = 0 ⟺ x = −b / w = 5 / 4."
+
+  - id: q5
+    type: mcq
+    prompt: "A probability of 0.8 corresponds to which odds?"
+    choices: ["0.8", "1.25", "4", "8"]
+    answer: 2
+    explain: "p / (1 − p) = 0.8 / 0.2 = 4."
+
+  - id: q6
+    type: mcq
+    prompt: "With two features, what shape is logistic regression's decision boundary?"
+    choices: ["A straight line", "An S-shaped curve", "A circle", "Any shape"]
+    answer: 0
+    explain: "The boundary is b + w₁x₁ + w₂x₂ = 0, which is a line."

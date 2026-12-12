@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "ROC AUC input"
+    back: "Scores: predict_proba(X)[:, 1] or decision_function(X), never predict(X)."
+  - id: c2
+    front: "AUC meaning"
+    back: "Probability a random positive is scored above a random negative; a ranking measure."
+  - id: c3
+    front: "Changing the threshold"
+    back: "Trades precision against recall; choose from error costs on validation data."
+  - id: c4
+    front: "stratify=y"
+    back: "Keeps class proportions equal in train and test splits."
+  - id: c5
+    front: "ConvergenceWarning from lbfgs"
+    back: "Solver hit max_iter (default 100); scale the features or raise max_iter."
+  - id: c6
+    front: "Grid key for a pipeline step"
+    back: "'<step name>__<param>', e.g. 'logisticregression__C'."

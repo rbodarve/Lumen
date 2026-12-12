@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Likelihood of 0/1 labels"
+    back: "Π pᵢ^yᵢ (1 − pᵢ)^(1 − yᵢ)."
+  - id: c2
+    front: "Log loss (binary cross-entropy)"
+    back: "J = −(1/n) Σ [y ln p + (1 − y) ln(1 − p)]."
+  - id: c3
+    front: "Gradient of the log-likelihood"
+    back: "Xᵀ(y − p); per weight Σ (yᵢ − pᵢ) xᵢⱼ."
+  - id: c4
+    front: "Derivative of the sigmoid"
+    back: "σ'(z) = σ(z)(1 − σ(z))."
+  - id: c5
+    front: "Closed form for logistic regression?"
+    back: "None: p sits inside an exponential; fit iteratively."
+  - id: c6
+    front: "No penalty in scikit-learn ≥ 1.4"
+    back: "LogisticRegression(penalty=None); the default is L2 with C = 1.0."

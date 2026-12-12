@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What should you pass to roc_auc_score for a logistic model?"
+    choices:
+      - "model.predict(X_test)"
+      - "model.predict_proba(X_test)[:, 1]"
+      - "model.coef_"
+      - "y_test twice"
+    answer: 1
+    explain: "AUC measures ranking, so it needs scores; labels gave 0.9875 instead of 0.9981."
+
+  - id: q2
+    type: short
+    prompt: "A confusion matrix (rows actual, columns predicted) is [[63, 1], [1, 106]] with class 1 positive. What is the recall? (3 decimals)"
+    answer: ["0.991"]
+    explain: "TP / (TP + FN) = 106 / 107."
+
+  - id: q3
+    type: mcq
+    prompt: "Raising the threshold on P(benign) from 0.5 to 0.9 does what?"
+    choices:
+      - "Fewer missed malignant tumours, more benign tumours flagged"
+      - "More missed malignant tumours"
+      - "Nothing; predictions do not depend on the threshold"
+      - "Increases recall for benign"
+    answer: 0
+    explain: "It went from 1 missed malignant to 0, and from 1 to 16 benign flagged."
+
+  - id: q4
+    type: multi
+    prompt: "Why put StandardScaler and LogisticRegression in one pipeline?"
+    choices:
+      - "The solver converges; without scaling lbfgs hit its iteration limit"
+      - "Cross-validation refits the scaler inside each fold, avoiding leakage"
+      - "Scaling changes the class labels"
+      - "It lets GridSearchCV tune C as logisticregression__C"
+    answer: [0, 1, 3]
+    explain: "Scaling never touches y."
+
+  - id: q5
+    type: mcq
+    prompt: "What does stratify=y in train_test_split do?"
+    choices:
+      - "Sorts the rows by label"
+      - "Keeps the class proportions the same in train and test"
+      - "Balances the classes to 50/50"
+      - "Removes duplicates"
+    answer: 1
+    explain: "Important with imbalanced labels (212 vs 357 here)."
+
+  - id: q6
+    type: mcq
+    prompt: "Where should the decision threshold be chosen?"
+    choices: ["On the test set", "On validation data or by cross-validation", "Always 0.5", "From the AUC"]
+    answer: 1
+    explain: "Choosing on the test set makes the test score optimistic."
