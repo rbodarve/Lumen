@@ -13,8 +13,10 @@ def app():
 
 
 @pytest.fixture
-def win(app, tmp_path):
+def win(app, tmp_path, monkeypatch):
     """The real main window on a temporary database and search index."""
+    from PySide6.QtWidgets import QMessageBox
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: QMessageBox.StandardButton.Yes)  # never block on "Leave the quiz?"
     from lumen.content import load_course
     from lumen.db import Database
     from lumen.search import SearchIndex

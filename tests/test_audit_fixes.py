@@ -118,3 +118,56 @@ def test_set_pace_keeps_the_library_page(win, monkeypatch):
     win._home_shown = True
     win._set_pace()
     assert shown == ["home"]
+
+
+def test_shortcuts_avoid_quit_and_new(win):
+    assert win.act_quiz.shortcut().toString() == "Ctrl+T"
+    assert win.act_notes.shortcut().toString() == "Ctrl+Shift+N"
+
+
+def test_empty_search_says_so(win):
+    win.run_search("   ")
+    assert "Type a word" in win.statusBar().currentMessage()
+
+
+def _answer_first_question(win):
+    win._select_lesson(next(l for l in win.course.lessons if len(l.questions) >= 2).id)
+    win.act_quiz.trigger()
+    q = win.quiz.questions[0]
+    win.quiz.group.button(int(q.answer) if q.type == "mcq" else q.answer[0]).setChecked(True)
+    win.quiz._check()
+
+
+def test_leaving_a_quiz_asks_first(win, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+    asked = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: asked.append(1) or QMessageBox.StandardButton.No)
+    _answer_first_question(win)
+    win.show_home()
+    win.quiz.btn_back.click()
+    assert len(asked) == 2 and win.stack.currentWidget() is win.quiz  # "No" keeps the quiz
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: asked.append(1) or QMessageBox.StandardButton.Yes)
+    win.show_home()
+    assert len(asked) == 3 and win.stack.currentWidget() is win.view
+
+
+def test_unstarted_quiz_leaves_without_asking(win, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: pytest.fail("asked without answers"))
+    win._select_lesson(win.course.lessons[0].id)
+    win.act_quiz.trigger()
+    win.show_home()
+    assert win.stack.currentWidget() is win.view
+
+
+def test_uncompleted_lesson_hides_its_cards(win):
+    lesson = next(l for l in win.course.lessons if l.cards)
+    win._select_lesson(lesson.id)
+    win.act_complete.trigger()
+    ids = {card.key for card in lesson.cards}
+    assert ids <= {card.key for card in win._due_cards()}
+    win.act_complete.trigger()  # un-complete
+    assert not ids & {card.key for card in win._due_cards()}
+    assert all(win.db.card_state(i) for i in ids)  # schedule kept for when the lesson is completed again
+    win.act_complete.trigger()
+    assert ids <= {card.key for card in win._due_cards()}

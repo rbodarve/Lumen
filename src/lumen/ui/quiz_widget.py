@@ -34,6 +34,7 @@ class QuizWidget(QWidget):
         self.i = self.score = 0
         self.checked = False
         self.feedback = False
+        self.done = True  # no quiz running
 
         self.view = web_view(self)
         self.inputs = QVBoxLayout()
@@ -84,7 +85,12 @@ class QuizWidget(QWidget):
     def start(self, questions: list[Question], title: str) -> None:
         self.questions, self.title = list(questions), title
         self.i = self.score = 0
+        self.done = False
         self._show_question()
+
+    def in_progress(self) -> bool:
+        """True when the quiz has answers but isn't finished: leaving would lose the run and its score."""
+        return not self.done and (self.i > 0 or self.checked)
 
     def _show_question(self) -> None:
         self._clear_inputs()
@@ -182,6 +188,7 @@ class QuizWidget(QWidget):
             self._show_question()
             return
         self._clear_inputs()
+        self.done = True
         pct = round(100 * self.score / len(self.questions))
         msg = "Great work." if pct >= 80 else "Worth reviewing the lesson and trying again later." if pct < 60 else "Good. Review what you missed."
         show_html(self.view, page(f"<h1>Quiz finished</h1><p>You scored <b>{self.score} of {len(self.questions)}</b> ({pct}%).</p><p>{msg}</p>",

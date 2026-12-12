@@ -119,9 +119,9 @@ class MainWindow(QMainWindow):
         self.act_bookmark.toggled.connect(self._toggle_bookmark)
         self.act_notes = self.notes_dock.toggleViewAction()
         self.act_notes.setText("Notes")
-        self.act_notes.setShortcut(QKeySequence("Ctrl+N"))
+        self.act_notes.setShortcut(QKeySequence("Ctrl+Shift+N"))  # Ctrl+N means "New" in most apps
         self.act_report = QAction("Report a problem…", self, triggered=self._report)
-        self.act_quiz = QAction("Take quiz", self, triggered=self._start_quiz, shortcut=QKeySequence("Ctrl+Q"))
+        self.act_quiz = QAction("Take quiz", self, triggered=self._start_quiz, shortcut=QKeySequence("Ctrl+T"))  # Ctrl+Q means "Quit" in most apps
         self.act_cards = QAction("Review cards", self, triggered=self._start_cards, shortcut=QKeySequence("Ctrl+R"))
         for a in (self.act_home, self.act_library, None, self.act_complete, self.act_verified, self.act_bookmark,
                   self.act_notes, self.act_report, None, self.act_quiz, self.act_cards, None):
@@ -140,7 +140,7 @@ class MainWindow(QMainWindow):
         menu.addAction(QAction("Rebuild search index", self, triggered=lambda: self._ensure_source_index(force=True)))
         if on_switch:
             menu.addSeparator()
-            menu.addAction(QAction("Switch curriculum…", self, triggered=on_switch))
+            menu.addAction(QAction("Switch curriculum…", self, triggered=lambda: self._leave_quiz_ok() and on_switch()))
         self.status = QLabel()
         self.statusBar().addPermanentWidget(self.status)
 
@@ -153,6 +153,16 @@ class MainWindow(QMainWindow):
         self.timer.start()
 
     # ---------- pages ----------
+    def _leave_quiz_ok(self) -> bool:
+        """Ask before leaving a quiz that has answers. Yes ends the quiz (its answers are already saved)."""
+        if self.stack.currentWidget() is not self.quiz or not self.quiz.in_progress():
+            return True
+        if QMessageBox.question(self, "Leave the quiz?", "Your answers so far are saved, but this quiz ends "
+                                "and you won't see its score.") != QMessageBox.StandardButton.Yes:
+            return False
+        self.quiz.done = True
+        return True
+
     def _page(self, html: str) -> None:
         self.stack.setCurrentWidget(self.view)
         show_html(self.view, html)
@@ -183,6 +193,8 @@ class MainWindow(QMainWindow):
                 "total_weeks": total_weeks, "days_per_week": per_week, "open_reports": len(self.db.open_error_reports())}
 
     def show_home(self) -> None:
+        if not self._leave_quiz_ok():
+            return
         self.tree.clearSelection()
         self._set_context(None, None)
         known = {(q.lesson_id, q.id) for l in self.course.lessons for q in l.questions}
@@ -194,17 +206,23 @@ class MainWindow(QMainWindow):
         self._home_shown = True
 
     def show_library(self) -> None:
+        if not self._leave_quiz_ok():
+            return
         self.tree.clearSelection()
         self._set_context(None, None)
         self._page(views.library_page(self.course))
 
     def show_reports(self) -> None:
+        if not self._leave_quiz_ok():
+            return
         self.tree.clearSelection()
         self._set_context(None, None)
         self._page(views.reports_page(self.course, self.db.open_error_reports()))
 
     # ---------- internal links (lumen:...) ----------
     def _on_link(self, url: QUrl) -> None:
+        if not self._leave_quiz_ok():  # e.g. a "See: <source>" link in a quiz explanation
+            return
         action, q = url.path(), {k: v[0] for k, v in parse_qs(url.query()).items()}
         rid = q.get("id", "")
         if action == "resource":
@@ -323,6 +341,9 @@ class MainWindow(QMainWindow):
     def run_search(self, text: str) -> None:
         text = text.strip()
         if not text:
+            self.statusBar().showMessage("Type a word to search for.", 5000)
+            return
+        if not self._leave_quiz_ok():
             return
         self._ensure_source_index()
         words = re.findall(r"\w+", text)
@@ -363,6 +384,13 @@ class MainWindow(QMainWindow):
     def _on_select(self) -> None:
         items = self.tree.selectedItems()
         if not items:
+            return
+        if not self._leave_quiz_ok():  # stay in the quiz; put the selection back so the clicked row can be clicked again
+            self.tree.blockSignals(True)
+            self.tree.clearSelection()
+            if self.current_lesson:
+                self._select_lesson(self.current_lesson, reload=False)
+            self.tree.blockSignals(False)
             return
         kind, ident = items[0].data(0, ROLE_KIND), items[0].data(0, ROLE_ID)
         if kind == "lesson":
@@ -467,6 +495,8 @@ class MainWindow(QMainWindow):
                     return
 
     def _back_to_page(self) -> None:
+        if not self._leave_quiz_ok():  # the quiz's Back button
+            return
         self.stack.setCurrentWidget(self.view)
         if self.current_lesson:
             self.open_lesson(self.current_lesson)
@@ -488,7 +518,7 @@ class MainWindow(QMainWindow):
 
     def _start_quiz(self) -> None:
         qs = self._quiz_questions()
-        if not qs:
+        if not qs or not self._leave_quiz_ok():
             return
         title = self.course.lesson(self.current_lesson).title if self.current_lesson else f"Week {self.current_week} quiz"
         self.quiz.start(qs, title)
@@ -502,14 +532,18 @@ class MainWindow(QMainWindow):
         self.db.activate_cards(keys, date.today().isoformat())
 
     def _due_cards(self):
-        """Due cards that still exist in the content (a card removed from a lesson file is skipped)."""
-        by_key = {c.key: c for l in self.course.lessons for c in l.cards}
+        """Due cards that still exist in the content (a card removed from a lesson file is skipped).
+        Cards of a lesson that is no longer completed are hidden; their schedule stays saved for when it is."""
+        done = self.db.completed_ids()
+        by_key = {c.key: c for l in self.course.lessons if l.id in done for c in l.cards}
         return [by_key[r["card_id"]] for r in self.db.due_cards(date.today().isoformat()) if r["card_id"] in by_key]
 
     def _update_card_count(self) -> None:
         self.act_cards.setText(f"Review cards ({len(self._due_cards())})")
 
     def _start_cards(self) -> None:
+        if not self._leave_quiz_ok():
+            return
         self.cards.start(self._due_cards())
         self.stack.setCurrentWidget(self.cards)
 
@@ -533,6 +567,9 @@ class MainWindow(QMainWindow):
                                 "\n".join(f"  {k}: {p.name}" for k, p in files.items()))
 
     def closeEvent(self, event) -> None:  # noqa: N802
+        if not self._leave_quiz_ok():
+            event.ignore()
+            return
         self._note_timer.stop()  # no timer may write after a curriculum switch closes the databases
         self.timer.stop()
         self._save_note()
