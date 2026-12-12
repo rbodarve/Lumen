@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "All five models score 100% on the notebook's iris test split. What should you conclude?"
+    choices:
+      - "All five are equally good"
+      - "Iris is solved"
+      - "30 test rows are too few to separate the models; use cross-validation"
+      - "The models are overfitting"
+    answer: 2
+    explain: "Cross-validated, they range from 0.933 to 0.960 with overlapping spreads."
+
+  - id: q2
+    type: short
+    prompt: "A test set has 36 rows. How many percentage points is one row worth? Give 1 decimal."
+    answer: ["2.8"]
+    explain: "100 / 36 ≈ 2.8."
+
+  - id: q3
+    type: multi
+    prompt: "On unscaled wine data, which models score far below the others under cross-validation?"
+    choices: ["Logistic regression", "Naive Bayes", "SVM", "KNN", "Decision tree"]
+    answer: [2, 3]
+    explain: "SVM 0.657 and KNN 0.663; with a scaler, 0.983 and 0.961."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does scaling leave the decision tree's scores unchanged?"
+    choices:
+      - "Trees scale internally"
+      - "A split is a threshold on one feature; rescaling moves the threshold but not which rows go where"
+      - "Trees ignore numeric features"
+      - "The scaler is skipped for trees"
+    answer: 1
+    explain: "The same is true for random forests."
+
+  - id: q5
+    type: mcq
+    prompt: "The notebook replaces the breast-cancer file's \"?\" values with −999999. What is the main problem?"
+    choices:
+      - "Nothing; it marks missing values clearly"
+      - "The huge fake value dominates distances and distorts every model that uses magnitudes"
+      - "It changes the label column"
+      - "It removes the rows"
+    answer: 1
+    explain: "Impute instead, as in week 12."
+
+  - id: q6
+    type: mcq
+    prompt: "In a fair comparison, where should the StandardScaler go?"
+    choices:
+      - "Fitted once on all data before splitting"
+      - "Inside a pipeline, so each fold fits it on that fold's training rows"
+      - "Only on the test set"
+      - "Nowhere; scaling is optional for all models"
+    answer: 1
+    explain: "Fitting on all rows leaks test information into training."

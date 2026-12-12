@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The notebook calls df[cols].replace({np.nan: mode1, np.nan: mode2, …, np.nan: mean_term}). What reaches replace?"
+    choices:
+      - "All seven fill values, applied column by column"
+      - "Only the last pair, {nan: 342.0}, because a dict keeps one value per key"
+      - "An error, because the keys repeat"
+      - "Only the first pair"
+    answer: 1
+    explain: "Repeated keys silently overwrite. Every missing value in all seven columns became 342.0."
+
+  - id: q2
+    type: mcq
+    prompt: "After the buggy imputation, df.isnull().sum() shows all zeros. What does that prove?"
+    choices:
+      - "The imputation is correct"
+      - "Only that no NaN remains; the filled values still need checking"
+      - "That the modes were used"
+      - "That the data is ready for a linear model"
+    answer: 1
+    explain: "Credit_History contained 50 values of 342.0 that passed this check."
+
+  - id: q3
+    type: mcq
+    prompt: "Why did standardising the features leave the random forest's predictions unchanged?"
+    choices:
+      - "The scaler was fitted on the test set"
+      - "Trees compare each feature with a threshold, and a monotone per-feature rescaling keeps the same splits"
+      - "Random forests scale features internally"
+      - "It was a coincidence of the seed"
+    answer: 1
+    explain: "Scaling matters for KNN, SVMs and regularised linear models, not trees."
+
+  - id: q4
+    type: short
+    prompt: "The rule \"approve if Credit_History = 1\" scores what test accuracy on the notebook's split? Give 3 decimals."
+    answer: ["0.789"]
+    explain: "The forest with seed 0 scores 0.795: under one point better."
+
+  - id: q5
+    type: mcq
+    prompt: "The forest's recall for refused loans is 0.47. What does that mean?"
+    choices:
+      - "47% of predicted refusals are correct"
+      - "The model catches fewer than half of the loans that were actually refused"
+      - "47% of all loans are refused"
+      - "Accuracy is 47%"
+    answer: 1
+    explain: "Recall = caught refusals / all actual refusals."
+
+  - id: q6
+    type: multi
+    prompt: "Which cautions apply to impurity-based feature_importances_?"
+    choices:
+      - "They favour continuous features with many possible thresholds"
+      - "They describe the model, not causes in the world"
+      - "They are computed on held-out data"
+      - "Permutation importance on held-out data is a more reliable check"
+    answer: [0, 1, 3]
+    explain: "They come from training-time Gini decreases."

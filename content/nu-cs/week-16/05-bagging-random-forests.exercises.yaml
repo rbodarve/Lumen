@@ -1,0 +1,101 @@
+exercises:
+  - id: e1
+    title: Bootstrap samples and the out-of-bag share
+    minutes: 15
+    prompt: |
+      Write `bootstrap(n, rng)` returning an array of `n` indices drawn with replacement from `0 … n-1` using
+      `rng.integers`. Write `oob_share(n, rng)`: the fraction of indices `0 … n-1` that do **not** appear in one bootstrap sample.
+      Write `theory(n)`: (1 − 1/n)ⁿ.
+    starter: |
+      import numpy as np
+
+
+      def bootstrap(n, rng):
+          return np.arange(n)
+
+
+      def oob_share(n, rng):
+          return 0.0
+
+
+      def theory(n):
+          return 0.0
+    checks:
+      - name: "bootstrap draws with replacement"
+        code: |
+          import numpy as np
+          idx = student.bootstrap(1000, np.random.default_rng(0))
+          assert len(idx) == 1000 and idx.min() >= 0 and idx.max() < 1000
+          assert len(set(idx.tolist())) == 622
+      - name: "out-of-bag share matches theory"
+        code: |
+          import numpy as np
+          assert abs(student.theory(10) - 0.3486784401) < 1e-9
+          rng = np.random.default_rng(1)
+          shares = [student.oob_share(2000, rng) for _ in range(20)]
+          assert abs(np.mean(shares) - np.exp(-1)) < 0.01
+    hints:
+      - "`rng.integers(0, n, n)`."
+      - "OOB share = 1 − (number of distinct indices) / n."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def bootstrap(n, rng):
+          return rng.integers(0, n, n)
+
+
+      def oob_share(n, rng):
+          return 1 - len(np.unique(bootstrap(n, rng))) / n
+
+
+      def theory(n):
+          return (1 - 1 / n) ** n
+      ```
+
+  - id: e2
+    title: Bagging by hand
+    minutes: 20
+    prompt: |
+      Write `bag_predict(Xtr, ytr, Xte, n_trees=50, seed=0)` for binary 0/1 labels. Make `rng = np.random.default_rng(seed)`. For each
+      tree, draw a bootstrap sample of the training rows, fit `DecisionTreeClassifier(random_state=0)` on it, and predict `Xte`. Return
+      the majority vote (1 when at least half the trees say 1) as an int array. On the moons data it must beat a single tree.
+    starter: |
+      import numpy as np
+      from sklearn.tree import DecisionTreeClassifier
+
+
+      def bag_predict(Xtr, ytr, Xte, n_trees=50, seed=0):
+          return DecisionTreeClassifier(random_state=0).fit(Xtr, ytr).predict(Xte)
+    checks:
+      - name: "beats one tree on noisy moons"
+        code: |
+          import numpy as np
+          from sklearn.datasets import make_moons
+          from sklearn.model_selection import train_test_split
+          from sklearn.tree import DecisionTreeClassifier
+          X, y = make_moons(400, noise=0.3, random_state=0)
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.5, random_state=0)
+          single = DecisionTreeClassifier(random_state=0).fit(Xtr, ytr).score(Xte, yte)
+          p = student.bag_predict(Xtr, ytr, Xte)
+          assert p.shape == yte.shape and set(np.unique(p)) <= {0, 1}
+          assert (p == yte).mean() > single
+    hints:
+      - "`idx = rng.integers(0, n, n)`; fit on `Xtr[idx], ytr[idx]`."
+      - "Stack the predictions, then `(votes.mean(axis=0) >= 0.5).astype(int)`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.tree import DecisionTreeClassifier
+
+
+      def bag_predict(Xtr, ytr, Xte, n_trees=50, seed=0):
+          rng = np.random.default_rng(seed)
+          n = len(ytr)
+          votes = []
+          for _ in range(n_trees):
+              idx = rng.integers(0, n, n)
+              votes.append(DecisionTreeClassifier(random_state=0).fit(Xtr[idx], ytr[idx]).predict(Xte))
+          return (np.mean(votes, axis=0) >= 0.5).astype(int)
+      ```

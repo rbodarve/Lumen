@@ -1,0 +1,58 @@
+questions:
+  - id: q1
+    type: multi
+    prompt: "Which are the lecture's two safe base cases for making a node a leaf?"
+    choices:
+      - "All records at the node have the same label"
+      - "All records have identical values on the remaining attributes"
+      - "Every attribute has a small information gain"
+      - "The node is at depth 3"
+    answer: [0, 1]
+    explain: "The small-gain rule is the lecture's rejected third case."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does the rule \"stop when every attribute's gain is small\" fail on y = a XOR b?"
+    choices:
+      - "XOR has too many rows"
+      - "Both attributes have zero gain at the root, yet a depth-2 tree is perfect"
+      - "XOR needs a regression tree"
+      - "Information gain is undefined for binary features"
+    answer: 1
+    explain: "Each attribute is useless alone and decisive together."
+
+  - id: q3
+    type: mcq
+    prompt: "With no label noise, what training error does a fully grown decision tree reach?"
+    choices: ["About 50%", "The same as its test error", "Zero", "It depends on the criterion"]
+    answer: 2
+    explain: "It can keep splitting until each leaf holds one example."
+
+  - id: q4
+    type: mcq
+    prompt: "In the moons depth sweep, which depth gave the best test accuracy?"
+    choices: ["1", "3", "8", "unlimited"]
+    answer: 1
+    explain: "Depth 3: 0.905 test. The full tree had 1.000 train but 0.885 test."
+
+  - id: q5
+    type: mcq
+    prompt: "Cost-complexity pruning chooses the subtree that minimises…"
+    choices:
+      - "the number of leaves only"
+      - "training error + α · (number of leaves)"
+      - "test error"
+      - "depth × α"
+    answer: 1
+    explain: "Larger α prunes harder; α = 0 keeps the full tree."
+
+  - id: q6
+    type: mcq
+    prompt: "Raising min_samples_leaf from 1 to 20 on the moons data…"
+    choices:
+      - "always improves test accuracy"
+      - "cut leaves from 31 to 9 and lowered test accuracy to 0.81: too simple"
+      - "has no effect on a tree"
+      - "increases the number of leaves"
+    answer: 1
+    explain: "Limits that are too strict underfit, just as depth 1 did."

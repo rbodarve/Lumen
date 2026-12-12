@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Cross-validate a set of models
+    minutes: 20
+    prompt: |
+      Write `compare(models, X, y, scale=False)` where `models` is a list of `(name, estimator)` pairs. Use
+      `StratifiedKFold(5, shuffle=True, random_state=0)` for every model. When `scale` is True, wrap each estimator in
+      `make_pipeline(StandardScaler(), estimator)`. Return a dict `{name: (mean, std)}` of the fold accuracies.
+    starter: |
+      def compare(models, X, y, scale=False):
+          return {name: (0.0, 0.0) for name, _ in models}
+    checks:
+      - name: "wine, unscaled and scaled"
+        code: |
+          from sklearn.datasets import load_wine
+          from sklearn.neighbors import KNeighborsClassifier
+          from sklearn.svm import SVC
+          from sklearn.tree import DecisionTreeClassifier
+          X, y = load_wine(return_X_y=True)
+          ms = [("SVM", SVC()), ("KNN", KNeighborsClassifier()), ("DT", DecisionTreeClassifier(random_state=0))]
+          raw = student.compare(ms, X, y)
+          sc = student.compare(ms, X, y, scale=True)
+          assert abs(raw["SVM"][0] - 0.657) < 0.001 and abs(sc["SVM"][0] - 0.983) < 0.001
+          assert abs(raw["KNN"][0] - 0.663) < 0.001 and abs(sc["KNN"][0] - 0.961) < 0.001
+          assert abs(raw["DT"][0] - sc["DT"][0]) < 1e-12
+    hints:
+      - "`cross_val_score(est, X, y, cv=cv)` returns the fold accuracies."
+      - "Create the StratifiedKFold once and pass the same object for every model."
+    solution: |
+      ```python
+      from sklearn.model_selection import StratifiedKFold, cross_val_score
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+
+
+      def compare(models, X, y, scale=False):
+          cv = StratifiedKFold(5, shuffle=True, random_state=0)
+          out = {}
+          for name, est in models:
+              if scale:
+                  est = make_pipeline(StandardScaler(), est)
+              s = cross_val_score(est, X, y, cv=cv)
+              out[name] = (s.mean(), s.std())
+          return out
+      ```
+
+  - id: e2
+    title: Ties within the spread
+    minutes: 10
+    prompt: |
+      Write `clear_winner(results)` for a dict `{name: (mean, std)}`. Return the best model's name if its mean exceeds every other
+      model's mean by more than the **larger** of the two standard deviations; otherwise return `None` (a tie within the noise).
+    starter: |
+      def clear_winner(results):
+          return max(results, key=lambda n: results[n][0])
+    checks:
+      - name: "iris has no clear winner"
+        code: |
+          iris = {"LR": (0.960, 0.013), "NB": (0.960, 0.013), "SVM": (0.953, 0.034), "KNN": (0.953, 0.016), "DT": (0.933, 0.042)}
+          assert student.clear_winner(iris) is None
+      - name: "a clear winner"
+        code: |
+          r = {"A": (0.98, 0.01), "B": (0.90, 0.02), "C": (0.85, 0.03)}
+          assert student.clear_winner(r) == "A"
+          r2 = {"A": (0.98, 0.01), "B": (0.96, 0.03)}
+          assert student.clear_winner(r2) is None
+    hints:
+      - "Find the best name first, then compare it with each other model."
+    solution: |
+      ```python
+      def clear_winner(results):
+          best = max(results, key=lambda n: results[n][0])
+          m, s = results[best]
+          for name, (m2, s2) in results.items():
+              if name != best and m - m2 <= max(s, s2):
+                  return None
+          return best
+      ```

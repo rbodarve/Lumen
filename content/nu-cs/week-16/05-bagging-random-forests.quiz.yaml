@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Averaging B independent models, each with variance σ², gives a prediction with variance…"
+    choices: ["σ²", "σ²/B", "B·σ²", "σ/√B²"]
+    answer: 1
+    explain: "Bias is unchanged; correlation between models weakens the reduction."
+
+  - id: q2
+    type: short
+    prompt: "For large N, what fraction of the distinct training examples does one bootstrap sample contain? Give 3 decimals."
+    answer: ["0.632"]
+    explain: "1 − (1 − 1/N)ᴺ → 1 − 1/e ≈ 0.632."
+
+  - id: q3
+    type: mcq
+    prompt: "What does a random forest add to bagged trees?"
+    choices:
+      - "Boosting of hard examples"
+      - "At each node, the split is chosen from a random subset of the features"
+      - "Pruning of every tree"
+      - "Feature scaling"
+    answer: 1
+    explain: "It decorrelates the trees, so averaging removes more variance."
+
+  - id: q4
+    type: short
+    prompt: "With 30 features, how many does scikit-learn's RandomForestClassifier consider at each split by default?"
+    answer: ["5"]
+    explain: "max_features=\"sqrt\": ⌊√30⌋ = 5."
+
+  - id: q5
+    type: mcq
+    prompt: "What is the out-of-bag score?"
+    choices:
+      - "The training accuracy of the forest"
+      - "Accuracy on each row using only the trees that did not train on it"
+      - "The test accuracy on a held-out split"
+      - "The accuracy of the worst tree"
+    answer: 1
+    explain: "A free validation estimate; set oob_score=True."
+
+  - id: q6
+    type: mcq
+    prompt: "Across 20 training sets, the prediction variance was 0.088 for one tree and 0.022 for a 100-tree forest. What does that show?"
+    choices:
+      - "The forest has higher bias"
+      - "The forest's predictions depend much less on the particular training sample"
+      - "The forest is four times more accurate"
+      - "Trees cannot be averaged"
+    answer: 1
+    explain: "Test accuracy rose only from 0.885 to 0.895; stability rose much more."

@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "The test split has 93 rows. What does predicting \"Abnormal\" for everyone score? Give 3 decimals."
+    answer: ["0.710", "0.71"]
+    explain: "Always report this baseline next to model scores."
+
+  - id: q2
+    type: mcq
+    prompt: "The notebook tried more than 50 values of k on the test set and kept the best. What is wrong with its reported score?"
+    choices:
+      - "Nothing, as long as k is odd"
+      - "It is optimistic: the test set was used to choose k, so it fits that set's noise"
+      - "It is pessimistic"
+      - "KNN has no hyperparameters"
+    answer: 1
+    explain: "The leaky search gives 0.882; an honest CV search on training data gives 0.849 on test."
+
+  - id: q3
+    type: mcq
+    prompt: "Over seeds 0–19, the notebook's decision tree scores between 0.753 and 0.796 on the same split. What does this show?"
+    choices:
+      - "The tree is broken"
+      - "A single seed's score is partly luck; the spread can exceed gaps between models"
+      - "Seeds only matter for random forests"
+      - "The test set is too large"
+    answer: 1
+    explain: "When splits tie, the seed decides which one is used."
+
+  - id: q4
+    type: mcq
+    prompt: "Under 10-fold CV, where does the notebook's winning random forest rank among the seven candidates?"
+    choices: ["First", "Second", "Fifth", "Last"]
+    answer: 2
+    explain: "0.813 ± 0.054, behind KNN, SVM, logistic regression and scaled KNN."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does scaling lower KNN's accuracy on this dataset?"
+    choices:
+      - "Scaling always hurts KNN"
+      - "Unscaled, the widest-spread feature dominates distances, and it is also the most predictive single feature"
+      - "The scaler leaked test data"
+      - "KNN cannot use scaled data"
+    answer: 1
+    explain: "Degree of spondylolisthesis: std 37.6; alone it scores 0.774. Cross-validation, not habit, decides."
+
+  - id: q6
+    type: multi
+    prompt: "Which belong in an honest model-selection report?"
+    choices:
+      - "A majority-class baseline"
+      - "Cross-validated mean ± spread on the same folds"
+      - "The best of many test-set scores"
+      - "One final test score for the chosen model"
+    answer: [0, 1, 3]
+    explain: "Choosing among test-set scores turns the test set into training data."

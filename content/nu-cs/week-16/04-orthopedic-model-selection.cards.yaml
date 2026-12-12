@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Orthopedic dataset (column_2C_weka.csv)"
+    back: "310 patients, 6 spine/pelvis measurements, 210 Abnormal vs 100 Normal; test baseline 0.710."
+  - id: c2
+    front: "Tuning on the test set"
+    back: "Leaky: the best of 50 k values scored 0.882 on test; an honest CV search (k = 12) gives 0.849."
+  - id: c3
+    front: "Seed sensitivity of a single tree"
+    back: "Same data and split, seeds 0–19: 0.753 to 0.796."
+  - id: c4
+    front: "Orthopedic ranking under 10-fold CV"
+    back: "KNN raw 0.855, SVM scaled 0.855, LR scaled 0.852 … forest 0.813: no clear winner, and the forest is not first."
+  - id: c5
+    front: "When scaling hurts"
+    back: "When the widest-range feature is also the most informative; let cross-validation decide."
+  - id: c6
+    front: "Prose results in notebooks"
+    back: "They go stale; re-run the code before trusting the written numbers."

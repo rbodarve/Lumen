@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why not rank models on one small split?"
+    back: "Each test row is several percentage points; differences between models are mostly split luck."
+  - id: c2
+    front: "Stratified k-fold CV"
+    back: "Every row is tested once; each fold keeps the class balance. Report mean ± standard deviation."
+  - id: c3
+    front: "Models that need scaling"
+    back: "KNN, SVM and regularised logistic regression. Trees (and forests) do not."
+  - id: c4
+    front: "Wine, unscaled vs scaled (CV)"
+    back: "SVM 0.657 → 0.983; KNN 0.663 → 0.961; decision tree 0.927 both ways."
+  - id: c5
+    front: "Two breast-cancer datasets"
+    back: "UCI original Wisconsin: 9 cell features with \"?\". scikit-learn's load_breast_cancer: diagnostic, 30 image features."
+  - id: c6
+    front: "Fair comparison recipe"
+    back: "Same folds for all models; preprocessing inside the pipeline; report spread; treat gaps smaller than the spread as ties."

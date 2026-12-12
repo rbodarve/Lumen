@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: Leaky vs honest choice of k
+    minutes: 20
+    prompt: |
+      Write two functions for KNN with k in `ks`:
+
+      - `leaky_k(Xtr, ytr, Xte, yte, ks)`: fit on the training rows, score each k on the **test** rows, and return
+        `(best_k, best_test_score)` (smallest k on ties).
+      - `honest_k(Xtr, ytr, Xte, yte, ks)`: choose k with `GridSearchCV(KNeighborsClassifier(), {"n_neighbors": ks}, cv=5)` on the
+        training rows only, then return `(best_k, test_score)`.
+    starter: |
+      def leaky_k(Xtr, ytr, Xte, yte, ks):
+          return (ks[0], 0.0)
+
+
+      def honest_k(Xtr, ytr, Xte, yte, ks):
+          return (ks[0], 0.0)
+    checks:
+      - name: "leaky search is optimistic on breast-cancer data"
+        code: |
+          from sklearn.datasets import load_breast_cancer
+          from sklearn.model_selection import train_test_split
+          X, y = load_breast_cancer(return_X_y=True)
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=1)
+          ks = list(range(1, 31))
+          kl, sl = student.leaky_k(Xtr, ytr, Xte, yte, ks)
+          kh, sh = student.honest_k(Xtr, ytr, Xte, yte, ks)
+          assert kl in ks and kh in ks
+          assert sl >= sh
+          from sklearn.neighbors import KNeighborsClassifier
+          assert abs(sh - KNeighborsClassifier(kh).fit(Xtr, ytr).score(Xte, yte)) < 1e-12
+          assert abs(sl - max(KNeighborsClassifier(k).fit(Xtr, ytr).score(Xte, yte) for k in ks)) < 1e-12
+    hints:
+      - "Leaky: `max(ks, key=score_of)` keeps the first maximum."
+      - "Honest: `search.best_params_['n_neighbors']` and `search.score(Xte, yte)`."
+    solution: |
+      ```python
+      from sklearn.model_selection import GridSearchCV
+      from sklearn.neighbors import KNeighborsClassifier
+
+
+      def leaky_k(Xtr, ytr, Xte, yte, ks):
+          scores = {k: KNeighborsClassifier(k).fit(Xtr, ytr).score(Xte, yte) for k in ks}
+          best = max(ks, key=lambda k: scores[k])
+          return best, scores[best]
+
+
+      def honest_k(Xtr, ytr, Xte, yte, ks):
+          s = GridSearchCV(KNeighborsClassifier(), {"n_neighbors": list(ks)}, cv=5).fit(Xtr, ytr)
+          return s.best_params_["n_neighbors"], s.score(Xte, yte)
+      ```
+
+  - id: e2
+    title: How much does the seed matter?
+    minutes: 10
+    prompt: |
+      Write `seed_range(Xtr, ytr, Xte, yte, seeds)` that fits `DecisionTreeClassifier(random_state=s)` for each seed and returns
+      `(min_score, max_score)` of the test accuracies.
+    starter: |
+      def seed_range(Xtr, ytr, Xte, yte, seeds):
+          return (0.0, 0.0)
+    checks:
+      - name: "seed spread on wine"
+        code: |
+          from sklearn.datasets import load_wine
+          from sklearn.model_selection import train_test_split
+          from sklearn.tree import DecisionTreeClassifier
+          X, y = load_wine(return_X_y=True)
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0)
+          lo, hi = student.seed_range(Xtr, ytr, Xte, yte, range(10))
+          s = [DecisionTreeClassifier(random_state=i).fit(Xtr, ytr).score(Xte, yte) for i in range(10)]
+          assert (lo, hi) == (min(s), max(s))
+    hints:
+      - "Collect the scores in a list, then use min() and max()."
+    solution: |
+      ```python
+      from sklearn.tree import DecisionTreeClassifier
+
+
+      def seed_range(Xtr, ytr, Xte, yte, seeds):
+          s = [DecisionTreeClassifier(random_state=i).fit(Xtr, ytr).score(Xte, yte) for i in seeds]
+          return min(s), max(s)
+      ```

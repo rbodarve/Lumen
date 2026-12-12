@@ -1,0 +1,98 @@
+exercises:
+  - id: e1
+    title: The best regression split
+    minutes: 15
+    prompt: |
+      Write `best_regression_split(x, y)` for 1-D arrays. Test every midpoint between neighbouring sorted unique x values, score it by
+      the sum of squared errors around the two sides' means, and return `(threshold, sse, left_mean, right_mean)` for the best one
+      (left side is x ≤ threshold; keep the smallest threshold on ties).
+    starter: |
+      import numpy as np
+
+
+      def best_regression_split(x, y):
+          return (0.0, 0.0, 0.0, 0.0)
+    checks:
+      - name: "the lesson's example"
+        code: |
+          import numpy as np
+          x = np.arange(1, 9.0); y = np.array([5, 6, 5, 7, 20, 22, 21, 23.0])
+          t, sse, l, r = student.best_regression_split(x, y)
+          assert t == 4.5 and abs(sse - 7.75) < 1e-9 and l == 5.75 and r == 21.5
+      - name: "agrees with DecisionTreeRegressor"
+        code: |
+          import numpy as np
+          from sklearn.tree import DecisionTreeRegressor
+          rng = np.random.default_rng(1)
+          x = rng.uniform(0, 10, 40); y = np.sin(x) + rng.normal(0, 0.1, 40)
+          t, sse, l, r = student.best_regression_split(x, y)
+          m = DecisionTreeRegressor(max_depth=1).fit(x[:, None], y)
+          assert abs(t - m.tree_.threshold[0]) < 1e-5  # trees store X as float32
+          assert np.allclose([l, r], m.tree_.value.ravel()[1:])
+    hints:
+      - "`u = np.unique(x)` is already sorted; midpoints are `(u[:-1] + u[1:]) / 2`."
+      - "SSE of a side: `((s - s.mean()) ** 2).sum()`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def best_regression_split(x, y):
+          x, y = np.asarray(x, float), np.asarray(y, float)
+          u = np.unique(x)
+          best = None
+          for t in (u[:-1] + u[1:]) / 2:
+              L, R = y[x <= t], y[x > t]
+              sse = ((L - L.mean()) ** 2).sum() + ((R - R.mean()) ** 2).sum()
+              if best is None or sse < best[1]:
+                  best = (t, sse, L.mean(), R.mean())
+          return best
+      ```
+
+  - id: e2
+    title: Only class boundaries matter
+    minutes: 15
+    prompt: |
+      Write `boundary_thresholds(x, y)`: sort the records by x and return the sorted list of midpoints between neighbours whose
+      **labels differ** (skip pairs with equal x values). These are the only candidates the lecture says can be optimal.
+    starter: |
+      import numpy as np
+
+
+      def boundary_thresholds(x, y):
+          u = np.unique(x)
+          return list((u[:-1] + u[1:]) / 2)
+    checks:
+      - name: "a small example"
+        code: |
+          x = [1, 2, 3, 4, 5, 6]; y = ["a", "a", "b", "b", "b", "a"]
+          assert list(student.boundary_thresholds(x, y)) == [2.5, 5.5]
+      - name: "the best entropy split is always among them"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          def H(y):
+              p = np.bincount(y, minlength=2) / len(y)
+              return -sum(q * np.log2(q) for q in p if q > 0)
+          for _ in range(20):
+              x = rng.permutation(30).astype(float); y = rng.integers(0, 2, 30)
+              u = np.unique(x); mids = (u[:-1] + u[1:]) / 2
+              cond = [(x <= t).mean() * H(y[x <= t]) + (x > t).mean() * H(y[x > t]) for t in mids]
+              best = min(cond)
+              cands = student.boundary_thresholds(x, y)
+              assert len(cands) <= len(mids)
+              assert min((x <= t).mean() * H(y[x <= t]) + (x > t).mean() * H(y[x > t]) for t in cands) <= best + 1e-12
+    hints:
+      - "`order = np.argsort(x)`; walk neighbouring pairs of `x[order]` and `y[order]`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def boundary_thresholds(x, y):
+          x, y = np.asarray(x, float), np.asarray(y)
+          o = np.argsort(x, kind="stable")
+          xs, ys = x[o], y[o]
+          out = [(a + b) / 2 for a, b, ya, yb in zip(xs, xs[1:], ys, ys[1:]) if a != b and ya != yb]
+          return sorted(out)
+      ```

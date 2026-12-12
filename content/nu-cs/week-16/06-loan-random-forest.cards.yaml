@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The loan notebook's imputation bug"
+    back: "A dict with seven np.nan keys keeps only the last: every missing value became 342.0 (Loan_Amount_Term's mean)."
+  - id: c2
+    front: "Checking imputation"
+    back: "Look at value counts after filling, not only isnull().sum()."
+  - id: c3
+    front: "Scaling and trees"
+    back: "Unnecessary: per-feature monotone rescaling keeps the same splits and predictions."
+  - id: c4
+    front: "Loan model vs baseline"
+    back: "Forest 0.795 (seeds: 0.768–0.795); rule \"Credit_History = 1 → approve\" 0.789; always-approve 0.724 on the test rows."
+  - id: c5
+    front: "Unseeded random forest"
+    back: "Scores vary between runs; report the spread over seeds or folds."
+  - id: c6
+    front: "Impurity vs permutation importance"
+    back: "Impurity: training Gini decrease, biased to many-threshold features. Permutation: score drop on held-out data when a feature is shuffled."

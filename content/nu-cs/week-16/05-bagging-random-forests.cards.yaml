@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why averaging helps"
+    back: "Independent models with variance σ² average to σ²/B; bias is unchanged."
+  - id: c2
+    front: "Bootstrap sample"
+    back: "N draws with replacement from N examples; about 63.2% distinct examples in, 36.8% left out (→ 1/e)."
+  - id: c3
+    front: "Bagging"
+    back: "Train one model per bootstrap sample; combine by majority vote or averaging. Helps unstable, high-variance learners."
+  - id: c4
+    front: "Random forest"
+    back: "Bagged trees + a random subset of m features at each node (default √p for classification)."
+  - id: c5
+    front: "Out-of-bag score"
+    back: "Predict each training row with only the trees that left it out; free validation (oob_score=True)."
+  - id: c6
+    front: "Forest vs single tree (moons)"
+    back: "Test 0.885 → 0.895; prediction variance across training sets 0.088 → 0.022."

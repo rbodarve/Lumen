@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: Fix the imputation
+    minutes: 15
+    prompt: |
+      Write `impute(df, mode_cols, median_cols)` that returns a **copy** of the DataFrame in which each column in `mode_cols` has its
+      missing values filled with that column's mode, and each column in `median_cols` with its median. Do not change `df` itself.
+    starter: |
+      import numpy as np
+      import pandas as pd
+
+
+      def impute(df, mode_cols, median_cols):
+          cols = list(mode_cols) + list(median_cols)
+          df[cols] = df[cols].replace({np.nan: df[cols[0]].mode()[0], np.nan: df[cols[-1]].median()})
+          return df
+    checks:
+      - name: "each column gets its own fill value"
+        code: |
+          import numpy as np
+          import pandas as pd
+          df = pd.DataFrame({"credit": [1, 1, 0, np.nan, 1], "gender": [1, np.nan, 0, 0, 0],
+                             "amount": [100, 200, np.nan, 300, 1000.0]})
+          out = student.impute(df, ["credit", "gender"], ["amount"])
+          assert out["credit"].tolist() == [1, 1, 0, 1, 1]
+          assert out["gender"].tolist() == [1, 0, 0, 0, 0]
+          assert out["amount"].tolist() == [100, 200, 250, 300, 1000]
+      - name: "the input is not modified"
+        code: |
+          import numpy as np
+          import pandas as pd
+          df = pd.DataFrame({"credit": [1, np.nan, 1.0], "amount": [1, 2, np.nan]})
+          student.impute(df, ["credit"], ["amount"])
+          assert df.isnull().sum().sum() == 2
+    hints:
+      - "Start with `out = df.copy()`."
+      - "`out[c] = out[c].fillna(out[c].mode()[0])` for each mode column."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def impute(df, mode_cols, median_cols):
+          out = df.copy()
+          for c in mode_cols:
+              out[c] = out[c].fillna(out[c].mode()[0])
+          for c in median_cols:
+              out[c] = out[c].fillna(out[c].median())
+          return out
+      ```
+
+  - id: e2
+    title: Scaling does not change a forest
+    minutes: 15
+    prompt: |
+      Write `same_predictions(X_train, y_train, X_test, seed=0)` that trains `RandomForestClassifier(n_estimators=50,
+      random_state=seed)` once on the raw features and once on `StandardScaler`-transformed features (scaler fitted on the training
+      rows), and returns the fraction of test rows on which the two forests agree.
+    starter: |
+      def same_predictions(X_train, y_train, X_test, seed=0):
+          return 0.0
+    checks:
+      - name: "the forests agree on breast-cancer data"
+        code: |
+          from sklearn.datasets import load_breast_cancer
+          from sklearn.model_selection import train_test_split
+          X, y = load_breast_cancer(return_X_y=True)
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0)
+          assert student.same_predictions(Xtr, ytr, Xte) == 1.0
+    hints:
+      - "Fit the scaler on X_train, then transform both X_train and X_test."
+      - "`(pred_a == pred_b).mean()`."
+    solution: |
+      ```python
+      from sklearn.ensemble import RandomForestClassifier
+      from sklearn.preprocessing import StandardScaler
+
+
+      def same_predictions(X_train, y_train, X_test, seed=0):
+          raw = RandomForestClassifier(n_estimators=50, random_state=seed).fit(X_train, y_train)
+          sc = StandardScaler().fit(X_train)
+          scaled = RandomForestClassifier(n_estimators=50, random_state=seed).fit(sc.transform(X_train), y_train)
+          return float((raw.predict(X_test) == scaled.predict(sc.transform(X_test))).mean())
+      ```

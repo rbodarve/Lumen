@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Safe base cases for tree recursion"
+    back: "1) all labels at the node agree; 2) all inputs on the remaining attributes are identical (predict the majority)."
+  - id: c2
+    front: "Why not stop on small information gain?"
+    back: "XOR: every attribute has zero gain at the root, yet depth 2 is perfect. Grow, then prune."
+  - id: c3
+    front: "Why trees overfit"
+    back: "No built-in bias: a full tree reaches zero training error and has high variance."
+  - id: c4
+    front: "max_depth and min_samples_leaf"
+    back: "Pre-pruning limits: maximum tree depth; minimum examples each child must keep after a split."
+  - id: c5
+    front: "Cost-complexity pruning"
+    back: "Choose the subtree minimising training error + α·(leaves); scikit-learn's ccp_alpha."
+  - id: c6
+    front: "Choosing tree size"
+    back: "By cross-validation on the training data, never by training accuracy or the test set."

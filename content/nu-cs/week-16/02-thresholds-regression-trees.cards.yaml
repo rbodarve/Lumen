@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Conditional entropy H(Y|X)"
+    back: "Σ_v P(X = v)·H(Y | X = v): the expected label entropy after the split."
+  - id: c2
+    front: "Threshold split"
+    back: "Binary test X < t vs X ≥ t; the same feature can be split again lower down."
+  - id: c3
+    front: "IG*(Y|X)"
+    back: "maxₜ IG(Y | X:t): a numeric feature's score is the gain of its best threshold."
+  - id: c4
+    front: "Thresholds worth testing"
+    back: "Midpoints between sorted neighbours, and only between neighbours of different classes."
+  - id: c5
+    front: "Regression tree split score"
+    back: "Sum of squared errors around each child's mean (criterion=\"squared_error\"); leaves predict the mean."
+  - id: c6
+    front: "Regression trees and extrapolation"
+    back: "They are step functions: outside the training range they predict the nearest leaf's constant."
