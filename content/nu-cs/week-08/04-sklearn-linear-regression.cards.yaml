@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Shape of X for scikit-learn"
+    back: "2-D: (n_samples, n_features). One feature: df[[\"col\"]] or x.reshape(-1, 1)."
+  - id: c2
+    front: "LinearRegression learned attributes"
+    back: "coef_ (one slope per feature) and intercept_."
+  - id: c3
+    front: "Trailing underscore in scikit-learn attributes"
+    back: "Learned during fit; not available before."
+  - id: c4
+    front: "Regression baseline"
+    back: "Predict the training mean of y for every test example; the model must beat its RMSE."
+  - id: c5
+    front: "When is the intercept meaningful?"
+    back: "When x = 0 lies within (or near) the range of the training data."
+  - id: c6
+    front: "regressor.score(X, y) returns…"
+    back: "R² on the given data."

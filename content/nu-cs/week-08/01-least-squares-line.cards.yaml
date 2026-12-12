@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Independent vs dependent variable"
+    back: "Independent (x): the predictor. Dependent (y): the value being predicted."
+  - id: c2
+    front: "Least-squares slope from sums"
+    back: "m = (nΣxy − ΣxΣy) / (nΣx² − (Σx)²)"
+  - id: c3
+    front: "Least-squares intercept"
+    back: "b = (Σy − mΣx)/n = ȳ − m·x̄"
+  - id: c4
+    front: "Jeepney example sums and result"
+    back: "Σx = 15, Σy = 20, Σxy = 66, Σx² = 55 → m = 0.6, b = 2.2."
+  - id: c5
+    front: "Normal equations (simple regression)"
+    back: "Σ(y − mx − b) = 0 and Σx(y − mx − b) = 0: both gradients of the SSE set to zero."
+  - id: c6
+    front: "Numerically stable slope formula"
+    back: "m = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)² = cov(x, y)/var(x)."

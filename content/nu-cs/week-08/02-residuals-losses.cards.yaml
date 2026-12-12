@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Residual"
+    back: "rᵢ = yᵢ − ŷᵢ: actual minus predicted."
+  - id: c2
+    front: "SSE, MSE, RMSE, MAE"
+    back: "Σr², Σr²/n, √MSE, mean |r|."
+  - id: c3
+    front: "Jeepney line error values"
+    back: "SSE 2.4, MSE 0.48, RMSE ≈ 0.69, MAE 0.64."
+  - id: c4
+    front: "Which error measures to report to people"
+    back: "RMSE or MAE: they are in the units of y."
+  - id: c5
+    front: "Squared vs absolute error and outliers"
+    back: "Squared error is pulled strongly by outliers; absolute error is more robust."
+  - id: c6
+    front: "Good residual plot"
+    back: "A patternless band around 0. Curves → nonlinearity; funnels → error grows with x."

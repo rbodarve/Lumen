@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Multiple linear regression model"
+    back: "ŷ = b + w₁x₁ + … + wₚxₚ; coef_ holds one weight per column."
+  - id: c2
+    front: "Interpreting a multiple-regression coefficient"
+    back: "The change in ŷ per unit of xⱼ with all other predictors held fixed."
+  - id: c3
+    front: "Multicollinearity"
+    back: "Highly correlated predictors; individual coefficients become unstable, though predictions can be fine."
+  - id: c4
+    front: "Dummy variable trap"
+    back: "All one-hot columns sum to 1, duplicating the intercept; drop one category (drop_first=True)."
+  - id: c5
+    front: "Reading a dummy coefficient"
+    back: "Difference from the dropped (reference) category, holding other predictors fixed."
+  - id: c6
+    front: "Adjusted R²"
+    back: "1 − (1 − R²)(n − 1)/(n − p − 1); penalises extra predictors."

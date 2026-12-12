@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Basis function regression"
+    back: "Transform x into extra columns (x², x³, Gaussian bumps) and fit an ordinary linear model on them."
+  - id: c2
+    front: "Signature of overfitting"
+    back: "Low training error, much higher test error, and huge coefficients."
+  - id: c3
+    front: "Ridge (L2) penalty"
+    back: "α·Σw²: shrinks all coefficients smoothly."
+  - id: c4
+    front: "Lasso (L1) penalty"
+    back: "α·Σ|w|: sets many coefficients to exactly 0 (feature selection)."
+  - id: c5
+    front: "Role of alpha"
+    back: "Penalty strength: 0 = plain least squares; large = coefficients near 0 (underfitting). Tune on validation data."
+  - id: c6
+    front: "Pipeline for regularised polynomial regression"
+    back: "make_pipeline(PolynomialFeatures(d), StandardScaler(), Ridge(alpha=…))"

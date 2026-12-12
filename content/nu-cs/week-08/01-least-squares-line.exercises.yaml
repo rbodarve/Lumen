@@ -1,0 +1,94 @@
+exercises:
+  - id: e1
+    title: The slides' formula as code
+    minutes: 15
+    prompt: |
+      Write `fit_sums(x, y)` that computes `(m, b)` with the sums formula from the slides (Σx, Σy, Σxy, Σx²), using plain
+      Python or NumPy sums. Then write `predict(m, b, x)` for a NumPy array `x`.
+
+      Check on the jeepney data: `(0.6, 2.2)` and predictions `[2.8, 3.4, 4.0, 4.6, 5.2]`.
+    starter: |
+      import numpy as np
+
+
+      def fit_sums(x, y):
+          return 0.0, 0.0
+
+
+      def predict(m, b, x):
+          return np.zeros(len(x))
+    checks:
+      - name: "jeepney data"
+        code: |
+          import numpy as np
+          x = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          m, b = student.fit_sums(x, y)
+          assert abs(m - 0.6) < 1e-9 and abs(b - 2.2) < 1e-9, f"got m={m}, b={b}"
+          assert np.allclose(student.predict(m, b, x), [2.8, 3.4, 4.0, 4.6, 5.2])
+      - name: "agrees with np.polyfit on other data"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          x = rng.uniform(0, 10, 30); y = 3 * x - 4 + rng.normal(0, 1, 30)
+          m, b = student.fit_sums(x, y)
+          rm, rb = np.polyfit(x, y, 1)
+          assert abs(m - rm) < 1e-9 and abs(b - rb) < 1e-9, f"got ({m}, {b}), polyfit ({rm}, {rb})"
+    hints:
+      - "`n = len(x)`; `sx, sy, sxy, sxx = x.sum(), y.sum(), (x * y).sum(), (x * x).sum()`."
+      - "`m = (n * sxy - sx * sy) / (n * sxx - sx ** 2)`; `b = (sy - m * sx) / n`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def fit_sums(x, y):
+          n = len(x)
+          sx, sy, sxy, sxx = x.sum(), y.sum(), (x * y).sum(), (x * x).sum()
+          m = (n * sxy - sx * sy) / (n * sxx - sx ** 2)
+          b = (sy - m * sx) / n
+          return float(m), float(b)
+
+
+      def predict(m, b, x):
+          return m * x + b
+      ```
+
+  - id: e2
+    title: The stable formula, and why it matters
+    minutes: 15
+    prompt: |
+      Write `fit_centered(x, y)` using the deviation form: $m = \sum (x - \bar x)(y - \bar y) / \sum (x - \bar x)^2$ and
+      $b = \bar y - m \bar x$.
+
+      Then compare both formulas on `x = 1e8 + np.arange(5.0)` with the jeepney `y`. The true slope is still 0.6 (shifting x does not
+      change it). In float64 the sums form loses most of its precision; your centred version must stay within 1e-6 of 0.6.
+    starter: |
+      import numpy as np
+
+
+      def fit_centered(x, y):
+          return 0.0, 0.0
+    checks:
+      - name: "jeepney data"
+        code: |
+          import numpy as np
+          m, b = student.fit_centered(np.array([1, 2, 3, 4, 5.0]), np.array([2, 4, 5, 4, 5.0]))
+          assert abs(m - 0.6) < 1e-12 and abs(b - 2.2) < 1e-12, f"got m={m}, b={b}"
+      - name: "stays accurate for huge x values"
+        code: |
+          import numpy as np
+          x = 1e8 + np.arange(5.0); y = np.array([2, 4, 5, 4, 5.0])
+          m, b = student.fit_centered(x, y)
+          assert abs(m - 0.6) < 1e-6, f"slope {m}"
+    hints:
+      - "`dx, dy = x - x.mean(), y - y.mean()`; `m = (dx * dy).sum() / (dx * dx).sum()`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def fit_centered(x, y):
+          dx, dy = x - x.mean(), y - y.mean()
+          m = (dx * dy).sum() / (dx * dx).sum()
+          return float(m), float(y.mean() - m * x.mean())
+      ```

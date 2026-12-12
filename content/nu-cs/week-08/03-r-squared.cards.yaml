@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "SST, SSE, SSR"
+    back: "Σ(y − ȳ)² total; Σ(y − ŷ)² unexplained; Σ(ŷ − ȳ)² explained."
+  - id: c2
+    front: "R² formula"
+    back: "R² = 1 − SSE/SST: the fraction of y's variation explained by the model."
+  - id: c3
+    front: "Jeepney R²"
+    back: "SSE 2.4, SST 6.0 → R² = 0.6: fuel price explains 60% of the fare variation."
+  - id: c4
+    front: "When is R² negative?"
+    back: "When the model predicts worse than the mean (SSE > SST), e.g. on test data after overfitting."
+  - id: c5
+    front: "R² in simple linear regression vs correlation"
+    back: "R² = r², the squared Pearson correlation; the sign is lost."
+  - id: c6
+    front: "Four things R² does not tell you"
+    back: "Whether the model form is right, whether it generalises, whether the effect matters, causation."

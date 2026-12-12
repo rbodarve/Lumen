@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does `LinearRegression().fit(df[\"TV\"], y)` fail?"
+    choices:
+      - "TV is not numeric"
+      - "X must be 2-D (n_samples, n_features); df[\"TV\"] is a 1-D Series"
+      - "y must be 2-D"
+      - "LinearRegression needs scaled data"
+    answer: 1
+    explain: "Use df[[\"TV\"]] or x.reshape(-1, 1)."
+
+  - id: q2
+    type: mcq
+    prompt: "What does the trailing underscore in `coef_` signal?"
+    choices: ["A private attribute", "A value learned during fit", "A deprecated name", "A NumPy array"]
+    answer: 1
+    explain: "Such attributes exist only after fit."
+
+  - id: q3
+    type: mcq
+    prompt: "coef_ = [0.046] with TV spend and sales both in thousands. What does it mean?"
+    choices:
+      - "Each extra thousand of TV spend goes with about 46 more units sold, on average"
+      - "Sales are 4.6% of spend"
+      - "TV explains 4.6% of sales"
+      - "The intercept is 0.046"
+    answer: 0
+    explain: "0.046 thousand units per thousand spent."
+
+  - id: q4
+    type: mcq
+    prompt: "Which baseline should a regression model's test RMSE be compared with?"
+    choices: ["0", "Always predicting the training mean of y", "Always predicting the test mean of y", "The RMSE on the training set"]
+    answer: 1
+    explain: "The test targets are unknown at prediction time, so use the training mean."
+
+  - id: q5
+    type: short
+    prompt: "A NumPy array x has shape (200,). What reshape gives the shape scikit-learn needs? (write the call, e.g. x.reshape(a, b))"
+    answer: ["x.reshape(-1, 1)", "x.reshape(-1,1)", "x.reshape(200, 1)", "x.reshape(200,1)"]
+    explain: "One column, as many rows as needed."
+
+  - id: q6
+    type: mcq
+    prompt: "The residual plot widens like a funnel as predicted sales grow. What does it mean?"
+    choices:
+      - "The model is perfect"
+      - "Errors are larger for larger values; predictions for big spenders are less precise"
+      - "The slope is negative"
+      - "The data has no outliers"
+    answer: 1
+    explain: "Consider modelling log(y) or reporting wider uncertainty at large values."

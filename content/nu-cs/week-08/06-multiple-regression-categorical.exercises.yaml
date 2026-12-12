@@ -1,0 +1,102 @@
+exercises:
+  - id: e1
+    title: Encode, fit and read the coefficients
+    minutes: 25
+    prompt: |
+      Write `fit_profit(df)`. `df` has the columns `rd`, `marketing`, `state` and `profit`. Build `X` with
+      `pd.get_dummies(..., columns=["state"], drop_first=True, dtype=int)` from all columns except `profit`, fit `LinearRegression`
+      on **all** rows, and return a dict `{column name: coefficient}` plus the key `"intercept"`.
+
+      The checks use data generated from a known rule: profit = 50 + 0.8·rd + 0.1·marketing + 30 if the state is "B" (A is the
+      reference), with no noise. Your coefficients must recover it.
+    starter: |
+      import pandas as pd
+      from sklearn.linear_model import LinearRegression
+
+
+      def fit_profit(df):
+          return {}
+    checks:
+      - name: "recovers the generating rule"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          n = 40
+          df = pd.DataFrame({"rd": rng.uniform(0, 100, n), "marketing": rng.uniform(0, 200, n),
+                             "state": rng.choice(["A", "B"], n)})
+          df["profit"] = 50 + 0.8 * df.rd + 0.1 * df.marketing + 30 * (df.state == "B")
+          c = student.fit_profit(df)
+          assert set(c) == {"rd", "marketing", "state_B", "intercept"}, f"keys {sorted(c)}"
+          for k, v in {"rd": 0.8, "marketing": 0.1, "state_B": 30, "intercept": 50}.items():
+              assert abs(c[k] - v) < 1e-6, f"{k}: got {c[k]}, expected {v}"
+    hints:
+      - "`X = pd.get_dummies(df.drop(columns=\"profit\"), columns=[\"state\"], drop_first=True, dtype=int)`."
+      - "`out = dict(zip(X.columns, model.coef_))`, then add `out[\"intercept\"] = model.intercept_`."
+    solution: |
+      ```python
+      import pandas as pd
+      from sklearn.linear_model import LinearRegression
+
+
+      def fit_profit(df):
+          X = pd.get_dummies(df.drop(columns="profit"), columns=["state"], drop_first=True, dtype=int)
+          model = LinearRegression().fit(X, df["profit"])
+          out = {k: float(v) for k, v in zip(X.columns, model.coef_)}
+          out["intercept"] = float(model.intercept_)
+          return out
+      ```
+
+  - id: e2
+    title: Noise columns inflate R², adjusted R² notices
+    minutes: 15
+    prompt: |
+      Write `adjusted_r2(r2, n, p)` from the lesson's formula.
+
+      Then write `r2_with_noise(X, y, n_noise, seed)`: append `n_noise` columns of standard-normal noise
+      (`np.random.default_rng(seed).normal(size=(len(X), n_noise))`) to `X`, fit `LinearRegression` on all rows, and return
+      `(training R², adjusted R²)` using the new number of predictors.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+
+
+      def adjusted_r2(r2, n, p):
+          return r2
+
+
+      def r2_with_noise(X, y, n_noise, seed):
+          return 0.0, 0.0
+    checks:
+      - name: "adjusted R² formula"
+        code: |
+          assert abs(student.adjusted_r2(0.8, 21, 5) - (1 - 0.2 * 20 / 15)) < 1e-12
+          assert abs(student.adjusted_r2(0.95, 50, 5) - (1 - 0.05 * 49 / 44)) < 1e-12
+      - name: "noise raises R² but adjusted R² falls"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          X = rng.uniform(0, 10, (30, 1)); y = 2 * X[:, 0] + rng.normal(0, 3, 30)
+          r0, a0 = student.r2_with_noise(X, y, 0, 0)
+          r1, a1 = student.r2_with_noise(X, y, 10, 0)
+          assert r1 >= r0, f"R² fell: {r0} → {r1}"
+          assert a1 < a0, f"adjusted R² rose: {a0} → {a1}"
+    hints:
+      - "`1 - (1 - r2) * (n - 1) / (n - p - 1)`."
+      - "`X2 = np.hstack([X, noise])`; `p = X2.shape[1]`; `model.score(X2, y)` is the training R²."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+
+
+      def adjusted_r2(r2, n, p):
+          return 1 - (1 - r2) * (n - 1) / (n - p - 1)
+
+
+      def r2_with_noise(X, y, n_noise, seed):
+          noise = np.random.default_rng(seed).normal(size=(len(X), n_noise))
+          X2 = np.hstack([X, noise])
+          r2 = LinearRegression().fit(X2, y).score(X2, y)
+          return float(r2), float(adjusted_r2(r2, len(X2), X2.shape[1]))
+      ```

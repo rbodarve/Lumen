@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: Fit, evaluate, compare with the baseline
+    minutes: 20
+    prompt: |
+      Write `evaluate(x, y, seed)`. `x` and `y` are 1-D NumPy arrays. Split them with
+      `train_test_split(..., test_size=0.3, random_state=seed)` (reshape `x` first), fit `LinearRegression`, and return a dict:
+      `"slope"`, `"intercept"`, `"rmse"` and `"r2"` on the test set, and `"baseline_rmse"`: the test RMSE of always predicting the
+      **training** mean. All values as floats.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.metrics import r2_score, root_mean_squared_error
+      from sklearn.model_selection import train_test_split
+
+
+      def evaluate(x, y, seed):
+          return {}
+    checks:
+      - name: "recovers the true line on clean-ish data"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(3)
+          x = rng.uniform(0, 100, 300); y = 4 + 0.5 * x + rng.normal(0, 1, 300)
+          r = student.evaluate(x, y, 0)
+          assert abs(r["slope"] - 0.5) < 0.02 and abs(r["intercept"] - 4) < 0.5, f"got {r}"
+          assert r["r2"] > 0.95 and r["rmse"] < r["baseline_rmse"] / 5, f"got {r}"
+      - name: "baseline uses the training mean"
+        code: |
+          import numpy as np
+          from sklearn.model_selection import train_test_split
+          rng = np.random.default_rng(4)
+          x = rng.uniform(0, 10, 50); y = rng.normal(0, 1, 50)
+          r = student.evaluate(x, y, 1)
+          _, _, ytr, yte = train_test_split(x.reshape(-1, 1), y, test_size=0.3, random_state=1)
+          exp = float(np.sqrt(np.mean((yte - ytr.mean()) ** 2)))
+          assert abs(r["baseline_rmse"] - exp) < 1e-9, f"got {r['baseline_rmse']}, expected {exp}"
+    hints:
+      - "`X = x.reshape(-1, 1)` before splitting."
+      - "`np.full(len(y_test), y_train.mean())` is the baseline prediction."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.metrics import r2_score, root_mean_squared_error
+      from sklearn.model_selection import train_test_split
+
+
+      def evaluate(x, y, seed):
+          X_tr, X_te, y_tr, y_te = train_test_split(x.reshape(-1, 1), y, test_size=0.3, random_state=seed)
+          model = LinearRegression().fit(X_tr, y_tr)
+          y_pred = model.predict(X_te)
+          return {
+              "slope": float(model.coef_[0]),
+              "intercept": float(model.intercept_),
+              "rmse": float(root_mean_squared_error(y_te, y_pred)),
+              "r2": float(r2_score(y_te, y_pred)),
+              "baseline_rmse": float(root_mean_squared_error(y_te, np.full(len(y_te), y_tr.mean()))),
+          }
+      ```
+
+  - id: e2
+    title: Is the error larger for big values?
+    minutes: 15
+    prompt: |
+      Write `funnel_ratio(x, y)`: fit `LinearRegression` on all the data, compute the absolute residuals, and return the ratio
+      (mean absolute residual where `x` is above its median) / (mean absolute residual where `x` is at or below its median).
+
+      A ratio near 1 means even spread. On the lesson's TV data (noise growing with spend) it is well above 1.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+
+
+      def funnel_ratio(x, y):
+          return 1.0
+    checks:
+      - name: "growing noise gives a ratio above 1.5"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          tv = rng.uniform(0, 300, 200); sales = 7 + 0.05 * tv + rng.normal(0, 0.5 + 0.01 * tv)
+          r = student.funnel_ratio(tv, sales)
+          assert r > 1.5, f"ratio {r}"
+      - name: "even noise gives a ratio near 1"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          x = rng.uniform(0, 300, 2000); y = 7 + 0.05 * x + rng.normal(0, 1, 2000)
+          r = student.funnel_ratio(x, y)
+          assert 0.85 < r < 1.15, f"ratio {r}"
+    hints:
+      - "`r = np.abs(y - model.predict(x.reshape(-1, 1)))`; `high = x > np.median(x)`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+
+
+      def funnel_ratio(x, y):
+          X = x.reshape(-1, 1)
+          r = np.abs(y - LinearRegression().fit(X, y).predict(X))
+          high = x > np.median(x)
+          return float(r[high].mean() / r[~high].mean())
+      ```

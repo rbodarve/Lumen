@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Predicting crop yield from rainfall: which is the dependent variable?"
+    choices: ["rainfall", "crop yield", "both", "neither"]
+    answer: 1
+    explain: "The dependent variable is the one being predicted."
+
+  - id: q2
+    type: short
+    prompt: "Points (1, 1), (2, 3), (3, 5). What is the least-squares slope?"
+    answer: ["2", "2.0"]
+    explain: "n=3, Σx=6, Σy=9, Σxy=22, Σx²=14: (66 − 54)/(42 − 36) = 2."
+
+  - id: q3
+    type: short
+    prompt: "Same points (1, 1), (2, 3), (3, 5). What is the intercept?"
+    answer: ["-1", "-1.0"]
+    explain: "b = ȳ − m·x̄ = 3 − 2·2 = −1."
+
+  - id: q4
+    type: mcq
+    prompt: "Which point does the least-squares line always pass through?"
+    choices: ["(0, 0)", "(x̄, ȳ)", "the first data point", "(0, b) only if b > 0"]
+    answer: 1
+    explain: "Because b = ȳ − m·x̄."
+
+  - id: q5
+    type: mcq
+    prompt: "How are the closed-form formulas for m and b derived?"
+    choices:
+      - "By trying many lines"
+      - "By setting the partial derivatives of the SSE with respect to m and b to zero"
+      - "By gradient descent"
+      - "By averaging the points"
+    answer: 1
+    explain: "This gives the two normal equations."
+
+  - id: q6
+    type: mcq
+    prompt: "Why is gradient descent still worth learning if linear regression has a closed form?"
+    choices:
+      - "The closed form is wrong"
+      - "Most other models, such as logistic regression and neural networks, have no closed form"
+      - "Gradient descent is always faster"
+      - "The closed form only works for 5 points"
+    answer: 1
+    explain: "Gradient descent is the general tool."

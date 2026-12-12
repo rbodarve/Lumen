@@ -1,0 +1,40 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Residuals 1, −2, 1. What is the SSE?"
+    answer: ["6"]
+    explain: "1 + 4 + 1."
+
+  - id: q2
+    type: short
+    prompt: "Residuals 1, −2, 1. What is the MAE? (2 decimal places)"
+    answer: ["1.33"]
+    explain: "(1 + 2 + 1) / 3."
+
+  - id: q3
+    type: mcq
+    prompt: "Which error measures are in the same units as y?"
+    choices: ["SSE and MSE", "RMSE and MAE", "only MSE", "all four"]
+    answer: 1
+    explain: "Squaring changes the units; the square root brings them back."
+
+  - id: q4
+    type: mcq
+    prompt: "One data point is a wild outlier. Which line moves most towards it?"
+    choices: ["the least-squares line", "the least-absolute-error line", "both move equally", "neither moves"]
+    answer: 0
+    explain: "Squared error makes a large residual dominate."
+
+  - id: q5
+    type: mcq
+    prompt: "A residual plot shows a U-shaped curve. What does this suggest?"
+    choices: ["A good fit", "The relation is not linear; try polynomial features", "Too few epochs", "The intercept is zero"]
+    answer: 1
+    explain: "A straight line leaves systematic curvature in the residuals."
+
+  - id: q6
+    type: mcq
+    prompt: "What do the residuals of a least-squares line with an intercept always sum to?"
+    choices: ["the SSE", "0", "n", "the slope"]
+    answer: 1
+    explain: "That is the normal equation for b."

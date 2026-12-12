@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "SSE = 20 and SST = 80. What is R²?"
+    answer: ["0.75", ".75"]
+    explain: "1 − 20/80."
+
+  - id: q2
+    type: mcq
+    prompt: "What does SST measure?"
+    choices:
+      - "The error of the regression line"
+      - "The total variation of y around its mean: the error of always predicting ȳ"
+      - "The variation explained by the model"
+      - "The number of points"
+    answer: 1
+    explain: "SST is the baseline that R² compares against."
+
+  - id: q3
+    type: mcq
+    prompt: "A model has R² = −0.3 on the test set. What does this mean?"
+    choices:
+      - "It explains 30% of the variation"
+      - "It predicts the test targets worse than their plain mean"
+      - "The calculation is wrong; R² cannot be negative"
+      - "The slope is negative"
+    answer: 1
+    explain: "On test data SSE can exceed SST."
+
+  - id: q4
+    type: short
+    prompt: "In simple linear regression the correlation is r = −0.9. What is R²? (2 decimal places)"
+    answer: ["0.81", ".81"]
+    explain: "R² = r²; the sign is lost."
+
+  - id: q5
+    type: mcq
+    prompt: "A straight line fits curved data with R² = 0.92. What should you still check?"
+    choices: ["Nothing; 0.92 is excellent", "The residual plot for a systematic pattern", "The number of epochs", "Whether R² is below 1"]
+    answer: 1
+    explain: "A high R² does not prove the model's form is right."
+
+  - id: q6
+    type: mcq
+    prompt: "For the least-squares line on its training data, how are SST, SSR and SSE related?"
+    choices: ["SST = SSR − SSE", "SST = SSR + SSE", "SST = SSR · SSE", "No fixed relation"]
+    answer: 1
+    explain: "Jeepney: 6.0 = 3.6 + 2.4."

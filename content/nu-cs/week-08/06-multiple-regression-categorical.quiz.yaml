@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In profit = b + w₁·R&D + w₂·marketing, what does w₂ mean?"
+    choices:
+      - "The total effect of marketing, including effects that go through R&D"
+      - "The predicted change in profit per unit of marketing spend, with R&D held fixed"
+      - "The correlation between marketing and profit"
+      - "The share of profit due to marketing"
+    answer: 1
+    explain: "Multiple-regression coefficients hold the other predictors fixed."
+
+  - id: q2
+    type: mcq
+    prompt: "A state column has 3 categories. How many dummy columns should a linear regression with an intercept get?"
+    choices: ["1", "2", "3", "4"]
+    answer: 1
+    explain: "Drop one to avoid the dummy variable trap."
+
+  - id: q3
+    type: mcq
+    prompt: "What causes the dummy variable trap?"
+    choices:
+      - "Too many rows"
+      - "All dummy columns together sum to 1, duplicating the intercept's constant column"
+      - "Dummies are not numeric"
+      - "Missing values"
+    answer: 1
+    explain: "Perfect collinearity: one column is redundant."
+
+  - id: q4
+    type: mcq
+    prompt: "You add a column of random noise as a predictor. What happens to the training R²?"
+    choices: ["It falls", "It stays the same or rises", "It becomes negative", "It becomes exactly 1"]
+    answer: 1
+    explain: "The model can always give the new column weight 0."
+
+  - id: q5
+    type: short
+    prompt: "R² = 0.8, n = 21, p = 5. What is the adjusted R²? (2 decimal places)"
+    answer: ["0.73", ".73"]
+    explain: "1 − 0.2 · 20/15 ≈ 0.733."
+
+  - id: q6
+    type: mcq
+    prompt: "California is the dropped state. state_Florida has coefficient −1 500. What does it mean?"
+    choices:
+      - "Florida companies lose 1 500"
+      - "Florida companies are predicted to earn 1 500 less than comparable California companies"
+      - "Florida has 1 500 fewer companies"
+      - "California's coefficient is +1 500"
+    answer: 1
+    explain: "Dummy coefficients are relative to the reference category."

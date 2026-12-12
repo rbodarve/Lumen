@@ -1,0 +1,120 @@
+exercises:
+  - id: e1
+    title: Training and test error by degree
+    minutes: 20
+    prompt: |
+      Write `errors_by_degree(x_tr, y_tr, x_te, y_te, degrees)`. For each degree, fit
+      `make_pipeline(PolynomialFeatures(d), StandardScaler(), LinearRegression())` on the training data (reshape the 1-D inputs) and
+      return a dict `{d: (train_mse, test_mse)}`.
+
+      Then write `best_degree(result)`: the degree with the lowest **test** MSE.
+
+      Use `x = rng.uniform(0, 10, 30)`, `y = np.sin(x) + rng.normal(0, 0.3, 30)` and a separate test set, as in the lesson.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.metrics import mean_squared_error
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+
+      def errors_by_degree(x_tr, y_tr, x_te, y_te, degrees):
+          return {d: (0.0, 0.0) for d in degrees}
+
+
+      def best_degree(result):
+          return min(result)
+    checks:
+      - name: "training error falls with degree; a middle degree wins on test"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          x = rng.uniform(0, 10, 30); y = np.sin(x) + rng.normal(0, 0.3, 30)
+          xt = rng.uniform(0, 10, 200); yt = np.sin(xt) + rng.normal(0, 0.3, 200)
+          res = student.errors_by_degree(x, y, xt, yt, [1, 3, 5, 9, 15, 20])
+          tr = [res[d][0] for d in [1, 3, 5, 9, 15, 20]]
+          assert all(a >= b for a, b in zip(tr, tr[1:])), f"training errors {tr}"
+          best = student.best_degree(res)
+          assert best in (5, 9, 15), f"best degree {best}; result {res}"
+          assert res[20][1] > 2 * res[best][1], "degree 20 should overfit badly"
+    hints:
+      - "`model.fit(x_tr.reshape(-1, 1), y_tr)`; compute both MSEs with `mean_squared_error`."
+      - "`min(result, key=lambda d: result[d][1])`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.metrics import mean_squared_error
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+
+      def errors_by_degree(x_tr, y_tr, x_te, y_te, degrees):
+          out = {}
+          for d in degrees:
+              m = make_pipeline(PolynomialFeatures(d), StandardScaler(), LinearRegression())
+              m.fit(x_tr.reshape(-1, 1), y_tr)
+              out[d] = (mean_squared_error(y_tr, m.predict(x_tr.reshape(-1, 1))),
+                        mean_squared_error(y_te, m.predict(x_te.reshape(-1, 1))))
+          return out
+
+
+      def best_degree(result):
+          return min(result, key=lambda d: result[d][1])
+      ```
+
+  - id: e2
+    title: Ridge tames a degree-20 polynomial
+    minutes: 20
+    prompt: |
+      Write `ridge_vs_plain(x_tr, y_tr, x_te, y_te, degree, alpha)` that fits two pipelines on the training data:
+      `PolynomialFeatures(degree) → StandardScaler → LinearRegression` and the same with `Ridge(alpha=alpha)` at the end. Return
+      a dict with `"plain_test"`, `"ridge_test"` (test MSEs), `"plain_max_coef"` and `"ridge_max_coef"` (the largest absolute
+      coefficient of the last step, via `pipe[-1].coef_`).
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression, Ridge
+      from sklearn.metrics import mean_squared_error
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+
+      def ridge_vs_plain(x_tr, y_tr, x_te, y_te, degree, alpha):
+          return {"plain_test": 0.0, "ridge_test": 0.0, "plain_max_coef": 0.0, "ridge_max_coef": 0.0}
+    checks:
+      - name: "ridge lowers test error and shrinks coefficients"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          x = rng.uniform(0, 10, 30); y = np.sin(x) + rng.normal(0, 0.3, 30)
+          xt = rng.uniform(0, 10, 200); yt = np.sin(xt) + rng.normal(0, 0.3, 200)
+          r = student.ridge_vs_plain(x, y, xt, yt, 20, 0.001)
+          assert r["ridge_test"] < r["plain_test"], f"got {r}"
+          assert r["ridge_max_coef"] < r["plain_max_coef"] / 1000, f"got {r}"
+    hints:
+      - "Write a small helper that builds the pipeline with a given final estimator."
+      - "`float(np.abs(pipe[-1].coef_).max())`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression, Ridge
+      from sklearn.metrics import mean_squared_error
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+
+      def _fit(est, degree, x, y):
+          return make_pipeline(PolynomialFeatures(degree), StandardScaler(), est).fit(x.reshape(-1, 1), y)
+
+
+      def ridge_vs_plain(x_tr, y_tr, x_te, y_te, degree, alpha):
+          plain = _fit(LinearRegression(), degree, x_tr, y_tr)
+          ridge = _fit(Ridge(alpha=alpha), degree, x_tr, y_tr)
+          X_te = x_te.reshape(-1, 1)
+          return {
+              "plain_test": mean_squared_error(y_te, plain.predict(X_te)),
+              "ridge_test": mean_squared_error(y_te, ridge.predict(X_te)),
+              "plain_max_coef": float(np.abs(plain[-1].coef_).max()),
+              "ridge_max_coef": float(np.abs(ridge[-1].coef_).max()),
+          }
+      ```
