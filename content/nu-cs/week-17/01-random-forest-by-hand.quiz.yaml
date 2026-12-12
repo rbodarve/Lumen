@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "How is a bootstrapped dataset built from the 7 fruits?"
+    choices:
+      - "Shuffle the 7 rows"
+      - "Draw 7 rows at random with replacement, so some rows repeat"
+      - "Draw 5 rows without replacement"
+      - "Keep the rows, drop one feature"
+    answer: 1
+    explain: "Same size as the original; repeats allowed. Rows never drawn are out-of-bag."
+
+  - id: q2
+    type: short
+    prompt: "A bootstrap of the 7 fruits drew rows 6, 5, 4, 3, 3, 6, 1. Which rows are out-of-bag? (format: 0, 2)"
+    answer: ["0, 2", "0,2", "2, 0"]
+    explain: "Rows 0 (the cherry) and 2 were never drawn."
+
+  - id: q3
+    type: mcq
+    prompt: "When does a random forest draw its random subset of features?"
+    choices: ["Once per forest", "Once per tree", "At every node", "Only at the root"]
+    answer: 2
+    explain: "A fresh subset at each split; scikit-learn's max_features sets its size."
+
+  - id: q4
+    type: mcq
+    prompt: "100 trees vote orange 67, cherry 32, apple 1 for a small round fruit. What should you take from this?"
+    choices:
+      - "The forest is sure it is an orange"
+      - "The forest says orange, but a third of the trees disagree: low confidence"
+      - "The forest is broken"
+      - "Apple is the second choice"
+    answer: 1
+    explain: "Vote shares (predict_proba) carry confidence a single tree cannot give."
+
+  - id: q5
+    type: mcq
+    prompt: "Why do bootstrapping and feature sampling make the forest better than one tree?"
+    choices:
+      - "They make each tree more accurate"
+      - "They make the trees disagree in different places, so unshared errors cancel in the vote"
+      - "They reduce training time"
+      - "They remove the need for Gini impurity"
+    answer: 1
+    explain: "Identical trees would share their mistakes; averaging them would change nothing."
+
+  - id: q6
+    type: mcq
+    prompt: "Tree 3's bootstrap contains no cherry. What follows?"
+    choices:
+      - "The forest can never predict cherry"
+      - "Tree 3 can never predict cherry, but other trees can"
+      - "The bootstrap is invalid"
+      - "Tree 3 predicts cherry for everything"
+    answer: 1
+    explain: "Each tree only knows the labels in its own bootstrap."

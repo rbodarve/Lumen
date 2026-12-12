@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Random forest, step 1"
+    back: "Bootstrap: draw N rows from N with replacement; rows never drawn are out-of-bag."
+  - id: c2
+    front: "Random forest, step 2"
+    back: "Grow a tree, choosing each node's split from a random subset of the features (max_features)."
+  - id: c3
+    front: "Random forest, steps 3 and 4"
+    back: "Repeat for many trees; classify by majority vote (predict_proba gives the vote shares)."
+  - id: c4
+    front: "Default max_features for a classification forest"
+    back: "√(number of features), rounded down."
+  - id: c5
+    front: "Why the forest beats one tree"
+    back: "Variety: trees trained on different rows and features make different errors, which cancel in the vote."
+  - id: c6
+    front: "Fruit forest votes for (red, not round, 5)"
+    back: "apple 92, orange 6, cherry 2 out of 100 trees."

@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In 5-fold cross-validation, how many times is each row used for testing?"
+    choices: ["Never", "Once", "Four times", "Five times"]
+    answer: 1
+    explain: "Each row sits in exactly one fold, and each fold is the test set exactly once."
+
+  - id: q2
+    type: short
+    prompt: "The deck's five rounds score 95, 100, 90, 90 and 100%. What is the cross-validated accuracy, in percent?"
+    answer: ["95", "95%"]
+    explain: "The mean of the five round scores."
+
+  - id: q3
+    type: mcq
+    prompt: "Iris is sorted by class. Why does KFold(3) without shuffling score 0 with a linear SVM?"
+    choices:
+      - "Three folds are too few for any model"
+      - "Each test fold is one whole class that the model never saw in training"
+      - "The SVM needs scaled data"
+      - "KFold drops the last fold"
+    answer: 1
+    explain: "A model cannot predict a class absent from its training data."
+
+  - id: q4
+    type: mcq
+    prompt: "What does cv=5 mean for a classifier in cross_val_score?"
+    choices:
+      - "KFold(5) in order"
+      - "KFold(5, shuffle=True)"
+      - "StratifiedKFold(5): each fold keeps the class proportions"
+      - "Five random 80/20 splits"
+    answer: 2
+    explain: "For a regressor it means plain KFold(5) without shuffling."
+
+  - id: q5
+    type: mcq
+    prompt: "The notebook passes random_state=42 to SVC(kernel='linear'). What effect does it have?"
+    choices:
+      - "It fixes the train/test split"
+      - "It fixes the folds"
+      - "None: SVC uses it only when probability=True"
+      - "It makes the SVM converge faster"
+    answer: 2
+    explain: "Seeds that do nothing give false confidence in reproducibility."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements about leave-one-out are true? Select all."
+    choices:
+      - "It runs one fit per row"
+      - "Each round's score is 0 or 1 for accuracy"
+      - "It is a good default for large datasets"
+      - "On iris with a linear SVM it gives 0.98"
+    answer: [0, 1, 3]
+    explain: "It is expensive on large data; use it for small sets."

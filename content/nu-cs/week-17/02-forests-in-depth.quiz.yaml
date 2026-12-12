@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A tree on the four blobs reaches depth 9, 24 leaves and 100% training accuracy. What does that mostly show?"
+    choices:
+      - "The blobs are easy"
+      - "The tree carved slivers around single points where the blobs overlap: overfitting"
+      - "The tree is underfitting"
+      - "The tree used feature sampling"
+    answer: 1
+    explain: "Cross-validated, the same tree scores 0.893."
+
+  - id: q2
+    type: short
+    prompt: "Two trees trained on different halves of the blobs disagree on what percentage of the plot area? Give 1 decimal."
+    answer: ["12.0", "12"]
+    explain: "Two forests trained the same way disagree on 6.4%."
+
+  - id: q3
+    type: mcq
+    prompt: "Why do bagging and the random forest tie on the blobs?"
+    choices:
+      - "Bagging is always as good as a forest"
+      - "With two features, sampling ⌊√2⌋ = 1 feature per split adds little extra decorrelation"
+      - "The forest used fewer trees"
+      - "max_samples=0.8 is too small"
+    answer: 1
+    explain: "Feature sampling pays off with many features."
+
+  - id: q4
+    type: mcq
+    prompt: "Against the true curve, the single regression tree has RMSE 0.305 and the forest 0.210. Why is the tree's error close to 0.3?"
+    choices:
+      - "It is underfitting"
+      - "It reproduces every noisy training point, so it copies noise of σ = 0.3"
+      - "It cannot fit sine waves"
+      - "It uses too few leaves"
+    answer: 1
+    explain: "Training RMSE 0 is the giveaway."
+
+  - id: q5
+    type: mcq
+    prompt: "The training x runs from 0 to 10. What does the forest predict at x = 12?"
+    choices:
+      - "The true value, −0.584"
+      - "A value repeated from near its right edge (−2.079 here): forests cannot extrapolate"
+      - "Zero"
+      - "An error"
+    answer: 1
+    explain: "Averages of step functions are flat beyond the data."
+
+  - id: q6
+    type: multi
+    prompt: "Which advantages does the notebook's summary list for random forests?"
+    choices:
+      - "Fast training and prediction, easy to parallelise"
+      - "Probabilistic classification through the vote"
+      - "Flexible non-parametric model"
+      - "Easy to interpret"
+    answer: [0, 1, 2]
+    explain: "Interpretability is the main disadvantage."

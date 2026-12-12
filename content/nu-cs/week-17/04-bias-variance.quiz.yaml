@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In the deck's terms, why does the straight line have high bias?"
+    choices:
+      - "It fits the training set perfectly"
+      - "It cannot bend to follow the arc of the true relationship, however well it is fitted"
+      - "Its test error differs a lot from its training error"
+      - "It uses too many features"
+    answer: 1
+    explain: "Bias is the inability to capture the true relationship."
+
+  - id: q2
+    type: mcq
+    prompt: "Formally, what is a model's variance at an input x?"
+    choices:
+      - "The noise in the data at x"
+      - "How much its predictions at x spread when it is retrained on different training sets"
+      - "The gap between its prediction and the truth"
+      - "Its training error"
+    answer: 1
+    explain: "The deck's train-vs-test gap is a symptom of this spread."
+
+  - id: q3
+    type: short
+    prompt: "In the simulation, degree 3 has bias² 0.001, variance 0.055 and noise 0.25. What is the expected test MSE? Give 3 decimals."
+    answer: ["0.306"]
+    explain: "bias² + variance + noise; the measured test MSE was 0.304."
+
+  - id: q4
+    type: mcq
+    prompt: "Training MSE falls from 0.854 (degree 1) to 0.152 (degree 7). What does that tell you about the best degree?"
+    choices:
+      - "Degree 7 is best"
+      - "Nothing: training error always falls with flexibility; use test or validation error"
+      - "Degree 1 is best"
+      - "The data has no noise"
+    answer: 1
+    explain: "Test error is lowest at degree 3."
+
+  - id: q5
+    type: multi
+    prompt: "Which changes usually lower variance?"
+    choices: ["Larger k in KNN", "A deeper decision tree", "Averaging many trees in a forest", "More training data"]
+    answer: [0, 2, 3]
+    explain: "Depth raises a tree's variance."
+
+  - id: q6
+    type: mcq
+    prompt: "Will a million training points fix a straight line's bias on the arc?"
+    choices:
+      - "Yes, more data fixes everything"
+      - "No: more data lowers variance, but a line still cannot bend"
+      - "Only with feature scaling"
+      - "Only on the test set"
+    answer: 1
+    explain: "Fix bias with a more flexible model or better features."

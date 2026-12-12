@@ -1,0 +1,90 @@
+exercises:
+  - id: e1
+    title: Bootstrap rows and out-of-bag rows
+    minutes: 15
+    prompt: |
+      Write `bootstrap(n, rng)` returning `rng.integers(0, n, n)`, and `out_of_bag(rows, n)`: the sorted list of indices in
+      `0 … n-1` that do not appear in `rows`.
+    starter: |
+      def bootstrap(n, rng):
+          return list(range(n))
+
+
+      def out_of_bag(rows, n):
+          return []
+    checks:
+      - name: "the lesson's three bootstraps"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          b = [student.bootstrap(7, rng).tolist() for _ in range(3)]
+          assert b == [[5, 4, 3, 1, 2, 0, 0], [0, 1, 5, 4, 6, 3, 4], [6, 5, 4, 3, 3, 6, 1]]
+          assert [student.out_of_bag(r, 7) for r in b] == [[6], [2], [0, 2]]
+    hints:
+      - "`sorted(set(range(n)) - set(rows))`, converting NumPy ints with `int()` if needed."
+    solution: |
+      ```python
+      def bootstrap(n, rng):
+          return rng.integers(0, n, n)
+
+
+      def out_of_bag(rows, n):
+          return sorted(set(range(n)) - {int(r) for r in rows})
+      ```
+
+  - id: e2
+    title: A forest of hand-rolled trees
+    minutes: 25
+    prompt: |
+      Write `forest_votes(X, y, x_new, n_trees=100, seed=0)` for NumPy arrays. Make `rng = np.random.default_rng(seed)`. For each tree,
+      draw a bootstrap of the rows with `rng.integers`, fit `DecisionTreeClassifier(max_features=2, random_state=t)` (t = tree number)
+      on it, and predict `x_new` (one row). Return a dict `{label: votes}`. Then write `forest_predict(votes)`: the label with the most
+      votes.
+    starter: |
+      import numpy as np
+      from sklearn.tree import DecisionTreeClassifier
+
+
+      def forest_votes(X, y, x_new, n_trees=100, seed=0):
+          return {}
+
+
+      def forest_predict(votes):
+          return None
+    checks:
+      - name: "the fruits"
+        code: |
+          import numpy as np
+          X = np.array([[1, 1, 1], [1, 0, 5], [0, 1, 6], [0, 1, 7], [1, 0, 7], [1, 0, 8], [1, 0, 9]])
+          y = np.array(["cherry", "apple", "orange", "orange", "apple", "apple", "apple"])
+          v = student.forest_votes(X, y, np.array([1, 0, 5]))
+          assert sum(v.values()) == 100
+          assert student.forest_predict(v) == "apple" and v["apple"] >= 80
+          v2 = student.forest_votes(X, y, np.array([0, 1, 7]))
+          assert student.forest_predict(v2) == "orange"
+          assert student.forest_predict({"a": 3, "b": 5}) == "b"
+    hints:
+      - "`idx = rng.integers(0, n, n)`; fit on `X[idx], y[idx]`; predict `x_new.reshape(1, -1)`."
+      - "`collections.Counter` counts the votes; `max(votes, key=votes.get)` picks the winner."
+    solution: |
+      ```python
+      from collections import Counter
+
+      import numpy as np
+      from sklearn.tree import DecisionTreeClassifier
+
+
+      def forest_votes(X, y, x_new, n_trees=100, seed=0):
+          rng = np.random.default_rng(seed)
+          n = len(y)
+          votes = Counter()
+          for t in range(n_trees):
+              idx = rng.integers(0, n, n)
+              tree = DecisionTreeClassifier(max_features=2, random_state=t).fit(X[idx], y[idx])
+              votes[tree.predict(np.asarray(x_new).reshape(1, -1))[0]] += 1
+          return dict(votes)
+
+
+      def forest_predict(votes):
+          return max(votes, key=votes.get)
+      ```

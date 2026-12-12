@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Trees on two halves of the blobs"
+    back: "Two trees disagree on 12.0% of the area; two forests on 6.4%. Disagreement is variance made visible."
+  - id: c2
+    front: "BaggingClassifier(max_samples=0.8)"
+    back: "Each tree trains on a bootstrap of 80% of the rows; predictions are combined by vote."
+  - id: c3
+    front: "Blobs, 5-fold CV"
+    back: "Tree 0.893; bagging 0.923; random forest 0.920."
+  - id: c4
+    front: "RandomForestRegressor"
+    back: "Averages the trees' numeric predictions; smooths noise (0.305 → 0.210 RMSE vs the true curve)."
+  - id: c5
+    front: "Forests and extrapolation"
+    back: "They predict flat values beyond the training range, like their trees."
+  - id: c6
+    front: "Main disadvantage of random forests"
+    back: "Hard to interpret: hundreds of trees cannot be read like one."

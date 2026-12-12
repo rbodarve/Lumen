@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Validation curve"
+    back: "Cross-validated train and validation scores against one hyperparameter. Low and close: underfit. Big gap: overfit. Peak of validation: sweet spot."
+  - id: c2
+    front: "Breast-cancer tree depth (5-fold)"
+    back: "Depth 1: 0.927 / 0.896. Depth 5: 0.993 / 0.938 (best). Unlimited: 1.000 / 0.926."
+  - id: c3
+    front: "Learning curve"
+    back: "Scores against training-set size. Large gap that shrinks: more data helps. Curves met at a low value: need a more flexible model."
+  - id: c4
+    front: "GridSearchCV best_score_"
+    back: "The best of several cross-validated scores: in general optimistic. Not a final estimate."
+  - id: c5
+    front: "Nested cross-validation"
+    back: "Grid search inside each outer training part; score on the outer test fold. Estimates the whole tune-then-refit procedure."
+  - id: c6
+    front: "Breast-cancer nested CV vs best_score_"
+    back: "Nested 0.939 ± 0.018; best_score_ 0.930. Close here (small grid); large grids can open a big gap."

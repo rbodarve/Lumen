@@ -1,0 +1,97 @@
+exercises:
+  - id: e1
+    title: Bias² and variance from many fits
+    minutes: 15
+    prompt: |
+      `preds` is an array of shape (n_models, n_points): each row holds one model's predictions at the same test inputs. `truth` holds
+      the true values at those inputs. Write `bias2(preds, truth)`: the mean over points of (average prediction − truth)², and
+      `variance(preds)`: the mean over points of the variance of the predictions across models (NumPy's default `var`, ddof = 0).
+    starter: |
+      import numpy as np
+
+
+      def bias2(preds, truth):
+          return 0.0
+
+
+      def variance(preds):
+          return 0.0
+    checks:
+      - name: "small example"
+        code: |
+          import numpy as np
+          preds = np.array([[1.0, 2.0], [3.0, 2.0]])
+          truth = np.array([1.0, 1.0])
+          assert abs(student.bias2(preds, truth) - 1.0) < 1e-12
+          assert abs(student.variance(preds) - 0.5) < 1e-12
+      - name: "a constant model has zero variance"
+        code: |
+          import numpy as np
+          preds = np.tile([5.0, 6.0, 7.0], (10, 1))
+          assert student.variance(preds) == 0
+          assert abs(student.bias2(preds, np.array([5.0, 6.0, 8.0])) - 1 / 3) < 1e-12
+    hints:
+      - "`preds.mean(axis=0)` is the average prediction at each point."
+      - "`preds.var(axis=0).mean()`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def bias2(preds, truth):
+          return float(((preds.mean(axis=0) - truth) ** 2).mean())
+
+
+      def variance(preds):
+          return float(preds.var(axis=0).mean())
+      ```
+
+  - id: e2
+    title: Run the simulation
+    minutes: 25
+    prompt: |
+      Write `simulate(degree, n_sets=200, n_points=20, seed=0)` returning `(bias2, variance)`. Use `rng = np.random.default_rng(seed)`,
+      the truth `f(x) = 2 + 3*sin(x/2)`, test inputs `xt = np.linspace(0.5, 5.5, 50)`, and for each set: `x = rng.uniform(0, 6, n_points)`,
+      `y = f(x) + rng.normal(0, 0.5, n_points)`, fit `make_pipeline(PolynomialFeatures(degree), LinearRegression())` and predict `xt`.
+      A straight line must show more bias than degree 3, and degree 3 less variance than degree 7.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import PolynomialFeatures
+
+
+      def simulate(degree, n_sets=200, n_points=20, seed=0):
+          return (0.0, 0.0)
+    checks:
+      - name: "the trade-off appears"
+        code: |
+          b1, v1 = student.simulate(1)
+          b3, v3 = student.simulate(3)
+          b7, v7 = student.simulate(7)
+          assert b1 > 0.3 and b3 < 0.02
+          assert v3 < v7 and v3 < 0.1
+    hints:
+      - "Collect each fit's predictions in a list, then `P = np.array(preds)`."
+      - "Reuse your formulas from e1 on P and f(xt)."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import PolynomialFeatures
+
+
+      def simulate(degree, n_sets=200, n_points=20, seed=0):
+          rng = np.random.default_rng(seed)
+          f = lambda x: 2 + 3 * np.sin(x / 2)
+          xt = np.linspace(0.5, 5.5, 50)
+          preds = []
+          for _ in range(n_sets):
+              x = rng.uniform(0, 6, n_points)
+              y = f(x) + rng.normal(0, 0.5, n_points)
+              m = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(x[:, None], y)
+              preds.append(m.predict(xt[:, None]))
+          P = np.array(preds)
+          return float(((P.mean(axis=0) - f(xt)) ** 2).mean()), float(P.var(axis=0).mean())
+      ```

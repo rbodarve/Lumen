@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Bias (deck and formal)"
+    back: "Deck: inability to capture the true relationship. Formal: distance from the average prediction (over training sets) to the truth."
+  - id: c2
+    front: "Variance (deck and formal)"
+    back: "Deck: difference in fit between training and test sets. Formal: spread of predictions across training sets."
+  - id: c3
+    front: "Bias–variance decomposition (squared error)"
+    back: "Expected test error = bias² + variance + noise."
+  - id: c4
+    front: "Overfit"
+    back: "Fits the training set very well and the test set badly: low bias, high variance."
+  - id: c5
+    front: "Simulation sweet spot"
+    back: "Degree 3 on the arc: bias² 0.001, variance 0.055, test MSE 0.304 against a noise floor of 0.25."
+  - id: c6
+    front: "Does more data fix bias?"
+    back: "No. More data lowers variance; bias needs a more flexible model or better features."

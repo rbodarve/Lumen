@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "classification_report argument order"
+    back: "(y_true, y_pred). Swapped, it exchanges precision and recall per class, silently."
+  - id: c2
+    front: "Precision vs recall: which divides by what?"
+    back: "Precision divides by predicted counts of the class; recall divides by true counts."
+  - id: c3
+    front: "Digits forest accuracy vs n_estimators"
+    back: "1 tree 0.780; 10 trees 0.940; 100 trees 0.976; 1 000 trees 0.978. Flat after about 100."
+  - id: c4
+    front: "max_features on the digits (OOB, 200 trees)"
+    back: "sqrt 0.971; log2 0.971; 0.5 0.961; None (bagging) 0.936."
+  - id: c5
+    front: "Why √p features per split beats all features"
+    back: "Random subsets force trees to use different pixels, so their errors are less correlated and the vote cancels more of them."
+  - id: c6
+    front: "Random forest tuning order"
+    back: "1. n_estimators until OOB is stable. 2. max_features. 3. min_samples_leaf / max_depth only if it overfits noisy data."

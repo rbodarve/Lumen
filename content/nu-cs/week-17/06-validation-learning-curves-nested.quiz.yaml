@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A tree with unlimited depth scores 1.000 train and 0.926 validation. A depth-1 stump scores 0.927 and 0.896. Which is which?"
+    choices:
+      - "Both underfit"
+      - "Unlimited depth overfits (high variance); the stump underfits (high bias)"
+      - "Unlimited depth underfits; the stump overfits"
+      - "Both are at the sweet spot"
+    answer: 1
+    explain: "A big train/validation gap means variance; two low, close scores mean bias."
+
+  - id: q2
+    type: short
+    prompt: "Which max_depth had the best 5-fold validation score on the breast-cancer data with shuffle seed 0?"
+    answer: ["5"]
+    explain: "0.938. With other folds GridSearchCV picked 4: the peak is within the noise."
+
+  - id: q3
+    type: mcq
+    prompt: "A learning curve shows train and validation scores that have met and stopped moving at a low value. What helps?"
+    choices:
+      - "More training rows"
+      - "A more flexible model"
+      - "A larger test set"
+      - "More cross-validation folds"
+    answer: 1
+    explain: "That is high bias; more data does not fix a model that is too simple."
+
+  - id: q4
+    type: mcq
+    prompt: "Why is GridSearchCV's best_score_ in general an optimistic estimate?"
+    choices:
+      - "It is computed on the training folds"
+      - "It is the maximum of several noisy scores, so it tends to pick one that got lucky"
+      - "It ignores the last fold"
+      - "It uses the test set"
+    answer: 1
+    explain: "The more settings you try, the larger this selection bias can be."
+
+  - id: q5
+    type: mcq
+    prompt: "In nested cross-validation, what does the inner loop do?"
+    choices:
+      - "Scores the final model on the test set"
+      - "Tunes the hyperparameters on each outer training part"
+      - "Shuffles the data"
+      - "Refits on all data"
+    answer: 1
+    explain: "The outer loop then scores each tuned model on a fold the inner search never saw."
+
+  - id: q6
+    type: multi
+    prompt: "Which belong in a sound workflow? Select all."
+    choices:
+      - "Hold out a test set once, at the start"
+      - "Tune with cross-validation on the training part only"
+      - "Re-tune after seeing the test score"
+      - "Put preprocessing inside a Pipeline"
+    answer: [0, 1, 3]
+    explain: "Tuning after seeing the test score turns the test set into a validation set."

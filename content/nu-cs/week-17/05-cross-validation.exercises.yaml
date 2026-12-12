@@ -1,0 +1,75 @@
+exercises:
+  - id: e1
+    title: k-fold indices by hand
+    minutes: 15
+    prompt: |
+      Write `kfold_indices(n, k)` that returns a list of k `(train, test)` pairs of index lists for unshuffled k-fold, exactly like
+      scikit-learn's `KFold(k)`: the folds are consecutive blocks, and the first `n % k` folds get one extra row. Each `test` holds
+      one fold; `train` holds every other index, in order.
+    starter: |
+      def kfold_indices(n, k):
+          return []
+    checks:
+      - name: "matches KFold"
+        code: |
+          import numpy as np
+          from sklearn.model_selection import KFold
+          for n, k in [(10, 5), (11, 3), (7, 7), (150, 4)]:
+              got = student.kfold_indices(n, k)
+              exp = list(KFold(k).split(np.zeros(n)))
+              assert len(got) == k
+              for (tr, te), (etr, ete) in zip(got, exp):
+                  assert list(tr) == etr.tolist() and list(te) == ete.tolist()
+    hints:
+      - "Fold sizes: `n // k + 1` for the first `n % k` folds, `n // k` for the rest."
+      - "Keep a running start index; `test = list(range(start, start + size))`."
+    solution: |
+      ```python
+      def kfold_indices(n, k):
+          out, start = [], 0
+          for i in range(k):
+              size = n // k + (1 if i < n % k else 0)
+              test = list(range(start, start + size))
+              train = list(range(0, start)) + list(range(start + size, n))
+              out.append((train, test))
+              start += size
+          return out
+      ```
+
+  - id: e2
+    title: The sorted-data trap
+    minutes: 15
+    prompt: |
+      Write `ordered_vs_shuffled(model, X, y, k)` that returns `(ordered_mean, shuffled_mean)`: the mean `cross_val_score` with
+      `KFold(k)` (no shuffling) and with `KFold(k, shuffle=True, random_state=0)`. On iris with a linear SVM and k = 3, the
+      ordered mean must be 0 and the shuffled one high.
+    starter: |
+      def ordered_vs_shuffled(model, X, y, k):
+          return 0.0, 0.0
+    checks:
+      - name: "iris, k = 3"
+        code: |
+          from sklearn.datasets import load_iris
+          from sklearn.svm import SVC
+          X, y = load_iris(return_X_y=True)
+          o, s = student.ordered_vs_shuffled(SVC(kernel="linear", C=1), X, y, 3)
+          assert o == 0.0 and s > 0.9
+      - name: "iris, k = 5"
+        code: |
+          from sklearn.datasets import load_iris
+          from sklearn.svm import SVC
+          X, y = load_iris(return_X_y=True)
+          o, s = student.ordered_vs_shuffled(SVC(kernel="linear", C=1), X, y, 5)
+          assert abs(o - 0.947) < 0.001 and abs(s - 0.98) < 0.001
+    hints:
+      - "`cross_val_score(model, X, y, cv=KFold(k)).mean()`."
+    solution: |
+      ```python
+      from sklearn.model_selection import KFold, cross_val_score
+
+
+      def ordered_vs_shuffled(model, X, y, k):
+          o = cross_val_score(model, X, y, cv=KFold(k)).mean()
+          s = cross_val_score(model, X, y, cv=KFold(k, shuffle=True, random_state=0)).mean()
+          return float(o), float(s)
+      ```

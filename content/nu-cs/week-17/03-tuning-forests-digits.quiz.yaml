@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the order of arguments in sklearn's classification_report?"
+    choices:
+      - "(y_pred, y_true)"
+      - "(y_true, y_pred)"
+      - "Either order gives the same report"
+      - "(model, X_test)"
+    answer: 1
+    explain: "True labels first. Swapping them exchanges precision and recall for every class, with no warning."
+
+  - id: q2
+    type: mcq
+    prompt: "On the digits forest, digit 8 has precision 0.978 and recall 0.938. What does that mean?"
+    choices:
+      - "The forest calls many non-eights an eight"
+      - "The forest misses about 6% of real eights; almost everything it calls an eight is one"
+      - "The forest is overfitting eights"
+      - "Eights are the most common class"
+    answer: 1
+    explain: "Recall divides by true counts; precision divides by predicted counts."
+
+  - id: q3
+    type: short
+    prompt: "Test accuracy of a single tree (n_estimators=1) on the digits split, as a percentage with no decimals?"
+    answer: ["78", "78%"]
+    explain: "10 trees: 94%; 100: 97.6%; 1 000: 97.8%."
+
+  - id: q4
+    type: mcq
+    prompt: "What does adding more trees beyond the point where the OOB score stops moving cost you?"
+    choices:
+      - "Accuracy, because the forest overfits"
+      - "Only training time and memory"
+      - "Nothing at all"
+      - "Recall on the rare classes"
+    answer: 1
+    explain: "More trees do not hurt accuracy in expectation."
+
+  - id: q5
+    type: mcq
+    prompt: "Which max_features setting turns a random forest into plain bagging?"
+    choices:
+      - "\"sqrt\""
+      - "\"log2\""
+      - "None (all features)"
+      - "0.5"
+    answer: 2
+    explain: "With every feature available, trees pick the same strong pixels and their errors correlate. On the digits it scored 0.936 OOB, the worst."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good ways to choose n_estimators and max_features? Select all."
+    choices:
+      - "Compare out-of-bag scores on the training data"
+      - "Compare scores on the test set and keep the best"
+      - "Raise n_estimators until the OOB score is stable"
+      - "Try \"sqrt\", \"log2\" and a fraction such as 0.3"
+    answer: [0, 2, 3]
+    explain: "The test set is for the final report only."

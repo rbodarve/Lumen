@@ -1,0 +1,72 @@
+exercises:
+  - id: e1
+    title: A validation curve for tree depth
+    minutes: 15
+    prompt: |
+      Write `depth_table(X, y, depths)` that returns a list of `(depth, train_mean, val_mean)` tuples, one per depth. Score
+      `DecisionTreeClassifier(max_depth=depth, random_state=0)` with `cross_validate(..., return_train_score=True)` and
+      `cv=StratifiedKFold(5, shuffle=True, random_state=0)`.
+    starter: |
+      def depth_table(X, y, depths):
+          return []
+    checks:
+      - name: "breast-cancer values"
+        code: |
+          from sklearn.datasets import load_breast_cancer
+          X, y = load_breast_cancer(return_X_y=True)
+          t = student.depth_table(X, y, [1, 5, None])
+          assert [r[0] for r in t] == [1, 5, None]
+          assert abs(t[0][1] - 0.927) < 0.001 and abs(t[0][2] - 0.896) < 0.001
+          assert abs(t[1][2] - 0.938) < 0.001
+          assert t[2][1] == 1.0 and abs(t[2][2] - 0.926) < 0.001
+    hints:
+      - "`r = cross_validate(model, X, y, cv=cv, return_train_score=True)`; then `r['train_score'].mean()` and `r['test_score'].mean()`."
+    solution: |
+      ```python
+      from sklearn.model_selection import StratifiedKFold, cross_validate
+      from sklearn.tree import DecisionTreeClassifier
+
+
+      def depth_table(X, y, depths):
+          cv = StratifiedKFold(5, shuffle=True, random_state=0)
+          out = []
+          for d in depths:
+              r = cross_validate(DecisionTreeClassifier(max_depth=d, random_state=0), X, y, cv=cv, return_train_score=True)
+              out.append((d, float(r["train_score"].mean()), float(r["test_score"].mean())))
+          return out
+      ```
+
+  - id: e2
+    title: Nested cross-validation
+    minutes: 20
+    prompt: |
+      Write `nested(X, y, depths)` that returns `(best_score, nested_mean)`. Build
+      `GridSearchCV(DecisionTreeClassifier(random_state=0), {"max_depth": depths}, cv=StratifiedKFold(5, shuffle=True, random_state=1))`.
+      `best_score` is its `best_score_` after fitting on all of X, y. `nested_mean` is the mean of `cross_val_score` of the same
+      (unfitted) grid search with `cv=StratifiedKFold(5, shuffle=True, random_state=2)`.
+    starter: |
+      def nested(X, y, depths):
+          return 0.0, 0.0
+    checks:
+      - name: "breast-cancer values"
+        code: |
+          from sklearn.datasets import load_breast_cancer
+          X, y = load_breast_cancer(return_X_y=True)
+          b, n = student.nested(X, y, [1, 2, 3, 4, 5, 6, 8, None])
+          assert abs(b - 0.9296) < 0.0005 and abs(n - 0.9385) < 0.0005
+    hints:
+      - "`cross_val_score` accepts a GridSearchCV as the model: it clones it, so each outer fold runs its own inner search."
+    solution: |
+      ```python
+      from sklearn.base import clone
+      from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_score
+      from sklearn.tree import DecisionTreeClassifier
+
+
+      def nested(X, y, depths):
+          grid = GridSearchCV(DecisionTreeClassifier(random_state=0), {"max_depth": depths},
+                              cv=StratifiedKFold(5, shuffle=True, random_state=1))
+          best = clone(grid).fit(X, y).best_score_
+          outer = cross_val_score(grid, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=2))
+          return float(best), float(outer.mean())
+      ```

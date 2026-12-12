@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "k-fold cross-validation"
+    back: "Cut the data into k folds; k rounds, each fold the test set once; report mean ± std of the k scores."
+  - id: c2
+    front: "Iris, linear SVM, one 60/40 split over 50 seeds"
+    back: "Scores range from 0.933 to 1.0. One split is a noisy estimate."
+  - id: c3
+    front: "Iris, linear SVM, cv=5"
+    back: "0.967, 1, 0.967, 0.967, 1: 0.98 ± 0.02."
+  - id: c4
+    front: "KFold on sorted data"
+    back: "Without shuffle, folds follow the row order. Iris (sorted by class): KFold(3) scores 0, KFold(5) 0.947. Fix: shuffle=True or StratifiedKFold."
+  - id: c5
+    front: "Integer cv in scikit-learn"
+    back: "Classifier: StratifiedKFold(cv). Regressor: KFold(cv) without shuffling."
+  - id: c6
+    front: "cross_validate vs cross_val_score"
+    back: "cross_validate takes several metrics and can return train scores and fit times; cross_val_score returns one test score per fold."
