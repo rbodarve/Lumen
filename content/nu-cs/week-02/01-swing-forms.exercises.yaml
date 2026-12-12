@@ -1,0 +1,133 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: Test the rules without a window
+    minutes: 25
+    prompt: |
+      Write the `Resident` record from the lesson with `parse`, `toLine` and `fromLine`. In `main`, without any
+      Swing, check these cases and print PASS or FAIL for each:
+      - `parse("Ana", "305", "North")` works, and `fromLine(toLine())` gives an equal record.
+      - `parse("", "305", "North")` fails with "Name is required".
+      - `parse("Ben", "3a", "South")` fails with "Room must be a number".
+      - `parse("Cy", "1200", "South")` fails with "Room must be 100-999".
+      - `parse("Cruz, Ana", "305", "North")` fails (add this rule: no commas in the name).
+    hints:
+      - "Records get `equals` for free, so `r.equals(Resident.fromLine(r.toLine()))` works."
+      - "Write a helper `expectError(Runnable code, String message)` that catches IllegalArgumentException and compares the message."
+    solution: |
+      ```java
+      public class Main {
+          static void check(String what, boolean ok) { System.out.println((ok ? "PASS " : "FAIL ") + what); }
+
+          static void expectError(String what, Runnable code, String message) {
+              try { code.run(); check(what, false); }
+              catch (IllegalArgumentException e) { check(what, e.getMessage().equals(message)); }
+          }
+
+          public static void main(String[] args) {
+              Resident r = Resident.parse("Ana", "305", "North");
+              check("round trip", r.equals(Resident.fromLine(r.toLine())));
+              expectError("blank name", () -> Resident.parse("", "305", "North"), "Name is required");
+              expectError("bad room", () -> Resident.parse("Ben", "3a", "South"), "Room must be a number");
+              expectError("room range", () -> Resident.parse("Cy", "1200", "South"), "Room must be 100-999");
+              expectError("comma", () -> Resident.parse("Cruz, Ana", "305", "North"), "Name may not contain a comma");
+          }
+      }
+
+      record Resident(String name, int room, String building) {
+          static Resident parse(String name, String room, String building) {
+              if (name.isBlank()) throw new IllegalArgumentException("Name is required");
+              if (name.contains(",")) throw new IllegalArgumentException("Name may not contain a comma");
+              int r;
+              try { r = Integer.parseInt(room.trim()); }
+              catch (NumberFormatException e) { throw new IllegalArgumentException("Room must be a number"); }
+              if (r < 100 || r > 999) throw new IllegalArgumentException("Room must be 100-999");
+              return new Resident(name.trim(), r, building);
+          }
+          String toLine() { return name + "," + room + "," + building; }
+          static Resident fromLine(String line) {
+              String[] p = line.split(",", -1);
+              return new Resident(p[0], Integer.parseInt(p[1]), p[2]);
+          }
+      }
+      ```
+
+  - id: e2
+    title: The dorm form, saving to a file
+    minutes: 40
+    prompt: |
+      Build the Swing form from the lesson (Name, Room, Building, Save) on top of your `Resident` record.
+      Save appends to `residents.txt`. Add a second button, `Show all`, that loads the file and shows every
+      resident in a `JTextArea` inside a `JScrollPane` (or in a dialog). Errors appear in a warning dialog,
+      and the fields keep their text.
+    hints:
+      - "Build everything inside `SwingUtilities.invokeLater`."
+      - "Show all: `String.join(\"\\n\", Files.readAllLines(path))`. If the file does not exist yet, show 'No residents yet'."
+    solution: |
+      ```java
+      import javax.swing.*;
+      import java.awt.*;
+      import java.io.IOException;
+      import java.nio.file.*;
+
+      public class Main {
+          static final Path FILE = Path.of("residents.txt");
+
+          public static void main(String[] args) {
+              SwingUtilities.invokeLater(Main::build);
+          }
+
+          static void build() {
+              JFrame f = new JFrame("Dorm information");
+              JTextField name = new JTextField(20), room = new JTextField(5);
+              JComboBox<String> building = new JComboBox<>(new String[] {"North", "South"});
+              JPanel fields = new JPanel(new GridLayout(0, 2, 8, 8));
+              fields.add(new JLabel("Name"));     fields.add(name);
+              fields.add(new JLabel("Room"));     fields.add(room);
+              fields.add(new JLabel("Building")); fields.add(building);
+
+              JButton save = new JButton("Save"), showAll = new JButton("Show all");
+              save.addActionListener(e -> {
+                  try {
+                      Resident r = Resident.parse(name.getText(), room.getText(), (String) building.getSelectedItem());
+                      Files.writeString(FILE, r.toLine() + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+                      name.setText(""); room.setText("");
+                      name.requestFocusInWindow();
+                  } catch (IllegalArgumentException ex) {
+                      JOptionPane.showMessageDialog(f, ex.getMessage(), "Check the form", JOptionPane.WARNING_MESSAGE);
+                  } catch (IOException ex) {
+                      JOptionPane.showMessageDialog(f, "Could not save: " + ex.getMessage());
+                  }
+              });
+              showAll.addActionListener(e -> {
+                  String text;
+                  try { text = Files.exists(FILE) ? String.join("\n", Files.readAllLines(FILE)) : "No residents yet"; }
+                  catch (IOException ex) { text = "Could not read: " + ex.getMessage(); }
+                  JTextArea area = new JTextArea(text, 10, 30);
+                  area.setEditable(false);
+                  JOptionPane.showMessageDialog(f, new JScrollPane(area), "Residents", JOptionPane.PLAIN_MESSAGE);
+              });
+
+              JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+              buttons.add(showAll); buttons.add(save);
+              f.add(fields, BorderLayout.CENTER);
+              f.add(buttons, BorderLayout.SOUTH);
+              f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+              f.pack();
+              f.setVisible(true);
+          }
+      }
+
+      record Resident(String name, int room, String building) {
+          static Resident parse(String name, String room, String building) {
+              if (name.isBlank()) throw new IllegalArgumentException("Name is required");
+              if (name.contains(",")) throw new IllegalArgumentException("Name may not contain a comma");
+              int r;
+              try { r = Integer.parseInt(room.trim()); }
+              catch (NumberFormatException e) { throw new IllegalArgumentException("Room must be a number"); }
+              if (r < 100 || r > 999) throw new IllegalArgumentException("Room must be 100-999");
+              return new Resident(name.trim(), r, building);
+          }
+          String toLine() { return name + "," + room + "," + building; }
+      }
+      ```

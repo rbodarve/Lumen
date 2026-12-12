@@ -1,0 +1,42 @@
+# No code here: work it out, then compare with the solution.
+exercises:
+  - id: e1
+    title: Size the power supply
+    minutes: 15
+    prompt: |
+      A build has a CPU rated 125 W, a GPU rated 220 W, and about 75 W for the motherboard, RAM, SSD and fans.
+      1. What is the estimated load?
+      2. With 40% headroom, what PSU rating would you buy (round up to a common size: 550, 650, 750, 850 W)?
+      3. At full estimated load, how much power comes from the wall with an 87%-efficient PSU?
+    hints:
+      - "Load = sum of the parts."
+      - "Wall power = load / 0.87."
+    solution: |
+      1. Load = 125 + 220 + 75 = **420 W**.
+      2. 420 × 1.4 = 588 W, so buy a **650 W** unit.
+      3. 420 / 0.87 ≈ **483 W** from the wall (about 63 W lost as heat).
+
+  - id: e2
+    title: Recommend a lab build
+    minutes: 30
+    prompt: |
+      A university will buy PCs for a lab that runs office software **and** Android Studio with the emulator.
+      Write a one-paragraph recommendation that covers CPU, RAM, storage, GPU and PSU. Justify each choice with
+      the five-step method from the lesson. Look up Android Studio's current official system requirements
+      before you answer.
+    hints:
+      - "The emulator needs CPU virtualisation support, enabled in the UEFI setup."
+      - "Treat the vendor minimum as a floor, not a target."
+    solution: |
+      A good answer has this shape (exact models change every year):
+
+      - **Workload**: office software plus Android Studio with emulators. The emulator and Gradle builds are
+        the bottleneck: they need cores, RAM and fast storage.
+      - **CPU**: a current mid-range 6-8 core desktop CPU with virtualisation (VT-x/AMD-V) **enabled in UEFI**.
+        Gradle builds use several cores.
+      - **RAM**: **16 GB** in dual channel (2 × 8 GB). The official minimum of 8 GB is not enough once the
+        IDE and an emulator run together. Leave free slots for 32 GB later.
+      - **Storage**: a 512 GB **NVMe SSD**. The SDK, emulator images and builds do many small file operations.
+      - **GPU**: integrated graphics are enough. The emulator uses hardware acceleration, and dual-channel RAM helps it.
+      - **PSU**: the load is about 150-200 W, so a quality 450-550 W 80 Plus Bronze/Gold unit leaves headroom.
+      - **Check**: socket/chipset match, RAM type matches the board, Micro-ATX board in a standard case.

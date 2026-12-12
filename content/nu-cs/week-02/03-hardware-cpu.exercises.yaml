@@ -1,0 +1,42 @@
+# No code here: work it out on paper, then compare with the solution.
+exercises:
+  - id: e1
+    title: Classify a desk setup
+    minutes: 15
+    prompt: |
+      Look at the computer you study on (or a phone). List every part you can name and put each in one
+      column: input, output, storage, or internal processing. Then find, in the operating system, how many
+      **physical** and **logical** cores your CPU has, and its base clock. Explain the core/thread numbers
+      using the formula from the lesson.
+    hints:
+      - "Windows: Task Manager → Performance → CPU shows Cores and Logical processors. Linux: `lscpu`. macOS: About This Mac."
+      - "If logical = 2 × cores, the CPU has 2 threads per core (SMT/Hyper-Threading)."
+    solution: |
+      Example for a laptop with an Intel Core i7-10750H:
+
+      | Input | Output | Storage | Internal processing |
+      |---|---|---|---|
+      | keyboard, touchpad, webcam, microphone | screen, speakers | SSD, USB drive | CPU, GPU, RAM, motherboard |
+
+      Task Manager shows 6 cores and 12 logical processors: 6 × 2 threads per core = 12. The base speed is
+      2.6 GHz, with boost to 5.0 GHz. Your own numbers will differ. The check is that logical = cores × threads per core.
+
+  - id: e2
+    title: Which upgrade helps?
+    minutes: 15
+    prompt: |
+      For each task, say whether more **cores** or a faster **single core** helps more, and why:
+      1. A Python script that loops over a list in one thread.
+      2. Exporting a 4K video.
+      3. Compiling a large Java project.
+      4. Training a small PyTorch model on the CPU.
+      5. A spreadsheet recalculating one long chain of dependent formulas.
+    hints:
+      - "Ask whether the work can be split into independent pieces."
+      - "A chain where each step needs the previous result cannot run in parallel."
+    solution: |
+      1. **Single core.** One thread uses one core.
+      2. **Cores.** Video frames and regions encode in parallel.
+      3. **Cores.** Separate source files compile in parallel. Build tools run several compiler threads.
+      4. **Cores** (and a GPU, if you have one). Matrix operations split across threads.
+      5. **Single core.** Each formula waits for the previous one, so the work is sequential.

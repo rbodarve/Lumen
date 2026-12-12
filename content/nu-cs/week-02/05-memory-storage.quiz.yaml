@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is the true latency in ns of DDR3-1600 CL11? (number only)"
+    answer: ["13.75"]
+    explain: "11 × 2000 / 1600 = 13.75 ns."
+
+  - id: q2
+    type: mcq
+    prompt: "Which RAM has the lowest true latency?"
+    choices: ["DDR4-2400 CL13", "DDR4-3200 CL14", "DDR4-3600 CL18", "DDR3-1600 CL11"]
+    answer: 1
+    explain: "True latencies: 10.83, 8.75, 10.00 and 13.75 ns. A bigger CL number does not mean slower; divide by the data rate."
+
+  - id: q3
+    type: short
+    prompt: "Peak bandwidth of DDR4-3200 in dual channel, in GB/s? (number only)"
+    answer: ["51.2"]
+    explain: "3200 × 8 bytes × 2 channels / 1000 = 51.2 GB/s."
+
+  - id: q4
+    type: multi
+    prompt: "Which are volatile? (choose all that apply)"
+    choices: ["L2 cache", "DDR5 RAM", "NVMe SSD", "Hard disk drive", "CPU registers"]
+    answer: [0, 1, 4]
+    explain: "SSDs and HDDs keep data without power. Caches, RAM and registers lose it."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does replacing an HDD with any SSD make a PC feel much faster at boot and app start?"
+    choices:
+      - "SSDs have more capacity"
+      - "SSDs have no moving parts, so random access is orders of magnitude faster"
+      - "SSDs use less power"
+      - "The CPU runs faster with an SSD"
+    answer: 1
+    explain: "Booting reads thousands of small scattered files. An HDD needs a ~10 ms seek for each."
+
+  - id: q6
+    type: mcq
+    prompt: "What does 'DDR' mean for how data moves?"
+    choices:
+      - "Data on both rising and falling clock edges"
+      - "Two modules are required"
+      - "Twice the voltage"
+      - "Data is stored twice for safety"
+    answer: 0
+    explain: "Double data rate: two transfers per clock cycle. So MT/s = 2 × clock."

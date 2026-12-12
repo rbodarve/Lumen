@@ -1,0 +1,42 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why move the form's rules out of the button listener into a class like `Resident.parse`?"
+    choices:
+      - "Listeners cannot throw exceptions"
+      - "The rules can then be tested and reused without opening a window"
+      - "Swing requires it"
+      - "It makes the window appear faster"
+    answer: 1
+    explain: "Code inside a listener can only be tried by clicking. A plain method can be called from main or a unit test."
+
+  - id: q2
+    type: mcq
+    prompt: "What does `\"a,b,\".split(\",\")` return?"
+    choices: ["[a, b, ]", "[a, b]", "[a, b, null]", "It throws an exception"]
+    answer: 1
+    explain: "split drops trailing empty strings. split(\",\", -1) keeps them: [a, b, ]."
+
+  - id: q3
+    type: multi
+    prompt: "Which are good validation habits for a form? (choose all that apply)"
+    choices:
+      - "Say exactly which field is wrong and what is allowed"
+      - "Clear all fields when any field is wrong"
+      - "Clear the fields only after a successful save"
+      - "Show one message for every kind of error: Invalid input"
+    answer: [0, 2]
+    explain: "Keep the user's work, and make each message tell them how to fix the problem."
+
+  - id: q4
+    type: mcq
+    prompt: "Which component lets the user pick exactly one of several options shown at once?"
+    choices: ["JCheckBox", "JRadioButton in a ButtonGroup", "JTextArea", "JPasswordField"]
+    answer: 1
+    explain: "A ButtonGroup makes its radio buttons mutually exclusive. Check boxes allow any number."
+
+  - id: q5
+    type: short
+    prompt: "In `new GridLayout(0, 2)`, how many columns does the grid have?"
+    answer: ["2", "two"]
+    explain: "0 rows means 'as many rows as needed'; the column count is fixed at 2."

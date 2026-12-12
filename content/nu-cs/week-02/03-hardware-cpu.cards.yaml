@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Peripheral vs internal component"
+    back: "Peripherals connect from outside for input/output/storage (mouse, monitor). Internal parts process/store (CPU, RAM, SSD, PSU)."
+  - id: c2
+    front: "The CPU's basic loop"
+    back: "Fetch the next instruction → decode it → execute (ALU) → write back the result."
+  - id: c3
+    front: "Logical cores formula"
+    back: "Physical cores × threads per core (e.g. 4 × 2 = 8)."
+  - id: c4
+    front: "Base vs boost clock"
+    back: "Base = sustained speed. Boost = maximum for short bursts when power and temperature allow."
+  - id: c5
+    front: "Why caches work"
+    back: "Locality: programs reuse recent data (temporal) and use neighbouring data (spatial)."
+  - id: c6
+    front: "SRAM vs DRAM"
+    back: "SRAM (caches): much faster, expensive, small. DRAM (main memory): slower, cheap, large."

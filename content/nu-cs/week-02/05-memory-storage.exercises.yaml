@@ -1,0 +1,65 @@
+exercises:
+  - id: e1
+    title: Latency and bandwidth calculator
+    minutes: 20
+    prompt: |
+      Write two Python functions:
+      - `true_latency_ns(cl, mts)`: true latency in nanoseconds, **rounded to 2 decimals**.
+      - `bandwidth_gbs(mts, channels=1)`: peak bandwidth in GB/s (8 bytes per transfer per channel), rounded to 1 decimal.
+
+      Examples: `true_latency_ns(11, 1600)` → `13.75`; `bandwidth_gbs(3200, 2)` → `51.2`.
+    starter: |
+      def true_latency_ns(cl, mts):
+          return 0
+
+
+      def bandwidth_gbs(mts, channels=1):
+          return 0
+    checks:
+      - name: "true_latency_ns(11, 1600) == 13.75"
+        code: |
+          got = student.true_latency_ns(11, 1600)
+          assert got == 13.75, f"got {got!r}"
+      - name: "true_latency_ns(13, 2400) == 10.83"
+        code: |
+          got = student.true_latency_ns(13, 2400)
+          assert got == 10.83, f"got {got!r}"
+      - name: "bandwidth_gbs(3200) == 25.6"
+        code: |
+          got = student.bandwidth_gbs(3200)
+          assert got == 25.6, f"got {got!r}"
+      - name: "bandwidth_gbs(3200, 2) == 51.2"
+        code: |
+          got = student.bandwidth_gbs(3200, 2)
+          assert got == 51.2, f"got {got!r}"
+    hints:
+      - "Latency: `cl * 2000 / mts`, then `round(x, 2)`."
+      - "Bandwidth: `mts * 8 * channels / 1000`, then `round(x, 1)`."
+    solution: |
+      ```python
+      def true_latency_ns(cl, mts):
+          return round(cl * 2000 / mts, 2)
+
+
+      def bandwidth_gbs(mts, channels=1):
+          return round(mts * 8 * channels / 1000, 1)
+      ```
+
+  - id: e2
+    title: Pick the faster kit
+    minutes: 15
+    prompt: |
+      Two RAM kits cost the same. Which one would you buy for a PC with integrated graphics, and why? Use
+      true latency **and** bandwidth.
+      - Kit A: 1 × 16 GB DDR4-3600 CL18
+      - Kit B: 2 × 8 GB DDR4-3200 CL16
+    hints:
+      - "Compute the true latency of both."
+      - "How many channels can each kit use? Integrated graphics live off system RAM bandwidth."
+    solution: |
+      - True latency: A = 18 × 2000 / 3600 = **10.0 ns**; B = 16 × 2000 / 3200 = **10.0 ns**. A tie.
+      - Bandwidth: A has one module, so single channel: 3600 × 8 / 1000 = **28.8 GB/s**.
+        B has two modules, so dual channel: 3200 × 8 × 2 / 1000 = **51.2 GB/s**.
+
+      **Buy Kit B.** Latency is equal, but dual channel gives about 78% more bandwidth. Integrated graphics
+      depend on that bandwidth.

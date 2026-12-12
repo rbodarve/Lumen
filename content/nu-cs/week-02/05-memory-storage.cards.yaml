@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Volatile vs non-volatile memory"
+    back: "Volatile (cache, RAM) loses data without power. Non-volatile (SSD, HDD, flash) keeps it."
+  - id: c2
+    front: "Primary vs secondary memory"
+    back: "Primary: what the CPU works on directly (cache, RAM). Secondary: long-term storage (SSD, HDD)."
+  - id: c3
+    front: "True latency formula"
+    back: "ns = CL × 2000 / data rate (MT/s). Example: DDR4-3200 CL16 = 10 ns."
+  - id: c4
+    front: "Peak bandwidth formula"
+    back: "GB/s = MT/s × 8 bytes × channels / 1000. DDR4-3200 single channel = 25.6 GB/s."
+  - id: c5
+    front: "Why 2 × 8 GB often beats 1 × 16 GB"
+    back: "Two modules can run in dual channel, doubling bandwidth for the same capacity."
+  - id: c6
+    front: "HDD vs SATA SSD vs NVMe SSD speed"
+    back: "~100-250 MB/s vs ~550 MB/s vs 3,000-7,000+ MB/s; SSDs are far faster at random access."
+  - id: c7
+    front: "What does DDR4-3000 mean?"
+    back: "4th-generation DDR at 3000 mega-transfers per second (clock 1500 MHz, two transfers per cycle)."

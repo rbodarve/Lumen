@@ -1,0 +1,43 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In an LGA socket, where are the pins?"
+    choices: ["On the CPU", "In the socket on the motherboard", "On the RAM", "There are no pins"]
+    answer: 1
+    explain: "LGA: pins in the socket, flat pads on the CPU. PGA is the reverse."
+
+  - id: q2
+    type: mcq
+    prompt: "Which form factor is the smallest?"
+    choices: ["ATX", "Micro-ATX", "Mini-ITX", "E-ATX"]
+    answer: 2
+    explain: "Mini-ITX is 17 × 17 cm, usually with 2 RAM slots and one PCIe slot."
+
+  - id: q3
+    type: multi
+    prompt: "Which must you check before pairing a CPU with a motherboard? (choose all that apply)"
+    choices:
+      - "The socket matches"
+      - "The board supports that CPU generation (maybe via BIOS update)"
+      - "The CPU and board are the same colour"
+      - "The RAM type the board takes (DDR4 or DDR5)"
+    answer: [0, 1, 3]
+    explain: "Socket, generation support and memory type decide compatibility. Colour does not."
+
+  - id: q4
+    type: mcq
+    prompt: "After every power-on, a PC's date resets to 2000-01-01. What is the most likely cause?"
+    choices: ["A failing SSD", "A dead CMOS battery", "Too little RAM", "A wrong chipset driver"]
+    answer: 1
+    explain: "The coin cell powers the real-time clock while the PC is unplugged."
+
+  - id: q5
+    type: mcq
+    prompt: "What does the chipset mainly decide?"
+    choices:
+      - "The CPU's clock speed"
+      - "Board features such as extra PCIe lanes, USB/SATA ports and overclocking support"
+      - "The case size"
+      - "The monitor resolution"
+    answer: 1
+    explain: "The chipset links the CPU to slower interfaces, and its tier sets the feature list."

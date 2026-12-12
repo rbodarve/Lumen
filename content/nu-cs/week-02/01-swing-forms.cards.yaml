@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Simple form layout in Swing"
+    back: "Label/field pairs in a GridLayout(0, 2) in BorderLayout.CENTER; a FlowLayout button row in SOUTH."
+  - id: c2
+    front: "Where should a form's validation rules live?"
+    back: "In a plain class (e.g. a record with a parse method), so they can be tested without the GUI."
+  - id: c3
+    front: "JPasswordField: how to read it"
+    back: "getPassword() returns a char[] (so it can be wiped after use), not a String."
+  - id: c4
+    front: "split(\",\") vs split(\",\", -1)"
+    back: "The first drops trailing empty values; -1 keeps them."
+  - id: c5
+    front: "Three rules for helpful validation messages"
+    back: "Name the field, say what is allowed, keep what the user typed."
+  - id: c6
+    front: "Append one line to a file with java.nio"
+    back: "Files.writeString(path, line + \"\\n\", StandardOpenOption.CREATE, StandardOpenOption.APPEND)."

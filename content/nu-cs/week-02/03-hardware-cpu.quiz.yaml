@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A CPU has 6 physical cores and 2 threads per core. How many logical cores does the OS see?"
+    answer: ["12"]
+    explain: "Logical cores = physical cores × threads per core = 6 × 2."
+
+  - id: q2
+    type: mcq
+    prompt: "Why compare CPU clock speeds only within one brand and generation?"
+    choices:
+      - "Other brands measure GHz differently"
+      - "Different designs complete different numbers of instructions per cycle"
+      - "Clock speed is a marketing number with no meaning"
+      - "Newer CPUs have no clock"
+    answer: 1
+    explain: "Work per cycle differs between designs. Across families, compare benchmarks."
+
+  - id: q3
+    type: multi
+    prompt: "Which are input devices? (choose all that apply)"
+    choices: ["Keyboard", "Monitor", "Microphone", "Scanner", "Speaker"]
+    answer: [0, 2, 3]
+    explain: "Monitors and speakers are output devices."
+
+  - id: q4
+    type: mcq
+    prompt: "A single-threaded program runs on a CPU upgraded from 4 to 16 cores (same core design and clock). What happens to its speed?"
+    choices: ["About 4× faster", "About 2× faster", "About the same", "Slower"]
+    answer: 2
+    explain: "One thread uses one core. Extra cores help only programs that split their work."
+
+  - id: q5
+    type: mcq
+    prompt: "Why do CPUs have caches?"
+    choices:
+      - "To store files when the power is off"
+      - "Main memory is too slow; small fast SRAM near the cores keeps recently used data"
+      - "To hold the BIOS"
+      - "To cool the CPU"
+    answer: 1
+    explain: "DRAM takes on the order of 100 cycles. Caches answer in a few to tens of cycles."
+
+  - id: q6
+    type: mcq
+    prompt: "Which order is correct from fastest/smallest to slowest/largest?"
+    choices: ["L3, L2, L1, RAM", "L1, L2, L3, RAM", "RAM, L1, L2, L3", "L2, L1, RAM, L3"]
+    answer: 1
+    explain: "L1 is closest to the core and smallest. RAM is largest and slowest of these."

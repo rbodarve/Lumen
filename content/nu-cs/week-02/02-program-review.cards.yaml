@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Five-question code review"
+    back: "Correct (incl. edge cases)? Input handled? Good names? Logic in methods? Tested with examples?"
+  - id: c2
+    front: "Leap year rule"
+    back: "Divisible by 400, or divisible by 4 but not by 100. Edge cases: 1900 no, 2000 yes."
+  - id: c3
+    front: "& vs && (booleans)"
+    back: "&& short-circuits (skips the right side when the left is false). & always evaluates both."
+  - id: c4
+    front: "Distance between two points, the library way"
+    back: "Math.hypot(x2 - x1, y2 - y1)."
+  - id: c5
+    front: "Treat user text as literal in a regex"
+    back: "Pattern.quote(text) for the pattern; Matcher.quoteReplacement(text) for the replacement. Or String.replace."
+  - id: c6
+    front: "Pure method"
+    back: "Output depends only on the inputs, and it does no I/O. Easy to test and reuse."

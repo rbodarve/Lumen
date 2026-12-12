@@ -1,0 +1,36 @@
+# No code here: work it out, then compare with the solution.
+exercises:
+  - id: e1
+    title: Spot the incompatibility
+    minutes: 15
+    prompt: |
+      A friend's parts list. Find every problem and say how to fix it:
+      - CPU: socket AM5 (DDR5 only)
+      - Motherboard: socket AM5, Micro-ATX, 2 × DDR5 slots, 1 × M.2
+      - RAM: 2 × 16 GB DDR4-3200
+      - SSDs: 2 × M.2 NVMe
+      - Case: Mini-ITX only
+      - PSU: has a 24-pin and one 8-pin CPU connector
+    hints:
+      - "Check, in order: socket, memory type, storage connectors, case form factor."
+      - "A case built for Mini-ITX cannot hold a larger board."
+    solution: |
+      1. **RAM is DDR4, but the board takes DDR5.** Buy DDR5 (for example 2 × 16 GB DDR5).
+      2. **Two M.2 SSDs, one M.2 slot.** Use one M.2 plus a SATA SSD, a PCIe M.2 adapter card, or a board with two M.2 slots.
+      3. **A Micro-ATX board does not fit a Mini-ITX case.** Use a Micro-ATX (or larger) case, or a Mini-ITX board.
+      4. The socket (AM5 = AM5) and the PSU connectors are fine.
+
+  - id: e2
+    title: Choose a form factor
+    minutes: 10
+    prompt: |
+      Pick Mini-ITX, Micro-ATX or ATX for each build, with one reason:
+      1. A small living-room PC under a TV, with integrated graphics.
+      2. A budget school lab PC with one graphics card.
+      3. A workstation with two GPUs, 4 RAM slots and room for capture cards.
+    hints:
+      - "Count the slots each build needs, then take the smallest board that has them."
+    solution: |
+      1. **Mini-ITX**: small case, and with integrated graphics no PCIe slot is needed.
+      2. **Micro-ATX**: cheap, fits common cases, and has enough slots for one GPU.
+      3. **ATX** (or larger): only ATX-class boards give enough PCIe slots and lanes for two GPUs and extra cards.

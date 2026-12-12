@@ -1,0 +1,60 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: A leap-year method with edge-case tests
+    minutes: 15
+    prompt: |
+      Write `static boolean isLeap(int year)` and a `main` that checks it against this table and prints
+      PASS/FAIL per row: 2024 true, 2023 false, 1900 false, 2000 true, 2100 false, 2400 true.
+      Then break your method on purpose (drop the `% 100` part) and see which rows fail.
+    hints:
+      - "Keep the table in two parallel arrays, or in a `Map<Integer, Boolean>`."
+      - "`return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);`"
+    solution: |
+      ```java
+      public class Main {
+          static boolean isLeap(int year) {
+              return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
+          }
+
+          public static void main(String[] args) {
+              int[] years = {2024, 2023, 1900, 2000, 2100, 2400};
+              boolean[] expected = {true, false, false, true, false, true};
+              for (int i = 0; i < years.length; i++) {
+                  boolean ok = isLeap(years[i]) == expected[i];
+                  System.out.println((ok ? "PASS " : "FAIL ") + years[i]);
+              }
+              // Without the % 100 part, 1900 and 2100 fail.
+          }
+      }
+      ```
+
+  - id: e2
+    title: A safe text replacer
+    minutes: 20
+    prompt: |
+      Write `static String replaceLiteral(String text, String target, String replacement)` that replaces every
+      occurrence of `target` as **plain text**, even when it contains regex characters. Use `replaceAll`
+      with the right quoting (not `String.replace`), so you practise both quote methods. Check:
+      - `replaceLiteral("a.b.c", ".", "-")` gives `a-b-c` (not `-----`).
+      - `replaceLiteral("price: 5", "5", "$5")` gives `price: $5` (no exception).
+      - `replaceLiteral("(hi)", "(", "[")` gives `[hi)`.
+    hints:
+      - "`Pattern.quote(target)` makes the pattern literal."
+      - "`Matcher.quoteReplacement(replacement)` makes `$` and `\\` literal in the replacement."
+    solution: |
+      ```java
+      import java.util.regex.*;
+
+      public class Main {
+          static String replaceLiteral(String text, String target, String replacement) {
+              return text.replaceAll(Pattern.quote(target), Matcher.quoteReplacement(replacement));
+          }
+
+          public static void main(String[] args) {
+              System.out.println(replaceLiteral("a.b.c", ".", "-"));        // a-b-c
+              System.out.println(replaceLiteral("price: 5", "5", "$5"));    // price: $5
+              System.out.println(replaceLiteral("(hi)", "(", "["));          // [hi)
+          }
+      }
+      ```

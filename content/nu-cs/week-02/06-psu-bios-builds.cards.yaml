@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "What does a PSU do?"
+    back: "Converts mains AC into low-voltage DC (12 V, 5 V, 3.3 V) for the components."
+  - id: c2
+    front: "Wall power from load and efficiency"
+    back: "Wall power = load / efficiency. 600 W at 80% = 750 W from the wall."
+  - id: c3
+    front: "How to size a PSU"
+    back: "CPU + GPU + ~50-100 W for the rest, then add 30-50% headroom."
+  - id: c4
+    front: "Four classic BIOS functions"
+    back: "POST, boot loader search, basic drivers, setup utility."
+  - id: c5
+    front: "Legacy BIOS vs UEFI"
+    back: "UEFI: 32/64-bit, GPT disks over 2 TB, Secure Boot, graphical setup. Legacy: 16-bit, MBR."
+  - id: c6
+    front: "Four reasons to update firmware"
+    back: "Compatibility (new CPU/RAM), stability fix, needed feature, security fix."
+  - id: c7
+    front: "Five steps to choose a build"
+    back: "Workload → bottleneck → budget per seat → compatibility check → headroom."

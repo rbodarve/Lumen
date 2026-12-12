@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Motherboard's job"
+    back: "Deliver power and carry signals between CPU, RAM, storage and cards; it decides what is compatible."
+  - id: c2
+    front: "Mini-ITX vs Micro-ATX vs ATX"
+    back: "Smallest (17×17 cm, 2 RAM, 1 PCIe) → middle (fits most cases) → largest (30.5×24.4 cm, most slots)."
+  - id: c3
+    front: "PGA vs LGA"
+    back: "PGA: pins on the CPU. LGA: pins in the motherboard socket."
+  - id: c4
+    front: "Chipset"
+    back: "Hub between CPU and slower I/O; its tier (entry/mainstream/enthusiast) sets features like lanes, ports, overclocking."
+  - id: c5
+    front: "CMOS battery"
+    back: "Coin cell keeping the real-time clock (and old-style settings) alive when unplugged. Dead battery: date resets."
+  - id: c6
+    front: "Motherboard power connectors"
+    back: "24-pin main ATX connector + 8-pin (often 8+4) CPU connector."
