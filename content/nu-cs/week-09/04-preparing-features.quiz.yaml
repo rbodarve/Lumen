@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "MinMaxScaler fitted on training values with min 100 and max 300. What does a test value of 250 become?"
+    answer: ["0.75", ".75"]
+    explain: "(250 − 100) / (300 − 100)."
+
+  - id: q2
+    type: mcq
+    prompt: "You standardise all features before ordinary least squares. What happens to the test predictions?"
+    choices: ["They improve", "They stay exactly the same", "They get worse", "They become standardised too"]
+    answer: 1
+    explain: "Coefficients rescale to compensate; predictions and R² are unchanged."
+
+  - id: q3
+    type: multi
+    prompt: "For which of these does feature scaling matter? (choose all that apply)"
+    choices: ["Ridge and lasso", "KNN", "Gradient descent speed", "Predictions of plain OLS"]
+    answer: [0, 1, 2]
+    explain: "Plain OLS predictions are scale-invariant."
+
+  - id: q4
+    type: mcq
+    prompt: "A test value becomes 1.08 after MinMaxScaler. Is this a bug?"
+    choices: ["Yes, scaled values must be in [0, 1]", "No: the test value is above the training maximum", "Yes, the scaler was fitted on test data", "No, MinMaxScaler outputs [0, 2]"]
+    answer: 1
+    explain: "Bounds come from the training data."
+
+  - id: q5
+    type: mcq
+    prompt: "After get_dummies and concat, `fit` fails with \"could not convert string to float: 'furnished'\". What was forgotten?"
+    choices: ["Scaling", "Dropping the original text column", "drop_first", "Splitting the data"]
+    answer: 1
+    explain: "The notebook drops the categorical columns after creating the dummies."
+
+  - id: q6
+    type: mcq
+    prompt: "Why standardise features when you want to compare coefficient sizes?"
+    choices:
+      - "Raw coefficients depend on units; standardised ones are effects per standard deviation"
+      - "It makes all coefficients positive"
+      - "It removes multicollinearity"
+      - "It raises R²"
+    answer: 0
+    explain: "Then 'area vs bedrooms' is compared on a common footing."

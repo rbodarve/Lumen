@@ -1,0 +1,86 @@
+exercises:
+  - id: e1
+    title: Prepare the house table by hand
+    minutes: 20
+    prompt: |
+      Write `prepare(df, binary, multi)`. Return a **new** all-numeric DataFrame where:
+      - each column in `binary` maps `"yes" → 1`, `"no" → 0`;
+      - each column in `multi` is replaced by integer dummies with the first level dropped (`pd.get_dummies(..., drop_first=True, dtype=int)`);
+      - all other columns are unchanged.
+    starter: |
+      import pandas as pd
+
+
+      def prepare(df, binary, multi):
+          return df
+    checks:
+      - name: "all numeric with the right columns"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"area": [100, 150, 80], "mainroad": ["yes", "no", "yes"],
+                             "furnishing": ["furnished", "semi", "unfurnished"], "price": [5, 7, 3]})
+          out = student.prepare(df, ["mainroad"], ["furnishing"])
+          assert sorted(out.columns) == ["area", "furnishing_semi", "furnishing_unfurnished", "mainroad", "price"], f"columns {list(out.columns)}"
+          assert out["mainroad"].tolist() == [1, 0, 1] and out["furnishing_semi"].tolist() == [0, 1, 0]
+          assert all(out[c].dtype.kind in "if" for c in out.columns), f"dtypes {out.dtypes.to_dict()}"
+          assert df["mainroad"].tolist() == ["yes", "no", "yes"], "the input DataFrame was changed"
+    hints:
+      - "Start with `out = df.copy()`; map each binary column."
+      - "`pd.get_dummies(out, columns=multi, drop_first=True, dtype=int)` replaces the multi columns in one call."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def prepare(df, binary, multi):
+          out = df.copy()
+          for c in binary:
+              out[c] = out[c].map({"yes": 1, "no": 0})
+          return pd.get_dummies(out, columns=multi, drop_first=True, dtype=int)
+      ```
+
+  - id: e2
+    title: Scaling leaves OLS predictions unchanged
+    minutes: 15
+    prompt: |
+      Write `compare_scaling(X_train, y_train, X_test)` that fits `LinearRegression` twice: once on the raw features, and once after a
+      `StandardScaler` fitted on `X_train` (transform `X_test` with the same scaler). Return
+      `(max_abs_prediction_difference, raw_coef, scaled_coef)`, with the coefficients as NumPy arrays.
+
+      The predictions agree to rounding error, but the coefficients differ: the scaled ones are per standard deviation.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.preprocessing import StandardScaler
+
+
+      def compare_scaling(X_train, y_train, X_test):
+          return 1.0, np.zeros(X_train.shape[1]), np.zeros(X_train.shape[1])
+    checks:
+      - name: "same predictions, rescaled coefficients"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X = np.column_stack([rng.uniform(50, 300, 100), rng.integers(1, 6, 100)]).astype(float)
+          y = 20 * X[:, 0] + 500 * X[:, 1] + rng.normal(0, 100, 100)
+          diff, raw, scaled = student.compare_scaling(X[:80], y[:80], X[80:])
+          assert diff < 1e-6, f"predictions differ by {diff}"
+          sd = X[:80].std(axis=0)
+          assert np.allclose(scaled, raw * sd), f"scaled coef {scaled} should equal raw coef × std {raw * sd}"
+    hints:
+      - "`sc = StandardScaler().fit(X_train)`; fit the second model on `sc.transform(X_train)`."
+      - "`np.abs(p1 - p2).max()` for the difference."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.preprocessing import StandardScaler
+
+
+      def compare_scaling(X_train, y_train, X_test):
+          raw = LinearRegression().fit(X_train, y_train)
+          sc = StandardScaler().fit(X_train)
+          scaled = LinearRegression().fit(sc.transform(X_train), y_train)
+          diff = np.abs(raw.predict(X_test) - scaled.predict(sc.transform(X_test))).max()
+          return float(diff), raw.coef_, scaled.coef_
+      ```

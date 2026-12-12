@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "How many non-empty subsets of 4 predictors are there?"
+    answer: ["15"]
+    explain: "2⁴ − 1."
+
+  - id: q2
+    type: mcq
+    prompt: "You call `sm.OLS(y, df[[\"miles\"]]).fit()` without add_constant. What happens?"
+    choices: ["An error", "The model is forced through the origin (no intercept)", "statsmodels adds an intercept anyway", "It fits a quadratic"]
+    answer: 1
+    explain: "statsmodels uses exactly the columns you give it."
+
+  - id: q3
+    type: mcq
+    prompt: "In an OLS summary with miles and deliveries, what does a small p-value for deliveries mean?"
+    choices:
+      - "Deliveries alone correlates with travel time"
+      - "Deliveries adds information beyond miles"
+      - "Deliveries causes travel time"
+      - "The model is correct"
+    answer: 1
+    explain: "Each coefficient's test is conditional on the other predictors in the model."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does comparing models by training R² always favour the model with the most predictors?"
+    choices:
+      - "Training R² never falls when predictors are added"
+      - "Bigger models are always better"
+      - "R² ignores the intercept"
+      - "It doesn't"
+    answer: 0
+    explain: "Use adjusted R² or cross-validated error."
+
+  - id: q5
+    type: mcq
+    prompt: "cross_val_score with scoring=\"neg_root_mean_squared_error\" returns −0.34. What is the RMSE?"
+    choices: ["−0.34", "0.34", "0.1156", "1/0.34"]
+    answer: 1
+    explain: "Scorers are 'higher is better', so errors come negated."
+
+  - id: q6
+    type: mcq
+    prompt: "Two models have CV RMSE 0.341 (two predictors) and 0.350 (one predictor). Which principle helps decide?"
+    choices: ["Always take the lowest number", "Prefer the simpler model when scores are within noise", "Take the one with more predictors", "Use training R² instead"]
+    answer: 1
+    explain: "Fewer predictors are cheaper, easier to explain and less fragile."

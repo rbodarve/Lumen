@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Encode a yes/no column"
+    back: "s.map({\"yes\": 1, \"no\": 0}), or one-hot with drop_first=True (one column remains)."
+  - id: c2
+    front: "MinMaxScaler vs StandardScaler"
+    back: "(x − min)/(max − min) → [0, 1]; (x − μ)/σ → mean 0, std 1."
+  - id: c3
+    front: "Does scaling change OLS predictions?"
+    back: "No: coefficients rescale to compensate. It matters for coefficient comparison, regularisation, GD and distances."
+  - id: c4
+    front: "Leak-free scaling"
+    back: "scaler.fit(X_train); transform both X_train and X_test with it."
+  - id: c5
+    front: "ColumnTransformer"
+    back: "Applies different preprocessing to different columns, e.g. StandardScaler on numbers, OneHotEncoder on categories."
+  - id: c6
+    front: "Common get_dummies mistake"
+    back: "Forgetting to drop the original text column after concatenating the dummies."

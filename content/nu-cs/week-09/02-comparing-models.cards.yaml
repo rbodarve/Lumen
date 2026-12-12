@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Fit OLS with an intercept in statsmodels"
+    back: "sm.OLS(y, sm.add_constant(X)).fit(); .summary(), .params, .pvalues, .rsquared_adj"
+  - id: c2
+    front: "What a coefficient's p-value tests in multiple regression"
+    back: "Whether that predictor adds information beyond the other predictors in the model."
+  - id: c3
+    front: "Effect of multicollinearity on an OLS summary"
+    back: "Larger standard errors and p-values for the correlated predictors."
+  - id: c4
+    front: "Why not compare models on training data?"
+    back: "Training R² never falls with more predictors, so the largest model always wins."
+  - id: c5
+    front: "Negated scorers in scikit-learn"
+    back: "Error metrics are returned as negatives (neg_root_mean_squared_error) so higher is better."
+  - id: c6
+    front: "Number of predictor subsets"
+    back: "2ᵖ − 1: fine for a few predictors; use regularisation or step-wise selection for many."

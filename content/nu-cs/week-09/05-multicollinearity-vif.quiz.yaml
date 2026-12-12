@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Regressing predictor j on the other predictors gives R² = 0.75. What is its VIF?"
+    answer: ["4", "4.0"]
+    explain: "1 / (1 − 0.75)."
+
+  - id: q2
+    type: mcq
+    prompt: "What does multicollinearity mostly harm?"
+    choices: ["Predictions on similar data", "Interpretation of individual coefficients", "The intercept only", "Training speed only"]
+    answer: 1
+    explain: "Coefficients become unstable and their standard errors grow."
+
+  - id: q3
+    type: mcq
+    prompt: "Why can VIF find problems a correlation heat map misses?"
+    choices:
+      - "VIF uses more decimal places"
+      - "A predictor can be explained by a combination of several others while no single pair is strongly correlated"
+      - "Heat maps ignore the target"
+      - "VIF works on categorical data"
+    answer: 1
+    explain: "The heat map shows pairs only."
+
+  - id: q4
+    type: short
+    prompt: "A predictor's VIF is 9. By what factor is its coefficient's standard error inflated?"
+    answer: ["3", "3.0"]
+    explain: "√9 = 3."
+
+  - id: q5
+    type: mcq
+    prompt: "You only need good predictions, and new data will have the same relations between predictors. What should you do about a VIF of 12?"
+    choices: ["Drop all predictors", "Accepting it is reasonable", "Switch to KNN", "Add more correlated predictors"]
+    answer: 1
+    explain: "Multicollinearity mainly hurts interpretation."
+
+  - id: q6
+    type: mcq
+    prompt: "Which regularisation shrinks correlated coefficients towards each other and stabilises them?"
+    choices: ["ridge", "none", "dropout", "min-max scaling"]
+    answer: 0
+    explain: "Ridge's L2 penalty spreads weight across correlated predictors."

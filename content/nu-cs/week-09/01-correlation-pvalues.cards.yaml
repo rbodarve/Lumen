@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Pearson r"
+    back: "Linear association in [−1, 1]; unit-free; r² = R² in simple regression."
+  - id: c2
+    front: "Rough strength scale for |r|"
+    back: "> 0.7 strong, 0.3–0.7 moderate, < 0.3 weak (conventions only)."
+  - id: c3
+    front: "p-value of a correlation test"
+    back: "Probability of a correlation at least this strong if the true r were 0. Small = unlikely to be chance."
+  - id: c4
+    front: "Significant vs strong"
+    back: "Different: with huge n a tiny r is significant; with small n a sizeable r may not be."
+  - id: c5
+    front: "Two correlation checks before regression"
+    back: "Predictor vs target (find candidates) and predictor vs predictor (spot multicollinearity)."
+  - id: c6
+    front: "Three limits of Pearson r"
+    back: "Misses non-linear relations, is sensitive to outliers, and does not imply causation."

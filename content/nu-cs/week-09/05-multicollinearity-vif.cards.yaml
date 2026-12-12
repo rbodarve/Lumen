@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Effects of multicollinearity"
+    back: "Unstable coefficients (even sign flips), large standard errors; predictions usually fine."
+  - id: c2
+    front: "VIF formula"
+    back: "VIFⱼ = 1/(1 − Rⱼ²), where Rⱼ² comes from regressing predictor j on all the others."
+  - id: c3
+    front: "VIF rules of thumb"
+    back: "1 = none; above 5 or 10 = concerning. √VIF = standard-error inflation factor."
+  - id: c4
+    front: "VIF in statsmodels"
+    back: "variance_inflation_factor(sm.add_constant(X).values, i): include the constant."
+  - id: c5
+    front: "Remedies for multicollinearity"
+    back: "Drop one, combine them, use ridge, or accept it when only predictions matter."
+  - id: c6
+    front: "Heat map vs VIF"
+    back: "A heat map shows pairwise correlations; VIF also catches a predictor explained by a combination of others."

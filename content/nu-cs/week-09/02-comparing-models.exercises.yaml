@@ -1,0 +1,108 @@
+exercises:
+  - id: e1
+    title: Score every subset
+    minutes: 25
+    prompt: |
+      Write `subset_scores(df, predictors, target)`. For every non-empty subset of `predictors` (use `itertools.combinations`), compute:
+      - the training R² of `LinearRegression` fitted on all rows, and
+      - the 5-fold cross-validated RMSE: `-cross_val_score(LinearRegression(), X, y, cv=5, scoring="neg_root_mean_squared_error").mean()`.
+
+      Return a dict `{tuple_of_columns: (train_r2, cv_rmse)}`, with each tuple in the order the columns appear in `predictors`.
+      Then write `best_by_cv(scores)`: the subset with the lowest CV RMSE.
+    starter: |
+      from itertools import combinations
+
+      from sklearn.linear_model import LinearRegression
+      from sklearn.model_selection import cross_val_score
+
+
+      def subset_scores(df, predictors, target):
+          return {}
+
+
+      def best_by_cv(scores):
+          return ()
+    checks:
+      - name: "seven subsets; training R² favours all three; CV does not pick gas"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          n = 60
+          miles = rng.uniform(50, 100, n); deliveries = miles / 20 + rng.normal(0, 0.3, n); gas = rng.uniform(3, 4, n)
+          time = 0.06 * miles + 0.4 * deliveries + rng.normal(0, 0.3, n)
+          df = pd.DataFrame({"miles": miles, "deliveries": deliveries, "gas": gas, "time": time})
+          s = student.subset_scores(df, ["miles", "deliveries", "gas"], "time")
+          assert len(s) == 7, f"{len(s)} subsets"
+          full = ("miles", "deliveries", "gas")
+          assert max(s, key=lambda k: s[k][0]) == full, "training R² should be highest for all three"
+          best = student.best_by_cv(s)
+          assert best == ("miles", "deliveries"), f"best by CV: {best}"
+    hints:
+      - "`for k in range(1, len(predictors) + 1): for subset in combinations(predictors, k):`."
+      - "`X = df[list(subset)]`; `LinearRegression().fit(X, y).score(X, y)` is the training R²."
+      - "`min(scores, key=lambda k: scores[k][1])`."
+    solution: |
+      ```python
+      from itertools import combinations
+
+      from sklearn.linear_model import LinearRegression
+      from sklearn.model_selection import cross_val_score
+
+
+      def subset_scores(df, predictors, target):
+          y = df[target]
+          out = {}
+          for k in range(1, len(predictors) + 1):
+              for subset in combinations(predictors, k):
+                  X = df[list(subset)]
+                  r2 = LinearRegression().fit(X, y).score(X, y)
+                  rmse = -cross_val_score(LinearRegression(), X, y, cv=5,
+                                          scoring="neg_root_mean_squared_error").mean()
+                  out[subset] = (float(r2), float(rmse))
+          return out
+
+
+      def best_by_cv(scores):
+          return min(scores, key=lambda k: scores[k][1])
+      ```
+
+  - id: e2
+    title: Watch the standard errors grow
+    minutes: 15
+    prompt: |
+      Write `std_errors(df, cols, target)`: fit `sm.OLS(df[target], sm.add_constant(df[cols])).fit()` and return a dict
+      `{col: standard error}` for the predictor columns only (not `const`), from `.bse`.
+
+      On the delivery-like data, compare `std_errors(df, ["miles"], "time")` with `std_errors(df, ["miles", "deliveries"], "time")`.
+    starter: |
+      import statsmodels.api as sm
+
+
+      def std_errors(df, cols, target):
+          return {c: 0.0 for c in cols}
+    checks:
+      - name: "the miles standard error at least doubles with deliveries added"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          n = 60
+          miles = rng.uniform(50, 100, n); deliveries = miles / 20 + rng.normal(0, 0.3, n); gas = rng.uniform(3, 4, n)
+          time = 0.06 * miles + 0.4 * deliveries + rng.normal(0, 0.3, n)
+          df = pd.DataFrame({"miles": miles, "deliveries": deliveries, "gas": gas, "time": time})
+          a = student.std_errors(df, ["miles"], "time")
+          b = student.std_errors(df, ["miles", "deliveries"], "time")
+          assert set(b) == {"miles", "deliveries"}, f"keys {set(b)}"
+          assert b["miles"] > 2 * a["miles"] > 0, f"alone {a}, together {b}"
+    hints:
+      - "`fit.bse` is a Series indexed by column name, including `const`."
+    solution: |
+      ```python
+      import statsmodels.api as sm
+
+
+      def std_errors(df, cols, target):
+          fit = sm.OLS(df[target], sm.add_constant(df[cols])).fit()
+          return {c: float(fit.bse[c]) for c in cols}
+      ```

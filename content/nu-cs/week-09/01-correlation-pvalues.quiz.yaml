@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does r = −0.85 between price and demand mean?"
+    choices: ["A weak relation", "A strong falling linear relation", "No relation", "85% of demand is caused by price"]
+    answer: 1
+    explain: "|r| above 0.7 is strong; the minus sign means one rises as the other falls."
+
+  - id: q2
+    type: mcq
+    prompt: "pearsonr returns r = 0.03 and p = 0.002 for 10 000 points. What is the best reading?"
+    choices:
+      - "A strong, important relation"
+      - "Very unlikely to be pure chance, but far too weak to help prediction"
+      - "There is a 0.2% chance the relation is real"
+      - "The data is wrong"
+    answer: 1
+    explain: "Significance and strength are different things."
+
+  - id: q3
+    type: mcq
+    prompt: "What does the p-value from pearsonr measure?"
+    choices:
+      - "The probability that the correlation is real"
+      - "How likely a correlation at least this strong would be if the true correlation were 0"
+      - "The strength of the relation"
+      - "The slope of the regression line"
+    answer: 1
+    explain: "It assumes no relation and asks how surprising the data is."
+
+  - id: q4
+    type: short
+    prompt: "y = x² for x evenly spaced from −3 to 3. About what is Pearson r? (one number)"
+    answer: ["0", "0.0"]
+    explain: "The relation is perfect but not linear; r only measures linear association."
+
+  - id: q5
+    type: mcq
+    prompt: "Miles travelled and number of deliveries correlate at r = 0.9. Why does this matter for a model of travel time?"
+    choices:
+      - "It doesn't"
+      - "They carry overlapping information; using both causes multicollinearity and unstable coefficients"
+      - "One of them must be wrong"
+      - "It proves miles cause deliveries"
+    answer: 1
+    explain: "The notebook calls this out as multicollinearity."
+
+  - id: q6
+    type: mcq
+    prompt: "You test 40 pairs of unrelated variables at p < 0.05. About how many look significant by chance?"
+    choices: ["0", "2", "20", "40"]
+    answer: 1
+    explain: "About 1 in 20: 40 × 0.05 = 2."

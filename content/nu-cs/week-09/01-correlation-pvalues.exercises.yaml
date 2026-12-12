@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: Pearson r from scratch
+    minutes: 15
+    prompt: |
+      Write `pearson(x, y)` with NumPy only, from the lesson's formula. Then write `strength(r)` that returns `"strong"` if
+      `|r| > 0.7`, `"moderate"` if `0.3 <= |r| <= 0.7`, and `"weak"` otherwise.
+    starter: |
+      import numpy as np
+
+
+      def pearson(x, y):
+          return 0.0
+
+
+      def strength(r):
+          return "weak"
+    checks:
+      - name: "agrees with scipy"
+        code: |
+          import numpy as np
+          from scipy.stats import pearsonr
+          rng = np.random.default_rng(0)
+          x = rng.normal(size=50); y = 2 * x + rng.normal(size=50)
+          assert abs(student.pearson(x, y) - pearsonr(x, y).statistic) < 1e-12
+      - name: "perfect lines and the strength labels"
+        code: |
+          import numpy as np
+          x = np.arange(10.0)
+          assert abs(student.pearson(x, 3 * x + 1) - 1) < 1e-12 and abs(student.pearson(x, -x) + 1) < 1e-12
+          assert [student.strength(r) for r in (0.9, -0.75, 0.5, -0.3, 0.1)] == ["strong", "strong", "moderate", "moderate", "weak"]
+    hints:
+      - "`dx, dy = x - x.mean(), y - y.mean()`; `r = (dx * dy).sum() / np.sqrt((dx ** 2).sum() * (dy ** 2).sum())`."
+      - "Use `abs(r)` in `strength`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def pearson(x, y):
+          dx, dy = x - x.mean(), y - y.mean()
+          return float((dx * dy).sum() / np.sqrt((dx ** 2).sum() * (dy ** 2).sum()))
+
+
+      def strength(r):
+          a = abs(r)
+          if a > 0.7:
+              return "strong"
+          return "moderate" if a >= 0.3 else "weak"
+      ```
+
+  - id: e2
+    title: Screen predictors like the notebook
+    minutes: 20
+    prompt: |
+      Write `screen(df, target, alpha)`. For every other numeric column, run `pearsonr(df[col], df[target])` and return a dict with:
+      - `"candidates"`: the columns whose p-value is below `alpha` **and** whose `|r| >= 0.3`, sorted by `|r|`, strongest first;
+      - `"overlap"`: a list of `(a, b)` pairs of candidate columns (with `a` before `b` in the candidates order) whose mutual
+        `|r|` is above 0.7.
+
+      The checks use delivery-like data where miles and deliveries overlap and gas price is unrelated.
+    starter: |
+      from scipy.stats import pearsonr
+
+
+      def screen(df, target, alpha):
+          return {"candidates": [], "overlap": []}
+    checks:
+      - name: "delivery-like data"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          n = 60
+          miles = rng.uniform(50, 100, n)
+          deliveries = miles / 20 + rng.normal(0, 0.3, n)
+          gas = rng.uniform(3, 4, n)
+          time = 0.06 * miles + 0.4 * deliveries + rng.normal(0, 0.3, n)
+          df = pd.DataFrame({"miles": miles, "deliveries": deliveries, "gas": gas, "time": time})
+          out = student.screen(df, "time", 0.05)
+          assert out["candidates"][:2] in (["miles", "deliveries"], ["deliveries", "miles"]), f"candidates {out['candidates']}"
+          assert "gas" not in out["candidates"], "gas price should not be a candidate"
+          assert len(out["overlap"]) == 1 and set(out["overlap"][0]) == {"miles", "deliveries"}, f"overlap {out['overlap']}"
+    hints:
+      - "Loop over `df.select_dtypes(\"number\").columns` except the target; keep `(col, r, p)`."
+      - "Sort with `key=lambda t: -abs(t[1])`."
+      - "For overlap, use two nested loops over the candidates with `i < j`."
+    solution: |
+      ```python
+      from scipy.stats import pearsonr
+
+
+      def screen(df, target, alpha):
+          rows = []
+          for col in df.select_dtypes("number").columns:
+              if col == target:
+                  continue
+              res = pearsonr(df[col], df[target])
+              if res.pvalue < alpha and abs(res.statistic) >= 0.3:
+                  rows.append((col, res.statistic))
+          cands = [c for c, _ in sorted(rows, key=lambda t: -abs(t[1]))]
+          overlap = [(a, b) for i, a in enumerate(cands) for b in cands[i + 1:]
+                     if abs(pearsonr(df[a], df[b]).statistic) > 0.7]
+          return {"candidates": cands, "overlap": overlap}
+      ```

@@ -1,0 +1,108 @@
+exercises:
+  - id: e1
+    title: IQR bounds from the training data
+    minutes: 20
+    prompt: |
+      Write:
+      - `iqr_bounds(s)`: `(low, high)` for a pandas Series with the 1.5 × IQR rule.
+      - `filter_with_train_bounds(train, test, col)`: compute the bounds on `train[col]` only, then return `(train_kept, test_kept)`:
+        both DataFrames filtered with those same bounds.
+    starter: |
+      import pandas as pd
+
+
+      def iqr_bounds(s):
+          return s.min(), s.max()
+
+
+      def filter_with_train_bounds(train, test, col):
+          return train, test
+    checks:
+      - name: "bounds on a simple series"
+        code: |
+          import pandas as pd
+          low, high = student.iqr_bounds(pd.Series([10, 20, 30, 40, 50, 1000]))
+          s = pd.Series([10, 20, 30, 40, 50, 1000])
+          q1, q3 = s.quantile(0.25), s.quantile(0.75)
+          assert abs(low - (q1 - 1.5 * (q3 - q1))) < 1e-9 and abs(high - (q3 + 1.5 * (q3 - q1))) < 1e-9, f"got {low}, {high}"
+      - name: "test rows are filtered with training bounds"
+        code: |
+          import pandas as pd
+          train = pd.DataFrame({"price": [10, 20, 30, 40, 50, 1000]})
+          test = pd.DataFrame({"price": [5, 35, 95, 2000]})
+          tr, te = student.filter_with_train_bounds(train, test, "price")
+          assert tr["price"].tolist() == [10, 20, 30, 40, 50], f"train {tr['price'].tolist()}"
+          assert te["price"].tolist() == [5, 35], f"test {te['price'].tolist()} (training bounds are -15 and 85)"
+    hints:
+      - "`q1, q3 = s.quantile(0.25), s.quantile(0.75)`."
+      - "Build one mask function `lambda d: d[col].between(low, high)` and apply it to both frames."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def iqr_bounds(s):
+          q1, q3 = s.quantile(0.25), s.quantile(0.75)
+          iqr = q3 - q1
+          return q1 - 1.5 * iqr, q3 + 1.5 * iqr
+
+
+      def filter_with_train_bounds(train, test, col):
+          low, high = iqr_bounds(train[col])
+          keep = lambda d: d[d[col].between(low, high)]
+          return keep(train), keep(test)
+      ```
+
+  - id: e2
+    title: A log target, reported in pesos
+    minutes: 20
+    prompt: |
+      Write `fit_log_target(X_train, y_train, X_test)`: fit `LinearRegression` on `np.log1p(y_train)` and return the test predictions
+      **converted back** with `np.expm1`.
+
+      Then write `rmse_original(y_true, y_pred)`: RMSE in the original units.
+
+      The checks use prices generated as `exp(…)` of a linear function plus noise, where the log model is the right one.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+
+
+      def fit_log_target(X_train, y_train, X_test):
+          return LinearRegression().fit(X_train, y_train).predict(X_test)
+
+
+      def rmse_original(y_true, y_pred):
+          return 0.0
+    checks:
+      - name: "the log model beats the plain model in pesos"
+        code: |
+          import numpy as np
+          from sklearn.linear_model import LinearRegression
+          rng = np.random.default_rng(0)
+          X = rng.uniform(50, 300, (400, 1))
+          y = np.exp(13 + 0.008 * X[:, 0] + rng.normal(0, 0.2, 400))
+          Xtr, Xte, ytr, yte = X[:300], X[300:], y[:300], y[300:]
+          pred = student.fit_log_target(Xtr, ytr, Xte)
+          plain = LinearRegression().fit(Xtr, ytr).predict(Xte)
+          r_log, r_plain = student.rmse_original(yte, pred), student.rmse_original(yte, plain)
+          assert np.all(pred > 0), "predictions must be back in pesos (positive)"
+          assert abs(r_plain - np.sqrt(np.mean((yte - plain) ** 2))) < 1e-6, "rmse_original is wrong"
+          assert r_log < r_plain, f"log model {r_log:.0f} vs plain {r_plain:.0f}"
+    hints:
+      - "`np.expm1(LinearRegression().fit(X_train, np.log1p(y_train)).predict(X_test))`."
+      - "`np.sqrt(np.mean((y_true - y_pred) ** 2))`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+
+
+      def fit_log_target(X_train, y_train, X_test):
+          model = LinearRegression().fit(X_train, np.log1p(y_train))
+          return np.expm1(model.predict(X_test))
+
+
+      def rmse_original(y_true, y_pred):
+          return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
+      ```

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "1.5 × IQR outlier rule"
+    back: "Flag values below Q1 − 1.5·IQR or above Q3 + 1.5·IQR, where IQR = Q3 − Q1."
+  - id: c2
+    front: "Three causes of outliers and responses"
+    back: "Error → fix/remove; rare but real → keep or remove and document the range; heavy tail → transform."
+  - id: c3
+    front: "Log-transforming a skewed target"
+    back: "Fit on np.log1p(y); predict with np.expm1(model.predict(X)) before computing errors."
+  - id: c4
+    front: "Coefficient meaning with a log target"
+    back: "One unit of x multiplies y by about e^w (≈ 100·w % change for small w)."
+  - id: c5
+    front: "Box plot parts"
+    back: "Median line, box from Q1 to Q3, whiskers to 1.5·IQR, points beyond as outliers."
+  - id: c6
+    front: "Grouped box plot use"
+    back: "sns.boxplot(x=category, y=target): shows whether a category shifts the target."

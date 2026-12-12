@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Six-step regression workflow"
+    back: "Split first → explore train → preprocessing pipeline → compare by CV → fit and test once → interpret and report."
+  - id: c2
+    front: "How to report a regression result"
+    back: "Test RMSE/MAE in original units, a baseline's error, and test R²."
+  - id: c3
+    front: "Interpreting a standardised numeric coefficient with a log target"
+    back: "One standard deviation more of x goes with about 100·w % change in y, holding other features fixed."
+  - id: c4
+    front: "Label coefficients in a ColumnTransformer pipeline"
+    back: "pd.Series(pipe[-1].coef_, index=pipe[0].get_feature_names_out())"
+  - id: c5
+    front: "When CV scores tie"
+    back: "Prefer the simplest (OLS) or most stable (ridge) model."
+  - id: c6
+    front: "Association vs causation in regression coefficients"
+    back: "Coefficients describe the data; they do not say what an intervention would change."

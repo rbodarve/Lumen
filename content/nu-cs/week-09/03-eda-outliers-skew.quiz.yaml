@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Q1 = 40 and Q3 = 60. What is the upper bound of the 1.5 × IQR rule?"
+    answer: ["90"]
+    explain: "IQR = 20; 60 + 1.5 · 20 = 90."
+
+  - id: q2
+    type: mcq
+    prompt: "A house's area is recorded as 1 m². What should you do?"
+    choices: ["Keep it; it is real data", "Treat it as a data-entry error: fix or remove it", "Log-transform it", "Double it"]
+    answer: 1
+    explain: "Impossible values are errors, not rare cases."
+
+  - id: q3
+    type: mcq
+    prompt: "Why model log(price) instead of price for right-skewed prices?"
+    choices:
+      - "Logs are faster to compute"
+      - "It makes the distribution more symmetric and errors relative, so expensive houses do not dominate the SSE"
+      - "It removes outliers"
+      - "scikit-learn requires it"
+    answer: 1
+    explain: "It often also removes the funnel in the residual plot."
+
+  - id: q4
+    type: mcq
+    prompt: "You trained on log1p(price). How do you report RMSE in pesos?"
+    choices:
+      - "Compute RMSE on the log predictions"
+      - "Convert predictions with expm1, then compute RMSE against the true prices"
+      - "Multiply the log RMSE by 1 000"
+      - "It cannot be done"
+    answer: 1
+    explain: "Errors on the log scale are not comparable with errors in pesos."
+
+  - id: q5
+    type: mcq
+    prompt: "In a box plot, what does the box itself show?"
+    choices: ["The full range", "The middle 50% of values, from Q1 to Q3", "Mean ± one standard deviation", "The outliers"]
+    answer: 1
+    explain: "The line inside is the median."
+
+  - id: q6
+    type: mcq
+    prompt: "Why compute the IQR bounds on the training data only?"
+    choices:
+      - "It is faster"
+      - "Using the full dataset lets test-set statistics influence training: a mild leakage"
+      - "The test set has no outliers"
+      - "Quantiles need at least 1 000 rows"
+    answer: 1
+    explain: "Every preprocessing statistic should come from training data."

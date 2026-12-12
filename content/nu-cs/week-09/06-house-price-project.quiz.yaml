@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why split off the test set before exploring the data?"
+    choices:
+      - "It makes plots faster"
+      - "So no decision (outlier bounds, features, model choice) is influenced by the test data, keeping the test score honest"
+      - "scikit-learn requires it"
+      - "The test set must be explored separately"
+    answer: 1
+    explain: "Every peek makes the final estimate a little optimistic."
+
+  - id: q2
+    type: mcq
+    prompt: "Three models have CV RMSE 0.1835, 0.1835 and 0.1834 (± 0.010). What should you conclude?"
+    choices: ["Lasso is clearly best", "They are equivalent within noise; choose the simplest or most stable", "OLS is overfitting", "Use training R² to break the tie"]
+    answer: 1
+    explain: "Differences far below the spread mean nothing."
+
+  - id: q3
+    type: short
+    prompt: "A log-target model has the coefficient 0.137 for a yes/no dummy. About what percent higher is the predicted price for 'yes'? (whole number)"
+    answer: ["15", "15%"]
+    explain: "e^0.137 ≈ 1.147, about 15%."
+
+  - id: q4
+    type: mcq
+    prompt: "What does `final[0].get_feature_names_out()` give in a make_pipeline(ColumnTransformer, Ridge) model?"
+    choices: ["The original column names", "The names of the transformed columns, e.g. num__area and cat__airconditioning_yes", "The coefficients", "The test predictions"]
+    answer: 1
+    explain: "Use them to label coef_."
+
+  - id: q5
+    type: mcq
+    prompt: "Which statement about the air-conditioning coefficient is justified?"
+    choices:
+      - "Installing air conditioning raises a house's price by 15%"
+      - "In this data, houses with air conditioning are priced about 15% higher than comparable houses without, holding the other features fixed"
+      - "Air conditioning causes higher prices"
+      - "Air conditioning is the most important feature"
+    answer: 1
+    explain: "Regression on observational data shows associations."
+
+  - id: q6
+    type: mcq
+    prompt: "How many times should the test set be used for evaluation in this workflow?"
+    choices: ["Once per candidate model", "Once, for the final chosen model", "After every preprocessing step", "Never"]
+    answer: 1
+    explain: "Model comparison uses cross-validation on the training set."

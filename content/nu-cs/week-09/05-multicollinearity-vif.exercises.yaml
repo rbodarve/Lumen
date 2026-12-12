@@ -1,0 +1,97 @@
+exercises:
+  - id: e1
+    title: VIF from auxiliary regressions
+    minutes: 20
+    prompt: |
+      Write `vif(X)` without statsmodels. For each column of the DataFrame `X`, fit `LinearRegression` (which includes an intercept)
+      predicting that column from all the other columns, take its R², and compute `1 / (1 - R²)`. Return a dict `{column: VIF}`.
+
+      Your values must match statsmodels' `variance_inflation_factor` computed with a constant.
+    starter: |
+      from sklearn.linear_model import LinearRegression
+
+
+      def vif(X):
+          return {c: 1.0 for c in X.columns}
+    checks:
+      - name: "matches statsmodels on the rooms example"
+        code: |
+          import numpy as np
+          import pandas as pd
+          import statsmodels.api as sm
+          from statsmodels.stats.outliers_influence import variance_inflation_factor
+          rng = np.random.default_rng(0)
+          n = 200
+          bed = rng.integers(1, 6, n).astype(float); bath = rng.integers(1, 4, n).astype(float); other = rng.integers(1, 5, n).astype(float)
+          X = pd.DataFrame({"bed": bed, "bath": bath, "other": other, "total": bed + bath + other + rng.normal(0, 0.3, n)})
+          Xc = sm.add_constant(X)
+          ref = {c: variance_inflation_factor(Xc.values, i) for i, c in enumerate(Xc.columns) if c != "const"}
+          got = student.vif(X)
+          for c in X.columns:
+              assert abs(got[c] - ref[c]) < 1e-6, f"{c}: got {got[c]}, expected {ref[c]}"
+    hints:
+      - "`others = X.drop(columns=c)`; `r2 = LinearRegression().fit(others, X[c]).score(others, X[c])`."
+    solution: |
+      ```python
+      from sklearn.linear_model import LinearRegression
+
+
+      def vif(X):
+          out = {}
+          for c in X.columns:
+              others = X.drop(columns=c)
+              r2 = LinearRegression().fit(others, X[c]).score(others, X[c])
+              out[c] = 1 / (1 - r2)
+          return out
+      ```
+
+  - id: e2
+    title: Drop until every VIF is acceptable
+    minutes: 20
+    prompt: |
+      Write `prune(X, limit)` that repeatedly computes the VIFs (copy your `vif` from exercise 1), and while the largest VIF is above
+      `limit`, drops that column. Return the list of remaining column names in their original order.
+
+      On the rooms example with `limit = 5`, `total` goes first, and the three room counts remain.
+    starter: |
+      from sklearn.linear_model import LinearRegression
+
+
+      def prune(X, limit):
+          return list(X.columns)
+    checks:
+      - name: "drops total, keeps the room counts"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(0)
+          n = 200
+          bed = rng.integers(1, 6, n).astype(float); bath = rng.integers(1, 4, n).astype(float); other = rng.integers(1, 5, n).astype(float)
+          X = pd.DataFrame({"bed": bed, "bath": bath, "other": other, "total": bed + bath + other + rng.normal(0, 0.3, n)})
+          assert student.prune(X, 5) == ["bed", "bath", "other"], f"got {student.prune(X, 5)}"
+    hints:
+      - "Loop: `v = vif(X)`; `worst = max(v, key=v.get)`; stop if `v[worst] <= limit`, else `X = X.drop(columns=worst)`."
+      - "Stop when only one column is left: a single column has no VIF."
+    solution: |
+      ```python
+      from sklearn.linear_model import LinearRegression
+
+
+      def vif(X):
+          out = {}
+          for c in X.columns:
+              others = X.drop(columns=c)
+              r2 = LinearRegression().fit(others, X[c]).score(others, X[c])
+              out[c] = 1 / (1 - r2)
+          return out
+
+
+      def prune(X, limit):
+          while X.shape[1] > 1:
+              v = vif(X)
+              worst = max(v, key=v.get)
+              if v[worst] <= limit:
+                  break
+              X = X.drop(columns=worst)
+          return list(X.columns)
+      ```
