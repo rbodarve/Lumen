@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does Monte Carlo prediction average?"
+    choices: ["Rewards", "Returns observed after visits to the state", "TD errors", "Transition probabilities"]
+    answer: 1
+    explain: "By the law of large numbers the average approaches v_π(s)."
+
+  - id: q2
+    type: mcq
+    prompt: "Which update is TD(0)?"
+    choices:
+      - "V(s) ← V(s) + α(G − V(s))"
+      - "V(s) ← V(s) + α(R + γV(s') − V(s))"
+      - "V(s) ← max_a q(s, a)"
+      - "V(s) ← R"
+    answer: 1
+    explain: "R + γV(s') is the TD target."
+
+  - id: q3
+    type: mcq
+    prompt: "What is bootstrapping?"
+    choices: ["Resampling the data", "Updating an estimate towards another estimate", "Averaging complete returns", "Exploring"]
+    answer: 1
+    explain: "TD and DP bootstrap; MC does not."
+
+  - id: q4
+    type: mcq
+    prompt: "Which method needs complete episodes?"
+    choices: ["TD(0)", "Monte Carlo", "Both", "Neither"]
+    answer: 1
+    explain: "The return is known only when the episode ends."
+
+  - id: q5
+    type: short
+    prompt: "In the A/B example, what value does TD give to A?"
+    answer: ["0.75", "3/4"]
+    explain: "From A you always reached B, worth 0.75. MC gives 0."
+
+  - id: q6
+    type: mcq
+    prompt: "On the random walk, why did TD reach a lower error than MC?"
+    choices:
+      - "TD uses the model"
+      - "TD's target depends on one transition, so it has much lower variance than a full random return"
+      - "MC is biased"
+      - "TD used more episodes"
+    answer: 1
+    explain: "Best TD 0.038 vs best MC 0.083 after 100 episodes."

@@ -1,0 +1,39 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Three fair coin tosses. What is P(X = 2), where X is the number of heads? Answer as a fraction."
+    answer: ["3/8"]
+    explain: "HHT, HTH, THH out of 8 sequences."
+
+  - id: q2
+    type: short
+    prompt: "A card is red. What is the probability it is a heart, in percent?"
+    answer: ["50", "50%"]
+    explain: "13 hearts among the 26 red cards."
+
+  - id: q3
+    type: mcq
+    prompt: "P(face) = 12/52 and P(face | red) = 6/26. What does that show?"
+    choices: ["Face and red are mutually exclusive", "Face and red are independent", "There is an error", "Red cards have more faces"]
+    answer: 1
+    explain: "Both are about 0.231: knowing 'red' does not change the chance."
+
+  - id: q4
+    type: short
+    prompt: "What is the expected number of heads in three fair tosses?"
+    answer: ["1.5"]
+    explain: "0·1/8 + 1·3/8 + 2·3/8 + 3·1/8 = 1.5."
+
+  - id: q5
+    type: mcq
+    prompt: "Which law justifies estimating a value by averaging many sampled returns?"
+    choices: ["Bayes' theorem", "The law of large numbers", "The central limit of trees", "The Markov property"]
+    answer: 1
+    explain: "This is the basis of Monte Carlo methods."
+
+  - id: q6
+    type: mcq
+    prompt: "In RL, what is the value v(s)?"
+    choices: ["The next reward", "The expected return given the start state s", "The most likely action", "The number of visits to s"]
+    answer: 1
+    explain: "Every value is a conditional expectation of a random return."

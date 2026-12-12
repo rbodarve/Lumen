@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Iterative policy evaluation"
+    back: "Sweep v_{k+1}(s) = Σ_a π(a|s)[R + γ Σ P v_k(s')] over all states until values stop changing."
+  - id: c2
+    front: "Gridworld, random policy, converged"
+    back: "0 −14 −20 −22 / −14 −18 −20 −20 / −20 −20 −18 −14 / −22 −20 −14 0."
+  - id: c3
+    front: "Policy improvement"
+    back: "Act greedily on v_π; the new policy is at least as good everywhere."
+  - id: c4
+    front: "Policy iteration"
+    back: "Alternate evaluation and greedy improvement until the policy stops changing; ends optimal."
+  - id: c5
+    front: "Value iteration"
+    back: "Sweep v_{k+1}(s) = max_a [R + γ Σ P v_k(s')]; gridworld reaches v* in 3 sweeps, the 4th confirms."
+  - id: c6
+    front: "Cost of a DP sweep"
+    back: "About |S|²|A|, and it needs the model."

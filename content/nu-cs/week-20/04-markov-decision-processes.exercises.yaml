@@ -1,0 +1,69 @@
+exercises:
+  - id: e1
+    title: Action values from state values
+    minutes: 15
+    prompt: |
+      An MDP is a dict `mdp[state][action] = [(prob, next_state, reward), ...]`; states not in `mdp` are terminal with value 0. Write
+      `q_value(mdp, V, s, a, gamma)` that returns Σ prob · (reward + γ · V[next]) using `V.get(next, 0)`, and
+      `greedy(mdp, V, gamma)` that returns a dict mapping each state to the action with the largest q-value.
+    starter: |
+      def q_value(mdp, V, s, a, gamma):
+          return 0.0
+
+
+      def greedy(mdp, V, gamma):
+          return {}
+    checks:
+      - name: "student MDP with v*"
+        code: |
+          M = {"FB": {"facebook": [(1, "FB", -1)], "quit": [(1, "C1", 0)]},
+               "C1": {"facebook": [(1, "FB", -1)], "study": [(1, "C2", -2)]},
+               "C2": {"sleep": [(1, "Sleep", 0)], "study": [(1, "C3", -2)]},
+               "C3": {"study": [(1, "Sleep", 10)], "pub": [(.2, "C1", 1), (.4, "C2", 1), (.4, "C3", 1)]}}
+          V = {"FB": 6, "C1": 6, "C2": 8, "C3": 10}
+          assert abs(student.q_value(M, V, "C3", "pub", 1.0) - 9.4) < 1e-9
+          assert student.q_value(M, V, "C2", "sleep", 1.0) == 0
+          assert student.greedy(M, V, 1.0) == {"FB": "quit", "C1": "study", "C2": "study", "C3": "study"}
+    hints:
+      - "`max(mdp[s], key=lambda a: q_value(mdp, V, s, a, gamma))`."
+    solution: |
+      ```python
+      def q_value(mdp, V, s, a, gamma):
+          return sum(p * (r + gamma * V.get(n, 0)) for p, n, r in mdp[s][a])
+
+
+      def greedy(mdp, V, gamma):
+          return {s: max(mdp[s], key=lambda a: q_value(mdp, V, s, a, gamma)) for s in mdp}
+      ```
+
+  - id: e2
+    title: Evaluate the random student
+    minutes: 15
+    prompt: |
+      Write `evaluate_uniform(mdp, gamma, sweeps=1000)` that evaluates the policy choosing every action of a state with equal
+      probability. Start with all values 0 and repeat `sweeps` times: set each state's value to the mean of its q-values computed from
+      the previous values. Return the dict of values.
+    starter: |
+      def evaluate_uniform(mdp, gamma, sweeps=1000):
+          return {s: 0.0 for s in mdp}
+    checks:
+      - name: "random student"
+        code: |
+          M = {"FB": {"facebook": [(1, "FB", -1)], "quit": [(1, "C1", 0)]},
+               "C1": {"facebook": [(1, "FB", -1)], "study": [(1, "C2", -2)]},
+               "C2": {"sleep": [(1, "Sleep", 0)], "study": [(1, "C3", -2)]},
+               "C3": {"study": [(1, "Sleep", 10)], "pub": [(.2, "C1", 1), (.4, "C2", 1), (.4, "C3", 1)]}}
+          V = student.evaluate_uniform(M, 1.0)
+          exp = {"FB": -2.31, "C1": -1.31, "C2": 2.69, "C3": 7.38}
+          assert all(abs(V[s] - exp[s]) < 0.01 for s in exp)
+    hints:
+      - "Build the new dict from the old one each sweep: `{s: mean(q(old, s, a) for a in mdp[s]) for s in mdp}`."
+    solution: |
+      ```python
+      def evaluate_uniform(mdp, gamma, sweeps=1000):
+          V = {s: 0.0 for s in mdp}
+          for _ in range(sweeps):
+              V = {s: sum(sum(p * (r + gamma * V.get(n, 0)) for p, n, r in mdp[s][a]) for a in mdp[s]) / len(mdp[s])
+                   for s in mdp}
+          return V
+      ```

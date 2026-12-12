@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What must each row of a transition matrix sum to?"
+    choices: ["0", "1", "The number of states", "The reward"]
+    answer: 1
+    explain: "Row s is the distribution of the next state from s."
+
+  - id: q2
+    type: short
+    prompt: "Episode C1 C2 C3 Pass Sleep, rewards −2, −2, −2, +10, γ = 1/2. What is the return from C1?"
+    answer: ["-2.25", "−2.25"]
+    explain: "−2 − 1 − 0.5 + 1.25."
+
+  - id: q3
+    type: mcq
+    prompt: "What does γ = 0 make the agent care about?"
+    choices: ["Only the next reward", "All future rewards equally", "Only the final reward", "Nothing"]
+    answer: 0
+    explain: "γ near 1 makes it far-sighted."
+
+  - id: q4
+    type: mcq
+    prompt: "Which is the Bellman equation for an MRP?"
+    choices:
+      - "v(s) = R(s)"
+      - "v(s) = R(s) + γ Σ P(s'|s) v(s')"
+      - "v(s) = max over s' of v(s')"
+      - "v(s) = γ v(s)"
+    answer: 1
+    explain: "Reward now plus the discounted average value of the next state."
+
+  - id: q5
+    type: short
+    prompt: "With γ = 1, v(Pass) = 10 and v(Pub) = 0.8. Compute v(Class 3) = −2 + 0.6·v(Pass) + 0.4·v(Pub)."
+    answer: ["4.32"]
+    explain: "Silver's slide shows 4.3."
+
+  - id: q6
+    type: mcq
+    prompt: "Why is v = (I − γP)⁻¹R not used for large problems?"
+    choices: ["It is approximate", "It costs about n³ operations", "It needs γ = 1", "It ignores rewards"]
+    answer: 1
+    explain: "Dynamic programming and sampling methods scale better."

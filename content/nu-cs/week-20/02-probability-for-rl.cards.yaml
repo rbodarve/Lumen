@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "PMF of heads in 3 tosses"
+    back: "0: 1/8, 1: 3/8, 2: 3/8, 3: 1/8. In general C(n, k) / 2ⁿ."
+  - id: c2
+    front: "Conditional probability"
+    back: "P(A | B) = P(A and B) / P(B): shrink the outcome space to B."
+  - id: c3
+    front: "Cards: P(heart), P(heart | red)"
+    back: "25% and 50%."
+  - id: c4
+    front: "Independence"
+    back: "P(A | B) = P(A). Face cards and red cards: both 0.231. Not the same as mutually exclusive."
+  - id: c5
+    front: "Expectation"
+    back: "E[X] = Σ x P(X = x). Three tosses: 1.5 heads; a die: 3.5."
+  - id: c6
+    front: "Probability in RL"
+    back: "π(a | s) and P(s' | s, a) are conditional probabilities; v(s) = E[G | S = s] is an expectation."

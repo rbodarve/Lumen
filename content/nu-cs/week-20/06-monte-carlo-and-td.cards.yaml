@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "First-visit vs every-visit MC"
+    back: "Use the return after the first visit to s in each episode, or after every visit. Both converge."
+  - id: c2
+    front: "Incremental mean"
+    back: "V ← V + (1/k)(G − V); constant α tracks recent returns."
+  - id: c3
+    front: "TD(0) update"
+    back: "V(s) ← V(s) + α(R + γV(s') − V(s)). Target R + γV(s'); TD error = target − V(s)."
+  - id: c4
+    front: "Random walk after 100 episodes"
+    back: "TD(0) α 0.05: RMS 0.038. MC best (α 0.02): 0.083."
+  - id: c5
+    front: "A/B example"
+    back: "V(B) = 0.75 for both. MC: V(A) = 0. TD: V(A) = 0.75 (fits the Markov model)."
+  - id: c6
+    front: "MC vs TD"
+    back: "MC: no bootstrapping, complete episodes, unbiased, high variance. TD: bootstraps, step by step, biased, low variance."

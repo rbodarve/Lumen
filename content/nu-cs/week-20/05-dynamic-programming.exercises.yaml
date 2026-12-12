@@ -1,0 +1,95 @@
+exercises:
+  - id: e1
+    title: Evaluate the random walk on the gridworld
+    minutes: 20
+    prompt: |
+      Write `evaluate_grid(sweeps)` for Silver's 4 × 4 gridworld: states 0..15 row by row, terminals 0 and 15 (value 0), actions up,
+      down, left, right each with probability 1/4, reward −1 per move, moves off the grid stay put, γ = 1. Do `sweeps` synchronous
+      sweeps from all zeros (each sweep computes every new value from the previous sweep's values) and return a 4 × 4 numpy array.
+    starter: |
+      import numpy as np
+
+
+      def evaluate_grid(sweeps):
+          return np.zeros((4, 4))
+    checks:
+      - name: "sweeps 1, 2, 3"
+        code: |
+          import numpy as np
+          assert np.allclose(student.evaluate_grid(1), [[0, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, 0]])
+          v2 = student.evaluate_grid(2)
+          assert abs(v2[0, 1] - (-1.75)) < 1e-9 and abs(v2[0, 2] - (-2.0)) < 1e-9
+          assert abs(student.evaluate_grid(3)[0, 1] - (-2.4375)) < 1e-9
+      - name: "converges"
+        code: |
+          import numpy as np
+          v = student.evaluate_grid(1000)
+          assert np.allclose(v, [[0, -14, -20, -22], [-14, -18, -20, -20], [-20, -20, -18, -14], [-22, -20, -14, 0]], atol=1e-3)
+    hints:
+      - "Next state: `nr, nc = r + dr, c + dc`; if off the grid, stay at `s`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def evaluate_grid(sweeps):
+          V = np.zeros(16)
+          for _ in range(sweeps):
+              new = V.copy()
+              for s in range(1, 15):
+                  r, c = divmod(s, 4)
+                  total = 0.0
+                  for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                      nr, nc = r + dr, c + dc
+                      ns = nr * 4 + nc if 0 <= nr < 4 and 0 <= nc < 4 else s
+                      total += 0.25 * (-1 + V[ns])
+                  new[s] = total
+              V = new
+          return V.reshape(4, 4)
+      ```
+
+  - id: e2
+    title: Value iteration on the gridworld
+    minutes: 15
+    prompt: |
+      Write `value_iteration_grid()` for the same gridworld: repeat synchronous sweeps of
+      v(s) = max over the four moves of (−1 + v(next)) until no value changes, and return `(V, sweeps)` where V is a 4 × 4 numpy array
+      and `sweeps` counts every sweep run, including the final one that changed nothing.
+    starter: |
+      import numpy as np
+
+
+      def value_iteration_grid():
+          return np.zeros((4, 4)), 0
+    checks:
+      - name: "optimal values"
+        code: |
+          import numpy as np
+          V, k = student.value_iteration_grid()
+          assert np.array_equal(V, np.array([[0, -1, -2, -3], [-1, -2, -3, -2], [-2, -3, -2, -1], [-3, -2, -1, 0]], float))
+          assert k == 4
+    hints:
+      - "Keep a copy; stop when `np.array_equal(new, V)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def value_iteration_grid():
+          V = np.zeros(16)
+          sweeps = 0
+          while True:
+              new = V.copy()
+              for s in range(1, 15):
+                  r, c = divmod(s, 4)
+                  best = -np.inf
+                  for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                      nr, nc = r + dr, c + dc
+                      ns = nr * 4 + nc if 0 <= nr < 4 and 0 <= nc < 4 else s
+                      best = max(best, -1 + V[ns])
+                  new[s] = best
+              sweeps += 1
+              if np.array_equal(new, V):
+                  return V.reshape(4, 4), sweeps
+              V = new
+      ```

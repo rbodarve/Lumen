@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Markov reward process"
+    back: "States, transition matrix P, reward R(s), discount γ."
+  - id: c2
+    front: "Return G_t"
+    back: "R_{t+1} + γR_{t+2} + γ²R_{t+3} + ...; first reward undiscounted."
+  - id: c3
+    front: "Why discount"
+    back: "Finite returns in endless processes; uncertainty about the far future; preference for sooner reward."
+  - id: c4
+    front: "Bellman equation (MRP)"
+    back: "v(s) = R(s) + γ Σ P(s'|s) v(s'); matrix form v = (I − γP)⁻¹R."
+  - id: c5
+    front: "Student MRP values, γ = 1"
+    back: "C1 −12.5, C2 1.5, C3 4.3, Pass 10, Pub 0.8, Facebook −22.5."
+  - id: c6
+    front: "Direct solve cost"
+    back: "About n³: fine for small MRPs only."

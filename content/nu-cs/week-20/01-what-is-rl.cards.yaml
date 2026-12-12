@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "RL vs supervised learning"
+    back: "Reward instead of correct answers; delayed feedback; sequential data that depends on the agent's actions."
+  - id: c2
+    front: "Reward hypothesis"
+    back: "All goals can be described as maximising expected cumulative reward."
+  - id: c3
+    front: "Markov state"
+    back: "The future depends only on the current state, not on the history that led to it."
+  - id: c4
+    front: "Policy, value function, model"
+    back: "How the agent acts; how much future reward it expects; what it thinks the environment does next."
+  - id: c5
+    front: "Kinds of agents"
+    back: "Value-based, policy-based, actor–critic; each model-free or model-based."
+  - id: c6
+    front: "Exploration vs exploitation"
+    back: "Try actions to learn more vs use what you know for reward now. Bandits are the purest form."

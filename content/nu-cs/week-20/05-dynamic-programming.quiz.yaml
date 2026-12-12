@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does dynamic programming need that model-free methods do not?"
+    choices: ["A reward", "A known model: transitions and rewards", "A neural network", "A discount of 1"]
+    answer: 1
+    explain: "DP is planning with a known model."
+
+  - id: q2
+    type: short
+    prompt: "Random policy on the 4×4 gridworld: converged value of a square next to a terminal corner?"
+    answer: ["-14", "−14"]
+    explain: "A random walker needs 14 moves on average from there."
+
+  - id: q3
+    type: mcq
+    prompt: "At which sweep k does acting greedily on v_k already give the optimal gridworld policy?"
+    choices: ["1", "3", "10", "Only at convergence"]
+    answer: 1
+    explain: "The values are not converged, but their order is right."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does policy iteration terminate?"
+    choices:
+      - "It stops after 100 rounds"
+      - "Each round is at least as good, and there are finitely many deterministic policies"
+      - "The values reach zero"
+      - "It uses value iteration"
+    answer: 1
+    explain: "It ends at an optimal policy."
+
+  - id: q5
+    type: mcq
+    prompt: "Value iteration repeatedly applies which equation?"
+    choices: ["Bellman expectation", "Bellman optimality", "The TD update", "The return formula"]
+    answer: 1
+    explain: "One sweep of evaluation and the greedy step combined."
+
+  - id: q6
+    type: short
+    prompt: "How many sweeps does value iteration run on the gridworld, counting the final sweep that changes nothing?"
+    answer: ["4"]
+    explain: "Three sweeps reach v*, the negated distance to the nearest corner (at most 3); the fourth confirms it."

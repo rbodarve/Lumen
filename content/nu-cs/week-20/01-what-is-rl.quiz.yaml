@@ -1,0 +1,54 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What feedback does a reinforcement-learning agent receive?"
+    choices: ["The correct action for each state", "A scalar reward, often delayed", "Cluster labels", "Nothing"]
+    answer: 1
+    explain: "It must work out which actions led to the reward."
+
+  - id: q2
+    type: mcq
+    prompt: "What does the reward hypothesis state?"
+    choices:
+      - "Rewards must be positive"
+      - "Every goal can be described as maximising expected cumulative reward"
+      - "The next reward is all that matters"
+      - "Rewards equal labels"
+    answer: 1
+    explain: "Total reward, so a worse reward now can be worth it."
+
+  - id: q3
+    type: mcq
+    prompt: "Why is a single video-game frame usually not a Markov state?"
+    choices:
+      - "It is too large"
+      - "It does not show motion, such as which way the ball is moving"
+      - "It contains rewards"
+      - "Frames are always Markov"
+    answer: 1
+    explain: "Stacking recent frames brings it closer to Markov."
+
+  - id: q4
+    type: multi
+    prompt: "Which are parts an agent may have? Select all."
+    choices: ["Policy", "Value function", "Model", "Confusion matrix"]
+    answer: [0, 1, 2]
+    explain: "Agents are classified by which of these they have."
+
+  - id: q5
+    type: mcq
+    prompt: "An agent with a policy and a value function is called:"
+    choices: ["Value-based", "Policy-based", "Actor–critic", "Model-based"]
+    answer: 2
+    explain: "Model-free or model-based depends on whether it also has a model."
+
+  - id: q6
+    type: mcq
+    prompt: "What is the difference between prediction and control?"
+    choices:
+      - "Prediction evaluates a given policy; control finds the best policy"
+      - "Prediction is supervised; control is unsupervised"
+      - "Prediction needs a model; control does not"
+      - "There is no difference"
+    answer: 0
+    explain: "Lesson 6 covers model-free prediction; control follows in week 21."

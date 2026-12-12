@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does an MDP add to a Markov reward process?"
+    choices: ["Discounting", "Actions", "Terminal states", "Rewards"]
+    answer: 1
+    explain: "With actions, transitions and rewards depend on the agent's choice."
+
+  - id: q2
+    type: mcq
+    prompt: "What is q_π(s, a)?"
+    choices:
+      - "The expected return from s following π"
+      - "The expected return from s if you first take a, then follow π"
+      - "The probability of a in s"
+      - "The best possible return"
+    answer: 1
+    explain: "v_π(s) = Σ_a π(a|s) q_π(s, a)."
+
+  - id: q3
+    type: short
+    prompt: "Random student, γ = 1: v_π(Class 3) to one decimal?"
+    answer: ["7.4"]
+    explain: "½·10 + ½·[1 + 0.2(−1.3) + 0.4(2.7) + 0.4(7.4)]."
+
+  - id: q4
+    type: mcq
+    prompt: "How does the Bellman optimality equation differ from the expectation equation?"
+    choices:
+      - "It uses a max over actions instead of a policy-weighted average"
+      - "It has no discount"
+      - "It ignores transitions"
+      - "It is linear"
+    answer: 0
+    explain: "The max makes it non-linear."
+
+  - id: q5
+    type: short
+    prompt: "In the student MDP, what is q*(Class 3, pub)?"
+    answer: ["9.4"]
+    explain: "1 + 0.2·6 + 0.4·8 + 0.4·10 = 9.4, less than studying (10)."
+
+  - id: q6
+    type: mcq
+    prompt: "Given q*, how do you get an optimal policy?"
+    choices:
+      - "Take the action with the largest q* in each state"
+      - "Average the q* values"
+      - "Solve another linear system"
+      - "You need the model as well"
+    answer: 0
+    explain: "No model is needed once q* is known."

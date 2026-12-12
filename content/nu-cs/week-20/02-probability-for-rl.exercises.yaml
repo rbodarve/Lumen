@@ -1,0 +1,74 @@
+exercises:
+  - id: e1
+    title: The PMF of heads, by counting
+    minutes: 15
+    prompt: |
+      Write `pmf_heads(n)` that returns a dict mapping each k from 0 to n to P(k heads in n fair tosses), as `fractions.Fraction`
+      values. Count the sequences with `itertools.product("HT", repeat=n)`, do not use a formula.
+    starter: |
+      def pmf_heads(n):
+          return {}
+    checks:
+      - name: "three and four tosses"
+        code: |
+          from fractions import Fraction as F
+          assert student.pmf_heads(3) == {0: F(1, 8), 1: F(3, 8), 2: F(3, 8), 3: F(1, 8)}
+          p = student.pmf_heads(4)
+          assert p[2] == F(6, 16) and sum(p.values()) == 1
+    hints:
+      - "`seq.count('H')` gives the number of heads of one sequence."
+    solution: |
+      ```python
+      from collections import Counter
+      from fractions import Fraction
+      from itertools import product
+
+
+      def pmf_heads(n):
+          c = Counter(seq.count("H") for seq in product("HT", repeat=n))
+          return {k: Fraction(c[k], 2 ** n) for k in range(n + 1)}
+      ```
+
+  - id: e2
+    title: Expectation and conditional probability on a deck
+    minutes: 15
+    prompt: |
+      Write `expectation(pmf)` that returns Σ x · p for a dict {x: p}, and `cond_prob(cards, a, b)` that takes a list of cards and
+      two predicates and returns P(a | b) as a `Fraction`. A card is a tuple `(rank, suit)` with rank in 1..13 and suit in
+      "hearts", "diamonds", "spades", "clubs".
+    starter: |
+      def expectation(pmf):
+          return 0
+
+
+      def cond_prob(cards, a, b):
+          return 0
+    checks:
+      - name: "expectation"
+        code: |
+          from fractions import Fraction as F
+          assert student.expectation({0: F(1, 8), 1: F(3, 8), 2: F(3, 8), 3: F(1, 8)}) == F(3, 2)
+          assert student.expectation({x: F(1, 6) for x in range(1, 7)}) == F(7, 2)
+      - name: "cards"
+        code: |
+          from fractions import Fraction as F
+          deck = [(r, s) for r in range(1, 14) for s in ["hearts", "diamonds", "spades", "clubs"]]
+          heart = lambda c: c[1] == "hearts"; red = lambda c: c[1] in ("hearts", "diamonds"); face = lambda c: c[0] >= 11
+          assert student.cond_prob(deck, heart, red) == F(1, 2)
+          assert student.cond_prob(deck, face, red) == F(6, 26)
+          assert student.cond_prob(deck, heart, face) == F(1, 4)
+    hints:
+      - "Keep only the cards where `b` holds; count how many of those satisfy `a`."
+    solution: |
+      ```python
+      from fractions import Fraction
+
+
+      def expectation(pmf):
+          return sum(x * p for x, p in pmf.items())
+
+
+      def cond_prob(cards, a, b):
+          given = [c for c in cards if b(c)]
+          return Fraction(sum(1 for c in given if a(c)), len(given))
+      ```

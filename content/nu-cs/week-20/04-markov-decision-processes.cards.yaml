@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "MDP"
+    back: "States, actions, P(s'|s,a), R(s,a), γ."
+  - id: c2
+    front: "v_π and q_π"
+    back: "v_π(s) = Σ_a π(a|s) q_π(s,a); q_π(s,a) = R(s,a) + γ Σ P(s'|s,a) v_π(s')."
+  - id: c3
+    front: "Bellman expectation equation"
+    back: "v_π(s) = Σ_a π(a|s)[R(s,a) + γ Σ P(s'|s,a) v_π(s')]. Linear."
+  - id: c4
+    front: "Bellman optimality equation"
+    back: "v*(s) = max_a [R(s,a) + γ Σ P(s'|s,a) v*(s')]. Non-linear; solved iteratively."
+  - id: c5
+    front: "Student MDP values"
+    back: "Random policy: FB −2.3, C1 −1.3, C2 2.7, C3 7.4. Optimal: 6, 6, 8, 10."
+  - id: c6
+    front: "Optimal policy from q*"
+    back: "arg max_a q*(s, a) in each state; at least one deterministic optimal policy exists."
