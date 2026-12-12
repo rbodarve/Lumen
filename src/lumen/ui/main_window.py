@@ -10,13 +10,13 @@ from typing import Callable
 from urllib.parse import parse_qs
 
 from PySide6.QtCore import QTimer, QUrl, Qt
-from PySide6.QtGui import QAction, QDesktopServices, QKeySequence
+from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeySequence
 from PySide6.QtWebEngineCore import QWebEngineSettings
 from PySide6.QtWidgets import (QApplication, QDockWidget, QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow,
                                QMessageBox, QPlainTextEdit, QProgressBar, QSplitter, QStackedWidget, QToolBar, QTreeWidget,
                                QTreeWidgetItem)
 
-from lumen import __version__, backup, checker, library, paths, views
+from lumen import __version__, backup, checker, emblem, library, paths, settings, themes, views
 from lumen.content import Course, load_course
 from lumen.db import Database
 from lumen.search import SearchIndex
@@ -58,6 +58,8 @@ class MainWindow(QMainWindow):
         self.current_lesson: str | None = None
         self.current_week: int | None = None
         self.setWindowTitle(f"Lumen {__version__} · {course.name}")
+        if course.content_dir:
+            self.setWindowIcon(QIcon(emblem.pixmap(course.content_dir, emblem.badge(course.name, course.badge), 256)))
         self.resize(1320, 840)
 
         self.tree = QTreeWidget()
@@ -277,7 +279,7 @@ class MainWindow(QMainWindow):
         elif action == "excheck":
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
-                run = checker.run_checks(path, ex.checks)
+                run = checker.run_checks(path, ex.checks, settings.load()["exercise_timeout"])
             finally:
                 QApplication.restoreOverrideCursor()
             self.db.record_run(key, lesson.id, run["passed"], run["total"], json.dumps(run))
@@ -601,6 +603,7 @@ def run(argv: list[str] | None = None) -> int:
         return 0
     app = QApplication([sys.argv[0], *qt_args])
     app.setApplicationName("Lumen")
+    themes.apply_qt(app, settings.load()["theme"])
     pickers: list[CurriculumPicker] = []  # the picker on screen, if any (a fresh one each time, so progress is current)
 
     def open_curriculum(cid: str) -> MainWindow:

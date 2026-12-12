@@ -2,6 +2,7 @@
 # Ids must exist in resources.yaml. est_hours 0 = not estimated yet.
 version: 1
 name: DeepLearning.AI
+badge: DL
 intro: "DeepLearning.AI courses, slides and books, grouped by topic. Incomplete: more material will be added. Offline items (PDFs) come first; videos need internet."
 updated: '2026-12-11'
 principles:

@@ -18,8 +18,11 @@ lumen/
     search.py           FTS5 index in data/search.db (lessons, exercises, cards, quiz, library text)
     backup.py           personal backups + problem-report export
     db.py               SQLite (data/<curriculum>/lumen.db) with numbered migrations
+    settings.py         app-wide settings in data/settings.json (theme, text size, exercise time limit, clock)
+    themes.py           colour themes for the whole app (Metallic default, Follow Windows, Earth, Space, Ocean, Forest, Light, Dark)
+    emblem.py           curriculum emblems: two letters across a broken metal ring (content/<id>/emblem.png)
     offline.py          blocks every http(s) request from the web view; opens web links in the browser
-    ui/                 Qt widgets (start picker, main window, quiz, flashcards, pace dialog)
+    ui/                 Qt widgets (start picker, main window, quiz, flashcards, pace dialog, settings dialog)
     assets/             lumen.css, katex/ (vendored, MIT)
   content/              course content (committed; original text only), one folder per curriculum:
     ai-ml-engineering/  the main course; dlai/ = DeepLearning.AI material (incomplete)
@@ -35,6 +38,9 @@ lumen/
   library/ private-copies/     downloaded sources (git-ignored, personal use)
   data/<curriculum>/    lumen.db (personal progress), search.db (git-ignored); one pair per curriculum
                         The app opens on a picker (one tile per curriculum, with % finished and last done).
+                        Its gear opens Settings; they apply to every curriculum and are saved in data/settings.json.
+                        Each tile shows the curriculum's emblem.png; a new curriculum gets one from tools/make_emblems.py
+                        (letters from `badge:` in its curriculum.yaml, else the first letters of two words of its name).
   work/                 your exercise files, one per auto-checked exercise (git-ignored)
   backups/              Study > Back up my data (git-ignored)
   tests/                pytest

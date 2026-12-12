@@ -6,6 +6,13 @@ import pytest
 os.environ["QT_QPA_PLATFORM"] = "offscreen"  # must be set before Qt starts; conftest loads before any test module
 
 
+@pytest.fixture(autouse=True)
+def _own_settings_file(tmp_path, monkeypatch):
+    """Tests never read or write the real data/settings.json."""
+    from lumen import settings
+    monkeypatch.setattr(settings, "FILE", tmp_path / "settings.json")
+
+
 @pytest.fixture(scope="session")
 def app():
     QtWidgets = pytest.importorskip("PySide6.QtWidgets")

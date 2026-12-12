@@ -1,0 +1,125 @@
+"""App-wide settings: the gear on the curriculum picker."""
+import json
+from datetime import datetime
+
+from lumen import emblem, settings, themes
+
+
+def test_defaults_when_no_file():
+    assert settings.load() == settings.DEFAULTS
+
+
+def test_save_and_load_round_trip():
+    s = dict(settings.DEFAULTS, theme="dark", text_size=120, exercise_timeout=45, clock="12")
+    settings.save(s)
+    assert settings.load() == s
+    assert json.loads(settings.FILE.read_text(encoding="utf-8"))["text_size"] == 120
+
+
+def test_unknown_or_bad_values_fall_back_to_defaults():
+    settings.FILE.parent.mkdir(parents=True, exist_ok=True)
+    settings.FILE.write_text('{"theme": "purple", "text_size": "big", "old_key": 1}', encoding="utf-8")
+    assert settings.load() == settings.DEFAULTS
+
+
+def test_metallic_is_the_default_theme():
+    assert settings.DEFAULTS["theme"] == "metallic" == themes.CHOICES[0]
+
+
+def test_every_theme_colours_the_page():
+    page = "<!doctype html>\n<html><head><link rel=\"stylesheet\" href=\"lumen.css\"></head><body></body></html>"
+    assert settings.themed(page, "system") == page
+    for name, (_, dark, colours, _) in themes.THEMES.items():
+        out = settings.themed(page, name)
+        assert out.index("lumen.css") < out.index(f"--bg: {colours['base']}") < out.index("</head>"), name
+        assert (".highlight" in out) == dark, name  # dark themes keep code blocks a light card
+
+
+def test_picker_gradients_stay_dark_for_white_text():
+    from PySide6.QtGui import QColor
+    for name in themes.CHOICES:
+        assert all(QColor(c).lightness() < 128 for c in themes.gradient(name)), name
+
+
+def test_apply_qt_sets_and_restores_the_palette(app):
+    from PySide6.QtGui import QPalette
+    before = app.palette().color(QPalette.ColorRole.Window).name()
+    themes.apply_qt(app, "earth")
+    assert app.palette().color(QPalette.ColorRole.Window).name() == themes.THEMES["earth"][2]["window"]
+    themes.apply_qt(app, "system")
+    assert app.palette().color(QPalette.ColorRole.Window).name() == before
+
+
+def test_badges():
+    assert emblem.badge("NU Computer Science") == "NC"
+    assert emblem.badge("DeepLearning.AI", "dl") == "DL"
+    assert emblem.badge("Statistics") == "S"
+
+
+def test_every_curriculum_has_its_emblem_file(app):
+    from lumen import paths
+    from lumen.content import list_curricula, load_course
+    from PySide6.QtGui import QImage
+    for cid in list_curricula():
+        f = paths.content_dir(cid) / "emblem.png"
+        assert f.exists(), f"{cid}: run tools/make_emblems.py"
+        assert QImage(str(f)).size().width() == 512
+        course = load_course(paths.content_dir(cid))
+        assert len(emblem.badge(course.name, course.badge)) == 2
+
+
+def test_missing_emblem_is_drawn(app, tmp_path):
+    pm = emblem.pixmap(tmp_path, "XY", 64)
+    assert pm.width() == 64 and not pm.isNull()
+
+
+def test_clock_formats():
+    t = datetime(2026, 12, 13, 14, 5)
+    assert settings.clock_text(t, "24") == "14:05"
+    assert settings.clock_text(t, "12") == "2:05 PM"
+
+
+def test_show_html_applies_text_size(app):
+    from lumen.ui.common import show_html, web_view
+    settings.save(dict(settings.DEFAULTS, text_size=130))
+    v = web_view()
+    show_html(v, "<html><body>x</body></html>")
+    assert abs(v.zoomFactor() - 1.3) < 1e-9
+
+
+def test_gear_opens_dialog_and_saves(app, monkeypatch):
+    from PySide6.QtWidgets import QDialog
+    from lumen.ui import picker as picker_mod
+    from lumen.ui.settings_dialog import SettingsDialog
+
+    def fake_exec(dlg):
+        dlg.theme.setCurrentIndex(dlg.theme.findData("earth"))
+        dlg.text_size.setValue(90)
+        dlg.timeout.setValue(60)
+        dlg.clock.setCurrentIndex(dlg.clock.findData("12"))
+        dlg.accept()
+        return QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(SettingsDialog, "exec", fake_exec)
+    p = picker_mod.CurriculumPicker(lambda cid: None)
+    p.gear.click()
+    assert settings.load() == {"theme": "earth", "text_size": 90, "exercise_timeout": 60, "clock": "12"}
+    assert p.clock.text().endswith(("AM", "PM"))
+    assert themes.THEMES["earth"][3][0] in p.styleSheet()
+    p.close()
+    themes.apply_qt(app, "system")
+
+
+def test_exercise_check_uses_time_limit(win, monkeypatch):
+    from lumen import checker
+    seen = {}
+
+    def fake_run(path, checks, timeout=checker.TIMEOUT_S):
+        seen["timeout"] = timeout
+        return {"passed": 0, "total": 1, "results": [], "error": None}
+
+    monkeypatch.setattr(checker, "run_checks", fake_run)
+    settings.save(dict(settings.DEFAULTS, exercise_timeout=75))
+    lesson = next(l for l in win.course.lessons if l.exercises)
+    win._exercise_action("excheck", lesson.id, lesson.exercises[0].id, None)
+    assert seen["timeout"] == 75

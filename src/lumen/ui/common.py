@@ -5,7 +5,7 @@ from PySide6.QtCore import QUrl
 from PySide6.QtWebEngineCore import QWebEngineProfile
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
-from lumen import paths
+from lumen import paths, settings
 from lumen.offline import BlockRemote, LocalPage
 
 _blocker: BlockRemote | None = None
@@ -25,7 +25,9 @@ def web_view(parent=None) -> QWebEngineView:
 
 def show_html(view: QWebEngineView, html: str) -> None:
     # base URL = assets folder, so katex/ and lumen.css resolve locally
-    view.setHtml(html, QUrl.fromLocalFile(str(paths.ASSETS) + "/"))
+    s = settings.load()
+    view.setZoomFactor(s["text_size"] / 100)
+    view.setHtml(settings.themed(html, s["theme"]), QUrl.fromLocalFile(str(paths.ASSETS) + "/"))
 
 
 def fit_view_height(view: QWebEngineView, container_height: int, minimum: int = 200, maximum: int = 340,

@@ -2,6 +2,7 @@
 # Generated 2026-09-19 from resources.yaml. Edit freely; ids must exist in resources.yaml.
 version: 1
 name: AI/ML Engineering
+badge: AE
 intro: "Your offline AI engineering course: 12 weeks plus a buffer week."
 updated: '2026-09-19'
 budget:

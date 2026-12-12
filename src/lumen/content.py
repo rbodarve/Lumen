@@ -76,6 +76,7 @@ class Course:
     problems: list[str]
     name: str = ""
     intro: str = ""
+    badge: str = ""  # two letters for the emblem; empty: taken from the name
     content_dir: Path | None = None
 
     def lesson(self, lesson_id: str) -> Lesson | None:
@@ -213,7 +214,7 @@ def load_course(content_dir: Path | None = None) -> Course:
         w.lessons.sort(key=lambda l: (l.order, l.id))
     return Course(weeks=weeks, resources=resources, principles=list(cur.get("principles", [])),
                   budget=dict(cur.get("budget", {})), problems=problems, name=str(cur.get("name", content_dir.name)),
-                  intro=str(cur.get("intro", "")), content_dir=content_dir)
+                  intro=str(cur.get("intro", "")), badge=str(cur.get("badge") or ""), content_dir=content_dir)
 
 
 def list_curricula() -> list[str]:
