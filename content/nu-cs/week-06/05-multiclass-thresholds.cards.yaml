@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "One-vs-rest metrics"
+    back: "Treat each class as positive in turn; precision from its column, recall from its row."
+  - id: c2
+    front: "Macro vs weighted vs micro average"
+    back: "Macro: plain mean of class scores. Weighted: by support. Micro: pool TP/FP/FN, then compute (= accuracy for single-label)."
+  - id: c3
+    front: "classification_report"
+    back: "Per-class precision, recall, F1 and support, plus accuracy and macro/weighted averages."
+  - id: c4
+    front: "Decision threshold"
+    back: "The score cut-off that turns probabilities into labels; lower it to raise recall at the cost of more false positives."
+  - id: c5
+    front: "False positive rate"
+    back: "FP / (FP + TN) = 1 − specificity."
+  - id: c6
+    front: "ROC curve and AUC"
+    back: "Recall (TPR) vs FPR over all thresholds. AUC: 1.0 perfect, 0.5 random."
+  - id: c7
+    front: "KNN predict_proba with k = 5"
+    back: "The fraction of the 5 neighbours in each class: 0, 0.2, 0.4, 0.6, 0.8 or 1.0."

@@ -1,0 +1,80 @@
+exercises:
+  - id: e1
+    title: Encode a mixed table
+    minutes: 20
+    prompt: |
+      `df` has the columns `id`, `size` (`"S"`, `"M"`, `"L"`), `color` (nominal), `weight` (numeric) and `label`.
+      Write `to_features(df)` that returns `(X, y)`:
+      - `X` is a DataFrame without `id` and `label`, where `size` becomes 0/1/2 (S/M/L) and `color` is one-hot encoded with
+        integer 0/1 columns named like `color_red`. Keep `weight` as it is.
+      - `y` is the `label` column as a Series.
+    starter: |
+      import pandas as pd
+
+
+      def to_features(df):
+          return df, df["label"]
+    checks:
+      - name: "columns of X"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"id": [1, 2, 3], "size": ["S", "L", "M"], "color": ["red", "blue", "red"],
+                             "weight": [1.5, 2.0, 0.5], "label": ["a", "b", "a"]})
+          X, y = student.to_features(df)
+          assert sorted(X.columns) == ["color_blue", "color_red", "size", "weight"], f"columns {list(X.columns)}"
+      - name: "values of X and y"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"id": [1, 2, 3], "size": ["S", "L", "M"], "color": ["red", "blue", "red"],
+                             "weight": [1.5, 2.0, 0.5], "label": ["a", "b", "a"]})
+          X, y = student.to_features(df)
+          assert X["size"].tolist() == [0, 2, 1], f"size {X['size'].tolist()}"
+          assert X["color_red"].tolist() == [1, 0, 1] and X["color_red"].dtype.kind == "i", f"color_red {X['color_red'].tolist()} ({X['color_red'].dtype})"
+          assert X["weight"].tolist() == [1.5, 2.0, 0.5]
+          assert y.tolist() == ["a", "b", "a"], f"y {y.tolist()}"
+    hints:
+      - "`X = df.drop(columns=[\"id\", \"label\"])`."
+      - "`X[\"size\"] = X[\"size\"].map({\"S\": 0, \"M\": 1, \"L\": 2})`."
+      - "`pd.get_dummies(X, columns=[\"color\"], dtype=int)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def to_features(df):
+          X = df.drop(columns=["id", "label"])
+          X["size"] = X["size"].map({"S": 0, "M": 1, "L": 2})
+          X = pd.get_dummies(X, columns=["color"], dtype=int)
+          return X, df["label"]
+      ```
+
+  - id: e2
+    title: Name the task and the feature types
+    minutes: 15
+    prompt: |
+      Write `task(label_values)`: given a list of example label values, return `"binary"`, `"multiclass"` or `"regression"`.
+      Use this rule: if every value is a string or a bool, it is binary when there are exactly 2 distinct values and multiclass
+      otherwise; if the values are numbers (int or float, not bool), it is regression.
+
+      Example: `["spam", "ham", "spam"]` → `"binary"`; `[3.5, 2.0, 7.25]` → `"regression"`.
+      (Real data needs judgement: integer codes 0/1/2 can be classes. This rule is only a first guess.)
+    starter: |
+      def task(label_values):
+          return "regression"
+    checks:
+      - name: "binary, multiclass and regression"
+        code: |
+          assert student.task(["spam", "ham", "spam"]) == "binary"
+          assert student.task(["setosa", "versicolor", "virginica", "setosa"]) == "multiclass"
+          assert student.task([3.5, 2.0, 7.25]) == "regression"
+          assert student.task([True, False, True]) == "binary"
+    hints:
+      - "`isinstance(v, (str, bool))` is True for strings and bools."
+      - "`len(set(label_values))` counts distinct values."
+    solution: |
+      ```python
+      def task(label_values):
+          if all(isinstance(v, (str, bool)) for v in label_values):
+              return "binary" if len(set(label_values)) == 2 else "multiclass"
+          return "regression"
+      ```

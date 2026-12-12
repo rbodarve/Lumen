@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Precision"
+    back: "TP / (TP + FP): when the model says positive, how often it is right."
+  - id: c2
+    front: "Recall (sensitivity)"
+    back: "TP / (TP + FN): the fraction of real positives the model finds."
+  - id: c3
+    front: "Specificity"
+    back: "TN / (TN + FP): the fraction of real negatives correctly rejected. = recall of the negative class."
+  - id: c4
+    front: "F1 score"
+    back: "2PR / (P + R), the harmonic mean; high only if both precision and recall are high."
+  - id: c5
+    front: "Why accuracy misleads on imbalanced data"
+    back: "Always predicting the majority class scores high accuracy with zero recall on the rare class."
+  - id: c6
+    front: "When to favour recall vs precision"
+    back: "Recall when misses are costly (screening, fraud alerts). Precision when false alarms are costly (deleting spam)."
+  - id: c7
+    front: "Set the positive class in scikit-learn metrics"
+    back: "pos_label=..., e.g. recall_score(y_true, y_pred, pos_label=\"spam\")."

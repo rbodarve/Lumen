@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Data leakage"
+    back: "Information from the test set reaching training (e.g. scaling before splitting); it makes test scores optimistic."
+  - id: c2
+    front: "Prevent preprocessing leakage in scikit-learn"
+    back: "make_pipeline(StandardScaler(), model): the scaler is fitted on training data only."
+  - id: c3
+    front: "Why not pick k by test accuracy?"
+    back: "The choice adapts to the test set, so the reported score overstates performance on new data."
+  - id: c4
+    front: "Noise in a small test set"
+    back: "With 60 examples, one example = 1.7 percentage points; small differences mean little."
+  - id: c5
+    front: "Plot a labelled confusion matrix"
+    back: "ConfusionMatrixDisplay.from_predictions(y_true, y_pred)"
+  - id: c6
+    front: "Sanity checks for out-of-sample predictions"
+    back: "Look at predict_proba for certainty, and check the input lies within the training data's range."

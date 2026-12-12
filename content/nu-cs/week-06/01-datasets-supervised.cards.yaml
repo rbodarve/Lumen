@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Four feature types"
+    back: "Numeric, nominal (unordered categories), ordinal (ordered categories), binary."
+  - id: c2
+    front: "Ordinal vs one-hot encoding"
+    back: "Ordinal: integers, for ordered categories. One-hot: a 0/1 column per category, for unordered ones."
+  - id: c3
+    front: "One-hot encode a column in pandas"
+    back: "pd.get_dummies(df, columns=[\"city\"], dtype=int)"
+  - id: c4
+    front: "Why use OneHotEncoder instead of get_dummies in a pipeline?"
+    back: "It remembers the categories seen in fit, so test data gets the same columns."
+  - id: c5
+    front: "Binary vs multiclass classification"
+    back: "Two classes (spam/not spam) vs three or more (iris species)."
+  - id: c6
+    front: "Supervised algorithms in this subject"
+    back: "k-nearest neighbours, linear regression, logistic regression, support vector machines, decision trees."

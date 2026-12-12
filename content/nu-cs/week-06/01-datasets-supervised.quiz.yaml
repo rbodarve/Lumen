@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which feature type is \"education level: elementary, high school, college\"?"
+    choices: ["numeric", "nominal", "ordinal", "binary"]
+    answer: 2
+    explain: "The categories have a natural order, but the gaps between them are not measured."
+
+  - id: q2
+    type: mcq
+    prompt: "Why is ordinal encoding (Manila → 0, Cebu → 1, Davao → 2) wrong for a city feature?"
+    choices:
+      - "It uses too many columns"
+      - "It invents an order and distances between cities that mean nothing"
+      - "Models cannot read integers"
+      - "It loses one city"
+    answer: 1
+    explain: "Use one-hot encoding for nominal features."
+
+  - id: q3
+    type: short
+    prompt: "A nominal feature has 4 categories. How many columns does `pd.get_dummies` create for it?"
+    answer: ["4"]
+    explain: "One 0/1 column per category."
+
+  - id: q4
+    type: mcq
+    prompt: "Predicting which of 10 digits an image shows is:"
+    choices: ["binary classification", "multiclass classification", "regression", "clustering"]
+    answer: 1
+    explain: "The label is one of ten categories."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does the course notebook drop the `Id` column before training?"
+    choices:
+      - "It is text"
+      - "It identifies rows but carries no information about the label"
+      - "It has missing values"
+      - "scikit-learn rejects columns named Id"
+    answer: 1
+    explain: "A model could even latch onto it if the rows are ordered by class."
+
+  - id: q6
+    type: mcq
+    prompt: "What decides whether a task is classification or regression?"
+    choices: ["The feature types", "The label type", "The number of rows", "The algorithm"]
+    answer: 1
+    explain: "A category label → classification; a numeric label → regression."

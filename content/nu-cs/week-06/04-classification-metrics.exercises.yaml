@@ -1,0 +1,93 @@
+exercises:
+  - id: e1
+    title: Metrics from counts
+    minutes: 20
+    prompt: |
+      Write `metrics(tp, fp, fn, tn)` that returns a dict with the keys `accuracy`, `precision`, `recall`, `specificity`
+      and `f1`, as floats. When a denominator is 0, use 0.0 for that metric (as scikit-learn does with `zero_division=0`).
+
+      Check: `metrics(120, 35, 40, 105)` gives accuracy 0.75, precision ≈ 0.774, recall 0.75, specificity 0.75, F1 ≈ 0.762.
+    starter: |
+      def metrics(tp, fp, fn, tn):
+          return {"accuracy": 0.0, "precision": 0.0, "recall": 0.0, "specificity": 0.0, "f1": 0.0}
+    checks:
+      - name: "the KNN example"
+        code: |
+          m = student.metrics(120, 35, 40, 105)
+          exp = {"accuracy": 0.75, "precision": 120 / 155, "recall": 0.75, "specificity": 0.75}
+          for k, v in exp.items():
+              assert abs(m[k] - v) < 1e-9, f"{k}: got {m[k]}, expected {v}"
+          p, r = 120 / 155, 0.75
+          assert abs(m["f1"] - 2 * p * r / (p + r)) < 1e-9, f"f1: got {m['f1']}"
+      - name: "a model that never predicts positive"
+        code: |
+          m = student.metrics(0, 0, 10, 990)
+          assert abs(m["accuracy"] - 0.99) < 1e-9 and m["recall"] == 0.0 and m["precision"] == 0.0 and m["f1"] == 0.0, f"got {m}"
+    hints:
+      - "Write a small helper `div(a, b)` that returns `a / b if b else 0.0`."
+      - "F1 also divides: by `precision + recall`."
+    solution: |
+      ```python
+      def div(a, b):
+          return a / b if b else 0.0
+
+
+      def metrics(tp, fp, fn, tn):
+          p = div(tp, tp + fp)
+          r = div(tp, tp + fn)
+          return {
+              "accuracy": div(tp + tn, tp + fp + fn + tn),
+              "precision": p,
+              "recall": r,
+              "specificity": div(tn, tn + fp),
+              "f1": div(2 * p * r, p + r),
+          }
+      ```
+
+  - id: e2
+    title: Beat the majority baseline?
+    minutes: 15
+    prompt: |
+      Write `report(y_true, y_pred, positive)` with scikit-learn. It returns a dict with:
+      - `"accuracy"`, `"precision"`, `"recall"` and `"f1"` for the given positive class (use `zero_division=0`),
+      - `"baseline_accuracy"`: the accuracy of always predicting the **most common** class in `y_true`.
+
+      A model whose accuracy is not above the baseline has learned nothing useful, however high the number looks.
+    starter: |
+      from collections import Counter
+
+      from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+
+
+      def report(y_true, y_pred, positive):
+          return {}
+    checks:
+      - name: "imbalanced example"
+        code: |
+          y_true = ["ok"] * 8 + ["fraud"] * 2
+          y_pred = ["ok"] * 7 + ["fraud"] + ["fraud", "ok"]
+          r = student.report(y_true, y_pred, "fraud")
+          assert abs(r["accuracy"] - 0.8) < 1e-9, f"accuracy {r.get('accuracy')}"
+          assert abs(r["precision"] - 0.5) < 1e-9 and abs(r["recall"] - 0.5) < 1e-9, f"got {r}"
+          assert abs(r["f1"] - 0.5) < 1e-9, f"f1 {r.get('f1')}"
+          assert abs(r["baseline_accuracy"] - 0.8) < 1e-9, f"baseline {r.get('baseline_accuracy')}"
+    hints:
+      - "`precision_score(y_true, y_pred, pos_label=positive, zero_division=0)`."
+      - "`Counter(y_true).most_common(1)[0][1] / len(y_true)` is the baseline accuracy."
+    solution: |
+      ```python
+      from collections import Counter
+
+      from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+
+
+      def report(y_true, y_pred, positive):
+          kw = {"pos_label": positive, "zero_division": 0}
+          return {
+              "accuracy": accuracy_score(y_true, y_pred),
+              "precision": precision_score(y_true, y_pred, **kw),
+              "recall": recall_score(y_true, y_pred, **kw),
+              "f1": f1_score(y_true, y_pred, **kw),
+              "baseline_accuracy": Counter(y_true).most_common(1)[0][1] / len(y_true),
+          }
+      ```

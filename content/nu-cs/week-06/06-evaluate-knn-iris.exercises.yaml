@@ -1,0 +1,100 @@
+exercises:
+  - id: e1
+    title: How noisy is the best k?
+    minutes: 20
+    prompt: |
+      Write `best_k_per_seed(X, y, ks, seeds)`. For each seed, split with
+      `train_test_split(X, y, test_size=0.4, random_state=seed, stratify=y)`, score `KNeighborsClassifier(k)` on the test part
+      for every k in `ks`, and record the k with the highest accuracy (the smallest such k on ties). Return a dict `{seed: best_k}`.
+
+      Run it on Iris with seeds 0-9 and see how much the "best" k moves.
+    starter: |
+      from sklearn.model_selection import train_test_split
+      from sklearn.neighbors import KNeighborsClassifier
+
+
+      def best_k_per_seed(X, y, ks, seeds):
+          return {s: ks[0] for s in seeds}
+    checks:
+      - name: "matches a reference computation"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_iris
+          from sklearn.model_selection import train_test_split
+          from sklearn.neighbors import KNeighborsClassifier
+          X, y = load_iris(return_X_y=True)
+          ks = list(range(1, 31))
+          exp = {}
+          for s in (0, 1, 2, 3, 4):
+              a, b, c, d = train_test_split(X, y, test_size=0.4, random_state=s, stratify=y)
+              sc = [KNeighborsClassifier(k).fit(a, c).score(b, d) for k in ks]
+              exp[s] = ks[int(np.argmax(sc))]
+          got = student.best_k_per_seed(X, y, ks, [0, 1, 2, 3, 4])
+          assert got == exp, f"got {got}, expected {exp}"
+    hints:
+      - "`np.argmax` returns the first index of the maximum, which gives the smallest k on ties."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.model_selection import train_test_split
+      from sklearn.neighbors import KNeighborsClassifier
+
+
+      def best_k_per_seed(X, y, ks, seeds):
+          out = {}
+          for s in seeds:
+              X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.4, random_state=s, stratify=y)
+              scores = [KNeighborsClassifier(n_neighbors=k).fit(X_tr, y_tr).score(X_te, y_te) for k in ks]
+              out[s] = ks[int(np.argmax(scores))]
+          return out
+      ```
+
+  - id: e2
+    title: A leak-free pipeline
+    minutes: 20
+    prompt: |
+      Write `fit_pipeline(X_train, y_train, k)` that returns a **fitted** scikit-learn pipeline: `StandardScaler` followed by
+      `KNeighborsClassifier(n_neighbors=k)`.
+
+      The checks confirm that the scaler learned its mean from the training rows only. They read it from
+      `pipe[0].mean_`, the first step of the pipeline.
+    starter: |
+      from sklearn.neighbors import KNeighborsClassifier
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+
+
+      def fit_pipeline(X_train, y_train, k):
+          return KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)
+    checks:
+      - name: "scaler fitted on training rows only"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_iris
+          from sklearn.model_selection import train_test_split
+          X, y = load_iris(return_X_y=True)
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.4, random_state=4, stratify=y)
+          pipe = student.fit_pipeline(Xtr, ytr, 5)
+          assert hasattr(pipe, "steps") and len(pipe.steps) == 2, "return a two-step Pipeline"
+          assert np.allclose(pipe[0].mean_, Xtr.mean(axis=0)), "the scaler's mean is not the training mean"
+      - name: "predicts well on the test set"
+        code: |
+          from sklearn.datasets import load_iris
+          from sklearn.model_selection import train_test_split
+          X, y = load_iris(return_X_y=True)
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.4, random_state=4, stratify=y)
+          acc = student.fit_pipeline(Xtr, ytr, 5).score(Xte, yte)
+          assert acc >= 0.9, f"test accuracy {acc}"
+    hints:
+      - "`make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))`."
+      - "Call `.fit(X_train, y_train)` on the pipeline and return it."
+    solution: |
+      ```python
+      from sklearn.neighbors import KNeighborsClassifier
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+
+
+      def fit_pipeline(X_train, y_train, k):
+          return make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)).fit(X_train, y_train)
+      ```

@@ -1,0 +1,41 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In a multiclass confusion matrix (rows actual, columns predicted), a class's precision uses which cells as the denominator?"
+    choices: ["its row", "its column", "the diagonal", "the whole matrix"]
+    answer: 1
+    explain: "Precision divides by everything predicted as that class: its column."
+
+  - id: q2
+    type: mcq
+    prompt: "A dataset has 950 examples of class A and 50 of class B. The model ignores B entirely. Which average exposes this best?"
+    choices: ["weighted", "micro", "macro", "accuracy"]
+    answer: 2
+    explain: "Macro gives B's poor score equal weight with A's."
+
+  - id: q3
+    type: mcq
+    prompt: "For single-label multiclass classification, micro-averaged F1 equals:"
+    choices: ["macro F1", "accuracy", "weighted recall only for balanced data", "0.5"]
+    answer: 1
+    explain: "Each error is one FP and one FN, so pooled precision = pooled recall = accuracy."
+
+  - id: q4
+    type: mcq
+    prompt: "You lower the decision threshold from 0.5 to 0.2. What usually happens?"
+    choices: ["Recall rises and the false positive rate rises", "Recall falls", "Precision rises and recall falls", "Nothing changes"]
+    answer: 0
+    explain: "More examples are flagged positive: more TP and more FP."
+
+  - id: q5
+    type: short
+    prompt: "FP = 15, TN = 85. What is the false positive rate? (2 decimal places)"
+    answer: ["0.15"]
+    explain: "15 / (15 + 85)."
+
+  - id: q6
+    type: mcq
+    prompt: "What does a ROC AUC of 0.5 mean?"
+    choices: ["A perfect classifier", "No better than random guessing", "Half the labels are wrong", "The threshold is 0.5"]
+    answer: 1
+    explain: "1.0 is perfect; 0.5 is chance level."

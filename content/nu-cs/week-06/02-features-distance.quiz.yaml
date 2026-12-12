@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A model that stores all training examples in a lookup table is perfect on them. What does it lack?"
+    choices: ["Parameters", "Generalisation to new examples", "Features", "Labels"]
+    answer: 1
+    explain: "Memorising is not learning; the goal is good predictions on unseen examples."
+
+  - id: q2
+    type: mcq
+    prompt: "In the animal table, why is the alligator nearest to non-reptiles?"
+    choices:
+      - "Euclidean distance is always wrong"
+      - "The legs feature (0-4) dominates the 0/1 features"
+      - "There are too few animals"
+      - "The labels are wrong"
+    answer: 1
+    explain: "A difference of 4 legs squares to 16, swamping the binary differences."
+
+  - id: q3
+    type: mcq
+    prompt: "Two examples have identical feature vectors but different labels. What can fix this?"
+    choices: ["A more complex model", "More epochs", "A new feature that differs between them", "Scaling the features"]
+    answer: 2
+    explain: "No model can separate identical inputs."
+
+  - id: q4
+    type: short
+    prompt: "Euclidean distance between (1, 0, 1) and (0, 0, 0)? Give 2 decimal places."
+    answer: ["1.41"]
+    explain: "√(1 + 0 + 1) = √2 ≈ 1.41."
+
+  - id: q5
+    type: mcq
+    prompt: "Players described by height and weight, with no labels, are split into two groups. This is:"
+    choices: ["classification", "clustering", "regression", "reinforcement learning"]
+    answer: 1
+    explain: "No labels: group nearby points, then interpret the groups."
+
+  - id: q6
+    type: mcq
+    prompt: "Why can adding many features with little signal hurt a KNN model?"
+    choices:
+      - "It makes training slower but never less accurate"
+      - "The noise makes distances less meaningful and overfitting easier"
+      - "KNN accepts at most 10 features"
+      - "It changes the labels"
+    answer: 1
+    explain: "More features are not automatically better."

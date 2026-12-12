@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Memorisation vs generalisation"
+    back: "Memorisation is perfect on training examples only. Generalisation means good predictions on unseen ones."
+  - id: c2
+    front: "Feature engineering"
+    back: "Choosing and building the feature vector. It often matters more than the algorithm."
+  - id: c3
+    front: "Why can one feature dominate a distance?"
+    back: "Its range is much larger, and squared differences grow fast (legs 0-4 vs 0/1 features)."
+  - id: c4
+    front: "Two fixes for a dominating feature"
+    back: "Change the feature (legs → has_legs) or scale all features (min-max, standardise)."
+  - id: c5
+    front: "Identical feature vectors, different labels"
+    back: "No model can separate them; add a feature that differs."
+  - id: c6
+    front: "Classification vs clustering on feature vectors"
+    back: "With labels: learn boundaries between known classes. Without labels: group nearby points."

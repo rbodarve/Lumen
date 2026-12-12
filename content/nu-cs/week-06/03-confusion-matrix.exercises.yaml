@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: Count the four outcomes yourself
+    minutes: 20
+    prompt: |
+      Write `counts(y_true, y_pred, positive)` that returns a dict `{"TP": ..., "FP": ..., "FN": ..., "TN": ...}` without
+      scikit-learn. Labels can be any values (strings or numbers). Every label that is not `positive` counts as negative.
+
+      Then write `matrix(y_true, y_pred, positive)` that returns the 2×2 confusion matrix in **scikit-learn's layout** with the
+      positive class first: `[[TP, FN], [FP, TN]]`, as a list of lists.
+    starter: |
+      def counts(y_true, y_pred, positive):
+          return {"TP": 0, "FP": 0, "FN": 0, "TN": 0}
+
+
+      def matrix(y_true, y_pred, positive):
+          return [[0, 0], [0, 0]]
+    checks:
+      - name: "spam example"
+        code: |
+          t = ["spam", "spam", "ham", "ham", "spam", "ham", "ham", "spam"]
+          p = ["spam", "ham", "ham", "spam", "spam", "ham", "ham", "spam"]
+          assert student.counts(t, p, "spam") == {"TP": 3, "FP": 1, "FN": 1, "TN": 3}, f"got {student.counts(t, p, 'spam')}"
+      - name: "matrix agrees with scikit-learn"
+        code: |
+          from sklearn.metrics import confusion_matrix
+          t = [1, 0, 1, 1, 0, 0, 1, 2]
+          p = [1, 1, 0, 1, 0, 2, 1, 1]
+          ref = confusion_matrix([x == 1 for x in t], [x == 1 for x in p], labels=[True, False]).tolist()
+          got = student.matrix(t, p, 1)
+          assert got == ref, f"got {got}, expected {ref}"
+    hints:
+      - "Loop over `zip(y_true, y_pred)`: compare each value with `positive`."
+      - "`t == positive and p == positive` → TP; `t != positive and p == positive` → FP; and so on."
+    solution: |
+      ```python
+      def counts(y_true, y_pred, positive):
+          c = {"TP": 0, "FP": 0, "FN": 0, "TN": 0}
+          for t, p in zip(y_true, y_pred):
+              if p == positive:
+                  c["TP" if t == positive else "FP"] += 1
+              else:
+                  c["FN" if t == positive else "TN"] += 1
+          return c
+
+
+      def matrix(y_true, y_pred, positive):
+          c = counts(y_true, y_pred, positive)
+          return [[c["TP"], c["FN"]], [c["FP"], c["TN"]]]
+      ```
+
+  - id: e2
+    title: Which classes are confused?
+    minutes: 15
+    prompt: |
+      Write `most_confused(cm, labels)`. `cm` is a square NumPy confusion matrix in scikit-learn's layout (rows actual, columns
+      predicted). Return the pair `(actual, predicted)` of label names for the **largest off-diagonal** cell.
+
+      Example: for the Iris matrix in the lesson, the answer is `("virginica", "versicolor")`.
+    starter: |
+      import numpy as np
+
+
+      def most_confused(cm, labels):
+          return labels[0], labels[0]
+    checks:
+      - name: "Iris matrix from the lesson"
+        code: |
+          import numpy as np
+          cm = np.array([[20, 0, 0], [0, 19, 1], [0, 2, 18]])
+          got = student.most_confused(cm, ["setosa", "versicolor", "virginica"])
+          assert tuple(got) == ("virginica", "versicolor"), f"got {got}"
+      - name: "a large diagonal is ignored"
+        code: |
+          import numpy as np
+          cm = np.array([[90, 3], [7, 95]])
+          assert tuple(student.most_confused(cm, ["a", "b"])) == ("b", "a")
+    hints:
+      - "Copy the matrix and set the diagonal to -1: `np.fill_diagonal(m, -1)`."
+      - "`i, j = np.unravel_index(m.argmax(), m.shape)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def most_confused(cm, labels):
+          m = np.array(cm, dtype=float)
+          np.fill_diagonal(m, -1)
+          i, j = np.unravel_index(m.argmax(), m.shape)
+          return labels[i], labels[j]
+      ```

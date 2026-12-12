@@ -1,0 +1,110 @@
+exercises:
+  - id: e1
+    title: Nearest neighbours of an animal
+    minutes: 20
+    prompt: |
+      Write `nearest(F, names, i, k)`: the names of the `k` rows of `F` closest to row `i` by Euclidean distance, **excluding
+      row `i` itself**, nearest first. If two distances are equal, keep the earlier row first (use a stable sort:
+      `np.argsort(d, kind="stable")`).
+
+      Then write `binarise(F, col)`: a copy of `F` where column `col` becomes 1 where it is above 0, and 0 otherwise.
+
+      Use the animal table from the lesson to see the alligator's neighbours change after `binarise(F, 4)`.
+    starter: |
+      import numpy as np
+
+
+      def nearest(F, names, i, k):
+          return names[:k]
+
+
+      def binarise(F, col):
+          return F
+    checks:
+      - name: "alligator's nearest with raw legs"
+        code: |
+          import numpy as np
+          names = ["cobra", "rattlesnake", "boa", "chicken", "guppy", "dart frog", "alligator"]
+          F = np.array([[1,1,1,1,0],[1,1,1,1,0],[0,1,0,1,0],[1,1,0,0,2],[0,1,0,1,0],[1,0,1,0,4],[1,1,0,1,4]], dtype=float)
+          got = list(student.nearest(F, names, 6, 2))
+          assert got == ["dart frog", "chicken"], f"got {got}"
+      - name: "after binarising legs"
+        code: |
+          import numpy as np
+          names = ["cobra", "rattlesnake", "boa", "chicken", "guppy", "dart frog", "alligator"]
+          F = np.array([[1,1,1,1,0],[1,1,1,1,0],[0,1,0,1,0],[1,1,0,0,2],[0,1,0,1,0],[1,0,1,0,4],[1,1,0,1,4]], dtype=float)
+          B = student.binarise(F, 4)
+          assert B[:, 4].tolist() == [0, 0, 0, 1, 0, 1, 1], f"column 4 is {B[:, 4].tolist()}"
+          assert F[3, 4] == 2, "binarise changed the input"
+          got = list(student.nearest(B, names, 6, 5))
+          assert got == ["chicken", "cobra", "rattlesnake", "boa", "guppy"], f"got {got}"
+    hints:
+      - "`d = np.sqrt(((F - F[i]) ** 2).sum(axis=1))`, then set `d[i] = np.inf` so row i is never chosen."
+      - "`order = np.argsort(d, kind=\"stable\")[:k]`, then `[names[j] for j in order]`."
+      - "`B = F.copy(); B[:, col] = (B[:, col] > 0).astype(float)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def nearest(F, names, i, k):
+          d = np.sqrt(((F - F[i]) ** 2).sum(axis=1))
+          d[i] = np.inf
+          return [names[j] for j in np.argsort(d, kind="stable")[:k]]
+
+
+      def binarise(F, col):
+          B = F.copy()
+          B[:, col] = (B[:, col] > 0).astype(float)
+          return B
+      ```
+
+  - id: e2
+    title: Scaling changes the neighbours
+    minutes: 15
+    prompt: |
+      Houses are described by `[floor area in m², number of bedrooms]`. Write `standardise(X)`: each column becomes
+      $(x - \mu) / \sigma$ (week 4). Then check, with `nearest`-style code, that the nearest house to `[100, 1]` among
+      `[[102, 4], [130, 1], [60, 1]]` changes after standardising **all four** rows together.
+
+      Return from `nearest_index(X, q)` the index of the row of `X` closest to the vector `q` (Euclidean).
+    starter: |
+      import numpy as np
+
+
+      def standardise(X):
+          return X
+
+
+      def nearest_index(X, q):
+          return 0
+    checks:
+      - name: "standardise gives mean 0 and std 1 per column"
+        code: |
+          import numpy as np
+          Z = student.standardise(np.array([[100.0, 1], [102, 4], [130, 1], [60, 1]]))
+          assert np.allclose(Z.mean(axis=0), 0) and np.allclose(Z.std(axis=0), 1), f"got {Z}"
+      - name: "nearest house before and after scaling"
+        code: |
+          import numpy as np
+          X = np.array([[100.0, 1], [102, 4], [130, 1], [60, 1]])
+          raw = student.nearest_index(X[1:], X[0])
+          Z = student.standardise(X)
+          scaled = student.nearest_index(Z[1:], Z[0])
+          assert raw == 0, f"raw nearest should be the 102 m² house (index 0), got {raw}"
+          assert scaled == 1, f"scaled nearest should be the 130 m² house (index 1), got {scaled}"
+    hints:
+      - "`(X - X.mean(axis=0)) / X.std(axis=0)`."
+      - "`np.argmin(np.sqrt(((X - q) ** 2).sum(axis=1)))`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def standardise(X):
+          return (X - X.mean(axis=0)) / X.std(axis=0)
+
+
+      def nearest_index(X, q):
+          return int(np.argmin(np.sqrt(((X - q) ** 2).sum(axis=1))))
+      ```

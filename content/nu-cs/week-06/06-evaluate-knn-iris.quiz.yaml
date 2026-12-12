@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "You scale all 150 Iris rows with StandardScaler, then split into train and test. What is wrong?"
+    choices:
+      - "Nothing"
+      - "Data leakage: the scaler used test-set statistics"
+      - "Iris cannot be scaled"
+      - "The labels get scaled too"
+    answer: 1
+    explain: "Fit preprocessing on training data only, e.g. with a Pipeline."
+
+  - id: q2
+    type: mcq
+    prompt: "What does `make_pipeline(StandardScaler(), KNeighborsClassifier())` guarantee when you call fit(X_train, y_train)?"
+    choices:
+      - "The scaler learns mean and std from X_train only"
+      - "The test set is never used"
+      - "The best k is chosen"
+      - "Features are one-hot encoded"
+    answer: 0
+    explain: "At predict time, new data is scaled with the training statistics."
+
+  - id: q3
+    type: mcq
+    prompt: "You try k = 1..30 and report the best test accuracy. Why is that number optimistic?"
+    choices:
+      - "Test accuracy is always optimistic"
+      - "k was chosen to suit these test examples, so the test set influenced the model"
+      - "KNN overfits for every k"
+      - "Accuracy ignores the confusion matrix"
+    answer: 1
+    explain: "Choose k on validation data or by cross-validation."
+
+  - id: q4
+    type: short
+    prompt: "A test set has 60 examples. How many percentage points is one example worth? (1 decimal place)"
+    answer: ["1.7", "1.67"]
+    explain: "100 / 60 ≈ 1.7. Small differences between models are within this noise."
+
+  - id: q5
+    type: mcq
+    prompt: "`predict_proba` for a new flower returns [0, 0.6, 0.4] with k = 5. What does this mean?"
+    choices:
+      - "60% of the training set is versicolor"
+      - "3 of its 5 nearest neighbours are class 1 and 2 are class 2: a less certain prediction"
+      - "The model is 60% accurate"
+      - "The flower is 60% versicolor"
+    answer: 1
+    explain: "KNN probabilities are neighbour vote shares."
+
+  - id: q6
+    type: mcq
+    prompt: "How often should you evaluate on the test set during a project?"
+    choices: ["After every change", "Once, at the end", "Never", "Only when accuracy is low"]
+    answer: 1
+    explain: "Repeated use turns the test set into a validation set and its score becomes optimistic."

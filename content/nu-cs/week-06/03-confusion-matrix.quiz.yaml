@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Positive = \"fraud\". The model flags a legitimate payment as fraud. This is a:"
+    choices: ["true positive", "false positive", "false negative", "true negative"]
+    answer: 1
+    explain: "A wrong prediction of positive: a false alarm."
+
+  - id: q2
+    type: mcq
+    prompt: "Positive = \"has the disease\". The model says a sick patient is healthy. This is a:"
+    choices: ["true positive", "false positive", "false negative", "true negative"]
+    answer: 2
+    explain: "A wrong prediction of negative: a miss."
+
+  - id: q3
+    type: short
+    prompt: "y_true = [1, 1, 0, 0, 1], y_pred = [1, 0, 0, 1, 1], positive = 1. How many false negatives?"
+    answer: ["1"]
+    explain: "Only position 1: actually 1, predicted 0."
+
+  - id: q4
+    type: mcq
+    prompt: "`confusion_matrix([0,1,1,0], [0,1,0,0])` in scikit-learn returns [[2, 0], [1, 1]]. What is the 1 in the bottom-left?"
+    choices: ["a false positive", "a false negative", "a true negative", "a true positive"]
+    answer: 1
+    explain: "scikit-learn rows are actual: actual 1, predicted 0, so a miss."
+
+  - id: q5
+    type: mcq
+    prompt: "What is the relation between the course-slide layout (rows = predicted) and scikit-learn's layout?"
+    choices: ["They are identical", "One is the transpose of the other", "The diagonals differ", "scikit-learn omits TN"]
+    answer: 1
+    explain: "The diagonal stays; FP and FN swap places."
+
+  - id: q6
+    type: mcq
+    prompt: "In a 3-class Iris confusion matrix, all errors are in the versicolor/virginica cells. What does this tell you?"
+    choices:
+      - "The model is useless"
+      - "Setosa is easy; the model confuses only the two overlapping species"
+      - "The test set is too small"
+      - "The labels are shuffled"
+    answer: 1
+    explain: "Off-diagonal cells show which classes are confused."

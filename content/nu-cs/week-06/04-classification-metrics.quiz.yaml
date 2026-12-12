@@ -1,0 +1,39 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "TP = 40, FP = 10, FN = 20, TN = 30. What is precision? (2 decimal places)"
+    answer: ["0.80", "0.8"]
+    explain: "40 / (40 + 10)."
+
+  - id: q2
+    type: short
+    prompt: "Same counts: TP = 40, FP = 10, FN = 20, TN = 30. What is recall? (2 decimal places)"
+    answer: ["0.67", "0.66"]
+    explain: "40 / (40 + 20) ≈ 0.667."
+
+  - id: q3
+    type: short
+    prompt: "Same counts: TP = 40, FP = 10, FN = 20, TN = 30. What is specificity? (2 decimal places)"
+    answer: ["0.75"]
+    explain: "30 / (30 + 10)."
+
+  - id: q4
+    type: mcq
+    prompt: "1 000 patients, 20 with the disease. A model always predicts \"healthy\". What are its accuracy and recall?"
+    choices: ["98% and 0%", "2% and 100%", "98% and 98%", "50% and 50%"]
+    answer: 0
+    explain: "980 correct out of 1000; it finds none of the 20 sick patients."
+
+  - id: q5
+    type: mcq
+    prompt: "An airport security scanner flags bags for a manual check. Which metric matters most?"
+    choices: ["precision", "recall", "specificity", "accuracy"]
+    answer: 1
+    explain: "A missed threat is far worse than an extra manual check."
+
+  - id: q6
+    type: mcq
+    prompt: "Precision = 1.0 and recall = 0.2. Which is closest to F1?"
+    choices: ["0.60", "0.33", "0.20", "1.0"]
+    answer: 1
+    explain: "2·1·0.2 / 1.2 ≈ 0.33. The harmonic mean is pulled towards the smaller value."
