@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "With 14.4% positives, what accuracy does always predicting the majority class reach? Give 3 decimals."
+    answer: ["0.856"]
+    explain: "That is why every results table needs a baseline row."
+
+  - id: q2
+    type: mcq
+    prompt: "In the example table, the SVM has the best accuracy and the random forest the best ROC AUC. What follows?"
+    choices:
+      - "Report whichever looks better"
+      - "The chosen metric decides the winner, so fix the metric before looking at results"
+      - "Average the two metrics"
+      - "The table is wrong"
+    answer: 1
+    explain: "The loan competition uses ROC AUC."
+
+  - id: q3
+    type: mcq
+    prompt: "Why is a paired t-test over CV folds only approximate?"
+    choices:
+      - "It needs at least 100 folds"
+      - "Folds share training rows, so the scores are not independent and the test tends to be too optimistic"
+      - "It only works for regression"
+      - "It ignores the mean"
+    answer: 1
+    explain: "Report it with that caveat, together with the fold-by-fold wins."
+
+  - id: q4
+    type: mcq
+    prompt: "You tried 12 configurations and report the best test score. What is the problem?"
+    choices:
+      - "None"
+      - "The maximum of 12 noisy scores is optimistic"
+      - "Test scores cannot be reported"
+      - "12 is too few"
+    answer: 1
+    explain: "Choose by CV, then test only the chosen configuration; report all configurations."
+
+  - id: q5
+    type: multi
+    prompt: "Which belong in a conclusion? Select all."
+    choices:
+      - "An answer to each research question"
+      - "The contribution"
+      - "Limits and future work"
+      - "New results not shown before"
+    answer: [0, 1, 2]
+    explain: "No new results in the conclusion."
+
+  - id: q6
+    type: mcq
+    prompt: "Why must every model be scored on the same folds?"
+    choices:
+      - "To save time"
+      - "So differences come from the models, not from the splits"
+      - "Because cross_val_score requires it"
+      - "To get higher scores"
+    answer: 1
+    explain: "It also makes a fold-by-fold comparison possible."

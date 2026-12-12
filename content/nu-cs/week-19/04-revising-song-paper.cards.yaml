@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Undersampling a regression target"
+    back: "Shifts the training distribution and the predictions; it helps only on test sets whose average lies in that direction."
+  - id: c2
+    front: "Simulation of the song paper"
+    back: "No undersampling: RMSE 23.63 / 20.87; undersampled: 24.05 / 20.35 (18% / 9% low-popularity test sets). Same reversal as the paper."
+  - id: c3
+    front: "Mean baseline in the simulation"
+    back: "RMSE 26.0 and 24.2: the forest beats the trivial predictor by only a few points."
+  - id: c4
+    front: "Four pre-submission questions"
+    back: "Baseline in every table? Improvement on every test set? Every abstract technique has a result? Right words?"
+  - id: c5
+    front: "Cross-validation"
+    back: "Estimates performance; does not improve it."
+  - id: c6
+    front: "RMSE vs MAE disagree"
+    back: "Higher RMSE but lower MAE: smaller typical misses, a few very large ones."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "IEEE ML paper skeleton"
+    back: "Abstract, index terms; I Introduction; II Related work; III Methodology; IV Results and discussion; V Conclusion; References."
+  - id: c2
+    front: "Four-sentence abstract"
+    back: "Problem; method; main result with its comparison; meaning and limit."
+  - id: c3
+    front: "Introduction funnel"
+    back: "Context and importance → specific problem → why current solutions fall short → who is affected → your solution and contribution."
+  - id: c4
+    front: "Research questions"
+    back: "Precise, testable questions at the end of the introduction; each later section answers one."
+  - id: c5
+    front: "Related work done well"
+    back: "Compare studies with yours, with their numbers; end by naming the gap your paper fills."
+  - id: c6
+    front: "IEEE reference format"
+    back: "[n] Initials Surname, \"Title,\" Venue, vol., no., pp., year. Numbered by first citation."

@@ -1,0 +1,62 @@
+exercises:
+  - id: e1
+    title: Undersample the low targets
+    minutes: 15
+    prompt: |
+      Write `undersample_mask(y, low, keep, seed=0)` that returns a boolean numpy array over the rows of `y`. Rows with `y <= low`
+      are kept when `np.random.default_rng(seed).random(len(y)) < keep` (draw one number per row, for all rows); every other row is
+      always kept.
+    starter: |
+      import numpy as np
+
+
+      def undersample_mask(y, low, keep, seed=0):
+          return np.ones(len(y), dtype=bool)
+    checks:
+      - name: "keeps the right rows"
+        code: |
+          import numpy as np
+          y = np.r_[np.zeros(1000), np.full(1000, 50.0)]
+          m = student.undersample_mask(y, 5, 0.4)
+          r = np.random.default_rng(0).random(2000)
+          assert m.dtype == bool and m[1000:].all()
+          assert (m[:1000] == (r[:1000] < 0.4)).all() and 350 < m[:1000].sum() < 450
+          assert y[m].mean() > y.mean()
+    hints:
+      - "`(np.asarray(y) > low) | (rng.random(len(y)) < keep)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def undersample_mask(y, low, keep, seed=0):
+          y = np.asarray(y)
+          return (y > low) | (np.random.default_rng(seed).random(len(y)) < keep)
+      ```
+
+  - id: e2
+    title: The missing baseline
+    minutes: 10
+    prompt: |
+      Write `baseline_errors(y_train, y_test)` that predicts the mean of `y_train` for every test row and returns `(rmse, mae)` as
+      floats.
+    starter: |
+      def baseline_errors(y_train, y_test):
+          return 0.0, 0.0
+    checks:
+      - name: "small example"
+        code: |
+          r, a = student.baseline_errors([0, 10, 20], [0, 20, 40])
+          assert abs(r - ((100 + 100 + 900) / 3) ** 0.5) < 1e-9
+          assert abs(a - (10 + 10 + 30) / 3) < 1e-9
+    hints:
+      - "`p = np.mean(y_train)`; `d = np.asarray(y_test) - p`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def baseline_errors(y_train, y_test):
+          d = np.asarray(y_test, float) - np.mean(y_train)
+          return float(np.sqrt((d ** 2).mean())), float(np.abs(d).mean())
+      ```

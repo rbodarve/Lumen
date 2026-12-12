@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Photo to feature row"
+    back: "Read → grayscale → detect and crop face → resize (64 × 64) → flatten → divide by 255."
+  - id: c2
+    front: "Face SVM pipeline"
+    back: "StandardScaler → PCA (whiten, fewer components than rows) → SVC(rbf, class_weight='balanced', probability=True)."
+  - id: c3
+    front: "Near-duplicate trap"
+    back: "Random split puts twins on both sides. Stand-in: 0.996 random vs 0.973 GroupKFold. Split by session."
+  - id: c4
+    front: "Closed set vs open set"
+    back: "A classifier always names a known person; an open-set recognizer can answer 'unknown'."
+  - id: c5
+    front: "Threshold on max probability (stand-in)"
+    back: "0.7: accepts 98.5% known, rejects 70.2% strangers. 0.9: 90.4% and 91.2%."
+  - id: c6
+    front: "Face data ethics"
+    back: "Ask consent, keep photos private: faces are personal data."

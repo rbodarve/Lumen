@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "A trustworthy results table"
+    back: "Baseline row; the metric that matches the question; mean ± SD over folds; same folds for all models."
+  - id: c2
+    front: "Example: majority baseline on 14.4% positives"
+    back: "Accuracy 0.856, ROC AUC 0.500."
+  - id: c3
+    front: "Fold-by-fold comparison"
+    back: "Forest beat SVM on 5/5 folds; paired t-test p = 0.037, approximate because folds share rows."
+  - id: c4
+    front: "Best of many configurations"
+    back: "Optimistic. Choose by CV, test only the chosen one, report all configurations."
+  - id: c5
+    front: "Discussion paragraph"
+    back: "Pattern, likely reason, how sure you are; address whether results matched expectations."
+  - id: c6
+    front: "Conclusion"
+    back: "Answer each research question; contribution; limits; future work. No new results."

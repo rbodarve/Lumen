@@ -1,0 +1,65 @@
+exercises:
+  - id: e1
+    title: Record the environment
+    minutes: 10
+    prompt: |
+      Write `environment()` that returns a dict with the keys "python", "numpy", "pandas" and "sklearn", each mapped to the version
+      string of the running interpreter or library (for Python use the first word of `sys.version`, such as "3.12.4").
+    starter: |
+      def environment():
+          return {}
+    checks:
+      - name: "versions"
+        code: |
+          import sys, numpy, pandas, sklearn
+          e = student.environment()
+          assert e == {"python": sys.version.split()[0], "numpy": numpy.__version__, "pandas": pandas.__version__, "sklearn": sklearn.__version__}
+    hints:
+      - "Each library has a `__version__` attribute."
+    solution: |
+      ```python
+      import sys
+
+      import numpy
+      import pandas
+      import sklearn
+
+
+      def environment():
+          return {"python": sys.version.split()[0], "numpy": numpy.__version__,
+                  "pandas": pandas.__version__, "sklearn": sklearn.__version__}
+      ```
+
+  - id: e2
+    title: A split report for the paper
+    minutes: 15
+    prompt: |
+      Write `split_report(y_train, y_test)` that returns a dict with: "n_train" and "n_test" (row counts), "test_share" (the test
+      fraction of all rows, rounded to 3 decimals) and "class_share", a dict mapping each class to a pair
+      `(train_share, test_share)`, each rounded to 3 decimals. Classes are the sorted union of both parts; a class absent from one part
+      has share 0.0 there.
+    starter: |
+      def split_report(y_train, y_test):
+          return {}
+    checks:
+      - name: "toy split"
+        code: |
+          r = student.split_report([0, 0, 0, 1, 1, 0, 0, 1], [0, 1])
+          assert r["n_train"] == 8 and r["n_test"] == 2 and r["test_share"] == 0.2
+          assert r["class_share"] == {0: (0.625, 0.5), 1: (0.375, 0.5)}
+          r = student.split_report(["a", "a", "b"], ["a", "c"])
+          assert r["class_share"] == {"a": (0.667, 0.5), "b": (0.333, 0.0), "c": (0.0, 0.5)}
+    hints:
+      - "`collections.Counter(y_train)` counts each class."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def split_report(y_train, y_test):
+          a, b = Counter(y_train), Counter(y_test)
+          na, nb = len(y_train), len(y_test)
+          classes = sorted(set(a) | set(b))
+          return {"n_train": na, "n_test": nb, "test_share": round(nb / (na + nb), 3),
+                  "class_share": {c: (round(a[c] / na, 3), round(b[c] / nb, 3)) for c in classes}}
+      ```

@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Each person was photographed in a different room and the photos were not cropped. What may the SVM learn?"
+    choices: ["Faces", "Rooms and lighting", "Nothing", "Ages"]
+    answer: 1
+    explain: "Crop the face, and photograph each person in several places and lights."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does a random split over burst-mode photos overstate accuracy?"
+    choices:
+      - "Burst photos are blurry"
+      - "Near-identical twins land in training and testing, so the model is tested on photos it has practically seen"
+      - "Random splits are always pessimistic"
+      - "SVMs cannot use burst photos"
+    answer: 1
+    explain: "Split by session with GroupKFold."
+
+  - id: q3
+    type: short
+    prompt: "In the digits stand-in, what accuracy did GroupKFold give? Give 3 decimals."
+    answer: ["0.973"]
+    explain: "The random split gave 0.996."
+
+  - id: q4
+    type: mcq
+    prompt: "What does a closed-set classifier do with a stranger's face?"
+    choices:
+      - "Says 'unknown'"
+      - "Names one of the known people"
+      - "Crashes"
+      - "Returns no output"
+    answer: 1
+    explain: "A threshold on the highest probability gives an 'unknown' answer."
+
+  - id: q5
+    type: mcq
+    prompt: "Raising the probability threshold from 0.7 to 0.9 had which effect?"
+    choices:
+      - "More strangers rejected (70% → 91%) but more known images rejected too (accepted 98.5% → 90.4%)"
+      - "No effect"
+      - "Fewer strangers rejected"
+      - "All known images accepted"
+    answer: 0
+    explain: "Choose the threshold by which mistake costs more."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good practices for Exercise 8? Select all."
+    choices:
+      - "Ask people before photographing them for a dataset"
+      - "Test with photos from new sessions"
+      - "Include photos of people outside the training set when choosing the threshold"
+      - "Tune C and gamma on the test photos"
+    answer: [0, 1, 2]
+    explain: "Tune by cross-validation on training photos."

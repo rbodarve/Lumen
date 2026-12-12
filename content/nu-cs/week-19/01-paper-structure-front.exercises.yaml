@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Check a paper's sections
+    minutes: 10
+    prompt: |
+      Write `missing_sections(headings)` that takes a list of section headings from a draft and returns, in the order below, the
+      required sections that do not appear. Required: "Abstract", "Introduction", "Related Work", "Methodology",
+      "Results and Discussion", "Conclusion", "References". Matching ignores case, surrounding spaces and a leading Roman numeral with
+      a dot (for example "III. methodology"). Also accept "Review of Related Literature" and "Review of Related Works" for
+      "Related Work".
+    starter: |
+      def missing_sections(headings):
+          return []
+    checks:
+      - name: "finds gaps"
+        code: |
+          h = ["Abstract", "I. Introduction", "II. Review of Related Works", "III. METHODOLOGY", "IV. Results and Discussion", "References"]
+          assert student.missing_sections(h) == ["Conclusion"]
+          assert student.missing_sections(["  abstract ", "Introduction"]) == ["Related Work", "Methodology", "Results and Discussion", "Conclusion", "References"]
+          full = ["Abstract", "I. Introduction", "II. Review of Related Literature", "III. Methodology", "IV. Results and Discussion", "V. Conclusion", "References"]
+          assert student.missing_sections(full) == []
+    hints:
+      - "Normalise with `re.sub(r'^[ivxlc]+\\.\\s*', '', h.strip().lower())`."
+    solution: |
+      ```python
+      import re
+
+      REQUIRED = ["Abstract", "Introduction", "Related Work", "Methodology", "Results and Discussion", "Conclusion", "References"]
+      ALIASES = {"review of related literature": "related work", "review of related works": "related work"}
+
+
+      def missing_sections(headings):
+          seen = set()
+          for h in headings:
+              k = re.sub(r"^[ivxlc]+\.\s*", "", h.strip().lower())
+              seen.add(ALIASES.get(k, k))
+          return [r for r in REQUIRED if r.lower() not in seen]
+      ```
+
+  - id: e2
+    title: An IEEE journal reference
+    minutes: 15
+    prompt: |
+      Write `ieee_ref(n, authors, title, journal, vol, no, pages, year)`. `authors` is a list of full names such as
+      "Harriman Samuel Saragih". Each author becomes initials plus surname ("H. S. Saragih"). Join two authors with " and ", three or
+      more with ", " and ", and " before the last. Return
+      `[n] AUTHORS, "TITLE," JOURNAL, vol. VOL, no. NO, pp. PAGES, YEAR.`
+    starter: |
+      def ieee_ref(n, authors, title, journal, vol, no, pages, year):
+          return ""
+    checks:
+      - name: "one, two and three authors"
+        code: |
+          r = student.ieee_ref(3, ["Harriman Samuel Saragih"], "Predicting song popularity", "Journal of Management Analytics", 10, 4, "693-709", 2023)
+          assert r == '[3] H. S. Saragih, "Predicting song popularity," Journal of Management Analytics, vol. 10, no. 4, pp. 693-709, 2023.'
+          r = student.ieee_ref(1, ["Ada Lovelace", "Alan Turing"], "T", "J", 1, 2, "3-4", 1950)
+          assert r.startswith('[1] A. Lovelace and A. Turing, "T,"')
+          r = student.ieee_ref(2, ["Ada Lovelace", "Alan Turing", "Grace Brewster Hopper"], "T", "J", 1, 2, "3-4", 1950)
+          assert r.startswith('[2] A. Lovelace, A. Turing, and G. B. Hopper, "T,"')
+    hints:
+      - "`parts = name.split()`; initials are `' '.join(p[0] + '.' for p in parts[:-1])`."
+    solution: |
+      ```python
+      def _short(name):
+          parts = name.split()
+          return " ".join([p[0] + "." for p in parts[:-1]] + [parts[-1]])
+
+
+      def ieee_ref(n, authors, title, journal, vol, no, pages, year):
+          a = [_short(x) for x in authors]
+          if len(a) == 1:
+              names = a[0]
+          elif len(a) == 2:
+              names = a[0] + " and " + a[1]
+          else:
+              names = ", ".join(a[:-1]) + ", and " + a[-1]
+          return f'[{n}] {names}, "{title}," {journal}, vol. {vol}, no. {no}, pp. {pages}, {year}.'
+      ```

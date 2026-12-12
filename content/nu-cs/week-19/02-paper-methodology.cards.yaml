@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Seven parts of the methodology (guide)"
+    back: "Data collection, pre-processing, experimental setup, algorithm, training procedure, evaluation metrics, baselines."
+  - id: c2
+    front: "Replication facts"
+    back: "Versions, seeds that matter, split row counts and class balance, all non-default hyperparameters and the grid, data version."
+  - id: c3
+    front: "Framework figure"
+    back: "One diagram of the whole pipeline, same steps and order as the text, with the train/test split drawn early."
+  - id: c4
+    front: "Justifying a choice"
+    back: "One sentence: the reason, and one alternative you rejected and why."
+  - id: c5
+    front: "Describe, do not teach"
+    back: "A sentence and a citation for standard methods; spend words on your data, splits and settings."
+  - id: c6
+    front: "Method vs result"
+    back: "The method says what you did; whether it helped is a result for section IV."

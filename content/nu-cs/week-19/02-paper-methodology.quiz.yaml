@@ -1,0 +1,58 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the guide's summary test for a methodology section?"
+    choices:
+      - "Is it long enough?"
+      - "Can others replicate the work from it?"
+      - "Does it explain every algorithm in detail?"
+      - "Does it cite ten papers?"
+    answer: 1
+    explain: "Everything in the section serves replication."
+
+  - id: q2
+    type: multi
+    prompt: "Which facts does a replication need? Select all."
+    choices: ["Library versions", "Seeds that affect the result", "Split row counts and class proportions", "The authors' favourite model"]
+    answer: [0, 1, 2]
+    explain: "Also all non-default hyperparameters, the searched grid and the data version."
+
+  - id: q3
+    type: mcq
+    prompt: "Why should the framework figure show where the data is split?"
+    choices:
+      - "It looks better"
+      - "It shows whether any statistic could leak from test to training"
+      - "IEEE requires it"
+      - "It reduces the page count"
+    answer: 1
+    explain: "Preprocessing fitted before the split is a leak."
+
+  - id: q4
+    type: mcq
+    prompt: "Which is a proper justification?"
+    choices:
+      - "We used a random forest because it is accurate."
+      - "We report RMSE and MAE because RMSE weights large misses and MAE shows the typical miss; R² alone would hide the error in points."
+      - "We used Python because it is popular."
+      - "We used RMSE because everyone does."
+    answer: 1
+    explain: "A reason plus a rejected alternative."
+
+  - id: q5
+    type: mcq
+    prompt: "Where does the claim 'undersampling improved accuracy' belong?"
+    choices: ["Methodology", "Results and discussion", "Abstract only", "Nowhere"]
+    answer: 1
+    explain: "Whether a technique helped is a result."
+
+  - id: q6
+    type: mcq
+    prompt: "A draft spends a paragraph on what regression is and one line on hyperparameters. What should change?"
+    choices:
+      - "Nothing"
+      - "Cite a source for the basics and spend the words on your own choices and settings"
+      - "Remove the hyperparameters"
+      - "Add more textbook explanation"
+    answer: 1
+    explain: "Describe, do not teach."

@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In which order is it usually easiest to write a paper's sections?"
+    choices:
+      - "Abstract first, then in reading order"
+      - "Methodology and results first, then introduction and conclusion, abstract last"
+      - "References first"
+      - "Conclusion first"
+    answer: 1
+    explain: "Method and results are facts you already have; the abstract summarises everything."
+
+  - id: q2
+    type: mcq
+    prompt: "Which abstract result sentence is most useful?"
+    choices:
+      - "The model achieved good accuracy."
+      - "The model achieved an RMSE of 24.3."
+      - "The model achieved an RMSE of 24.3, against 26.0 for predicting the mean."
+      - "The model was very accurate in our tests."
+    answer: 2
+    explain: "A number needs a comparison to mean anything."
+
+  - id: q3
+    type: mcq
+    prompt: "How should an introduction end?"
+    choices:
+      - "With the history of the field"
+      - "With a precise problem statement or research questions that the paper then answers"
+      - "With the results table"
+      - "With the references"
+    answer: 1
+    explain: "The Spotify paper ends its introduction with three numbered research questions."
+
+  - id: q4
+    type: mcq
+    prompt: "What does the paper guide really ask of the related-work section?"
+    choices:
+      - "One summary paragraph per paper"
+      - "How each study relates to yours, the state of the art, and the gap you fill"
+      - "Only papers that agree with you"
+      - "As many references as possible"
+    answer: 1
+    explain: "Compare, then name the gap."
+
+  - id: q5
+    type: short
+    prompt: "In IEEE style, references are numbered in what order? (one word: alphabetical or citation)"
+    answer: ["citation", "Citation"]
+    explain: "In order of first citation: [1], [2], ..."
+
+  - id: q6
+    type: multi
+    prompt: "Which belong in an abstract? Select all."
+    choices: ["The problem", "The method", "The main result with a comparison", "The full hyperparameter table"]
+    answer: [0, 1, 2]
+    explain: "Details such as hyperparameters belong in the methodology."

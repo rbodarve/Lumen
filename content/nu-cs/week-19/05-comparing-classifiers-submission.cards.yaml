@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Fair model comparison"
+    back: "Same folds, same metric, same preprocessing rule (inside a pipeline) for every model."
+  - id: c2
+    front: "Kaggle S4E10 loan approval scoring"
+    back: "ROC AUC: submit probabilities of loan_status = 1."
+  - id: c3
+    front: "Labels vs probabilities for AUC"
+    back: "Same forest: 0.834 with 0/1 labels, 0.943 with predict_proba."
+  - id: c4
+    front: "predict_proba(X)[:, 1]"
+    back: "Probability of the positive class (the second column, class 1)."
+  - id: c5
+    front: "Final submission steps"
+    back: "Choose by CV → refit on all training rows → same pipeline on test file → probabilities → sample's header and row count."
+  - id: c6
+    front: "Accuracy vs AUC winners"
+    back: "Can differ: SVM best accuracy (0.952), forest best AUC (0.957). Fix the metric first."

@@ -1,0 +1,72 @@
+exercises:
+  - id: e1
+    title: A results table with a baseline
+    minutes: 15
+    prompt: |
+      Write `results_table(models, X, y, cv)` where `models` is a dict of name → estimator. For each model compute
+      `cross_val_score(model, X, y, cv=cv, scoring="roc_auc")` and return a pandas DataFrame with columns "model", "mean" and "sd"
+      (population SD, `np.std`), sorted by "mean" from best to worst, with a fresh 0..n-1 index. Add a baseline row named
+      "baseline" for `DummyClassifier()` before sorting.
+    starter: |
+      import pandas as pd
+
+
+      def results_table(models, X, y, cv):
+          return pd.DataFrame(columns=["model", "mean", "sd"])
+    checks:
+      - name: "breast cancer"
+        code: |
+          from sklearn.datasets import load_breast_cancer
+          from sklearn.model_selection import StratifiedKFold
+          from sklearn.naive_bayes import GaussianNB
+          from sklearn.tree import DecisionTreeClassifier
+          X, y = load_breast_cancer(return_X_y=True)
+          t = student.results_table({"nb": GaussianNB(), "tree": DecisionTreeClassifier(random_state=0)}, X, y, StratifiedKFold(5, shuffle=True, random_state=0))
+          assert list(t.columns) == ["model", "mean", "sd"] and list(t.index) == [0, 1, 2]
+          assert t["model"].tolist()[-1] == "baseline" and t["mean"].iloc[-1] == 0.5 and t["sd"].iloc[-1] == 0.0
+          assert t["mean"].is_monotonic_decreasing and t["model"].iloc[0] == "nb"
+    hints:
+      - "Build a list of dicts, then `pd.DataFrame(rows).sort_values('mean', ascending=False).reset_index(drop=True)`."
+    solution: |
+      ```python
+      import numpy as np
+      import pandas as pd
+      from sklearn.dummy import DummyClassifier
+      from sklearn.model_selection import cross_val_score
+
+
+      def results_table(models, X, y, cv):
+          rows = []
+          for name, m in {**models, "baseline": DummyClassifier()}.items():
+              s = cross_val_score(m, X, y, cv=cv, scoring="roc_auc")
+              rows.append({"model": name, "mean": float(s.mean()), "sd": float(np.std(s))})
+          return pd.DataFrame(rows).sort_values("mean", ascending=False).reset_index(drop=True)
+      ```
+
+  - id: e2
+    title: Compare two models fold by fold
+    minutes: 10
+    prompt: |
+      Write `paired_compare(a, b)` for two equal-length lists of fold scores. Return `(wins, mean_diff, p)`: how many folds `a` beats
+      `b` (strictly), the mean of `a - b`, and the p-value of `scipy.stats.ttest_rel(a, b)`.
+    starter: |
+      def paired_compare(a, b):
+          return 0, 0.0, 1.0
+    checks:
+      - name: "forest vs SVM"
+        code: |
+          a = [0.955, 0.966, 0.955, 0.952, 0.956]; b = [0.936, 0.963, 0.947, 0.915, 0.928]
+          w, d, p = student.paired_compare(a, b)
+          assert w == 5 and abs(d - 0.019) < 1e-6 and 0.01 < p < 0.06
+    hints:
+      - "`np.asarray(a) - np.asarray(b)`; `ttest_rel(a, b).pvalue`."
+    solution: |
+      ```python
+      import numpy as np
+      from scipy.stats import ttest_rel
+
+
+      def paired_compare(a, b):
+          d = np.asarray(a) - np.asarray(b)
+          return int((d > 0).sum()), float(d.mean()), float(ttest_rel(a, b).pvalue)
+      ```

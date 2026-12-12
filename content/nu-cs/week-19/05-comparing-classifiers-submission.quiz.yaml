@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: multi
+    prompt: "What must be the same for every model in a fair comparison? Select all."
+    choices: ["The folds", "The metric", "The preprocessing rule", "The hyperparameters"]
+    answer: [0, 1, 2]
+    explain: "Each model may have its own hyperparameters, tuned the same way."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does the scaler go inside the pipeline?"
+    choices:
+      - "So each fold fits it on its own training part"
+      - "Because trees need it"
+      - "To speed up training"
+      - "Pipelines require a scaler"
+    answer: 0
+    explain: "Fitting it on all rows first would leak."
+
+  - id: q3
+    type: mcq
+    prompt: "Why does ROC AUC need probabilities rather than 0/1 labels?"
+    choices:
+      - "Labels are not allowed by Kaggle"
+      - "AUC measures ranking; with labels every predicted 1 ties with every other, so the ranking is coarse"
+      - "Probabilities are always more accurate"
+      - "AUC only works for regression"
+    answer: 1
+    explain: "On the synthetic data: 0.834 with labels, 0.943 with probabilities."
+
+  - id: q4
+    type: short
+    prompt: "Which column of predict_proba holds the probability of the positive class (0 or 1)?"
+    answer: ["1"]
+    explain: "predict_proba(X)[:, 1]."
+
+  - id: q5
+    type: mcq
+    prompt: "Accuracy picks the SVM and ROC AUC picks the random forest. The competition scores AUC. Which do you submit?"
+    choices: ["SVM", "Random forest", "Both averaged", "Whichever trained faster"]
+    answer: 1
+    explain: "Compare by the metric that will be used to score you."
+
+  - id: q6
+    type: mcq
+    prompt: "What should you do after choosing the best model by cross-validation?"
+    choices:
+      - "Predict the test file with the fold models"
+      - "Refit it on all of the training file, then predict the test file"
+      - "Tune it on the test file"
+      - "Nothing more"
+    answer: 1
+    explain: "Then prepare the test file with the same fitted pipeline."
