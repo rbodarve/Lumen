@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does a class inherit when it `implements` an interface?"
+    choices:
+      - "The interface's instance fields"
+      - "A contract: method signatures it must provide (plus any default methods)"
+      - "The interface's constructor"
+      - "Nothing"
+    answer: 1
+    explain: "Interfaces carry no instance state or constructors. They define what implementers must do."
+
+  - id: q2
+    type: multi
+    prompt: "Which can a Java interface contain? (choose all that apply)"
+    choices: ["Abstract methods", "default methods with a body", "static methods", "Instance fields", "Constructors"]
+    answer: [0, 1, 2]
+    explain: "Interfaces may hold constants (static final) but not instance fields or constructors."
+
+  - id: q3
+    type: mcq
+    prompt: "What is the fragile base class problem?"
+    choices:
+      - "Base classes cannot be changed after compilation"
+      - "Changes inside a parent class can break subclasses that depend on its internals"
+      - "Interfaces break when a class implements two of them"
+      - "Abstract classes cannot have constructors"
+    answer: 1
+    explain: "Implementation inheritance couples subclasses to the parent's internal behaviour, not just its contract."
+
+  - id: q4
+    type: mcq
+    prompt: "An `Invoice` and an `Employee` share no code but must both be summed by payroll. Best design?"
+    choices:
+      - "Make Employee extend Invoice"
+      - "A common interface Payable with amountDue()"
+      - "Copy the payroll code for each class"
+      - "A static method with instanceof checks"
+    answer: 1
+    explain: "An interface lets unrelated classes be used interchangeably: loose coupling, no fake is-a."
+
+  - id: q5
+    type: short
+    prompt: "How many classes can a Java class `extend` directly? (number)"
+    answer: ["1", "one"]
+    explain: "Single inheritance of classes. A class can implement any number of interfaces."

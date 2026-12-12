@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Series vs DataFrame"
+    back: "Series: one labelled column. DataFrame: a table of Series sharing one row index."
+  - id: c2
+    front: "First three calls on a new dataset"
+    back: "df.head(), df.info() (types, missing values), df.describe() (numeric summary)."
+  - id: c3
+    front: "loc vs iloc"
+    back: "loc: by labels (index and column names). iloc: by integer positions."
+  - id: c4
+    front: "Combine boolean masks in pandas"
+    back: "(cond1) & (cond2), (cond1) | (cond2); parentheses required, not and/or."
+  - id: c5
+    front: "Two ways to handle missing values"
+    back: "fillna(value) (e.g. the median) or dropna(subset=[...])."
+  - id: c6
+    front: "groupby pattern"
+    back: "df.groupby(\"key\")[\"col\"].mean(): split by key, apply mean, combine."
+  - id: c7
+    front: "Which plot for what?"
+    back: "Line: trend over steps. Scatter: relation of two variables. Histogram: distribution. Bar: compare categories."

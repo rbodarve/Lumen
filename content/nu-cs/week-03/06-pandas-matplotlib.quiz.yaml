@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which call shows each column's type and how many non-missing values it has?"
+    choices: ["df.head()", "df.info()", "df.shape", "df.columns"]
+    answer: 1
+    explain: "info() lists dtypes and non-null counts, so missing data is visible at once."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the difference between `df.loc[0]` and `df.iloc[0]`?"
+    choices:
+      - "None"
+      - "loc selects by index label, iloc by integer position"
+      - "loc selects columns, iloc selects rows"
+      - "iloc is deprecated"
+    answer: 1
+    explain: "They agree only when the index is 0, 1, 2, ... After sorting or filtering, they can differ."
+
+  - id: q3
+    type: mcq
+    prompt: "Which expression keeps IT employees with rate above 260?"
+    choices:
+      - "df[df.dept == 'IT' and df.rate > 260]"
+      - "df[(df['dept'] == 'IT') & (df['rate'] > 260)]"
+      - "df[df['dept'] == 'IT' & df['rate'] > 260]"
+      - "df.loc['IT', 260]"
+    answer: 1
+    explain: "Use & on boolean masks and wrap each comparison in parentheses (& binds tighter than ==)."
+
+  - id: q4
+    type: mcq
+    prompt: "Which plot best shows the distribution of one numeric column?"
+    choices: ["Line plot", "Scatter plot", "Histogram", "Pie chart"]
+    answer: 2
+    explain: "A histogram counts how many values fall into each bin."
+
+  - id: q5
+    type: short
+    prompt: "Name the three steps of a groupby operation, in order (three words, comma separated)."
+    answer: ["split, apply, combine", "split,apply,combine", "split apply combine", "split-apply-combine"]
+    explain: "Split the rows by key, apply a function to each group, combine the results."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good reasons to prefer `df['hours'] * df['rate']` over a for loop over rows? (choose all that apply)"
+    choices: ["It runs in fast compiled code", "It is shorter and clearer", "It handles NaN automatically by raising an error", "It is vectorised"]
+    answer: [0, 1, 3]
+    explain: "Vectorised maths is fast and short. NaN does not raise: it propagates (NaN times a number is NaN)."

@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is `7 // 2` in Python?"
+    answer: ["3"]
+    explain: "// is integer (floor) division. 7 / 2 would be 3.5."
+
+  - id: q2
+    type: mcq
+    prompt: "What does `[s for s in [88, 92, 75] if s >= 80]` evaluate to?"
+    choices: ["[88, 92, 75]", "[88, 92]", "[75]", "[True, True, False]"]
+    answer: 1
+    explain: "The comprehension keeps only the items that pass the if."
+
+  - id: q3
+    type: mcq
+    prompt: "`grades = {\"ana\": 92}`. What does `grades.get(\"ben\", 0)` return?"
+    choices: ["None", "0", "It raises KeyError", "92"]
+    answer: 1
+    explain: "get returns the default when the key is missing. grades[\"ben\"] would raise KeyError."
+
+  - id: q4
+    type: multi
+    prompt: "Which statements about Python are true? (choose all that apply)"
+    choices:
+      - "Type hints are checked every time the program runs"
+      - "Indentation defines blocks"
+      - "`with open(...)` closes the file automatically"
+      - "Python has checked exceptions like Java"
+    answer: [1, 2]
+    explain: "Hints are not enforced at run time, and Python has no checked exceptions."
+
+  - id: q5
+    type: mcq
+    prompt: "What does `scores[-1]` return for `scores = [88, 92, 75]`?"
+    choices: ["88", "75", "An IndexError", "[92, 75]"]
+    answer: 1
+    explain: "Negative indexes count from the end; -1 is the last item."
+
+  - id: q6
+    type: mcq
+    prompt: "Which Python feature is closest to a Java record?"
+    choices: ["A dict", "@dataclass(frozen=True)", "A tuple of strings", "A module"]
+    answer: 1
+    explain: "A frozen dataclass generates __init__, __eq__ and __repr__ and forbids changing the fields."

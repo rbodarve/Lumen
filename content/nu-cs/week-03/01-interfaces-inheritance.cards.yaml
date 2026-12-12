@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Interface inheritance vs implementation inheritance"
+    back: "implements: inherit a contract (what). extends: inherit code and state (how), with tighter coupling."
+  - id: c2
+    front: "default method"
+    back: "A method with a body inside an interface (Java 8+); implementers get it for free and may override it."
+  - id: c3
+    front: "Fragile base class problem"
+    back: "Subclasses depend on parent internals, so a harmless-looking change in the parent can break them."
+  - id: c4
+    front: "Prefer composition over inheritance: what does it mean?"
+    back: "Reuse behaviour by holding an object in a field and delegating to it, instead of extending its class."
+  - id: c5
+    front: "Interface vs abstract class: when each?"
+    back: "Interface: a role for unrelated classes. Abstract class: a close family sharing state and code."
+  - id: c6
+    front: "Loose coupling"
+    back: "Code depends on a small contract (interface) rather than on concrete classes, so parts change independently."

@@ -1,0 +1,103 @@
+exercises:
+  - id: e1
+    title: Clean and summarise a payroll table
+    minutes: 25
+    prompt: |
+      Write two functions that take a DataFrame with columns `name`, `dept`, `hours` (may contain missing values) and `rate`:
+      - `clean(df)`: returns a **new** DataFrame where missing `hours` are filled with the median of `hours`, plus a
+        new column `pay = hours * rate`. Do not change the input.
+      - `pay_by_dept(df)`: from a cleaned frame, returns a dict `dept -> total pay` (plain floats).
+
+      For the lesson's table, the missing hours become 40, and `pay_by_dept(clean(df))` is `{"HR": 16240.0, "IT": 22000.0}`.
+    starter: |
+      import pandas as pd
+
+
+      def clean(df):
+          return df
+
+
+      def pay_by_dept(df):
+          return {}
+    checks:
+      - name: "missing hours filled with the median"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"name": ["Ana", "Ben", "Cy", "Dee"], "dept": ["IT", "HR", "IT", "HR"],
+                             "hours": [40, 35, None, 42], "rate": [250.0, 200.0, 300.0, 220.0]})
+          out = student.clean(df)
+          assert out["hours"].isna().sum() == 0, "there are still missing hours"
+          assert out.loc[2, "hours"] == 40, f"Cy's hours are {out.loc[2, 'hours']!r}"
+      - name: "pay column = hours * rate"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"name": ["Ana"], "dept": ["IT"], "hours": [10], "rate": [3.0]})
+          out = student.clean(df)
+          assert "pay" in out.columns, "no pay column"
+          assert out.loc[0, "pay"] == 30.0, f"pay is {out.loc[0, 'pay']!r}"
+      - name: "the input frame is not changed"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"name": ["Ana", "Cy"], "dept": ["IT", "IT"], "hours": [40, None], "rate": [1.0, 1.0]})
+          student.clean(df)
+          assert "pay" not in df.columns and df["hours"].isna().sum() == 1, "clean() modified its input"
+      - name: "pay_by_dept totals"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"name": ["Ana", "Ben", "Cy", "Dee"], "dept": ["IT", "HR", "IT", "HR"],
+                             "hours": [40, 35, None, 42], "rate": [250.0, 200.0, 300.0, 220.0]})
+          got = student.pay_by_dept(student.clean(df))
+          assert got == {"HR": 16240.0, "IT": 22000.0}, f"got {got!r}"
+    hints:
+      - "Start with `out = df.copy()`, so the input stays unchanged."
+      - "`out[\"hours\"] = out[\"hours\"].fillna(out[\"hours\"].median())`."
+      - "`{k: float(v) for k, v in df.groupby(\"dept\")[\"pay\"].sum().items()}`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def clean(df):
+          out = df.copy()
+          out["hours"] = out["hours"].fillna(out["hours"].median())
+          out["pay"] = out["hours"] * out["rate"]
+          return out
+
+
+      def pay_by_dept(df):
+          return {k: float(v) for k, v in df.groupby("dept")["pay"].sum().items()}
+      ```
+
+  - id: e2
+    title: Plot it
+    minutes: 15
+    prompt: |
+      With the cleaned table from exercise 1, make one figure with **two** plots side by side
+      (`fig, (ax1, ax2) = plt.subplots(1, 2)`): a bar chart of total pay per department, and a scatter plot of hours
+      against pay. Label every axis with units, give each plot a title, and save the figure as `payroll.png`.
+    hints:
+      - "`totals = pay_by_dept(cleaned)`, then `ax1.bar(list(totals), list(totals.values()))`."
+      - "`fig.tight_layout()` before saving stops labels from overlapping."
+    solution: |
+      ```python
+      import matplotlib.pyplot as plt
+      import pandas as pd
+
+      df = pd.DataFrame({"name": ["Ana", "Ben", "Cy", "Dee"], "dept": ["IT", "HR", "IT", "HR"],
+                         "hours": [40, 35, None, 42], "rate": [250.0, 200.0, 300.0, 220.0]})
+      df["hours"] = df["hours"].fillna(df["hours"].median())
+      df["pay"] = df["hours"] * df["rate"]
+      totals = df.groupby("dept")["pay"].sum()
+
+      fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 4))
+      ax1.bar(totals.index, totals.values)
+      ax1.set_xlabel("department")
+      ax1.set_ylabel("total weekly pay (PHP)")
+      ax1.set_title("Pay per department")
+      ax2.scatter(df["hours"], df["pay"])
+      ax2.set_xlabel("hours per week")
+      ax2.set_ylabel("weekly pay (PHP)")
+      ax2.set_title("Pay vs hours")
+      fig.tight_layout()
+      fig.savefig("payroll.png", dpi=150)
+      ```

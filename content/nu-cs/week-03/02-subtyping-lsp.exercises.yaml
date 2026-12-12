@@ -1,0 +1,87 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: Show the violation, then fix it
+    minutes: 20
+    prompt: |
+      1. Write the mutable `Rectangle` and `Square extends Rectangle` from the lesson, and a method
+         `stretch(Rectangle r)` that sets width 5, height 4 and returns the area. Print it for both: 20 and 16.
+      2. Redesign with `interface Shape { int area(); }` and two records, `Rect(int w, int h)` and
+         `Square(int side)`. A "stretched" shape is now a **new** object: give `Rect` a method
+         `withWidth(int w)`. Print the areas of `new Rect(5, 4)` and `new Square(4)`: 20 and 16, with no surprises.
+    hints:
+      - "Records have no setters. `withWidth` returns `new Rect(w, h)`."
+      - "Keep the old classes in a separate section of the file, so you can compare both designs."
+    solution: |
+      ```java
+      public class Main {
+          static int stretch(OldRectangle r) { r.setWidth(5); r.setHeight(4); return r.area(); }
+
+          public static void main(String[] args) {
+              System.out.println(stretch(new OldRectangle()));   // 20
+              System.out.println(stretch(new OldSquare()));      // 16: the LSP violation
+
+              Shape a = new Rect(1, 4).withWidth(5);
+              Shape b = new Square(4);
+              System.out.println(a.area() + " " + b.area());     // 20 16
+          }
+      }
+
+      class OldRectangle {
+          protected int w, h;
+          void setWidth(int w) { this.w = w; }
+          void setHeight(int h) { this.h = h; }
+          int area() { return w * h; }
+      }
+
+      class OldSquare extends OldRectangle {
+          @Override void setWidth(int w) { this.w = w; this.h = w; }
+          @Override void setHeight(int h) { this.w = h; this.h = h; }
+      }
+
+      interface Shape { int area(); }
+
+      record Rect(int w, int h) implements Shape {
+          public int area() { return w * h; }
+          Rect withWidth(int w) { return new Rect(w, h); }
+      }
+
+      record Square(int side) implements Shape {
+          public int area() { return side * side; }
+      }
+      ```
+
+  - id: e2
+    title: A sealed hierarchy with a pattern switch
+    minutes: 20
+    prompt: |
+      Model payments as `sealed interface Payment permits Cash, Card, GCash`, with records `Cash(double amount)`,
+      `Card(double amount, String last4)` and `GCash(double amount, String phone)`. Write `static double fee(Payment p)`
+      with a pattern `switch`: cash has no fee, card is 2.5%, GCash is a flat 10 pesos. Print the fees for 1000 of each
+      (0.0, 25.0, 10.0). Then add a fourth record to `permits` and watch the compiler reject the switch until you add a case.
+    hints:
+      - "`case Card c -> c.amount() * 0.025;`"
+      - "Without `default`, the compiler checks that all permitted types are covered."
+    solution: |
+      ```java
+      public class Main {
+          static double fee(Payment p) {
+              return switch (p) {
+                  case Cash c  -> 0;
+                  case Card c  -> c.amount() * 0.025;
+                  case GCash g -> 10;
+              };
+          }
+
+          public static void main(String[] args) {
+              System.out.println(fee(new Cash(1000)));                    // 0.0
+              System.out.println(fee(new Card(1000, "4242")));            // 25.0
+              System.out.println(fee(new GCash(1000, "09171234567")));    // 10.0
+          }
+      }
+
+      sealed interface Payment permits Cash, Card, GCash {}
+      record Cash(double amount) implements Payment {}
+      record Card(double amount, String last4) implements Payment {}
+      record GCash(double amount, String phone) implements Payment {}
+      ```

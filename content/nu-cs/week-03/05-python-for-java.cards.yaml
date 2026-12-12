@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Java `for (int i = 0; i < n; i++)` in Python"
+    back: "for i in range(n):"
+  - id: c2
+    front: "/ vs // in Python"
+    back: "/ always gives a float (7 / 2 = 3.5); // is floor division (7 // 2 = 3)."
+  - id: c3
+    front: "List comprehension shape"
+    back: "[expression for item in iterable if condition]"
+  - id: c4
+    front: "Python constructor and `this`"
+    back: "def __init__(self, ...): and self, passed explicitly as the first parameter."
+  - id: c5
+    front: "Python's try-with-resources"
+    back: "with open(path, encoding=\"utf-8\") as f: ... closes f automatically."
+  - id: c6
+    front: "How does pytest find tests?"
+    back: "Files test_*.py, functions named test_*; failures come from plain assert statements."
+  - id: c7
+    front: "null and && in Python"
+    back: "None (compare with `is None`); and / or / not."

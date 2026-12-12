@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: |
+      `Printer` has `print(Shape s)` and `print(Circle c)`. What does this print?
+
+      ```java
+      Shape s = new Circle(1);
+      new Printer().print(s);
+      ```
+    choices: ["the Circle version", "the Shape version", "a compile error", "both"]
+    answer: 1
+    explain: "Overloads are chosen at compile time from the declared type (Shape). Only overrides use the run-time type."
+
+  - id: q2
+    type: mcq
+    prompt: "In the Visitor pattern, why does `Circle.accept(v)` call `v.visit(this)` in every class instead of once in a parent?"
+    choices:
+      - "To save memory"
+      - "Inside Circle, `this` has the static type Circle, so the compiler picks visit(Circle)"
+      - "Java forbids inherited accept methods"
+      - "It makes the visitor run in parallel"
+    answer: 1
+    explain: "Written once in a parent, `this` would be typed as the parent and the wrong overload would be chosen."
+
+  - id: q3
+    type: mcq
+    prompt: "What does `final` on a template method achieve?"
+    choices:
+      - "Subclasses must override it"
+      - "Subclasses cannot change the order of steps, only the steps they are allowed to override"
+      - "The method runs faster"
+      - "The class cannot be subclassed"
+    answer: 1
+    explain: "The skeleton stays fixed. The abstract or overridable steps vary."
+
+  - id: q4
+    type: multi
+    prompt: "Which are true? (choose all that apply)"
+    choices:
+      - "An abstract class can have constructors and fields"
+      - "You can instantiate an abstract class with new"
+      - "Adding a new operation to a Visitor design needs no change in the shape classes"
+      - "Adding a new shape to a Visitor design means changing every visitor"
+    answer: [0, 2, 3]
+    explain: "Abstract classes cannot be instantiated directly. Visitors make operations cheap to add and types expensive."
+
+  - id: q5
+    type: short
+    prompt: "What is the name of the design pattern that implements double dispatch with accept/visit methods?"
+    answer: ["Visitor", "visitor", "Visitor pattern"]
+    explain: "Visitor: elements accept a visitor, and the visitor has one visit method per element type."

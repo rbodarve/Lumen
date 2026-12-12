@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Abstraction"
+    back: "Expose the essential operations; hide the details so they can change."
+  - id: c2
+    front: "Template method pattern"
+    back: "A final method in the parent fixes the algorithm's steps; subclasses override only the varying steps."
+  - id: c3
+    front: "Overriding vs overloading: when is each resolved?"
+    back: "Overrides: run time, from the receiver's class. Overloads: compile time, from the declared argument types."
+  - id: c4
+    front: "Single vs double dispatch"
+    back: "Single: one object's run-time type picks the method. Double: two run-time types, done with two chained virtual calls."
+  - id: c5
+    front: "Visitor pattern: what is cheap and what is expensive to add?"
+    back: "Cheap: a new operation (new visitor). Expensive: a new element type (every visitor changes)."
+  - id: c6
+    front: "Modern alternative to Visitor in Java 21"
+    back: "A sealed interface + pattern matching switch; the compiler checks all cases."

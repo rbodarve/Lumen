@@ -1,0 +1,108 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: Draw it, then code it
+    minutes: 25
+    prompt: |
+      A **Company** has many **Departments** (created and owned by the company). A department has many **Employees**,
+      who can move between departments (so they exist on their own). Every employee is a **Person**. Employees and
+      Contractors are both **Payable**.
+      1. Draw the UML class diagram as ASCII or on paper: the right arrow for each relation and multiplicities.
+      2. Write the Java skeleton (fields and class headers only).
+    hints:
+      - "Company–Department: composition. Department–Employee: aggregation."
+      - "Employee–Person: inheritance. Employee/Contractor–Payable: realisation."
+    solution: |
+      ```
+      Company 1 ◆──── 1..* Department 1 ◇──── * Employee ───▷ Person
+                                                  ┆
+      Contractor - - - - - - - - - - - - - - - - -┼- - -▷ «interface» Payable
+                                       Employee - ┘
+      ```
+
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              Company c = new Company();
+              c.addDepartment("IT").hire(new Employee("Ana"));
+              System.out.println(c.departments.get(0).staff.size());   // 1
+          }
+      }
+
+      interface Payable { double amountDue(); }
+
+      class Person {
+          final String name;
+          Person(String name) { this.name = name; }
+      }
+
+      class Employee extends Person implements Payable {
+          Employee(String name) { super(name); }
+          public double amountDue() { return 0; }
+      }
+
+      class Contractor implements Payable {
+          public double amountDue() { return 0; }
+      }
+
+      class Department {
+          final String name;
+          final java.util.List<Employee> staff = new java.util.ArrayList<>();   // aggregation: employees live on
+          Department(String name) { this.name = name; }
+          Department hire(Employee e) { staff.add(e); return this; }
+      }
+
+      class Company {
+          final java.util.List<Department> departments = new java.util.ArrayList<>();   // composition
+          Department addDepartment(String name) {        // the company creates and owns its departments
+              Department d = new Department(name);
+              departments.add(d);
+              return d;
+          }
+      }
+      ```
+
+  - id: e2
+    title: Strategy and Observer together
+    minutes: 25
+    prompt: |
+      Write a `PriceBoard` that holds a price, a `Discount` strategy (`double apply(double)`) and a list of observers
+      (`Consumer<String>`). `setDiscount` changes the strategy, and `setPrice` stores a new price. Both notify every
+      observer with the text `final price: X.XX`. Subscribe two observers (one prints `A: ...`, one `B: ...`). Set the
+      price to 1000 with no discount, then switch to a 20% student discount. Expected last two lines:
+      `A: final price: 800.00` and `B: final price: 800.00`.
+    hints:
+      - "Keep a private `notifyAll()` helper. Don't name it `notify`: `Object` already has a final `notify()`."
+      - "Start with the identity strategy `p -> p`."
+    solution: |
+      ```java
+      import java.util.*;
+      import java.util.function.Consumer;
+
+      public class Main {
+          public static void main(String[] args) {
+              PriceBoard b = new PriceBoard();
+              b.subscribe(s -> System.out.println("A: " + s));
+              b.subscribe(s -> System.out.println("B: " + s));
+              b.setPrice(1000);
+              b.setDiscount(p -> p * 0.8);
+          }
+      }
+
+      interface Discount { double apply(double price); }
+
+      class PriceBoard {
+          private double price;
+          private Discount discount = p -> p;
+          private final List<Consumer<String>> observers = new ArrayList<>();
+
+          void subscribe(Consumer<String> o) { observers.add(o); }
+          void setPrice(double p) { price = p; notifyAllObservers(); }
+          void setDiscount(Discount d) { discount = d; notifyAllObservers(); }
+
+          private void notifyAllObservers() {
+              String msg = String.format("final price: %.2f", discount.apply(price));
+              observers.forEach(o -> o.accept(msg));
+          }
+      }
+      ```

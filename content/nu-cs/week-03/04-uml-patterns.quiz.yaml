@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A House creates its Rooms, and the Rooms are destroyed with the House. Which UML relationship fits?"
+    choices: ["Dependency", "Aggregation (hollow diamond)", "Composition (filled diamond)", "Realisation"]
+    answer: 2
+    explain: "Composition is a whole/part relation where the parts share the whole's lifetime."
+
+  - id: q2
+    type: mcq
+    prompt: "In a UML class box, what does `- salary: double` mean?"
+    choices:
+      - "A public method returning double"
+      - "A private attribute named salary of type double"
+      - "A protected attribute"
+      - "A deleted attribute"
+    answer: 1
+    explain: "- means private, + public, # protected, ~ package."
+
+  - id: q3
+    type: multi
+    prompt: "Which are behavioural patterns? (choose all that apply)"
+    choices: ["Observer", "Strategy", "Singleton", "Adapter", "Visitor"]
+    answer: [0, 1, 4]
+    explain: "Singleton is creational. Adapter is structural."
+
+  - id: q4
+    type: mcq
+    prompt: "A checkout must apply a student, senior or no discount, chosen at run time. Which pattern fits?"
+    choices: ["Singleton", "Strategy", "Facade", "Prototype"]
+    answer: 1
+    explain: "Strategy wraps interchangeable algorithms behind one interface. A lambda can be the strategy."
+
+  - id: q5
+    type: mcq
+    prompt: "Why are Singletons often discouraged?"
+    choices:
+      - "Java does not support them"
+      - "They act as hidden global state and make testing and replacement harder"
+      - "They use too much memory"
+      - "They cannot have methods"
+    answer: 1
+    explain: "Passing dependencies in explicitly usually gives cleaner, more testable code."
+
+  - id: q6
+    type: short
+    prompt: "Swing's addActionListener is an example of which design pattern?"
+    answer: ["Observer", "observer", "Observer pattern"]
+    explain: "Listeners subscribe, and the button notifies all of them when it is clicked."

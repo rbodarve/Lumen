@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "UML visibility symbols"
+    back: "+ public, - private, # protected, ~ package."
+  - id: c2
+    front: "Aggregation vs composition"
+    back: "Both whole/part. Aggregation (hollow diamond): parts can live alone. Composition (filled): parts die with the whole."
+  - id: c3
+    front: "Inheritance vs realisation arrows"
+    back: "Solid line with hollow triangle = extends. Dashed line with hollow triangle = implements."
+  - id: c4
+    front: "Three design pattern families"
+    back: "Creational (object creation), structural (composition of classes/objects), behavioural (interaction and responsibility)."
+  - id: c5
+    front: "Factory Method"
+    back: "A method decides which concrete class to create; callers depend only on the interface."
+  - id: c6
+    front: "Strategy"
+    back: "Interchangeable algorithms behind one interface, chosen at run time (often a lambda in Java)."
+  - id: c7
+    front: "Observer"
+    back: "Subscribers register with a subject and are notified of every change (e.g. Swing listeners)."

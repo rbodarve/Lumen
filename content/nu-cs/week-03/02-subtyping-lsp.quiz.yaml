@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A parent's `withdraw(amount)` accepts any positive amount. A subclass override throws for amounts above 1000. Which LSP rule does it break?"
+    choices:
+      - "It weakens the postcondition"
+      - "It strengthens the precondition"
+      - "It breaks the invariant"
+      - "None: this is allowed"
+    answer: 1
+    explain: "It rejects inputs the parent accepted, so code written for the parent can fail."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does a mutable `Square extends Rectangle` violate LSP?"
+    choices:
+      - "Squares have fewer fields"
+      - "setWidth on a Square also changes the height, breaking what Rectangle callers rely on"
+      - "Java forbids overriding setters"
+      - "A square is not a rectangle mathematically"
+    answer: 1
+    explain: "Code that sets width 5 and height 4 expects area 20. A Square gives 16."
+
+  - id: q3
+    type: multi
+    prompt: "Which are allowed in an overriding method under LSP? (choose all that apply)"
+    choices:
+      - "Accepting a wider range of inputs"
+      - "Guaranteeing more than the parent promised"
+      - "Throwing a new checked exception the parent did not declare"
+      - "Breaking the class invariant for efficiency"
+    answer: [0, 1]
+    explain: "Weaker preconditions and stronger postconditions are safe. New checked exceptions are rejected by the compiler. Broken invariants surprise every caller."
+
+  - id: q4
+    type: mcq
+    prompt: "What does `sealed interface Shape permits Circle, Rect` give you?"
+    choices:
+      - "Faster method calls"
+      - "Only Circle and Rect may implement Shape, so a switch over Shape can be checked for completeness"
+      - "Shape objects become immutable"
+      - "Shape can no longer be used polymorphically"
+    answer: 1
+    explain: "With a closed set of subtypes, a pattern switch needs no default, and a missing case is a compile error."
+
+  - id: q5
+    type: mcq
+    prompt: "What does `if (s instanceof Circle c)` do?"
+    choices:
+      - "Creates a new Circle"
+      - "Tests the type and, if it matches, binds s to the variable c already cast to Circle"
+      - "Throws ClassCastException if s is not a Circle"
+      - "Compares s with c using equals"
+    answer: 1
+    explain: "Pattern matching for instanceof (Java 16+) combines the test and the cast."

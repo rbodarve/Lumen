@@ -1,0 +1,102 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: A template method for grading
+    minutes: 20
+    prompt: |
+      Write an abstract class `Grader` with a final method `String grade(double score)` that (1) checks `0 <= score <= 100`
+      (throw IllegalArgumentException otherwise), (2) calls the abstract `String letter(double score)`, and (3) returns
+      `"<score> -> <letter>"`. Write two subclasses: `PointGrader`, with this example scale (>= 95 "4.0", >= 89 "3.5", >= 83 "3.0", >= 78 "2.5",
+      >= 72 "2.0", >= 66 "1.5", >= 60 "1.0", else "R") and `PassFailGrader` (>= 60 "PASS", else "FAIL").
+      Print `grade(91)` for both, and show that `grade(120)` throws.
+    hints:
+      - "The validation lives once, in the final template method. Subclasses only map a valid score to a letter."
+      - "Format the score with `String.format(\"%.0f\", score)`."
+    solution: |
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              System.out.println(new PointGrader().grade(91));        // 91 -> 3.5
+              System.out.println(new PassFailGrader().grade(91));  // 91 -> PASS
+              try { new PointGrader().grade(120); }
+              catch (IllegalArgumentException e) { System.out.println("rejected: " + e.getMessage()); }
+          }
+      }
+
+      abstract class Grader {
+          final String grade(double score) {
+              if (score < 0 || score > 100) throw new IllegalArgumentException("score must be 0-100, got " + score);
+              return String.format("%.0f", score) + " -> " + letter(score);
+          }
+          abstract String letter(double score);
+      }
+
+      class PointGrader extends Grader {
+          String letter(double s) {
+              if (s >= 95) return "4.0";
+              if (s >= 89) return "3.5";
+              if (s >= 83) return "3.0";
+              if (s >= 78) return "2.5";
+              if (s >= 72) return "2.0";
+              if (s >= 66) return "1.5";
+              if (s >= 60) return "1.0";
+              return "R";
+          }
+      }
+
+      class PassFailGrader extends Grader {
+          String letter(double s) { return s >= 60 ? "PASS" : "FAIL"; }
+      }
+      ```
+
+  - id: e2
+    title: A visitor and a switch for the same job
+    minutes: 30
+    prompt: |
+      Using `Circle(double r)` and `Rect(double w, double h)`, write a `Perimeter` visitor (as in the lesson's `Area`)
+      and a static method `perimeter(Shape s)` that does the same job with a pattern switch over a sealed `Shape`.
+      Print both results for `new Circle(1)` and `new Rect(2, 3)`: 6.28 and 10.00.
+    hints:
+      - "The shape interface can be sealed **and** have an `accept` method: the two approaches can coexist."
+      - "Circle perimeter: `2 * Math.PI * r`. Rectangle: `2 * (w + h)`."
+    solution: |
+      ```java
+      public class Main {
+          static double perimeter(Shape s) {
+              return switch (s) {
+                  case Circle c -> 2 * Math.PI * c.r();
+                  case Rect r   -> 2 * (r.w() + r.h());
+              };
+          }
+
+          public static void main(String[] args) {
+              for (Shape s : new Shape[] {new Circle(1), new Rect(2, 3)}) {
+                  System.out.printf("%.2f %.2f%n", s.accept(new Perimeter()), perimeter(s));
+              }
+              // 6.28 6.28
+              // 10.00 10.00
+          }
+      }
+
+      sealed interface Shape permits Circle, Rect {
+          <R> R accept(ShapeVisitor<R> v);
+      }
+
+      record Circle(double r) implements Shape {
+          public <R> R accept(ShapeVisitor<R> v) { return v.visit(this); }
+      }
+
+      record Rect(double w, double h) implements Shape {
+          public <R> R accept(ShapeVisitor<R> v) { return v.visit(this); }
+      }
+
+      interface ShapeVisitor<R> {
+          R visit(Circle c);
+          R visit(Rect r);
+      }
+
+      class Perimeter implements ShapeVisitor<Double> {
+          public Double visit(Circle c) { return 2 * Math.PI * c.r(); }
+          public Double visit(Rect r)   { return 2 * (r.w() + r.h()); }
+      }
+      ```

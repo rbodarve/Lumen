@@ -1,0 +1,135 @@
+exercises:
+  - id: e1
+    title: Grades with dicts and comprehensions
+    minutes: 20
+    prompt: |
+      Write three functions:
+      - `average(scores)`: the mean of a list of numbers, or `0.0` for an empty list.
+      - `passed(grades, cutoff=75)`: from a dict `name -> score`, a **sorted** list of names with score >= cutoff.
+      - `letter_counts(words)`: a dict mapping each first letter (lowercase) to how many words start with it.
+
+      Examples: `average([80, 90])` → `85.0`; `passed({"ana": 92, "ben": 70, "cy": 75})` → `["ana", "cy"]`;
+      `letter_counts(["Ana", "apple", "Ben"])` → `{"a": 2, "b": 1}`.
+    starter: |
+      def average(scores):
+          return None
+
+
+      def passed(grades, cutoff=75):
+          return None
+
+
+      def letter_counts(words):
+          return None
+    checks:
+      - name: "average([80, 90]) == 85.0"
+        code: |
+          got = student.average([80, 90])
+          assert got == 85.0, f"got {got!r}"
+      - name: "average([]) == 0.0"
+        code: |
+          got = student.average([])
+          assert got == 0.0, f"got {got!r}"
+      - name: "passed with the default cutoff"
+        code: |
+          got = student.passed({"ana": 92, "ben": 70, "cy": 75})
+          assert got == ["ana", "cy"], f"got {got!r}"
+      - name: "passed with cutoff=90"
+        code: |
+          got = student.passed({"ana": 92, "ben": 70, "cy": 75}, cutoff=90)
+          assert got == ["ana"], f"got {got!r}"
+      - name: "letter_counts ignores case"
+        code: |
+          got = student.letter_counts(["Ana", "apple", "Ben"])
+          assert got == {"a": 2, "b": 1}, f"got {got!r}"
+    hints:
+      - "`sum(xs) / len(xs) if xs else 0.0`."
+      - "`sorted(name for name, s in grades.items() if s >= cutoff)`."
+      - "For counts: `counts[k] = counts.get(k, 0) + 1`, or `collections.Counter`."
+    solution: |
+      ```python
+      def average(scores):
+          return sum(scores) / len(scores) if scores else 0.0
+
+
+      def passed(grades, cutoff=75):
+          return sorted(name for name, s in grades.items() if s >= cutoff)
+
+
+      def letter_counts(words):
+          counts = {}
+          for w in words:
+              k = w[0].lower()
+              counts[k] = counts.get(k, 0) + 1
+          return counts
+      ```
+
+  - id: e2
+    title: An account class with validation
+    minutes: 20
+    prompt: |
+      Write a class `Account(owner, balance=0.0)` with `deposit(amount)` and `withdraw(amount)`. Both raise `ValueError`
+      for amounts <= 0, and `withdraw` raises `ValueError` if the balance would go below 0. Give it a read-only
+      `balance` property. (The same rules as the Java Account in week 1, now in Python.)
+    starter: |
+      class Account:
+          def __init__(self, owner, balance=0.0):
+              pass
+    checks:
+      - name: "deposit then withdraw"
+        code: |
+          a = student.Account("Ana")
+          a.deposit(500)
+          a.withdraw(200)
+          assert a.balance == 300, f"balance is {a.balance!r}"
+      - name: "withdrawing too much raises ValueError and keeps the balance"
+        code: |
+          a = student.Account("Ben", 100)
+          try:
+              a.withdraw(1000)
+              raise AssertionError("no ValueError raised")
+          except ValueError:
+              pass
+          assert a.balance == 100, f"balance changed to {a.balance!r}"
+      - name: "a non-positive deposit raises ValueError"
+        code: |
+          a = student.Account("Cy")
+          try:
+              a.deposit(0)
+              raise AssertionError("no ValueError raised")
+          except ValueError:
+              pass
+      - name: "balance is read-only"
+        code: |
+          a = student.Account("Dee", 10)
+          try:
+              a.balance = 999
+              raise AssertionError("balance could be assigned")
+          except AttributeError:
+              pass
+    hints:
+      - "Store the value in `self._balance`, and expose it with a `@property` that has no setter."
+      - "Check the amount first, then the balance, and only then change `self._balance`."
+    solution: |
+      ```python
+      class Account:
+          def __init__(self, owner, balance=0.0):
+              self.owner = owner
+              self._balance = balance
+
+          @property
+          def balance(self):
+              return self._balance
+
+          def deposit(self, amount):
+              if amount <= 0:
+                  raise ValueError("amount must be positive")
+              self._balance += amount
+
+          def withdraw(self, amount):
+              if amount <= 0:
+                  raise ValueError("amount must be positive")
+              if amount > self._balance:
+                  raise ValueError("not enough money")
+              self._balance -= amount
+      ```

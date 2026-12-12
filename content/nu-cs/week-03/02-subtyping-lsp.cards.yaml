@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Liskov substitution principle"
+    back: "Objects of a subtype must be usable wherever the parent type is expected, without breaking correct code."
+  - id: c2
+    front: "Precondition, postcondition, invariant"
+    back: "Must hold before a call; guaranteed after it; always true for the object."
+  - id: c3
+    front: "LSP rule for preconditions and postconditions"
+    back: "An override may weaken preconditions and strengthen postconditions, never the reverse."
+  - id: c4
+    front: "Fix for Square extends Rectangle"
+    back: "Make the shapes immutable records, or relate them only through a shared interface (Shape)."
+  - id: c5
+    front: "Sealed type"
+    back: "`sealed interface X permits A, B`: only listed types may implement it; switches can be checked for completeness."
+  - id: c6
+    front: "Pattern matching for instanceof"
+    back: "`if (o instanceof Circle c) { c.r(); }`: test and cast in one step."

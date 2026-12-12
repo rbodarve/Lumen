@@ -1,0 +1,81 @@
+# Java exercises: Lumen's checker runs Python only, so check yourself against the solution.
+exercises:
+  - id: e1
+    title: One interface, three unrelated classes
+    minutes: 25
+    prompt: |
+      Write an interface `Shippable` with `double weightKg()` and a default method `double shippingCost()` that charges
+      50 pesos plus 20 pesos per kg. Implement it in three unrelated types: a record `Book(String title, double weightKg)`,
+      a class `Laptop` (weight 2.2 kg, fixed), and a record `Box(List<Shippable> items)` whose weight is the sum of its items.
+      Print the shipping cost of a box with two books (0.5 kg and 1.2 kg) and a laptop. Expected: 128.00.
+    hints:
+      - "A record component named `weightKg` already gives you a `weightKg()` method that satisfies the interface."
+      - "Box: `items.stream().mapToDouble(Shippable::weightKg).sum()`."
+      - "Total weight: 0.5 + 1.2 + 2.2 = 3.9 kg, so 50 + 20 × 3.9 = 128."
+    solution: |
+      ```java
+      import java.util.List;
+
+      public class Main {
+          public static void main(String[] args) {
+              Box box = new Box(List.of(new Book("Java", 0.5), new Book("Python", 1.2), new Laptop()));
+              System.out.println(String.format("%.2f", box.shippingCost()));   // 50 + 20 * 3.9 = 128.00
+          }
+      }
+
+      interface Shippable {
+          double weightKg();
+          default double shippingCost() { return 50 + 20 * weightKg(); }
+      }
+
+      record Book(String title, double weightKg) implements Shippable {}
+
+      class Laptop implements Shippable {
+          public double weightKg() { return 2.2; }
+      }
+
+      record Box(List<Shippable> items) implements Shippable {
+          public double weightKg() { return items.stream().mapToDouble(Shippable::weightKg).sum(); }
+      }
+      ```
+
+  - id: e2
+    title: Replace inheritance with composition
+    minutes: 25
+    prompt: |
+      This design uses inheritance to add logging: `class LoggingList extends ArrayList<String>` overrides `add` to print
+      each item. Calling `addAll(List.of("a", "b"))` may print nothing or print twice, depending on how `ArrayList`
+      implements `addAll` inside. Rewrite it with composition: a class `LoggingList` that **holds** a `List<String>`,
+      offers `add`, `addAll` and `size`, and prints exactly one line per added item. Test `add("x")` then
+      `addAll(List.of("a", "b"))`: three lines, size 3.
+    hints:
+      - "Keep a `private final List<String> inner = new ArrayList<>();`."
+      - "Your `addAll` loops and calls your own `add`, so the count is always right."
+    solution: |
+      ```java
+      import java.util.*;
+
+      public class Main {
+          public static void main(String[] args) {
+              LoggingList l = new LoggingList();
+              l.add("x");
+              l.addAll(List.of("a", "b"));
+              System.out.println("size " + l.size());   // added x, added a, added b, size 3
+          }
+      }
+
+      class LoggingList {
+          private final List<String> inner = new ArrayList<>();
+
+          public void add(String s) {
+              System.out.println("added " + s);
+              inner.add(s);
+          }
+
+          public void addAll(Collection<String> items) {
+              for (String s : items) add(s);
+          }
+
+          public int size() { return inner.size(); }
+      }
+      ```
