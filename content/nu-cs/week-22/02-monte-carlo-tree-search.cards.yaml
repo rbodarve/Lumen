@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The four MCTS phases"
+    back: "Selection (UCT down the tree), expansion (add a child), simulation (random rollout), backpropagation (update visits and wins)."
+  - id: c2
+    front: "UCT formula"
+    back: "wins/visits + c·sqrt(ln(parent visits)/visits); c = √2 by default; unvisited children score ∞."
+  - id: c3
+    front: "Two-player backpropagation"
+    back: "Store wins from the view of the player who moved into the node; flip the result (1 − r) at each level."
+  - id: c4
+    front: "Final move choice in MCTS"
+    back: "The root child with the most visits."
+  - id: c5
+    front: "One-pile Nim (take 1–3, last stone wins)"
+    back: "Multiples of 4 lose for the mover; otherwise take n mod 4."
+  - id: c6
+    front: "10¹²⁰ for chess"
+    back: "Shannon's estimate of possible games, not positions (positions ≈ 10⁴⁴–10⁴⁷)."

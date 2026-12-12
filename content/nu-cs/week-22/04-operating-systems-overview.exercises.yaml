@@ -1,0 +1,76 @@
+exercises:
+  - id: e1
+    title: Paging address translation
+    minutes: 10
+    prompt: |
+      Write `translate(address, page_size, page_table)`. Split the logical `address` into page number and offset, look up the frame
+      in `page_table` (a list indexed by page number) and return the physical address. Raise `IndexError` if the page number is not
+      in the table.
+    starter: |
+      def translate(address, page_size, page_table):
+          return address
+    checks:
+      - name: "lesson example and more"
+        code: |
+          assert student.translate(2100, 1024, [5, 2, 7]) == 7220
+          assert student.translate(1030, 1024, [5, 2, 7]) == 2054
+          assert student.translate(0, 4096, [3]) == 12288
+      - name: "page not in table"
+        code: |
+          try:
+              student.translate(5000, 1024, [5, 2, 7])
+          except IndexError:
+              pass
+          else:
+              raise AssertionError("expected IndexError")
+    hints:
+      - "`page, offset = divmod(address, page_size)`."
+    solution: |
+      ```python
+      def translate(address, page_size, page_table):
+          page, offset = divmod(address, page_size)
+          if page >= len(page_table):
+              raise IndexError(page)
+          return page_table[page] * page_size + offset
+      ```
+
+  - id: e2
+    title: First-fit allocation
+    minutes: 15
+    prompt: |
+      Write `first_fit(holes, requests)`. `holes` is a list of free block sizes in address order. For each request, use the first hole
+      at least as big as the request and shrink it by the request size. Return a tuple `(placed, remaining)`: `placed` lists, for each
+      request, the index of the hole used (or `None` if none fits); `remaining` is the list of hole sizes at the end. Do not change the
+      input list.
+    starter: |
+      def first_fit(holes, requests):
+          return [None] * len(requests), list(holes)
+    checks:
+      - name: "lesson example"
+        code: |
+          holes = [100, 500, 200, 300, 600]
+          placed, rem = student.first_fit(holes, [212, 417, 112, 426])
+          assert placed == [1, 4, 1, None]
+          assert rem == [100, 176, 200, 300, 183]
+          assert holes == [100, 500, 200, 300, 600]
+      - name: "exact fit leaves a zero hole"
+        code: |
+          placed, rem = student.first_fit([50, 80], [80, 50, 1])
+          assert placed == [1, 0, None] and rem == [0, 0]
+    hints:
+      - "Copy the list, then for each request loop over indices until one fits."
+    solution: |
+      ```python
+      def first_fit(holes, requests):
+          rem = list(holes)
+          placed = []
+          for req in requests:
+              for i, size in enumerate(rem):
+                  if size >= req:
+                      rem[i] -= req
+                      placed.append(i)
+                      break
+              else:
+                  placed.append(None)
+          return placed, rem
+      ```

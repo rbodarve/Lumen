@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "MC target vs TD target"
+    back: "MC: the actual return at episode end. TD: R + γ·V(next), the next estimate (bootstrapping)."
+  - id: c2
+    front: "Driving home (S&B Ex. 6.1) changes, step size 1"
+    back: "Predicted totals 30, 40, 35, 40, 43; actual 43. MC: +13, +3, +8, +3, 0. TD: +10, −5, +5, +3, 0."
+  - id: c3
+    front: "Target policy"
+    back: "The policy whose values are being learned (greedy in Q-learning)."
+  - id: c4
+    front: "Behaviour policy"
+    back: "The policy that chooses the actions and generates data (ε-greedy in Q-learning)."
+  - id: c5
+    front: "Q-learning on the 3 × 4 grid (γ 0.9, α 0.5, ε 0.3)"
+    back: "Main route exact after 50 episodes; off-route corner (2,3) still 0.364 vs 0.729 after 500."
+  - id: c6
+    front: "Why a discount removes the stand-still trap"
+    back: "Staying put is worth γ·V(s) < V(s), so moving towards the goal always looks better."

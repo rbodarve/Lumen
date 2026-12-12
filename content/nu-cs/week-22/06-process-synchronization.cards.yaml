@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Race condition"
+    back: "The result depends on the timing of concurrent accesses to shared data; e.g. a lost update on counter += 1."
+  - id: c2
+    front: "Critical-section requirements"
+    back: "Mutual exclusion, progress, bounded waiting."
+  - id: c3
+    front: "Semaphore operations"
+    back: "wait: decrement, block if it would go below 0. signal: increment, wake a waiter."
+  - id: c4
+    front: "Bounded-buffer semaphores"
+    back: "empty = N, full = 0, mutex = 1. Producer: wait(empty), wait(mutex) … signal(mutex), signal(full)."
+  - id: c5
+    front: "Readers–writers rule"
+    back: "Many readers together, or one writer alone. Simple solution can starve writers."
+  - id: c6
+    front: "Independent vs cooperating processes (textbook)"
+    back: "Independent: shares no data. Cooperating: shares data and needs synchronisation."

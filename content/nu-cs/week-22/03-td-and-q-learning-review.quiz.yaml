@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Driving home: what is the TD change to the 'reach car' prediction (40) when the next prediction is 35?"
+    choices:
+      - "+3"
+      - "−5"
+      - "+13"
+      - "0"
+    answer: 1
+    explain: "TD moves towards the next prediction: 35 − 40 = −5."
+
+  - id: q2
+    type: short
+    prompt: "Driving home: what is the Monte Carlo change to the 'leave office' prediction (30)? The trip took 43 minutes."
+    answer: ["13", "+13"]
+    explain: "MC moves towards the actual outcome: 43 − 30."
+
+  - id: q3
+    type: mcq
+    prompt: "Which policy does Q-learning learn the values of?"
+    choices:
+      - "The ε-greedy behaviour policy"
+      - "The greedy target policy"
+      - "A random policy"
+      - "The policy of the teacher"
+    answer: 1
+    explain: "The max in its target assumes greedy action from the next state."
+
+  - id: q4
+    type: mcq
+    prompt: "The module's slide says the behaviour policy is the one the agent is trying to learn. Is that right?"
+    choices:
+      - "Yes"
+      - "No: that is the target policy; the behaviour policy generates the actions"
+      - "Only for SARSA"
+      - "Only with a model"
+    answer: 1
+    explain: "The slide swaps the two definitions."
+
+  - id: q5
+    type: short
+    prompt: "Q-learning on the 3 × 4 grid after 500 episodes: the corner (2, 3) is 0.364. What is its true optimal value (γ = 0.9)?"
+    answer: ["0.729"]
+    explain: "Left to (2, 2) worth 0.81, times 0.9."
+
+  - id: q6
+    type: multi
+    prompt: "Which are advantages of TD over Monte Carlo listed in the module? Select all."
+    choices:
+      - "Learns from incomplete episodes"
+      - "Can update online, step by step"
+      - "Needs the full model of the MDP"
+      - "Usually converges faster than constant-α MC in practice"
+    answer: [0, 1, 3]
+    explain: "TD is model-free, so needing a model is wrong."

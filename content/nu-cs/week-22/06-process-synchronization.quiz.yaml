@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Two threads each do read, add 1, write on a counter starting at 0. Of all 20 interleavings, how many give the correct final value 2?"
+    answer: ["2"]
+    explain: "Only the two serial orders; the other 18 lose an update."
+
+  - id: q2
+    type: multi
+    prompt: "Which are the three requirements of a critical-section solution? Select all."
+    choices:
+      - "Mutual exclusion"
+      - "Progress"
+      - "Bounded waiting"
+      - "Maximum throughput"
+    answer: [0, 1, 2]
+    explain: "Throughput is a scheduling criterion, not a correctness requirement."
+
+  - id: q3
+    type: mcq
+    prompt: "A counting semaphore starts at 3. What does that allow?"
+    choices:
+      - "Exactly one process in at a time"
+      - "Up to three processes in at once"
+      - "Three signals before any wait"
+      - "Nothing until it reaches 0"
+    answer: 1
+    explain: "Each wait decrements; the fourth waiter blocks at 0."
+
+  - id: q4
+    type: mcq
+    prompt: "In the bounded buffer, why must a producer wait on `empty` before `mutex`?"
+    choices:
+      - "It is faster"
+      - "Otherwise a producer could sleep holding the mutex on a full buffer, and no consumer could enter: deadlock"
+      - "Semaphores must be taken alphabetically"
+      - "To let readers in"
+    answer: 1
+    explain: "Holding the lock while blocked prevents the very action that would unblock you."
+
+  - id: q5
+    type: mcq
+    prompt: "In most textbooks, which processes need synchronisation?"
+    choices:
+      - "Independent processes"
+      - "Cooperating processes that share data"
+      - "Only kernel processes"
+      - "Only CPU-bound processes"
+    answer: 1
+    explain: "Independent processes share nothing."
+
+  - id: q6
+    type: mcq
+    prompt: "When is a spinlock a good choice?"
+    choices:
+      - "For long waits on a single-core machine"
+      - "For very short waits, typically in the kernel on multicore machines"
+      - "For readers only"
+      - "For network I/O"
+    answer: 1
+    explain: "Busy-waiting wastes CPU; it only pays off when the wait is shorter than a context switch."

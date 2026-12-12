@@ -1,0 +1,104 @@
+exercises:
+  - id: e1
+    title: The UCT score
+    minutes: 10
+    prompt: |
+      Write `uct(wins, visits, parent_visits, c=math.sqrt(2))`. Return `float("inf")` when `visits` is 0. Otherwise return
+      `wins / visits + c * sqrt(ln(parent_visits) / visits)`.
+    starter: |
+      import math
+
+
+      def uct(wins, visits, parent_visits, c=math.sqrt(2)):
+          return wins / max(visits, 1)
+    checks:
+      - name: "values"
+        code: |
+          import math
+          assert student.uct(0, 0, 10) == float("inf")
+          assert abs(student.uct(3, 4, 20, c=1) - (0.75 + math.sqrt(math.log(20) / 4))) < 1e-9
+          assert abs(student.uct(5, 10, 100) - (0.5 + math.sqrt(2) * math.sqrt(math.log(100) / 10))) < 1e-9
+      - name: "exploration term favours rarely visited children"
+        code: |
+          assert student.uct(1, 2, 50) > student.uct(10, 20, 50)
+    hints:
+      - "Use `math.log` (natural log) and `math.sqrt`."
+    solution: |
+      ```python
+      import math
+
+
+      def uct(wins, visits, parent_visits, c=math.sqrt(2)):
+          if visits == 0:
+              return float("inf")
+          return wins / visits + c * math.sqrt(math.log(parent_visits) / visits)
+      ```
+
+  - id: e2
+    title: MCTS for one-pile Nim
+    minutes: 30
+    prompt: |
+      Write `mcts_move(n, iters=2000, seed=0)` for one-pile Nim: take 1, 2 or 3 stones (never more than are left); whoever takes the
+      last stone wins. Implement the four phases with UCT (c = √2) and random rollouts from `random.Random(seed)`. In
+      backpropagation, flip the result at each level so every node stores wins for the player who moved into it. Return the number of
+      stones taken by the root child with the most visits.
+    starter: |
+      import math
+      import random
+
+
+      def mcts_move(n, iters=2000, seed=0):
+          return 1
+    checks:
+      - name: "finds the winning move"
+        code: |
+          for n, best in [(5, 1), (6, 2), (7, 3), (10, 2)]:
+              assert student.mcts_move(n, 2000, seed=0) == best, n
+      - name: "a one-move win"
+        code: |
+          assert student.mcts_move(3, 300, seed=1) == 3
+    hints:
+      - "A node needs: pile size, parent, move, children, untried moves, visits, wins."
+      - "Rollout: alternate random moves until the pile is 0; the player who took the last stone wins."
+      - "If the new node has 0 stones, the player who moved into it has already won (result 1 for that node)."
+    solution: |
+      ```python
+      import math
+      import random
+
+
+      class Node:
+          def __init__(self, n, parent=None, move=None):
+              self.n, self.parent, self.move = n, parent, move
+              self.children = []
+              self.untried = [k for k in (1, 2, 3) if k <= n]
+              self.visits, self.wins = 0, 0.0
+
+
+      def mcts_move(n, iters=2000, seed=0):
+          rng = random.Random(seed)
+          root = Node(n)
+          for _ in range(iters):
+              node = root
+              while not node.untried and node.children:
+                  parent = node
+                  node = max(parent.children, key=lambda ch: ch.wins / ch.visits
+                             + math.sqrt(2) * math.sqrt(math.log(parent.visits) / ch.visits))
+              if node.untried:
+                  k = node.untried.pop(rng.randrange(len(node.untried)))
+                  child = Node(node.n - k, node, k)
+                  node.children.append(child)
+                  node = child
+              # result for the player who moved INTO node
+              pile, mover_wins = node.n, 1
+              while pile > 0:
+                  pile -= rng.choice([k for k in (1, 2, 3) if k <= pile])
+                  mover_wins = 1 - mover_wins
+              r = mover_wins
+              while node is not None:
+                  node.visits += 1
+                  node.wins += r
+                  r = 1 - r
+                  node = node.parent
+          return max(root.children, key=lambda ch: ch.visits).move
+      ```

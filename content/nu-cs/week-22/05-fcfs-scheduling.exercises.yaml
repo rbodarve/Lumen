@@ -1,0 +1,67 @@
+exercises:
+  - id: e1
+    title: An FCFS simulator
+    minutes: 20
+    prompt: |
+      Write `fcfs(procs)`. `procs` is a list of `(name, arrival, burst)` tuples. Run them first come, first served (sort by arrival;
+      ties keep their order in the list). Return a list of dicts in run order, each with keys `name`, `start`, `completion`,
+      `turnaround` and `waiting`. Remember idle gaps: a process cannot start before it arrives.
+    starter: |
+      def fcfs(procs):
+          return []
+    checks:
+      - name: "lab table"
+        code: |
+          rows = student.fcfs([("P1", 0, 8), ("P2", 1, 4), ("P3", 2, 9), ("P4", 3, 5)])
+          assert [r["name"] for r in rows] == ["P1", "P2", "P3", "P4"]
+          assert [r["completion"] for r in rows] == [8, 12, 21, 26]
+          assert [r["turnaround"] for r in rows] == [8, 11, 19, 23]
+          assert [r["waiting"] for r in rows] == [0, 7, 10, 18]
+      - name: "idle gap and unsorted input"
+        code: |
+          rows = student.fcfs([("P3", 6, 4), ("P1", 0, 3), ("P2", 5, 2)])
+          assert [(r["name"], r["start"], r["waiting"]) for r in rows] == [("P1", 0, 0), ("P2", 5, 0), ("P3", 7, 1)]
+    hints:
+      - "`sorted(procs, key=lambda p: p[1])` is stable, so ties keep their order."
+      - "`start = max(clock, arrival)`; then `clock = start + burst`."
+    solution: |
+      ```python
+      def fcfs(procs):
+          clock, rows = 0, []
+          for name, arrival, burst in sorted(procs, key=lambda p: p[1]):
+              start = max(clock, arrival)
+              clock = start + burst
+              tat = clock - arrival
+              rows.append({"name": name, "start": start, "completion": clock,
+                           "turnaround": tat, "waiting": tat - burst})
+          return rows
+      ```
+
+  - id: e2
+    title: Measuring the convoy effect
+    minutes: 10
+    prompt: |
+      Write `convoy_cost(bursts)`. All processes arrive at time 0 in the given order. Return the average FCFS waiting time in the
+      given order minus the average waiting time when the same bursts run shortest first.
+    starter: |
+      def convoy_cost(bursts):
+          return 0.0
+    checks:
+      - name: "values"
+        code: |
+          assert abs(student.convoy_cost([24, 3, 3]) - 14.0) < 1e-9
+          assert abs(student.convoy_cost([3, 3, 24]) - 0.0) < 1e-9
+          assert abs(student.convoy_cost([10, 1, 1, 1]) - 6.75) < 1e-9
+    hints:
+      - "Waiting time of job k = sum of the bursts before it."
+    solution: |
+      ```python
+      def convoy_cost(bursts):
+          def avg_wait(order):
+              t = total = 0
+              for b in order:
+                  total += t
+                  t += b
+              return total / len(order)
+          return avg_wait(bursts) - avg_wait(sorted(bursts))
+      ```

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Turnaround and waiting time"
+    back: "TAT = completion − arrival; WT = TAT − burst."
+  - id: c2
+    front: "Preemptive vs non-preemptive"
+    back: "Preemptive: the OS can take the CPU away mid-burst. Non-preemptive: the process keeps it until its burst ends or it does I/O."
+  - id: c3
+    front: "Convoy effect (FCFS)"
+    back: "Short jobs wait behind a long one. Bursts 24, 3, 3: average wait 17; in the order 3, 3, 24: 3."
+  - id: c4
+    front: "Lab table FCFS result"
+    back: "P1 0/8, P2 1/4, P3 2/9, P4 3/5 → waits 0, 7, 10, 18 (avg 8.75); TAT avg 15.25; throughput 4/26."
+  - id: c5
+    front: "FCFS start time rule"
+    back: "start = max(clock, arrival); an empty queue leaves the CPU idle."
+  - id: c6
+    front: "I/O-bound vs CPU-bound"
+    back: "I/O-bound: many short CPU bursts. CPU-bound: a few long CPU bursts."

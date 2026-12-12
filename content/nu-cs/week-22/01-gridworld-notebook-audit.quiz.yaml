@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The notebook calls its agent 'value iteration'. What does the agent actually do?"
+    choices:
+      - "Sweeps all states with the model and a max over actions"
+      - "Moves each visited state's value towards the next state's value, backwards along each finished episode"
+      - "Solves the Bellman equation as a linear system"
+      - "Runs Q-learning"
+    answer: 1
+    explain: "No model and no sweep: a model-free, constant-step-size backward update."
+
+  - id: q2
+    type: mcq
+    prompt: "Why do almost all values drift towards +1 under the notebook's update?"
+    choices:
+      - "The learning rate is too small"
+      - "There is no discount, so path length does not reduce value"
+      - "The wall gives +1"
+      - "The values are rounded"
+    answer: 1
+    explain: "Without γ, a value answers 'will I win?' rather than 'how soon?'."
+
+  - id: q3
+    type: short
+    prompt: "In the 15 × 20 notebook, what does `self.state == LOSE_STATE` evaluate to when the agent is on a lose square?"
+    answer: ["False", "false"]
+    explain: "LOSE_STATE is a tuple of pairs; a single pair never equals it. Use `in`."
+
+  - id: q4
+    type: mcq
+    prompt: "With an all-zero value table, which action does `chooseAction` pick greedily?"
+    choices:
+      - "up"
+      - "a random action"
+      - "right"
+      - "none"
+    answer: 2
+    explain: "`>=` lets each tie overwrite the previous choice; 'right' is last."
+
+  - id: q5
+    type: multi
+    prompt: "Which changes stop the greedy agent from standing still against a wall? Select all."
+    choices:
+      - "Add a discount γ < 1"
+      - "Replace the method with value iteration using the model"
+      - "Round values to 3 decimals"
+      - "Increase the board size"
+    answer: [0, 1]
+    explain: "Both make values fall with distance from the goal, so moving closer always looks better."
+
+  - id: q6
+    type: short
+    prompt: "Value iteration with γ = 0.9 on the 3 × 4 grid: what is V at the start square (2, 0)? (3 decimals)"
+    answer: ["0.656"]
+    explain: "Five steps from WIN: 0.9⁴ = 0.656."

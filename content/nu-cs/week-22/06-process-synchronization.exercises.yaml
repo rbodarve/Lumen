@@ -1,0 +1,115 @@
+exercises:
+  - id: e1
+    title: Interleavings and lost updates
+    minutes: 15
+    prompt: |
+      Write `run_schedule(schedule, start=0)`. `schedule` is a list of `(thread, op)` pairs, with op one of "read", "add", "write".
+      "read" copies the shared counter into that thread's private register, "add" adds 1 to the register, "write" copies the register
+      back to the counter. Return the final counter.
+
+      Then write `count_outcomes()`: generate every interleaving of thread A's ["read", "add", "write"] with thread B's (each thread
+      keeps its own order) and return a dict mapping each final counter value to how many interleavings produce it.
+    starter: |
+      def run_schedule(schedule, start=0):
+          return start
+
+
+      def count_outcomes():
+          return {}
+    checks:
+      - name: "serial and interleaved schedules"
+        code: |
+          serial = [("A", "read"), ("A", "add"), ("A", "write"), ("B", "read"), ("B", "add"), ("B", "write")]
+          bad = [("A", "read"), ("B", "read"), ("A", "add"), ("B", "add"), ("A", "write"), ("B", "write")]
+          assert student.run_schedule(serial) == 2
+          assert student.run_schedule(bad) == 1
+          assert student.run_schedule(serial, start=5) == 7
+      - name: "all interleavings"
+        code: |
+          assert student.count_outcomes() == {2: 2, 1: 18}
+    hints:
+      - "Keep a dict of registers, one per thread."
+      - "`itertools.combinations(range(6), 3)` chooses which positions belong to A."
+    solution: |
+      ```python
+      import itertools
+
+
+      def run_schedule(schedule, start=0):
+          shared, reg = start, {}
+          for th, op in schedule:
+              if op == "read":
+                  reg[th] = shared
+              elif op == "add":
+                  reg[th] += 1
+              elif op == "write":
+                  shared = reg[th]
+          return shared
+
+
+      def count_outcomes():
+          ops = ["read", "add", "write"]
+          counts = {}
+          for pos in itertools.combinations(range(6), 3):
+              sched, ia, ib = [], 0, 0
+              for i in range(6):
+                  if i in pos:
+                      sched.append(("A", ops[ia]))
+                      ia += 1
+                  else:
+                      sched.append(("B", ops[ib]))
+                      ib += 1
+              v = run_schedule(sched)
+              counts[v] = counts.get(v, 0) + 1
+          return counts
+      ```
+
+  - id: e2
+    title: A bounded buffer with semaphore counters
+    minutes: 15
+    prompt: |
+      Write `simulate_buffer(ops, capacity)`. Simulate one buffer with the counters `empty` (starts at capacity) and `full`
+      (starts at 0) from the lesson. `ops` is a list of "p" (produce) and "c" (consume). Items are numbered 1, 2, 3, … in production
+      order and leave in FIFO order. For "p": if `empty` is 0 the producer would block, so record `"blocked"`; otherwise add the next
+      item, decrement `empty`, increment `full` and record the item number. For "c": if `full` is 0 record `"blocked"`; otherwise
+      remove the oldest item, decrement `full`, increment `empty` and record the item number. Blocked operations change nothing (and do
+      not use up an item number). Return the list of records.
+    starter: |
+      def simulate_buffer(ops, capacity):
+          return []
+    checks:
+      - name: "fill, block, drain"
+        code: |
+          out = student.simulate_buffer(["p", "p", "p", "c", "p", "c", "c", "c"], 2)
+          assert out == [1, 2, "blocked", 1, 3, 2, 3, "blocked"]
+      - name: "consumer first"
+        code: |
+          assert student.simulate_buffer(["c", "p", "c"], 1) == ["blocked", 1, 1]
+    hints:
+      - "`collections.deque` gives FIFO with `append` and `popleft`."
+    solution: |
+      ```python
+      from collections import deque
+
+
+      def simulate_buffer(ops, capacity):
+          empty, full, buf, nxt, out = capacity, 0, deque(), 1, []
+          for op in ops:
+              if op == "p":
+                  if empty == 0:
+                      out.append("blocked")
+                      continue
+                  buf.append(nxt)
+                  out.append(nxt)
+                  nxt += 1
+                  empty -= 1
+                  full += 1
+              else:
+                  if full == 0:
+                      out.append("blocked")
+                      continue
+                  out.append(buf.popleft())
+                  full -= 1
+                  empty += 1
+          return out
+      ```

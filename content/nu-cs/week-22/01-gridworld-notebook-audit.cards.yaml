@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Course gridworld (3 × 4)"
+    back: "Wall (1,1), WIN (0,3) +1, LOSE (1,3) −1, start (2,0); deterministic moves; blocked moves stay put."
+  - id: c2
+    front: "What the notebook's 'value iteration' really is"
+    back: "A model-free backward update along each finished episode: V(s) += 0.2 (V(next) − V(s)), no discount."
+  - id: c3
+    front: "Why an undiscounted update can trap a greedy agent"
+    back: "Values don't fall with distance, so a state can outrank its neighbours; 'stay put' then looks best."
+  - id: c4
+    front: "LOSE_STATE bug"
+    back: "Tuple of pairs compared with == is always False; lose states never fire. Use a list/set and `in`."
+  - id: c5
+    front: "chooseAction quirks"
+    back: "Ties go to the last action ('right'); all-negative neighbours leave action '' which moves right."
+  - id: c6
+    front: "Value iteration values, γ = 0.9, 3 × 4 grid"
+    back: "Row 0: 0.81, 0.9, 1; row 1: 0.729, –, 0.9; row 2: 0.656, 0.729, 0.81, 0.729."

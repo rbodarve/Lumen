@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does Shannon's 10¹²⁰ estimate for chess count?"
+    choices:
+      - "Legal board positions"
+      - "Possible games (move sequences)"
+      - "Atoms in the universe"
+      - "Openings"
+    answer: 1
+    explain: "Legal positions are estimated at roughly 10⁴⁴–10⁴⁷; the slide labels 10¹²⁰ as positions."
+
+  - id: q2
+    type: mcq
+    prompt: "Which phase adds a new node to the tree?"
+    choices:
+      - "Selection"
+      - "Expansion"
+      - "Simulation"
+      - "Backpropagation"
+    answer: 1
+    explain: "Expansion adds one untried move as a child."
+
+  - id: q3
+    type: short
+    prompt: "UCT with c = 1: a child has 3 wins in 4 visits; its parent has 20 visits. Give its score to 2 decimals."
+    answer: ["1.62", "1.6"]
+    explain: "0.75 + sqrt(ln 20 / 4) = 0.75 + 0.865 = 1.62."
+
+  - id: q4
+    type: mcq
+    prompt: "Which root child does MCTS usually play when the budget runs out?"
+    choices:
+      - "The one with the highest UCT score"
+      - "The one with the most visits"
+      - "A random one"
+      - "The one expanded last"
+    answer: 1
+    explain: "Visits are stable; a rarely visited child can have a lucky win rate."
+
+  - id: q5
+    type: short
+    prompt: "Nim, take 1–3, last stone wins. The pile has 11 stones. How many should you take?"
+    answer: ["3"]
+    explain: "Leave a multiple of 4: 11 − 3 = 8."
+
+  - id: q6
+    type: multi
+    prompt: "What did AlphaGo replace or add inside MCTS? Select all."
+    choices:
+      - "A policy network to guide which moves to try"
+      - "A value network to score positions"
+      - "Exhaustive minimax search"
+      - "A rule that removes backpropagation"
+    answer: [0, 1]
+    explain: "The search loop stayed; networks improved expansion and evaluation."

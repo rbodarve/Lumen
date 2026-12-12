@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Five layers of a computer system"
+    back: "Users → application programs → system programs → operating system → hardware."
+  - id: c2
+    front: "Six OS jobs (lecture)"
+    back: "Process management, process synchronisation, memory management, CPU scheduling, file management, security."
+  - id: c3
+    front: "Pages vs frames"
+    back: "Pages divide logical memory; frames divide physical memory; same size. The lecture swaps them."
+  - id: c4
+    front: "Paging address translation"
+    back: "page = a // P, offset = a % P, physical = table[page]·P + offset."
+  - id: c5
+    front: "First fit"
+    back: "Use the first hole, in address order, that is big enough; leftover stays a smaller hole."
+  - id: c6
+    front: "Internal vs external fragmentation"
+    back: "Internal: unused space inside an allocated block (last page). External: free space split into gaps too small to use."

@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which formula gives waiting time?"
+    choices:
+      - "Completion − arrival"
+      - "Turnaround − burst"
+      - "Burst − arrival"
+      - "Completion − burst"
+    answer: 1
+    explain: "Turnaround is completion − arrival; subtract the CPU time to get time spent waiting."
+
+  - id: q2
+    type: short
+    prompt: "FCFS, all arrive at 0 in the order bursts 24, 3, 3. What is the average waiting time?"
+    answer: ["17"]
+    explain: "(0 + 24 + 27) / 3."
+
+  - id: q3
+    type: short
+    prompt: "Same jobs in the order 3, 3, 24. What is the average waiting time now?"
+    answer: ["3"]
+    explain: "(0 + 3 + 6) / 3: the convoy effect disappears."
+
+  - id: q4
+    type: short
+    prompt: "Lab table (P1 0/8, P2 1/4, P3 2/9, P4 3/5) under FCFS: what is P4's waiting time?"
+    answer: ["18"]
+    explain: "P4 starts at 21; TAT 26 − 3 = 23; WT 23 − 5 = 18."
+
+  - id: q5
+    type: mcq
+    prompt: "Which statement about FCFS is true?"
+    choices:
+      - "It is preemptive"
+      - "It can starve long jobs"
+      - "It never starves a process, but short jobs can wait behind long ones"
+      - "It always minimises average waiting time"
+    answer: 2
+    explain: "Every process is eventually served in order; averages suffer from convoys."
+
+  - id: q6
+    type: multi
+    prompt: "Which criteria should be low for a good scheduler? Select all."
+    choices:
+      - "Waiting time"
+      - "Turnaround time"
+      - "Throughput"
+      - "Response time"
+    answer: [0, 1, 3]
+    explain: "Throughput and CPU utilisation should be high."
