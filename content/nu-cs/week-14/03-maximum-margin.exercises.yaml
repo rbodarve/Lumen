@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: Inspect a hard-margin SVM
+    minutes: 15
+    prompt: |
+      Write `inspect_svm(X, y)`. Fit `SVC(kernel="linear", C=1e10)` and return a dict with `"w"` (1-D array), `"b"` (float),
+      `"margin"` (2/‖w‖), `"n_sv"` (number of support vectors) and `"sv_scores"` (decision_function values of the support vectors).
+    starter: |
+      from sklearn.svm import SVC
+
+
+      def inspect_svm(X, y):
+          return {"w": None, "b": 0.0, "margin": 0.0, "n_sv": 0, "sv_scores": []}
+    checks:
+      - name: "blob example"
+        code: |
+          import numpy as np
+          from sklearn.datasets import make_blobs
+          X, y = make_blobs(n_samples=50, centers=2, random_state=0, cluster_std=0.60)
+          got = student.inspect_svm(X, y)
+          assert np.allclose(got["w"], [0.235, -1.413], atol=1e-3) and abs(got["b"] - 3.296) < 1e-3
+          assert abs(got["margin"] - 1.397) < 1e-3 and got["n_sv"] == 3
+          assert np.allclose(np.abs(got["sv_scores"]), 1, atol=1e-3)
+    hints:
+      - "`m.coef_[0]`, `m.intercept_[0]`, `len(m.support_vectors_)`, `m.decision_function(m.support_vectors_)`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.svm import SVC
+
+
+      def inspect_svm(X, y):
+          m = SVC(kernel="linear", C=1e10).fit(X, y)
+          w = m.coef_[0]
+          return {"w": w, "b": float(m.intercept_[0]), "margin": float(2 / np.linalg.norm(w)),
+                  "n_sv": len(m.support_vectors_), "sv_scores": m.decision_function(m.support_vectors_)}
+      ```
+
+  - id: e2
+    title: Rebuild w from the support vectors
+    minutes: 20
+    prompt: |
+      Write `w_from_dual(model)` for a fitted binary `SVC(kernel="linear")`. Return w computed as
+      `dual_coef_ @ support_vectors_` (a 1-D array). It must equal `model.coef_[0]`. Then write `predict_from_sv(model, X)`
+      returning `X @ w + intercept_`, which must equal `decision_function(X)`.
+    starter: |
+      import numpy as np
+
+
+      def w_from_dual(model):
+          return np.zeros(model.support_vectors_.shape[1])
+
+
+      def predict_from_sv(model, X):
+          return np.zeros(len(X))
+    checks:
+      - name: "matches coef_ and decision_function"
+        code: |
+          import numpy as np
+          from sklearn.datasets import make_blobs
+          from sklearn.svm import SVC
+          X, y = make_blobs(n_samples=100, centers=2, random_state=0, cluster_std=0.8)
+          m = SVC(kernel="linear", C=1.0).fit(X, y)
+          assert np.allclose(student.w_from_dual(m), m.coef_[0])
+          assert np.allclose(student.predict_from_sv(m, X), m.decision_function(X))
+    hints:
+      - "`model.dual_coef_` has shape (1, n_sv); take row 0 of the product."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def w_from_dual(model):
+          return (model.dual_coef_ @ model.support_vectors_)[0]
+
+
+      def predict_from_sv(model, X):
+          return np.asarray(X, float) @ w_from_dual(model) + model.intercept_[0]
+      ```

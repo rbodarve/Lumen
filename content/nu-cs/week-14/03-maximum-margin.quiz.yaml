@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Among all lines that separate the training data, which one does a hard-margin SVM choose?"
+    choices: ["The one through the class means", "The one with the widest margin", "The first one found", "The one with the smallest intercept"]
+    answer: 1
+    explain: "Margin = 2 / ‖w‖, so it minimises ‖w‖ subject to correct classification."
+
+  - id: q2
+    type: short
+    prompt: "A fitted linear SVM has ‖w‖ = 0.5. How wide is its margin?"
+    answer: ["4", "4.0"]
+    explain: "2 / 0.5 = 4."
+
+  - id: q3
+    type: mcq
+    prompt: "What decision_function value do the support vectors of a hard-margin SVM have?"
+    choices: ["0", "Exactly ±1", "Any value above 1", "Their class label 0 or 1"]
+    answer: 1
+    explain: "They lie exactly on the margin."
+
+  - id: q4
+    type: multi
+    prompt: "Which statements about support vectors are true?"
+    choices:
+      - "Only they have nonzero weights αᵢ in w = Σ αᵢ yᵢ xᵢ"
+      - "Adding points outside the margin leaves the model unchanged"
+      - "Every training point is a support vector"
+      - "They are stored in model.support_vectors_"
+    answer: [0, 1, 3]
+    explain: "In the blob example, 3 of 50 points were support vectors."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does the notebook set C=1e10?"
+    choices: ["To make training faster", "To force a hard margin with no violations", "To use an RBF kernel", "To enable probabilities"]
+    answer: 1
+    explain: "A huge C makes any margin violation prohibitively costly."
+
+  - id: q6
+    type: mcq
+    prompt: "What is a main weakness of kernel SVMs?"
+    choices: ["They need few samples", "Training cost grows between n² and n³ with the number of samples", "They cannot handle many features", "They have no hyperparameters"]
+    answer: 1
+    explain: "Large datasets make them slow."

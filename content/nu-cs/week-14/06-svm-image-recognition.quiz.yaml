@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "An LFW face resized to 50 × 37 pixels becomes a vector of how many features?"
+    answer: ["1850", "1 850"]
+    explain: "50 × 37 = 1 850."
+
+  - id: q2
+    type: mcq
+    prompt: "What does flattening images into vectors lose?"
+    choices: ["The pixel values", "The relative positions of pixels", "The labels", "Nothing"]
+    answer: 1
+    explain: "A shifted image becomes a very different vector to an SVM."
+
+  - id: q3
+    type: mcq
+    prompt: "A grid search returns C = 50, the largest value tried. What should you do?"
+    choices:
+      - "Accept it; it is the optimum"
+      - "Extend the grid beyond 50 and search again"
+      - "Use the smallest C instead"
+      - "Remove C from the grid"
+    answer: 1
+    explain: "A winner on the edge of the grid may not be the true optimum."
+
+  - id: q4
+    type: short
+    prompt: "A grid of 4 C values × 6 gamma values with 5-fold CV fits how many models (ignoring the final refit)?"
+    answer: ["120"]
+    explain: "4 × 6 × 5."
+
+  - id: q5
+    type: multi
+    prompt: "On the digits, the default SVC() scored 98.7% and the tuned PCA pipeline 98.0%. Which conclusions fit?"
+    choices:
+      - "Always score a plain default model first"
+      - "PCA always improves SVMs"
+      - "Complexity must earn its place in cross-validation"
+      - "The digits' pixels already share one scale, so scaling adds little"
+    answer: [0, 2, 3]
+    explain: "PCA helps more with many correlated pixels and few samples, as with faces."
+
+  - id: q6
+    type: mcq
+    prompt: "Why split personal photos by session or day rather than randomly?"
+    choices:
+      - "Near-duplicate burst photos in train and test inflate accuracy"
+      - "SVC requires it"
+      - "It balances the classes"
+      - "Random splits are slower"
+    answer: 0
+    explain: "The same leakage as duplicate SMS messages."

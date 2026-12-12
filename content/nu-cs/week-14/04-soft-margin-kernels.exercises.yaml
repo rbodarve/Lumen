@@ -1,0 +1,82 @@
+exercises:
+  - id: e1
+    title: The RBF kernel matrix
+    minutes: 20
+    prompt: |
+      Write `rbf_kernel(A, B, gamma)` returning the matrix K with `K[i, j] = exp(−gamma · ‖A[i] − B[j]‖²)` for arrays A (n × d) and
+      B (m × d). Use broadcasting, no Python loops. Then show the kernel trick works: an `SVC(kernel="precomputed")` trained on
+      `rbf_kernel(X, X, g)` must match `SVC(kernel="rbf", gamma=g)`.
+    starter: |
+      import numpy as np
+
+
+      def rbf_kernel(A, B, gamma):
+          A = np.asarray(A, float)
+          B = np.asarray(B, float)
+          return A @ B.T
+    checks:
+      - name: "matches scikit-learn's rbf_kernel"
+        code: |
+          import numpy as np
+          from sklearn.metrics.pairwise import rbf_kernel as ref
+          rng = np.random.default_rng(0)
+          A = rng.normal(size=(5, 3)); B = rng.normal(size=(4, 3))
+          assert np.allclose(student.rbf_kernel(A, B, 0.7), ref(A, B, gamma=0.7))
+          assert np.allclose(np.diag(student.rbf_kernel(A, A, 2.0)), 1)
+      - name: "precomputed kernel SVM equals rbf SVM"
+        code: |
+          import numpy as np
+          from sklearn.datasets import make_circles
+          from sklearn.svm import SVC
+          X, y = make_circles(100, factor=.1, noise=.1, random_state=0)
+          a = SVC(kernel="precomputed").fit(student.rbf_kernel(X, X, 1.0), y)
+          b = SVC(kernel="rbf", gamma=1.0).fit(X, y)
+          Xn = np.array([[0.0, 0.0], [1.0, 0.0], [0.5, 0.5]])
+          assert np.allclose(a.decision_function(student.rbf_kernel(Xn, X, 1.0)), b.decision_function(Xn), atol=1e-6)
+    hints:
+      - "`d2 = ((A[:, None, :] - B[None, :, :]) ** 2).sum(axis=2)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def rbf_kernel(A, B, gamma):
+          A = np.asarray(A, float)
+          B = np.asarray(B, float)
+          d2 = ((A[:, None, :] - B[None, :, :]) ** 2).sum(axis=2)
+          return np.exp(-gamma * d2)
+      ```
+
+  - id: e2
+    title: A feature that makes the rings separable
+    minutes: 15
+    prompt: |
+      Write `add_radial(X)` that appends the column `r = exp(−(x₁² + x₂²))` to a 2-column array X and returns the new (n × 3) array.
+      A **linear** SVM on the result must classify the rings data perfectly.
+    starter: |
+      import numpy as np
+
+
+      def add_radial(X):
+          return np.asarray(X, float)
+    checks:
+      - name: "linear SVM on the lifted data"
+        code: |
+          import numpy as np
+          from sklearn.datasets import make_circles
+          from sklearn.svm import SVC
+          X, y = make_circles(100, factor=.1, noise=.1, random_state=0)
+          Z = student.add_radial(X)
+          assert Z.shape == (100, 3) and np.allclose(Z[:, :2], X)
+          assert SVC(kernel="linear", C=1e6).fit(Z, y).score(Z, y) == 1.0
+    hints:
+      - "`np.c_[X, np.exp(-(X ** 2).sum(axis=1))]`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def add_radial(X):
+          X = np.asarray(X, float)
+          return np.c_[X, np.exp(-(X ** 2).sum(axis=1))]
+      ```

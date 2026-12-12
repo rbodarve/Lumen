@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: A configurable pre-processor
+    minutes: 20
+    prompt: |
+      Write `preprocess(text, stop_words=frozenset(), keep_digits=False)`:
+
+      1. lowercase;
+      2. replace URLs (`http://…`, `https://…` or starting with `www.`) by a space;
+      3. take tokens with `re.findall`: letters only (`[a-z]+`), or letters and digits (`[a-z0-9]+`) when `keep_digits` is True;
+      4. drop tokens in `stop_words`;
+      5. return the tokens joined by single spaces.
+    starter: |
+      import re
+
+
+      def preprocess(text, stop_words=frozenset(), keep_digits=False):
+          return text.lower()
+    checks:
+      - name: "slides' examples"
+        code: |
+          stop = {"i", "a", "the", "in", "is", "my"}
+          assert student.preprocess("I see a cute dog", stop) == "see cute dog"
+          assert student.preprocess("Please visit www.youtube.com") == "please visit"
+          assert student.preprocess("I have $5.00 in my account", stop) == "have account"
+      - name: "keeping digits"
+        code: |
+          got = student.preprocess("WIN 150p now! http://spam.example/x", keep_digits=True)
+          assert got == "win 150p now", got
+    hints:
+      - "`re.sub(r\"https?://\\S+|www\\.\\S+\", \" \", text)`."
+    solution: |
+      ```python
+      import re
+
+
+      def preprocess(text, stop_words=frozenset(), keep_digits=False):
+          text = text.lower()
+          text = re.sub(r"https?://\S+|www\.\S+", " ", text)
+          pattern = r"[a-z0-9]+" if keep_digits else r"[a-z]+"
+          return " ".join(t for t in re.findall(pattern, text) if t not in stop_words)
+      ```
+
+  - id: e2
+    title: Plug it into CountVectorizer
+    minutes: 15
+    prompt: |
+      Write `cat_matrix(docs)` that builds a `CountVectorizer(preprocessor=…)` using a cleaner that lowercases and removes the
+      words `the`, `in` and `with`, fits it on `docs`, and returns `(vocabulary_list, dense_count_matrix_as_list_of_lists)`.
+    starter: |
+      from sklearn.feature_extraction.text import CountVectorizer
+
+
+      def cat_matrix(docs):
+          cv = CountVectorizer().fit(docs)
+          return cv.get_feature_names_out().tolist(), cv.transform(docs).toarray().tolist()
+    checks:
+      - name: "slides' cat documents"
+        code: |
+          vocab, M = student.cat_matrix(["The cat sat", "The cat sat in the hat", "The cat with the hat"])
+          assert vocab == ["cat", "hat", "sat"], vocab
+          assert M == [[1, 0, 1], [1, 1, 1], [1, 1, 0]], M
+    hints:
+      - "The preprocessor receives the raw document string and must return a string."
+    solution: |
+      ```python
+      from sklearn.feature_extraction.text import CountVectorizer
+
+      STOP = {"the", "in", "with"}
+
+
+      def clean(doc):
+          return " ".join(w for w in doc.lower().split() if w not in STOP)
+
+
+      def cat_matrix(docs):
+          cv = CountVectorizer(preprocessor=clean).fit(docs)
+          return cv.get_feature_names_out().tolist(), cv.transform(docs).toarray().tolist()
+      ```

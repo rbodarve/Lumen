@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Slides' seven pre-processing steps"
+    back: "Lowercase, tokenise, remove punctuation/URLs/digits, remove stop words, stem, lemmatise, vectorise."
+  - id: c2
+    front: "Tokenisation"
+    back: "Splitting text into units such as words: 'I see a cute dog' → I, see, a, cute, dog."
+  - id: c3
+    front: "Stem vs lemma of 'changing'"
+    back: "Stem: 'chang' (rule-based chop). Lemma: 'change' (dictionary form)."
+  - id: c4
+    front: "Cleaning steps are hyperparameters"
+    back: "Test them with cross-validation; digits, URLs and 'not' can carry signal."
+  - id: c5
+    front: "Order of cleaning"
+    back: "URLs before punctuation; lowercase before stop words; vectorise last, fit on training text."
+  - id: c6
+    front: "CountVectorizer(preprocessor=f)"
+    back: "Applies your cleaning function f to every document at fit and transform time."

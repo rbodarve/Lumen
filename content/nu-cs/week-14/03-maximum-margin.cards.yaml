@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Margin"
+    back: "Width of the empty band around the boundary to the nearest points; 2 / ‖w‖."
+  - id: c2
+    front: "Hard-margin SVM problem"
+    back: "Minimise ½‖w‖² subject to yᵢ(w·xᵢ + b) ≥ 1 for all i (labels ±1)."
+  - id: c3
+    front: "Support vectors"
+    back: "Training points on the margin (score ±1); the only points that define the boundary."
+  - id: c4
+    front: "w in terms of support vectors"
+    back: "w = Σ αᵢ yᵢ xᵢ with αᵢ > 0 only for support vectors; dual_coef_ holds αᵢyᵢ."
+  - id: c5
+    front: "Blob example (50 points)"
+    back: "3 support vectors; margin ≈ 1.397; adding far points leaves the fit unchanged."
+  - id: c6
+    front: "SVC probabilities"
+    back: "Not native; need probability=True (extra internal cross-validation)."

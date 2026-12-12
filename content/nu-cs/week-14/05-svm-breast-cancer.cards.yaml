@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Breast-cancer data"
+    back: "569 tumours, 30 features, malignant 0 / benign 1; feature values up to 4 254."
+  - id: c2
+    front: "Notebook's linear SVM (raw, test 30%, seed 109)"
+    back: "Accuracy 96.5%, precision 0.981, recall 0.963 (benign positive)."
+  - id: c3
+    front: "Effect of scaling on SVMs (breast cancer)"
+    back: "Linear 96.5% → 98.8% and ~200× faster; RBF 92.4% → 98.2%."
+  - id: c4
+    front: "SVM pipeline"
+    back: "make_pipeline(StandardScaler(), SVC(...)): scaler refit inside every CV fold."
+  - id: c5
+    front: "Linear vs RBF when scores tie"
+    back: "Prefer linear: faster, interpretable; RBF only if CV shows a real gain."
+  - id: c6
+    front: "Positive class in metrics"
+    back: "scikit-learn uses pos_label=1 by default; always state which class is positive."

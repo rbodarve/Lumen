@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Soft-margin SVM objective"
+    back: "½‖w‖² + C Σ ξᵢ with yᵢ(w·xᵢ + b) ≥ 1 − ξᵢ, ξᵢ ≥ 0."
+  - id: c2
+    front: "Effect of C"
+    back: "Large C: narrow margin, few violations. Small C: wide margin, more support vectors (stronger regularisation)."
+  - id: c3
+    front: "Kernel trick"
+    back: "Replace inner products xᵢ·xⱼ with K(xᵢ, xⱼ), an inner product in a feature space never computed explicitly."
+  - id: c4
+    front: "RBF kernel"
+    back: "K(x, z) = exp(−γ‖x − z‖²); similarity 1 for identical points, → 0 with distance."
+  - id: c5
+    front: "Effect of gamma"
+    back: "Small: smooth boundary (underfit risk). Large: tight, wiggly boundary (overfit risk), more SVs."
+  - id: c6
+    front: "gamma='scale'"
+    back: "1 / (n_features × X.var()); scikit-learn's default."

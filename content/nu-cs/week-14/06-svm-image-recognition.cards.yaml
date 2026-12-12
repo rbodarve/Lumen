@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Images as SVM features"
+    back: "Flatten pixels into one vector per image; pixel positions are ignored."
+  - id: c2
+    front: "PCA before an SVM"
+    back: "Keeps the top-variance directions; digits: 28 of 64 components keep 95% of variance."
+  - id: c3
+    front: "Pipeline for image SVMs"
+    back: "StandardScaler → PCA(whiten=True) → SVC(kernel='rbf'), tuned with GridSearchCV over svc__C and svc__gamma."
+  - id: c4
+    front: "Best value on the grid edge"
+    back: "Extend the grid and search again; the optimum may lie beyond."
+  - id: c5
+    front: "Digits: default SVC vs tuned pipeline"
+    back: "98.7% vs 98.0% on the same split; always try the plain model first."
+  - id: c6
+    front: "Face data cautions"
+    back: "Split by session to avoid near-duplicate leakage; treat faces as personal data (consent, no shared repos)."

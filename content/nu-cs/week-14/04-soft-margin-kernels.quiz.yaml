@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Lowering C in a soft-margin SVM usually…"
+    choices:
+      - "narrows the margin and reduces support vectors"
+      - "widens the margin and increases support vectors"
+      - "changes the kernel"
+      - "has no effect"
+    answer: 1
+    explain: "On the blobs: C = 10 gave margin 0.47 with 4 SVs; C = 0.1 gave 2.04 with 20 SVs."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does a linear SVM reach only 70% on the concentric rings?"
+    choices: ["C is too small", "No straight line separates a ring from its centre", "The data is not scaled", "There are too few points"]
+    answer: 1
+    explain: "A feature like exp(−‖x‖²) or an RBF kernel is needed."
+
+  - id: q3
+    type: short
+    prompt: "What is the RBF kernel value K(x, z) for two identical points?"
+    answer: ["1"]
+    explain: "exp(−γ · 0) = 1."
+
+  - id: q4
+    type: multi
+    prompt: "Which statements about the kernel trick are true?"
+    choices:
+      - "The SVM uses the data only through inner products"
+      - "A kernel equals an inner product in some feature space"
+      - "The transformed features must be computed explicitly"
+      - "It turns a linear method into a nonlinear one"
+    answer: [0, 1, 3]
+    explain: "The point is never computing the feature space."
+
+  - id: q5
+    type: mcq
+    prompt: "A very large gamma tends to…"
+    choices:
+      - "make every point influence the whole space"
+      - "let the boundary wrap tightly around individual points (overfit)"
+      - "make the model linear"
+      - "remove all support vectors"
+    answer: 1
+    explain: "Narrow bumps mean each point influences only its neighbourhood."
+
+  - id: q6
+    type: mcq
+    prompt: "Why scale features before an RBF SVM?"
+    choices: ["The RBF kernel depends on distances, which a wide-range feature dominates", "SVC rejects unscaled data", "It reduces the number of classes", "It is required for linear kernels only"]
+    answer: 0
+    explain: "‖x − z‖² is dominated by large-valued features otherwise."

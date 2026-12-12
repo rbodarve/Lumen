@@ -1,0 +1,95 @@
+exercises:
+  - id: e1
+    title: Lengths and angles
+    minutes: 15
+    prompt: |
+      Write `angle_deg(x, y)` returning the angle between two nonzero vectors in degrees, and `is_orthogonal(x, y, tol=1e-9)`
+      returning True when their dot product is within `tol` of zero. Clip the cosine to [−1, 1] before `arccos`, because rounding can
+      push it slightly outside.
+    starter: |
+      import numpy as np
+
+
+      def angle_deg(x, y):
+          return 0.0
+
+
+      def is_orthogonal(x, y, tol=1e-9):
+          return False
+    checks:
+      - name: "the reading's examples"
+        code: |
+          assert abs(student.angle_deg([2, -3], [3, 2]) - 90) < 1e-9
+          assert student.is_orthogonal([2, -3], [3, 2]) is True
+          assert student.is_orthogonal([2, -3], [5, 1]) is False
+      - name: "45 degrees and parallel vectors"
+        code: |
+          assert abs(student.angle_deg([1, 1], [2, 0]) - 45) < 1e-9
+          assert abs(student.angle_deg([1, 2, 3], [2, 4, 6])) < 1e-6
+    hints:
+      - "`c = x @ y / (np.linalg.norm(x) * np.linalg.norm(y))`; `np.degrees(np.arccos(np.clip(c, -1, 1)))`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def angle_deg(x, y):
+          x = np.asarray(x, float)
+          y = np.asarray(y, float)
+          c = x @ y / (np.linalg.norm(x) * np.linalg.norm(y))
+          return float(np.degrees(np.arccos(np.clip(c, -1, 1))))
+
+
+      def is_orthogonal(x, y, tol=1e-9):
+          return bool(abs(np.dot(x, y)) <= tol)
+      ```
+
+  - id: e2
+    title: Distance to a hyperplane and the margin
+    minutes: 15
+    prompt: |
+      Write `signed_distance(w, b, P)` returning the signed distances of the rows of `P` (an n × d array) to the hyperplane
+      w·x + b = 0, and `margin_width(w)` returning 2 / ‖w‖.
+    starter: |
+      import numpy as np
+
+
+      def signed_distance(w, b, P):
+          return np.asarray(P, float) @ np.asarray(w, float) + b
+
+
+      def margin_width(w):
+          return 2.0
+    checks:
+      - name: "lesson example and scale invariance"
+        code: |
+          import numpy as np
+          d = student.signed_distance([3, 4], -10, [[4, 3], [0, 0]])
+          assert np.allclose(d, [2.8, -2.0])
+          assert np.allclose(student.signed_distance([6, 8], -20, [[4, 3]]), [2.8])
+      - name: "margin of a fitted SVM"
+        code: |
+          import numpy as np
+          from sklearn.datasets import make_blobs
+          from sklearn.svm import SVC
+          X, y = make_blobs(n_samples=50, centers=2, random_state=0, cluster_std=0.60)
+          m = SVC(kernel="linear", C=1e10).fit(X, y)
+          w, b = m.coef_[0], m.intercept_[0]
+          d = np.abs(student.signed_distance(w, b, m.support_vectors_))
+          assert np.allclose(d, student.margin_width(w) / 2, atol=1e-3)
+          assert abs(student.margin_width(w) - 1.397) < 1e-3
+    hints:
+      - "Divide the raw scores by `np.linalg.norm(w)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def signed_distance(w, b, P):
+          w = np.asarray(w, float)
+          return (np.asarray(P, float) @ w + b) / np.linalg.norm(w)
+
+
+      def margin_width(w):
+          return float(2 / np.linalg.norm(w))
+      ```

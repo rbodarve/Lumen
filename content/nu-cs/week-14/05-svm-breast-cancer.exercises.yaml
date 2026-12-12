@@ -1,0 +1,73 @@
+exercises:
+  - id: e1
+    title: Compare SVMs with and without scaling
+    minutes: 20
+    prompt: |
+      Write `compare_svms(X, y, cv=5)` returning a dict mapping the names `"linear_scaled"`, `"rbf_raw"` and `"rbf_scaled"` to their mean
+      cross-validated accuracy. The scaled versions are pipelines with `StandardScaler`. (The unscaled linear SVM is left out because
+      it takes several seconds per fold.)
+    starter: |
+      from sklearn.model_selection import cross_val_score
+      from sklearn.svm import SVC
+
+
+      def compare_svms(X, y, cv=5):
+          s = cross_val_score(SVC(), X, y, cv=cv).mean()
+          return {"linear_scaled": s, "rbf_raw": s, "rbf_scaled": s}
+    checks:
+      - name: "breast cancer numbers"
+        code: |
+          from sklearn.datasets import load_breast_cancer
+          X, y = load_breast_cancer(return_X_y=True)
+          got = student.compare_svms(X, y)
+          assert abs(got["rbf_raw"] - 0.9122) < 1e-3 and abs(got["rbf_scaled"] - 0.9736) < 1e-3, got
+          assert abs(got["linear_scaled"] - 0.9719) < 1e-3, got
+    hints:
+      - "`make_pipeline(StandardScaler(), SVC(kernel=\"linear\"))`."
+    solution: |
+      ```python
+      from sklearn.model_selection import cross_val_score
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+      from sklearn.svm import SVC
+
+
+      def compare_svms(X, y, cv=5):
+          models = {
+              "linear_scaled": make_pipeline(StandardScaler(), SVC(kernel="linear")),
+              "rbf_raw": SVC(),
+              "rbf_scaled": make_pipeline(StandardScaler(), SVC()),
+          }
+          return {k: float(cross_val_score(m, X, y, cv=cv).mean()) for k, m in models.items()}
+      ```
+
+  - id: e2
+    title: Metrics for the malignant class
+    minutes: 15
+    prompt: |
+      Write `malignant_metrics(y_true, y_pred)` for breast-cancer labels (0 = malignant, 1 = benign). Return a dict with
+      `"precision"` and `"recall"` computed with **malignant as the positive class**.
+    starter: |
+      from sklearn.metrics import precision_score, recall_score
+
+
+      def malignant_metrics(y_true, y_pred):
+          return {"precision": precision_score(y_true, y_pred), "recall": recall_score(y_true, y_pred)}
+    checks:
+      - name: "small example"
+        code: |
+          got = student.malignant_metrics([0, 0, 0, 1, 1], [0, 1, 0, 0, 1])
+          assert abs(got["recall"] - 2 / 3) < 1e-12 and abs(got["precision"] - 2 / 3) < 1e-12, got
+          got = student.malignant_metrics([0, 0, 1, 1], [0, 0, 0, 1])
+          assert got["recall"] == 1.0 and abs(got["precision"] - 2 / 3) < 1e-12
+    hints:
+      - "Pass `pos_label=0`."
+    solution: |
+      ```python
+      from sklearn.metrics import precision_score, recall_score
+
+
+      def malignant_metrics(y_true, y_pred):
+          return {"precision": precision_score(y_true, y_pred, pos_label=0),
+                  "recall": recall_score(y_true, y_pred, pos_label=0)}
+      ```

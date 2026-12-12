@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Dot product, length, angle"
+    back: "xᵀy = Σ xᵢyᵢ; ‖x‖ = √(xᵀx); xᵀy = ‖x‖‖y‖cos θ."
+  - id: c2
+    front: "Orthogonal vectors"
+    back: "Dot product 0 (angle 90°); e.g. (2, −3) and (3, 2)."
+  - id: c3
+    front: "Inner product properties"
+    back: "Positivity, symmetry, additivity, scaling."
+  - id: c4
+    front: "Matrix inner product"
+    back: "Sum of element-wise products, (A * B).sum(); the reading's example gives 15."
+  - id: c5
+    front: "Normal vector of w·x + b = 0"
+    back: "w is perpendicular to the hyperplane; the sign of w·x + b gives the side."
+  - id: c6
+    front: "Distance from p to a hyperplane"
+    back: "(w·p + b) / ‖w‖; SVM margin = 2 / ‖w‖."
