@@ -1,0 +1,44 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A node holds 4 apples, 2 oranges and 1 cherry. What is its Gini impurity? Give 3 decimals."
+    answer: ["0.571"]
+    explain: "1 − (16 + 4 + 1)/49 = 28/49 ≈ 0.571."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the largest possible Gini impurity of a two-class node?"
+    choices: ["0.25", "0.5", "1", "log₂ 2"]
+    answer: 1
+    explain: "At 50/50: 1 − 0.25 − 0.25 = 0.5."
+
+  - id: q3
+    type: short
+    prompt: "\"Is it round?\" sends 1 cherry and 2 oranges left and 4 apples right. What is the weighted Gini of the split? Give 3 decimals."
+    answer: ["0.190", "0.19"]
+    explain: "Left 0.444 × 3/7 + right 0 × 4/7 ≈ 0.190."
+
+  - id: q4
+    type: mcq
+    prompt: "Why do \"diameter ≤ 1\" and \"diameter ≤ 3\" give the same Gini?"
+    choices:
+      - "Gini ignores numeric features"
+      - "No fruit has a diameter between 1 and 3, so both send the same fruits left"
+      - "Both thresholds are below the mean"
+      - "It is a rounding coincidence"
+    answer: 1
+    explain: "Only midpoints between neighbouring sorted values need testing."
+
+  - id: q5
+    type: mcq
+    prompt: "Which question does the deck put at the root of the fruit tree?"
+    choices: ["Is it red?", "Is it round?", "Diameter ≤ 1?", "Diameter ≤ 7.5?"]
+    answer: 1
+    explain: "Lowest weighted Gini: round 0.190, red 0.229, best diameter 0.381."
+
+  - id: q6
+    type: mcq
+    prompt: "scikit-learn's tree uses \"diameter ≤ 3.5\" at the second level. What does it predict for a round, non-red fruit of diameter 2?"
+    choices: ["orange", "cherry", "apple", "it cannot decide"]
+    answer: 1
+    explain: "round → diameter 2 ≤ 3.5 → cherry. The deck's tree (red? no) says orange: tied splits can disagree on new data."

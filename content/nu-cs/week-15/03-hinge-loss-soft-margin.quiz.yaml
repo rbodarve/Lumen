@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A point has y = +1 and score f(x) = 0.3. What is its hinge loss?"
+    answer: ["0.7"]
+    explain: "max(0, 1 − 0.3) = 0.7. It is correct but inside the street."
+
+  - id: q2
+    type: short
+    prompt: "A point has y = −1 and score f(x) = 0.4. What is its hinge loss?"
+    answer: ["1.4"]
+    explain: "max(0, 1 − (−1)(0.4)) = 1.4. It is misclassified."
+
+  - id: q3
+    type: mcq
+    prompt: "Which points contribute to the subgradient of the soft-margin objective's hinge term?"
+    choices: ["All points", "Only misclassified points", "Points with y·f(x) < 1", "Points with y·f(x) > 1"]
+    answer: 2
+    explain: "Points beyond the kerb have zero hinge loss and zero slope."
+
+  - id: q4
+    type: mcq
+    prompt: "Adding the outlier (8, 6) as an alligator changes the hard margin from 6.36 to…"
+    choices: ["11.79", "6.36 (no change)", "3.16", "0"]
+    answer: 2
+    explain: "w becomes (−0.2, 0.6), so 2/‖w‖ = 2/√0.4 ≈ 3.16."
+
+  - id: q5
+    type: multi
+    prompt: "With the outlier and C = 0.01, which statements are true?"
+    choices:
+      - "The street is wider than the original hard margin"
+      - "Some points have non-zero hinge loss"
+      - "Some training points are misclassified"
+      - "w is again parallel to (−1, 1)"
+    answer: [0, 1, 3]
+    explain: "Margin 11.79; four points sit inside the street, but all are on their correct side."
+
+  - id: q6
+    type: mcq
+    prompt: "Why does subgradient descent need far more steps than SVC to reach the optimum here?"
+    choices:
+      - "It uses the wrong loss"
+      - "The hinge loss has a corner, and fixed-step subgradient methods converge slowly, especially for b"
+      - "It cannot handle two features"
+      - "It ignores C"
+    answer: 1
+    explain: "After 20 000 steps the objective was 0.2126 against the exact 0.2000."

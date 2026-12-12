@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The three SVM lines"
+    back: "Boundary w·x + b = 0; kerbs w·x + b = +1 and −1. Same w, so all parallel."
+  - id: c2
+    front: "Distance between parallel lines ax + by + c₁ = 0 and ax + by + c₂ = 0"
+    back: "|c₁ − c₂| / √(a² + b²)."
+  - id: c3
+    front: "Margin width of an SVM"
+    back: "2 / ‖w‖ (half of it, 1/‖w‖, from the boundary to each kerb)."
+  - id: c4
+    front: "Hard-margin SVM problem"
+    back: "Minimise ½‖w‖² subject to yᵢ(w·xᵢ + b) ≥ 1 for all i."
+  - id: c5
+    front: "Dual facts of the SVM"
+    back: "w = Σ αᵢyᵢxᵢ and Σ αᵢyᵢ = 0; support vectors are the points with αᵢ > 0."
+  - id: c6
+    front: "Reptile example solution"
+    back: "−2x₁ + 2x₂ + 1 = 0 (w = (−2/9, 2/9), b = 1/9); margin 9/√2 ≈ 6.36; support vectors (7,2), (4,8), (2,6)."

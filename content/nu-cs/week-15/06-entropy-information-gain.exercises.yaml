@@ -1,0 +1,144 @@
+exercises:
+  - id: e1
+    title: Entropy and information gain
+    minutes: 15
+    prompt: |
+      Write `entropy(labels)` in bits (0.0 for an empty list) and `info_gain(rows, i)`, where `rows` is a list of tuples whose last
+      item is the label and `i` is the attribute's index.
+    starter: |
+      from math import log
+
+
+      def entropy(labels):
+          return 0.0
+
+
+      def info_gain(rows, i):
+          return 0.0
+    checks:
+      - name: "entropy values"
+        code: |
+          assert student.entropy(["a"] * 5) == 0
+          assert abs(student.entropy(["a", "b"]) - 1) < 1e-9
+          assert abs(student.entropy(["a"] * 9 + ["b"] * 5) - 0.940286) < 1e-6
+          assert student.entropy([]) == 0
+      - name: "gains on the tennis data"
+        code: |
+          D = [tuple(l.split()) for l in """Sunny Hot High Weak No
+          Sunny Hot High Strong No
+          Overcast Hot High Weak Yes
+          Rain Mild High Weak Yes
+          Rain Cool Normal Weak Yes
+          Rain Cool Normal Strong No
+          Overcast Cool Normal Strong Yes
+          Sunny Mild High Weak No
+          Sunny Cool Normal Weak Yes
+          Rain Mild Normal Weak Yes
+          Sunny Mild Normal Strong Yes
+          Overcast Mild High Strong Yes
+          Overcast Hot Normal Weak Yes
+          Rain Mild High Strong No""".splitlines()]
+          g = [round(student.info_gain(D, i), 3) for i in range(4)]
+          assert g == [0.247, 0.029, 0.152, 0.048], g
+    hints:
+      - "Use log base 2: `math.log2`."
+      - "Group the labels by attribute value, then weight each group's entropy by its size."
+    solution: |
+      ```python
+      from collections import Counter
+      from math import log2
+
+
+      def entropy(labels):
+          n = len(labels)
+          return -sum(c / n * log2(c / n) for c in Counter(labels).values()) if n else 0.0
+
+
+      def info_gain(rows, i):
+          n = len(rows)
+          rest = 0.0
+          for v in set(r[i] for r in rows):
+              sub = [r[-1] for r in rows if r[i] == v]
+              rest += len(sub) / n * entropy(sub)
+          return entropy([r[-1] for r in rows]) - rest
+      ```
+
+  - id: e2
+    title: Grow an ID3 tree
+    minutes: 25
+    prompt: |
+      Write `id3(rows, attrs)` that returns a tree in the nested-dict format of lesson 4: an internal node is
+      `{"feature": index, "branches": {value: subtree}}` and a leaf is a label. `attrs` is a list of attribute indices still
+      available. Stop with a leaf when all labels agree, or with the majority label when no attributes remain. Split on the attribute
+      with the largest information gain (on a tie, the first in `attrs`). Include your own entropy and gain helpers.
+    starter: |
+      def id3(rows, attrs):
+          return rows[0][-1]
+    checks:
+      - name: "the tennis tree"
+        code: |
+          D = [tuple(l.split()) for l in """Sunny Hot High Weak No
+          Sunny Hot High Strong No
+          Overcast Hot High Weak Yes
+          Rain Mild High Weak Yes
+          Rain Cool Normal Weak Yes
+          Rain Cool Normal Strong No
+          Overcast Cool Normal Strong Yes
+          Sunny Mild High Weak No
+          Sunny Cool Normal Weak Yes
+          Rain Mild Normal Weak Yes
+          Sunny Mild Normal Strong Yes
+          Overcast Mild High Strong Yes
+          Overcast Hot Normal Weak Yes
+          Rain Mild High Strong No""".splitlines()]
+          T = student.id3(D, [0, 1, 2, 3])
+          assert T["feature"] == 0
+          assert T["branches"]["Overcast"] == "Yes"
+          assert T["branches"]["Sunny"]["feature"] == 2
+          assert T["branches"]["Rain"]["feature"] == 3
+          def go(t, r):
+              while isinstance(t, dict):
+                  t = t["branches"][r[t["feature"]]]
+              return t
+          assert all(go(T, r) == r[-1] for r in D)
+          assert go(T, ("Sunny", "Hot", "High", "Weak")) == "No"
+      - name: "majority leaf when attributes run out"
+        code: |
+          rows = [("x", "A"), ("x", "A"), ("x", "B")]
+          assert student.id3(rows, [0]) == {"feature": 0, "branches": {"x": "A"}} or student.id3(rows, [0]) == "A"
+          assert student.id3(rows, []) == "A"
+    hints:
+      - "`best = max(attrs, key=lambda i: gain(rows, i))` keeps the first on ties."
+      - "Recurse with `[a for a in attrs if a != best]`."
+    solution: |
+      ```python
+      from collections import Counter
+      from math import log2
+
+
+      def _entropy(labels):
+          n = len(labels)
+          return -sum(c / n * log2(c / n) for c in Counter(labels).values())
+
+
+      def _gain(rows, i):
+          n = len(rows)
+          rest = 0.0
+          for v in set(r[i] for r in rows):
+              sub = [r[-1] for r in rows if r[i] == v]
+              rest += len(sub) / n * _entropy(sub)
+          return _entropy([r[-1] for r in rows]) - rest
+
+
+      def id3(rows, attrs):
+          labels = [r[-1] for r in rows]
+          if len(set(labels)) == 1:
+              return labels[0]
+          if not attrs:
+              return Counter(labels).most_common(1)[0][0]
+          best = max(attrs, key=lambda i: _gain(rows, i))
+          rest = [a for a in attrs if a != best]
+          return {"feature": best, "branches": {
+              v: id3([r for r in rows if r[best] == v], rest)
+              for v in sorted(set(r[best] for r in rows))}}
+      ```

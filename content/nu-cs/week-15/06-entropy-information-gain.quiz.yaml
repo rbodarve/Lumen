@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is the entropy, in bits, of the distribution A 0.125, B 0.125, C 0.25, D 0.5?"
+    answer: ["1.75"]
+    explain: "0.125·3 + 0.125·3 + 0.25·2 + 0.5·1 = 1.75, the same as the Huffman code's average length."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the entropy of a two-class node that is 50/50?"
+    choices: ["0", "0.5", "1 bit", "0.693 bits"]
+    answer: 2
+    explain: "With log₂. The natural log would give 0.693 nats."
+
+  - id: q3
+    type: short
+    prompt: "A parent with entropy 0.997 splits into children whose weighted entropy is 0.616. What is the information gain? Give 3 decimals."
+    answer: ["0.381"]
+    explain: "Gain = parent entropy − weighted child entropy."
+
+  - id: q4
+    type: mcq
+    prompt: "Which attribute has the largest information gain at the root of the tennis data?"
+    choices: ["Temperature", "Humidity", "Wind", "Outlook"]
+    answer: 3
+    explain: "Outlook 0.247, Humidity 0.152, Wind 0.048, Temperature 0.029."
+
+  - id: q5
+    type: multi
+    prompt: "Which statements about the finished ID3 tennis tree are true?"
+    choices:
+      - "The overcast branch is a leaf"
+      - "Sunny days are split by humidity"
+      - "Rainy days are split by wind"
+      - "Temperature is used on sunny days"
+    answer: [0, 1, 2]
+    explain: "Temperature never appears; humidity and wind each split their branch perfectly."
+
+  - id: q6
+    type: mcq
+    prompt: "A unique \"day number\" column would get gain 0.940 on the tennis data. Why is that a problem?"
+    choices:
+      - "Gain cannot exceed 0.5"
+      - "It makes 14 pure leaves that say nothing about a new day; gain favours many-valued attributes"
+      - "Day numbers are continuous"
+      - "Entropy is undefined for unique values"
+    answer: 1
+    explain: "C4.5's gain ratio divides by the attribute's own entropy to counter this bias."

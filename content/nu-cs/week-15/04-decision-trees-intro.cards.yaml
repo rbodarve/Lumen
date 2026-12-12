@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Parts of a decision tree"
+    back: "Internal node: tests one feature. Branch: one value or side of a threshold. Leaf: the prediction."
+  - id: c2
+    front: "Classification tree vs regression tree"
+    back: "Classification leaves hold classes; regression leaves hold numbers (the mean target of their rows)."
+  - id: c3
+    front: "Decision boundary of a tree"
+    back: "Axis-parallel (hyper-)rectangles, one per leaf."
+  - id: c4
+    front: "Decision stump"
+    back: "A depth-1 tree: one split on one feature. It cannot learn XOR."
+  - id: c5
+    front: "Ockham's razor for trees"
+    back: "Prefer the smallest tree consistent with the data. Finding it exactly is NP-hard, so trees are grown greedily."
+  - id: c6
+    front: "ID3 loop"
+    back: "Pick the attribute with the largest information gain, split on each value, recurse; stop at pure nodes."

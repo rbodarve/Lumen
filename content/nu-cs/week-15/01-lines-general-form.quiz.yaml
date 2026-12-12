@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does the SVM math deck switch from y = mx + b to the general form ax + by + c = 0?"
+    choices:
+      - "The general form is faster to compute"
+      - "A vertical line has infinite slope, so y = mx + b cannot describe it"
+      - "The general form always has integer coefficients"
+      - "scikit-learn requires it"
+    answer: 1
+    explain: "x = 4 is a valid boundary. In general form it is x − 4 = 0 (b = 0)."
+
+  - id: q2
+    type: short
+    prompt: "Write y = 0.5x + 1 in general form with integer coefficients and a positive x term (format: x - 2y + 2 = 0 style)."
+    answer: ["x - 2y + 2 = 0", "x-2y+2=0", "x − 2y + 2 = 0"]
+    explain: "0.5x − y + 1 = 0, multiplied by 2."
+
+  - id: q3
+    type: mcq
+    prompt: "For f(x, y) = x − 2y + 2, what is f(2, 4), and which side of the line is (2, 4) on?"
+    choices: ["4, below", "−4, above", "0, on the line", "−4, below"]
+    answer: 1
+    explain: "2 − 8 + 2 = −4. The line passes through y = 2 at x = 2, so y = 4 is above."
+
+  - id: q4
+    type: mcq
+    prompt: "You multiply a line's general form by −1. What changes?"
+    choices:
+      - "The line moves"
+      - "Nothing changes, not even the signs"
+      - "The line stays put, but every point's sign flips"
+      - "The line rotates by 90°"
+    answer: 2
+    explain: "Which side is positive is a convention of how the equation is written."
+
+  - id: q5
+    type: multi
+    prompt: "In the intro deck, which lines separate all six training animals correctly?"
+    choices: ["Line 1", "Line 2", "Line 3"]
+    answer: [0, 1, 2]
+    explain: "All three have zero training error. Line 2 is preferred because it leaves the most room for new points."
+
+  - id: q6
+    type: mcq
+    prompt: "What is the main weakness of a hard-margin SVM?"
+    choices:
+      - "It cannot draw vertical lines"
+      - "It needs separable data, and one outlier can become a support vector that drags the boundary"
+      - "It always overfits"
+      - "It only works with two features"
+    answer: 1
+    explain: "The soft margin relaxes the constraint and charges a hinge-loss price for violations."

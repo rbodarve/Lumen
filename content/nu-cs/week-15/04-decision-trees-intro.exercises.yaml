@@ -1,0 +1,107 @@
+exercises:
+  - id: e1
+    title: Predict with a tree stored as nested dicts
+    minutes: 15
+    prompt: |
+      A tree is stored as nested dicts. An internal node is `{"feature": name, "branches": {value: subtree, ...}}`; a leaf is a
+      plain string label. Write `predict(tree, x)` where `x` is a dict of feature values, and `depth(tree)`: the number of tests on
+      the longest root-to-leaf path (a leaf alone has depth 0).
+    starter: |
+      def predict(tree, x):
+          return "Yes"
+
+
+      def depth(tree):
+          return 0
+    checks:
+      - name: "the tennis tree"
+        code: |
+          T = {"feature": "outlook", "branches": {
+              "sunny": {"feature": "humidity", "branches": {"high": "No", "normal": "Yes"}},
+              "overcast": "Yes",
+              "rain": {"feature": "wind", "branches": {"strong": "No", "weak": "Yes"}}}}
+          assert student.predict(T, {"outlook": "sunny", "temp": "hot", "humidity": "high", "wind": "weak"}) == "No"
+          assert student.predict(T, {"outlook": "rain", "temp": "cool", "humidity": "high", "wind": "weak"}) == "Yes"
+          assert student.predict(T, {"outlook": "overcast", "humidity": "high", "wind": "strong"}) == "Yes"
+          assert student.depth(T) == 2
+          assert student.depth("Yes") == 0
+    hints:
+      - "Loop while the node is a dict: `node = node['branches'][x[node['feature']]]`."
+      - "depth = 1 + max(depth of each child) for an internal node."
+    solution: |
+      ```python
+      def predict(tree, x):
+          node = tree
+          while isinstance(node, dict):
+              node = node["branches"][x[node["feature"]]]
+          return node
+
+
+      def depth(tree):
+          if not isinstance(tree, dict):
+              return 0
+          return 1 + max(depth(t) for t in tree["branches"].values())
+      ```
+
+  - id: e2
+    title: Stumps cannot learn XOR
+    minutes: 15
+    prompt: |
+      Write `stump_accuracy(X, y, j)`: the training accuracy of the best one-split tree on binary feature column `j` (each side
+      predicts its majority label; break ties towards label 0). Then write `xor_tree()` returning a nested-dict tree in the format
+      of e1, using features `"a"` and `"b"` with values 0 and 1, that computes `a XOR b` and has depth 2.
+    starter: |
+      import numpy as np
+
+
+      def stump_accuracy(X, y, j):
+          return 1.0
+
+
+      def xor_tree():
+          return {"feature": "a", "branches": {0: 0, 1: 1}}
+    checks:
+      - name: "stumps on XOR score 0.5"
+        code: |
+          import numpy as np
+          X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+          y = X[:, 0] ^ X[:, 1]
+          assert student.stump_accuracy(X, y, 0) == 0.5
+          assert student.stump_accuracy(X, y, 1) == 0.5
+          assert student.stump_accuracy(X, X[:, 0], 0) == 1.0
+      - name: "the XOR tree"
+        code: |
+          T = student.xor_tree()
+          def go(t, x):
+              while isinstance(t, dict):
+                  t = t["branches"][x[t["feature"]]]
+              return t
+          for a in (0, 1):
+              for b in (0, 1):
+                  assert go(T, {"a": a, "b": b}) == a ^ b
+          def d(t):
+              return 0 if not isinstance(t, dict) else 1 + max(d(c) for c in t["branches"].values())
+          assert d(T) == 2
+    hints:
+      - "For each side v in {0, 1}: count the labels of rows with X[:, j] == v and take the larger count."
+      - "The XOR tree tests a at the root and b in both children; the b-tests have opposite leaves."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def stump_accuracy(X, y, j):
+          X, y = np.asarray(X), np.asarray(y)
+          correct = 0
+          for v in (0, 1):
+              side = y[X[:, j] == v]
+              if len(side):
+                  correct += max((side == 0).sum(), (side == 1).sum())
+          return correct / len(y)
+
+
+      def xor_tree():
+          return {"feature": "a", "branches": {
+              0: {"feature": "b", "branches": {0: 0, 1: 1}},
+              1: {"feature": "b", "branches": {0: 1, 1: 0}}}}
+      ```

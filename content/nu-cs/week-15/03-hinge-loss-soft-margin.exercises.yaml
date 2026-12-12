@@ -1,0 +1,99 @@
+exercises:
+  - id: e1
+    title: Hinge losses and the soft-margin objective
+    minutes: 15
+    prompt: |
+      Write `hinge(w, b, X, y)` returning the array of hinge losses max(0, 1 − yᵢ(w·xᵢ + b)), and
+      `objective(w, b, X, y, C)` returning ½‖w‖² + C·Σ hinge. Use NumPy, no loops.
+    starter: |
+      import numpy as np
+
+
+      def hinge(w, b, X, y):
+          return np.zeros(len(y))
+
+
+      def objective(w, b, X, y, C):
+          return 0.5 * w @ w
+    checks:
+      - name: "hinge values"
+        code: |
+          import numpy as np
+          X = np.array([[1.0], [1.0], [1.0]])
+          h = student.hinge(np.array([1.0]), 0.0, X, np.array([1, -1, 1]))
+          assert np.allclose(h, [0, 2, 0])
+          h2 = student.hinge(np.array([0.3]), 0.0, X, np.array([1, -1, -1]))
+          assert np.allclose(h2, [0.7, 1.3, 1.3])
+      - name: "objective with the outlier and C = 0.01"
+        code: |
+          import numpy as np
+          X = np.array([[3, 7], [4, 8], [2, 6], [9, 3], [9, 2], [7, 2], [8, 6]], float)
+          y = np.array([1, 1, 1, -1, -1, -1, 1])
+          w = np.array([-0.12, 0.12]); b = 0.52
+          assert abs(student.hinge(w, b, X, y).sum() - 3.12) < 1e-9
+          assert abs(student.objective(w, b, X, y, 0.01) - (0.0144 + 0.0312)) < 1e-9
+    hints:
+      - "`np.maximum(0, 1 - y * (X @ w + b))`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def hinge(w, b, X, y):
+          return np.maximum(0, 1 - y * (X @ w + b))
+
+
+      def objective(w, b, X, y, C):
+          return 0.5 * w @ w + C * hinge(w, b, X, y).sum()
+      ```
+
+  - id: e2
+    title: A linear SVM by subgradient descent
+    minutes: 25
+    prompt: |
+      Write `train_svm(X, y, C=1.0, lr=0.001, epochs=20000)` that minimises ½‖w‖² + C·Σ hinge by full-batch subgradient descent,
+      starting from w = 0, b = 0. Return `(w, b)`. On the reptile data it must classify all points correctly and get its objective
+      within 10% of scikit-learn's `SVC(kernel="linear", C=C)`.
+    starter: |
+      import numpy as np
+
+
+      def train_svm(X, y, C=1.0, lr=0.001, epochs=20000):
+          w, b = np.zeros(X.shape[1]), 0.0
+          return w, b
+    checks:
+      - name: "classifies the reptiles"
+        code: |
+          import numpy as np
+          X = np.array([[3, 7], [4, 8], [2, 6], [9, 3], [9, 2], [7, 2]], float)
+          y = np.array([1, 1, 1, -1, -1, -1])
+          w, b = student.train_svm(X, y)
+          assert np.all(np.sign(X @ w + b) == y)
+      - name: "objective close to SVC's"
+        code: |
+          import numpy as np
+          from sklearn.svm import SVC
+          X = np.array([[3, 7], [4, 8], [2, 6], [9, 3], [9, 2], [7, 2], [8, 6]], float)
+          y = np.array([1, 1, 1, -1, -1, -1, 1])
+          f = lambda w, b, C: 0.5 * w @ w + C * np.maximum(0, 1 - y * (X @ w + b)).sum()
+          for C in (1.0, 0.01):
+              w, b = student.train_svm(X, y, C=C)
+              s = SVC(kernel="linear", C=C).fit(X, y)
+              ref = f(s.coef_[0], s.intercept_[0], C)
+              assert f(w, b, C) <= 1.10 * ref, (C, f(w, b, C), ref)
+    hints:
+      - "Find the active points: `act = y * (X @ w + b) < 1`."
+      - "grad_w = w − C·Σ_active yᵢxᵢ; grad_b = −C·Σ_active yᵢ."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def train_svm(X, y, C=1.0, lr=0.001, epochs=20000):
+          w, b = np.zeros(X.shape[1]), 0.0
+          for _ in range(epochs):
+              act = y * (X @ w + b) < 1
+              w = w - lr * (w - C * (y[act, None] * X[act]).sum(axis=0))
+              b = b + lr * C * y[act].sum()
+          return w, b
+      ```

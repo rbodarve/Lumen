@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Entropy"
+    back: "H(X) = −Σ P(i)·log₂ P(i): the expected bits per value under the best code. 0 when pure, 1 bit at 50/50 (two classes)."
+  - id: c2
+    front: "Huffman code example"
+    back: "A 000, B 001, C 01, D 1 for probabilities ⅛, ⅛, ¼, ½: average 1.75 bits, equal to the entropy."
+  - id: c3
+    front: "Information gain"
+    back: "entropy(parent) − Σ (n_child/n)·entropy(child); the mutual information between attribute and label."
+  - id: c4
+    front: "Tennis data root gains"
+    back: "H(S) = 0.940; Outlook 0.247, Humidity 0.152, Wind 0.048, Temperature 0.029."
+  - id: c5
+    front: "Gini vs entropy"
+    back: "Same shape on different scales (50/50: 0.5 vs 1); they usually pick the same split. scikit-learn defaults to Gini."
+  - id: c6
+    front: "Gain ratio"
+    back: "C4.5's fix for gain's bias towards many-valued attributes: gain divided by the attribute's own entropy."

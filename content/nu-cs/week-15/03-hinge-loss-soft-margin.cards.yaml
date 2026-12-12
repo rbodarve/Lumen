@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Hinge loss"
+    back: "max(0, 1 − y·f(x)): zero beyond the kerb, positive inside the street, above 1 when misclassified."
+  - id: c2
+    front: "Soft-margin objective (hinge form)"
+    back: "½‖w‖² + C Σᵢ max(0, 1 − yᵢ(w·xᵢ + b))."
+  - id: c3
+    front: "Hinge vs log loss"
+    back: "Hinge is exactly zero for comfortable points, so only support vectors shape the model; log loss never reaches zero."
+  - id: c4
+    front: "Subgradient of the hinge term"
+    back: "For points with y·f(x) < 1: −y·x for w and −y for b; zero otherwise."
+  - id: c5
+    front: "Effect of one outlier on the reptile SVM"
+    back: "Hard margin falls from 6.36 to 3.16; C = 0.01 restores a wide street (11.79) and accepts four in-street points."
+  - id: c6
+    front: "Training an SVM: SVC vs subgradient descent"
+    back: "SVC solves the dual QP exactly; subgradient descent scales to big data but converges slowly."

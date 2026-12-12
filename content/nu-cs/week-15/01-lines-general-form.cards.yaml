@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "General form of a line"
+    back: "ax + by + c = 0. Vertical lines have b = 0; horizontal lines have a = 0."
+  - id: c2
+    front: "Why not y = mx + b for SVMs?"
+    back: "A vertical boundary has infinite slope, so slope-intercept form cannot describe it."
+  - id: c3
+    front: "Side of a line from its general form"
+    back: "Plug the point into ax + by + c: one side positive, the other negative, zero on the line."
+  - id: c4
+    front: "Linear SVM decision rule"
+    back: "ŷ = +1 if w·x + b ≥ 0, else −1."
+  - id: c5
+    front: "Margin and support vectors (intro deck)"
+    back: "Margin: the empty room on both sides of the boundary. Support vectors: the training points closest to the boundary that touch the margin."
+  - id: c6
+    front: "Hard vs soft margin"
+    back: "Hard: every point outside the margin on its correct side (separable data only). Soft: violations allowed at a hinge-loss cost."

@@ -1,0 +1,54 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Using the tennis tree in the lesson, what does it predict for outlook = rain, temperature = cool, humidity = high, wind = strong?"
+    choices: ["Yes", "No", "It needs the temperature", "It cannot decide"]
+    answer: 1
+    explain: "rain → wind → strong → No. Humidity and temperature are not asked on that path."
+
+  - id: q2
+    type: mcq
+    prompt: "A tree whose leaves predict a phone's price is a…"
+    choices: ["classification tree", "regression tree", "decision stump", "support vector tree"]
+    answer: 1
+    explain: "Numeric leaves make it a regression tree; each leaf predicts the mean target of its training rows."
+
+  - id: q3
+    type: mcq
+    prompt: "What shape are the regions a decision tree makes on continuous features?"
+    choices: ["Circles", "Axis-parallel rectangles", "Arbitrary polygons", "Half-planes at any angle"]
+    answer: 1
+    explain: "Each node tests one feature against a threshold, which is a cut parallel to an axis."
+
+  - id: q4
+    type: mcq
+    prompt: "Why can no decision stump learn XOR of two binary features?"
+    choices:
+      - "Stumps only work on continuous features"
+      - "Neither feature alone carries any information about the label"
+      - "XOR needs a regression tree"
+      - "Stumps cannot have two leaves"
+    answer: 1
+    explain: "XOR needs depth 2: the label depends on both features together."
+
+  - id: q5
+    type: multi
+    prompt: "Which statements about growing trees are true?"
+    choices:
+      - "Finding the provably smallest consistent tree is NP-hard"
+      - "ID3 chooses the attribute with the largest expected information gain"
+      - "ID3 revisits earlier splits when a better one appears"
+      - "Ockham's razor prefers the smallest tree that fits the data"
+    answer: [0, 1, 3]
+    explain: "ID3 is greedy: it never revisits a split."
+
+  - id: q6
+    type: mcq
+    prompt: "When does the top-down induction loop stop splitting a node?"
+    choices:
+      - "After exactly three levels"
+      - "When all examples at the node have the same label"
+      - "When the node has two children"
+      - "When every feature has been used once anywhere in the tree"
+    answer: 1
+    explain: "A pure node becomes a leaf. Practical versions add limits such as maximum depth."

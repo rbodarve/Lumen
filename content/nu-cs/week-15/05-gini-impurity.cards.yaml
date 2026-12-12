@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Gini impurity of a node"
+    back: "1 − Σ pₖ²: the chance that two random draws from the node have different labels. 0 when pure."
+  - id: c2
+    front: "Weighted Gini of a split"
+    back: "(n_left/n)·Gini(left) + (n_right/n)·Gini(right)."
+  - id: c3
+    front: "Thresholds to test for a numeric feature"
+    back: "Midpoints between neighbouring sorted unique values; any other value repeats one of those splits."
+  - id: c4
+    front: "Fruit tree root"
+    back: "\"Round?\" (weighted Gini 0.190) beats red (0.229) and diameter ≤ 1 (0.381)."
+  - id: c5
+    front: "Where is the second split scored?"
+    back: "On the examples that reach that node only, never on the whole data set."
+  - id: c6
+    front: "Tied splits"
+    back: "Several splits can score the same; trees that break the tie differently agree on training data but can differ on new data."

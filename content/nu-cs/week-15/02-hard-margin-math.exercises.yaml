@@ -1,0 +1,112 @@
+exercises:
+  - id: e1
+    title: Margin, constraints and support vectors
+    minutes: 20
+    prompt: |
+      Write three functions for a linear SVM given as `(w, b)`:
+
+      - `margin(w)`: the street width 2/‖w‖.
+      - `feasible(w, b, X, y)`: True when every point satisfies yᵢ(w·xᵢ + b) ≥ 1 (allow a tolerance of 1e-9).
+      - `on_kerbs(w, b, X, y)`: the indices of points with yᵢ(w·xᵢ + b) equal to 1 (within 1e-6), as a sorted list of ints.
+    starter: |
+      import numpy as np
+
+
+      def margin(w):
+          return 1 / np.linalg.norm(w)
+
+
+      def feasible(w, b, X, y):
+          return True
+
+
+      def on_kerbs(w, b, X, y):
+          return []
+    checks:
+      - name: "the reptile solution"
+        code: |
+          import numpy as np
+          X = np.array([[3, 7], [4, 8], [2, 6], [9, 3], [9, 2], [7, 2]], float)
+          y = np.array([1, 1, 1, -1, -1, -1])
+          w = np.array([-2 / 9, 2 / 9]); b = 1 / 9
+          assert abs(student.margin(w) - 9 / np.sqrt(2)) < 1e-9
+          assert student.feasible(w, b, X, y)
+          assert student.on_kerbs(w, b, X, y) == [0, 1, 2, 5]
+      - name: "a wider street is infeasible"
+        code: |
+          import numpy as np
+          X = np.array([[3, 7], [4, 8], [2, 6], [9, 3], [9, 2], [7, 2]], float)
+          y = np.array([1, 1, 1, -1, -1, -1])
+          w = np.array([-0.15, 0.15]); b = 0.075
+          assert student.margin(w) > 9 / np.sqrt(2)
+          assert not student.feasible(w, b, X, y)
+    hints:
+      - "`s = y * (X @ w + b)` holds all the constraint values."
+      - "`np.flatnonzero(np.abs(s - 1) < 1e-6).tolist()`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def margin(w):
+          return 2 / np.linalg.norm(w)
+
+
+      def feasible(w, b, X, y):
+          return bool(np.all(y * (X @ w + b) >= 1 - 1e-9))
+
+
+      def on_kerbs(w, b, X, y):
+          s = y * (X @ w + b)
+          return np.flatnonzero(np.abs(s - 1) < 1e-6).tolist()
+      ```
+
+  - id: e2
+    title: Rebuild w from the dual
+    minutes: 15
+    prompt: |
+      Write `w_from_dual(model)` that rebuilds the weight vector of a fitted linear `SVC` from `model.dual_coef_` and
+      `model.support_vectors_` only, as a 1-D array. Then write `dual_balance(model)`: the sum of αᵢyᵢ (it should be close to 0).
+    starter: |
+      import numpy as np
+
+
+      def w_from_dual(model):
+          return model.support_vectors_.sum(axis=0)
+
+
+      def dual_balance(model):
+          return 1.0
+    checks:
+      - name: "matches coef_ on the reptiles"
+        code: |
+          import numpy as np
+          from sklearn.svm import SVC
+          X = np.array([[3, 7], [4, 8], [2, 6], [9, 3], [9, 2], [7, 2]], float)
+          y = np.array([1, 1, 1, -1, -1, -1])
+          m = SVC(kernel="linear", C=1e6).fit(X, y)
+          assert np.allclose(student.w_from_dual(m), m.coef_[0])
+          assert abs(student.dual_balance(m)) < 1e-6
+      - name: "matches coef_ on random blobs"
+        code: |
+          import numpy as np
+          from sklearn.datasets import make_blobs
+          from sklearn.svm import SVC
+          X, y = make_blobs(60, centers=2, random_state=3)
+          m = SVC(kernel="linear", C=0.5).fit(X, y)
+          assert np.allclose(student.w_from_dual(m), m.coef_[0])
+          assert abs(student.dual_balance(m)) < 1e-6
+    hints:
+      - "`dual_coef_` has shape (1, n_SV); `support_vectors_` has shape (n_SV, d)."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def w_from_dual(model):
+          return (model.dual_coef_ @ model.support_vectors_)[0]
+
+
+      def dual_balance(model):
+          return float(model.dual_coef_.sum())
+      ```

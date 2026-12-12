@@ -1,0 +1,99 @@
+exercises:
+  - id: e1
+    title: Gini of a node and of a split
+    minutes: 15
+    prompt: |
+      Write `gini(labels)` for a list of labels (return 0.0 for an empty list) and `split_gini(left, right)`: the weighted Gini of
+      the two lists of labels.
+    starter: |
+      def gini(labels):
+          return 0.0
+
+
+      def split_gini(left, right):
+          return (gini(left) + gini(right)) / 2
+    checks:
+      - name: "node values"
+        code: |
+          fruit = ["cherry", "apple", "orange", "orange", "apple", "apple", "apple"]
+          assert abs(student.gini(fruit) - 28 / 49) < 1e-9
+          assert student.gini(["a", "a"]) == 0
+          assert abs(student.gini(["a", "b"]) - 0.5) < 1e-9
+          assert student.gini([]) == 0
+      - name: "split values"
+        code: |
+          r = student.split_gini(["cherry", "orange", "orange"], ["apple"] * 4)
+          assert abs(r - 4 / 21) < 1e-9
+          r2 = student.split_gini(["cherry", "apple", "apple", "apple", "apple"], ["orange", "orange"])
+          assert abs(r2 - 0.32 * 5 / 7) < 1e-9
+    hints:
+      - "`collections.Counter(labels).values()` gives the class counts."
+      - "Weight each side by len(side) / (len(left) + len(right))."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def gini(labels):
+          n = len(labels)
+          if n == 0:
+              return 0.0
+          return 1 - sum((c / n) ** 2 for c in Counter(labels).values())
+
+
+      def split_gini(left, right):
+          n = len(left) + len(right)
+          return len(left) / n * gini(left) + len(right) / n * gini(right)
+      ```
+
+  - id: e2
+    title: The best threshold for a numeric feature
+    minutes: 20
+    prompt: |
+      Write `best_threshold(values, labels)` that tests "value ≤ t" for every midpoint t between neighbouring sorted **unique**
+      values and returns `(t, weighted_gini)` for the lowest weighted Gini. On a tie, keep the smallest t. Write your own Gini helper
+      in the same file.
+    starter: |
+      def best_threshold(values, labels):
+          return (min(values), 1.0)
+    checks:
+      - name: "the fruit diameters"
+        code: |
+          d = [1, 5, 6, 7, 7, 8, 9]
+          lab = ["cherry", "apple", "orange", "orange", "apple", "apple", "apple"]
+          t, g = student.best_threshold(d, lab)
+          assert t == 3.0 and abs(g - 8 / 21) < 1e-9
+      - name: "only the round fruits"
+        code: |
+          t, g = student.best_threshold([1, 6, 7], ["cherry", "orange", "orange"])
+          assert t == 3.5 and g == 0
+      - name: "a clean two-class split"
+        code: |
+          t, g = student.best_threshold([2.0, 1.0, 10.0, 11.0], ["a", "a", "b", "b"])
+          assert t == 6.0 and g == 0
+    hints:
+      - "`u = sorted(set(values))`; midpoints are `(u[i] + u[i + 1]) / 2`."
+      - "Only replace the best when the new Gini is strictly lower."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def _gini(labels):
+          n = len(labels)
+          return 1 - sum((c / n) ** 2 for c in Counter(labels).values()) if n else 0.0
+
+
+      def best_threshold(values, labels):
+          u = sorted(set(values))
+          n = len(values)
+          best = None
+          for a, b in zip(u, u[1:]):
+              t = (a + b) / 2
+              left = [l for v, l in zip(values, labels) if v <= t]
+              right = [l for v, l in zip(values, labels) if v > t]
+              g = len(left) / n * _gini(left) + len(right) / n * _gini(right)
+              if best is None or g < best[1]:
+                  best = (t, g)
+          return best
+      ```
