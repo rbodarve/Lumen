@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A is 15 × 3 and B is 3 × 1. What is the shape of A @ B?"
+    choices: ["3 × 3", "15 × 1", "1 × 15", "It is not defined"]
+    answer: 1
+    explain: "(m × n) @ (n × p) → (m × p)."
+
+  - id: q2
+    type: short
+    prompt: "Compute the bottom-right entry of [[1, 2], [3, 4]] @ [[5, 6], [7, 8]]."
+    answer: ["50"]
+    explain: "Row 2 (3, 4) · column 2 (6, 8) = 18 + 32 = 50."
+
+  - id: q3
+    type: mcq
+    prompt: "Why does the design matrix have a column of ones?"
+    choices:
+      - "To avoid dividing by zero"
+      - "So the intercept b is multiplied by 1 in every row"
+      - "To make XᵀX symmetric"
+      - "To normalise the features"
+    answer: 1
+    explain: "Row i of Xθ is then b + m₁xᵢ₁ + …"
+
+  - id: q4
+    type: mcq
+    prompt: "The pie data has 15 weeks and 2 predictors. What is the shape of XᵀX (with the ones column)?"
+    choices: ["15 × 15", "3 × 3", "2 × 2", "15 × 3"]
+    answer: 1
+    explain: "XᵀX is (p + 1) × (p + 1); it depends on the number of features, not rows."
+
+  - id: q5
+    type: multi
+    prompt: "For a single predictor, which sums appear in XᵀX or Xᵀy?"
+    choices: ["n", "Σx", "Σx²", "Σxy", "Σy²"]
+    answer: [0, 1, 2, 3]
+    explain: "XᵀX = [[n, Σx], [Σx, Σx²]], Xᵀy = [Σy, Σxy]. Σy² appears in neither."
+
+  - id: q6
+    type: mcq
+    prompt: "What does A * B compute for two NumPy arrays of the same shape?"
+    choices: ["The matrix product", "The element-wise product", "The dot product of the first rows", "The transpose product"]
+    answer: 1
+    explain: "Use @ or np.dot for the matrix product."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "scikit-learn estimator contract"
+    back: "fit(X, y) returns self; learned attributes end in _; predict(X) returns one value per row."
+  - id: c2
+    front: "Trailing underscore (coef_)"
+    back: "Marks a value learned during fit; it does not exist before fit."
+  - id: c3
+    front: "Bug in the course's regression class"
+    back: "coef_ returned θ[0] (the intercept) and intercept_ the slopes; intercept_ also lacked @property."
+  - id: c4
+    front: "Testing a hand-written model"
+    back: "Compare every public attribute and the predictions with a reference implementation."
+  - id: c5
+    front: "Name mangling"
+    back: "self.__x inside class C is stored as _C__x; avoids subclass clashes, is not privacy."
+  - id: c6
+    front: "@property"
+    back: "Lets a method be read like an attribute (obj.x, not obj.x()); useful for computed or read-only values."

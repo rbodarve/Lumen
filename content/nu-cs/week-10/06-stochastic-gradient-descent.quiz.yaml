@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A dataset has 1 000 rows. How many parameter updates does one epoch of mini-batch gradient descent with batch size 50 make?"
+    answer: ["20"]
+    explain: "n / B = 1 000 / 50."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does SGD with a constant learning rate keep jittering near the minimum?"
+    choices:
+      - "Its gradient is biased"
+      - "Each single-row gradient is a noisy estimate of the full gradient"
+      - "It skips the intercept"
+      - "It uses the normal equation"
+    answer: 1
+    explain: "The estimate is unbiased but noisy; shrinking the step over time removes the jitter."
+
+  - id: q3
+    type: mcq
+    prompt: "The notebook logs the loss of the last sampled row each epoch. What is wrong with that?"
+    choices:
+      - "Nothing; it equals the full MSE"
+      - "One row's error varies hugely (78 to 9 163 here), so the curve is mostly noise"
+      - "It makes training slower"
+      - "It changes the gradient"
+    answer: 1
+    explain: "Log the MSE over all rows or a validation set instead."
+
+  - id: q4
+    type: multi
+    prompt: "Why did SGDRegressor on the raw pie data return a positive price coefficient?"
+    choices:
+      - "Unscaled features give a narrow valley where progress is slow"
+      - "It stopped early: no improvement of tol for 5 epochs, after about 150-220 epochs"
+      - "Price truly increases sales"
+      - "alpha=0 disables the intercept"
+    answer: [0, 1]
+    explain: "n_iter_ shows the early stop; the true coefficient is −24.98."
+
+  - id: q5
+    type: mcq
+    prompt: "Which preprocessing should always go in front of SGDRegressor?"
+    choices: ["PolynomialFeatures", "StandardScaler", "OneHotEncoder only", "None"]
+    answer: 1
+    explain: "SGD is sensitive to feature scale; scikit-learn's docs recommend scaling."
+
+  - id: q6
+    type: mcq
+    prompt: "Which problem needs gradient-based training rather than a closed form?"
+    choices:
+      - "Linear regression with 10 features"
+      - "Logistic regression"
+      - "Ridge regression with 50 features"
+      - "Simple linear regression"
+    answer: 1
+    explain: "Logistic regression's loss has no closed-form minimiser."

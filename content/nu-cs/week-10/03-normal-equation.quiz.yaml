@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does the normal equation XᵀXθ = Xᵀy say geometrically?"
+    choices:
+      - "The residuals are perpendicular to every column of X"
+      - "The residuals are all zero"
+      - "θ is perpendicular to y"
+      - "The columns of X are perpendicular to each other"
+    answer: 0
+    explain: "Xᵀ(y − Xθ) = 0: each column's dot product with the residual vector is zero."
+
+  - id: q2
+    type: mcq
+    prompt: "Why prefer np.linalg.lstsq(X, y) over inv(XᵀX) @ Xᵀy?"
+    choices:
+      - "lstsq gives a different, better-fitting model"
+      - "lstsq avoids forming XᵀX, whose condition number is the square of X's"
+      - "inv cannot handle more than two features"
+      - "lstsq does not need the ones column"
+    answer: 1
+    explain: "Both target the same solution; lstsq is more accurate and reports the rank."
+
+  - id: q3
+    type: short
+    prompt: "In the jeepney data, water = 6 − fuel. What is the rank of the 5 × 3 design matrix (ones, fuel, water)?"
+    answer: ["2"]
+    explain: "The water column is 6·ones − fuel, so only 2 columns are independent."
+
+  - id: q4
+    type: multi
+    prompt: "In the singular jeepney case, which statements are true?"
+    choices:
+      - "np.linalg.inv raised an error"
+      - "Many different θ give the same best fit"
+      - "pinv returns the shortest θ among the best fits"
+      - "The individual coefficients cannot be interpreted"
+    answer: [1, 2, 3]
+    explain: "inv did not raise: rounding made XᵀX look invertible, and its answer had SSE 44.4."
+
+  - id: q5
+    type: mcq
+    prompt: "Any least-squares fit with an intercept has residuals that…"
+    choices: ["are all positive", "sum to zero", "are normally distributed", "equal the slope"]
+    answer: 1
+    explain: "The ones column's row of Xᵀ(y − Xθ) = 0 is Σ residuals = 0."
+
+  - id: q6
+    type: mcq
+    prompt: "Which change makes a singular XᵀX invertible?"
+    choices: ["Adding more identical columns", "Ridge: using XᵀX + λI with λ > 0", "Removing the ones column only", "Multiplying y by 10"]
+    answer: 1
+    explain: "Adding λ to every eigenvalue lifts the zero ones above zero. Dropping a duplicated predictor also works."

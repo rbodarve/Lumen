@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Normal equation"
+    back: "XᵀXθ = Xᵀy; if XᵀX is invertible, θ = (XᵀX)⁻¹Xᵀy."
+  - id: c2
+    front: "Why it is called 'normal'"
+    back: "The residual vector is perpendicular (normal) to every column of X; Xθ is the projection of y."
+  - id: c3
+    front: "Preferred NumPy solver for least squares"
+    back: "np.linalg.lstsq(X, y): never forms XᵀX and reports the rank; avoid np.linalg.inv."
+  - id: c4
+    front: "cond(XᵀX) versus cond(X)"
+    back: "cond(XᵀX) = cond(X)²; pie data: 72 → 5 206."
+  - id: c5
+    front: "Singular XᵀX"
+    back: "Perfectly collinear predictors; infinitely many best θ; inv may silently give a wrong fit."
+  - id: c6
+    front: "What pinv returns when XᵀX is singular"
+    back: "The minimum-length θ among all best fits; predictions are right, coefficients arbitrary."

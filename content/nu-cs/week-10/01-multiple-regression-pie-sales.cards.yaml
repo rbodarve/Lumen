@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Multiple linear regression model"
+    back: "ŷ = b + m₁x₁ + … + m_p x_p; with two predictors it is a plane."
+  - id: c2
+    front: "Meaning of a slope in multiple regression"
+    back: "Change in ŷ per unit of that predictor, with the other predictors held fixed."
+  - id: c3
+    front: "Pie-sales fitted model"
+    back: "pie_sales ≈ 306.53 − 24.98·price + 74.13·advertising (R² 0.52)."
+  - id: c4
+    front: "F-test in regression"
+    back: "Tests H₀: all slopes are zero, against the mean-only model; small p = the predictors help together."
+  - id: c5
+    front: "Adjusted R²"
+    back: "R² penalised for the number of predictors relative to rows; 0.44 for pie sales."
+  - id: c6
+    front: "When is the intercept meaningful?"
+    back: "Only if all predictors at 0 is a realistic point inside the data; otherwise it is just the plane's anchor."

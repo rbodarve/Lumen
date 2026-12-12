@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why should fit() return self?"
+    choices:
+      - "It is required for predict() to work"
+      - "So calls can chain, e.g. Model().fit(X, y).predict(X_new)"
+      - "It frees memory"
+      - "It makes the attributes read-only"
+    answer: 1
+    explain: "scikit-learn estimators return self from fit for chaining."
+
+  - id: q2
+    type: mcq
+    prompt: "θ was computed with the ones column first. In the notebook's class, coef_ returns θ[0]. What is it really?"
+    choices: ["The first slope", "The intercept", "The R²", "The last slope"]
+    answer: 1
+    explain: "The ones column multiplies θ[0], so θ[0] is the intercept: the names are swapped."
+
+  - id: q3
+    type: mcq
+    prompt: "intercept_ is defined as a plain method without @property. What does lr.intercept_ show?"
+    choices: ["The slopes", "The intercept", "A bound-method object", "An AttributeError"]
+    answer: 2
+    explain: "Without @property, the attribute is the method itself; you would have to call it."
+
+  - id: q4
+    type: multi
+    prompt: "Which tests would have caught the swapped names?"
+    choices:
+      - "Compare predict() with scikit-learn"
+      - "Compare coef_ with scikit-learn's coef_"
+      - "Compare intercept_ with scikit-learn's intercept_"
+      - "Check that fit() runs without error"
+    answer: [1, 2]
+    explain: "predict() used the full θ and was correct, so only attribute checks reveal the bug."
+
+  - id: q5
+    type: mcq
+    prompt: "What does a double leading underscore (self.__thetas) do in Python?"
+    choices:
+      - "Makes the attribute truly private"
+      - "Mangles the name to _ClassName__thetas to avoid subclass clashes"
+      - "Makes it read-only"
+      - "Deletes it after fit"
+    answer: 1
+    explain: "Name mangling is about name clashes, not security."
+
+  - id: q6
+    type: short
+    prompt: "In predict(), X·coef_ + intercept_ equals Xb·θ where Xb has an extra column of what value?"
+    answer: ["1", "ones", "one"]
+    explain: "The ones column multiplies the intercept."

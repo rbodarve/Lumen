@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Batch vs stochastic vs mini-batch"
+    back: "All rows per step (exact) vs one row (noisy) vs B rows (compromise; standard in deep learning)."
+  - id: c2
+    front: "Is the single-row gradient biased?"
+    back: "No: unbiased but noisy; its average over rows is the full gradient."
+  - id: c3
+    front: "What loss to log during SGD"
+    back: "MSE over all rows or a validation set each epoch, not one row's error."
+  - id: c4
+    front: "SGDRegressor early stopping"
+    back: "Stops when loss fails to improve by tol (1e-3) for n_iter_no_change (5) epochs; check n_iter_."
+  - id: c5
+    front: "Curing SGD jitter"
+    back: "Shrink the learning rate over time (e.g. learning_rate='invscaling')."
+  - id: c6
+    front: "Normal equation or gradient descent?"
+    back: "Linear, moderate p, fits in memory → lstsq; huge p or streaming → SGD; nonlinear models → gradient methods."

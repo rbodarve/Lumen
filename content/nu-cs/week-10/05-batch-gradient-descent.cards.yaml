@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Batch gradient of the MSE"
+    back: "∂L/∂w = (2/n) Xᵀr, ∂L/∂b = (2/n) Σr, with r = Xw + b − y."
+  - id: c2
+    front: "Batch gradient descent"
+    back: "Every update uses all n rows; one epoch = one step."
+  - id: c3
+    front: "Learning-rate limit for linear least squares (MSE)"
+    back: "Converges only if lr < 1/λ_max of XᵀX/n (ones column included)."
+  - id: c4
+    front: "Why unscaled features slow gradient descent"
+    back: "Eigenvalues differ widely (pie: 57.9 vs 0.011), giving a long narrow valley."
+  - id: c5
+    front: "Converting standardised coefficients back"
+    back: "w = w_s / std; b = b_s − Σ w · mean."
+  - id: c6
+    front: "Course notebook's pie GD result (lr 0.001, 2 000 epochs)"
+    back: "price −0.54, advertising 105.5, b 31.6: not converged; exact is −24.98, 74.13, 306.53."

@@ -1,0 +1,100 @@
+exercises:
+  - id: e1
+    title: Fit and read the pie-sales model
+    minutes: 15
+    prompt: |
+      Write `fit_pie(df)`. The DataFrame `df` has columns `pie_sales`, `price` and `advertising`.
+      Fit `LinearRegression` predicting `pie_sales` from `price` and `advertising`.
+      Return a dict with keys `"intercept"`, `"price"` and `"advertising"` (plain floats).
+    starter: |
+      from sklearn.linear_model import LinearRegression
+
+
+      def fit_pie(df):
+          return {"intercept": 0.0, "price": 0.0, "advertising": 0.0}
+    checks:
+      - name: "matches the course's coefficients"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({
+              "pie_sales": [350, 460, 350, 430, 350, 380, 430, 470, 450, 490, 340, 300, 440, 450, 300],
+              "price": [5.5, 7.5, 8, 8, 6.8, 7.5, 4.5, 6.4, 7, 5, 7.2, 7.9, 5.9, 5, 7],
+              "advertising": [3.3, 3.3, 3, 4.5, 3, 4, 3, 3.7, 3.5, 4, 3.5, 3.2, 4, 3.5, 2.7],
+          })
+          got = student.fit_pie(df)
+          assert abs(got["intercept"] - 306.526) < 0.01, got
+          assert abs(got["price"] + 24.975) < 0.01, got
+          assert abs(got["advertising"] - 74.131) < 0.01, got
+      - name: "works on another dataset"
+        code: |
+          import numpy as np
+          import pandas as pd
+          rng = np.random.default_rng(1)
+          df = pd.DataFrame({"price": rng.uniform(4, 9, 40), "advertising": rng.uniform(2, 5, 40)})
+          df["pie_sales"] = 100 - 10 * df.price + 50 * df.advertising
+          got = student.fit_pie(df)
+          assert abs(got["intercept"] - 100) < 1e-6 and abs(got["price"] + 10) < 1e-6 and abs(got["advertising"] - 50) < 1e-6, got
+    hints:
+      - "`m = LinearRegression().fit(df[[\"price\", \"advertising\"]], df[\"pie_sales\"])`, then read `m.intercept_` and `m.coef_`."
+    solution: |
+      ```python
+      from sklearn.linear_model import LinearRegression
+
+
+      def fit_pie(df):
+          m = LinearRegression().fit(df[["price", "advertising"]], df["pie_sales"])
+          return {"intercept": float(m.intercept_), "price": float(m.coef_[0]), "advertising": float(m.coef_[1])}
+      ```
+
+  - id: e2
+    title: The F-statistic by hand
+    minutes: 20
+    prompt: |
+      Write `f_statistic(y, y_hat, p)`. `y` holds the actual values and `y_hat` the predictions of a model with an intercept
+      and `p` predictors. Compute
+
+      - SSE = Σ(y − ŷ)², SSR = Σ(ŷ − ȳ)²
+      - F = (SSR / p) / (SSE / (n − p − 1))
+
+      Return F as a float. On the pie-sales model the answer must match statsmodels' `fvalue`, 6.54.
+    starter: |
+      import numpy as np
+
+
+      def f_statistic(y, y_hat, p):
+          return 0.0
+    checks:
+      - name: "pie sales: F ≈ 6.5386"
+        code: |
+          import numpy as np
+          from sklearn.linear_model import LinearRegression
+          y = np.array([350, 460, 350, 430, 350, 380, 430, 470, 450, 490, 340, 300, 440, 450, 300], float)
+          X = np.c_[[5.5, 7.5, 8, 8, 6.8, 7.5, 4.5, 6.4, 7, 5, 7.2, 7.9, 5.9, 5, 7], [3.3, 3.3, 3, 4.5, 3, 4, 3, 3.7, 3.5, 4, 3.5, 3.2, 4, 3.5, 2.7]]
+          y_hat = LinearRegression().fit(X, y).predict(X)
+          f = student.f_statistic(y, y_hat, 2)
+          assert abs(f - 6.5386) < 1e-3, f
+      - name: "matches statsmodels on random data"
+        code: |
+          import numpy as np
+          import statsmodels.api as sm
+          rng = np.random.default_rng(3)
+          X = rng.normal(size=(50, 3)); y = X @ [1.0, 0.5, 0.0] + rng.normal(size=50)
+          ols = sm.OLS(y, sm.add_constant(X)).fit()
+          f = student.f_statistic(y, ols.fittedvalues, 3)
+          assert abs(f - ols.fvalue) < 1e-8, (f, ols.fvalue)
+    hints:
+      - "`n = len(y)`; use `np.mean(y)` for ȳ."
+      - "Convert inputs with `np.asarray(y, float)` so lists also work."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def f_statistic(y, y_hat, p):
+          y = np.asarray(y, float)
+          y_hat = np.asarray(y_hat, float)
+          n = len(y)
+          sse = np.sum((y - y_hat) ** 2)
+          ssr = np.sum((y_hat - y.mean()) ** 2)
+          return float((ssr / p) / (sse / (n - p - 1)))
+      ```

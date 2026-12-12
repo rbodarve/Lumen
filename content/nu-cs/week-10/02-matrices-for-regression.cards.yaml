@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Matrix product entry C[i, j]"
+    back: "Dot product of row i of A with column j of B."
+  - id: c2
+    front: "Shape rule for A @ B"
+    back: "(m × n) @ (n × p) → (m × p); inner sizes must match."
+  - id: c3
+    front: "Design matrix"
+    back: "n rows, a column of ones then one column per predictor; predictions ŷ = Xθ."
+  - id: c4
+    front: "XᵀX for one predictor"
+    back: "[[n, Σx], [Σx, Σx²]]; square, symmetric, size (p+1) × (p+1)."
+  - id: c5
+    front: "@ versus *"
+    back: "@ (or np.dot) = matrix product; * = element-wise product."
+  - id: c6
+    front: "Best line for x = 1, 2, 3 and y = 1, 3, 2"
+    back: "ŷ = 1 + 0.5x, because [[3, 6], [6, 14]] @ [1, 0.5] = [6, 13] = Xᵀy."

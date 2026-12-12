@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "With residuals r = Xw + b − y, what is the gradient of the MSE with respect to w?"
+    choices: ["(2/n) X r", "(2/n) Xᵀ r", "(1/n) rᵀ r", "2 Xᵀ y"]
+    answer: 1
+    explain: "Each feature's derivative is (2/n) Σ xᵢⱼ rᵢ, which stacks into (2/n) Xᵀ r."
+
+  - id: q2
+    type: mcq
+    prompt: "After 2 000 epochs at lr 0.001, the pie model has price coefficient −0.54. What is the right conclusion?"
+    choices:
+      - "Price does not affect sales"
+      - "Gradient descent has not converged; the exact coefficient is −24.98"
+      - "The normal equation is wrong"
+      - "The learning rate is too large"
+    answer: 1
+    explain: "It needs about 88 722 epochs at that rate to get within 1% of the best MSE."
+
+  - id: q3
+    type: short
+    prompt: "The largest eigenvalue of XᵀX/n is 57.9. Above roughly which learning rate does batch gradient descent diverge? (3 decimals)"
+    answer: ["0.017", "0.0173"]
+    explain: "lr < 1/λ_max ≈ 0.0173; lr 0.0175 blew up in the check."
+
+  - id: q4
+    type: multi
+    prompt: "What does standardising the pie features change?"
+    choices:
+      - "The eigenvalues become nearly equal, so the valley is round"
+      - "Convergence takes far fewer epochs"
+      - "The final predictions of the converged model"
+      - "The meaning of the raw coefficients (per standard deviation)"
+    answer: [0, 1, 3]
+    explain: "Scaling changes the path and the units, not the fitted predictions."
+
+  - id: q5
+    type: mcq
+    prompt: "After standardising, the converged intercept is 399.33. Why?"
+    choices:
+      - "It is the original intercept times the std"
+      - "It equals the mean of y, because the scaled features average zero"
+      - "It is a coincidence"
+      - "It is the largest y value"
+    answer: 1
+    explain: "At x = 0 (the feature means), the least-squares plane passes through ȳ."
+
+  - id: q6
+    type: mcq
+    prompt: "A scaled price coefficient is −28.27 and price's std is 1.1319. What is the coefficient in dollars?"
+    choices: ["−32.00", "−24.98", "−28.27", "−1.13"]
+    answer: 1
+    explain: "w_original = w_scaled / std = −28.27 / 1.1319 ≈ −24.98."

@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: Mini-batch gradient descent
+    minutes: 25
+    prompt: |
+      Write `minibatch_gd(X, y, lr, epochs, batch_size, seed=0)`. Start from `w = zeros(p)`, `b = 0`, and
+      `rng = np.random.default_rng(seed)`. Each epoch:
+
+      1. Shuffle row indices with `rng.permutation(n)`.
+      2. Walk through them in chunks of `batch_size` (the last chunk may be smaller).
+      3. For each chunk `j`: `r = X[j] @ w + b - y[j]`, then `w -= lr * 2 * X[j].T @ r / len(j)` and `b -= lr * 2 * r.mean()`.
+
+      Return `(w, b)`. With `batch_size = n` it must equal batch gradient descent.
+    starter: |
+      import numpy as np
+
+
+      def minibatch_gd(X, y, lr, epochs, batch_size, seed=0):
+          X = np.asarray(X, float)
+          return np.zeros(X.shape[1]), 0.0
+    checks:
+      - name: "standardised pie data, batch size 5, lands near the exact fit"
+        code: |
+          import numpy as np
+          y = np.array([350, 460, 350, 430, 350, 380, 430, 470, 450, 490, 340, 300, 440, 450, 300], float)
+          X = np.c_[[5.5, 7.5, 8, 8, 6.8, 7.5, 4.5, 6.4, 7, 5, 7.2, 7.9, 5.9, 5, 7], [3.3, 3.3, 3, 4.5, 3, 4, 3, 3.7, 3.5, 4, 3.5, 3.2, 4, 3.5, 2.7]]
+          Xs = (X - X.mean(0)) / X.std(0)
+          w, b = student.minibatch_gd(Xs, y, 0.05, 300, 5)
+          assert np.allclose(w, [-28.27, 35.00], atol=1.0), w
+          assert abs(b - 399.33) < 1.5, b
+      - name: "batch_size = n equals batch gradient descent"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(4)
+          X = rng.normal(size=(30, 2)); y = X @ [1.5, -0.5] + 2 + rng.normal(0, 0.1, 30)
+          w, b = student.minibatch_gd(X, y, 0.1, 50, 30)
+          wr, br = np.zeros(2), 0.0
+          for _ in range(50):
+              r = X @ wr + br - y; wr = wr - 0.1 * 2 * X.T @ r / 30; br = br - 0.1 * 2 * r.mean()
+          assert np.allclose(w, wr) and np.isclose(b, br), (w, wr)
+    hints:
+      - "`for k in range(0, n, batch_size): j = idx[k:k + batch_size]`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def minibatch_gd(X, y, lr, epochs, batch_size, seed=0):
+          X = np.asarray(X, float)
+          y = np.asarray(y, float)
+          rng = np.random.default_rng(seed)
+          w, b = np.zeros(X.shape[1]), 0.0
+          n = len(y)
+          for _ in range(epochs):
+              idx = rng.permutation(n)
+              for k in range(0, n, batch_size):
+                  j = idx[k:k + batch_size]
+                  r = X[j] @ w + b - y[j]
+                  w = w - lr * 2 * X[j].T @ r / len(j)
+                  b = b - lr * 2 * r.mean()
+          return w, b
+      ```
+
+  - id: e2
+    title: A scaled SGD pipeline
+    minutes: 15
+    prompt: |
+      Write `make_sgd_model()` that returns an **unfitted** scikit-learn `Pipeline` of `StandardScaler` followed by
+      `SGDRegressor(alpha=0, max_iter=5000, tol=None, random_state=0)`.
+
+      Fitted on the raw pie data, its predictions must match `LinearRegression`'s to within 0.5 pies.
+    starter: |
+      from sklearn.linear_model import SGDRegressor
+
+
+      def make_sgd_model():
+          return SGDRegressor(alpha=0, learning_rate="constant", eta0=0.001, max_iter=2000, random_state=0)
+    checks:
+      - name: "is a Pipeline with a scaler first"
+        code: |
+          from sklearn.pipeline import Pipeline
+          from sklearn.preprocessing import StandardScaler
+          m = student.make_sgd_model()
+          assert isinstance(m, Pipeline) and isinstance(m.steps[0][1], StandardScaler)
+      - name: "matches LinearRegression on the raw pie data"
+        code: |
+          import numpy as np
+          from sklearn.linear_model import LinearRegression
+          y = np.array([350, 460, 350, 430, 350, 380, 430, 470, 450, 490, 340, 300, 440, 450, 300], float)
+          X = np.c_[[5.5, 7.5, 8, 8, 6.8, 7.5, 4.5, 6.4, 7, 5, 7.2, 7.9, 5.9, 5, 7], [3.3, 3.3, 3, 4.5, 3, 4, 3, 3.7, 3.5, 4, 3.5, 3.2, 4, 3.5, 2.7]]
+          pred = student.make_sgd_model().fit(X, y).predict(X)
+          ref = LinearRegression().fit(X, y).predict(X)
+          assert np.max(np.abs(pred - ref)) < 0.5, np.max(np.abs(pred - ref))
+    hints:
+      - "`from sklearn.pipeline import make_pipeline`; `make_pipeline(StandardScaler(), SGDRegressor(...))`."
+    solution: |
+      ```python
+      from sklearn.linear_model import SGDRegressor
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+
+
+      def make_sgd_model():
+          return make_pipeline(StandardScaler(), SGDRegressor(alpha=0, max_iter=5000, tol=None, random_state=0))
+      ```
