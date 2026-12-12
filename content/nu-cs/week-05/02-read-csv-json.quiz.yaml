@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A CSV column holds product codes like `007` and `042`. After `read_csv` they show as 7 and 42. What fixes this?"
+    choices: ["index_col=\"code\"", "dtype={\"code\": str}", "parse_dates=[\"code\"]", "na_values=[\"0\"]"]
+    answer: 1
+    explain: "By default pandas reads the column as integers, which have no leading zeros."
+
+  - id: q2
+    type: mcq
+    prompt: "A file uses `?` for missing values. Which option makes them NaN?"
+    choices: ["sep=\"?\"", "na_values=[\"?\"]", "header=None", "usecols=[\"?\"]"]
+    answer: 1
+    explain: "na_values lists extra strings to read as missing."
+
+  - id: q3
+    type: mcq
+    prompt: "You save with `df.to_csv(\"a.csv\")` and read it back. What extra column appears?"
+    choices: ["index", "Unnamed: 0", "id", "None"]
+    answer: 1
+    explain: "The index was written as an unnamed first column. Use index=False."
+
+  - id: q4
+    type: mcq
+    prompt: "`price` has dtype `object` after loading, but it should be numeric. What is the most likely cause?"
+    choices:
+      - "pandas cannot read decimals"
+      - "At least one cell holds text such as \"1,200\" or \"n/a\""
+      - "The file is too large"
+      - "The column has no header"
+    answer: 1
+    explain: "One non-numeric cell makes the whole column object."
+
+  - id: q5
+    type: mcq
+    prompt: "`[{\"id\": 1, \"user\": {\"name\": \"Ana\"}}]` should become columns `id` and `user.name`. Which function does this?"
+    choices: ["pd.read_csv", "pd.json_normalize", "pd.DataFrame.explode", "json.dumps"]
+    answer: 1
+    explain: "json_normalize flattens nested keys into dotted column names."
+
+  - id: q6
+    type: short
+    prompt: "Which `read_json` argument reads a file with one JSON object per line? (write it as name=value)"
+    answer: ["lines=True", "lines = True"]
+    explain: "JSON Lines files need lines=True."

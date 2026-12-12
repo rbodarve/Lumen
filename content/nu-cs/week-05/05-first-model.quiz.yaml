@@ -1,0 +1,41 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Predictions [3, 5] and labels [1, 5]. What is the mean squared error?"
+    answer: ["2", "2.0"]
+    explain: "Errors 2 and 0; squares 4 and 0; mean 2."
+
+  - id: q2
+    type: mcq
+    prompt: "For ŷ = wx + b with MSE loss, what is ∂L/∂b?"
+    choices: ["(2/n) Σ eᵢ xᵢ", "(2/n) Σ eᵢ", "Σ xᵢ", "(1/n) Σ eᵢ²"]
+    answer: 1
+    explain: "b's input is effectively 1, so the x factor disappears."
+
+  - id: q3
+    type: mcq
+    prompt: "During training the loss grows each epoch and soon becomes nan. What is the most likely cause?"
+    choices: ["The learning rate is too large", "The learning rate is too small", "Too few epochs", "The labels are integers"]
+    answer: 0
+    explain: "Each step overshoots the minimum by more than the last."
+
+  - id: q4
+    type: mcq
+    prompt: "What is an epoch?"
+    choices: ["One parameter update on one example", "One pass over all training examples", "The time the model takes to predict", "One layer of a network"]
+    answer: 1
+    explain: "With mini-batches, one epoch contains several updates."
+
+  - id: q5
+    type: mcq
+    prompt: "In the gradient-descent update w -= lr · dw, why the minus sign?"
+    choices: ["The gradient points uphill, so we step the opposite way", "To keep w negative", "Because the loss is negative", "It is a convention with no effect"]
+    answer: 0
+    explain: "Moving against the gradient lowers the loss."
+
+  - id: q6
+    type: mcq
+    prompt: "In PyTorch, which call computes the gradients that this lesson derived by hand?"
+    choices: ["optimizer.step()", "loss.backward()", "model.eval()", "optimizer.zero_grad()"]
+    answer: 1
+    explain: "backward() runs autograd. step() then applies the update, and zero_grad() clears old gradients."

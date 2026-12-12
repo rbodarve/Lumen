@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "What is a pandas Series?"
+    back: "A NumPy array of values plus an index of labels."
+  - id: c2
+    front: "loc vs iloc"
+    back: "loc: by label, slice end included. iloc: by integer position, slice end excluded."
+  - id: c3
+    front: "df[\"a\"] vs df[[\"a\"]]"
+    back: "A Series vs a DataFrame with one column."
+  - id: c4
+    front: "set_index / reset_index"
+    back: "Make a column the row labels / move the labels back into a column and use 0..n-1."
+  - id: c5
+    front: "Alignment in pandas arithmetic"
+    back: "Series combine by matching labels. A label present in only one side gives NaN (unless fill_value is given)."
+  - id: c6
+    front: "Safe way to set values on filtered rows"
+    back: "df.loc[mask, \"col\"] = value. Chained indexing may write into a copy."

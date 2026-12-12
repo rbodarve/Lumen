@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "The six pipeline steps"
+    back: "Import → load and inspect → visualise → split train/test → create and fit model → evaluate and predict new."
+  - id: c2
+    front: "Minkowski distance"
+    back: "(Σ |aᵢ − bᵢ|^p)^(1/p). p = 2 Euclidean, p = 1 Manhattan."
+  - id: c3
+    front: "How KNN classifies"
+    back: "Find the k nearest training points; predict their majority label."
+  - id: c4
+    front: "Small k vs large k in KNN"
+    back: "Small k overfits (follows noise). Large k underfits (at k = n, always the majority class)."
+  - id: c5
+    front: "scikit-learn model interface"
+    back: "model.fit(X_train, y_train); model.predict(X); model.score(X, y) gives accuracy for classifiers."
+  - id: c6
+    front: "Why not tune k on the test set?"
+    back: "Then the test set helped build the model and no longer measures unseen performance. Use a validation set."
+  - id: c7
+    front: "train_test_split arguments to remember"
+    back: "test_size, random_state (reproducible), stratify=y (same class proportions)."

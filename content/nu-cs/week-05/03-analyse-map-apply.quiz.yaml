@@ -1,0 +1,42 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In `describe()`, an income column has mean 85 000 and median (50%) 30 000. What does this suggest?"
+    choices: ["The data is symmetric", "A long right tail: a few very large incomes", "Many missing values", "The column is text"]
+    answer: 1
+    explain: "Large outliers pull the mean far above the median."
+
+  - id: q2
+    type: mcq
+    prompt: "`s = pd.Series([\"a\", \"b\", \"c\"])`. What is `s.map({\"a\": 1, \"b\": 2}).tolist()`?"
+    choices: ["[1, 2, 'c']", "[1.0, 2.0, nan]", "[1, 2]", "an error"]
+    answer: 1
+    explain: "A value missing from the dict becomes NaN, and NaN makes the result float."
+
+  - id: q3
+    type: mcq
+    prompt: "Same `s`. What is `s.replace({\"a\": 1, \"b\": 2}).tolist()`?"
+    choices: ["[1, 2, 'c']", "[1.0, 2.0, nan]", "[1, 2]", "['a', 'b', 'c']"]
+    answer: 0
+    explain: "replace changes only the listed values and keeps the rest."
+
+  - id: q4
+    type: mcq
+    prompt: "Which method finds the class balance of a label column?"
+    choices: ["df.describe()", "df[\"label\"].value_counts()", "df.info()", "df[\"label\"].isna()"]
+    answer: 1
+    explain: "value_counts counts each category (normalize=True gives fractions)."
+
+  - id: q5
+    type: mcq
+    prompt: "`pd.cut(ages, bins=[0, 17, 39, 64])`. Which bin holds age 17?"
+    choices: ["(0, 17]", "(17, 39]", "none", "(0, 17)"]
+    answer: 0
+    explain: "Bins are right-inclusive: 17 belongs to (0, 17]."
+
+  - id: q6
+    type: mcq
+    prompt: "Why avoid `df.apply(f, axis=1)` on a table with millions of rows when a vectorised version exists?"
+    choices: ["It returns a copy", "It calls a Python function once per row, which is slow", "It ignores missing values", "It cannot return strings"]
+    answer: 1
+    explain: "Vectorised code runs in compiled loops; apply(axis=1) runs a Python loop."

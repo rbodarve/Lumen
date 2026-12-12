@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "read_csv: semicolon file without a header"
+    back: "pd.read_csv(path, sep=\";\", header=None, names=[...])"
+  - id: c2
+    front: "Keep leading zeros in a code column"
+    back: "dtype={\"code\": str}"
+  - id: c3
+    front: "Treat \"-\" and \"?\" as missing"
+    back: "na_values=[\"-\", \"?\"]"
+  - id: c4
+    front: "Three checks after loading a file"
+    back: "df.shape, df.dtypes, df.head()"
+  - id: c5
+    front: "Flatten nested JSON records"
+    back: "pd.json_normalize(records): nested keys become columns like user.name."
+  - id: c6
+    front: "Write a CSV without the index column"
+    back: "df.to_csv(path, index=False)"
+  - id: c7
+    front: "When to prefer Parquet over CSV"
+    back: "When dtypes must survive exactly, and for faster loading of large tables."

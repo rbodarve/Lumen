@@ -1,0 +1,97 @@
+exercises:
+  - id: e1
+    title: Load a messy CSV correctly
+    minutes: 20
+    prompt: |
+      Write `load_orders(text)`. `text` holds a CSV like the one below. Return a DataFrame where:
+      - the separator `;` is handled,
+      - `code` stays a string (`"007"`, not 7),
+      - `-` becomes NaN, so `qty` is numeric,
+      - `date` is parsed as a datetime,
+      - `order_id` is the index.
+
+      ```
+      order_id;code;qty;date
+      1;007;3;2024-01-05
+      2;042;-;2024-01-06
+      3;100;5;2024-02-01
+      ```
+      Use `pd.read_csv(io.StringIO(text), ...)`.
+    starter: |
+      import io
+
+      import pandas as pd
+
+
+      def load_orders(text):
+          return pd.read_csv(io.StringIO(text))
+    checks:
+      - name: "code stays text and order_id is the index"
+        code: |
+          text = "order_id;code;qty;date\n1;007;3;2024-01-05\n2;042;-;2024-01-06\n3;100;5;2024-02-01\n"
+          df = student.load_orders(text)
+          assert df.index.name == "order_id", f"index is {df.index.name!r}"
+          assert df.loc[1, "code"] == "007", f"code is {df.loc[1, 'code']!r}"
+      - name: "qty is numeric with one NaN, date is a datetime"
+        code: |
+          import pandas as pd
+          text = "order_id;code;qty;date\n1;007;3;2024-01-05\n2;042;-;2024-01-06\n3;100;5;2024-02-01\n"
+          df = student.load_orders(text)
+          assert pd.api.types.is_numeric_dtype(df["qty"]), f"qty dtype is {df['qty'].dtype}"
+          assert df["qty"].isna().sum() == 1 and df["qty"].sum() == 8
+          assert pd.api.types.is_datetime64_any_dtype(df["date"]), f"date dtype is {df['date'].dtype}"
+    hints:
+      - "`sep=\";\"`, `index_col=\"order_id\"`."
+      - "`dtype={\"code\": str}`, `na_values=[\"-\"]`, `parse_dates=[\"date\"]`."
+    solution: |
+      ```python
+      import io
+
+      import pandas as pd
+
+
+      def load_orders(text):
+          return pd.read_csv(io.StringIO(text), sep=";", index_col="order_id",
+                             dtype={"code": str}, na_values=["-"], parse_dates=["date"])
+      ```
+
+  - id: e2
+    title: Flatten API records
+    minutes: 15
+    prompt: |
+      An API returns JSON text: a list of users, each with a nested `address`. Write `users_table(text)` that returns a
+      DataFrame with the columns `id`, `name` and `city` only, in that order (`city` comes from `address.city`).
+
+      ```json
+      [{"id": 1, "name": "Ana", "address": {"city": "Cebu", "zip": "6000"}},
+       {"id": 2, "name": "Ben", "address": {"city": "Davao", "zip": "8000"}}]
+      ```
+    starter: |
+      import json
+
+      import pandas as pd
+
+
+      def users_table(text):
+          return pd.DataFrame(json.loads(text))
+    checks:
+      - name: "columns id, name, city with the right values"
+        code: |
+          text = '[{"id": 1, "name": "Ana", "address": {"city": "Cebu", "zip": "6000"}}, {"id": 2, "name": "Ben", "address": {"city": "Davao", "zip": "8000"}}]'
+          df = student.users_table(text)
+          assert list(df.columns) == ["id", "name", "city"], f"columns {list(df.columns)}"
+          assert df["city"].tolist() == ["Cebu", "Davao"], f"city {df['city'].tolist()}"
+    hints:
+      - "`pd.json_normalize(json.loads(text))` gives a column `address.city`."
+      - "Rename it with `.rename(columns={\"address.city\": \"city\"})`, then select the three columns."
+    solution: |
+      ```python
+      import json
+
+      import pandas as pd
+
+
+      def users_table(text):
+          df = pd.json_normalize(json.loads(text))
+          return df.rename(columns={"address.city": "city"})[["id", "name", "city"]]
+      ```

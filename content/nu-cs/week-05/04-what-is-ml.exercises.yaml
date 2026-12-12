@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: Rule or learning? Which kind?
+    minutes: 15
+    prompt: |
+      Write `kind(task)` for the tasks below. Return one of `"rule"` (write it by hand), `"regression"`, `"classification"`,
+      `"clustering"` or `"reinforcement"`. Use the exact task strings as dictionary keys.
+
+      1. `"convert km to miles"`
+      2. `"predict a used car's price"`
+      3. `"is this email spam"`
+      4. `"group news articles by topic without labels"`
+      5. `"teach a robot to walk by trial and reward"`
+      6. `"recognise the handwritten digit in an image"`
+    starter: |
+      ANSWERS = {}
+
+
+      def kind(task):
+          return ANSWERS.get(task)
+    checks:
+      - name: "all six tasks"
+        code: |
+          expected = {
+              "convert km to miles": "rule",
+              "predict a used car's price": "regression",
+              "is this email spam": "classification",
+              "group news articles by topic without labels": "clustering",
+              "teach a robot to walk by trial and reward": "reinforcement",
+              "recognise the handwritten digit in an image": "classification",
+          }
+          wrong = {t: student.kind(t) for t, k in expected.items() if student.kind(t) != k}
+          assert not wrong, f"check these: {wrong}"
+    hints:
+      - "A known formula needs no learning."
+      - "A number as the answer → regression; a category → classification."
+      - "The digit is one of 10 categories, even though it looks like a number."
+    solution: |
+      ```python
+      ANSWERS = {
+          "convert km to miles": "rule",
+          "predict a used car's price": "regression",
+          "is this email spam": "classification",
+          "group news articles by topic without labels": "clustering",
+          "teach a robot to walk by trial and reward": "reinforcement",
+          "recognise the handwritten digit in an image": "classification",
+      }
+
+
+      def kind(task):
+          return ANSWERS.get(task)
+      ```
+
+  - id: e2
+    title: Fit the line by hand
+    minutes: 15
+    prompt: |
+      Without an ML library, find the rule behind examples that lie exactly on a line. Write `fit_line(xs, ys)` that returns
+      `(w, b)` so that `y = w * x + b`, using the first and last examples: the slope is the change in y divided by the change in x.
+      Then write `predict(w, b, x)`. Test on the Celsius data `[0, 8, 15, 22]` → `[32, 46.4, 59, 71.6]` and predict 38 °C.
+      (Next lesson finds w and b by *training* instead, which also works when the data is noisy.)
+    starter: |
+      def fit_line(xs, ys):
+          return 0.0, 0.0
+
+
+      def predict(w, b, x):
+          return 0.0
+    checks:
+      - name: "recovers w = 1.8, b = 32"
+        code: |
+          w, b = student.fit_line([0, 8, 15, 22], [32, 46.4, 59, 71.6])
+          assert abs(w - 1.8) < 1e-9 and abs(b - 32) < 1e-9, f"got w={w}, b={b}"
+      - name: "predicts 100.4 for 38"
+        code: |
+          got = student.predict(1.8, 32, 38)
+          assert abs(got - 100.4) < 1e-9, f"got {got}"
+    hints:
+      - "`w = (ys[-1] - ys[0]) / (xs[-1] - xs[0])`."
+      - "`b = ys[0] - w * xs[0]`."
+    solution: |
+      ```python
+      def fit_line(xs, ys):
+          w = (ys[-1] - ys[0]) / (xs[-1] - xs[0])
+          b = ys[0] - w * xs[0]
+          return w, b
+
+
+      def predict(w, b, x):
+          return w * x + b
+      ```

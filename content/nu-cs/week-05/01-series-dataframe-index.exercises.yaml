@@ -1,0 +1,115 @@
+exercises:
+  - id: e1
+    title: Stock by label
+    minutes: 20
+    prompt: |
+      Two shops report stock as Series indexed by product name, but not in the same order and not for the same products.
+      Write:
+      - `total_stock(a, b)`: a Series with the combined stock per product. A product missing in one shop counts as 0 there.
+        The result must hold **ints**, not floats.
+      - `low_stock(stock, limit)`: the **names** (a list, in index order) of products with stock below `limit`.
+    starter: |
+      import pandas as pd
+
+
+      def total_stock(a, b):
+          return a + b
+
+
+      def low_stock(stock, limit):
+          return []
+    checks:
+      - name: "products in only one shop count as 0 there"
+        code: |
+          import pandas as pd
+          a = pd.Series({"pen": 5, "ink": 2})
+          b = pd.Series({"ink": 3, "pad": 4})
+          got = student.total_stock(a, b)
+          assert got.to_dict() == {"ink": 5, "pad": 4, "pen": 5}, f"got {got.to_dict()}"
+      - name: "the result has an integer dtype"
+        code: |
+          import pandas as pd
+          got = student.total_stock(pd.Series({"pen": 5}), pd.Series({"ink": 3}))
+          assert got.dtype.kind == "i", f"dtype is {got.dtype}"
+      - name: "low_stock returns names below the limit"
+        code: |
+          import pandas as pd
+          got = student.low_stock(pd.Series({"ink": 5, "pad": 4, "pen": 1}), 5)
+          assert list(got) == ["pad", "pen"], f"got {got!r}"
+    hints:
+      - "`a.add(b, fill_value=0)` treats a missing label as 0."
+      - "The sum is float because of the alignment step; `.astype(int)` fixes it."
+      - "`stock[stock < limit].index.tolist()`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def total_stock(a, b):
+          return a.add(b, fill_value=0).astype(int)
+
+
+      def low_stock(stock, limit):
+          return stock[stock < limit].index.tolist()
+      ```
+
+  - id: e2
+    title: loc, iloc and a new column
+    minutes: 15
+    prompt: |
+      `df` has the columns `name`, `age` and `city`. Write:
+      - `oldest_name(df)`: the name in the row with the largest age (use `idxmax` and `loc`).
+      - `first_after_sort(df)`: the name in the **first row** after sorting by age, descending (use `iloc`).
+      - `flag_seniors(df, cutoff)`: a **copy** of `df` with a new bool column `senior` that is True where `age >= cutoff`.
+        Do not change `df`.
+    starter: |
+      import pandas as pd
+
+
+      def oldest_name(df):
+          return df.loc[0, "name"]
+
+
+      def first_after_sort(df):
+          return df.sort_values("age", ascending=False).loc[0, "name"]
+
+
+      def flag_seniors(df, cutoff):
+          df["senior"] = df["age"] >= cutoff
+          return df
+    checks:
+      - name: "oldest_name and first_after_sort"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"name": ["Ana", "Ben", "Cai"], "age": [23, 31, 27], "city": ["Manila", "Cebu", "Davao"]})
+          assert student.oldest_name(df) == "Ben", f"oldest_name gave {student.oldest_name(df)!r}"
+          assert student.first_after_sort(df) == "Ben", f"first_after_sort gave {student.first_after_sort(df)!r}"
+      - name: "flag_seniors adds the column to a copy only"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"name": ["Ana", "Ben"], "age": [23, 31], "city": ["Manila", "Cebu"]})
+          out = student.flag_seniors(df, 30)
+          assert out["senior"].tolist() == [False, True], f"got {out['senior'].tolist()}"
+          assert "senior" not in df.columns, "the input DataFrame was changed"
+    hints:
+      - "`df.loc[df[\"age\"].idxmax(), \"name\"]`: idxmax returns a label."
+      - "After sorting, label 0 is no longer first. Use `.iloc[0][\"name\"]`."
+      - "`out = df.copy()` first, then add the column to `out`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def oldest_name(df):
+          return df.loc[df["age"].idxmax(), "name"]
+
+
+      def first_after_sort(df):
+          return df.sort_values("age", ascending=False).iloc[0]["name"]
+
+
+      def flag_seniors(df, cutoff):
+          out = df.copy()
+          out["senior"] = out["age"] >= cutoff
+          return out
+      ```

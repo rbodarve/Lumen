@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Mean squared error"
+    back: "L = (1/n) Σ (ŷᵢ − yᵢ)². Always ≥ 0; punishes large errors more."
+  - id: c2
+    front: "MSE gradients for ŷ = wx + b"
+    back: "∂L/∂w = (2/n) Σ eᵢxᵢ, ∂L/∂b = (2/n) Σ eᵢ, where eᵢ = ŷᵢ − yᵢ."
+  - id: c3
+    front: "The four steps of one gradient-descent iteration"
+    back: "Forward pass (predict), error/loss, gradients (backward), update (w -= lr·dw)."
+  - id: c4
+    front: "Learning rate too large / too small"
+    back: "Too large: overshoots and diverges (inf, nan). Too small: converges very slowly."
+  - id: c5
+    front: "Why scale input features before gradient descent?"
+    back: "Parameters then have similar curvature, so one learning rate suits all and training converges faster."
+  - id: c6
+    front: "Adam"
+    back: "A gradient-descent optimizer that adapts the step size per parameter."
+  - id: c7
+    front: "PyTorch training step"
+    back: "pred = model(x); loss = loss_fn(pred, y); loss.backward(); optimizer.step(); optimizer.zero_grad()"

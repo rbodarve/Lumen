@@ -1,0 +1,94 @@
+exercises:
+  - id: e1
+    title: A data-quality report
+    minutes: 20
+    prompt: |
+      Write `quality_report(df, label)`. It returns a dict with:
+      - `"rows"`: the number of rows,
+      - `"missing"`: a dict `{column: count}` for columns with **at least one** missing value only,
+      - `"duplicates"`: the number of fully duplicated rows,
+      - `"majority_share"`: the fraction of rows in the most common class of the `label` column, as a float.
+    starter: |
+      import pandas as pd
+
+
+      def quality_report(df, label):
+          return {"rows": 0, "missing": {}, "duplicates": 0, "majority_share": 0.0}
+    checks:
+      - name: "report on a small table"
+        code: |
+          import numpy as np
+          import pandas as pd
+          df = pd.DataFrame({"x": [1, 2, 2, np.nan, 5], "y": ["a", "b", "b", "c", None],
+                             "cls": ["pos", "neg", "neg", "neg", "pos"]})
+          got = student.quality_report(df, "cls")
+          assert got["rows"] == 5, f"rows {got['rows']}"
+          assert got["missing"] == {"x": 1, "y": 1}, f"missing {got['missing']}"
+          assert got["duplicates"] == 1, f"duplicates {got['duplicates']}"
+          assert abs(got["majority_share"] - 0.6) < 1e-9, f"majority_share {got['majority_share']}"
+    hints:
+      - "`na = df.isna().sum()`, then keep `na[na > 0]` and convert with `.to_dict()`."
+      - "`df[label].value_counts(normalize=True).iloc[0]` is the share of the most common class."
+      - "Convert NumPy numbers with `int(...)` and `float(...)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def quality_report(df, label):
+          na = df.isna().sum()
+          return {
+              "rows": len(df),
+              "missing": {k: int(v) for k, v in na[na > 0].items()},
+              "duplicates": int(df.duplicated().sum()),
+              "majority_share": float(df[label].value_counts(normalize=True).iloc[0]),
+          }
+      ```
+
+  - id: e2
+    title: Prepare columns for a model
+    minutes: 20
+    prompt: |
+      Write `prepare(df)`. `df` has the columns `size` (`"S"`, `"M"`, `"L"`), `city` (with spelling variants) and `age`.
+      Return a **new** DataFrame with:
+      - `size_num`: `S → 0`, `M → 1`, `L → 2` (use `map`),
+      - `city`: with `"MNL"` replaced by `"Manila"` and `"cebu"` by `"Cebu"`, other values unchanged (use `replace`),
+      - `age_group`: `pd.cut` with the edges `[0, 17, 64, 120]` and the labels `"minor"`, `"adult"`, `"senior"`, as **strings**.
+    starter: |
+      import pandas as pd
+
+
+      def prepare(df):
+          return df
+    checks:
+      - name: "size_num, city and age_group"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"size": ["S", "L", "M"], "city": ["MNL", "cebu", "Davao"], "age": [12, 40, 70]})
+          out = student.prepare(df)
+          assert out["size_num"].tolist() == [0, 2, 1], f"size_num {out.get('size_num')}"
+          assert out["city"].tolist() == ["Manila", "Cebu", "Davao"], f"city {out['city'].tolist()}"
+          assert [str(v) for v in out["age_group"]] == ["minor", "adult", "senior"], f"age_group {out.get('age_group')}"
+      - name: "the input is unchanged"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"size": ["S"], "city": ["MNL"], "age": [30]})
+          student.prepare(df)
+          assert list(df.columns) == ["size", "city", "age"] and df.loc[0, "city"] == "MNL", "the input DataFrame was changed"
+    hints:
+      - "Start with `out = df.copy()`."
+      - "`out[\"size\"].map({\"S\": 0, \"M\": 1, \"L\": 2})`."
+      - "`pd.cut(out[\"age\"], bins=[0, 17, 64, 120], labels=[...]).astype(str)`."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def prepare(df):
+          out = df.copy()
+          out["size_num"] = out["size"].map({"S": 0, "M": 1, "L": 2})
+          out["city"] = out["city"].replace({"MNL": "Manila", "cebu": "Cebu"})
+          out["age_group"] = pd.cut(out["age"], bins=[0, 17, 64, 120],
+                                    labels=["minor", "adult", "senior"]).astype(str)
+          return out
+      ```

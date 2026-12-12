@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "First-look checklist for a DataFrame"
+    back: "head, shape, info, describe, value_counts, isna().sum(), duplicated().sum()"
+  - id: c2
+    front: "Mean far above the median"
+    back: "A long right tail: a few large values pull the mean up."
+  - id: c3
+    front: "map(dict) vs replace(dict)"
+    back: "map turns unlisted values into NaN. replace changes only the listed values and keeps the rest."
+  - id: c4
+    front: ".str and .dt"
+    back: "Vectorised string methods and date parts for a whole column, e.g. df.name.str.strip(), df.date.dt.year."
+  - id: c5
+    front: "When to use apply(axis=1)"
+    back: "Only for row logic you cannot vectorise; it runs a Python call per row."
+  - id: c6
+    front: "pd.cut vs pd.qcut"
+    back: "cut: bins by given edges (right-inclusive). qcut: bins with equal row counts (quantiles)."

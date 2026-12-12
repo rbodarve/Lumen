@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Traditional programming vs machine learning"
+    back: "Traditional: input + rule → output. ML: input + output examples → rule (a trained model)."
+  - id: c2
+    front: "Feature vs label"
+    back: "Feature: an input property the model sees. Label: the answer to predict."
+  - id: c3
+    front: "Parameters"
+    back: "The adjustable numbers inside a model (weights), learned during training."
+  - id: c4
+    front: "Training vs inference"
+    back: "Training: adjust parameters to lower the loss. Inference: use the trained model on new inputs."
+  - id: c5
+    front: "Supervised / unsupervised / reinforcement"
+    back: "Labelled data → predict labels. Unlabelled data → find structure. Actions + rewards → learn a policy."
+  - id: c6
+    front: "Regression vs classification"
+    back: "Both supervised. Regression predicts a number; classification predicts a category."
+  - id: c7
+    front: "Feature engineering"
+    back: "Choosing and building the input features. It often matters more than the choice of algorithm."
