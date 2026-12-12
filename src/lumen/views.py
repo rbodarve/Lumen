@@ -51,7 +51,7 @@ def _source_line(course: Course, rid: str, scope: str = "", page=None) -> str:
 
 def bar_html(done: int, total: int, label: str = "") -> str:
     """A simple progress bar (no scripts)."""
-    pct = round(100 * done / total) if total else 0
+    pct = 100 * done // total if total else 0  # round down, like the picker: 100% only when all are done
     return (f"<div class='bar' title='{done} of {total}'><div class='fill' style='width:{pct}%'></div></div>"
             f"<p class='barlabel'>{e(label) + ': ' if label else ''}{done} of {total} ({pct}%)</p>")
 
@@ -167,7 +167,8 @@ def week_page(course: Course, week: Week, completed_ids: set[str], ex_statuses: 
         parts.append("<h2>Topics</h2><ul>" + "".join(f"<li>{e(t)}</li>" for t in week.topics) + "</ul>")
     parts.append("<h2>Lessons</h2>")
     if week.lessons:
-        parts.append("<ol>" + "".join(f"<li>{'✓ ' if l.id in completed_ids else ''}{e(l.title)}</li>" for l in week.lessons) + "</ol>")
+        parts.append("<ol>" + "".join(f"<li>{'✓ ' if l.id in completed_ids else ''}<a href='lumen:lesson?id={_q(l.id)}'>"
+                                      f"{e(l.title)}</a></li>" for l in week.lessons) + "</ol>")
     else:
         parts.append("<p><i>Lessons for this week haven't been written yet.</i></p>")
     parts.append("<h2>Core resources</h2><table><tr><th>Resource</th><th>Part</th><th>Hours</th></tr>")

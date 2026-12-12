@@ -33,6 +33,7 @@ class QuizWidget(QWidget):
         self.title = ""
         self.i = self.score = 0
         self.checked = False
+        self.feedback = False
 
         self.view = web_view(self)
         self.inputs = QVBoxLayout()
@@ -70,7 +71,10 @@ class QuizWidget(QWidget):
         self._fit_view()
 
     def _fit_view(self) -> None:
-        fit_view_height(self.view, self.height())
+        if self.feedback:  # room for the verdict, the explanation and the "See:" line without scrolling inside the box
+            fit_view_height(self.view, self.height(), minimum=260, maximum=520, fraction=0.5)
+        else:  # while answering, stay compact so the choices sit right under the question
+            fit_view_height(self.view, self.height())
 
     def resizeEvent(self, event):  # noqa: N802
         super().resizeEvent(event)
@@ -85,6 +89,8 @@ class QuizWidget(QWidget):
     def _show_question(self) -> None:
         self._clear_inputs()
         self.checked = False
+        self.feedback = False
+        self._fit_view()
         self._show_verdict_buttons(False)
         q = self.questions[self.i]
         self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")
@@ -159,6 +165,8 @@ class QuizWidget(QWidget):
                 link += f" <a class='tag' href='lumen:open?id={_q(rid)}&page={int(page_no)}'>open p. {int(page_no)}</a>"
             extra += f"<p class='meta'>See: {link}{': ' + html.escape(q.source.get('scope', '')) if q.source.get('scope') else ''}</p>"
         body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt) + verdict + extra
+        self.feedback = True
+        self._fit_view()
         show_html(self.view, page(body, title=self.title))
         self.btn_next.setEnabled(True)
         self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")

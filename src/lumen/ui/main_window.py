@@ -156,6 +156,7 @@ class MainWindow(QMainWindow):
     def _page(self, html: str) -> None:
         self.stack.setCurrentWidget(self.view)
         show_html(self.view, html)
+        self._home_shown = False  # show_home sets it back after its own _page call
 
     def _exercise_keys(self) -> set[str]:
         """Keys of the exercises in the current content (stored rows may name removed ones)."""
@@ -190,6 +191,7 @@ class MainWindow(QMainWindow):
         n_wrong = sum(1 for k in self.db.wrong_questions() if k in known)
         extra = views.weak_topics_html(self.course, weak, n_wrong) + views.bookmarks_html(self.course, self.db.bookmarked_ids())
         self._page(views.welcome_page(self.course, self.db.completed_ids(), self.stats(), extra))
+        self._home_shown = True
 
     def show_library(self) -> None:
         self.tree.clearSelection()
@@ -513,7 +515,9 @@ class MainWindow(QMainWindow):
 
     # ---------- pace, time, backup ----------
     def _set_pace(self) -> None:
-        if PaceDialog(self.db, len(self.course.weeks), self).exec() and not self.current_lesson and not self.current_week:
+        # refresh the home page's pace line; any other page (library, search, a lesson) stays where it is
+        if PaceDialog(self.db, len(self.course.weeks), self).exec() and self._home_shown \
+                and self.stack.currentWidget() is self.view:
             self.show_home()
 
     def _tick(self) -> None:

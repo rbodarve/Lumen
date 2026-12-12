@@ -67,3 +67,54 @@ def test_reopening_current_lesson_highlights_it(win):
     win._select_lesson(lid)  # e.g. a bookmark link on the home page
     assert win.current_lesson == lid
     assert [i.data(0, 257) for i in win.tree.selectedItems()] == [lid]
+
+
+def test_quiz_feedback_box_has_room(win):
+    win.resize(1320, 840)
+    win.show()
+    win._select_lesson(win.course.lessons[0].id)
+    win.act_quiz.trigger()
+    quiz, compact = win.quiz, win.quiz.view.height()
+    q = quiz.questions[0]
+    quiz.group.button(int(q.answer) if q.type == "mcq" else q.answer[0]).setChecked(True)
+    quiz._check()
+    assert quiz.view.height() > compact + 80  # feedback: explanation + "See:" source fit without inner scrolling
+    quiz._next()
+    assert quiz.view.height() == compact  # next question: compact again, choices close to it
+
+
+def test_card_grade_buttons_reset_for_next_card(win):
+    lesson = next(l for l in win.course.lessons if len(l.cards) >= 2)
+    win._select_lesson(lesson.id)
+    win.act_complete.trigger()  # activates the lesson's cards
+    win.cards.start(win._due_cards())
+    win.cards._reveal()
+    win.cards.grade_buttons["good"].click()
+    assert [b.text() for b in win.cards.grade_buttons.values()] == ["Again", "Hard", "Good", "Easy"]
+    assert "this session" in win.cards.progress.text()
+
+
+def test_week_page_links_its_lessons():
+    from lumen import views
+    from lumen.content import load_course
+    course = load_course()
+    html = views.week_page(course, course.weeks[0], set())
+    assert f"lumen:lesson?id={course.weeks[0].lessons[0].id}" in html
+
+
+def test_progress_bar_rounds_down():
+    from lumen import views
+    assert "(99%)" in views.bar_html(199, 200)
+
+
+def test_set_pace_keeps_the_library_page(win, monkeypatch):
+    from lumen.ui import main_window
+    monkeypatch.setattr(main_window.PaceDialog, "exec", lambda self: 1)
+    shown = []
+    win.show_library()
+    monkeypatch.setattr(win, "show_home", lambda: shown.append("home"))
+    win._set_pace()
+    assert shown == []
+    win._home_shown = True
+    win._set_pace()
+    assert shown == ["home"]

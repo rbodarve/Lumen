@@ -86,9 +86,11 @@ class CardsWidget(QWidget):
             return
         c = self.queue[0]
         show_html(self.view, self._card_html(c, back=False))
-        self.progress.setText(f"{len(self.queue)} left · {len(self.seen)} reviewed")
+        # "this session": a card you missed comes back once more here, though it is no longer due in the toolbar count
+        self.progress.setText(f"{len(self.queue)} left this session · {len(self.seen)} reviewed")
         self.btn_show.setEnabled(True)
-        for b in self.grade_buttons.values():
+        for name, b in self.grade_buttons.items():
+            b.setText(name.capitalize())  # the intervals belong to the previous card until you reveal this one
             b.setEnabled(False)
 
     def _reveal(self) -> None:
