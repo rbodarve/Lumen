@@ -1,0 +1,125 @@
+exercises:
+  - id: e1
+    title: A loss-curve plot
+    minutes: 20
+    prompt: |
+      Write `loss_plot(train, val)`. `train` and `val` are lists of losses, one per epoch. Return a Figure with **one** Axes that has:
+      - two lines, labelled `"train"` and `"validation"`, with epochs 1, 2, 3, ... on the x axis;
+      - the x label `"epoch"`, the y label `"loss"` and a log-scale y axis;
+      - a legend.
+
+      Use the OO style (`fig, ax = plt.subplots()`). The starter selects the "Agg" backend, which draws without a window.
+    starter: |
+      import matplotlib
+      matplotlib.use("Agg")
+      import matplotlib.pyplot as plt
+      import numpy as np
+
+
+      def loss_plot(train, val):
+          fig, ax = plt.subplots()
+          return fig
+    checks:
+      - name: "two lines with the right labels and x values"
+        code: |
+          fig = student.loss_plot([1.0, 0.5, 0.2], [1.1, 0.7, 0.6])
+          ax = fig.axes[0]
+          lines = ax.get_lines()
+          assert [l.get_label() for l in lines] == ["train", "validation"], f"labels {[l.get_label() for l in lines]}"
+          assert list(lines[0].get_xdata()) == [1, 2, 3], f"x values {list(lines[0].get_xdata())}"
+          assert list(lines[1].get_ydata()) == [1.1, 0.7, 0.6]
+      - name: "axis labels, log scale and legend"
+        code: |
+          ax = student.loss_plot([1.0, 0.5], [1.1, 0.7]).axes[0]
+          assert ax.get_xlabel() == "epoch" and ax.get_ylabel() == "loss", f"labels {ax.get_xlabel()!r}, {ax.get_ylabel()!r}"
+          assert ax.get_yscale() == "log", f"y scale is {ax.get_yscale()!r}"
+          assert ax.get_legend() is not None, "no legend"
+    hints:
+      - "`epochs = np.arange(1, len(train) + 1)`."
+      - "`ax.plot(epochs, train, label=\"train\")`, then the same for val."
+      - "`ax.set_yscale(\"log\")` and `ax.legend()`."
+    solution: |
+      ```python
+      import matplotlib
+      matplotlib.use("Agg")
+      import matplotlib.pyplot as plt
+      import numpy as np
+
+
+      def loss_plot(train, val):
+          epochs = np.arange(1, len(train) + 1)
+          fig, ax = plt.subplots()
+          ax.plot(epochs, train, label="train")
+          ax.plot(epochs, val, "--", label="validation")
+          ax.set_xlabel("epoch")
+          ax.set_ylabel("loss")
+          ax.set_yscale("log")
+          ax.legend()
+          return fig
+      ```
+
+  - id: e2
+    title: Scatter two classes
+    minutes: 20
+    prompt: |
+      Write `class_scatter(X, y)`. `X` has shape `(n, 2)` and `y` holds class labels 0 and 1. Return a Figure with one Axes
+      that calls `ax.scatter` **once per class**, so each class gets its own colour and a legend entry labelled
+      `"class 0"` and `"class 1"`. Use `alpha=0.6`. Label the axes `"feature 1"` and `"feature 2"` and add a legend.
+      Try it on two blobs from `rng.normal`, one shifted by +2, and look at the PNG.
+    starter: |
+      import matplotlib
+      matplotlib.use("Agg")
+      import matplotlib.pyplot as plt
+      import numpy as np
+
+
+      def class_scatter(X, y):
+          fig, ax = plt.subplots()
+          ax.scatter(X[:, 0], X[:, 1])
+          return fig
+    checks:
+      - name: "one scatter per class with the right points"
+        code: |
+          import numpy as np
+          X = np.array([[0.0, 0.0], [1.0, 1.0], [5.0, 5.0]])
+          y = np.array([0, 0, 1])
+          ax = student.class_scatter(X, y).axes[0]
+          cols = ax.collections
+          assert len(cols) == 2, f"expected 2 scatter calls, found {len(cols)}"
+          assert [c.get_label() for c in cols] == ["class 0", "class 1"], f"labels {[c.get_label() for c in cols]}"
+          assert len(cols[0].get_offsets()) == 2 and len(cols[1].get_offsets()) == 1
+      - name: "alpha, axis labels and legend"
+        code: |
+          import numpy as np
+          ax = student.class_scatter(np.zeros((2, 2)), np.array([0, 1])).axes[0]
+          assert ax.collections[0].get_alpha() == 0.6, f"alpha {ax.collections[0].get_alpha()}"
+          assert ax.get_xlabel() == "feature 1" and ax.get_ylabel() == "feature 2"
+          assert ax.get_legend() is not None, "no legend"
+    hints:
+      - "`for k in (0, 1):` is fine here: it loops over 2 classes, not over the data."
+      - "`m = y == k`, then `ax.scatter(X[m, 0], X[m, 1], alpha=0.6, label=f\"class {k}\")`."
+    solution: |
+      ```python
+      import matplotlib
+      matplotlib.use("Agg")
+      import matplotlib.pyplot as plt
+      import numpy as np
+
+
+      def class_scatter(X, y):
+          fig, ax = plt.subplots()
+          for k in (0, 1):
+              m = y == k
+              ax.scatter(X[m, 0], X[m, 1], alpha=0.6, label=f"class {k}")
+          ax.set_xlabel("feature 1")
+          ax.set_ylabel("feature 2")
+          ax.legend()
+          return fig
+
+
+      if __name__ == "__main__":
+          rng = np.random.default_rng(0)
+          X = np.vstack([rng.normal(0, 1, (100, 2)), rng.normal(2, 1, (100, 2))])
+          y = np.repeat([0, 1], 100)
+          class_scatter(X, y).savefig("classes.png", dpi=150)
+      ```

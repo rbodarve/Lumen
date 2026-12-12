@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Pseudo-random number generator"
+    back: "A deterministic algorithm whose output looks random. The same seed gives the same sequence."
+  - id: c2
+    front: "Create a seeded NumPy generator"
+    back: "rng = np.random.default_rng(42)"
+  - id: c3
+    front: "rng.integers(0, 10) range"
+    back: "0 to 9: the high end is excluded."
+  - id: c4
+    front: "permutation vs shuffle"
+    back: "permutation returns a shuffled copy. shuffle changes the array in place and returns None."
+  - id: c5
+    front: "Shuffle X and y together"
+    back: "idx = rng.permutation(len(X)); X, y = X[idx], y[idx]"
+  - id: c6
+    front: "Sample without repeats"
+    back: "rng.choice(x, size=k, replace=False). With replace=True you get a bootstrap sample."
+  - id: c7
+    front: "Normal distribution: the 68-95 rule"
+    back: "About 68% of values within μ ± σ, about 95% within μ ± 2σ."

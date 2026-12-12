@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "m[1, 2] vs m[1][2]"
+    back: "Same value. m[1, 2] indexes both axes at once; m[1][2] builds a temporary row first."
+  - id: c2
+    front: "Integer index vs slice: effect on shape"
+    back: "An integer removes the axis (m[:, 0] → (3,)). A slice keeps it (m[:, :1] → (3, 1))."
+  - id: c3
+    front: "What is a view?"
+    back: "A new array object that shares the original's memory. Writing into it changes the original."
+  - id: c4
+    front: "How do you get an independent slice?"
+    back: "a[1:4].copy()"
+  - id: c5
+    front: "How to check whether an array owns its data"
+    back: "x.base is None → it owns its data. Otherwise x.base is the array it views."
+  - id: c6
+    front: "List slice vs NumPy slice"
+    back: "A list slice copies. A NumPy basic slice is a view."

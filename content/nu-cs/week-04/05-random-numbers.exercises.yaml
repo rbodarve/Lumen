@@ -1,0 +1,93 @@
+exercises:
+  - id: e1
+    title: A reproducible shuffled split
+    minutes: 20
+    prompt: |
+      Write `shuffled_split(X, y, frac, seed)`. It shuffles the rows of `X` and the labels `y` **with the same permutation**,
+      using `np.random.default_rng(seed)`, then returns `(X_train, X_test, y_train, y_test)`. The training part has
+      `int(frac * len(X))` rows. The same seed must give the same split every time.
+    starter: |
+      import numpy as np
+
+
+      def shuffled_split(X, y, frac, seed):
+          n = int(frac * len(X))
+          return X[:n], X[n:], y[:n], y[n:]
+    checks:
+      - name: "sizes are 8 and 2"
+        code: |
+          import numpy as np
+          X = np.arange(20).reshape(10, 2); y = np.arange(10)
+          Xtr, Xte, ytr, yte = student.shuffled_split(X, y, 0.8, 0)
+          assert len(Xtr) == 8 and len(Xte) == 2 and len(ytr) == 8 and len(yte) == 2
+      - name: "rows stay matched with their labels"
+        code: |
+          import numpy as np
+          X = np.arange(20).reshape(10, 2); y = np.arange(10)
+          Xtr, Xte, ytr, yte = student.shuffled_split(X, y, 0.8, 0)
+          assert (Xtr[:, 0] // 2 == ytr).all() and (Xte[:, 0] // 2 == yte).all(), "a row lost its label"
+      - name: "the data is actually shuffled"
+        code: |
+          import numpy as np
+          X = np.arange(200).reshape(100, 2); y = np.arange(100)
+          _, _, ytr, _ = student.shuffled_split(X, y, 0.8, 0)
+          assert not (ytr == np.arange(80)).all(), "the training labels are still in the original order"
+      - name: "the same seed gives the same split"
+        code: |
+          import numpy as np
+          X = np.arange(200).reshape(100, 2); y = np.arange(100)
+          a = student.shuffled_split(X, y, 0.8, 7)[2]
+          b = student.shuffled_split(X, y, 0.8, 7)[2]
+          assert (a == b).all(), "two calls with seed 7 gave different splits"
+    hints:
+      - "`rng = np.random.default_rng(seed)`, then `idx = rng.permutation(len(X))`."
+      - "Apply `idx` to both X and y before slicing."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def shuffled_split(X, y, frac, seed):
+          rng = np.random.default_rng(seed)
+          idx = rng.permutation(len(X))
+          X, y = X[idx], y[idx]
+          n = int(frac * len(X))
+          return X[:n], X[n:], y[:n], y[n:]
+      ```
+
+  - id: e2
+    title: Estimate π by simulation
+    minutes: 15
+    prompt: |
+      Throw `n` random points uniformly into the square [0, 1) × [0, 1). The fraction that lands inside the quarter circle
+      $x^2 + y^2 < 1$ is close to $\pi / 4$. Write `estimate_pi(n, seed)` that returns 4 × that fraction, with no loops.
+      Then try n = 100, 10 000 and 1 000 000: the error shrinks roughly like $1/\sqrt{n}$.
+    starter: |
+      import numpy as np
+
+
+      def estimate_pi(n, seed):
+          return 3.0
+    checks:
+      - name: "close to π for n = 1 000 000"
+        code: |
+          import math
+          got = student.estimate_pi(1_000_000, 0)
+          assert abs(got - math.pi) < 0.01, f"got {got!r}"
+      - name: "reproducible with the same seed"
+        code: |
+          assert student.estimate_pi(1000, 3) == student.estimate_pi(1000, 3)
+    hints:
+      - "`pts = rng.random((n, 2))` gives n points."
+      - "`inside = (pts ** 2).sum(axis=1) < 1` is a mask; its mean is the fraction."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def estimate_pi(n, seed):
+          rng = np.random.default_rng(seed)
+          pts = rng.random((n, 2))
+          inside = (pts ** 2).sum(axis=1) < 1
+          return 4 * inside.mean()
+      ```

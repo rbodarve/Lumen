@@ -1,0 +1,124 @@
+exercises:
+  - id: e1
+    title: Clean sensor readings
+    minutes: 20
+    prompt: |
+      A sensor sends readings in °C. Invalid readings are below -40 or above 85. Write, with masks and no loops:
+      - `valid(r)`: the valid readings, in their original order.
+      - `fraction_invalid(r)`: the fraction of readings that are invalid, as a float.
+      - `replace_invalid(r)`: a **new** float array where each invalid reading is replaced by the mean of the valid readings.
+
+      Example: for `[20, -50, 30, 100, 25]`, `valid` → `[20 30 25]`, `fraction_invalid` → `0.4`,
+      `replace_invalid` → `[20. 25. 30. 25. 25.]`.
+    starter: |
+      import numpy as np
+
+
+      def valid(r):
+          return r
+
+
+      def fraction_invalid(r):
+          return 0.0
+
+
+      def replace_invalid(r):
+          return r
+    checks:
+      - name: "valid keeps -40..85"
+        code: |
+          import numpy as np
+          got = student.valid(np.array([20, -50, 30, 100, 25, -40, 85]))
+          assert list(got) == [20, 30, 25, -40, 85], f"got {got!r}"
+      - name: "fraction_invalid is 0.4"
+        code: |
+          import numpy as np
+          got = student.fraction_invalid(np.array([20, -50, 30, 100, 25]))
+          assert abs(got - 0.4) < 1e-9, f"got {got!r}"
+      - name: "replace_invalid uses the valid mean and keeps the input"
+        code: |
+          import numpy as np
+          r = np.array([20, -50, 30, 100, 25])
+          got = student.replace_invalid(r)
+          assert np.allclose(got, [20, 25, 30, 25, 25]), f"got {got!r}"
+          assert list(r) == [20, -50, 30, 100, 25], "the input array changed"
+    hints:
+      - "`ok = (r >= -40) & (r <= 85)`."
+      - "The fraction invalid is `(~ok).mean()`."
+      - "Start from `out = r.astype(float)` (a new array), then `out[~ok] = r[ok].mean()`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def _ok(r):
+          return (r >= -40) & (r <= 85)
+
+
+      def valid(r):
+          return r[_ok(r)]
+
+
+      def fraction_invalid(r):
+          return float((~_ok(r)).mean())
+
+
+      def replace_invalid(r):
+          ok = _ok(r)
+          out = r.astype(float)
+          out[~ok] = r[ok].mean()
+          return out
+      ```
+
+  - id: e2
+    title: Grades and the top students
+    minutes: 15
+    prompt: |
+      Write two functions:
+      - `letter(scores)`: map each score to a band with `np.searchsorted` and the cut-offs `[60, 70, 80, 90]`.
+        Below 60 is band 0 ("F"), 60-69 band 1, 70-79 band 2, 80-89 band 3, 90 and above band 4. Return the letters
+        from `np.array(["F", "D", "C", "B", "A"])`. A score exactly on a cut-off belongs to the higher band.
+      - `top_k(names, scores, k)`: the names of the k highest scores, highest first.
+    starter: |
+      import numpy as np
+
+      CUTS = np.array([60, 70, 80, 90])
+      LETTERS = np.array(["F", "D", "C", "B", "A"])
+
+
+      def letter(scores):
+          return None
+
+
+      def top_k(names, scores, k):
+          return None
+    checks:
+      - name: "letter bands, including the cut-offs"
+        code: |
+          import numpy as np
+          got = student.letter(np.array([59, 60, 75, 89, 90, 100]))
+          assert got is not None and list(got) == ["F", "D", "C", "B", "A", "A"], f"got {got!r}"
+      - name: "top_k returns the best names first"
+        code: |
+          import numpy as np
+          got = student.top_k(np.array(["ana", "ben", "cai", "dee"]), np.array([71, 95, 88, 60]), 2)
+          assert got is not None and list(got) == ["ben", "cai"], f"got {got!r}"
+    hints:
+      - "A score on a cut-off must go *after* it: use `side=\"right\"`."
+      - "`LETTERS[np.searchsorted(CUTS, scores, side=\"right\")]`."
+      - "`names[np.argsort(scores)[::-1][:k]]`."
+    solution: |
+      ```python
+      import numpy as np
+
+      CUTS = np.array([60, 70, 80, 90])
+      LETTERS = np.array(["F", "D", "C", "B", "A"])
+
+
+      def letter(scores):
+          return LETTERS[np.searchsorted(CUTS, scores, side="right")]
+
+
+      def top_k(names, scores, k):
+          return names[np.argsort(scores)[::-1][:k]]
+      ```

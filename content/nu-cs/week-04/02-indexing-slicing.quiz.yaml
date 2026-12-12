@@ -1,0 +1,40 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "`t = np.arange(24).reshape(2, 3, 4)`. What is `t[1, 0, 2]`?"
+    answer: ["14"]
+    explain: "Block 1 starts at 12 (3 × 4 = 12 elements per block). Row 0, column 2 adds 2: 14."
+
+  - id: q2
+    type: mcq
+    prompt: "`m = np.arange(12).reshape(3, 4)`. What is the shape of `m[:, 0]`?"
+    choices: ["(3,)", "(3, 1)", "(1, 3)", "(4,)"]
+    answer: 0
+    explain: "The integer index 0 removes the column axis. m[:, :1] would keep it: (3, 1)."
+
+  - id: q3
+    type: mcq
+    prompt: "`a = np.arange(5); v = a[1:3]; v[:] = 0`. What is `a` now?"
+    choices: ["[0 1 2 3 4]", "[0 0 0 3 4]", "[0 1 0 3 4]", "an error"]
+    answer: 1
+    explain: "The slice is a view. Setting v to 0 writes into a's positions 1 and 2."
+
+  - id: q4
+    type: mcq
+    prompt: "What does `np.arange(10)[-3:]` return?"
+    choices: ["[0 1 2]", "[7 8 9]", "[9 8 7]", "[6 7 8 9]"]
+    answer: 1
+    explain: "-3: starts three from the end and runs to the end."
+
+  - id: q5
+    type: multi
+    prompt: "Which of these return a view of `a` (2-D) rather than a copy? (choose all that apply)"
+    choices: ["a[1:, :]", "a.T", "a.copy()", "a.flatten()"]
+    answer: [0, 1]
+    explain: "Basic slices and the transpose share memory. copy() and flatten() always allocate."
+
+  - id: q6
+    type: short
+    prompt: "`m = np.arange(12).reshape(3, 4)`. How many elements does `m[::2, ::2]` have?"
+    answer: ["4"]
+    explain: "Rows 0 and 2, columns 0 and 2: a 2 × 2 result."

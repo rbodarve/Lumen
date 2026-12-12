@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Figure vs Axes vs Axis"
+    back: "Figure = the whole image. Axes = one plot inside it. Axis = one number line of an Axes."
+  - id: c2
+    front: "Why prefer fig, ax = plt.subplots()?"
+    back: "You hold the objects, so several plots are unambiguous and functions can take an ax argument."
+  - id: c3
+    front: "Format string \"r--\""
+    back: "Red dashed line. Markers: o . s ^ x; lines: - -- : -.; colours: b g r c m y k."
+  - id: c4
+    front: "Show training loss over many orders of magnitude"
+    back: "ax.set_yscale(\"log\")"
+  - id: c5
+    front: "scatter: c, s, cmap, alpha"
+    back: "Per-point colour values, per-point sizes (points²), the colour map, and transparency (0-1)."
+  - id: c6
+    front: "Legend for a continuous colour"
+    back: "fig.colorbar(pts, ax=ax), where pts is what ax.scatter returned."
+  - id: c7
+    front: "Save a figure properly"
+    back: "fig.savefig(\"plot.png\", dpi=150, bbox_inches=\"tight\") before plt.show(); PDF for vector output."

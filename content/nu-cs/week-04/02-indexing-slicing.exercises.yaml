@@ -1,0 +1,108 @@
+exercises:
+  - id: e1
+    title: Cut an image into parts
+    minutes: 20
+    prompt: |
+      An "image" is a 2-D array of shape `(H, W)`. Write, using slicing only (no loops):
+      - `crop(img, top, left, h, w)`: the `h × w` block whose top-left corner is `(top, left)`.
+      - `border(img)`: a 1-D array of the four corner values in the order top-left, top-right, bottom-left, bottom-right.
+      - `downsample(img)`: every second row and every second column, starting from row 0 and column 0.
+
+      Example with `img = np.arange(16).reshape(4, 4)`: `crop(img, 1, 1, 2, 2)` → `[[5 6] [9 10]]`,
+      `border(img)` → `[0 3 12 15]`, `downsample(img)` → `[[0 2] [8 10]]`.
+    starter: |
+      import numpy as np
+
+
+      def crop(img, top, left, h, w):
+          return None
+
+
+      def border(img):
+          return None
+
+
+      def downsample(img):
+          return None
+    checks:
+      - name: "crop(img, 1, 1, 2, 2)"
+        code: |
+          import numpy as np
+          img = np.arange(16).reshape(4, 4)
+          got = student.crop(img, 1, 1, 2, 2)
+          assert got is not None and got.tolist() == [[5, 6], [9, 10]], f"got {got!r}"
+      - name: "border on a 4×5 image"
+        code: |
+          import numpy as np
+          img = np.arange(20).reshape(4, 5)
+          got = student.border(img)
+          assert got is not None and list(got) == [0, 4, 15, 19], f"got {got!r}"
+      - name: "downsample keeps rows and columns 0, 2, ..."
+        code: |
+          import numpy as np
+          img = np.arange(16).reshape(4, 4)
+          got = student.downsample(img)
+          assert got is not None and got.tolist() == [[0, 2], [8, 10]], f"got {got!r}"
+    hints:
+      - "`img[top:top + h, left:left + w]`."
+      - "Corners: `img[0, 0]`, `img[0, -1]`, `img[-1, 0]`, `img[-1, -1]`; wrap them in `np.array([...])`."
+      - "`img[::2, ::2]`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def crop(img, top, left, h, w):
+          return img[top:top + h, left:left + w]
+
+
+      def border(img):
+          return np.array([img[0, 0], img[0, -1], img[-1, 0], img[-1, -1]])
+
+
+      def downsample(img):
+          return img[::2, ::2]
+      ```
+
+  - id: e2
+    title: Fix the view bug
+    minutes: 15
+    prompt: |
+      `clip_copy(a, lo, hi)` should return a **new** array where values below `lo` become `lo` and values above `hi`
+      become `hi`, **without changing `a`**. The starter changes `a` by accident, because `a[:]` is a view. Fix it.
+      Use `np.clip` or boolean assignment; either is fine.
+    starter: |
+      import numpy as np
+
+
+      def clip_copy(a, lo, hi):
+          out = a[:]
+          out[out < lo] = lo
+          out[out > hi] = hi
+          return out
+    checks:
+      - name: "values are clipped"
+        code: |
+          import numpy as np
+          got = student.clip_copy(np.array([-5, 0, 5, 10, 15]), 0, 10)
+          assert list(got) == [0, 0, 5, 10, 10], f"got {got!r}"
+      - name: "the input array is unchanged"
+        code: |
+          import numpy as np
+          a = np.array([-5, 0, 5, 10, 15])
+          student.clip_copy(a, 0, 10)
+          assert list(a) == [-5, 0, 5, 10, 15], f"the input changed to {a!r}"
+    hints:
+      - "`a[:]` shares memory with `a`. What method makes an independent array?"
+      - "`np.clip(a, lo, hi)` already returns a new array."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def clip_copy(a, lo, hi):
+          out = a.copy()
+          out[out < lo] = lo
+          out[out > hi] = hi
+          return out          # or simply: return np.clip(a, lo, hi)
+      ```

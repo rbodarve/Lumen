@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "`m = np.zeros((4, 5))`. What is `m.size`?"
+    answer: ["20"]
+    explain: "size is the total element count: 4 × 5."
+
+  - id: q2
+    type: mcq
+    prompt: "What does `np.arange(12).reshape(2, -1)` produce?"
+    choices: ["shape (2, 12)", "shape (2, 6)", "shape (6, 2)", "an error"]
+    answer: 1
+    explain: "-1 is inferred so that the size stays 12: 12 / 2 = 6."
+
+  - id: q3
+    type: mcq
+    prompt: "`x = np.array([1, 2, 3]); y = np.array([10, 20, 30])`. What is `x * y`?"
+    choices: ["140", "[10 40 90]", "[11 22 33]", "an error"]
+    answer: 1
+    explain: "* is element-wise. The dot product (140) is x @ y."
+
+  - id: q4
+    type: mcq
+    prompt: "`m` has shape (2, 3). What is the shape of `m.sum(axis=0)`?"
+    choices: ["(2,)", "(3,)", "(2, 3)", "a single number"]
+    answer: 1
+    explain: "axis=0 collapses the rows, leaving one total per column: 3 values."
+
+  - id: q5
+    type: multi
+    prompt: "Why are NumPy arrays faster than lists for numbers? (choose all that apply)"
+    choices:
+      - "Elements are packed contiguously with one dtype"
+      - "Operations run as compiled loops instead of Python loops"
+      - "They are cache-friendly"
+      - "They store each number as a separate Python object"
+    answer: [0, 1, 2]
+    explain: "Lists store pointers to separate objects. Arrays store raw values side by side."
+
+  - id: q6
+    type: mcq
+    prompt: "`np.linspace(0, 1, 5)` returns:"
+    choices: ["[0, 1, 2, 3, 4]", "[0, 0.2, 0.4, 0.6, 0.8]", "[0, 0.25, 0.5, 0.75, 1]", "5 random numbers in [0, 1)"]
+    answer: 2
+    explain: "linspace gives n evenly spaced values and includes the end point."

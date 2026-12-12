@@ -1,0 +1,112 @@
+exercises:
+  - id: e1
+    title: Shapes and statistics without loops
+    minutes: 20
+    prompt: |
+      Write three functions using NumPy and **no Python loops**:
+      - `grid(rows, cols)`: an int array of shape `(rows, cols)` holding `0, 1, 2, ...` row by row.
+      - `row_means(m)`: the mean of each row of a 2-D array (a 1-D array).
+      - `normalise(x)`: `(x - mean) / std` of a 1-D array (result has mean 0 and std 1).
+
+      Example: `grid(2, 3)` → `[[0 1 2] [3 4 5]]`; `row_means(grid(2, 3))` → `[1. 4.]`.
+    starter: |
+      import numpy as np
+
+
+      def grid(rows, cols):
+          return None
+
+
+      def row_means(m):
+          return None
+
+
+      def normalise(x):
+          return None
+    checks:
+      - name: "grid(2, 3) is [[0, 1, 2], [3, 4, 5]]"
+        code: |
+          import numpy as np
+          got = student.grid(2, 3)
+          assert isinstance(got, np.ndarray), f"expected an ndarray, got {type(got).__name__}"
+          assert got.shape == (2, 3) and got.tolist() == [[0, 1, 2], [3, 4, 5]], f"got {got!r}"
+      - name: "row_means(grid(2, 3)) is [1, 4]"
+        code: |
+          import numpy as np
+          got = student.row_means(np.arange(6).reshape(2, 3))
+          assert np.allclose(got, [1.0, 4.0]), f"got {got!r}"
+      - name: "normalise gives mean 0 and std 1"
+        code: |
+          import numpy as np
+          got = student.normalise(np.array([2.0, 4.0, 6.0, 8.0]))
+          assert np.isclose(got.mean(), 0) and np.isclose(got.std(), 1), f"got {got!r}"
+    hints:
+      - "`np.arange(rows * cols).reshape(rows, cols)`."
+      - "`m.mean(axis=1)` averages along each row."
+      - "`(x - x.mean()) / x.std()`: the scalars broadcast over the array."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def grid(rows, cols):
+          return np.arange(rows * cols).reshape(rows, cols)
+
+
+      def row_means(m):
+          return m.mean(axis=1)
+
+
+      def normalise(x):
+          return (x - x.mean()) / x.std()
+      ```
+
+  - id: e2
+    title: Measure the speed-up
+    minutes: 15
+    prompt: |
+      Write `sum_of_squares_list(n)` with a plain Python loop and `sum_of_squares_numpy(n)` with NumPy, both returning
+      $\sum_{i=0}^{n-1} i^2$ as an int. Then time both for `n = 1_000_000` with `time.perf_counter()` and print the ratio.
+      (The checks test correctness only; the timing is for you to see.)
+    starter: |
+      import numpy as np
+
+
+      def sum_of_squares_list(n):
+          return 0
+
+
+      def sum_of_squares_numpy(n):
+          return 0
+    checks:
+      - name: "both give 285 for n = 10"
+        code: |
+          assert student.sum_of_squares_list(10) == 285, f"list version: {student.sum_of_squares_list(10)!r}"
+          assert student.sum_of_squares_numpy(10) == 285, f"numpy version: {student.sum_of_squares_numpy(10)!r}"
+      - name: "both agree for n = 100000"
+        code: |
+          a, b = student.sum_of_squares_list(100_000), student.sum_of_squares_numpy(100_000)
+          assert a == b == 333328333350000, f"list={a!r} numpy={b!r}"
+    hints:
+      - "NumPy: `a = np.arange(n, dtype=np.int64)`, then `int((a * a).sum())`."
+      - "Use int64: with a smaller int type, the squares would overflow."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def sum_of_squares_list(n):
+          return sum(i * i for i in range(n))
+
+
+      def sum_of_squares_numpy(n):
+          a = np.arange(n, dtype=np.int64)
+          return int((a * a).sum())
+
+
+      if __name__ == "__main__":
+          import time
+          t0 = time.perf_counter(); sum_of_squares_list(1_000_000); t1 = time.perf_counter()
+          sum_of_squares_numpy(1_000_000); t2 = time.perf_counter()
+          print(f"list {t1 - t0:.3f}s, numpy {t2 - t1:.4f}s, ratio {(t1 - t0) / (t2 - t1):.0f}x")
+      ```

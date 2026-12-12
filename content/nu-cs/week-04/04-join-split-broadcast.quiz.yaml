@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "`a` and `b` both have shape (2, 3). What is the shape of `np.concatenate([a, b], axis=1)`?"
+    choices: ["(4, 3)", "(2, 6)", "(2, 2, 3)", "(2, 3, 2)"]
+    answer: 1
+    explain: "Joining along axis 1 adds the column counts: 3 + 3 = 6."
+
+  - id: q2
+    type: mcq
+    prompt: "`a` and `b` both have shape (2, 3). What is the shape of `np.stack([a, b])`?"
+    choices: ["(4, 3)", "(2, 6)", "(2, 2, 3)", "(3, 2, 2)"]
+    answer: 2
+    explain: "stack adds a new first axis of length 2 (the number of arrays)."
+
+  - id: q3
+    type: mcq
+    prompt: "Which pair of shapes can NOT be broadcast together?"
+    choices: ["(3, 4) and (4,)", "(3, 4) and (3, 1)", "(3, 4) and (3,)", "(3, 1) and (4,)"]
+    answer: 2
+    explain: "Compared from the right, 4 vs 3: not equal and neither is 1."
+
+  - id: q4
+    type: short
+    prompt: "What is the shape of `np.arange(3)[:, None] * np.arange(4)`? (write it like (a, b))"
+    answer: ["(3, 4)", "(3,4)"]
+    explain: "(3, 1) broadcast with (4,) gives (3, 4)."
+
+  - id: q5
+    type: mcq
+    prompt: "What does `np.split(np.arange(6), [2, 5])` return?"
+    choices:
+      - "[0 1], [2 3 4], [5]"
+      - "[0 1 2], [3 4 5]"
+      - "[0 1], [2 3 4 5]"
+      - "a ValueError"
+    answer: 0
+    explain: "A list gives the cut points: before index 2 and before index 5."
+
+  - id: q6
+    type: mcq
+    prompt: "Why use `m.sum(axis=1, keepdims=True)` when dividing each row of `m` (3×4) by its sum?"
+    choices:
+      - "It makes the sum faster"
+      - "It gives shape (3, 1), which broadcasts across the columns"
+      - "It returns a copy instead of a view"
+      - "Without it, the sum is taken over the whole array"
+    answer: 1
+    explain: "Shape (3,) would be lined up against the 4 columns and fail. (3, 1) stretches across them."

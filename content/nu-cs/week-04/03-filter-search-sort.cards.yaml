@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Combine two NumPy masks with AND"
+    back: "(x > 2) & (x < 9): parentheses are needed, and never use the keyword and."
+  - id: c2
+    front: "Count and fraction of True values in a mask"
+    back: "mask.sum() counts; mask.mean() gives the fraction (accuracy = (pred == y).mean())."
+  - id: c3
+    front: "np.where with one vs three arguments"
+    back: "One: indices where true (a tuple). Three: element-wise if/else, np.where(cond, a, b)."
+  - id: c4
+    front: "np.searchsorted(s, v)"
+    back: "Binary search in a sorted array: the index where v would be inserted to keep the order."
+  - id: c5
+    front: "np.sort vs argsort"
+    back: "sort returns the sorted values. argsort returns the indices that would sort the array."
+  - id: c6
+    front: "Top-k with NumPy"
+    back: "np.argsort(scores)[::-1][:k] gives the indices of the k largest scores."
+  - id: c7
+    front: "Do mask and integer-list indexing give views or copies?"
+    back: "Copies. Only basic slices give views."

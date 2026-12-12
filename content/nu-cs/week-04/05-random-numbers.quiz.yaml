@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does a seed do for a pseudo-random number generator?"
+    choices:
+      - "It makes the numbers truly random"
+      - "It fixes the starting state, so the same sequence is produced every run"
+      - "It sets the range of the numbers"
+      - "It makes the generator faster"
+    answer: 1
+    explain: "A PRNG is deterministic. The seed chooses its starting state."
+
+  - id: q2
+    type: mcq
+    prompt: "`rng.integers(0, 10, size=5)` can return which values?"
+    choices: ["0 to 10 inclusive", "0 to 9", "1 to 10", "floats between 0 and 10"]
+    answer: 1
+    explain: "The high end is excluded, like range."
+
+  - id: q3
+    type: mcq
+    prompt: "You have features X and labels y. How do you shuffle them correctly?"
+    choices:
+      - "rng.shuffle(X); rng.shuffle(y)"
+      - "idx = rng.permutation(len(X)); X, y = X[idx], y[idx]"
+      - "X = rng.permutation(X); y = rng.permutation(y)"
+      - "Sort both arrays"
+    answer: 1
+    explain: "One shared permutation keeps every row matched with its label."
+
+  - id: q4
+    type: short
+    prompt: "For a normal distribution, about what percentage of values lie within one standard deviation of the mean? (number only)"
+    answer: ["68", "68%"]
+    explain: "About 68% within ±1σ, about 95% within ±2σ."
+
+  - id: q5
+    type: mcq
+    prompt: "`x = np.arange(5); y = rng.permutation(x)`. What is true afterwards?"
+    choices:
+      - "x is shuffled, y is None"
+      - "x is unchanged, y is a shuffled copy"
+      - "x and y share memory"
+      - "y is sorted"
+    answer: 1
+    explain: "permutation returns a copy. shuffle works in place and returns None."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good reasons to use `np.random.default_rng` instead of `np.random.seed` with module functions? (choose all that apply)"
+    choices:
+      - "Each generator is local, so separate parts of a program do not disturb each other"
+      - "It uses the newer PCG64 algorithm"
+      - "It makes results independent of the seed"
+      - "It is the style recommended by NumPy since 1.17"
+    answer: [0, 1, 3]
+    explain: "Results still depend on the seed; that is the point of seeding."

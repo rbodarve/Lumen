@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why is a NumPy array faster than a list?"
+    back: "One dtype in one contiguous block: less memory, cache-friendly, and operations run as compiled loops."
+  - id: c2
+    front: "ndim, shape, size, dtype"
+    back: "Number of axes; length along each axis; total elements; element type."
+  - id: c3
+    front: "arange vs linspace"
+    back: "arange(start, stop, step) excludes stop. linspace(start, stop, n) gives n points including stop."
+  - id: c4
+    front: "reshape with -1"
+    back: "NumPy infers that dimension from the total size, e.g. arange(12).reshape(3, -1) → (3, 4)."
+  - id: c5
+    front: "x * y vs x @ y"
+    back: "* is element-wise. @ is the dot product (1-D) or matrix product (2-D)."
+  - id: c6
+    front: "axis=0 vs axis=1 for a 2-D array"
+    back: "axis=0: down the columns (one result per column). axis=1: along each row (one result per row)."

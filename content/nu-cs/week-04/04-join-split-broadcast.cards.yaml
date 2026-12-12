@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "concatenate vs stack"
+    back: "concatenate joins along an existing axis. stack creates a new axis."
+  - id: c2
+    front: "vstack / hstack / dstack"
+    back: "Join along rows (axis 0) / columns (axis 1; axis 0 for 1-D) / depth (axis 2)."
+  - id: c3
+    front: "split vs array_split"
+    back: "split needs equal parts (or a list of cut indices). array_split allows uneven parts."
+  - id: c4
+    front: "The broadcasting rule"
+    back: "Compare shapes from the right. Each pair of sizes must be equal or contain a 1. Missing dimensions count as 1."
+  - id: c5
+    front: "keepdims=True"
+    back: "Keeps the reduced axis with size 1, so the result broadcasts back against the original."
+  - id: c6
+    front: "x[:, None]"
+    back: "Turns a 1-D array of shape (n,) into a column of shape (n, 1). Same as x.reshape(-1, 1)."
+  - id: c7
+    front: "When is a Python loop over an array acceptable?"
+    back: "When each step depends on the previous one. Otherwise vectorise."
