@@ -117,10 +117,12 @@ def study_days_between(start: date, end: date, days_per_week: int) -> int:
     return sum(1 for i in range((end - start).days + 1) if (start + timedelta(days=i)).weekday() not in rest)
 
 
-def expected_week(start: date, today: date, days_per_week: int, total_weeks: int) -> float:
-    """Where you'd be (as a fractional week number, 1-based) if you kept exactly to the pace."""
+def expected_week(start: date, today: date, days_per_week: int, total_weeks: int, course_weeks: int | None = None) -> float:
+    """Where you'd be in the course (fractional course week, 1-based) if you kept exactly to the pace.
+    A plan of total_weeks spreads the course's course_weeks evenly (26 for a 13-week course = half speed)."""
+    course_weeks = course_weeks or total_weeks
     done_days = study_days_between(start, today - timedelta(days=1), days_per_week)
-    return min(total_weeks + 0.999, 1 + done_days / days_per_week)
+    return min(course_weeks + 0.999, 1 + done_days / days_per_week * course_weeks / total_weeks)
 
 
 def actual_week(week_lessons: list[list[str]], completed: set[str]) -> float:
@@ -136,7 +138,7 @@ def actual_week(week_lessons: list[list[str]], completed: set[str]) -> float:
     return pos
 
 
-def pace_message(expected: float, actual: float, days_per_week: int) -> str:
+def pace_message(expected: float, actual: float, days_per_week: float) -> str:
     diff_days = round((actual - expected) * days_per_week)
     if abs(diff_days) <= 1:
         return "On pace."

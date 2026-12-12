@@ -163,15 +163,17 @@ class MainWindow(QMainWindow):
 
     def stats(self) -> dict:
         today = date.today()
-        start, total_weeks, per_week = pace_settings(self.db, len(self.course.weeks))
+        course_weeks = len(self.course.weeks)
+        start, total_weeks, per_week = pace_settings(self.db, course_weeks)
         done = self.db.completed_ids()
-        exp = expected_week(start, today, per_week, total_weeks)
+        exp = expected_week(start, today, per_week, total_weeks, course_weeks)
         act = actual_week([[l.id for l in w.lessons] for w in self.course.weeks], done)
+        days_per_course_week = per_week * total_weeks / course_weeks if course_weeks else per_week
         days = {date.fromisoformat(d) for d in self.db.study_days()}
         monday = today - timedelta(days=today.weekday())
         ex_keys = self._exercise_keys()
         ex_status = {k: s for k, s in self.db.exercise_statuses().items() if k in ex_keys}
-        return {"expected_week": exp, "actual_week": act, "pace": pace_message(exp, act, per_week),
+        return {"expected_week": exp, "actual_week": act, "pace": pace_message(exp, act, days_per_course_week),
                 "streak": streak(days, today), "minutes_today": self.db.seconds_on(today.isoformat()) // 60,
                 "minutes_week": self.db.seconds_since(monday.isoformat()) // 60, "minutes_total": self.db.total_seconds() // 60,
                 "exercises_total": len(ex_keys), "exercises_attempted": len(ex_status),
@@ -385,7 +387,10 @@ class MainWindow(QMainWindow):
         self.current_lesson, self.current_week = lesson_id, week
         for a in (self.act_complete, self.act_verified, self.act_report, self.act_bookmark):
             a.setEnabled(lesson_id is not None)
-        states = ((self.act_complete, self.db.completed_ids()), (self.act_verified, self.db.verified_ids()),
+        content_verified = {l.id for l in self.course.lessons if l.verified}
+        if lesson_id in content_verified:
+            self.act_verified.setEnabled(False)  # the lesson file says verified; a tick can't undo that
+        states = ((self.act_complete, self.db.completed_ids()), (self.act_verified, self.db.verified_ids() | content_verified),
                   (self.act_bookmark, set(self.db.bookmarked_ids())))
         for a, ids in states:
             a.blockSignals(True)
@@ -441,6 +446,10 @@ class MainWindow(QMainWindow):
             self.tree.blockSignals(True)
             self._select_lesson(lesson, reload=False)
             self.tree.blockSignals(False)
+            status = views.lesson_status(lesson in self.db.completed_ids(),
+                                         self.course.lesson(lesson).verified or lesson in self.db.verified_ids())
+            self.view.page().runJavaScript(f"var s=document.getElementById('lesson-status');"
+                                           f"if(s) s.textContent={json.dumps(status)};")
 
     def _select_lesson(self, lesson_id: str, reload: bool = True) -> None:
         for i in range(self.tree.topLevelItemCount()):
@@ -448,7 +457,7 @@ class MainWindow(QMainWindow):
             for j in range(wi.childCount()):
                 if wi.child(j).data(0, ROLE_ID) == lesson_id:
                     wi.setExpanded(True)
-                    if self.tree.currentItem() is wi.child(j):
+                    if self.tree.currentItem() is wi.child(j) and wi.child(j).isSelected():  # else re-select: Home clears it
                         if reload:
                             self.open_lesson(lesson_id)
                     else:

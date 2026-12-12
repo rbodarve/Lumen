@@ -56,13 +56,14 @@ def bar_html(done: int, total: int, label: str = "") -> str:
             f"<p class='barlabel'>{e(label) + ': ' if label else ''}{done} of {total} ({pct}%)</p>")
 
 
+def lesson_status(completed: bool, verified: bool) -> str:
+    """The status tail of a lesson's header line; the window swaps it in place when you tick a toolbar button."""
+    return "".join(s for s, on in ((" · ✓ completed", completed), (" · ✓ verified against sources", verified)) if on)
+
+
 def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool, ex_state: dict | None = None) -> str:
-    meta = [f"Week {lesson.week} · lesson {lesson.order}" + (f" · about {lesson.minutes} min" if lesson.minutes else "")]
-    if completed:
-        meta.append("✓ completed")
-    if verified:
-        meta.append("✓ verified against sources")
-    header = f"<div class='meta'>{' · '.join(meta)}"
+    meta = f"Week {lesson.week} · lesson {lesson.order}" + (f" · about {lesson.minutes} min" if lesson.minutes else "")
+    header = f"<div class='meta'>{meta}<span id='lesson-status'>{lesson_status(completed, verified)}</span>"
     if lesson.objectives:
         header += "<br><b>You will be able to:</b><ul>" + "".join(f"<li>{e(o)}</li>" for o in lesson.objectives) + "</ul>"
     if lesson.sources:
