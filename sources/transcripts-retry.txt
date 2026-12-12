@@ -1,9 +1,3 @@
-fcc-learn-python=rfscVS0vtbw
-fcc-ml-for-everybody=i_LwzRVP7bg
-3b1b-what-is-a-neural-network=aircAruvnKk
-fcc-deep-learning-crash-course=VyWAvY2CF9c
-loeber-pytorch-01=EMXfZB8FVUA
-loeber-pytorch-02=exaWOE8jvy8
 loeber-pytorch-03=DbeIqrwb_dE
 loeber-pytorch-04=3Kb0QS6z7WA
 loeber-pytorch-05=E-I2DNVzQLg
