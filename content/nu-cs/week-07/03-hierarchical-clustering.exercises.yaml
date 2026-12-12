@@ -1,0 +1,114 @@
+exercises:
+  - id: e1
+    title: Single-linkage clustering from scratch
+    minutes: 25
+    prompt: |
+      Write `single_linkage(D, k)`. `D` is a symmetric NumPy distance matrix for n items. Start with each item in its own cluster
+      (a list of sets of indices) and repeatedly merge the two clusters with the smallest **single-linkage** distance until `k`
+      clusters remain. Return `(clusters, heights)`: the clusters as a list of **sorted lists** of indices, sorted by their first
+      index, and the list of merge distances in the order the merges happened.
+
+      On the lesson's Luzon table with `k = 1`, the heights are `[12, 18, 60, 240]`.
+    starter: |
+      import numpy as np
+
+
+      def single_linkage(D, k):
+          return [[i] for i in range(len(D))], []
+    checks:
+      - name: "Luzon table: two clusters"
+        code: |
+          import numpy as np
+          D = np.array([[0, 12, 25, 245, 270], [12, 0, 18, 240, 265], [25, 18, 0, 255, 280],
+                        [245, 240, 255, 0, 60], [270, 265, 280, 60, 0]], dtype=float)
+          clusters, heights = student.single_linkage(D, 2)
+          assert clusters == [[0, 1, 2], [3, 4]], f"clusters {clusters}"
+          assert list(heights) == [12, 18, 60], f"heights {heights}"
+      - name: "Luzon table: all merges"
+        code: |
+          import numpy as np
+          D = np.array([[0, 12, 25, 245, 270], [12, 0, 18, 240, 265], [25, 18, 0, 255, 280],
+                        [245, 240, 255, 0, 60], [270, 265, 280, 60, 0]], dtype=float)
+          clusters, heights = student.single_linkage(D, 1)
+          assert clusters == [[0, 1, 2, 3, 4]] and list(heights) == [12, 18, 60, 240], f"got {clusters}, {heights}"
+    hints:
+      - "Single-linkage distance between clusters A and B: `min(D[i, j] for i in A for j in B)`."
+      - "Each round, check every pair of clusters, merge the closest (`A | B`), and remove the old two."
+      - "At the end: `sorted(sorted(c) for c in clusters)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def single_linkage(D, k):
+          clusters = [{i} for i in range(len(D))]
+          heights = []
+          while len(clusters) > k:
+              best = None
+              for a in range(len(clusters)):
+                  for b in range(a + 1, len(clusters)):
+                      d = min(D[i, j] for i in clusters[a] for j in clusters[b])
+                      if best is None or d < best[0]:
+                          best = (d, a, b)
+              d, a, b = best
+              heights.append(float(d))
+              merged = clusters[a] | clusters[b]
+              clusters = [c for i, c in enumerate(clusters) if i not in (a, b)] + [merged]
+          return sorted(sorted(c) for c in clusters), heights
+      ```
+
+  - id: e2
+    title: Compare linkages with SciPy
+    minutes: 15
+    prompt: |
+      Write `merge_heights(D, method)` using SciPy: convert the square matrix with `squareform`, run `linkage(..., method=method)`,
+      and return the merge heights (the third column of the result) as a list of floats.
+
+      Then write `n_clusters_at(D, method, height)`: the number of clusters left when you cut the tree just below `height`, i.e. the
+      number of merges with a height of at least `height`, plus 1.
+
+      Compare single, complete and average linkage on the Luzon table.
+    starter: |
+      import numpy as np
+      from scipy.cluster.hierarchy import linkage
+      from scipy.spatial.distance import squareform
+
+
+      def merge_heights(D, method):
+          return []
+
+
+      def n_clusters_at(D, method, height):
+          return 1
+    checks:
+      - name: "complete-linkage heights"
+        code: |
+          import numpy as np
+          D = np.array([[0, 12, 25, 245, 270], [12, 0, 18, 240, 265], [25, 18, 0, 255, 280],
+                        [245, 240, 255, 0, 60], [270, 265, 280, 60, 0]], dtype=float)
+          got = student.merge_heights(D, "complete")
+          assert np.allclose(got, [12, 25, 60, 280]), f"got {got}"
+      - name: "cutting at 100 gives two clusters"
+        code: |
+          import numpy as np
+          D = np.array([[0, 12, 25, 245, 270], [12, 0, 18, 240, 265], [25, 18, 0, 255, 280],
+                        [245, 240, 255, 0, 60], [270, 265, 280, 60, 0]], dtype=float)
+          assert student.n_clusters_at(D, "single", 100) == 2
+          assert student.n_clusters_at(D, "average", 20) == 4
+    hints:
+      - "`Z = linkage(squareform(D), method=method)`; heights are `Z[:, 2]`."
+      - "`int((np.array(heights) >= height).sum()) + 1`."
+    solution: |
+      ```python
+      import numpy as np
+      from scipy.cluster.hierarchy import linkage
+      from scipy.spatial.distance import squareform
+
+
+      def merge_heights(D, method):
+          return [float(h) for h in linkage(squareform(D), method=method)[:, 2]]
+
+
+      def n_clusters_at(D, method, height):
+          return int((np.array(merge_heights(D, method)) >= height).sum()) + 1
+      ```

@@ -1,0 +1,49 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why can't clustering simply minimise total dissimilarity with no constraint?"
+    choices:
+      - "It would take too long"
+      - "Putting each example in its own cluster gives dissimilarity 0, which is useless"
+      - "Dissimilarity cannot be computed"
+      - "It always gives one cluster"
+    answer: 1
+    explain: "A constraint such as a fixed number of clusters is needed."
+
+  - id: q2
+    type: mcq
+    prompt: "Single linkage defines the distance between two clusters as:"
+    choices: ["the shortest distance between their members", "the greatest distance", "the mean pairwise distance", "the distance between their centres"]
+    answer: 0
+    explain: "Complete uses the greatest, average the mean."
+
+  - id: q3
+    type: short
+    prompt: "In the lesson's table, what is the complete-linkage distance between {Manila, Quezon City} and Antipolo?"
+    answer: ["25"]
+    explain: "max(25, 18) = 25."
+
+  - id: q4
+    type: mcq
+    prompt: "A dendrogram's merge heights are 3, 4, 5, 6, 40. How many clusters does it suggest?"
+    choices: ["1", "2", "5", "6"]
+    answer: 1
+    explain: "The big jump before the last merge means the last two clusters are far apart."
+
+  - id: q5
+    type: mcq
+    prompt: "Which linkage tends to produce long, chain-like clusters?"
+    choices: ["single", "complete", "average", "Ward"]
+    answer: 0
+    explain: "One close pair is enough to join two clusters."
+
+  - id: q6
+    type: multi
+    prompt: "Which are properties of agglomerative hierarchical clustering? (choose all that apply)"
+    choices:
+      - "Deterministic for the same data (without ties)"
+      - "Needs at least O(n²) time and memory"
+      - "You can choose the number of clusters after building the tree"
+      - "It undoes bad early merges"
+    answer: [0, 1, 2]
+    explain: "Greedy merges are final."

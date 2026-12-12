@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Variability and dissimilarity in clustering"
+    back: "Variability(c) = Σ ‖e − mean(c)‖²; dissimilarity = sum of variabilities over all clusters."
+  - id: c2
+    front: "Agglomerative hierarchical clustering"
+    back: "Start with n singleton clusters; repeatedly merge the closest pair until one remains."
+  - id: c3
+    front: "Single / complete / average linkage"
+    back: "Closest members / farthest members / mean of all pairwise distances."
+  - id: c4
+    front: "Ward linkage"
+    back: "Merge the pair that increases total within-cluster variability the least (scikit-learn's default)."
+  - id: c5
+    front: "Dendrogram"
+    back: "The tree of merges; cut it where merge heights jump to choose the number of clusters."
+  - id: c6
+    front: "Main cost of hierarchical clustering"
+    back: "All pairwise distances: at least O(n²) time and memory."

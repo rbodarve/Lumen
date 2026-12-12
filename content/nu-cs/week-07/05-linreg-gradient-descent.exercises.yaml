@@ -1,0 +1,96 @@
+exercises:
+  - id: e1
+    title: The notebook's loop, as a function
+    minutes: 20
+    prompt: |
+      Write `gd_fit(X, y, L, epochs)` that runs the notebook's gradient descent from `m = b = 0` and returns `(m, b)`.
+      Use the notebook's formulas: `D_m = (-2/n) * sum(X * (y - y_pred))` and `D_b = (-2/n) * sum(y - y_pred)`.
+
+      Then reproduce the lesson's table on the jeepney data `X = [1, 2, 3, 4, 5]`, `y = [2, 4, 5, 4, 5]`.
+    starter: |
+      import numpy as np
+
+
+      def gd_fit(X, y, L, epochs):
+          return 0.0, 0.0
+    checks:
+      - name: "the notebook's settings stop early"
+        code: |
+          import numpy as np
+          X = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          m, b = student.gd_fit(X, y, 0.0001, 1000)
+          assert abs(m - 1.0007) < 1e-3 and abs(b - 0.3448) < 1e-3, f"got m={m}, b={b}"
+      - name: "a larger L converges to 0.6, 2.2"
+        code: |
+          import numpy as np
+          X = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          m, b = student.gd_fit(X, y, 0.05, 2000)
+          assert abs(m - 0.6) < 1e-6 and abs(b - 2.2) < 1e-6, f"got m={m}, b={b}"
+    hints:
+      - "`n = len(X)`; inside the loop compute `y_pred = m * X + b` first."
+      - "Compute both gradients before updating either parameter."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def gd_fit(X, y, L, epochs):
+          m, b, n = 0.0, 0.0, len(X)
+          for _ in range(epochs):
+              y_pred = m * X + b
+              D_m = (-2 / n) * np.sum(X * (y - y_pred))
+              D_b = (-2 / n) * np.sum(y - y_pred)
+              m -= L * D_m
+              b -= L * D_b
+          return m, b
+      ```
+
+  - id: e2
+    title: How many epochs until converged?
+    minutes: 15
+    prompt: |
+      Write `epochs_to_converge(X, y, L, target_m, target_b, tol, max_epochs)`: run the same gradient descent and return the
+      **number of epochs** after which both `|m - target_m| < tol` and `|b - target_b| < tol` first hold. Return `None` if that
+      does not happen within `max_epochs`.
+
+      On the jeepney data with targets 0.6 and 2.2 and `tol = 0.01`, compare `L = 0.01` and `L = 0.05`. The larger rate needs
+      several times fewer epochs.
+    starter: |
+      import numpy as np
+
+
+      def epochs_to_converge(X, y, L, target_m, target_b, tol, max_epochs):
+          return None
+    checks:
+      - name: "L = 0.05 converges much faster than L = 0.01"
+        code: |
+          import numpy as np
+          X = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          fast = student.epochs_to_converge(X, y, 0.05, 0.6, 2.2, 0.01, 100000)
+          slow = student.epochs_to_converge(X, y, 0.01, 0.6, 2.2, 0.01, 100000)
+          assert fast is not None and slow is not None, f"fast={fast}, slow={slow}"
+          assert slow > 3 * fast, f"fast={fast}, slow={slow}"
+      - name: "returns None when it cannot converge in time"
+        code: |
+          import numpy as np
+          X = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          assert student.epochs_to_converge(X, y, 0.0001, 0.6, 2.2, 0.01, 1000) is None
+    hints:
+      - "Count epochs from 1; check the condition right after each update."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def epochs_to_converge(X, y, L, target_m, target_b, tol, max_epochs):
+          m, b, n = 0.0, 0.0, len(X)
+          for epoch in range(1, max_epochs + 1):
+              y_pred = m * X + b
+              D_m = (-2 / n) * np.sum(X * (y - y_pred))
+              D_b = (-2 / n) * np.sum(y - y_pred)
+              m -= L * D_m
+              b -= L * D_b
+              if abs(m - target_m) < tol and abs(b - target_b) < tol:
+                  return epoch
+          return None
+      ```

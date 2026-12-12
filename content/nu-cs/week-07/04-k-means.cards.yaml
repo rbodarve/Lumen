@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "k-means algorithm"
+    back: "Pick k initial centroids; repeat: assign each point to its nearest centroid, move centroids to cluster means; stop when they don't move."
+  - id: c2
+    front: "Cost of one k-means iteration"
+    back: "O(k·n·d): linear in the number of examples."
+  - id: c3
+    front: "Why k-means always stops"
+    back: "Each step cannot increase dissimilarity, and there are finitely many assignments."
+  - id: c4
+    front: "Fixes for bad initial centroids"
+    back: "Several restarts keeping the lowest inertia (n_init), and k-means++ initialisation."
+  - id: c5
+    front: "Inertia"
+    back: "scikit-learn's name for the sum of squared distances to the nearest centroid; always falls as k grows."
+  - id: c6
+    front: "Elbow method"
+    back: "Plot inertia against k; choose k where the improvement suddenly levels off."
+  - id: c7
+    front: "When k-means fits badly"
+    back: "Unscaled features, non-round or very unequal clusters, and outliers."

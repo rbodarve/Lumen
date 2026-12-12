@@ -1,0 +1,41 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Leave-one-out on a dataset of 150 examples. How many models are trained?"
+    answer: ["150"]
+    explain: "One per held-out example."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does leave-one-out give the same result on every run?"
+    choices: ["It uses a fixed seed", "There is no random choice: every example is held out exactly once", "It averages over seeds", "It ignores the labels"]
+    answer: 1
+    explain: "The splits are fully determined by the data."
+
+  - id: q3
+    type: mcq
+    prompt: "A deep model takes 3 hours to train on 50 000 examples. Which evaluation method is impractical?"
+    choices: ["leave-one-out", "repeated random subsampling with 5 repeats", "a single train/test split", "5-fold cross-validation"]
+    answer: 0
+    explain: "50 000 trainings of 3 hours each."
+
+  - id: q4
+    type: mcq
+    prompt: "Model A scores 0.91 ± 0.03 and model B 0.92 ± 0.03 over 20 random splits. What should you conclude?"
+    choices: ["B is clearly better", "The difference is within the noise; they perform about the same", "A is better", "Both are overfitting"]
+    answer: 1
+    explain: "A 0.01 difference is far smaller than the spread."
+
+  - id: q5
+    type: mcq
+    prompt: "With `cross_val_score(model, X, y, cv=LeaveOneOut())`, what values can each individual score take for accuracy?"
+    choices: ["any value between 0 and 1", "only 0 or 1", "only 0.5", "negative values"]
+    answer: 1
+    explain: "Each test set has one example: right or wrong."
+
+  - id: q6
+    type: mcq
+    prompt: "In the Titanic data about 60% of passengers died. What accuracy does \"predict everyone died\" get?"
+    choices: ["about 40%", "about 60%", "100%", "50%"]
+    answer: 1
+    explain: "The majority baseline; report recall, specificity and precision too."

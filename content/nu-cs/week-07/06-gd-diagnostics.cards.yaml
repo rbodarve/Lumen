@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Shape of the linear-regression MSE surface"
+    back: "A convex bowl over (m, b) with a single minimum."
+  - id: c2
+    front: "Cost curve: still clearly falling at the end"
+    back: "Not converged: more epochs, a larger learning rate, or scale the features."
+  - id: c3
+    front: "Cost curve: rising or oscillating"
+    back: "Learning rate too large; reduce it by 3–10×."
+  - id: c4
+    front: "Two stopping rules for gradient descent"
+    back: "Relative change in cost below tol, or gradient size below tol, plus a max_epochs cap."
+  - id: c5
+    front: "Why scaling helps gradient descent"
+    back: "Narrow elliptical contours become round, so steps head straight for the minimum instead of zig-zagging."
+  - id: c6
+    front: "How to validate a hand-written optimiser"
+    back: "Test it on a problem with a known closed-form answer, e.g. np.polyfit or LinearRegression."

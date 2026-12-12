@@ -1,0 +1,54 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What shape does the MSE of linear regression have over the (m, b) plane?"
+    choices: ["many dips and peaks", "a convex bowl with one minimum", "a flat plane", "a saddle with no minimum"]
+    answer: 1
+    explain: "It is quadratic in m and b, so it has a single lowest point."
+
+  - id: q2
+    type: mcq
+    prompt: "The cost curve rises and jumps up and down. What should you do?"
+    choices: ["Increase L", "Reduce L", "Add more epochs", "Remove the intercept"]
+    answer: 1
+    explain: "The steps overshoot the minimum."
+
+  - id: q3
+    type: mcq
+    prompt: "Why plot the cost curve with a log-scale y axis?"
+    choices:
+      - "It makes the cost negative"
+      - "On a linear axis the early drop hides slow later progress, so an unconverged curve looks flat"
+      - "It is required by matplotlib"
+      - "It removes noise"
+    answer: 1
+    explain: "Lesson w04-06 introduced set_yscale(\"log\") for this."
+
+  - id: q4
+    type: multi
+    prompt: "Which are sensible stopping rules for gradient descent? (choose all that apply)"
+    choices:
+      - "The relative change in cost falls below a tolerance"
+      - "The gradient's size falls below a tolerance"
+      - "A max_epochs cap"
+      - "Stop when m becomes positive"
+    answer: [0, 1, 2]
+    explain: "Combine a progress rule with a cap."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does standardising x speed up gradient descent for linear regression?"
+    choices:
+      - "It reduces the number of data points"
+      - "It turns long, narrow cost contours into rounder ones, so the gradient points nearer the minimum"
+      - "It removes the intercept"
+      - "It changes the minimum"
+    answer: 1
+    explain: "Elongated valleys cause zig-zagging."
+
+  - id: q6
+    type: mcq
+    prompt: "What is the value of the gradient at the minimum of the cost?"
+    choices: ["1", "0", "the learning rate", "infinite"]
+    answer: 1
+    explain: "That is why a small gradient size is a stopping signal."

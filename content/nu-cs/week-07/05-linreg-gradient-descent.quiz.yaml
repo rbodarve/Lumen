@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In ŷ = mx + b for fare vs fuel price, what does m mean?"
+    choices: ["The fare when fuel is free", "The change in predicted fare per unit increase in fuel price", "The average fare", "The error"]
+    answer: 1
+    explain: "m is the slope; b is the intercept."
+
+  - id: q2
+    type: mcq
+    prompt: "The notebook computes D_m = (-2/n)·Σ x(y − ŷ). Why the minus sign?"
+    choices:
+      - "To make the loss negative"
+      - "The error is written as y − ŷ, and the derivative of −ŷ with respect to m is −x"
+      - "It is a typo"
+      - "Gradient descent needs negative gradients"
+    answer: 1
+    explain: "It is the chain rule applied to (y − (mx + b))²."
+
+  - id: q3
+    type: mcq
+    prompt: "The notebook's run (L = 0.0001, 1 000 epochs) gives m ≈ 1.00, b ≈ 0.34, but the best fit is m = 0.6, b = 2.2. What happened?"
+    choices:
+      - "The gradient formulas are wrong"
+      - "Training stopped long before convergence because the steps were tiny"
+      - "The learning rate was too large"
+      - "The data has no linear trend"
+    answer: 1
+    explain: "A larger L or many more epochs reaches the best fit."
+
+  - id: q4
+    type: short
+    prompt: "With m = 0.6 and b = 2.2, what fare is predicted for x = 4? (1 decimal place)"
+    answer: ["4.6"]
+    explain: "0.6 · 4 + 2.2."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does b converge more slowly than m in this run?"
+    choices:
+      - "b has no gradient"
+      - "m's gradient is multiplied by x, so it is larger and m moves faster"
+      - "b is updated less often"
+      - "b starts at a larger value"
+    answer: 1
+    explain: "b's input is effectively 1, while x goes up to 5."
+
+  - id: q6
+    type: mcq
+    prompt: "Which quick check reveals that a gradient-descent fit has not converged?"
+    choices:
+      - "The fitted line looks roughly right on a plot"
+      - "Compare with a closed-form fit such as np.polyfit, or check that the cost curve has flattened"
+      - "Print m only"
+      - "Increase the number of data points"
+    answer: 1
+    explain: "A plausible-looking line can still be far from the minimum."

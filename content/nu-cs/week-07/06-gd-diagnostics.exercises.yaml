@@ -1,0 +1,92 @@
+exercises:
+  - id: e1
+    title: Gradient descent with a stopping rule
+    minutes: 25
+    prompt: |
+      Write `gd_until(X, y, L, tol, max_epochs)`. Start from `m = b = 0`. In each epoch, compute the MSE **before** the update and
+      append it to `costs`, then update with the notebook's gradients. Stop when the relative change between the last two costs,
+      `abs(costs[-2] - costs[-1]) / costs[-2]`, is below `tol`, or after `max_epochs`. Return `(m, b, costs)`.
+
+      Then compare with `np.polyfit(X, y, 1)` on the jeepney data.
+    starter: |
+      import numpy as np
+
+
+      def gd_until(X, y, L, tol, max_epochs):
+          return 0.0, 0.0, []
+    checks:
+      - name: "converges to the closed-form answer"
+        code: |
+          import numpy as np
+          X = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          m, b, costs = student.gd_until(X, y, 0.05, 1e-12, 100000)
+          ref_m, ref_b = np.polyfit(X, y, 1)
+          assert abs(m - ref_m) < 1e-4 and abs(b - ref_b) < 1e-4, f"got m={m}, b={b}"
+      - name: "stops early and the cost never rises"
+        code: |
+          import numpy as np
+          X = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          m, b, costs = student.gd_until(X, y, 0.05, 1e-12, 100000)
+          assert 10 < len(costs) < 100000, f"{len(costs)} epochs: the rule did not stop the loop"
+          assert all(a >= c - 1e-12 for a, c in zip(costs, costs[1:])), "the cost rose at some epoch"
+      - name: "max_epochs caps a slow run"
+        code: |
+          import numpy as np
+          X = np.array([1, 2, 3, 4, 5.0]); y = np.array([2, 4, 5, 4, 5.0])
+          _, _, costs = student.gd_until(X, y, 0.0001, 1e-12, 500)
+          assert len(costs) == 500, f"{len(costs)} costs"
+    hints:
+      - "Append `np.mean((y - y_pred) ** 2)` right after computing `y_pred`."
+      - "Check the rule only when `len(costs) >= 2`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def gd_until(X, y, L, tol, max_epochs):
+          m, b, n, costs = 0.0, 0.0, len(X), []
+          for _ in range(max_epochs):
+              y_pred = m * X + b
+              costs.append(float(np.mean((y - y_pred) ** 2)))
+              if len(costs) >= 2 and abs(costs[-2] - costs[-1]) / costs[-2] < tol:
+                  break
+              D_m = (-2 / n) * np.sum(X * (y - y_pred))
+              D_b = (-2 / n) * np.sum(y - y_pred)
+              m -= L * D_m
+              b -= L * D_b
+          return m, b, costs
+      ```
+
+  - id: e2
+    title: Diagnose a cost curve
+    minutes: 15
+    prompt: |
+      Write `diagnose(costs)` that labels a list of per-epoch costs:
+      - `"diverging"` if the last cost is larger than the first;
+      - `"converged"` if the relative drop over the last 10% of epochs, `(c[start] - c[-1]) / c[start]` with
+        `start = int(0.9 * len(c))`, is below `1e-6`;
+      - `"still improving"` otherwise.
+
+      Test it on the cost lists from your `gd_until` with different learning rates.
+    starter: |
+      def diagnose(costs):
+          return "converged"
+    checks:
+      - name: "three kinds of curve"
+        code: |
+          import numpy as np
+          assert student.diagnose(list(10.0 * 1.5 ** np.arange(50))) == "diverging"
+          assert student.diagnose(list(1 + 10.0 * 0.5 ** np.arange(200))) == "converged"
+          assert student.diagnose(list(1 + 10.0 * 0.999 ** np.arange(200))) == "still improving"
+    hints:
+      - "Check divergence first: `costs[-1] > costs[0]`."
+    solution: |
+      ```python
+      def diagnose(costs):
+          if costs[-1] > costs[0]:
+              return "diverging"
+          start = int(0.9 * len(costs))
+          if (costs[start] - costs[-1]) / costs[start] < 1e-6:
+              return "converged"
+          return "still improving"
+      ```

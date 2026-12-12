@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Leave-one-out"
+    back: "Train n times, each time testing on one held-out example; average. Deterministic, costs n trainings."
+  - id: c2
+    front: "Repeated random subsampling"
+    back: "Many random train/test splits; average and report the standard deviation."
+  - id: c3
+    front: "Why report mean ± standard deviation over splits?"
+    back: "The spread shows which differences between models are noise."
+  - id: c4
+    front: "k-fold cross-validation"
+    back: "Split into k folds; test on each once while training on the rest. LOO is k = n."
+  - id: c5
+    front: "scikit-learn splitters for these methods"
+    back: "LeaveOneOut(), ShuffleSplit(n_splits, test_size, random_state), cv=5 for k-fold; use with cross_val_score."
+  - id: c6
+    front: "Cross-validation still needs…"
+    back: "A final untouched test set for the honest last report, and preprocessing refitted inside each split (Pipeline)."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Rules of thumb for k"
+    back: "Start near √n; use odd k for two classes; then tune on validation data."
+  - id: c2
+    front: "Effect of small vs large k on the boundary"
+    back: "Small k: jagged, follows noise (overfit). Large k: smooth, misses detail (underfit)."
+  - id: c3
+    front: "Distance-weighted KNN"
+    back: "Each neighbour votes with weight 1/d: weights=\"distance\"."
+  - id: c4
+    front: "KNN regression"
+    back: "Predict the mean (or weighted mean) of the k neighbours' targets; cannot extrapolate."
+  - id: c5
+    front: "Lazy (instance-based) learning"
+    back: "No training work; stores the data and computes at prediction time."
+  - id: c6
+    front: "Strengths of KNN"
+    back: "No training, no shape assumptions, easy to explain, works for classification and regression."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What are the two alternating steps of k-means?"
+    choices:
+      - "Merge the closest clusters; recompute distances"
+      - "Assign each example to its nearest centroid; move each centroid to its cluster's mean"
+      - "Compute gradients; update weights"
+      - "Sort examples; split at the median"
+    answer: 1
+    explain: "Assignment and update repeat until the centroids stop changing."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the cost of one k-means iteration with n examples, k clusters and d features?"
+    choices: ["O(n²)", "O(k·n·d)", "O(n log n)", "O(k²)"]
+    answer: 1
+    explain: "Each example is compared with each centroid in d dimensions."
+
+  - id: q3
+    type: mcq
+    prompt: "Two runs of k-means with different random starts give different clusterings. Why?"
+    choices: ["A bug", "k-means converges to a local minimum that depends on the initial centroids", "The data changed", "k-means is not deterministic within a run"]
+    answer: 1
+    explain: "Use several restarts and keep the lowest inertia."
+
+  - id: q4
+    type: mcq
+    prompt: "Why not choose k as the value with the lowest inertia?"
+    choices: ["Inertia is not defined for large k", "Inertia always falls as k grows, reaching 0 at k = n", "Inertia rises with k", "It is too slow"]
+    answer: 1
+    explain: "Look for the elbow instead."
+
+  - id: q5
+    type: mcq
+    prompt: "Customers are described by income (PHP 10 000-200 000) and age (18-80). What should you do before k-means?"
+    choices: ["Nothing", "Scale both features", "Use k = 2", "Drop age"]
+    answer: 1
+    explain: "Otherwise income alone decides every distance."
+
+  - id: q6
+    type: mcq
+    prompt: "What does k-means++ change?"
+    choices: ["The update step", "How the initial centroids are chosen: spread out, far from each other", "The distance metric", "The number of clusters"]
+    answer: 1
+    explain: "Better starts make poor local minima less likely."

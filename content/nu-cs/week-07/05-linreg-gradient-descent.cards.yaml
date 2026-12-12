@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Simple linear regression model"
+    back: "ŷ = m·x + b: one feature, slope m, intercept b."
+  - id: c2
+    front: "Gradients in the notebook's form"
+    back: "D_m = −(2/n) Σ xᵢ(yᵢ − ŷᵢ), D_b = −(2/n) Σ (yᵢ − ŷᵢ)."
+  - id: c3
+    front: "Gradient-descent update for m and b"
+    back: "m ← m − L·D_m, b ← b − L·D_b."
+  - id: c4
+    front: "Notebook jeepney run (L = 0.0001, 1 000 epochs)"
+    back: "Stops at m ≈ 1.00, b ≈ 0.34; the best fit is m = 0.6, b = 2.2. Not converged."
+  - id: c5
+    front: "Quick convergence check for linear regression"
+    back: "Compare with np.polyfit(x, y, 1), or check that the cost curve has flattened."
+  - id: c6
+    front: "Extrapolation"
+    back: "Predicting outside the range of the training inputs; less trustworthy."
