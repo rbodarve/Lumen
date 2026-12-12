@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "TF-IDF idea"
+    back: "Weight = how often a word occurs in this document × how rare it is across documents."
+  - id: c2
+    front: "Notebook IDF"
+    back: "ln(n / df); a word in every document gets 0."
+  - id: c3
+    front: "scikit-learn default IDF"
+    back: "ln((1 + n) / (1 + df)) + 1; a word in every document gets 1."
+  - id: c4
+    front: "TfidfVectorizer defaults besides IDF"
+    back: "TF = raw count; each document vector L2-normalised."
+  - id: c5
+    front: "max_df / min_df"
+    back: "Drop words in more than max_df of documents / in fewer than min_df documents."
+  - id: c6
+    front: "sublinear_tf=True"
+    back: "Uses 1 + ln(count) so repeated words do not dominate."

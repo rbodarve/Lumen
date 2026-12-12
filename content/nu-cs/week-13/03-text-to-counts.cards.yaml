@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "CountVectorizer output"
+    back: "Sparse document-term matrix: rows = documents, columns = vocabulary words, cells = counts."
+  - id: c2
+    front: "CountVectorizer defaults"
+    back: "Lowercases; keeps tokens of 2+ letters/digits; drops punctuation; no stop-word removal."
+  - id: c3
+    front: "Unseen words at transform time"
+    back: "Ignored silently; fit the vocabulary on training text only."
+  - id: c4
+    front: "stop_words='english'"
+    back: "Removes 318 built-in words, including 'not'; treat as a tunable choice."
+  - id: c5
+    front: "Stemming vs lemmatisation"
+    back: "Rule-based suffix chopping (studies → studi) vs dictionary form (won → win)."
+  - id: c6
+    front: "ngram_range=(1, 2)"
+    back: "Adds adjacent word pairs as features, restoring some word order."

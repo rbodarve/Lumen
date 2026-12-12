@@ -1,0 +1,48 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "With the notebook's formula IDF = ln(n / df), what is the IDF of a word that appears in all 3 documents?"
+    answer: ["0"]
+    explain: "ln(3/3) = 0."
+
+  - id: q2
+    type: short
+    prompt: "Notebook formulas: 'rain' appears once in the 3-word doc 1 and in 1 of 3 documents. What is its TF-IDF in doc 1? (3 decimals)"
+    answer: ["0.366"]
+    explain: "(1/3) × ln 3 ≈ 0.366."
+
+  - id: q3
+    type: multi
+    prompt: "Which defaults make TfidfVectorizer's values differ from the notebook's?"
+    choices:
+      - "Smoothed IDF ln((1+n)/(1+df)) + 1"
+      - "Raw counts instead of count/length as TF"
+      - "L2 normalisation of each document vector"
+      - "Removing stop words by default"
+    answer: [0, 1, 2]
+    explain: "Stop words are kept unless you ask for removal."
+
+  - id: q4
+    type: mcq
+    prompt: "In scikit-learn's default TF-IDF, what weight does a word that appears in every document get before normalisation?"
+    choices: ["0", "1", "ln n", "It is dropped"]
+    answer: 1
+    explain: "ln((1+n)/(1+n)) + 1 = 1."
+
+  - id: q5
+    type: mcq
+    prompt: "What does max_df=0.5 do?"
+    choices:
+      - "Keeps only the top 50% of words by TF-IDF"
+      - "Drops words that appear in more than half of the documents"
+      - "Halves all weights"
+      - "Uses 50% of documents for fitting"
+    answer: 1
+    explain: "It acts like a corpus-specific stop-word list."
+
+  - id: q6
+    type: mcq
+    prompt: "Which input is MultinomialNB defined for?"
+    choices: ["Word counts", "Negative values", "Standardised features", "Images only"]
+    answer: 0
+    explain: "TF-IDF works in practice as non-negative pseudo-counts, but counts match the model."

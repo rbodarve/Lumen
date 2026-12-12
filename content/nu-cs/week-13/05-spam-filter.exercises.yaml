@@ -1,0 +1,80 @@
+exercises:
+  - id: e1
+    title: Leakage check for duplicates
+    minutes: 15
+    prompt: |
+      Write `leaked(train_texts, test_texts)` returning how many test texts also appear, exactly, in the training texts.
+      Then write `dedup_split(df, test_size, random_state)` that drops duplicate rows by the `text` column (keep the first) and
+      returns `train_test_split(df["text"], df["label"], test_size=test_size, random_state=random_state)` on the result.
+    starter: |
+      from sklearn.model_selection import train_test_split
+
+
+      def leaked(train_texts, test_texts):
+          return 0
+
+
+      def dedup_split(df, test_size, random_state):
+          return train_test_split(df["text"], df["label"], test_size=test_size, random_state=random_state)
+    checks:
+      - name: "counts leaked texts"
+        code: |
+          assert student.leaked(["a", "b", "c"], ["b", "d", "c", "c"]) == 3
+      - name: "no leakage after dedup_split"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"text": ["win now", "hi", "win now", "lunch?", "hi", "call me", "win now", "ok"] * 5,
+                             "label": [1, 0, 1, 0, 0, 0, 1, 0] * 5})
+          Xtr, Xte, ytr, yte = student.dedup_split(df, 0.4, 0)
+          assert len(Xtr) + len(Xte) == 5 and student.leaked(list(Xtr), list(Xte)) == 0
+    hints:
+      - "`seen = set(train_texts)`; `sum(t in seen for t in test_texts)`."
+    solution: |
+      ```python
+      from sklearn.model_selection import train_test_split
+
+
+      def leaked(train_texts, test_texts):
+          seen = set(train_texts)
+          return sum(t in seen for t in test_texts)
+
+
+      def dedup_split(df, test_size, random_state):
+          d = df.drop_duplicates(subset="text")
+          return train_test_split(d["text"], d["label"], test_size=test_size, random_state=random_state)
+      ```
+
+  - id: e2
+    title: Most indicative words
+    minutes: 20
+    prompt: |
+      Write `top_words(model, k)`. `model` is a fitted `make_pipeline(CountVectorizer(), MultinomialNB())` for labels 0/1. Return
+      the `k` vocabulary words with the largest `feature_log_prob_[1] − feature_log_prob_[0]`, most indicative first, as a list of
+      strings.
+    starter: |
+      def top_words(model, k):
+          return list(model[0].get_feature_names_out()[:k])
+    checks:
+      - name: "toy corpus"
+        code: |
+          from sklearn.feature_extraction.text import CountVectorizer
+          from sklearn.naive_bayes import MultinomialNB
+          from sklearn.pipeline import make_pipeline
+          texts = ["win prize now", "claim your prize", "free prize win", "see you at lunch", "lunch at noon", "call you later"]
+          y = [1, 1, 1, 0, 0, 0]
+          m = make_pipeline(CountVectorizer(), MultinomialNB()).fit(texts, y)
+          got = student.top_words(m, 2)
+          assert got == ["prize", "win"], got
+    hints:
+      - "`order = np.argsort(diff)[::-1][:k]`; index the vocabulary with it."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def top_words(model, k):
+          vocab = model[0].get_feature_names_out()
+          nb = model[-1]
+          diff = nb.feature_log_prob_[1] - nb.feature_log_prob_[0]
+          return [str(w) for w in vocab[np.argsort(diff)[::-1][:k]]]
+      ```

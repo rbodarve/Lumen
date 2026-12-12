@@ -1,0 +1,54 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does GaussianNB learn per class and per feature?"
+    choices: ["A weight and a bias", "A mean and a variance", "A count and a vocabulary", "A threshold"]
+    answer: 1
+    explain: "Plus the class priors."
+
+  - id: q2
+    type: mcq
+    prompt: "What shape is the boundary between two classes in Gaussian Naive Bayes, in general?"
+    choices: ["Always a straight line", "Quadratic (curved)", "A circle centred at the origin", "It has no boundary"]
+    answer: 1
+    explain: "Each class has its own variances, so equal-score points form a quadratic curve."
+
+  - id: q3
+    type: mcq
+    prompt: "Which Naive Bayes type suits binary 'word present / absent' features?"
+    choices: ["GaussianNB", "MultinomialNB", "BernoulliNB", "None"]
+    answer: 2
+    explain: "Bernoulli NB also uses the absence of a word as evidence."
+
+  - id: q4
+    type: multi
+    prompt: "Why might logistic regression beat Gaussian NB on Iris (97.3% vs 95.3%)?"
+    choices:
+      - "Petal length and width are strongly correlated (0.963)"
+      - "Gaussian NB counts correlated evidence twice"
+      - "Logistic regression does not assume independent features"
+      - "Gaussian NB cannot handle three classes"
+    answer: [0, 1, 2]
+    explain: "Naive Bayes handles any number of classes."
+
+  - id: q5
+    type: mcq
+    prompt: "When is Naive Bayes usually the better first choice?"
+    choices:
+      - "Very little training data or a huge vocabulary needing speed"
+      - "When calibrated probabilities are required"
+      - "When features are highly correlated and data is plentiful"
+      - "Never"
+    answer: 0
+    explain: "Its few parameters are learned by counting."
+
+  - id: q6
+    type: mcq
+    prompt: "Generative vs discriminative: which describes Naive Bayes?"
+    choices:
+      - "Generative: models how each class produces the features"
+      - "Discriminative: optimises the boundary directly"
+      - "Neither"
+      - "Both equally"
+    answer: 0
+    explain: "Logistic regression is the discriminative counterpart."

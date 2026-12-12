@@ -1,0 +1,97 @@
+exercises:
+  - id: e1
+    title: Train a tiny Naive Bayes from word counts
+    minutes: 20
+    prompt: |
+      Write `train_nb(counts, n_docs, alpha=1.0)`.
+
+      - `counts` maps class → {word: count}; every class lists the same words.
+      - `n_docs` maps class → number of training documents.
+
+      Return `(log_prior, log_lik)`: `log_prior[c] = ln(n_docs[c] / total docs)` and
+      `log_lik[c][w] = ln((counts[c][w] + alpha) / (total words in c + alpha · V))`, where V is the number of words.
+    starter: |
+      import math
+
+
+      def train_nb(counts, n_docs, alpha=1.0):
+          return {}, {}
+    checks:
+      - name: "slides' data, smoothed"
+        code: |
+          import math
+          counts = {"normal": {"dear": 8, "friend": 5, "lunch": 3, "money": 1},
+                    "spam": {"dear": 2, "friend": 1, "lunch": 0, "money": 4}}
+          lp, ll = student.train_nb(counts, {"normal": 8, "spam": 4})
+          assert abs(math.exp(lp["normal"]) - 8 / 12) < 1e-12
+          assert abs(math.exp(ll["spam"]["lunch"]) - 1 / 11) < 1e-12
+          assert abs(math.exp(ll["normal"]["money"]) - 2 / 21) < 1e-12
+      - name: "alpha = 0 reproduces the raw slide probabilities"
+        code: |
+          import math
+          counts = {"normal": {"dear": 8, "friend": 5, "lunch": 3, "money": 1},
+                    "spam": {"dear": 2, "friend": 1, "lunch": 1, "money": 4}}
+          lp, ll = student.train_nb(counts, {"normal": 8, "spam": 4}, alpha=0.0)
+          assert abs(math.exp(ll["normal"]["dear"]) - 8 / 17) < 1e-12
+    hints:
+      - "`V = len(next(iter(counts.values())))`; `total = sum(counts[c].values())`."
+    solution: |
+      ```python
+      import math
+
+
+      def train_nb(counts, n_docs, alpha=1.0):
+          total_docs = sum(n_docs.values())
+          V = len(next(iter(counts.values())))
+          log_prior = {c: math.log(n / total_docs) for c, n in n_docs.items()}
+          log_lik = {}
+          for c, wc in counts.items():
+              total = sum(wc.values())
+              log_lik[c] = {w: math.log((k + alpha) / (total + alpha * V)) for w, k in wc.items()}
+          return log_prior, log_lik
+      ```
+
+  - id: e2
+    title: Classify a message in log space
+    minutes: 15
+    prompt: |
+      Write `classify(words, log_prior, log_lik)`. `words` is a list of words (repeats allowed). Score each class as
+      `log_prior[c] + Σ log_lik[c][w]` over the words, **skipping words not in the vocabulary**. Return
+      `(best_class, posteriors)` where `posteriors` maps class → probability (scores turned into probabilities that sum to 1).
+    starter: |
+      def classify(words, log_prior, log_lik):
+          c = max(log_prior, key=log_prior.get)
+          return c, {k: 1.0 if k == c else 0.0 for k in log_prior}
+    checks:
+      - name: "slides' messages with Laplace smoothing"
+        code: |
+          import math
+          lp = {"normal": math.log(8 / 12), "spam": math.log(4 / 12)}
+          ll = {"normal": {w: math.log(v / 21) for w, v in {"dear": 9, "friend": 6, "lunch": 4, "money": 2}.items()},
+                "spam": {w: math.log(v / 11) for w, v in {"dear": 3, "friend": 2, "lunch": 1, "money": 5}.items()}}
+          c, post = student.classify(["lunch", "money", "money", "money"], lp, ll)
+          assert c == "spam" and abs(post["spam"] - 0.962886) < 1e-5, post
+          c, post = student.classify(["dear", "friend", "hello"], lp, ll)
+          assert c == "normal" and abs(sum(post.values()) - 1) < 1e-12
+      - name: "a long message does not underflow"
+        code: |
+          import math
+          lp = {"a": math.log(0.5), "b": math.log(0.5)}
+          ll = {"a": {"x": math.log(0.01), "y": math.log(0.99)}, "b": {"x": math.log(0.02), "y": math.log(0.98)}}
+          c, post = student.classify(["x"] * 400, lp, ll)
+          assert c == "b" and post["b"] > 0.999
+    hints:
+      - "Subtract the largest score before exponentiating, as with softmax in week 11."
+    solution: |
+      ```python
+      import math
+
+
+      def classify(words, log_prior, log_lik):
+          scores = {c: log_prior[c] + sum(log_lik[c][w] for w in words if w in log_lik[c]) for c in log_prior}
+          m = max(scores.values())
+          ex = {c: math.exp(s - m) for c, s in scores.items()}
+          z = sum(ex.values())
+          post = {c: v / z for c, v in ex.items()}
+          return max(scores, key=scores.get), post
+      ```

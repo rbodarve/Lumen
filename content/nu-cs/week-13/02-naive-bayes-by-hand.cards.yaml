@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Multinomial Naive Bayes word probability"
+    back: "P(w | c) = (count of w in c + α) / (total words in c + α·V)."
+  - id: c2
+    front: "Naive assumption"
+    back: "Features (words) are independent given the class; word order is ignored."
+  - id: c3
+    front: "Slides' 'Dear Friend' scores"
+    back: "Normal 0.67 × 0.47 × 0.29 ≈ 0.09 vs spam 0.33 × 0.29 × 0.14 ≈ 0.01 → normal."
+  - id: c4
+    front: "Zero-frequency problem"
+    back: "An unseen word gives probability 0 and zeroes the class score; fix with Laplace smoothing."
+  - id: c5
+    front: "Laplace smoothing"
+    back: "Add α (1) to every count; alpha in scikit-learn's MultinomialNB, default 1.0."
+  - id: c6
+    front: "Log-space scoring"
+    back: "ln P(c) + Σ ln P(wᵢ | c); avoids underflow, same winner."

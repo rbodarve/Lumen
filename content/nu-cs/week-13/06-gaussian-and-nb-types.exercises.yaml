@@ -1,0 +1,103 @@
+exercises:
+  - id: e1
+    title: Gaussian Naive Bayes from scratch
+    minutes: 25
+    prompt: |
+      Write a class `MyGaussianNB` with `fit(X, y)` (returns self) and `predict_proba(X)`.
+
+      - `fit`: store `classes_`, and per class the prior (share of rows), the feature means and the feature variances
+        (`np.var`, i.e. dividing by n). Add `var_smoothing = 1e-9 × (largest feature variance over all of X)` to every variance,
+        as scikit-learn does.
+      - `predict_proba`: for each row, score each class as `ln prior + Σ ln N(x; mean, var)` and turn the scores into probabilities
+        (subtract the row maximum before exponentiating).
+    starter: |
+      import numpy as np
+
+
+      class MyGaussianNB:
+          def fit(self, X, y):
+              self.classes_ = np.unique(y)
+              return self
+
+          def predict_proba(self, X):
+              X = np.asarray(X, float)
+              return np.full((len(X), len(self.classes_)), 1 / len(self.classes_))
+    checks:
+      - name: "matches GaussianNB on Iris"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_iris
+          from sklearn.naive_bayes import GaussianNB
+          X, y = load_iris(return_X_y=True)
+          mine = student.MyGaussianNB().fit(X, y)
+          ref = GaussianNB().fit(X, y)
+          assert np.allclose(mine.predict_proba(X), ref.predict_proba(X), atol=1e-8)
+          assert np.allclose(mine.predict_proba([[6.0, 3.0, 4.8, 1.8]]), [[0.0, 0.1932, 0.8068]], atol=1e-4)
+    hints:
+      - "ln N(x; μ, σ²) = −0.5 · ln(2πσ²) − (x − μ)² / (2σ²)."
+      - "Store means and variances as arrays of shape (n_classes, n_features) and broadcast."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      class MyGaussianNB:
+          def fit(self, X, y):
+              X = np.asarray(X, float)
+              y = np.asarray(y)
+              self.classes_ = np.unique(y)
+              eps = 1e-9 * np.var(X, axis=0).max()
+              self.prior_ = np.array([np.mean(y == c) for c in self.classes_])
+              self.mean_ = np.array([X[y == c].mean(axis=0) for c in self.classes_])
+              self.var_ = np.array([X[y == c].var(axis=0) for c in self.classes_]) + eps
+              return self
+
+          def predict_proba(self, X):
+              X = np.asarray(X, float)[:, None, :]
+              ll = -0.5 * np.log(2 * np.pi * self.var_) - (X - self.mean_) ** 2 / (2 * self.var_)
+              scores = np.log(self.prior_) + ll.sum(axis=2)
+              scores -= scores.max(axis=1, keepdims=True)
+              e = np.exp(scores)
+              return e / e.sum(axis=1, keepdims=True)
+      ```
+
+  - id: e2
+    title: Pick the Naive Bayes type
+    minutes: 10
+    prompt: |
+      Write `nb_for(X)` that returns an unfitted scikit-learn Naive Bayes model suited to the feature matrix `X` (a NumPy array):
+
+      - all values 0 or 1 → `BernoulliNB()`;
+      - otherwise all values are non-negative integers → `MultinomialNB()`;
+      - otherwise → `GaussianNB()`.
+    starter: |
+      from sklearn.naive_bayes import GaussianNB
+
+
+      def nb_for(X):
+          return GaussianNB()
+    checks:
+      - name: "three kinds of features"
+        code: |
+          import numpy as np
+          from sklearn.naive_bayes import BernoulliNB, GaussianNB, MultinomialNB
+          assert isinstance(student.nb_for(np.array([[0, 1], [1, 1]])), BernoulliNB)
+          assert isinstance(student.nb_for(np.array([[0, 3], [2, 1]])), MultinomialNB)
+          assert isinstance(student.nb_for(np.array([[5.1, 3.5], [4.9, 3.0]])), GaussianNB)
+          assert isinstance(student.nb_for(np.array([[-1, 2], [0, 1]])), GaussianNB)
+    hints:
+      - "`np.isin(X, [0, 1]).all()`; integers: `np.all(X == np.round(X)) and X.min() >= 0`."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.naive_bayes import BernoulliNB, GaussianNB, MultinomialNB
+
+
+      def nb_for(X):
+          X = np.asarray(X)
+          if np.isin(X, [0, 1]).all():
+              return BernoulliNB()
+          if X.min() >= 0 and np.all(X == np.round(X)):
+              return MultinomialNB()
+          return GaussianNB()
+      ```

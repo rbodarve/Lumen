@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "With default settings, which token from 'A B c dog Dog DOG' is in CountVectorizer's vocabulary?"
+    choices: ["a", "c", "dog", "DOG"]
+    answer: 2
+    explain: "Text is lowercased and one-character tokens are dropped."
+
+  - id: q2
+    type: short
+    prompt: "In that same document, what count does the 'dog' column get?"
+    answer: ["3"]
+    explain: "dog, Dog and DOG all lowercase to 'dog'."
+
+  - id: q3
+    type: mcq
+    prompt: "What does transform() do with a word that was not seen during fit()?"
+    choices: ["Raises an error", "Adds a new column", "Ignores it", "Replaces it with 'unknown'"]
+    answer: 2
+    explain: "The vocabulary is fixed at fit time."
+
+  - id: q4
+    type: multi
+    prompt: "Which statements about stop words are true?"
+    choices:
+      - "scikit-learn's English list contains 'not'"
+      - "Removing them always improves accuracy"
+      - "Whether to remove them can be tuned with cross-validation"
+      - "They are very common words with little topic information"
+    answer: [0, 2, 3]
+    explain: "Removal can hurt, e.g. for sentiment."
+
+  - id: q5
+    type: mcq
+    prompt: "Which is lemmatisation rather than stemming?"
+    choices: ["studies → studi", "winning → win (by chopping 'ning')", "won → win (dictionary form)", "flowers → flower (removing the 's')"]
+    answer: 2
+    explain: "Lemmatisation uses a dictionary and part of speech; 'won' has no suffix to chop."
+
+  - id: q6
+    type: mcq
+    prompt: "Why is the document-term matrix stored as a sparse matrix?"
+    choices: ["Most cells are zero", "Sparse matrices are more accurate", "Naive Bayes requires it", "It keeps word order"]
+    answer: 0
+    explain: "Each message uses only a few of the thousands of vocabulary words."

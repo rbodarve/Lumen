@@ -1,0 +1,57 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The SMS test set is 87.0% ham. A filter scores 96.8% accuracy. What should you check next?"
+    choices:
+      - "Nothing; 96.8% is excellent"
+      - "Spam precision and recall"
+      - "The vocabulary size"
+      - "The random seed"
+    answer: 1
+    explain: "Notebook 1's settings had precision 1.0 but recall 0.757."
+
+  - id: q2
+    type: mcq
+    prompt: "Why drop duplicate messages before splitting?"
+    choices:
+      - "To make the file smaller"
+      - "Copies in both train and test let the model be tested on memorised messages"
+      - "MultinomialNB cannot handle duplicates"
+      - "To balance the classes"
+    answer: 1
+    explain: "169 of 1 672 test messages also appeared in training."
+
+  - id: q3
+    type: short
+    prompt: "How many exact duplicate messages does spam.csv contain?"
+    answer: ["403"]
+    explain: "5 572 − 5 169 = 403."
+
+  - id: q4
+    type: mcq
+    prompt: "In a spam filter, which error usually costs more?"
+    choices:
+      - "A real message sent to the spam folder (false positive)"
+      - "A spam message reaching the inbox (false negative)"
+      - "Both are always equal"
+      - "Neither matters"
+    answer: 0
+    explain: "Hence spam filters often favour precision; but report both."
+
+  - id: q5
+    type: multi
+    prompt: "Which statements about the trained model are true?"
+    choices:
+      - "feature_log_prob_ holds ln P(word | class)"
+      - "'claim' and 'prize' are among the most spam-indicative words"
+      - "Its probabilities are well calibrated"
+      - "Over 90% of test messages get P(spam) below 0.01 or above 0.99"
+    answer: [0, 1, 3]
+    explain: "The independence assumption over-counts correlated evidence."
+
+  - id: q6
+    type: mcq
+    prompt: "Which columns of spam.csv hold the label and the message?"
+    choices: ["v1 and v2", "label and text", "Unnamed: 2 and Unnamed: 3", "The last two"]
+    answer: 0
+    explain: "The three Unnamed columns are nearly empty; keep v1 and v2 and rename them."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Gaussian Naive Bayes"
+    back: "Per class and feature: mean and variance; score = ln prior + Σ ln N(xⱼ; μ, σ²)."
+  - id: c2
+    front: "Gaussian NB boundary shape"
+    back: "Quadratic (curved), because classes have different variances."
+  - id: c3
+    front: "Three main Naive Bayes types"
+    back: "Gaussian (continuous), Multinomial (counts), Bernoulli (0/1 presence)."
+  - id: c4
+    front: "Bernoulli NB vs Multinomial NB"
+    back: "Bernoulli also counts a word's absence as evidence; Multinomial uses how often words occur."
+  - id: c5
+    front: "Generative vs discriminative"
+    back: "NB models P(x | class)·P(class); logistic regression models P(class | x) directly."
+  - id: c6
+    front: "Iris, 5-fold CV"
+    back: "GaussianNB 95.3% vs logistic regression 97.3%."

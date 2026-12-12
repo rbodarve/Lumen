@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "spam.csv basics"
+    back: "5 572 SMS (4 825 ham, 747 spam); columns v1 label, v2 text; 403 duplicates."
+  - id: c2
+    front: "Text classifier pipeline"
+    back: "make_pipeline(CountVectorizer(), MultinomialNB()) fitted on raw training text."
+  - id: c3
+    front: "Duplicate leakage"
+    back: "Identical rows in train and test inflate scores; drop_duplicates before splitting."
+  - id: c4
+    front: "Spam filter metrics"
+    back: "Precision (real mail not lost) and recall (spam caught), not accuracy alone; baseline 87% ham."
+  - id: c5
+    front: "Most spam-indicative words"
+    back: "Largest feature_log_prob_[spam] − feature_log_prob_[ham]: claim, prize, 150p, guaranteed, www."
+  - id: c6
+    front: "Naive Bayes probabilities"
+    back: "Overconfident (near 0 or 1); trust the ranking and decisions, not the values."

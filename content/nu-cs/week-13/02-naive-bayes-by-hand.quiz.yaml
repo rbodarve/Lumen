@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "'Money' occurs 4 times among 7 spam words. What is P(Money | spam) without smoothing? (2 decimals)"
+    answer: ["0.57"]
+    explain: "4 / 7 ≈ 0.571."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does Naive Bayes give 'Dear Friend' and 'Friend Dear' the same score?"
+    choices:
+      - "It sorts words alphabetically"
+      - "It multiplies per-word probabilities, ignoring order (bag of words)"
+      - "Both messages are normal"
+      - "Smoothing removes order"
+    answer: 1
+    explain: "Multiplication is commutative, and the model has no notion of position."
+
+  - id: q3
+    type: mcq
+    prompt: "Without smoothing, why is 'Lunch Money Money Money' classified as normal?"
+    choices:
+      - "Money is a normal word"
+      - "P(Lunch | spam) = 0 makes the whole spam score 0"
+      - "The prior for normal is larger"
+      - "The message is too short"
+    answer: 1
+    explain: "One zero factor wipes out the product."
+
+  - id: q4
+    type: short
+    prompt: "With α = 1 and a 4-word vocabulary, spam has 7 words in total. What is P(Lunch | spam) if Lunch never occurs in spam? (fraction)"
+    answer: ["1/11"]
+    explain: "(0 + 1) / (7 + 1·4)."
+
+  - id: q5
+    type: multi
+    prompt: "Why do implementations sum log probabilities?"
+    choices:
+      - "Products of hundreds of small numbers underflow to 0"
+      - "The winning class is unchanged because log is increasing"
+      - "Logs make the words independent"
+      - "Sums are cheaper and numerically stable"
+    answer: [0, 1, 3]
+    explain: "Logs do not change the independence assumption."
+
+  - id: q6
+    type: mcq
+    prompt: "Naive Bayes often classifies well even though its probabilities are poor. Why?"
+    choices:
+      - "Classification needs only the ranking of class scores to be right"
+      - "It uses gradient descent"
+      - "Its probabilities are always calibrated"
+      - "It uses word order"
+    answer: 0
+    explain: "Distorted probabilities can still pick the right class."

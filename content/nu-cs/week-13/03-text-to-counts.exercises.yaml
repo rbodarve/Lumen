@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: A bag-of-words vectorizer by hand
+    minutes: 25
+    prompt: |
+      Write `bag_of_words(train_docs, test_docs)` without scikit-learn.
+
+      1. Tokenise each document by lowercasing and taking every run of letters or digits of length ≥ 2
+         (`re.findall(r"\b\w\w+\b", doc.lower())`).
+      2. Build the vocabulary from **train_docs only**, sorted alphabetically.
+      3. Return `(vocab, X_train, X_test)`: `vocab` is the list of words, and the matrices are lists of lists of counts in vocabulary
+         order. Words in test documents that are not in the vocabulary are ignored.
+    starter: |
+      import re
+
+
+      def bag_of_words(train_docs, test_docs):
+          vocab = sorted(set(" ".join(train_docs + test_docs).split()))
+          return vocab, [], []
+    checks:
+      - name: "matches CountVectorizer"
+        code: |
+          import numpy as np
+          from sklearn.feature_extraction.text import CountVectorizer
+          train = ["I love the smell of fresh flowers in the spring", "Go to the office today", "A B c dog Dog DOG"]
+          test = ["The dog went to the office", "Unseen words only"]
+          vocab, Xtr, Xte = student.bag_of_words(train, test)
+          cv = CountVectorizer().fit(train)
+          assert vocab == cv.get_feature_names_out().tolist()
+          assert np.array_equal(np.array(Xtr), cv.transform(train).toarray())
+          assert np.array_equal(np.array(Xte), cv.transform(test).toarray())
+    hints:
+      - "`index = {w: i for i, w in enumerate(vocab)}`; for each token in index, increment its slot."
+    solution: |
+      ```python
+      import re
+
+
+      def bag_of_words(train_docs, test_docs):
+          def tokens(doc):
+              return re.findall(r"\b\w\w+\b", doc.lower())
+
+          vocab = sorted({t for d in train_docs for t in tokens(d)})
+          index = {w: i for i, w in enumerate(vocab)}
+
+          def row(doc):
+              r = [0] * len(vocab)
+              for t in tokens(doc):
+                  if t in index:
+                      r[index[t]] += 1
+              return r
+
+          return vocab, [row(d) for d in train_docs], [row(d) for d in test_docs]
+      ```
+
+  - id: e2
+    title: Vocabulary with and without stop words
+    minutes: 10
+    prompt: |
+      Write `vocab_sizes(docs)` returning a tuple `(full, without_stop)`: the vocabulary sizes of `CountVectorizer()` and of
+      `CountVectorizer(stop_words="english")` fitted on `docs`.
+    starter: |
+      def vocab_sizes(docs):
+          return (0, 0)
+    checks:
+      - name: "the lesson's three documents"
+        code: |
+          docs = ["I love the smell of fresh flowers in the spring", "Go to the office today", "A B c dog Dog DOG"]
+          assert student.vocab_sizes(docs) == (13, 8)
+    hints:
+      - "`len(CountVectorizer(...).fit(docs).vocabulary_)`."
+    solution: |
+      ```python
+      from sklearn.feature_extraction.text import CountVectorizer
+
+
+      def vocab_sizes(docs):
+          full = len(CountVectorizer().fit(docs).vocabulary_)
+          stop = len(CountVectorizer(stop_words="english").fit(docs).vocabulary_)
+          return (full, stop)
+      ```
