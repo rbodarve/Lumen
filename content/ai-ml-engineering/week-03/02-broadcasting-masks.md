@@ -67,7 +67,8 @@ one of them is 1 (a missing dimension counts as 1). Every pair must be compatibl
 | (3, 2) and (3,) | error | rightmost dims 2 and 3 differ, neither is 1 |
 
 That last row is the most common broadcasting mistake. To subtract a **per-row** value, give it shape
-(3, 1): `X - row_means.reshape(-1, 1)` or `X - row_means[:, None]`.
+(3, 1): `X - row_means.reshape(-1, 1)` or `X - row_means[:, None]`. Be extra careful when `X` is square: (3, 3) and (3,)
+**are** compatible, so you get no error, just wrong numbers, because the values are applied per column.
 
 ## Boolean masks
 

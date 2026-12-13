@@ -11,7 +11,7 @@ objectives:
   - interpret the determinant and inverse, and solve Ax = b with NumPy
   - recognise that a neural-network layer is a matrix multiplication
 sources:
-  - {id: yt-3b1b-essence-linear-algebra, scope: "Chapters 3-9: linear transformations, matrix multiplication, 3-D, determinant, inverse/column space/null space, non-square matrices"}
+  - {id: yt-3b1b-essence-linear-algebra, scope: "Chapters 3-8: linear transformations, matrix multiplication, 3-D, determinant, inverse/column space/null space, non-square matrices"}
   - {id: mml-book, scope: "2.2 Matrices (multiplication, inverse, transpose)", page: 28}
   - {id: mml-book, scope: "2.3 Solving Systems of Linear Equations", page: 33}
   - {id: mml-book, scope: "2.7 Linear Mappings", page: 54}
@@ -81,7 +81,7 @@ S @ R                               # rotate, then shear
 R @ S                               # shear, then rotate: a different matrix
 ```
 
-It is associative, so `(A @ B) @ C == A @ (B @ C)`, and the transpose rule is `(AB).T == B.T @ A.T`.
+It is associative, so `(A @ B) @ C == A @ (B @ C)`, and the transpose rule is `(A @ B).T == B.T @ A.T` (up to float rounding).
 
 ## The determinant: how much area changes
 
@@ -113,7 +113,9 @@ np.allclose(A @ x, b)         # True: always check
 ```
 
 Use `np.linalg.solve`, not `np.linalg.inv(A) @ b`: it's faster and more accurate numerically. If A is
-singular (determinant 0), `solve` raises `LinAlgError`: there's no unique answer.
+singular (determinant 0), there's no unique answer, and `solve` usually raises `LinAlgError`. Don't rely on that alone:
+float rounding can turn the zero into a tiny number, and then `solve` returns huge, meaningless values. Check that
+`np.linalg.matrix_rank(A)` equals the number of columns when you aren't sure.
 
 ## Non-square matrices and neural networks
 
@@ -128,6 +130,9 @@ b = np.zeros(2)               # bias, broadcast over the batch
 H = X @ W + b                 # (4, 3) @ (3, 2) + (2,) -> (4, 2)
 ```
 
+Notice that this 3x2 matrix `W` goes from 3 features to 2, the opposite of `A @ v` above. The reason is that each sample is
+a **row** of `X`, so it multiplies `W` from the left. `x @ W` gives the same numbers as `W.T @ x`, and `W.T` is 2x3.
+
 Deep learning is largely this line, repeated with non-linear functions in between (week 6). The
 "attention" in transformers (week 7) is also built from matrix products. You now know most of the
 linear algebra they need.
@@ -141,5 +146,5 @@ linear algebra they need.
 - Solve `Ax = b` with `np.linalg.solve` and verify with `np.allclose(A @ x, b)`.
 - A neural-network layer is `X @ W + b`.
 
-**Read next:** 3Blue1Brown chapters 3-9 (videos online or transcripts offline) and Mathematics for
+**Read next:** 3Blue1Brown chapters 3-8 (videos online or transcripts offline) and Mathematics for
 Machine Learning sections 2.2, 2.3 and 2.7.

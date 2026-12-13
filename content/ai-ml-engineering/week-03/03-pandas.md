@@ -48,7 +48,9 @@ df.describe()      # count, mean, std, min, quartiles, max for number columns
 df["team"].value_counts()   # how many of each value
 ```
 
-Each column is a **Series**: a 1-D array with labels. `df["score"]` is a Series; `df["score"].mean()` works just like NumPy.
+Each column is a **Series**: a 1-D array with labels. `df["score"]` is a Series, with methods like
+`df["score"].mean()`. Two differences from NumPy matter. pandas **skips missing values**, where NumPy's `mean` returns `nan`.
+And pandas' `std` divides by n - 1 (the sample formula), where NumPy's divides by n, so the two give slightly different results.
 
 ## Selecting data
 
@@ -89,7 +91,10 @@ df.dropna()              # drop rows with any missing value
 df["score"].fillna(df["score"].mean())   # or fill them, here with the column mean
 ```
 
-Which to choose is a real decision: dropping loses rows, and filling invents values. Week 5 comes back
+Comparisons hide missing values: `NaN >= 90` is `False`, so the `passed` column above says Linus failed, when his
+score is simply unknown. Deal with missing values before you compare.
+
+Dropping or filling is a real decision: dropping loses rows, and filling invents values. Week 5 comes back
 to this.
 
 ## Grouping: split, apply, combine

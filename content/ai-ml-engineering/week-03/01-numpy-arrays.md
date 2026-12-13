@@ -95,7 +95,7 @@ Both give 110, but on a million elements the NumPy version is typically tens of 
 this laptop; the exact factor depends on the machine and the operation), and it reads more like the maths. **Thinking in whole arrays instead of loops** is the key skill of this lesson.
 
 **Universal functions** ("ufuncs") apply maths to every element: `np.sqrt`, `np.exp`, `np.log`,
-`np.abs`, `np.sin`, `np.round`. For example, `np.exp(np.array([0, 1]))` gives `[1. 2.71828183]`.
+`np.abs`, `np.sin`, `np.rint` (round to the nearest whole number). For example, `np.exp(np.array([0, 1]))` gives `[1. 2.71828183]`.
 
 ## Axes and reshaping
 

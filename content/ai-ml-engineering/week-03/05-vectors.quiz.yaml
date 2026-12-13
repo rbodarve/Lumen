@@ -16,7 +16,7 @@ questions:
   - id: q3
     type: mcq
     prompt: "What is `np.linalg.norm(np.array([6, 8]))`?"
-    choices: ["14", "10.0", "48", "100"]
+    choices: ["14.0", "10.0", "48.0", "100.0"]
     answer: 1
     explain: "sqrt(36 + 64) = sqrt(100) = 10."
 

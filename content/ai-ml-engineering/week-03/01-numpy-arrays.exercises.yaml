@@ -16,7 +16,7 @@ exercises:
           total = 0
           for p, q in zip(prices, qty):
               total += p * q
-          return 0
+          return total
 
 
       def normalize(x):
@@ -43,10 +43,11 @@ exercises:
           assert isinstance(got, np.ndarray) and np.allclose(got, [32, 212, -40]), f"got {got!r}"
       - name: "no Python loops in your functions"
         code: |
-          import inspect
+          import ast, inspect
+          loops = (ast.For, ast.While, ast.comprehension)
           for fn in (student.total_cost, student.normalize, student.celsius_to_f):
-              src = inspect.getsource(fn)
-              assert " for " not in src and "while " not in src, f"{fn.__name__} still uses a loop"
+              tree = ast.parse(inspect.getsource(fn))
+              assert not any(isinstance(node, loops) for node in ast.walk(tree)), f"{fn.__name__} still uses a loop"
     hints:
       - "`(prices * qty).sum()` multiplies element by element, then adds."
       - "`x.min()` and `x.max()` work on arrays; the formula then applies to every element at once."

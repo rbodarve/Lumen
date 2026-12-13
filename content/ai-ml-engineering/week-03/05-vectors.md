@@ -42,8 +42,8 @@ v + w        # [ 4.  2.]   add component by component: put the arrows tip to tai
 ## Linear combinations, span and independence
 
 A **linear combination** of vectors is any sum of scaled copies, `a*v + b*w`. The set of everything
-you can reach this way is their **span**. Two vectors in 2-D pointing in different directions span the
-whole plane; two vectors on the same line only span that line.
+you can reach this way is their **span**. Two vectors in 2-D that don't lie on the same line span the
+whole plane; two vectors on the same line (including opposite ones) only span that line.
 
 Vectors are **linearly independent** if none of them is a combination of the others, so each adds a
 genuinely new direction. A **basis** is an independent set that spans the space; the number of vectors in

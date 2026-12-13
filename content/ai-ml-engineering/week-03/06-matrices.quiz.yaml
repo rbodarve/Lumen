@@ -23,8 +23,8 @@ questions:
   - id: q4
     type: mcq
     prompt: "A matrix has determinant 0. Which is true?"
-    choices: ["It's the identity", "It squashes space into a lower dimension and has no inverse",
-              "It rotates without changing area", "It doubles every area"]
+    choices: ["It leaves every vector where it is, like the identity", "It squashes space into a lower dimension and has no inverse",
+              "It rotates the plane without changing any area", "It flips the plane like a mirror, and its inverse flips it back"]
     answer: 1
     explain: "Zero area scaling means the columns are dependent; information is lost, so it can't be undone."
     source: {id: mml-book, scope: "4.1 Determinant and Trace", page: 105}

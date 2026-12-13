@@ -112,7 +112,7 @@ weeks:
     scope: About 10 videos matching the lessons
     est_hours: 1.5
   - id: yt-3b1b-essence-linear-algebra
-    scope: Chapters 10-14 (determinants, eigenvectors)
+    scope: Chapters 10-14 (cross products, Cramer's rule, change of basis, eigenvectors)
     est_hours: 1.0
   - id: web-seeing-theory
     scope: Chapters 1-3 (online, interactive)
