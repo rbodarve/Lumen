@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Three steps from block to function"
+    back: "Wrap it in def; make the changing values parameters; return the result instead of printing it."
+  - id: c2
+    front: "Default parameter value"
+    back: "def f(x, style=\"relaxed\"): used when the caller leaves style out. Defaults come after the other parameters."
+  - id: c3
+    front: "Keyword argument"
+    back: "f(\"Kyoto\", style=\"packed\"): names the parameter in the call, in any order."
+  - id: c4
+    front: "Local scope"
+    back: "Names assigned inside a function exist only during the call and are invisible outside."
+  - id: c5
+    front: "Mutable default trap"
+    back: "def f(items=[]) shares one list across calls. Use items=None and create the list inside."

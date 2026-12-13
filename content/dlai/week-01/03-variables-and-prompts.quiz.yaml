@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "After count = 5 and then count += 3, what is count?"
+    answer: ["8"]
+    explain: "+= takes the current value, adds 3 and stores the result under the same name."
+
+  - id: q2
+    type: mcq
+    prompt: "Which of these is a valid variable name in Python?"
+    choices:
+      - "2nd_guest"
+      - "guest name"
+      - "guest_name"
+      - "guest-name"
+    answer: 2
+    explain: "Names cannot start with a digit or contain spaces or hyphens. A hyphen would be read as minus."
+
+  - id: q3
+    type: short
+    prompt: "price = 100, then total = price * 2, then price = 150. What is total now?"
+    answer: ["200"]
+    explain: "total was computed once, when price was 100. Changing price later does not change it."
+
+  - id: q4
+    type: mcq
+    prompt: "Why keep the dish, the diet and the number of people in separate variables when building a prompt?"
+    choices:
+      - "Python cannot put long strings in an f-string"
+      - "The model needs each piece in its own message"
+      - "You can change, check and reuse each piece without editing the template"
+      - "Separate variables make the prompt shorter for the model"
+    answer: 2
+    explain: "The template stays the same; only the data changes. The model still receives one string."
+
+  - id: q5
+    type: mcq
+    prompt: "You write prompt = \"\"\"Dish: {dish}\"\"\" and the braces appear in the prompt. What went wrong?"
+    choices:
+      - "Triple quotes cannot hold variables"
+      - "The f is missing before the triple quotes"
+      - "dish was assigned after the prompt"
+      - "The braces must be doubled"
+    answer: 1
+    explain: "Triple-quoted strings are f-strings only with the f in front."

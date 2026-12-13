@@ -1,0 +1,63 @@
+exercises:
+  - id: e1
+    title: Clean up a name
+    minutes: 10
+    prompt: |
+      Names typed by users are messy. Write `clean_name(raw)` that removes spaces at both ends and capitalises each word, and
+      **returns** the result. `clean_name("  maria clara  ")` returns `"Maria Clara"`.
+    starter: |
+      def clean_name(raw):
+          print(raw.title())
+    checks:
+      - name: "returns the cleaned name"
+        code: |
+          r = student.clean_name("  maria clara  ")
+          assert r == "Maria Clara", f"clean_name returned {r!r} (did you print instead of return?)"
+      - name: "already clean"
+        code: |
+          assert student.clean_name("Jose") == "Jose"
+    hints:
+      - "Chain two methods: `raw.strip().title()`."
+      - "Use `return`, not `print`."
+    solution: |
+      ```python
+      def clean_name(raw):
+          return raw.strip().title()
+      ```
+
+  - id: e2
+    title: Words in an answer
+    minutes: 15
+    prompt: |
+      A model's answer comes back as one string. Write `word_count(answer)` that returns how many words it has (words are separated
+      by spaces or line breaks), and `is_short(answer, limit)` that returns `True` when the answer has at most `limit` words, else
+      `False`. Use `word_count` inside `is_short`.
+    starter: |
+      def word_count(answer):
+          return len(answer)
+
+
+      def is_short(answer, limit):
+          return True
+    checks:
+      - name: "word_count"
+        code: |
+          assert student.word_count("Mangoes are sweet") == 3
+          assert student.word_count("one\ntwo  three") == 3, "line breaks and double spaces should not matter"
+          assert student.word_count("") == 0
+      - name: "is_short"
+        code: |
+          assert student.is_short("a b c", 3) is True
+          assert student.is_short("a b c d", 3) is False
+    hints:
+      - "`answer.split()` with no argument splits on any run of spaces or line breaks, and gives `[]` for an empty string."
+      - "`return word_count(answer) <= limit` already is `True` or `False`."
+    solution: |
+      ```python
+      def word_count(answer):
+          return len(answer.split())
+
+
+      def is_short(answer, limit):
+          return word_count(answer) <= limit
+      ```

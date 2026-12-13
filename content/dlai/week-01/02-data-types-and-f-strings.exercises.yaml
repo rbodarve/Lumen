@@ -1,0 +1,60 @@
+exercises:
+  - id: e1
+    title: A receipt line
+    minutes: 10
+    prompt: |
+      Write a program that prints this line, using one f-string:
+
+      ```
+      3 x Mango shake @ 85.00 = 255.00
+      ```
+
+      The quantity (3), the item ("Mango shake") and the unit price (85) must be inside the braces, and the total must be calculated
+      inside the braces too. Both money amounts show two decimals.
+    starter: |
+      print("3 x Mango shake @ 85 = 255")
+    checks:
+      - name: "the exact line"
+        code: |
+          assert output.strip() == "3 x Mango shake @ 85.00 = 255.00", f"your program printed {output.strip()!r}"
+      - name: "an f-string with a calculation"
+        code: |
+          import pathlib
+          src = pathlib.Path(student.__file__).read_text()
+          assert 'f"' in src or "f'" in src, "use an f-string"
+          assert "255" not in src, "calculate the total instead of typing 255"
+    hints:
+      - "`f\"{3 * 85:.2f}\"` shows `255.00`."
+      - "Text such as the item name can go inside the braces as a string: `{'Mango shake'}`, or outside them as plain text."
+    solution: |
+      ```python
+      print(f"{3} x {'Mango shake'} @ {85:.2f} = {3 * 85:.2f}")
+      ```
+
+  - id: e2
+    title: Minutes to hours
+    minutes: 10
+    prompt: |
+      Write a function `hours_and_minutes(total)` that turns a number of minutes into text such as `"2 h 5 min"`. Use `//` and `%`.
+      Examples: `hours_and_minutes(125)` returns `"2 h 5 min"`, `hours_and_minutes(45)` returns `"0 h 45 min"`.
+
+      (Functions with `def` come properly in lesson 4. For now, keep the first line as in the starter and put your f-string after
+      `return`.)
+    starter: |
+      def hours_and_minutes(total):
+          return f"{total / 60} h"
+    checks:
+      - name: "125 minutes"
+        code: |
+          assert student.hours_and_minutes(125) == "2 h 5 min", student.hours_and_minutes(125)
+      - name: "under an hour and exact hours"
+        code: |
+          assert student.hours_and_minutes(45) == "0 h 45 min", student.hours_and_minutes(45)
+          assert student.hours_and_minutes(180) == "3 h 0 min", student.hours_and_minutes(180)
+    hints:
+      - "`total // 60` gives whole hours, `total % 60` the minutes left over."
+    solution: |
+      ```python
+      def hours_and_minutes(total):
+          return f"{total // 60} h {total % 60} min"
+      ```

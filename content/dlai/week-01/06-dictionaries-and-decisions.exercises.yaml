@@ -1,0 +1,113 @@
+exercises:
+  - id: e1
+    title: Quick tasks
+    minutes: 15
+    prompt: |
+      `tasks` is a list of dictionaries with the keys `"name"`, `"minutes"` and `"priority"`. Write `quick_tasks(tasks, limit)` that
+      returns the names of the tasks that take at most `limit` minutes **and** are not `"low"` priority, in their original order.
+    starter: |
+      def quick_tasks(tasks, limit):
+          names = []
+          for task in tasks:
+              if task["minutes"] < limit:
+                  names.append(task)
+          return names
+    checks:
+      - name: "picks the right tasks"
+        code: |
+          tasks = [
+              {"name": "write report", "minutes": 90, "priority": "high"},
+              {"name": "buy rice", "minutes": 20, "priority": "low"},
+              {"name": "email Ana", "minutes": 10, "priority": "medium"},
+              {"name": "pay bill", "minutes": 30, "priority": "high"},
+          ]
+          r = student.quick_tasks(tasks, 30)
+          assert r == ["email Ana", "pay bill"], f"got {r} (at most 30 includes 30; low priority is left out)"
+      - name: "nothing matches"
+        code: |
+          assert student.quick_tasks([{"name": "x", "minutes": 5, "priority": "low"}], 30) == []
+    hints:
+      - "\"At most\" is `<=`. Combine the two conditions with `and`."
+      - "Append `task[\"name\"]`, not the whole dictionary."
+    solution: |
+      ```python
+      def quick_tasks(tasks, limit):
+          names = []
+          for task in tasks:
+              if task["minutes"] <= limit and task["priority"] != "low":
+                  names.append(task["name"])
+          return names
+      ```
+
+  - id: e2
+    title: Act on a model's rating, safely
+    minutes: 20
+    prompt: |
+      A model was asked to rate a task's urgency, and its raw answers look like `"high"`, `" High\n"`, `"LOW."` or `"It depends"`.
+      Write `next_step(answer)` that:
+
+      - cleans the answer: strip spaces and line breaks, lowercase it, and remove one full stop at the end if present;
+      - returns `"today"` for high, `"this week"` for medium, `"later"` for low;
+      - returns `"ask again"` for anything else.
+
+      Also write `count_levels(answers)` that returns a dictionary counting each cleaned result of `next_step`, for example
+      `{"today": 2, "ask again": 1}`. Only results that occur appear as keys.
+    starter: |
+      def next_step(answer):
+          if answer == "high":
+              return "today"
+          elif answer == "medium":
+              return "this week"
+          else:
+              return "later"
+
+
+      def count_levels(answers):
+          return {}
+    checks:
+      - name: "clean answers"
+        code: |
+          assert student.next_step("high") == "today"
+          assert student.next_step("medium") == "this week"
+          assert student.next_step("low") == "later"
+      - name: "messy answers"
+        code: |
+          assert student.next_step(" High\n") == "today"
+          assert student.next_step("LOW.") == "later"
+      - name: "unexpected answers are not guessed"
+        code: |
+          assert student.next_step("It depends") == "ask again"
+          assert student.next_step("") == "ask again"
+          assert student.next_step("very high") == "ask again"
+      - name: "count_levels"
+        code: |
+          r = student.count_levels(["high", "High.", "maybe", "low"])
+          assert r == {"today": 2, "ask again": 1, "later": 1}, r
+          assert student.count_levels([]) == {}
+    hints:
+      - "`answer.strip().lower()`, then `if text.endswith(\".\"): text = text[:-1]`."
+      - "The starter's `else` turns every unknown answer into \"later\": that is the bug to avoid. Check \"low\" with its own `elif`."
+      - "Counting: `counts[step] = counts.get(step, 0) + 1`."
+    solution: |
+      ```python
+      def next_step(answer):
+          text = answer.strip().lower()
+          if text.endswith("."):
+              text = text[:-1]
+          if text == "high":
+              return "today"
+          elif text == "medium":
+              return "this week"
+          elif text == "low":
+              return "later"
+          else:
+              return "ask again"
+
+
+      def count_levels(answers):
+          counts = {}
+          for answer in answers:
+              step = next_step(answer)
+              counts[step] = counts.get(step, 0) + 1
+          return counts
+      ```

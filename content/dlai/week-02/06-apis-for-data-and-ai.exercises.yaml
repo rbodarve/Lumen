@@ -1,0 +1,101 @@
+exercises:
+  - id: e1
+    title: Read a saved weather response
+    minutes: 15
+    prompt: |
+      Write `parse_weather(body)` where `body` is the JSON text of a weather response, shaped like the one in the lesson. Return
+      the text `"Manila: 31°C, scattered clouds"`: the city, the temperature rounded to a whole number, and the first condition's
+      description. If `conditions` is empty or missing, use `"no description"`.
+    starter: |
+      def parse_weather(body):
+          return f"{body['city']}: {body['temp_c']}°C"
+    checks:
+      - name: "a full response"
+        code: |
+          body = '{"city": "Manila", "current": {"temp_c": 31.4, "conditions": [{"description": "scattered clouds"}, {"description": "haze"}]}}'
+          r = student.parse_weather(body)
+          assert r == "Manila: 31°C, scattered clouds", repr(r)
+      - name: "no conditions"
+        code: |
+          assert student.parse_weather('{"city": "Baguio", "current": {"temp_c": 17.6, "conditions": []}}') == "Baguio: 18°C, no description"
+          assert student.parse_weather('{"city": "Baguio", "current": {"temp_c": 17.6}}') == "Baguio: 18°C, no description"
+    hints:
+      - "`data = json.loads(body)` first: `body` is a string, not a dictionary."
+      - "`conditions = data[\"current\"].get(\"conditions\") or []` covers both a missing and an empty list."
+      - "`{temp:.0f}` or `round(temp)` gives a whole number."
+    solution: |
+      ```python
+      import json
+
+
+      def parse_weather(body):
+          data = json.loads(body)
+          current = data["current"]
+          conditions = current.get("conditions") or []
+          desc = conditions[0]["description"] if conditions else "no description"
+          return f"{data['city']}: {round(current['temp_c'])}°C, {desc}"
+      ```
+
+  - id: e2
+    title: Key from the environment, and when to retry
+    minutes: 15
+    prompt: |
+      Write two functions:
+
+      - `get_api_key(name)` returns the value of the environment variable `name`. If it is missing or empty, raise `RuntimeError`
+        with a message that contains the variable's name (so the user knows what to set). Never print the key.
+      - `should_retry(status)` returns `True` for status codes worth retrying later (429 and every code from 500 to 599) and `False`
+        for everything else.
+    starter: |
+      API_KEY = "sk-paste-your-key-here"
+
+
+      def get_api_key(name):
+          return API_KEY
+
+
+      def should_retry(status):
+          return status != 200
+    checks:
+      - name: "reads the environment"
+        code: |
+          import os
+          os.environ["LUMEN_TEST_KEY"] = "abc123"
+          assert student.get_api_key("LUMEN_TEST_KEY") == "abc123"
+      - name: "missing key gives a clear error"
+        code: |
+          import os
+          os.environ.pop("LUMEN_MISSING_KEY", None)
+          os.environ["LUMEN_EMPTY_KEY"] = ""
+          for name in ("LUMEN_MISSING_KEY", "LUMEN_EMPTY_KEY"):
+              try:
+                  student.get_api_key(name)
+              except RuntimeError as e:
+                  assert name in str(e), f"name the variable in the message: {e}"
+              else:
+                  raise AssertionError(f"{name} is not set: raise RuntimeError")
+      - name: "no key in the file"
+        code: |
+          import pathlib
+          assert "sk-" not in pathlib.Path(student.__file__).read_text(), "remove the key from your code"
+      - name: "retry rules"
+        code: |
+          assert [student.should_retry(s) for s in (200, 400, 401, 404, 429, 500, 503, 599)] == [False, False, False, False, True, True, True, True]
+    hints:
+      - "`value = os.environ.get(name)`, then `if not value: raise RuntimeError(f\"Set {name} first\")`."
+      - "`status == 429 or 500 <= status <= 599`"
+    solution: |
+      ```python
+      import os
+
+
+      def get_api_key(name):
+          value = os.environ.get(name)
+          if not value:
+              raise RuntimeError(f"Set the environment variable {name} first")
+          return value
+
+
+      def should_retry(status):
+          return status == 429 or 500 <= status <= 599
+      ```

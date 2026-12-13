@@ -1,0 +1,76 @@
+exercises:
+  - id: e1
+    title: Read journal entries
+    minutes: 15
+    prompt: |
+      A journal file holds entries separated by one or more blank lines. Write `read_entries(path)` that opens the file with UTF-8,
+      and returns a list of the entries, each stripped of spaces and line breaks at both ends. Empty pieces are left out.
+    starter: |
+      def read_entries(path):
+          f = open(path)
+          return f.read().split("\n")
+    checks:
+      - name: "three entries"
+        code: |
+          import pathlib, tempfile
+          p = pathlib.Path(tempfile.mkdtemp()) / "journal.txt"
+          p.write_text("Ate at Lola's.\nGreat sisig.\n\nTried Café Ñora.\n\n\n  Ramen at Hoshi.  \n\n", encoding="utf-8")
+          r = student.read_entries(p)
+          assert r == ["Ate at Lola's.\nGreat sisig.", "Tried Café Ñora.", "Ramen at Hoshi."], r
+      - name: "an empty file"
+        code: |
+          import pathlib, tempfile
+          p = pathlib.Path(tempfile.mkdtemp()) / "empty.txt"
+          p.write_text("", encoding="utf-8")
+          assert student.read_entries(p) == []
+    hints:
+      - "Use `with open(path, encoding=\"utf-8\") as f:`."
+      - "Split on `\"\\n\\n\"`, strip each piece and keep only the non-empty ones. Three line breaks in a row leave a piece that strips to an empty string."
+    solution: |
+      ```python
+      def read_entries(path):
+          with open(path, encoding="utf-8") as f:
+              text = f.read()
+          return [e.strip() for e in text.split("\n\n") if e.strip()]
+      ```
+
+  - id: e2
+    title: Save a summary without touching the input
+    minutes: 15
+    prompt: |
+      Write `save_summary(entries, out_path)` that writes one line per entry to `out_path`: the entry's number (from 1), a colon, a
+      space and its first 20 characters (the whole entry if shorter), with its line breaks replaced by spaces. Every line ends with
+      a line break. The function returns the number of lines written.
+    starter: |
+      def save_summary(entries, out_path):
+          with open(out_path, "a") as f:
+              for e in entries:
+                  f.write(e)
+          return 0
+    checks:
+      - name: "file contents"
+        code: |
+          import pathlib, tempfile
+          p = pathlib.Path(tempfile.mkdtemp()) / "summary.txt"
+          n = student.save_summary(["Ate at Lola's.\nGreat sisig and halo-halo.", "Café Ñora"], p)
+          assert n == 2, n
+          assert p.read_text(encoding="utf-8") == "1: Ate at Lola's. Great\n2: Café Ñora\n", repr(p.read_text(encoding="utf-8"))
+      - name: "running twice gives the same file"
+        code: |
+          import pathlib, tempfile
+          p = pathlib.Path(tempfile.mkdtemp()) / "summary.txt"
+          student.save_summary(["a"], p)
+          student.save_summary(["a"], p)
+          assert p.read_text(encoding="utf-8") == "1: a\n", "open with \"w\", not \"a\""
+    hints:
+      - "`e.replace(\"\\n\", \" \")[:20]` gives the first 20 characters; a slice past the end is fine."
+      - "Mode \"w\" starts the file afresh each time; give `encoding=\"utf-8\"` too."
+    solution: |
+      ```python
+      def save_summary(entries, out_path):
+          with open(out_path, "w", encoding="utf-8") as f:
+              for i, e in enumerate(entries, start=1):
+                  short = e.replace("\n", " ")[:20]
+                  f.write(f"{i}: {short}\n")
+          return len(entries)
+      ```

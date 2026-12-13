@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "What is a program?"
+    back: "A list of exact instructions that the computer runs one after another, top to bottom."
+  - id: c2
+    front: "How do you read a traceback?"
+    back: "From the bottom up: the last line says what went wrong, the lines above say where."
+  - id: c3
+    front: "NameError vs SyntaxError"
+    back: "NameError: Python read the line but does not know a name (often a typo or capitals). SyntaxError: Python could not read the line at all (missing quote, bracket or colon)."
+  - id: c4
+    front: "Three checks for chatbot code"
+    back: "Read it (can you explain each line?), run it, and try an awkward input such as an empty list."
+  - id: c5
+    front: "A good coding request to a chatbot names..."
+    back: "The language, the input, the output, and a worked example."

@@ -1,0 +1,72 @@
+exercises:
+  - id: e1
+    title: A recipe prompt from variables
+    minutes: 15
+    prompt: |
+      Create four variables: `dish = "adobo"`, `diet = "vegetarian"`, `people = 4` and `prompt`. Build `prompt` with one f-string from
+      the other three so that it is exactly:
+
+      ```
+      Suggest a vegetarian version of adobo for 4 people.
+      ```
+
+      The checks then change the data and rebuild your prompt line, so do not type the words adobo, vegetarian or 4 inside the
+      f-string itself.
+    starter: |
+      dish = "adobo"
+      diet = "vegetarian"
+      people = 4
+      prompt = "Suggest a vegetarian version of adobo for 4 people."
+    checks:
+      - name: "the prompt text"
+        code: |
+          assert student.prompt == "Suggest a vegetarian version of adobo for 4 people.", repr(student.prompt)
+      - name: "the prompt is built from the variables"
+        code: |
+          import pathlib, re
+          src = pathlib.Path(student.__file__).read_text()
+          line = next(l for l in src.splitlines() if re.match(r"\s*prompt\s*=", l))
+          scope = {"dish": "sinigang", "diet": "low-salt", "people": 2}
+          exec(line.strip(), scope)
+          assert scope["prompt"] == "Suggest a low-salt version of sinigang for 2 people.", "use {dish}, {diet} and {people} in the f-string"
+    hints:
+      - "`prompt = f\"Suggest a {diet} version of ...\"`"
+    solution: |
+      ```python
+      dish = "adobo"
+      diet = "vegetarian"
+      people = 4
+      prompt = f"Suggest a {diet} version of {dish} for {people} people."
+      ```
+
+  - id: e2
+    title: A running total
+    minutes: 10
+    prompt: |
+      A study log adds up minutes. Start with `total = 0`, then add 25, 40 and 15 to it with `+=` (three lines), and finally set
+      `summary` to the text `"80 minutes (1.3 hours)"` with an f-string built from `total`. The hours have one decimal.
+    starter: |
+      total = 0
+      summary = ""
+    checks:
+      - name: "the total"
+        code: |
+          assert student.total == 80, f"total is {student.total}"
+      - name: "the summary"
+        code: |
+          assert student.summary == "80 minutes (1.3 hours)", repr(student.summary)
+      - name: "uses +="
+        code: |
+          import pathlib
+          src = pathlib.Path(student.__file__).read_text()
+          assert src.count("+=") >= 3, "add each number with +="
+    hints:
+      - "80 / 60 is 1.333...; the format `.1f` shows it as 1.3."
+    solution: |
+      ```python
+      total = 0
+      total += 25
+      total += 40
+      total += 15
+      summary = f"{total} minutes ({total / 60:.1f} hours)"
+      ```

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Read a text file safely"
+    back: "with open(path, encoding=\"utf-8\") as f: text = f.read()"
+  - id: c2
+    front: "Relative path"
+    back: "A path looked up from the current working directory, the folder the program runs from."
+  - id: c3
+    front: "Modes r, w, a"
+    back: "r reads (default); w empties the file and writes; a appends to the end."
+  - id: c4
+    front: "Entries separated by blank lines"
+    back: "[e.strip() for e in text.split(\"\\n\\n\") if e.strip()]"
+  - id: c5
+    front: "Why name encoding=\"utf-8\"?"
+    back: "Otherwise the system default is used, which on Windows can garble characters such as ñ or emoji."

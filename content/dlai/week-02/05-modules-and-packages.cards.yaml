@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Module"
+    back: "Any .py file. Import its functions with from file_name import function_name."
+  - id: c2
+    front: "Where Python looks for a module"
+    back: "The current folder, the standard library, then installed packages. A local file can hide a real module."
+  - id: c3
+    front: "random.seed(n)"
+    back: "Fixes the random sequence so results repeat. Use secrets, not random, for passwords."
+  - id: c4
+    front: "Installing into the right Python"
+    back: "%pip install in a notebook; python -m pip install outside. Each environment has its own packages."
+  - id: c5
+    front: "Mean vs median"
+    back: "One extreme value pulls the mean a lot and the median hardly at all."

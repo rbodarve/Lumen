@@ -1,0 +1,100 @@
+exercises:
+  - id: e1
+    title: Trip budget statistics
+    minutes: 15
+    prompt: |
+      Using the `statistics` module, write `budget_summary(budgets)` that returns a dictionary with the keys `"mean"`, `"median"`,
+      `"min"` and `"max"` of a list of numbers, with the mean and median rounded to 2 decimals. For an empty list, raise
+      `ValueError`.
+    starter: |
+      def budget_summary(budgets):
+          return {"mean": sum(budgets), "median": budgets[0], "min": 0, "max": 0}
+    checks:
+      - name: "summary"
+        code: |
+          r = student.budget_summary([52000, 21000, 60000, 9000, 900000])
+          assert r == {"mean": 208400.0, "median": 52000, "min": 9000, "max": 900000}, r
+      - name: "rounding"
+        code: |
+          assert student.budget_summary([1, 2, 2])["mean"] == 1.67
+      - name: "empty list"
+        code: |
+          try:
+              student.budget_summary([])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("an empty list must raise ValueError")
+    hints:
+      - "`import statistics`, then `statistics.mean(budgets)` and `statistics.median(budgets)`; `min` and `max` are built in."
+      - "`statistics.mean([])` already raises `statistics.StatisticsError`, which is a kind of `ValueError`. You can also check `if not budgets:` yourself."
+    solution: |
+      ```python
+      import statistics
+
+
+      def budget_summary(budgets):
+          if not budgets:
+              raise ValueError("no budgets")
+          return {
+              "mean": round(statistics.mean(budgets), 2),
+              "median": round(statistics.median(budgets), 2),
+              "min": min(budgets),
+              "max": max(budgets),
+          }
+      ```
+
+  - id: e2
+    title: A repeatable random pick, and days to go
+    minutes: 15
+    prompt: |
+      Write two functions:
+
+      - `pick_order(cities, seed)` returns a **new** shuffled list of the cities, using `random.Random(seed)` so that the same seed
+        always gives the same order. The original list must not change.
+      - `days_until(trip_date, today)` returns the number of days from `today` to `trip_date` (both `datetime.date` objects); a
+        date in the past gives a negative number.
+    starter: |
+      import random
+
+
+      def pick_order(cities, seed):
+          random.shuffle(cities)
+          return cities
+
+
+      def days_until(trip_date, today):
+          return 0
+    checks:
+      - name: "same seed, same order; list untouched"
+        code: |
+          cities = ["Kyoto", "Hanoi", "Seoul", "Davao", "Cebu", "Taipei"]
+          a = student.pick_order(cities, 7)
+          b = student.pick_order(cities, 7)
+          assert a == b, "the same seed must give the same order"
+          assert sorted(a) == sorted(cities), "every city once"
+          assert cities == ["Kyoto", "Hanoi", "Seoul", "Davao", "Cebu", "Taipei"], "do not change the original list"
+          orders = {tuple(student.pick_order(cities, s)) for s in range(10)}
+          assert len(orders) > 1, "different seeds should give different orders"
+      - name: "days until"
+        code: |
+          from datetime import date
+          assert student.days_until(date(2027, 1, 15), date(2026, 12, 13)) == 33
+          assert student.days_until(date(2026, 12, 1), date(2026, 12, 13)) == -12
+    hints:
+      - "`rng = random.Random(seed)`, `order = list(cities)`, `rng.shuffle(order)`."
+      - "Subtracting two dates gives a `timedelta`; its `.days` is the number of days."
+    solution: |
+      ```python
+      import random
+
+
+      def pick_order(cities, seed):
+          order = list(cities)
+          random.Random(seed).shuffle(order)
+          return order
+
+
+      def days_until(trip_date, today):
+          return (trip_date - today).days
+      ```

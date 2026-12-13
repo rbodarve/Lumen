@@ -1,0 +1,50 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "You saved your own file as random.py, and now import random; random.choice(...) fails strangely. Why?"
+    choices:
+      - "The random module cannot be imported in notebooks"
+      - "Your random.py hides the standard library's random module"
+      - "random.choice was removed from recent Python versions"
+      - "Python refuses to run a file named after any module"
+    answer: 1
+    explain: "Python looks in the current folder first, so it imports your file instead of the real module."
+
+  - id: q2
+    type: mcq
+    prompt: "What does random.seed(42) give you?"
+    choices:
+      - "Truly random numbers from the hardware"
+      - "The same sequence of random results on every run"
+      - "Random whole numbers between 0 and 42 only"
+      - "Random values safe to use as passwords"
+    answer: 1
+    explain: "A fixed seed makes the sequence repeatable, which is useful for tests and reproducible results."
+
+  - id: q3
+    type: short
+    prompt: "What is statistics.median([3, 1, 100])?"
+    answer: ["3"]
+    explain: "Sorted: 1, 3, 100. The middle value is 3; the mean would be about 34.7."
+
+  - id: q4
+    type: mcq
+    prompt: "pip install pandas worked, but your script still says ModuleNotFoundError: No module named 'pandas'. What is the likely cause?"
+    choices:
+      - "pandas only works after a restart of the whole computer"
+      - "pip installed into another environment than the one you run"
+      - "pandas can only be imported inside a Jupyter notebook"
+      - "The import must be written with a capital P, import Pandas"
+    answer: 1
+    explain: "Each environment has its own packages. python -m pip --version shows which Python pip belongs to."
+
+  - id: q5
+    type: mcq
+    prompt: "Which import style should you avoid?"
+    choices:
+      - "import math"
+      - "from math import sqrt"
+      - "import pandas as pd"
+      - "from math import *"
+    answer: 3
+    explain: "A star import adds every name and can silently replace your own names."

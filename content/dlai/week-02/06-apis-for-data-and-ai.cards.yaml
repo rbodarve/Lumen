@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Web API"
+    back: "A service your code calls over the internet: a request to an address, a response with a status code and (usually) JSON."
+  - id: c2
+    front: "Status codes 200, 401/403, 404, 429, 5xx"
+    back: "OK; not allowed (key); not found; too many requests (slow down); server error (retry later)."
+  - id: c3
+    front: "response.raise_for_status()"
+    back: "Raises an exception for any 4xx or 5xx response, so errors do not pass silently."
+  - id: c4
+    front: "Reading an API key"
+    back: "os.environ.get(\"NAME\"), and stop with a clear error if it is missing. Never type the key into code."
+  - id: c5
+    front: "LLM API call"
+    back: "Request: model, messages (role + content), options such as max tokens. Response: text plus input and output token counts."

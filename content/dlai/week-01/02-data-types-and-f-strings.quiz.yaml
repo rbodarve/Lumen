@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What does print(\"42\" + \"1\") show?"
+    answer: ["421", "'421'", "\"421\""]
+    explain: "Both values are strings, so + joins them."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the value of 7 / 7 in Python?"
+    choices:
+      - "1"
+      - "1.0"
+      - "\"1\""
+      - "an error"
+    answer: 1
+    explain: "/ always returns a float, even when the answer is whole. Use // for a whole result."
+
+  - id: q3
+    type: short
+    prompt: "A film runs 135 minutes. What does 135 % 60 give?"
+    answer: ["15"]
+    explain: "135 = 2 × 60 + 15, so the remainder is 15: the film runs 2 h 15 min."
+
+  - id: q4
+    type: mcq
+    prompt: "Why is 0.1 + 0.2 == 0.3 False in Python?"
+    choices:
+      - "Python rounds every float to one decimal"
+      - "0.1 and 0.2 cannot be stored exactly in binary"
+      - "== only works on strings"
+      - "The + operator joins the numbers as text"
+    answer: 1
+    explain: "The stored values are a tiny bit off, so the sum is 0.30000000000000004. Compare with a tolerance."
+
+  - id: q5
+    type: short
+    prompt: "What does f\"{1234.5:,.2f}\" give?"
+    answer: ["1,234.50"]
+    explain: "The comma adds a thousands separator and .2f shows two decimals."
+
+  - id: q6
+    type: mcq
+    prompt: "print(\"Hello {name}\") shows the braces instead of the name. What is missing?"
+    choices:
+      - "A second pair of braces"
+      - "The f before the opening quote"
+      - "A call to str()"
+      - "A colon inside the braces"
+    answer: 1
+    explain: "Without the f, Python treats the braces as ordinary characters. No error is raised."

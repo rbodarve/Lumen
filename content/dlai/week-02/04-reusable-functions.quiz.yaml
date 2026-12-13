@@ -1,0 +1,50 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "You turn a working block into a function. Which values should become parameters?"
+    choices:
+      - "Every variable in the block"
+      - "The values that change from one use to the next"
+      - "Only the strings"
+      - "None; functions read outside variables"
+    answer: 1
+    explain: "What changes between calls is passed in; what stays the same stays in the body."
+
+  - id: q2
+    type: short
+    prompt: "def f(city, days=3): ... What is days in the call f(\"Hanoi\")?"
+    answer: ["3"]
+    explain: "A parameter left out of the call takes its default value."
+
+  - id: q3
+    type: mcq
+    prompt: "Inside a function you set total = 50. After the call, print(total) runs outside it. What happens (with no other total defined)?"
+    choices:
+      - "It prints 50"
+      - "It prints 0"
+      - "A NameError"
+      - "It prints None"
+    answer: 2
+    explain: "total is local to the function and does not exist outside it."
+
+  - id: q4
+    type: mcq
+    prompt: "Why should a function not depend on a variable defined outside it?"
+    choices:
+      - "Python forbids reading outside variables"
+      - "Its result could change when other code changes that variable"
+      - "Outside variables make functions slower"
+      - "Outside variables are always None inside functions"
+    answer: 1
+    explain: "Passing values as parameters makes the result depend only on the arguments, which is easy to test."
+
+  - id: q5
+    type: mcq
+    prompt: "Which definition is a known trap?"
+    choices:
+      - "def add(items=None):"
+      - "def add(items=[]):"
+      - "def add(items):"
+      - "def add(*, items=None):"
+    answer: 1
+    explain: "The default list is created once and shared by every call, so it keeps growing."

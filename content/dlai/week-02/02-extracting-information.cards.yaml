@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Extraction"
+    back: "Turning free text into data: names, dates, amounts that code can use."
+  - id: c2
+    front: "Four parts of an extraction prompt"
+    back: "What to extract, the exact format, what to write if nothing is found, and the input clearly separated."
+  - id: c3
+    front: "line.split(\":\", 1)"
+    back: "Splits at the first colon only, so colons inside the value survive."
+  - id: c4
+    front: "Grounding check for extracted names"
+    back: "Keep a name only if it appears in the source text (case-insensitive); review the rest."
+  - id: c5
+    front: "Model or plain Python?"
+    back: "Fixed shapes (dates, codes, labelled lines): Python. Free-form text written many ways: a model, then code to check."

@@ -1,0 +1,89 @@
+exercises:
+  - id: e1
+    title: One prompt per task
+    minutes: 15
+    prompt: |
+      Write `make_prompts(tasks)` that returns a **new** list with one prompt per task, in the same order:
+      `"Give me three short steps to <task>."`. The original list must not change.
+
+      `make_prompts(["buy rice", "email Ana"])` returns
+      `["Give me three short steps to buy rice.", "Give me three short steps to email Ana."]`.
+    starter: |
+      def make_prompts(tasks):
+          prompts = []
+          for task in tasks:
+              prompts = f"Give me three short steps to {task}."
+          return prompts
+    checks:
+      - name: "two tasks"
+        code: |
+          r = student.make_prompts(["buy rice", "email Ana"])
+          assert r == ["Give me three short steps to buy rice.", "Give me three short steps to email Ana."], r
+      - name: "empty list and the original list"
+        code: |
+          assert student.make_prompts([]) == []
+          tasks = ["a"]
+          student.make_prompts(tasks)
+          assert tasks == ["a"], "do not change the list you were given"
+    hints:
+      - "The starter replaces `prompts` on every pass. Use `prompts.append(...)` instead."
+    solution: |
+      ```python
+      def make_prompts(tasks):
+          prompts = []
+          for task in tasks:
+              prompts.append(f"Give me three short steps to {task}.")
+          return prompts
+      ```
+
+  - id: e2
+    title: A numbered to-do list
+    minutes: 15
+    prompt: |
+      Write `numbered(tasks)` that returns one string with each task on its own line, numbered from 1:
+
+      ```
+      1. write report
+      2. buy rice
+      ```
+
+      There is no line break after the last line. Also write `total_minutes(durations)` that adds up a list of numbers with a for
+      loop (not `sum`) and returns the total; an empty list gives 0.
+    starter: |
+      def numbered(tasks):
+          text = ""
+          for task in tasks:
+              text = text + task
+          return text
+
+
+      def total_minutes(durations):
+          return 0
+    checks:
+      - name: "numbered"
+        code: |
+          r = student.numbered(["write report", "buy rice"])
+          assert r == "1. write report\n2. buy rice", repr(r)
+          assert student.numbered([]) == ""
+      - name: "total_minutes"
+        code: |
+          assert student.total_minutes([25, 40, 15]) == 80
+          assert student.total_minutes([]) == 0
+    hints:
+      - "`enumerate(tasks, start=1)` gives the number and the task. Collect the lines in a list, then join them with `\"\\n\".join(lines)`."
+      - "For the total: start at 0 before the loop, `+=` inside it, return after it."
+    solution: |
+      ```python
+      def numbered(tasks):
+          lines = []
+          for i, task in enumerate(tasks, start=1):
+              lines.append(f"{i}. {task}")
+          return "\n".join(lines)
+
+
+      def total_minutes(durations):
+          total = 0
+          for minutes in durations:
+              total += minutes
+          return total
+      ```
