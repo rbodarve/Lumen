@@ -537,8 +537,12 @@ weeks:
   topics:
   - "neural networks"
   - "forward and backward propagation"
-  core_hours_est: 2.6
+  - "decision trees and tree ensembles"
+  core_hours_est: 3.9
   core:
+  - id: dlai-slides-mls
+    scope: "C2_W4.pdf p. 2-82 (decision trees: entropy, information gain, splitting, regression trees; random forests, XGBoost, trees vs neural networks)"
+    est_hours: 1.3
   - id: tb-graph-neural-networks
     scope: "Deep message-passing GNNs improve with depth until a saturation point"
     est_hours: 0.05

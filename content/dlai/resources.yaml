@@ -26,7 +26,7 @@ resources:
     downloaded: true
 
   - id: dlai-slides-mls
-    weeks: [4]
+    weeks: [4, 6]
     title: "Machine Learning Specialization: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
