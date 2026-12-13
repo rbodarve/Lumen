@@ -1,0 +1,103 @@
+exercises:
+  - id: e1
+    title: Load the trips
+    minutes: 15
+    prompt: |
+      Write `load_trips(path)` that reads a CSV with the columns `city,country,days,budget` and returns a list of dictionaries, with
+      `days` as an int and `budget` as a float. Rows with an empty `days` or `budget` cell are skipped.
+    starter: |
+      def load_trips(path):
+          rows = []
+          with open(path) as f:
+              for line in f.readlines()[1:]:
+                  city, country, days, budget = line.strip().split(",")
+                  rows.append({"city": city, "country": country, "days": days, "budget": budget})
+          return rows
+    checks:
+      - name: "types and a quoted comma"
+        code: |
+          import pathlib, tempfile
+          p = pathlib.Path(tempfile.mkdtemp()) / "trips.csv"
+          p.write_text('city,country,days,budget\nKyoto,Japan,4,52000\n"Seoul, Gangnam",South Korea,5,60000.5\n', encoding="utf-8")
+          r = student.load_trips(p)
+          assert r == [
+              {"city": "Kyoto", "country": "Japan", "days": 4, "budget": 52000.0},
+              {"city": "Seoul, Gangnam", "country": "South Korea", "days": 5, "budget": 60000.5},
+          ], r
+          assert isinstance(r[0]["days"], int) and isinstance(r[0]["budget"], float)
+      - name: "empty cells are skipped"
+        code: |
+          import pathlib, tempfile
+          p = pathlib.Path(tempfile.mkdtemp()) / "trips.csv"
+          p.write_text("city,country,days,budget\nHanoi,Vietnam,,21000\nCebu,Philippines,3,\nDavao,Philippines,2,9000\n", encoding="utf-8")
+          r = student.load_trips(p)
+          assert [t["city"] for t in r] == ["Davao"], r
+    hints:
+      - "`csv.DictReader(f)` with `open(path, encoding=\"utf-8\", newline=\"\")`."
+      - "`if not row[\"days\"] or not row[\"budget\"]: continue` before converting."
+    solution: |
+      ```python
+      import csv
+
+
+      def load_trips(path):
+          trips = []
+          with open(path, encoding="utf-8", newline="") as f:
+              for row in csv.DictReader(f):
+                  if not row["days"] or not row["budget"]:
+                      continue
+                  row["days"] = int(row["days"])
+                  row["budget"] = float(row["budget"])
+                  trips.append(row)
+          return trips
+      ```
+
+  - id: e2
+    title: Cheapest per day
+    minutes: 15
+    prompt: |
+      Trips are dictionaries as returned by `load_trips`. Write `cheapest_per_day(trips, n)` that returns the city names of the `n`
+      trips with the lowest budget per day (budget divided by days), cheapest first. Then write `trip_prompt(trip)` that returns
+      exactly:
+
+      ```
+      Plan a 4-day trip to Kyoto, Japan. Budget: 52,000 pesos.
+      ```
+
+      (the budget with a thousands separator and no decimals).
+    starter: |
+      def cheapest_per_day(trips, n):
+          return [t["city"] for t in sorted(trips, key=lambda t: t["budget"])][:n]
+
+
+      def trip_prompt(trip):
+          return "Plan a trip."
+    checks:
+      - name: "cheapest per day"
+        code: |
+          trips = [
+              {"city": "Kyoto", "country": "Japan", "days": 4, "budget": 52000.0},
+              {"city": "Hanoi", "country": "Vietnam", "days": 3, "budget": 21000.0},
+              {"city": "Seoul", "country": "South Korea", "days": 5, "budget": 60000.0},
+              {"city": "Davao", "country": "Philippines", "days": 1, "budget": 9000.0},
+          ]
+          r = student.cheapest_per_day(trips, 2)
+          assert r == ["Hanoi", "Davao"], f"got {r}: Hanoi is 7,000 a day, Davao 9,000 (sort by budget / days)"
+          assert student.cheapest_per_day(trips, 0) == []
+      - name: "trip prompt"
+        code: |
+          t = {"city": "Kyoto", "country": "Japan", "days": 4, "budget": 52000.0}
+          assert student.trip_prompt(t) == "Plan a 4-day trip to Kyoto, Japan. Budget: 52,000 pesos.", repr(student.trip_prompt(t))
+    hints:
+      - "`key=lambda t: t[\"budget\"] / t[\"days\"]`, then slice `[:n]`."
+      - "`{trip['budget']:,.0f}`"
+    solution: |
+      ```python
+      def cheapest_per_day(trips, n):
+          ranked = sorted(trips, key=lambda t: t["budget"] / t["days"])
+          return [t["city"] for t in ranked[:n]]
+
+
+      def trip_prompt(trip):
+          return f"Plan a {trip['days']}-day trip to {trip['city']}, {trip['country']}. Budget: {trip['budget']:,.0f} pesos."
+      ```

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "str, int, float"
+    back: "Text in quotes, whole numbers, decimal numbers. Check with type(); convert with str(), int(), float()."
+  - id: c2
+    front: "/ vs // vs %"
+    back: "/ divides and always gives a float; // divides and rounds down; % gives the remainder."
+  - id: c3
+    front: "Comparing floats"
+    back: "Never with ==. Use abs(a - b) < 1e-9 or math.isclose(a, b)."
+  - id: c4
+    front: "f\"{x:,.2f}\""
+    back: "Shows x with a thousands separator and two decimals. Only the display changes, not the value."
+  - id: c5
+    front: "The silent f-string bug"
+    back: "Forgetting the f: the braces are printed literally and no error is raised."

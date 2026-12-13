@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Which HTTP status code means the request succeeded? (a number)"
+    answer: ["200"]
+    explain: "2xx codes mean success; 200 is plain OK."
+
+  - id: q2
+    type: mcq
+    prompt: "An API answers 429. What should your code do?"
+    choices:
+      - "Retry immediately in a tight loop"
+      - "Wait, then retry more slowly"
+      - "Change the API key"
+      - "Treat the body as valid data"
+    answer: 1
+    explain: "429 means too many requests. Hammering the service makes it worse."
+
+  - id: q3
+    type: short
+    prompt: "data = {\"current\": {\"conditions\": [{\"description\": \"rain\"}]}}. Write the expression that gives \"rain\"."
+    answer: ["data[\"current\"][\"conditions\"][0][\"description\"]", "data['current']['conditions'][0]['description']"]
+    explain: "A key into the dictionary, a key into the next one, index 0 into the list, then the key."
+
+  - id: q4
+    type: mcq
+    prompt: "Where should an API key live?"
+    choices:
+      - "In a variable at the top of the notebook"
+      - "In a comment near the request, so it is easy to find"
+      - "In an environment variable or an uncommitted .env file"
+      - "In the prompt, so the model can make the call itself"
+    answer: 2
+    explain: "Code and notebooks get shared and pushed. Keys in them are found and abused quickly."
+
+  - id: q5
+    type: multi
+    prompt: "What does a typical language-model API response include? Select all."
+    choices:
+      - "The generated text"
+      - "The number of input and output tokens"
+      - "Your API key, echoed back"
+      - "The model's training data"
+    answer: [0, 1]
+    explain: "You get the answer and the token counts you are billed for."

@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What does len(\"AI Python\") return?"
+    answer: ["9"]
+    explain: "Eight letters plus the space: spaces count as characters."
+
+  - id: q2
+    type: mcq
+    prompt: "You write x = print(\"hi\"). What is stored in x?"
+    choices:
+      - "\"hi\""
+      - "None"
+      - "2"
+      - "True"
+    answer: 1
+    explain: "print shows its argument and returns None."
+
+  - id: q3
+    type: mcq
+    prompt: "You want to store a model's answer and count its words. Which course helper do you use?"
+    choices:
+      - "print_llm_response, because it shows the answer"
+      - "get_llm_response, because it returns the answer"
+      - "Either; they return the same value"
+      - "Neither; answers cannot be stored"
+    answer: 1
+    explain: "Only a function that returns the answer lets the next line of code use it."
+
+  - id: q4
+    type: mcq
+    prompt: "name = \"ana\"; then the line name.title() runs on its own. What is name afterwards?"
+    choices:
+      - "\"ana\""
+      - "\"Ana\""
+      - "\"ANA\""
+      - "None"
+    answer: 0
+    explain: "String methods return a new string. Without name = name.title(), the result is thrown away."
+
+  - id: q5
+    type: short
+    prompt: "What does print(len(\"a,b,c\".split(\",\"))) show?"
+    answer: ["3"]
+    explain: "split gives the list ['a', 'b', 'c'], and len of that list is 3."

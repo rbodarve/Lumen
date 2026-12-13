@@ -1,0 +1,50 @@
+questions:
+  - id: q1
+    type: multi
+    prompt: "Which belong in a good extraction prompt? Select all."
+    choices:
+      - "What exactly to extract"
+      - "The exact output format"
+      - "What to write when nothing is found"
+      - "A request to be creative"
+    answer: [0, 1, 2]
+    explain: "Creativity is the opposite of what extraction needs: the facts, in a format code can parse."
+
+  - id: q2
+    type: short
+    prompt: "What does \"Time: 7:30\".split(\":\", 1) return? (write the Python list)"
+    answer: ["['Time', ' 7:30']", "[\"Time\", \" 7:30\"]"]
+    explain: "The 1 means split at the first colon only, so the time stays whole."
+
+  - id: q3
+    type: mcq
+    prompt: "A model lists \"Casa Lucia\" for an entry that never mentions it. What is the simplest check that catches this?"
+    choices:
+      - "Ask the model whether it is sure"
+      - "Check that the name appears in the entry text"
+      - "Count the letters in the name"
+      - "Run the prompt at a higher temperature"
+    answer: 1
+    explain: "An extracted fact should be found in the source. A model's self-assessment is not a check."
+
+  - id: q4
+    type: mcq
+    prompt: "You need the dates written as 2026-12-13 from 5,000 log lines. What is the best tool?"
+    choices:
+      - "A model, one request per line"
+      - "Plain Python string or pattern matching"
+      - "A model, all lines in one prompt"
+      - "Asking a chatbot to read the file"
+    answer: 1
+    explain: "A fixed format is exact and free to parse in code. Models are for free-form text."
+
+  - id: q5
+    type: mcq
+    prompt: "json.loads(answer) raises JSONDecodeError. What is a likely cause?"
+    choices:
+      - "The answer starts with a sentence such as \"Here is the JSON:\""
+      - "The JSON uses double quotes around its keys and strings"
+      - "The answer is too short for the parser to accept it"
+      - "The model wrote every key in lowercase letters"
+    answer: 0
+    explain: "Any extra text around the JSON breaks the parser. Catch the error and handle it."

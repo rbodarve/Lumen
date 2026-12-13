@@ -1,0 +1,50 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In which order does Python run the lines of a simple program?"
+    choices:
+      - "From the shortest line to the longest"
+      - "Top to bottom, one line after another"
+      - "All lines at the same time"
+      - "Bottom to top"
+    answer: 1
+    explain: "Without loops or functions, each line runs once, from the first to the last."
+
+  - id: q2
+    type: mcq
+    prompt: "Where in a Python traceback do you find what kind of error happened?"
+    choices:
+      - "On the first line"
+      - "In the file name"
+      - "On the last line"
+      - "In the middle line"
+    answer: 2
+    explain: "The last line names the error type and gives a message. The lines above show where it happened."
+
+  - id: q3
+    type: short
+    prompt: "You typed Print(\"hi\") with a capital P. Which error type does Python raise? (e.g. TypeError)"
+    answer: ["NameError", "nameerror"]
+    explain: "Python is case-sensitive: Print is an unknown name, so you get a NameError."
+
+  - id: q4
+    type: multi
+    prompt: "A chatbot wrote a function for you. What should you do before you rely on it? Select all."
+    choices:
+      - "Read it and make sure you can explain each line"
+      - "Run it on the example you gave"
+      - "Try an awkward input such as an empty list"
+      - "Trust it, because chatbots test their code"
+    answer: [0, 1, 2]
+    explain: "Chatbots do not run your code. They can call functions that do not exist or skip edge cases."
+
+  - id: q5
+    type: mcq
+    prompt: "A notebook gives a NameError for a variable you can see defined in an earlier cell. What is the most likely cause?"
+    choices:
+      - "The earlier cell has not been run yet"
+      - "Variables only live inside one cell"
+      - "Notebooks cannot store numbers"
+      - "The variable name is too long"
+    answer: 0
+    explain: "A cell's code only exists for Python once that cell has run. Restart and run all cells from the top."

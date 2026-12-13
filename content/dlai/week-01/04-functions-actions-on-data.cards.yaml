@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Argument vs parameter"
+    back: "Argument: the value you pass in a call. Parameter: the name the function gives it inside its body."
+  - id: c2
+    front: "Return vs print"
+    back: "Return hands a value back to the code that called the function. Print only shows text on screen and returns None."
+  - id: c3
+    front: "print_llm_response vs get_llm_response"
+    back: "The first prints the model's answer; the second returns it so you can store and use it."
+  - id: c4
+    front: "Do string methods change the string?"
+    back: "No. They return a new string. Keep it with s = s.upper()."
+  - id: c5
+    front: "Nested calls"
+    back: "print(len(s.upper())) runs from the inside out: upper, then len, then print."

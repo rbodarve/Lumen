@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "csv.DictReader"
+    back: "Reads a CSV into dictionaries, one per row, using the header line as keys."
+  - id: c2
+    front: "Type of every CSV field"
+    back: "str. Convert numbers with int() or float() before comparing, sorting or adding."
+  - id: c3
+    front: "Why open CSV files with newline=\"\"?"
+    back: "The csv module asks for it, so that line breaks inside quoted fields are read correctly."
+  - id: c4
+    front: "Sort rows by a column"
+    back: "sorted(rows, key=lambda r: r[\"col\"]); add reverse=True for largest first."
+  - id: c5
+    front: "Dictionary key inside an f-string"
+    back: "Use the other quote type: f\"{row['city']}\"."

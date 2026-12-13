@@ -1,0 +1,88 @@
+exercises:
+  - id: e1
+    title: From a block to a function
+    minutes: 15
+    prompt: |
+      The starter code works for one city. Turn it into a function `itinerary_prompt(city, days, style="relaxed")` that **returns** the
+      prompt. With the defaults it gives exactly what the block printed; with `style="packed"` the word "relaxed" becomes "packed".
+      Remove the block's own variables and the print, so the file only defines the function.
+    starter: |
+      city = "Kyoto"
+      days = 4
+      print(f"Plan a relaxed {days}-day trip to {city}. One activity per day.")
+    checks:
+      - name: "default style"
+        code: |
+          r = student.itinerary_prompt("Kyoto", 4)
+          assert r == "Plan a relaxed 4-day trip to Kyoto. One activity per day.", repr(r)
+      - name: "keyword arguments"
+        code: |
+          r = student.itinerary_prompt(days=2, city="Hanoi", style="packed")
+          assert r == "Plan a packed 2-day trip to Hanoi. One activity per day.", repr(r)
+      - name: "the file only defines the function"
+        code: |
+          assert output == "", f"your file printed {output!r}; return instead of printing"
+          assert not hasattr(student, "city"), "remove the outside variable city"
+    hints:
+      - "`def itinerary_prompt(city, days, style=\"relaxed\"):` then `return f\"Plan a {style} ...\"`."
+    solution: |
+      ```python
+      def itinerary_prompt(city, days, style="relaxed"):
+          """The prompt that asks for a day-by-day plan of one city."""
+          return f"Plan a {style} {days}-day trip to {city}. One activity per day."
+      ```
+
+  - id: e2
+    title: A multi-city plan
+    minutes: 20
+    prompt: |
+      Write `split_days(total_days, cities)` that shares `total_days` over the cities as evenly as possible, giving any extra days to
+      the first cities, and returns a list of `(city, days)` pairs. `split_days(7, ["Kyoto", "Osaka", "Nara"])` returns
+      `[("Kyoto", 3), ("Osaka", 2), ("Nara", 2)]`. Raise `ValueError` if there are fewer days than cities.
+
+      Then write `plan_prompts(total_days, cities, style="relaxed")` that returns one prompt per city, built with
+      `itinerary_prompt` from exercise 1 (copy that function into this file).
+    starter: |
+      def split_days(total_days, cities):
+          return [(c, total_days / len(cities)) for c in cities]
+
+
+      def plan_prompts(total_days, cities, style="relaxed"):
+          return []
+    checks:
+      - name: "even split with extra days first"
+        code: |
+          assert student.split_days(7, ["Kyoto", "Osaka", "Nara"]) == [("Kyoto", 3), ("Osaka", 2), ("Nara", 2)]
+          assert student.split_days(6, ["A", "B"]) == [("A", 3), ("B", 3)]
+      - name: "too few days"
+        code: |
+          try:
+              student.split_days(1, ["A", "B"])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("split_days(1, ['A', 'B']) must raise ValueError")
+      - name: "plan prompts"
+        code: |
+          r = student.plan_prompts(3, ["Kyoto", "Nara"], style="packed")
+          assert r == ["Plan a packed 2-day trip to Kyoto. One activity per day.",
+                       "Plan a packed 1-day trip to Nara. One activity per day."], r
+    hints:
+      - "`base, extra = divmod(total_days, len(cities))`: every city gets `base`, and the first `extra` cities get one more."
+      - "`raise ValueError(\"fewer days than cities\")`"
+    solution: |
+      ```python
+      def itinerary_prompt(city, days, style="relaxed"):
+          return f"Plan a {style} {days}-day trip to {city}. One activity per day."
+
+
+      def split_days(total_days, cities):
+          if total_days < len(cities):
+              raise ValueError("fewer days than cities")
+          base, extra = divmod(total_days, len(cities))
+          return [(city, base + (1 if i < extra else 0)) for i, city in enumerate(cities)]
+
+
+      def plan_prompts(total_days, cities, style="relaxed"):
+          return [itinerary_prompt(city, days, style) for city, days in split_days(total_days, cities)]
+      ```

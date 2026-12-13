@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "First and last item of a list"
+    back: "items[0] and items[-1]."
+  - id: c2
+    front: "items[a:b]"
+    back: "The items from index a up to, but not including, b: b − a items."
+  - id: c3
+    front: "append vs insert vs remove"
+    back: "append adds at the end, insert(i, x) adds at index i, remove(x) deletes the first item equal to x. All change the list and return None."
+  - id: c4
+    front: "Collect-results pattern"
+    back: "results = [] before the loop; results.append(...) inside it."
+  - id: c5
+    front: "range(n)"
+    back: "The numbers 0, 1, ..., n − 1. range(a, b) starts at a and stops before b."
+  - id: c6
+    front: "Looping over a list you are changing"
+    back: "Removing items inside for x in items skips items. Build a new list instead."

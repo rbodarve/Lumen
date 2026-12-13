@@ -1,0 +1,45 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does f.read() return?"
+    choices:
+      - "A list of lines"
+      - "The whole file as one string"
+      - "The first line only"
+      - "The number of characters"
+    answer: 1
+    explain: "read() gives one string. Use splitlines() or loop over the file for lines."
+
+  - id: q2
+    type: mcq
+    prompt: "Why use with open(...) as f: instead of f = open(...)?"
+    choices:
+      - "It reads the file faster, in one chunk"
+      - "It closes the file automatically, even after an error"
+      - "It is the only way to read text files in Python"
+      - "It converts the file on disk to UTF-8 first"
+    answer: 1
+    explain: "The with block guarantees the file is closed when the block ends."
+
+  - id: q3
+    type: mcq
+    prompt: "A script reads \"journal.txt\" fine from the notebook folder, but fails with FileNotFoundError from another folder. Why?"
+    choices:
+      - "The file is too large to read from a script"
+      - "The encoding differs between notebooks and scripts"
+      - "Relative paths are looked up from the current working directory"
+      - "Scripts can only open files given as full Windows paths"
+    answer: 2
+    explain: "A relative path starts from where the program runs, not from where the script file is."
+
+  - id: q4
+    type: short
+    prompt: "Which mode letter in open() empties the file before writing? (e.g. r)"
+    answer: ["w", "\"w\"", "'w'"]
+    explain: "\"w\" truncates the file. \"a\" appends to the end instead."
+
+  - id: q5
+    type: short
+    prompt: "Looping over a file gives \"Cebu\\n\". Which string method removes the line break? (e.g. upper)"
+    answer: ["strip", "strip()", ".strip()", "rstrip", "rstrip()"]
+    explain: "strip() removes spaces and line breaks at both ends; rstrip() only at the right."

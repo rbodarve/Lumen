@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: Parse a list answer
+    minutes: 15
+    prompt: |
+      Write `parse_names(answer)` that turns a model's answer into a list of names. Handle these drifts from the requested
+      "one name per line" format:
+
+      - blank lines and spaces around names;
+      - bullets `-`, `*` or `•` at the start of a line;
+      - numbering such as `1.` or `2)` at the start of a line;
+      - a line that says `NONE` (in any case), which means no names.
+
+      Keep the names in order and do not change their spelling.
+    starter: |
+      def parse_names(answer):
+          return answer.split("\n")
+    checks:
+      - name: "the requested format"
+        code: |
+          assert student.parse_names("Lola's Kitchen\nHoshi Ramen") == ["Lola's Kitchen", "Hoshi Ramen"]
+      - name: "bullets, numbers and blank lines"
+        code: |
+          r = student.parse_names("\n- Lola's Kitchen\n* Hoshi Ramen\n•  Café Ñora \n\n1. Kusina 2\n2) Mesa\n")
+          assert r == ["Lola's Kitchen", "Hoshi Ramen", "Café Ñora", "Kusina 2", "Mesa"], r
+      - name: "NONE"
+        code: |
+          assert student.parse_names("NONE") == []
+          assert student.parse_names("none\n") == []
+    hints:
+      - "Loop over `answer.splitlines()`, strip each line, and skip it if it is empty or NONE."
+      - "For numbering: if the line starts with digits followed by `.` or `)`, drop them. `line.split(maxsplit=1)` gives the first word and the rest."
+      - "Only strip numbering at the start: \"Kusina 2\" keeps its 2."
+    solution: |
+      ```python
+      def parse_names(answer):
+          names = []
+          for line in answer.splitlines():
+              line = line.strip().lstrip("-*•").strip()
+              parts = line.split(maxsplit=1)
+              if len(parts) == 2 and parts[0][:-1].isdigit() and parts[0][-1] in ".)":
+                  line = parts[1]
+              if line and line.upper() != "NONE":
+                  names.append(line)
+          return names
+      ```
+
+  - id: e2
+    title: Keep only grounded names
+    minutes: 10
+    prompt: |
+      Write `split_grounded(names, entry)` that returns two lists: the names that appear in the entry text (ignoring upper and lower
+      case), and the names that do not. Both keep the order of `names`.
+
+      `split_grounded(["Hoshi Ramen", "Casa Lucia"], "Dinner at hoshi ramen was great.")` returns
+      `(["Hoshi Ramen"], ["Casa Lucia"])`.
+    starter: |
+      def split_grounded(names, entry):
+          return names, []
+    checks:
+      - name: "found and not found"
+        code: |
+          r = student.split_grounded(["Hoshi Ramen", "Casa Lucia"], "Dinner at hoshi ramen was great.")
+          assert tuple(r) == (["Hoshi Ramen"], ["Casa Lucia"]), r
+      - name: "empty input"
+        code: |
+          assert tuple(student.split_grounded([], "anything")) == ([], [])
+    hints:
+      - "`name.lower() in entry.lower()`"
+    solution: |
+      ```python
+      def split_grounded(names, entry):
+          text = entry.lower()
+          found, missing = [], []
+          for name in names:
+              if name.lower() in text:
+                  found.append(name)
+              else:
+                  missing.append(name)
+          return found, missing
+      ```

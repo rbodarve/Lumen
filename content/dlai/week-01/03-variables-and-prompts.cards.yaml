@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "What does = do in Python?"
+    back: "Assignment: compute the value on the right, then attach the name on the left to it."
+  - id: c2
+    front: "x += 1"
+    back: "Short for x = x + 1. Also -=, *=, /=."
+  - id: c3
+    front: "Does changing a variable recompute values made from it?"
+    back: "No. A value is computed once, from the variables at that moment."
+  - id: c4
+    front: "Prompt template"
+    back: "An f-string whose fixed text stays the same while variables fill in the data."
+  - id: c5
+    front: "Multi-line prompt"
+    back: "Use triple quotes, f\"\"\"...\"\"\". Line breaks and leading spaces become part of the string."

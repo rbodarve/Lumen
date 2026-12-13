@@ -1,0 +1,50 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why not read a CSV by splitting each line on commas?"
+    choices:
+      - "split cannot handle long lines"
+      - "A quoted field can contain a comma"
+      - "CSV files do not contain commas"
+      - "split removes the header"
+    answer: 1
+    explain: "\"Seoul, Gangnam\" is one field. The csv module understands the quotes."
+
+  - id: q2
+    type: mcq
+    prompt: "row = {\"days\": \"4\"} from a DictReader. What does row[\"days\"] + 1 do?"
+    choices:
+      - "Returns the number 5"
+      - "Returns the string \"41\""
+      - "Raises a TypeError"
+      - "Returns the string \"5\""
+    answer: 2
+    explain: "Every CSV field is a string, and a string plus an int is a TypeError. Convert with int()."
+
+  - id: q3
+    type: short
+    prompt: "What is the value of \"10\" < \"9\" in Python? (True or False)"
+    answer: ["True", "true"]
+    explain: "Strings compare character by character, and \"1\" comes before \"9\". Convert numbers before comparing."
+
+  - id: q4
+    type: mcq
+    prompt: "Which call sorts rows from the largest budget to the smallest?"
+    choices:
+      - "sorted(rows, key=lambda r: r[\"budget\"], reverse=True)"
+      - "sorted(rows, key=\"budget\", reverse=True)"
+      - "rows.sort(key=lambda r: r, descending=True)"
+      - "sorted(rows[\"budget\"], key=lambda r: -r)"
+    answer: 0
+    explain: "key picks what to sort by; reverse=True puts the largest first. The budgets must already be numbers."
+
+  - id: q5
+    type: mcq
+    prompt: "A CSV cell is empty. What does int() do with it?"
+    choices:
+      - "Returns 0 for the empty cell"
+      - "Returns None for the empty cell"
+      - "Raises a ValueError"
+      - "Skips the row and goes on"
+    answer: 2
+    explain: "An empty cell is the string \"\", which is not a number. Decide what empty means before converting."

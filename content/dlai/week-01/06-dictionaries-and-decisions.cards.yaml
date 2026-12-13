@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "d[key] vs d.get(key, default)"
+    back: "d[key] raises KeyError for a missing key; d.get returns the default (None if not given)."
+  - id: c2
+    front: "Loop over a dictionary's keys and values"
+    back: "for key, value in d.items():"
+  - id: c3
+    front: "= vs =="
+    back: "= assigns a value to a name; == compares two values and gives True or False."
+  - id: c4
+    front: "if / elif / else"
+    back: "Conditions are checked top to bottom; only the first true branch runs. Put the most specific condition first."
+  - id: c5
+    front: "and, or, not"
+    back: "and: both true. or: at least one true. not: the opposite."
+  - id: c6
+    front: "Model vs code in decisions"
+    back: "Model: language tasks (summarise, categorise free text). Code: exact rules and comparisons. Check a model's answer before acting on it."
