@@ -83,7 +83,9 @@ $$C = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}: \quad \lambda = 3 \text{ alo
 ### The eigenbasis makes a matrix diagonal
 
 Put the eigenvectors in the columns of $P$ and the eigenvalues on the diagonal of $D$. Then
-$A = P D P^{-1}$: change into the eigenbasis, scale each axis, change back. This makes powers
+$A = P D P^{-1}$: change into the eigenbasis, scale each axis, change back. This needs $n$ independent eigenvectors
+for an $n \times n$ matrix. Symmetric matrices always have them, but week 3's shear $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$
+has only one eigenvector direction, so $P$ has no inverse. When it works, it makes powers
 cheap, $A^k = P D^k P^{-1}$, which is how the long-run behaviour of repeated processes is analysed.
 
 ## Power iteration
@@ -100,7 +102,8 @@ def power_iteration(A, steps=100, seed=0):
     return v @ A @ v, v              # eigenvalue estimate (v has unit length), eigenvector
 ```
 
-On $C$ above this converges to $\lambda = 3$ and $\pm\frac{1}{\sqrt 2}(1, 1)$. Google's original PageRank was
+On $C$ above this converges to $\lambda = 3$ and $\pm\frac{1}{\sqrt 2}(1, 1)$. It only settles if one
+eigenvalue is strictly the largest in size; a 90° rotation, for example, just keeps turning the vector. Google's original PageRank was
 power iteration on the web's link matrix, and it only needs matrix-vector products, which is why it
 scales to huge matrices.
 
@@ -123,7 +126,7 @@ def pca(X, k):
 That last line is a change of basis (the eigenvectors are orthonormal, so $P^{-1} = P^T$) that then keeps
 only the $k$ most important coordinates.
 
-**Why an AI engineer cares:** text embeddings (week 8 onwards) have hundreds or thousands of
+**Why an AI engineer cares:** text embeddings (weeks 7 and 9) have hundreds or thousands of
 dimensions. PCA to 2-D is the quickest way to plot them and see whether similar documents cluster.
 The ratio of the top eigenvalues to their total tells you how much of the variance a few directions
 capture. Libraries such as scikit-learn compute the same thing through the SVD, a close relative of the
@@ -134,7 +137,7 @@ eigendecomposition.
 - Change of basis: $\mathbf{v} = B\mathbf{c}$ and $\mathbf{c} = B^{-1}\mathbf{v}$; same vector, new coordinates.
 - $A\mathbf{v} = \lambda\mathbf{v}$: eigenvectors keep their direction, eigenvalues are the scale factors; $\det(A - \lambda I) = 0$.
 - `np.linalg.eig` in general; `eigh` for symmetric matrices (real, perpendicular, ascending); eigenvectors are the columns.
-- $A = PDP^{-1}$: in the eigenbasis the matrix just scales.
+- $A = PDP^{-1}$ (if $A$ has $n$ independent eigenvectors): in the eigenbasis the matrix just scales.
 - Power iteration finds the dominant eigenvector with only matrix-vector products.
 - PCA = eigenvectors of the covariance matrix; eigenvalues are the variances along them.
 

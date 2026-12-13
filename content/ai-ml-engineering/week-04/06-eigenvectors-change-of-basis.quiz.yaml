@@ -18,8 +18,8 @@ questions:
   - id: q3
     type: mcq
     prompt: "A matrix has an eigenvalue of 0. What follows?"
-    choices: ["It's the identity", "It squashes some direction flat, so it has no inverse",
-              "All its eigenvectors are zero", "It's symmetric"]
+    choices: ["It leaves every vector unchanged, like the identity", "It squashes some direction flat, so it has no inverse",
+              "All its eigenvectors are the zero vector", "It's symmetric, so its inverse is its transpose"]
     answer: 1
     explain: "Av = 0 for a nonzero v means information is lost; det(A) = 0."
 
@@ -32,8 +32,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "In PCA, what does the largest eigenvalue of the covariance matrix represent?"
-    choices: ["The number of features", "The variance of the data along the first principal component",
-              "The mean of the data", "The correlation between the first two features"]
+    choices: ["The number of features that are worth keeping for the model", "The variance of the data along the first principal component",
+              "The mean of the data along the first principal component", "The correlation between the first two features"]
     answer: 1
     explain: "Each eigenvalue is the variance along its eigenvector."
 

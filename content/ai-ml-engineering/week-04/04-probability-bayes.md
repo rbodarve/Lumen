@@ -101,8 +101,9 @@ Only about **15%**. The test is decent, but healthy people outnumber ill ones 99
 alarms swamp the true positives. Picture 1,000 people: 10 are ill (9 test positive), 990 are healthy
 (about 50 test positive); of about 59 positives, only 9 are ill.
 
-Evidence accumulates: if a second, independent test is also positive, use 0.154 as the new prior and
-apply the rule again. The posterior jumps to about 0.77.
+Evidence accumulates: if a second test is also positive, use 0.154 as the new prior and apply the rule again.
+The posterior jumps to about 0.77. This assumes the two tests are **independent given the illness**: for a person whose
+health you know, one result tells you nothing about the other.
 
 This "rare event" effect matters in AI engineering too: a guardrail that flags 5% of harmless prompts
 will mostly produce false alarms if real attacks are 1 in 1,000 prompts.

@@ -10,7 +10,7 @@ cards:
     back: "$\\mathbf{c} = B^{-1}\\mathbf{v}$ (np.linalg.solve(B, v)); back again with $\\mathbf{v} = B\\mathbf{c}$."
   - id: c4
     front: "Eigendecomposition"
-    back: "$A = PDP^{-1}$: P holds eigenvectors as columns, D the eigenvalues; so $A^k = PD^kP^{-1}$."
+    back: "$A = PDP^{-1}$: P holds eigenvectors as columns, D the eigenvalues; so $A^k = PD^kP^{-1}$. Needs n independent eigenvectors."
   - id: c5
     front: "Power iteration"
     back: "Repeat v ← Av / ‖Av‖; converges to the eigenvector with the largest |λ|."

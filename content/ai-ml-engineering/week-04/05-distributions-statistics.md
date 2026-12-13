@@ -61,7 +61,7 @@ rolls = rng.integers(1, 7, size=100_000)
 rolls.mean(), rolls.var()                    # ≈ 3.5, ≈ 2.92 (sample estimates)
 ```
 
-The first two lines are the *distribution's* values; `rolls.mean()` is a *sample* estimate that gets closer
+`mean` and `var` are the *distribution's* exact values; `rolls.mean()` is a *sample* estimate that gets closer
 as the sample grows. Two useful rules: $\mathbb{E}[aX + b] = a\,\mathbb{E}[X] + b$, and
 $\operatorname{Var}[aX + b] = a^2 \operatorname{Var}[X]$ (shifting doesn't change spread).
 
@@ -117,7 +117,8 @@ Every output is positive and they sum to 1. For logits $[2, 1, 0]$: about $[0.66
 - $T = 2$ flattens it to about $[0.506, 0.307, 0.186]$: more varied, riskier text.
 - As $T \to 0$, all the mass goes to the top token (greedy decoding).
 
-That's what the `temperature` setting in every LLM API does. **Numerical tip:** $e^{1000}$ overflows, so
+That's what the `temperature` setting in many LLM APIs does (some reasoning models don't let you change it). $T = 0$ would
+divide by zero, so software treats it as a special case: take the top token. **Numerical tip:** $e^{1000}$ overflows, so
 subtract the largest logit first. It doesn't change the result, because the factor $e^{-\max}$ cancels
 between numerator and denominator:
 

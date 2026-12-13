@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "In $\\mathbf{w} \\leftarrow \\mathbf{w} - \\eta\\nabla L$, why is the gradient subtracted?"
-    choices: ["To keep weights small", "The gradient points uphill, so subtracting moves downhill",
-              "It's a convention with no effect", "To make the loss increase"]
+    choices: ["The gradient is always positive, so subtracting keeps weights small", "The gradient points uphill, so subtracting moves downhill",
+              "It's a convention: adding it would work just as well", "To make the loss increase"]
     answer: 1
     explain: "∇L is the direction of steepest increase; the negative is steepest decrease."
     source: {id: mml-book, scope: "7.1 Optimization Using Gradient Descent", page: 233}
@@ -11,7 +11,7 @@ questions:
   - id: q2
     type: mcq
     prompt: "Minimising $(w-3)^2$ with learning rate $\\eta = 1.1$ starting at $w = 0$. What happens?"
-    choices: ["Converges to 3", "Converges slowly", "Diverges: each step overshoots further", "Stops at 0"]
+    choices: ["Converges to 3 in one step", "Converges slowly, from one side", "Diverges: each step overshoots further", "Stops at 0, where the gradient is zero"]
     answer: 2
     explain: "Each step multiplies the distance to 3 by 1 − 2η = −1.2, so |distance| grows 20% per step."
 
@@ -31,8 +31,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Why standardise features before gradient descent?"
-    choices: ["It's required by NumPy", "It makes the loss surface rounder, so one learning rate suits all directions",
-              "It removes outliers", "It makes the loss convex"]
+    choices: ["NumPy can only multiply matrices whose columns are standardised", "It makes the loss surface rounder, so one learning rate suits all directions",
+              "It removes outliers, so the model sees only typical examples", "It makes any loss convex, so there is only one minimum"]
     answer: 1
     explain: "Very differently scaled features create long narrow valleys where GD zig-zags or crawls."
 

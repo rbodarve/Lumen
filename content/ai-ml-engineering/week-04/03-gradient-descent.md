@@ -76,8 +76,8 @@ np.linalg.lstsq(X, y, rcond=None)[0]              # the exact least-squares answ
 ```
 
 For linear regression an exact solution exists, so GD is overkill here. It's the right thing to learn on,
-though, because you can check it against the exact answer. For neural networks, which have no exact
-solution, gradient descent is all there is.
+though, because you can check it against the exact answer. Neural networks have no such
+formula, so in practice they are trained with gradient descent and its variants.
 
 **Feature scaling matters.** If one feature ranges over 0-1 and another over 0-10,000, the loss surface
 is a long narrow valley: a learning rate small enough for the steep direction crawls along the flat one.
@@ -89,6 +89,8 @@ Computing the gradient over millions of examples for every step is expensive. **
 descent (SGD)** estimates the gradient from a small random **mini-batch** (say 32-512 examples) each step:
 
 ```python
+lr, steps = 0.01, 5000
+w = np.zeros(2)
 for step in range(steps):
     idx = rng.choice(len(y), size=32, replace=False)
     w -= lr * 2 / 32 * X[idx].T @ (X[idx] @ w - y[idx])
@@ -108,8 +110,8 @@ A **convex** function is bowl-shaped: any local minimum is the global minimum, s
 learning rate finds the best answer. Linear regression's MSE and logistic regression's loss are convex.
 
 Neural-network losses are **not** convex: they have many local minima and flat saddle regions. GD
-finds *a good* solution, not provably *the best*. Remarkably, in very high dimensions the local minima
-found tend to be almost as good as each other, which is why deep learning works at all. It's also why
+finds *a good* solution, not provably *the best*. In practice, large networks trained from different
+starting points tend to reach similarly good losses, which is one reason deep learning works as well as it does. It's also why
 random initialisation seeds and learning-rate choices change results.
 
 ## Summary
