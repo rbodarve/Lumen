@@ -6,7 +6,7 @@ order: 2
 minutes: 40
 objectives:
   - describe data, preprocessing, setup, algorithms, training, metrics and baselines in the guide's order
-  - record the facts a replication needs: versions, seeds, split sizes, hyperparameters and class balance
+  - "record the facts a replication needs: versions, seeds, split sizes, hyperparameters and class balance"
   - justify each choice in one sentence, including one rejected alternative
   - draw the pipeline as a framework figure that matches the text
 sources:

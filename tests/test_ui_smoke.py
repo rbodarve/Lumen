@@ -5,6 +5,13 @@ from datetime import date
 import pytest
 
 pytest.importorskip("PySide6.QtWidgets")
+from datetime import timedelta
+
+from PySide6.QtCore import QUrl
+from qt_helpers import answer_first_question, page_text, wait_for
+
+from lumen import checker
+from lumen.study import Question
 
 
 def test_complete_note_bookmark_and_time(win):
@@ -34,7 +41,6 @@ def test_quiz_ignores_empty_answer(win):
 
 
 def _short_quiz(win, typed):
-    from lumen.study import Question
     q = Question(id="s1", lesson_id="w01-00-welcome", type="short", prompt="Name it.", choices=[], answer=["for loop"])
     win.quiz.start([q], "t")
     win.quiz.line.setText(typed)
@@ -94,7 +100,6 @@ def test_quiz_source_links_are_handled(win):
 
 def test_exercise_tracking_and_auto_check(win, tmp_path, monkeypatch):
     from PySide6.QtCore import QUrl
-    from lumen import checker
     monkeypatch.setattr(checker, "work_file", lambda lid, week, eid, root=None: tmp_path / "work" / f"{lid}__{eid}.py")
     lesson = win.course.lesson("w01-00-welcome")
     lid = lesson.id
@@ -136,3 +141,102 @@ def test_orphan_cards_not_counted(win):
     win.db.activate_cards({"gone-lesson": ["gone-lesson:c1"]}, date.today().isoformat())
     win._update_card_count()
     assert win.act_cards.text() == "Review cards (0)"
+
+
+def test_pace_in_stats_uses_the_plan_length(win):
+    win.db.set_setting("start_date", (date.today() - timedelta(days=28)).isoformat())
+    win.db.set_setting("total_weeks", "13")
+    short = win.stats()["expected_week"]
+    win.db.set_setting("total_weeks", "26")
+    assert win.stats()["expected_week"] < short
+
+
+def test_verify_button_follows_content_flag(win):
+    lesson = next(l for l in win.course.lessons if l.verified)
+    win._select_lesson(lesson.id)
+    assert win.act_verified.isChecked() and win.act_verified.text() == "✓ Verified"
+    assert not win.act_verified.isEnabled()  # the lesson file says verified; a tick can't undo that
+
+
+def test_page_header_updates_after_mark_complete(win):
+    win.show()
+    lid = win.course.lessons[0].id
+    win._select_lesson(lid)
+    assert wait_for(lambda: "Week 1" in page_text(win))
+    win.act_complete.trigger()
+    assert wait_for(lambda: "✓ completed" in page_text(win))
+    win.act_complete.trigger()
+    assert wait_for(lambda: "✓ completed" not in page_text(win))
+
+
+def test_reopening_current_lesson_highlights_it(win):
+    lid = win.course.lessons[1].id
+    win._select_lesson(lid)
+    win.show_home()
+    assert not win.tree.selectedItems()
+    win._select_lesson(lid)  # e.g. a bookmark link on the home page
+    assert win.current_lesson == lid
+    assert [i.data(0, 257) for i in win.tree.selectedItems()] == [lid]
+
+
+def test_set_pace_keeps_the_library_page(win, monkeypatch):
+    from lumen.ui import main_window
+    monkeypatch.setattr(main_window.PaceDialog, "exec", lambda self: 1)
+    shown = []
+    win.show_library()
+    monkeypatch.setattr(win, "show_home", lambda: shown.append("home"))
+    win._set_pace()
+    assert shown == []
+    win._home_shown = True
+    win._set_pace()
+    assert shown == ["home"]
+
+
+def test_shortcuts_avoid_quit_and_new(win):
+    assert win.act_quiz.shortcut().toString() == "Ctrl+T"
+    assert win.act_notes.shortcut().toString() == "Ctrl+Shift+N"
+
+
+def test_empty_search_says_so(win):
+    win.run_search("   ")
+    assert "Type a word" in win.statusBar().currentMessage()
+
+
+def test_leaving_a_quiz_asks_first(win, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+    asked = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: asked.append(1) or QMessageBox.StandardButton.No)
+    answer_first_question(win)
+    win.show_home()
+    win.quiz.btn_back.click()
+    assert len(asked) == 2 and win.stack.currentWidget() is win.quiz  # "No" keeps the quiz
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: asked.append(1) or QMessageBox.StandardButton.Yes)
+    win.show_home()
+    assert len(asked) == 3 and win.stack.currentWidget() is win.view
+
+
+def test_unstarted_quiz_leaves_without_asking(win, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: pytest.fail("asked without answers"))
+    win._select_lesson(win.course.lessons[0].id)
+    win.act_quiz.trigger()
+    win.show_home()
+    assert win.stack.currentWidget() is win.view
+
+
+def test_uncompleted_lesson_hides_its_cards(win):
+    lesson = next(l for l in win.course.lessons if l.cards)
+    win._select_lesson(lesson.id)
+    win.act_complete.trigger()
+    ids = {card.key for card in lesson.cards}
+    assert ids <= {card.key for card in win._due_cards()}
+    win.act_complete.trigger()  # un-complete
+    assert not ids & {card.key for card in win._due_cards()}
+    assert all(win.db.card_state(i) for i in ids)  # schedule kept for when the lesson is completed again
+    win.act_complete.trigger()
+    assert ids <= {card.key for card in win._due_cards()}
+
+
+@pytest.mark.parametrize("url", ["lumen:resolve?id=abc", "lumen:transcript?id=x&n=abc"])
+def test_malformed_links_are_ignored(win, url):
+    win._on_link(QUrl(url))  # no exception

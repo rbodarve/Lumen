@@ -6,7 +6,7 @@ order: 2
 minutes: 40
 objectives:
   - explain why least squares cannot fit a line on the log-odds axis
-  - follow the slides' procedure: project points onto a candidate line, convert to probabilities, multiply likelihoods
+  - "follow the slides' procedure: project points onto a candidate line, convert to probabilities, multiply likelihoods"
   - compute a likelihood and log-likelihood for a small example by hand
   - derive the sigmoid from the logit equation
 sources:

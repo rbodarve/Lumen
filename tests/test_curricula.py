@@ -1,14 +1,12 @@
 from lumen import paths
-from lumen.content import list_curricula, load_course
+from lumen.content import list_curricula
 from lumen.db import Database
 from lumen.study import progress_line
 
 
-def test_every_curriculum_loads_without_problems():
-    ids = list_curricula()
-    assert paths.DEFAULT_CURRICULUM in ids
-    for cid in ids:
-        course = load_course(paths.content_dir(cid))
+def test_every_curriculum_loads_without_problems(courses):
+    assert paths.DEFAULT_CURRICULUM in courses
+    for cid, course in courses.items():
         assert course.name and course.name != cid
         assert course.problems == []
 
@@ -45,18 +43,11 @@ def test_picker_tile_opens_its_curriculum(app):
     picker.close()
 
 
-def test_switch_curriculum_menu_calls_back(app, tmp_path):
-    from lumen.search import SearchIndex
-    from lumen.ui.main_window import MainWindow
+def test_switch_curriculum_menu_calls_back(make_win):
+    from qt_helpers import switch
     calls = []
-    db, si = Database(tmp_path / "t.db"), SearchIndex(tmp_path / "s.db")
-    w = MainWindow(load_course(), db, si, on_switch=lambda: calls.append(1))
-    menu = w.menuBar().actions()[0].menu()
-    next(a for a in menu.actions() if a.text().startswith("Switch curriculum")).trigger()
+    switch(make_win(on_switch=lambda: calls.append(1)))
     assert calls == [1]
-    w.close()
-    db.close()
-    si.close()
 
 
 def test_progress_line():

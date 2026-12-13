@@ -63,6 +63,11 @@ def ensure_file(path: Path, starter: str, title: str = "") -> bool:
     return True
 
 
+def all_passed(run: dict) -> bool:
+    """A run counts as passed when every check passed and nothing raised (also for runs stored by older versions)."""
+    return bool(run["total"]) and run["passed"] == run["total"] and not run.get("error")
+
+
 def run_checks(path: Path, checks: list[dict], timeout: int = TIMEOUT_S) -> dict:
     """Run the checks against the learner's file. Returns {passed, total, results[], error, output}."""
     total = len(checks)

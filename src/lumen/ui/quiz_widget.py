@@ -7,11 +7,11 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QRadioButton,
                                QVBoxLayout, QWidget)
 
-from lumen import library
+from lumen.content import Course
 from lumen.db import Database
 from lumen.render import markdown_to_html, page
-from lumen.views import _q
 from lumen.study import Question, grade
+from lumen.views import open_link, res_link
 from lumen.ui.common import fit_view_height, show_html, web_view
 
 
@@ -26,9 +26,11 @@ def _answer_text(q: Question) -> str:
 class QuizWidget(QWidget):
     finished = Signal()
 
-    def __init__(self, db: Database, resources: dict, parent=None):
+    def __init__(self, db: Database, course: Course, parent=None):
         super().__init__(parent)
-        self.db, self.resources = db, resources
+        self.db, self.course = db, course
+        self.group: QButtonGroup | None = None  # choice buttons of an mcq/multi question
+        self.line: QLineEdit | None = None      # answer box of a short question
         self.questions: list[Question] = []
         self.title = ""
         self.i = self.score = 0
@@ -99,8 +101,8 @@ class QuizWidget(QWidget):
         self._fit_view()
         self._show_verdict_buttons(False)
         q = self.questions[self.i]
-        self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")
-        body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt)
+        self._show_progress()
+        body = self._question_html()
         if q.type == "multi":
             body += "<p class='meta'>Choose all that apply.</p>"
         show_html(self.view, page(body, title=self.title))
@@ -140,14 +142,14 @@ class QuizWidget(QWidget):
             return
         ok = grade(q, response)
         self.checked = True
-        for b in (getattr(self, "group", None) and self.group.buttons()) or []:
+        for b in self.group.buttons() if self.group else []:
             b.setEnabled(False)
         if q.type == "short":
             self.line.setEnabled(False)
         self.btn_check.setEnabled(False)
         if q.type == "short" and not ok:
             # Exact match missed, but a paraphrase may still be right: the learner decides.
-            body = (f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt)
+            body = (self._question_html()
                     + f"<p>Your answer: <b>{html.escape(response)}</b></p>"
                     + f"<p>Accepted answer: <b>{html.escape(_answer_text(q))}</b></p><p>Was I right?</p>")
             show_html(self.view, page(body, title=self.title))
@@ -163,18 +165,23 @@ class QuizWidget(QWidget):
         verdict = "<p style='color:#1a7f37;font-weight:600'>✓ Correct</p>" if ok else \
                   f"<p style='color:#cf222e;font-weight:600'>✗ Not quite. Answer: {html.escape(_answer_text(q))}</p>"
         extra = markdown_to_html(q.explain) if q.explain else ""
-        if q.source and q.source.get("id") in self.resources:
-            rid = q.source["id"]
-            link = f"<a href='lumen:resource?id={_q(rid)}'>{html.escape(self.resources[rid].get('title', rid))}</a>"
-            page_no = q.source.get("page")
-            if page_no is not None and str(page_no).isdigit() and library.local_path(self.resources[rid]):
-                link += f" <a class='tag' href='lumen:open?id={_q(rid)}&page={int(page_no)}'>open p. {int(page_no)}</a>"
+        if q.source and q.source.get("id") in self.course.resources:
+            rid, page_no = q.source["id"], q.source.get("page")
+            link = res_link(self.course, rid)
+            if page_no is not None and str(page_no).isdigit():  # only a page reference gets an "open" tag here
+                link += open_link(self.course, rid, page_no)
             extra += f"<p class='meta'>See: {link}{': ' + html.escape(q.source.get('scope', '')) if q.source.get('scope') else ''}</p>"
-        body = f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(q.prompt) + verdict + extra
+        body = self._question_html() + verdict + extra
         self.feedback = True
         self._fit_view()
         show_html(self.view, page(body, title=self.title))
         self.btn_next.setEnabled(True)
+        self._show_progress()
+
+    def _question_html(self) -> str:
+        return f"<h2>Question {self.i + 1}</h2>" + markdown_to_html(self.questions[self.i].prompt)
+
+    def _show_progress(self) -> None:
         self.progress.setText(f"{self.title} · question {self.i + 1} of {len(self.questions)} · score {self.score}")
 
     def _show_verdict_buttons(self, on: bool) -> None:
@@ -202,6 +209,6 @@ class QuizWidget(QWidget):
             w = self.inputs.takeAt(0).widget()
             if w:
                 w.deleteLater()
-        if getattr(self, "group", None) is not None:
+        if self.group is not None:
             self.group.deleteLater()
         self.group = None

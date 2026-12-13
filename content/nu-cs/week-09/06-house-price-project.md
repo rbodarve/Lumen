@@ -5,7 +5,7 @@ week: 9
 order: 6
 minutes: 45
 objectives:
-  - run a full regression workflow: split, explore, prepare, compare models by cross-validation, test once, interpret
+  - "run a full regression workflow: split, explore, prepare, compare models by cross-validation, test once, interpret"
   - compare LinearRegression, Ridge and Lasso inside one leak-free pipeline
   - report test error in the original units with a baseline, and interpret coefficients honestly
   - list the checks that catch the common mistakes of this week

@@ -6,14 +6,16 @@ Notes are searched straight from lumen.db so they're always current.
 """
 from __future__ import annotations
 
+import hashlib
+import inspect
 import re
-import sqlite3
 from pathlib import Path
 
 import yaml
 
 from lumen import paths
 from lumen.content import Course
+from lumen.db import connect
 
 CHUNK_WORDS = 400  # source texts are split into passages so results point near the right place
 
@@ -37,9 +39,7 @@ def plain_text(md: str) -> str:
 
 class SearchIndex:
     def __init__(self, path: Path | str):
-        if str(path) != ":memory:":
-            Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(path))
+        self.conn = connect(path)
         self.conn.executescript(
             "CREATE VIRTUAL TABLE IF NOT EXISTS docs USING fts5(kind UNINDEXED, ref UNINDEXED, loc UNINDEXED, title, body,"
             " tokenize='porter unicode61');"
@@ -53,8 +53,16 @@ class SearchIndex:
         return r[0] if r else None
 
     def index_course(self, course: Course) -> None:
+        """(Re)index the lessons, quizzes, cards and exercises; skipped when nothing that is indexed has changed."""
+        stamp = hashlib.sha256(repr([(l.id, l.title, l.body, [(q.prompt, q.choices, q.explain) for q in l.questions],
+                                      [(c.front, c.back) for c in l.cards], [(x.title, x.prompt, x.hints) for x in l.exercises])
+                                     for l in course.lessons]).encode()
+                               + inspect.getsource(plain_text).encode()).hexdigest()
+        if self._meta("course_stamp") == stamp:
+            return
         with self.conn:
             self.conn.execute("DELETE FROM docs WHERE kind IN ('lesson', 'question', 'card', 'exercise')")
+            self.conn.execute("INSERT OR REPLACE INTO meta VALUES ('course_stamp', ?)", (stamp,))
             for l in course.lessons:
                 body = plain_text(l.body)
                 if body.startswith(l.title):  # the body opens with the title as an H1; don't say it twice

@@ -5,7 +5,7 @@ import html
 from pathlib import Path
 from urllib.parse import quote
 
-from lumen import library, paths
+from lumen import checker, library, paths
 from lumen.content import Course, Lesson, Week
 from lumen.db import local_date
 from lumen.render import markdown_to_html, page
@@ -78,7 +78,7 @@ def exercise_key(lesson: Lesson, x) -> str:
 
 
 def _run_html(run: dict) -> str:
-    ok = run["passed"] == run["total"] and run["total"] > 0 and not run.get("error")
+    ok = checker.all_passed(run)
     head = (f"<p class='check {'pass' if ok else 'fail'}'>{'✓' if ok else '✗'} Checks: {run['passed']} of {run['total']} passed"
             f"{' — marked done' if ok else ''}</p>")
     items = "".join(f"<li class='{'pass' if r['ok'] else 'fail'}'>{'✓' if r['ok'] else '✗'} {e(r['name'])}"
@@ -236,8 +236,9 @@ def resource_page(course: Course, rid: str) -> str:
     actions = []
     if lp:
         actions.append(f"<a href='lumen:open?id={_q(rid)}'>Open offline copy</a>")
-    for i, t in enumerate(library.transcript_files(r)):
-        actions.append(f"<a href='lumen:transcript?id={_q(rid)}&n={i}'>Transcript{f' {i + 1}' if len(library.transcript_files(r)) > 1 else ''}</a>")
+    transcripts = library.transcript_files(r)
+    for i in range(len(transcripts)):
+        actions.append(f"<a href='lumen:transcript?id={_q(rid)}&n={i}'>Transcript{f' {i + 1}' if len(transcripts) > 1 else ''}</a>")
     if r.get("url"):
         actions.append(f"<a href='{e(r['url'])}'>Open online (in your browser)</a>")
     if r.get("video"):
@@ -315,7 +316,7 @@ def search_page(course: Course, query: str, results: list[dict], notes: list) ->
     body = [f"<h1>Search: {e(query)}</h1>"]
     if notes:
         body.append("<h2>Your notes</h2><ul>" + "".join(
-            f"<li><a href='lumen:lesson?id={_q(n['lesson_id'])}'>{e(getattr(course.lesson(n['lesson_id']), 'title', n['lesson_id']))}</a>: "
+            f"<li><a href='lumen:lesson?id={_q(n['lesson_id'])}'>{e(course.lesson_title(n['lesson_id']))}</a>: "
             f"{e(n['body'][:160])}</li>" for n in notes) + "</ul>")
     groups = {"lesson": "Lessons", "exercise": "Exercises", "card": "Flashcards", "question": "Quiz questions", "source": "Library (full text)"}
     for kind, label in groups.items():
@@ -348,7 +349,7 @@ def reports_page(course: Course, reports: list) -> str:
     if not reports:
         body.append("<p>No open reports.</p>")
     for r in reports:
-        title = getattr(course.lesson(r["lesson_id"]), "title", r["lesson_id"])
+        title = course.lesson_title(r["lesson_id"])
         body.append(f"<div class='meta' style='margin:.8em 0'><b><a href='lumen:lesson?id={_q(r['lesson_id'])}'>{e(title)}</a></b>"
                     f" · {e(local_date(r['created_at']))}<br>{e(r['body'])}<br><a href='lumen:resolve?id={r['id']}'>Mark resolved</a></div>")
     return page("".join(body), title="Problem reports")
@@ -358,4 +359,4 @@ def bookmarks_html(course: Course, ids: list[str]) -> str:
     if not ids:
         return ""
     return "<h2>Bookmarks</h2><ul>" + "".join(
-        f"<li><a href='lumen:lesson?id={_q(i)}'>{e(getattr(course.lesson(i), 'title', i))}</a></li>" for i in ids) + "</ul>"
+        f"<li><a href='lumen:lesson?id={_q(i)}'>{e(course.lesson_title(i))}</a></li>" for i in ids) + "</ul>"

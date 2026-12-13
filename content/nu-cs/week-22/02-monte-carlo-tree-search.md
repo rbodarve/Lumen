@@ -6,7 +6,7 @@ order: 2
 minutes: 45
 objectives:
   - explain why exhaustive game-tree search fails for large games
-  - describe the four phases of MCTS: selection, expansion, simulation, backpropagation
+  - "describe the four phases of MCTS: selection, expansion, simulation, backpropagation"
   - compute the UCT score and explain its two terms
   - run MCTS on a small game and relate the number of iterations to the quality of the move
 sources:

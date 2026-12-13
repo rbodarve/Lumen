@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (QApplication, QDockWidget, QHeaderView, QInputDia
                                QTreeWidgetItem)
 
 from lumen import __version__, backup, checker, emblem, library, paths, settings, themes, views
-from lumen.content import Course, load_course
+from lumen.content import Course, load_course, load_course_cached
 from lumen.db import Database
 from lumen.search import SearchIndex
 from lumen.study import actual_week, expected_week, pace_message, streak, weak_lessons, week_quiz
@@ -37,12 +37,6 @@ def _shorten_label(text: str, limit: int) -> str:
         return text
     cut = text.rfind(" ", 0, limit)
     return (text[:cut] if cut > 0 else text[:limit]).rstrip(",") + "…"
-
-
-def _sync_toggle_label(action: QAction, off: str, on: str) -> None:
-    """Make a checkable action's own text say which state it's in (checked-button styling alone is easy
-    to miss on a plain text toolbar button)."""
-    action.setText(on if action.isChecked() else off)
 
 
 def open_folder(folder) -> None:
@@ -80,7 +74,7 @@ class MainWindow(QMainWindow):
         self.view.page().internalLink.connect(self._on_link)
         self._scroll_to: str | None = None  # element id to scroll to after the next page load (keeps your place)
         self.view.loadFinished.connect(self._after_load)
-        self.quiz = QuizWidget(db, course.resources)
+        self.quiz = QuizWidget(db, course)
         self.quiz.view.page().internalLink.connect(self._on_link)  # "See: <source>" links in quiz explanations
         self.quiz.finished.connect(self._back_to_page)
         self.cards = CardsWidget(db)
@@ -113,12 +107,17 @@ class MainWindow(QMainWindow):
         self.act_home = QAction("Home", self, triggered=self.show_home)
         self.act_library = QAction("Library", self, triggered=self.show_library)
         self.act_complete = QAction("Mark complete", self, checkable=True, shortcut=QKeySequence("Ctrl+D"))
-        self.act_complete.toggled.connect(self._toggle_complete)
+        self.act_complete.triggered.connect(self._toggle_complete)
         self.act_verified = QAction("Verify against sources", self, checkable=True)
         self.act_verified.setToolTip("Tick once you've checked this lesson against its sources")
-        self.act_verified.toggled.connect(self._toggle_verified)
+        self.act_verified.triggered.connect(self._toggle_verified)
         self.act_bookmark = QAction("☆ Bookmark", self, checkable=True, shortcut=QKeySequence("Ctrl+B"))
-        self.act_bookmark.toggled.connect(self._toggle_bookmark)
+        self.act_bookmark.triggered.connect(self._toggle_bookmark)
+        # `triggered` fires only for the user; the label follows every state change, including setChecked() in code
+        for act, (off, on) in ((self.act_complete, ("Mark complete", "✓ Completed")),
+                               (self.act_verified, ("Verify against sources", "✓ Verified")),
+                               (self.act_bookmark, ("☆ Bookmark", "★ Bookmarked"))):
+            act.toggled.connect(lambda checked, a=act, off=off, on=on: a.setText(on if checked else off))
         self.act_notes = self.notes_dock.toggleViewAction()
         self.act_notes.setText("Notes")
         self.act_notes.setShortcut(QKeySequence("Ctrl+Shift+N"))  # Ctrl+N means "New" in most apps
@@ -194,11 +193,17 @@ class MainWindow(QMainWindow):
                 "cards_due": len(self._due_cards()), "start": start.isoformat(),
                 "total_weeks": total_weeks, "days_per_week": per_week, "open_reports": len(self.db.open_error_reports())}
 
-    def show_home(self) -> None:
+    def _leave_lesson_ok(self) -> bool:
+        """Before a page that isn't a lesson: confirm leaving a quiz, then clear the lesson context."""
         if not self._leave_quiz_ok():
-            return
+            return False
         self.tree.clearSelection()
         self._set_context(None, None)
+        return True
+
+    def show_home(self) -> None:
+        if not self._leave_lesson_ok():
+            return
         known = {(q.lesson_id, q.id) for l in self.course.lessons for q in l.questions}
         weak = weak_lessons(self.db.quiz_accuracy_by_lesson(known), self.db.card_lapses_by_lesson(),
                             self.db.exercise_stats_by_lesson(self._exercise_keys()))
@@ -208,18 +213,12 @@ class MainWindow(QMainWindow):
         self._home_shown = True
 
     def show_library(self) -> None:
-        if not self._leave_quiz_ok():
-            return
-        self.tree.clearSelection()
-        self._set_context(None, None)
-        self._page(views.library_page(self.course))
+        if self._leave_lesson_ok():
+            self._page(views.library_page(self.course))
 
     def show_reports(self) -> None:
-        if not self._leave_quiz_ok():
-            return
-        self.tree.clearSelection()
-        self._set_context(None, None)
-        self._page(views.reports_page(self.course, self.db.open_error_reports()))
+        if self._leave_lesson_ok():
+            self._page(views.reports_page(self.course, self.db.open_error_reports()))
 
     # ---------- internal links (lumen:...) ----------
     def _on_link(self, url: QUrl) -> None:
@@ -283,8 +282,7 @@ class MainWindow(QMainWindow):
             finally:
                 QApplication.restoreOverrideCursor()
             self.db.record_run(key, lesson.id, run["passed"], run["total"], json.dumps(run))
-            passed = run["total"] and run["passed"] == run["total"] and not run.get("error")
-            if passed and self.db.exercise_statuses().get(key) != "needed_solution":  # passing after the solution is still "needed"
+            if checker.all_passed(run) and self.db.exercise_statuses().get(key) != "needed_solution":  # passing after the solution is still "needed"
                 self.db.set_exercise_status(key, lesson.id, "done")
         self._scroll_to = f"ex-{ex.id}"
         self.open_lesson(lesson.id)
@@ -345,12 +343,10 @@ class MainWindow(QMainWindow):
         if not text:
             self.statusBar().showMessage("Type a word to search for.", 5000)
             return
-        if not self._leave_quiz_ok():
+        if not self._leave_lesson_ok():
             return
         self._ensure_source_index()
         words = re.findall(r"\w+", text)
-        self.tree.clearSelection()
-        self._set_context(None, None)
         self._page(views.search_page(self.course, text, self.search.search(text), self.db.search_notes(words)))
 
     # ---------- tree ----------
@@ -398,7 +394,7 @@ class MainWindow(QMainWindow):
         if kind == "lesson":
             self.open_lesson(ident)
         elif kind == "week":
-            week = next(w for w in self.course.weeks if w.number == ident)
+            week = self.course.week(ident)
             self._set_context(None, week.number)
             self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
 
@@ -410,7 +406,12 @@ class MainWindow(QMainWindow):
         self.db.mark_started(lesson_id)
         self._set_context(lesson_id, lesson.week)
         self._page(views.lesson_page(self.course, lesson, lesson_id in self.db.completed_ids(),
-                                     lesson.verified or lesson_id in self.db.verified_ids(), self._ex_state(lesson)))
+                                     self._is_verified(lesson_id), self._ex_state(lesson)))
+
+    def _is_verified(self, lesson_id: str) -> bool:
+        """Verified in the lesson file, or ticked by the learner."""
+        lesson = self.course.lesson(lesson_id)
+        return bool(lesson and lesson.verified) or lesson_id in self.db.verified_ids()
 
     def _set_context(self, lesson_id: str | None, week: int | None) -> None:
         if self._note_timer.isActive():  # save pending edits for the previous lesson
@@ -419,46 +420,37 @@ class MainWindow(QMainWindow):
         self.current_lesson, self.current_week = lesson_id, week
         for a in (self.act_complete, self.act_verified, self.act_report, self.act_bookmark):
             a.setEnabled(lesson_id is not None)
-        content_verified = {l.id for l in self.course.lessons if l.verified}
-        if lesson_id in content_verified:
+        lesson = self.course.lesson(lesson_id) if lesson_id else None
+        if lesson and lesson.verified:
             self.act_verified.setEnabled(False)  # the lesson file says verified; a tick can't undo that
-        states = ((self.act_complete, self.db.completed_ids()), (self.act_verified, self.db.verified_ids() | content_verified),
-                  (self.act_bookmark, set(self.db.bookmarked_ids())))
-        for a, ids in states:
-            a.blockSignals(True)
-            a.setChecked(lesson_id in ids if lesson_id else False)
-            a.blockSignals(False)
-        _sync_toggle_label(self.act_complete, "Mark complete", "✓ Completed")
-        _sync_toggle_label(self.act_verified, "Verify against sources", "✓ Verified")
-        _sync_toggle_label(self.act_bookmark, "☆ Bookmark", "★ Bookmarked")
+        # setChecked fires `toggled` (labels follow) but not `triggered`, so nothing is written to the database
+        self.act_complete.setChecked(bool(lesson_id) and lesson_id in self.db.completed_ids())
+        self.act_verified.setChecked(bool(lesson_id) and self._is_verified(lesson_id))
+        self.act_bookmark.setChecked(bool(lesson_id) and lesson_id in self.db.bookmarked_ids())
         self.notes.blockSignals(True)
         self.notes.setPlainText(self.db.get_note(lesson_id) if lesson_id else "")
         self.notes.setReadOnly(lesson_id is None)
         self.notes.setPlaceholderText("Your notes for this lesson (saved automatically)." if lesson_id else "Open a lesson to take notes.")
         self.notes.blockSignals(False)
-        self._note_lesson = lesson_id
         self.act_quiz.setEnabled(bool(self._quiz_questions()))
         self.act_quiz.setText("Take week quiz" if lesson_id is None and week else "Take quiz")
 
     def _save_note(self) -> None:
-        if getattr(self, "_note_lesson", None):
-            self.db.set_note(self._note_lesson, self.notes.toPlainText())
+        if self.current_lesson:
+            self.db.set_note(self.current_lesson, self.notes.toPlainText())
 
     def _toggle_complete(self, checked: bool) -> None:
-        _sync_toggle_label(self.act_complete, "Mark complete", "✓ Completed")
         if self.current_lesson:
             self.db.set_completed(self.current_lesson, checked)
             self._activate_cards()
             self._refresh()
 
     def _toggle_verified(self, checked: bool) -> None:
-        _sync_toggle_label(self.act_verified, "Verify against sources", "✓ Verified")
         if self.current_lesson:
             self.db.set_verified(self.current_lesson, checked)
             self._refresh()
 
     def _toggle_bookmark(self, checked: bool) -> None:
-        _sync_toggle_label(self.act_bookmark, "☆ Bookmark", "★ Bookmarked")
         if self.current_lesson:
             self.db.toggle_bookmark(self.current_lesson)
 
@@ -473,15 +465,29 @@ class MainWindow(QMainWindow):
     def _refresh(self) -> None:
         """Update the course map and status after a change, without reloading the page (keeps your scroll position)."""
         lesson = self.current_lesson
-        self._build_tree()
         if lesson:
-            self.tree.blockSignals(True)
-            self._select_lesson(lesson, reload=False)
-            self.tree.blockSignals(False)
-            status = views.lesson_status(lesson in self.db.completed_ids(),
-                                         self.course.lesson(lesson).verified or lesson in self.db.verified_ids())
+            self._update_tree_week(self.course.lesson(lesson).week)
+            status = views.lesson_status(lesson in self.db.completed_ids(), self._is_verified(lesson))
             self.view.page().runJavaScript(f"var s=document.getElementById('lesson-status');"
                                            f"if(s) s.textContent={json.dumps(status)};")
+
+    def _update_tree_week(self, number: int) -> None:
+        """Re-label one week's lessons and its progress bar after a completion change (the rest of the tree stays)."""
+        done = self.db.completed_ids()
+        week = self.course.week(number)
+        for i in range(self.tree.topLevelItemCount()):
+            wi = self.tree.topLevelItem(i)
+            if wi.data(0, ROLE_ID) != number:
+                continue
+            for j, l in enumerate(week.lessons):
+                wi.child(j).setText(0, _shorten_label(("✓ " if l.id in done else "    ") + l.title, 40))
+            n_done = sum(1 for l in week.lessons if l.id in done)
+            title = f"Week {week.number}: {week.title}"
+            wi.setToolTip(0, title + f" ({n_done} of {len(week.lessons)} lessons done)")
+            self.tree.itemWidget(wi, 1).setValue(n_done)
+        total = len(self.course.lessons)
+        self.status.setText(f"{len(done & {l.id for l in self.course.lessons})} of {total} lessons completed")
+        self._update_card_count()
 
     def _select_lesson(self, lesson_id: str, reload: bool = True) -> None:
         for i in range(self.tree.topLevelItemCount()):
@@ -503,7 +509,7 @@ class MainWindow(QMainWindow):
         if self.current_lesson:
             self.open_lesson(self.current_lesson)
         elif self.current_week:  # e.g. after a week quiz: back to that week's page
-            week = next(w for w in self.course.weeks if w.number == self.current_week)
+            week = self.course.week(self.current_week)
             self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
         else:
             self.show_home()
@@ -514,7 +520,7 @@ class MainWindow(QMainWindow):
             lesson = self.course.lesson(self.current_lesson)
             return lesson.questions if lesson else []
         if self.current_week:
-            week = next(w for w in self.course.weeks if w.number == self.current_week)
+            week = self.course.week(self.current_week)
             return week_quiz([q for l in week.lessons for q in l.questions])
         return []
 
@@ -607,7 +613,7 @@ def run(argv: list[str] | None = None) -> int:
     pickers: list[CurriculumPicker] = []  # the picker on screen, if any (a fresh one each time, so progress is current)
 
     def open_curriculum(cid: str) -> MainWindow:
-        course = load_course(paths.content_dir(cid))
+        course = load_course_cached(paths.content_dir(cid))
         search = SearchIndex(paths.data_dir(cid) / "search.db")  # creates data/<cid>/ on first use
         search.index_course(course)
         win = MainWindow(course, Database(args.db or paths.db_path(cid)), search,
@@ -629,7 +635,7 @@ def run(argv: list[str] | None = None) -> int:
     if not (args.curriculum or args.open or args.action or args.db):
         show_picker()
         if args.screenshot:
-            QTimer.singleShot(1500, lambda: (pickers[-1].grab().save(args.screenshot), app.quit()))
+            QTimer.singleShot(1500, lambda: (pickers[-1].grab().save(args.screenshot), app.quit()))  # no web view to wait for
         return app.exec()
     win = open_curriculum(args.curriculum or paths.DEFAULT_CURRICULUM)
     if args.open:
@@ -645,17 +651,26 @@ def run(argv: list[str] | None = None) -> int:
     elif args.action == "search":
         win.search_box.setText(args.arg)
         win.run_search(args.arg)
-    elif args.action == "resource":
-        win._on_link(QUrl(f"lumen:resource?id={args.arg}"))
-    elif args.action == "open":
-        win._on_link(QUrl(f"lumen:open?id={args.arg}"))
+    elif args.action in ("resource", "open"):
+        win._on_link(QUrl(f"lumen:{args.action}?id={args.arg}"))
     elif args.action == "link":
         win._on_link(QUrl(args.arg))
     if args.screenshot:
         def snap():
             win.grab().save(args.screenshot)
             app.quit()
-        if args.scroll:
-            QTimer.singleShot(4000, lambda: win.view.page().runJavaScript(f"window.scrollTo(0, {args.scroll})"))
-        QTimer.singleShot(6500, snap)
+
+        done = []
+
+        def on_loaded(_ok=True):  # first of: the page finished loading, or the fallback timer (PDFs, slow pages)
+            if done:
+                return
+            done.append(True)
+            if args.scroll:
+                win.view.page().runJavaScript(f"window.scrollTo(0, {args.scroll})")
+            QTimer.singleShot(800, snap)  # a short pause lets KaTeX and the scroll paint
+
+        view = getattr(win.stack.currentWidget(), "view", win.view)  # quiz and cards screens have their own web view
+        view.loadFinished.connect(on_loaded)
+        QTimer.singleShot(6500, on_loaded)
     return app.exec()  # the open window's databases close with the process; every write is already committed

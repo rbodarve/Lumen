@@ -5,9 +5,8 @@ from pathlib import Path
 import pytest
 
 from lumen import library, paths, views
-from lumen.content import load_course
 from lumen.db import Database
-from lumen.search import SearchIndex, to_fts_query
+from lumen.search import SearchIndex, plain_text, to_fts_query
 
 
 def test_open_kind_and_root_guard(tmp_path: Path):
@@ -31,8 +30,7 @@ def test_notebook_and_mdx_conversion(tmp_path: Path):
     assert library.mdx_to_markdown("import X from 'y'\n<Card title='a'>Hello</Card>").strip() == "Hello"
 
 
-def test_transcript_lookup_for_a_series():
-    course = load_course(paths.CONTENT)
+def test_transcript_lookup_for_a_series(course):
     files = library.transcript_files(course.resources["yt-3b1b-essence-linear-algebra"])
     if not files:
         pytest.skip("transcripts are git-ignored: only present on the study machine")
@@ -45,8 +43,7 @@ def test_fts_query_is_safe():
     assert to_fts_query("a'b; DROP") == '"a" "b" "DROP"*'
 
 
-def test_course_search(tmp_path: Path):
-    course = load_course(paths.CONTENT)
+def test_course_search(course, tmp_path: Path):
     idx = SearchIndex(tmp_path / "s.db")
     idx.index_course(course)
     hits = idx.search("variable")
@@ -73,8 +70,7 @@ def test_notes_bookmarks_backup(tmp_path: Path):
     assert sqlite3.connect(tmp_path / "b" / "copy.db").execute("SELECT body FROM notes").fetchone()[0] == "keep me"
 
 
-def test_resource_and_library_pages():
-    course = load_course(paths.CONTENT)
+def test_resource_and_library_pages(course):
     page = views.resource_page(course, "think-python-3e")
     assert "Think Python" in page and "lumen:open?id=think-python-3e" in page
     online = views.resource_page(course, "web-khan-calculus")
@@ -82,3 +78,35 @@ def test_resource_and_library_pages():
     lib = views.library_page(course)
     assert "Week 1" in lib and "lumen:resource?id=" in lib
     assert "lumen:resource?id=think-python-3e" in views.lesson_page(course, course.lesson("w01-00-welcome"), False, False)
+
+
+def test_plain_text_strips_markdown_for_snippets():
+    md = ("## The problem it solves\n"
+          "Attention takes a **weighted average**, with `weights` from the content.\n"
+          "| $T$ | Resulting distribution |\n|---|---|\n| 0.7 | balanced |\n"
+          "- a bullet\n"
+          "See [the post](https://example.com/x).\n")
+    out = plain_text(md)
+    for noise in ("##", "**", "`", "|---|", "$", "](http"):
+        assert noise not in out, f"{noise!r} survived: {out!r}"
+    # the words themselves must remain, or search would stop matching them
+    for word in ("problem", "weighted", "average", "weights", "balanced", "bullet", "the post"):
+        assert word in out, f"{word!r} was lost: {out!r}"
+
+
+def test_lesson_snippets_have_no_markdown(course, tmp_path):
+    si = SearchIndex(tmp_path / "s.db")
+    si.index_course(course)
+    hits = [h for h in si.search("attention") if h["kind"] == "lesson"]
+    assert hits, "expected lesson hits for 'attention'"
+    for h in hits[:8]:
+        text = h["snippet"].replace("\x02", "").replace("\x03", "")
+        assert "**" not in text and "##" not in text, f"markdown in snippet: {text!r}"
+    si.close()
+
+
+def test_exercises_are_searchable(course, tmp_path):
+    from lumen.search import SearchIndex
+    idx = SearchIndex(tmp_path / "s.db")
+    idx.index_course(course)
+    assert any(h["kind"] == "exercise" for h in idx.search("greeting"))

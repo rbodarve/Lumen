@@ -6,7 +6,7 @@ order: 5
 minutes: 45
 objectives:
   - find the substring bug in the notebook's colour extractor and fix it with whole-word matching
-  - list the leaks in the notebook's pipeline: scaling before the split and choosing k on the test set
+  - "list the leaks in the notebook's pipeline: scaling before the split and choosing k on the test set"
   - explain why a min-max-scaled target makes the reported MSE hard to read
   - rebuild the pipeline with a ColumnTransformer and compare against a baseline
 sources:

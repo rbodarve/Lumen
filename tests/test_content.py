@@ -2,13 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from lumen import paths
-from lumen.content import load_course, load_lesson, split_front_matter
-
-
-@pytest.fixture(scope="module")
-def course():
-    return load_course(paths.CONTENT)
+from lumen import views
+from lumen.content import load_exercises, load_lesson, split_front_matter
 
 
 def test_curriculum_loads_13_weeks(course):
@@ -38,3 +33,24 @@ def test_lesson_missing_fields_raises(tmp_path: Path):
     f.write_text("---\ntitle: no id\n---\nbody\n", encoding="utf-8")
     with pytest.raises(ValueError):
         load_lesson(f)
+
+
+def test_sample_exercises_load_and_render(course):
+    lesson = course.lesson("w01-00-welcome")
+    exs = lesson.exercises
+    assert any(x.auto_checked for x in exs) and not all(x.auto_checked for x in exs)  # the sample shows both kinds
+    html = views.lesson_page(course, lesson, completed=False, verified=False)
+    assert "<h2 id='exercises'>Exercises</h2>" in html
+    assert html.count("<details class='hint'>") == sum(len(x.hints) for x in exs)
+    assert html.count("<details class='solution'>") == sum(1 for x in exs if x.solution)
+    assert html.count("status=done") == len(exs) and "lumen:exfile?" in html  # tracking buttons + create-file
+
+
+def test_exercise_duplicate_ids_rejected(tmp_path):
+    f = tmp_path / "01-x.exercises.yaml"
+    f.write_text("exercises:\n  - {id: a, prompt: p}\n  - {id: a, prompt: q}\n")
+    try:
+        load_exercises(f, "L")
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass

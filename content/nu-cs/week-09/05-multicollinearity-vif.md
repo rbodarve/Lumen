@@ -8,7 +8,7 @@ objectives:
   - explain what multicollinearity does to coefficients, standard errors and predictions
   - detect it with a correlation heat map and with the variance inflation factor (VIF)
   - compute VIF by regressing each predictor on the others
-  - choose a remedy: drop, combine, regularise, or accept it when only predictions matter
+  - "choose a remedy: drop, combine, regularise, or accept it when only predictions matter"
 sources:
   - {id: nu-ccmaclrl, scope: "4 - Multiple Linear Regression/implementation/house_prices_example/house_price_prediction_using_MLR.ipynb (step 4: feature selection, check for multicollinearity with .corr() and a heat map)"}
   - {id: nu-ccmaclrl, scope: "4 - Multiple Linear Regression/implementation/delivery_time_example/deliverytime.ipynb (independent variable vs independent variable: this is multicollinearity)"}

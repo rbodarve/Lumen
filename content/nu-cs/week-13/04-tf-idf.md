@@ -7,7 +7,7 @@ minutes: 40
 objectives:
   - compute term frequency, inverse document frequency and TF-IDF by hand
   - explain why a word that appears in every document gets weight zero (or one)
-  - reproduce scikit-learn's TfidfVectorizer values: smoothed IDF, raw counts and L2 normalisation
+  - "reproduce scikit-learn's TfidfVectorizer values: smoothed IDF, raw counts and L2 normalisation"
   - choose between counts and TF-IDF as input to Naive Bayes
 sources:
   - {id: nu-ccmaclrl, scope: "6 - Naive Bayes/implementation/CountVectorizer_vs_TfidfVectorizer.ipynb (TfidfVectorizer, example 1: TF and IDF tables)"}

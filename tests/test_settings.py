@@ -56,15 +56,14 @@ def test_badges():
     assert emblem.badge("Statistics") == "S"
 
 
-def test_every_curriculum_has_its_emblem_file(app):
-    from lumen import paths
-    from lumen.content import list_curricula, load_course
+def test_every_curriculum_has_its_emblem_file(app, courses):
     from PySide6.QtGui import QImage
-    for cid in list_curricula():
+
+    from lumen import paths
+    for cid, course in courses.items():
         f = paths.content_dir(cid) / "emblem.png"
         assert f.exists(), f"{cid}: run tools/make_emblems.py"
         assert QImage(str(f)).size().width() == 512
-        course = load_course(paths.content_dir(cid))
         assert len(emblem.badge(course.name, course.badge)) == 2
 
 
@@ -89,6 +88,7 @@ def test_show_html_applies_text_size(app):
 
 def test_gear_opens_dialog_and_saves(app, monkeypatch):
     from PySide6.QtWidgets import QDialog
+
     from lumen.ui import picker as picker_mod
     from lumen.ui.settings_dialog import SettingsDialog
 

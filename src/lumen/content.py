@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 
 import yaml
@@ -79,8 +80,19 @@ class Course:
     badge: str = ""  # two letters for the emblem; empty: taken from the name
     content_dir: Path | None = None
 
+    @cached_property
+    def _by_id(self) -> dict[str, Lesson]:
+        return {l.id: l for w in self.weeks for l in w.lessons}
+
     def lesson(self, lesson_id: str) -> Lesson | None:
-        return next((l for w in self.weeks for l in w.lessons if l.id == lesson_id), None)
+        return self._by_id.get(lesson_id)
+
+    def lesson_title(self, lesson_id: str) -> str:
+        """The lesson's title, or its id if the lesson no longer exists (e.g. old notes)."""
+        return getattr(self.lesson(lesson_id), "title", lesson_id)
+
+    def week(self, number: int) -> Week:
+        return next(w for w in self.weeks if w.number == number)
 
     @property
     def lessons(self) -> list[Lesson]:
@@ -109,13 +121,23 @@ def load_lesson(path: Path) -> Lesson:
                   verified=bool(meta.get("verified", False)))
 
 
-def load_quiz(path: Path, lesson_id: str) -> list[Question]:
+def _items(path: Path, key: str, kind: str) -> list[tuple[str, dict]]:
+    """The (id, item) pairs under `key` in a lesson's YAML side file; a repeated id is an error."""
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     out, ids = [], set()
-    for q in data.get("questions", []):
-        qid, qtype = str(q["id"]), q.get("type", "mcq")
-        if qid in ids:
-            raise ValueError(f"duplicate question id {qid!r}")
+    for item in data.get(key, []) or []:
+        iid = str(item["id"])
+        if iid in ids:
+            raise ValueError(f"duplicate {kind} id {iid!r}")
+        ids.add(iid)
+        out.append((iid, item))
+    return out
+
+
+def load_quiz(path: Path, lesson_id: str) -> list[Question]:
+    out = []
+    for qid, q in _items(path, "questions", "question"):
+        qtype = q.get("type", "mcq")
         if qtype not in QTYPES:
             raise ValueError(f"{qid}: unknown type {qtype!r}")
         choices = [str(c) for c in q.get("choices", [])]
@@ -126,32 +148,19 @@ def load_quiz(path: Path, lesson_id: str) -> list[Question]:
             raise ValueError(f"{qid}: multi answer must be a list of choice indexes")
         if qtype == "short":
             ans = [str(a) for a in (ans if isinstance(ans, list) else [ans])]
-        ids.add(qid)
         out.append(Question(id=qid, lesson_id=lesson_id, type=qtype, prompt=str(q["prompt"]), choices=choices,
                             answer=ans, explain=str(q.get("explain", "")), source=q.get("source")))
     return out
 
 
 def load_cards(path: Path, lesson_id: str) -> list[Card]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    out, ids = [], set()
-    for c in data.get("cards", []):
-        cid = str(c["id"])
-        if cid in ids:
-            raise ValueError(f"duplicate card id {cid!r}")
-        ids.add(cid)
-        out.append(Card(id=cid, lesson_id=lesson_id, front=str(c["front"]), back=str(c["back"])))
-    return out
+    return [Card(id=cid, lesson_id=lesson_id, front=str(c["front"]), back=str(c["back"]))
+            for cid, c in _items(path, "cards", "card")]
 
 
 def load_exercises(path: Path, lesson_id: str) -> list[Exercise]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    out, ids = [], set()
-    for x in data.get("exercises", []):
-        eid = str(x["id"])
-        if eid in ids:
-            raise ValueError(f"duplicate exercise id {eid!r}")
-        ids.add(eid)
+    out = []
+    for eid, x in _items(path, "exercises", "exercise"):
         checks = []
         for n, c in enumerate(x.get("checks", []) or [], 1):
             if isinstance(c, str):
@@ -220,3 +229,19 @@ def load_course(content_dir: Path | None = None) -> Course:
 def list_curricula() -> list[str]:
     """Ids of every curriculum: each folder under content/ that has a curriculum.yaml."""
     return [f.parent.name for f in sorted(paths.CURRICULA.glob("*/curriculum.yaml"))]
+
+
+_loaded: dict[str, tuple[tuple, Course]] = {}
+
+
+def load_course_cached(content_dir: Path) -> Course:
+    """load_course, reused while no file under content_dir has changed (the picker and a curriculum switch
+    would otherwise parse every lesson, quiz and card again)."""
+    files = [f.stat() for f in content_dir.rglob("*") if f.is_file()]
+    stamp = (len(files), max((st.st_mtime_ns for st in files), default=0), sum(st.st_size for st in files))
+    hit = _loaded.get(str(content_dir))
+    if hit and hit[0] == stamp:
+        return hit[1]
+    course = load_course(content_dir)
+    _loaded[str(content_dir)] = (stamp, course)
+    return course

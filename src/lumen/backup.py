@@ -14,7 +14,7 @@ def reports_markdown(db: Database, course: Course) -> str:
     rows = db.open_error_reports()
     out = [f"# Open problem reports ({len(rows)})\n"]
     for r in rows:
-        title = getattr(course.lesson(r["lesson_id"]), "title", r["lesson_id"])
+        title = course.lesson_title(r["lesson_id"])
         out.append(f"## {title}\n\n- lesson id: `{r['lesson_id']}`\n- report #{r['id']}, {local_date(r['created_at'])}\n\n{r['body']}\n")
     return "\n".join(out)
 
@@ -28,7 +28,7 @@ def make_backup(db: Database, course: Course, content_dir: Path, dest_root: Path
     notes = db.all_notes()
     md = [f"# Lumen notes, backed up {stamp}\n"]
     for n in notes:
-        md.append(f"## {getattr(course.lesson(n['lesson_id']), 'title', n['lesson_id'])}\n\n{n['body']}\n")
+        md.append(f"## {course.lesson_title(n['lesson_id'])}\n\n{n['body']}\n")
     files["notes"].write_text("\n".join(md), encoding="utf-8")
     files["reports"].write_text(reports_markdown(db, course), encoding="utf-8")
     shutil.copytree(content_dir, files["content"], dirs_exist_ok=True)

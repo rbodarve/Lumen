@@ -8,7 +8,7 @@ objectives:
   - apply the training-time preparation to an unlabelled test file with identical columns
   - write a submission file whose header and row order match the sample
   - explain why the sample submission is a baseline, not the answers
-  - plan a course project that meets the specification: question, data, comparison, figures and references
+  - "plan a course project that meets the specification: question, data, comparison, figures and references"
 sources:
   - {id: nu-ccmaclrl, scope: "Week 8/Exercise6.ipynb (dataset file, test file, sample submission file, generate results)"}
   - {id: nu-ccmaclrl, scope: "Week 8/Exercise6_Solved.ipynb (fill age, one-hot encode, logistic regression, generate results)"}

@@ -3,6 +3,7 @@ Module and date come from sources/the-batch-shortlist.md. Posts already in resou
 so the script can run after every review round. Then run tools/sum_core_hours.py on the curriculum.
 Usage: PYTHONPATH=. conda run -n datasci python tools/add_batch_posts.py
 """
+import json
 import re
 from pathlib import Path
 
@@ -11,8 +12,8 @@ RES, CUR = ROOT / "content/dlai/resources.yaml", ROOT / "content/dlai/curriculum
 HEADER = "  # ---------- The Batch research summaries (online; save with Print to PDF for offline) ----------"
 
 
-def q(s: str) -> str:
-    return '"' + s.replace('"', "'") + '"'
+def q(s: str) -> str:  # a YAML double-quoted scalar; JSON strings are valid YAML
+    return json.dumps(s, ensure_ascii=False)
 
 
 meta = {}  # slug -> (module, date)

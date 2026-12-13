@@ -56,11 +56,16 @@ def local_date(ts: str) -> str:
     return datetime.fromisoformat(ts).astimezone().date().isoformat()
 
 
+def connect(path: Path | str) -> sqlite3.Connection:
+    """Open a SQLite file, creating its folder first (":memory:" opens an in-memory database)."""
+    if str(path) != ":memory:":
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return sqlite3.connect(str(path))
+
+
 class Database:
     def __init__(self, path: Path | str):
-        if str(path) != ":memory:":
-            Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(path))
+        self.conn = connect(path)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.migrate()
@@ -186,14 +191,11 @@ class Database:
     # --- flashcards (SM-2 state; scheduling maths lives in study.py) ---
     def activate_cards(self, keys_by_lesson: dict[str, list[str]], today: str) -> int:
         """Add cards of the given lessons that aren't tracked yet; they're due today. Returns how many were added."""
-        added = 0
+        rows = [(k, lesson_id, today) for lesson_id, keys in keys_by_lesson.items() for k in keys]
+        before = self.conn.total_changes
         with self.conn:
-            for lesson_id, keys in keys_by_lesson.items():
-                for k in keys:
-                    cur = self.conn.execute("INSERT OR IGNORE INTO cards (card_id, lesson_id, due_on) VALUES (?, ?, ?)",
-                                            (k, lesson_id, today))
-                    added += cur.rowcount
-        return added
+            self.conn.executemany("INSERT OR IGNORE INTO cards (card_id, lesson_id, due_on) VALUES (?, ?, ?)", rows)
+        return self.conn.total_changes - before
 
     def due_cards(self, today: str) -> list[sqlite3.Row]:
         return list(self.conn.execute("SELECT * FROM cards WHERE due_on <= ? ORDER BY due_on, card_id", (today,)))

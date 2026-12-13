@@ -2,11 +2,19 @@ from datetime import date
 
 import pytest
 
-from lumen import paths
-from lumen.content import load_course
 from lumen.db import Database
-from lumen.study import (Question, actual_week, expected_week, grade, normalize, pace_message, sm2, streak,
-                         study_days_between, week_quiz)
+from lumen.study import (
+    Question,
+    actual_week,
+    expected_week,
+    grade,
+    normalize,
+    pace_message,
+    sm2,
+    streak,
+    study_days_between,
+    week_quiz,
+)
 
 
 def q(t, answer, choices=("a", "b", "c", "d")):
@@ -59,8 +67,8 @@ def test_streak():
     assert streak(set(), d) == 0
 
 
-def test_sample_quiz_and_cards_load():
-    lesson = load_course(paths.CONTENT).lesson("w01-00-welcome")
+def test_sample_quiz_and_cards_load(course):
+    lesson = course.lesson("w01-00-welcome")
     assert lesson.questions and lesson.cards
     assert all(c.lesson_id == lesson.id for c in lesson.cards)
 
@@ -82,3 +90,10 @@ def test_db_cards_quiz_time_settings():
     assert db.seconds_on("2026-09-20") == 730 and db.study_days() == {"2026-09-20": 730}
     db.set_setting("start_date", "2026-09-21")
     assert db.get_setting("start_date") == "2026-09-21" and db.get_setting("x", "d") == "d"
+
+
+def test_pace_plan_length_stretches_the_course():
+    mon = date(2026, 9, 21)
+    after_12_days = date(2026, 10, 5)  # two 6-day study weeks done
+    assert expected_week(mon, after_12_days, 6, 13, 13) == 3.0
+    assert expected_week(mon, after_12_days, 6, 26, 13) == 2.0  # twice the weeks: half the speed

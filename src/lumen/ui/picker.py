@@ -8,7 +8,7 @@ from PySide6.QtCore import QTimer, Qt
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QPushButton, QToolButton, QVBoxLayout, QWidget
 
 from lumen import __version__, emblem, paths, settings, themes
-from lumen.content import Course, list_curricula, load_course
+from lumen.content import Course, list_curricula, load_course_cached
 from lumen.db import Database, local_date
 from lumen.study import progress_line
 from lumen.ui.settings_dialog import SettingsDialog
@@ -38,8 +38,7 @@ def curriculum_progress(cid: str, course: Course) -> str:
         done = len(db.completed_ids() & {l.id for l in course.lessons})
         last = db.last_completed()
         if last:
-            lesson = course.lesson(last["lesson_id"])
-            return progress_line(total, done, lesson.title if lesson else last["lesson_id"], local_date(last["completed_at"]))
+            return progress_line(total, done, course.lesson_title(last["lesson_id"]), local_date(last["completed_at"]))
         return progress_line(total, done, None, max(db.study_days(1), default=None))
     finally:
         db.close()
@@ -89,7 +88,7 @@ class CurriculumPicker(QWidget):
         timer = QTimer(self, interval=30_000, timeout=self._tick)
         timer.start()
         for cid in list_curricula():
-            course = load_course(paths.content_dir(cid))
+            course = load_course_cached(paths.content_dir(cid))
             self.tiles.addWidget(self._tile(cid, course, curriculum_progress(cid, course)))
         if self.tiles.count():  # start on the first tile, not the gear; Tab reaches the gear after the tiles
             QWidget.setTabOrder(self.tiles.itemAt(self.tiles.count() - 1).widget(), self.gear)

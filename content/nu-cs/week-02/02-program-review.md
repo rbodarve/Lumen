@@ -6,7 +6,7 @@ order: 2
 minutes: 40
 objectives:
   - review a short program for correctness, input handling, naming and structure
-  - spot the classic small bugs: wrong input type, operator precedence, integer division, unescaped user regex
+  - "spot the classic small bugs: wrong input type, operator precedence, integer division, unescaped user regex"
   - pull logic out of main into small methods with clear inputs and outputs
   - check a method with a few hand-picked test cases, including edge cases
 sources:

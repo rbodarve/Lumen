@@ -5,7 +5,7 @@ week: 19
 order: 6
 minutes: 40
 objectives:
-  - turn a folder of face photos into a feature matrix: grayscale, crop, resize, flatten
+  - "turn a folder of face photos into a feature matrix: grayscale, crop, resize, flatten"
   - build a scaler, PCA and SVM pipeline for the images
   - split by photo session so near-duplicate photos do not inflate the score
   - reject faces of people the model never saw with a probability threshold

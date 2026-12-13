@@ -6,7 +6,7 @@ order: 4
 minutes: 50
 objectives:
   - say what formal models add to OOP design, and where UML fits among them
-  - read and draw a UML class diagram: classes, visibility, association, aggregation, composition, inheritance, realisation
+  - "read and draw a UML class diagram: classes, visibility, association, aggregation, composition, inheritance, realisation"
   - name the three pattern families and give examples of each
   - implement Factory Method, Singleton, Strategy and Observer, and know when each fits
 sources:

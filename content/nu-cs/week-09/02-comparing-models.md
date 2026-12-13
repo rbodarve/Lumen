@@ -6,7 +6,7 @@ order: 2
 minutes: 45
 objectives:
   - enumerate candidate models from subsets of predictors, as the delivery-time notebook does
-  - read a statsmodels OLS summary: coefficients, standard errors, p-values, R² and adjusted R²
+  - "read a statsmodels OLS summary: coefficients, standard errors, p-values, R² and adjusted R²"
   - explain why comparing models on their training data favours the biggest model
   - choose a model with adjusted R² or cross-validated error, preferring the simpler model when scores are close
 sources:

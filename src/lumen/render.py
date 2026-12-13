@@ -46,7 +46,7 @@ def _protect(text: str) -> tuple[str, list[str], list[tuple[bool, str]]]:
 
 def markdown_to_html(text: str) -> str:
     protected, _, math = _protect(text)
-    body = markdown.markdown(protected, extensions=_MD_EXTENSIONS, extension_configs=_MD_CONFIG)
+    body = _MD.reset().convert(protected)
     for i, (display, tex) in enumerate(math):
         tex = html.escape(tex, quote=False)
         rep = f'<div class="math display">\\[{tex}\\]</div>' if display else f'<span class="math inline">\\({tex}\\)</span>'
@@ -55,9 +55,13 @@ def markdown_to_html(text: str) -> str:
     return body
 
 
+_MD = markdown.Markdown(extensions=_MD_EXTENSIONS, extension_configs=_MD_CONFIG)  # built once; reset() per page
+_PYGMENTS_CSS = HtmlFormatter(style="friendly").get_style_defs(".highlight")
+
+
 def page(body_html: str, title: str = "", header_html: str = "") -> str:
     """Wrap rendered HTML in a full page. Asset URLs are relative to the assets folder (set as base URL)."""
-    pyg = HtmlFormatter(style="friendly").get_style_defs(".highlight")
+    pyg = _PYGMENTS_CSS
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>{html.escape(title)}</title>
 <link rel="stylesheet" href="katex/katex.min.css">

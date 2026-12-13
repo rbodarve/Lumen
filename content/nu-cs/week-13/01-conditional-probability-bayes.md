@@ -6,7 +6,7 @@ order: 1
 minutes: 35
 objectives:
   - compute a conditional probability by restricting the sample space
-  - state Bayes' theorem and name its parts: prior, likelihood, evidence, posterior
+  - "state Bayes' theorem and name its parts: prior, likelihood, evidence, posterior"
   - invert a conditional probability, and explain why P(A | B) ≠ P(B | A) in general
   - see why a rare condition makes most positive tests false alarms
 sources:

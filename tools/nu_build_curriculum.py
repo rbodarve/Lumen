@@ -4,7 +4,7 @@ Study time: 3 min per PDF page (slides/notes), 1.5 min per notebook cell, 1 min 
 The student's own submissions (file name contains their surname) are not core reading.
   PYTHONPATH=. conda run -n datasci python tools/nu_build_curriculum.py
 """
-import hashlib, re, subprocess
+import hashlib, json, re, subprocess
 from pathlib import Path
 import yaml
 
@@ -43,7 +43,7 @@ def minutes(f: Path) -> float:
         pages, landscape = pdf_pages(f)
         return (1.5 if landscape else 3) * pages
     if suf == ".ipynb":
-        return 1.5 * f.read_text(encoding="utf-8", errors="replace").count('"cell_type"')
+        return 1.5 * len(json.loads(f.read_text(encoding="utf-8", errors="replace"))["cells"])
     if suf in (".java", ".py", ".sql"):
         return len(f.read_text(encoding="utf-8", errors="replace").splitlines()) / 20
     return 0  # .txt/.md: drafts and notes, not timed

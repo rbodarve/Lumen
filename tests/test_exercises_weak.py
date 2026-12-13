@@ -1,7 +1,10 @@
 """Exercise tracking, auto-checked exercises, practise-mistakes and combined weak topics."""
-import pytest
+import re
 
-from lumen import checker
+import pytest
+from PySide6.QtCore import QUrl
+
+from lumen import checker, paths, views
 from lumen.content import load_exercises
 from lumen.db import Database
 from lumen.study import weak_lessons
@@ -68,3 +71,44 @@ def test_checks_with_syntax_errors_are_rejected_at_load(tmp_path):
     f.write_text("exercises:\n  - id: a\n    prompt: p\n    checks:\n      - {name: bad, code: 'assert (('}\n")
     with pytest.raises(SyntaxError):
         load_exercises(f, "L")
+
+
+def test_passing_run_keeps_needed_solution(course, win, tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "ROOT", tmp_path)  # learner work files go under tmp_path
+    lesson, ex = next((l, x) for l in course.lessons for x in l.exercises if x.auto_checked)
+    key = views.exercise_key(lesson, ex)
+    win._on_link(QUrl(f"lumen:exercise?lesson={lesson.id}&id={ex.id}&status=needed_solution"))
+    path = checker.work_file(lesson.id, lesson.week, ex.id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n\n".join(re.findall(r"```python\n(.*?)```", ex.solution, re.S)), encoding="utf-8")
+    win._on_link(QUrl(f"lumen:excheck?lesson={lesson.id}&id={ex.id}"))
+    assert win.db.latest_runs()[key]["passed"] == len(ex.checks)
+    assert win.db.exercise_statuses()[key] == "needed_solution"
+
+
+def test_checker_ignores_output_printed_after_the_checks(tmp_path):
+    f = tmp_path / "late.py"
+    f.write_text("import atexit\natexit.register(lambda: print('bye'))\nx = 1\n", encoding="utf-8")
+    run = checker.run_checks(f, [{"name": "x is 1", "code": "assert student.x == 1"}])
+    assert run["error"] is None, run["error"]
+    assert run["passed"] == 1
+
+
+def test_weak_topics_ignore_removed_questions_and_exercises(win, monkeypatch):
+    lid = "w01-00-welcome"
+    for n in range(3):  # ids no longer in the content
+        win.db.record_answer(lid, f"gone-{n}", False)
+        win.db.set_exercise_status(f"{lid}:gone-{n}", lid, "needed_solution")
+    pages = []
+    monkeypatch.setattr(win, "_page", pages.append)
+    win.show_home()
+    assert "quiz 0/3 right" not in pages[-1]
+    assert "needed the solution in" not in pages[-1]
+
+
+def test_weak_topics_html(course):
+    lid = "w01-00-welcome"
+    html = views.weak_topics_html(course, {lid: ["quiz 1/3 right"]}, n_wrong=2)
+    assert "quiz 1/3 right" in html and "Practise my mistakes (2 questions)" in html
+    assert views.weak_topics_html(course, {}, 0) == ""
+    assert views.weak_topics_html(course, {"missing": ["x"]}, 0) == ""  # lesson no longer exists

@@ -5,16 +5,18 @@ Usage: PYTHONPATH=. conda run -n datasci python tools/dlai_tick_saved.py
 import re
 from pathlib import Path
 
+from dlai_open_batch import LINE
+
 ROOT = Path(__file__).resolve().parents[1]
 LIST, RES = ROOT / "sources/dlai-print-to-pdf.md", ROOT / "content/dlai/resources.yaml"
 
 saved = set()
 lines = LIST.read_text(encoding="utf-8").split("\n")
 for i, line in enumerate(lines):
-    m = re.match(r"^- \[ \] \S+ -> `([^`]+)`$", line)
-    if m and (ROOT / m.group(1)).is_file() and (ROOT / m.group(1)).stat().st_size > 0:
+    m = LINE.match(line)
+    if m and (ROOT / m.group(2)).is_file() and (ROOT / m.group(2)).stat().st_size > 0:
         lines[i] = "- [x]" + line[5:]
-        saved.add(m.group(1))
+        saved.add(m.group(2))
 LIST.write_bytes("\n".join(lines).encode("utf-8"))
 
 res = RES.read_text(encoding="utf-8").split("\n")

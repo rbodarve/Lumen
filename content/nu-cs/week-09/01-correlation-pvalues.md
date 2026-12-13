@@ -8,7 +8,7 @@ objectives:
   - compute and interpret the Pearson correlation coefficient r
   - explain what the p-value from scipy.stats.pearsonr tests, and what it does not
   - check predictor-target and predictor-predictor correlations, as the delivery-time notebook does
-  - recognise the limits of r: non-linear relations, outliers, and correlation without causation
+  - "recognise the limits of r: non-linear relations, outliers, and correlation without causation"
 sources:
   - {id: nu-ccmaclrl, scope: "4 - Multiple Linear Regression/implementation/delivery_time_example/deliverytime.ipynb (correlation: scatterplots, pairplot, correlation coefficient and p-value for each pair, findings, correlation summary, heat map)"}
 verified: false

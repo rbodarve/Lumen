@@ -4,6 +4,7 @@ import sqlite3
 import shiboken6
 from PySide6.QtCore import QEvent, QTimer
 from PySide6.QtWidgets import QApplication
+from qt_helpers import switch
 
 from lumen import paths
 from lumen.content import list_curricula
@@ -21,11 +22,6 @@ def closed(conn_owner):
         return False
     except sqlite3.ProgrammingError:
         return True
-
-
-def switch(win):
-    menu = win.menuBar().actions()[0].menu()
-    next(a for a in menu.actions() if a.text().startswith("Switch curriculum")).trigger()
 
 
 def test_switch_curriculum_round_trip(app, tmp_path, monkeypatch):

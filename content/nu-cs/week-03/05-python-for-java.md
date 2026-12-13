@@ -5,7 +5,7 @@ week: 3
 order: 5
 minutes: 45
 objectives:
-  - map Java habits to Python: dynamic types, indentation, no semicolons, no main class
+  - "map Java habits to Python: dynamic types, indentation, no semicolons, no main class"
   - use lists, dictionaries, comprehensions, f-strings and functions with default arguments
   - write a small class with __init__ and a dataclass
   - read files with with-blocks, handle exceptions, and test with assert/pytest
