@@ -2,15 +2,15 @@ questions:
   - id: q1
     type: mcq
     prompt: "What problem does MCP solve?"
-    choices: ["Models are too slow", "M applications × N tools means M×N bespoke integrations; a protocol makes it M+N",
-              "JSON is hard to parse", "Context windows are too small"]
+    choices: ["Models are too slow, so it moves part of the computation to local servers", "M applications × N tools means M×N bespoke integrations; a protocol makes it M+N",
+              "JSON from models is often invalid, so it adds a stricter output format", "Context windows are too small, so it compresses tool results before they're used"]
     answer: 1
     explain: "Each host speaks MCP once; each system exposes MCP once."
 
   - id: q2
     type: mcq
     prompt: "In MCP, who controls when a **tool** is used?"
-    choices: ["The user, explicitly", "The model, based on the conversation", "The server", "The operating system"]
+    choices: ["The user, by picking it from a menu", "The model, based on the conversation", "The server, when its data changes", "The application, at fixed points in its code"]
     answer: 1
     explain: "Tools are model-controlled; resources are application-controlled; prompts are user-invoked."
     source: {id: mcp-docs, scope: "Core server features", page: 1}
@@ -32,7 +32,7 @@ questions:
     type: mcq
     prompt: "A tool runs but the city isn't found. How should the server report it?"
     choices: ["A JSON-RPC error with code -32602", "A normal result with isError set, so the model can read and react to it",
-              "By crashing the server", "Silently return empty content"]
+              "By closing the connection, so the host knows that the call has failed", "A normal result with empty content, so the model isn't confused by errors"]
     answer: 1
     explain: "Protocol errors mean malformed requests; tool failures are feedback for the model."
 

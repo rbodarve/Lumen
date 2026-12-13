@@ -150,6 +150,9 @@ exercises:
           return out + kept + tail
       ```
 
+      One catch with real APIs: an assistant message that requested a tool call and the message with its result
+      belong together. Many APIs reject one without the other, so drop or shorten them as a pair.
+
       In a real system `summarise` is a model call with a carefully tuned prompt, and you'd iterate on it
       against real traces: first make sure it captures everything important (recall), then trim the
       padding (precision).
@@ -164,7 +167,8 @@ exercises:
       - always include `system`
       - add `notes` if it fits
       - add retrieved `chunks` in order while they fit, stopping at the first that doesn't (don't skip ahead)
-      - add history messages from the **most recent backwards** while they fit, then restore their order
+      - add history messages from the **most recent backwards** while they fit, stopping at the first that doesn't
+        (no gaps in the conversation), then restore their order
       - reserve 20% of the budget for the answer: never plan to use more than 80% of it
       - return `{"parts": [...], "used": int, "dropped": {"chunks": n, "history": n}}` where `parts` is the
         ordered list of strings that make up the prompt
@@ -193,7 +197,10 @@ exercises:
           parts = out["parts"]
           assert "new" in parts and parts[-1] == "new", f"got {parts}"
           assert not any(p.startswith("oldold") for p in parts), "the oldest message should be dropped first"
-          assert out["dropped"]["history"] >= 1
+          assert out["dropped"]["history"] == 1, f"got {out['dropped']}"
+          gap = student.build_context(60, "S" * 10, "", [], ["first", "x" * 50, "newest"], est)
+          assert gap["parts"] == ["S" * 10, "newest"], f"got {gap['parts']}: don't skip a message and keep an older one"
+          assert gap["dropped"]["history"] == 2, f"got {gap['dropped']}"
     hints:
       - "`usable = int(budget * 0.8)`; track `used` as you append."
       - "For history, iterate `reversed(history)` collecting what fits, then reverse the collected list."
@@ -217,11 +224,11 @@ exercises:
               used += cost
 
           recent = []
-          for message in reversed(history):
+          for i, message in enumerate(reversed(history)):
               cost = estimate(message)
               if used + cost > usable:
-                  dropped["history"] += 1
-                  continue
+                  dropped["history"] = len(history) - i      # skipping one would leave a gap: stop here
+                  break
               recent.append(message)
               used += cost
           parts.extend(reversed(recent))
@@ -229,7 +236,7 @@ exercises:
           return {"parts": parts, "used": used, "dropped": dropped}
       ```
 
-      Two deliberate asymmetries: chunks are added best-first and stop at the first that doesn't fit
-      (they're already ranked), while history is added newest-first because recency matters most there.
+      Both lists stop at the first piece that doesn't fit, but they start from different ends: chunks are added
+      best-first (they're already ranked), while history is added newest-first because recency matters most there.
       Returning `dropped` is what makes the whole thing debuggable — when an answer is wrong, the first
       question is what never made it into the prompt.

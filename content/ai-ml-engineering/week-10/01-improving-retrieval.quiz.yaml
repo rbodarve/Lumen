@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "What's the first step when your RAG answers are poor?"
-    choices: ["Buy a bigger model", "Measure recall@k on labelled questions and read the individual failures",
-              "Increase the context window", "Add more chunks to the prompt"]
+    choices: ["Switch to a bigger model, and keep it if the answers look better", "Measure recall@k on labelled questions and read the individual failures",
+              "Increase the context window so that whole documents fit into it", "Add more chunks to the prompt until the right one is included"]
     answer: 1
     explain: "Without a baseline and the actual failures you're guessing which fix to apply."
     source: {id: mllm-rag-systematic, scope: "Measure, then improve", page: 1}
@@ -11,16 +11,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "In a chat product, why rewrite the user's query before retrieving?"
-    choices: ["To make it shorter", "Follow-ups like 'and for contractors?' are unsearchable until the reference is resolved",
-              "To remove profanity", "The embedding model requires it"]
+    choices: ["Shorter queries cost fewer tokens, and embedding is the most expensive step", "Follow-ups like 'and for contractors?' are unsearchable until the reference is resolved",
+              "Rude or informal words make the embedding model refuse the query", "Embedding models only accept complete sentences as input"]
     answer: 1
     explain: "Expanding acronyms, resolving references and splitting multi-part questions all help."
 
   - id: q3
     type: mcq
     prompt: "What does HyDE do?"
-    choices: ["Compresses the index", "Generates a hypothetical answer and searches with its embedding",
-              "Removes duplicate chunks", "Reranks with a cross-encoder"]
+    choices: ["Compresses the index so that more vectors fit in memory", "Generates a hypothetical answer and searches with its embedding",
+              "Removes near-duplicate chunks from the retrieved list", "Reranks the candidates by reading each with the query"]
     answer: 1
     explain: "Answers look like documents; questions don't. It costs one generation per query."
 
@@ -33,7 +33,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "Retrieval finds the right chunk, but the answer is still wrong. What kind of problem is it?"
-    choices: ["Retrieval", "Generation: prompt, model, or too many distracting chunks", "Chunking", "Indexing"]
+    choices: ["Retrieval: the index returned chunks in the wrong order", "Generation: prompt, model, or too many distracting chunks", "Chunking: the chunks are too small to hold an answer", "Indexing: the document was never added to the index"]
     answer: 1
     explain: "Splitting the two failure types is what makes debugging tractable."
 

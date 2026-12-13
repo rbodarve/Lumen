@@ -34,8 +34,9 @@ code executes it, and you hand the result back.
 4. Back to step 2, with the longer conversation
 ```
 
-Two consequences. First, **every tool call is a round trip**, so a ten-step task means ten model calls
-plus your execution time: latency and cost add up. Second, **you decide what actually happens**: the model
+Two consequences. First, **every step is a round trip**, so a ten-step task means at least ten model
+calls plus your execution time: latency and cost add up. (Many models can request several independent calls in one reply; run
+those together and return all the results at once.) Second, **you decide what actually happens**: the model
 requests `delete_account(id=...)`, and whether that runs is entirely your code's choice.
 
 ## Defining a tool
@@ -43,11 +44,12 @@ requests `delete_account(id=...)`, and whether that runs is entirely your code's
 A tool is a function plus a schema. Pydantic (week 9) gives you the schema for free:
 
 ```python
+from typing import Literal
 from pydantic import BaseModel, Field
 
 class WeatherArgs(BaseModel):
     city: str = Field(description="City name, e.g. 'Manila'")
-    units: str = Field(default="celsius", description="'celsius' or 'fahrenheit'")
+    units: Literal["celsius", "fahrenheit"] = Field(default="celsius", description="Temperature unit")
 
 TOOLS = [{
     "name": "get_weather",

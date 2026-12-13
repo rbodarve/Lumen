@@ -2,24 +2,24 @@ questions:
   - id: q1
     type: mcq
     prompt: "In tool use, who executes the function?"
-    choices: ["The model, in a sandbox", "Your code: the model only emits a structured request",
-              "The API provider", "Nobody; it's simulated"]
+    choices: ["The model, inside a sandbox at the provider", "Your code: the model only emits a structured request",
+              "The API provider, after checking your account's permissions", "Nobody: the model predicts what the result would be"]
     answer: 1
     explain: "That's why you can validate, refuse, or require confirmation before anything happens."
 
   - id: q2
     type: mcq
     prompt: "What are the three parts of a tool definition?"
-    choices: ["Name, code, tests", "Name, description, JSON schema for the arguments",
-              "Endpoint, key, timeout", "Prompt, temperature, model"]
+    choices: ["Name, source code and unit tests", "Name, description, JSON schema for the arguments",
+              "Endpoint URL, API key and a timeout in seconds", "Prompt, temperature and the model that runs it"]
     answer: 1
     explain: "Every provider's format differs in wrapping but wants exactly these three."
 
   - id: q3
     type: mcq
     prompt: "A tool call arrives with a missing required argument. What's the best response?"
-    choices: ["Crash the request", "Return a validation error message to the model so it can retry",
-              "Guess the value", "Silently use None"]
+    choices: ["Stop the whole request and show the user an error page", "Return a validation error message to the model so it can retry",
+              "Fill in the most likely value yourself and run the tool", "Run the tool with None and let the model explain the result"]
     answer: 1
     explain: "Errors are feedback; models usually fix themselves when told precisely what was wrong."
 
@@ -32,8 +32,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Why does a tool description deserve as much care as a prompt?"
-    choices: ["It's shown to users", "It's the only thing telling the model when to use the tool and when not to",
-              "It sets the temperature", "It defines the return type"]
+    choices: ["It's shown to users, who decide whether the tool should run", "It's the only thing telling the model when to use the tool and when not to",
+              "It sets the temperature that the model uses for the call", "It defines the types of the arguments and of the return value"]
     answer: 1
     explain: "Overlapping or vague descriptions produce near-random tool choices."
     source: {id: anthropic-building-effective-agents, scope: "Appendix 2: prompt engineering your tools", page: 13}

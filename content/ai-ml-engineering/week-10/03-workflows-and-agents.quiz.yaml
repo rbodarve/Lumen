@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "What distinguishes an agent from a workflow?"
-    choices: ["Agents use bigger models", "In a workflow the path is defined in code; in an agent the model decides what to do next",
-              "Workflows can't use tools", "Agents don't need prompts"]
+    choices: ["Agents use bigger models with longer context windows than workflows do", "In a workflow the path is defined in code; in an agent the model decides what to do next",
+              "Workflows can't call tools or retrieve documents, while agents can do both", "Agents need no prompts or instructions, because they set their own goals"]
     answer: 1
     explain: "Both are built from the augmented LLM: model + retrieval + tools + memory."
     source: {id: anthropic-building-effective-agents, scope: "What are agents?", page: 2}
@@ -11,8 +11,8 @@ questions:
   - id: q2
     type: mcq
     prompt: "Anthropic's central advice for building agentic systems is..."
-    choices: ["Use the largest framework available", "Find the simplest solution and add complexity only when needed",
-              "Always prefer agents to workflows", "Chain at least five calls"]
+    choices: ["Adopt a full agent framework before writing any code", "Find the simplest solution and add complexity only when needed",
+              "Prefer agents to workflows whenever the budget allows it", "Split every task into at least five chained calls"]
     answer: 1
     explain: "For many applications a single call with retrieval and examples is enough."
 
@@ -32,7 +32,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "Which pattern fits 'the subtasks aren't known until the model looks at the problem'?"
-    choices: ["Routing", "Orchestrator-workers", "Parallel voting", "Prompt chaining"]
+    choices: ["Routing", "Orchestrator-workers", "Parallelisation by voting", "Prompt chaining"]
     answer: 1
     explain: "A lead model decomposes dynamically and delegates to workers."
 

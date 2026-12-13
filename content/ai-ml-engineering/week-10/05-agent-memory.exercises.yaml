@@ -9,8 +9,9 @@ exercises:
       - `resolve(line)`: move a line from `"Open"` to `"Done"` (no error if it isn't there)
       - `render()`: the Markdown form, sections in the order above, each as `## Section` then `- line`
         per bullet, sections joined by a blank line, and **empty sections omitted**
-      - `resume_prompt(max_lines=20)`: the rendered notes truncated to the **last** `max_lines` lines,
-        so a long history still fits in a prompt
+      - `resume_prompt(max_lines=20)`: the rendered notes, dropping the **oldest `"Done"` bullets** until they
+        fit in `max_lines` lines, so a long history still fits in a prompt. Never drop anything else, and
+        don't change the stored notes
     starter: |
       class Notes:
           SECTIONS = ("Goal", "Done", "Open", "Decisions")
@@ -65,8 +66,21 @@ exercises:
           out = n.resume_prompt(max_lines=5)
           assert len(out.splitlines()) == 5, f"got {len(out.splitlines())} lines"
           assert "step 29" in out and "step 10" not in out, f"got {out!r}"
+          assert len(n.sections["Done"]) == 30, "the stored notes must not change"
+      - name: "resume_prompt never drops the goal, open items or decisions"
+        code: |
+          n = student.Notes()
+          n.add("Goal", "Migrate billing")
+          for i in range(30):
+              n.add("Done", f"step {i}")
+          n.add("Open", "fix refunds.py")
+          n.add("Decisions", "keep the old endpoint")
+          out = n.resume_prompt(max_lines=13)
+          assert len(out.splitlines()) <= 13, f"got {len(out.splitlines())} lines"
+          for text in ("Migrate billing", "fix refunds.py", "keep the old endpoint", "step 29"):
+              assert text in out, f"{text!r} is missing from {out!r}"
     hints:
-      - "Build the rendered text first, then `\"\\n\".join(text.splitlines()[-max_lines:])`."
+      - "Work on a copy of the sections; while the rendered copy has too many lines, `pop(0)` from its Done list."
     solution: |
       ```python
       class Notes:
@@ -95,11 +109,15 @@ exercises:
               return "\n\n".join(blocks)
 
           def resume_prompt(self, max_lines=20):
-              return "\n".join(self.render().splitlines()[-max_lines:])
+              short = Notes()
+              short.sections = {s: list(lines) for s, lines in self.sections.items()}
+              while short.sections["Done"] and len(short.render().splitlines()) > max_lines:
+                  short.sections["Done"].pop(0)                    # oldest progress first
+              return short.render()
       ```
 
-      Truncating from the end is a deliberate choice: the newest progress is what the agent needs to
-      continue. A real implementation would keep the Goal section pinned too — try adding that.
+      Dropping the oldest finished steps is a deliberate choice: to continue, the agent needs the goal, the open
+      items, the decisions and its newest progress. Simply keeping the last lines of the text would lose the goal first.
 
   - id: e2
     title: "Retrieve memories by relevance and recency"
@@ -129,12 +147,14 @@ exercises:
                   {"text": "deploy script is deploy.sh", "day": 99}]
           got = student.recall(mems, "dark mode", now=100, k=5)
           assert len(got) == 1 and "dark" in got[0]["text"], f"got {got}"
-      - name: "an old but highly relevant memory can beat a recent vague one"
+      - name: "lam decides whether an old relevant memory beats a recent vague one"
         code: |
           mems = [{"text": "the api key rotates every 90 days", "day": 1},
-                  {"text": "the weather is nice", "day": 100}]
-          got = student.recall(mems, "api key rotates", now=100, k=1)
-          assert "api key" in got[0]["text"], f"got {got}"
+                  {"text": "the api docs moved to a new page", "day": 100}]
+          got = student.recall(mems, "api key rotates", now=100, k=1, lam=0.1)
+          assert "rotates" in got[0]["text"], f"got {got}: with a small lam, relevance should win"
+          got = student.recall(mems, "api key rotates", now=100, k=1, lam=0.5)
+          assert "docs" in got[0]["text"], f"got {got}: with lam=0.5, recency should win here"
       - name: "half-life maths"
         code: |
           mems = [{"text": "same words here", "day": 70}, {"text": "same words here", "day": 100}]
@@ -160,7 +180,8 @@ exercises:
           return [memories[i] for i, _ in scored[:k]]
       ```
 
-      Two knobs worth understanding: `lam` decides how much recency can override relevance, and the
+      Two knobs worth understanding: `lam` decides how much recency can override relevance
+      (at 0.5, a new memory that shares one word can beat an old one that shares three), and the
       half-life decides what "recent" means for your domain. A support bot's facts go stale in weeks; a
       person's dietary preference doesn't.
 
@@ -240,5 +261,7 @@ exercises:
       ```
 
       Recording *failures* is the underrated one: without it an agent happily retries the approach that
-      failed an hour ago. And `is_safe_to_store` is the guard against memory poisoning — the same check
-      belongs on anything read from a document before it becomes a durable memory.
+      failed an hour ago. `is_safe_to_store` is only a first filter: it stops obvious
+      secrets and known phrases, but a reworded injection gets past it. Against memory poisoning you also need to
+      record each memory's source, refuse to store instructions that come from documents, and never treat a memory
+      as an instruction.

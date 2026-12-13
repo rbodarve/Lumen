@@ -40,6 +40,7 @@ exercises:
           assert student.rewrite("hey, what is the refund window?") == "what is the refund window?"
           assert student.rewrite("Quick one what is the sla?") == "what is the sla?"
           assert student.rewrite("What is the refund window?") == "What is the refund window?"
+          assert student.rewrite("History of refunds?") == "History of refunds?", "'hi' must be a whole word"
       - name: "splits genuinely multi-part questions"
         code: |
           got = student.split_questions("What is the refund window and who approves exceptions?")
@@ -60,9 +61,8 @@ exercises:
       def rewrite(question, history=None, glossary=None):
           q = question.strip()
 
-          for filler in FILLERS:                                   # strip leading chat noise
-              if q.lower().startswith(filler):
-                  q = q[len(filler):].lstrip(", ").lstrip()
+          for filler in FILLERS:                                   # strip leading chat noise, whole words only
+              q = re.sub(rf"^{filler}[,\s]+", "", q, flags=re.IGNORECASE)
 
           lowered = q.lower()
           for opener in ("and ", "what about "):                   # resolve a follow-up
@@ -94,7 +94,7 @@ exercises:
       of chunk ids. Retrieve for every variant, fuse the rankings with reciprocal rank fusion
       ($\sum 1/(rrf\_k + \text{rank})$, ranks starting at 1), and return the top `k` ids, best first, ties by id.
 
-      Then write `recall_at_k(results, expected, k)` for a list of `(result_ids, expected_id)` pairs.
+      Then write `recall_at_k(results, k)` for a list of `(result_ids, expected_id)` pairs.
     starter: |
       def multi_query_search(variants, search, k=5, rrf_k=60):
           return []
@@ -108,7 +108,7 @@ exercises:
           table = {"a": ["c1", "c2", "c3"], "b": ["c2", "c1", "c4"], "c": ["c5", "c2", "c6"]}
           got = student.multi_query_search(["a", "b", "c"], lambda q: table[q], k=3)
           assert got[0] == "c2", f"got {got}: c2 appears in all three lists"
-          assert set(got) == {"c2", "c1", "c5"} or set(got) == {"c2", "c1", "c3"}, f"got {got}"
+          assert got == ["c2", "c1", "c5"], f"got {got}: c1 is in two lists, and c5's rank 1 beats c3's rank 3"
       - name: "a single variant reduces to plain search"
         code: |
           got = student.multi_query_search(["only"], lambda q: ["x", "y", "z"], k=2)

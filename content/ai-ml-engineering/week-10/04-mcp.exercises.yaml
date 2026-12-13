@@ -32,7 +32,7 @@ exercises:
       - name: "request validation"
         code: |
           assert student.validate_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) is None
-          assert student.validate_request({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None, "notifications are valid"
+          assert student.validate_request({"jsonrpc": "2.0", "method": "notifications/cancelled"}) is None, "notifications are valid"
           bad_version = student.validate_request({"jsonrpc": "1.0", "id": 1, "method": "x"})
           assert bad_version is not None and bad_version["error"]["code"] == -32600, f"got {bad_version}"
           missing_method = student.validate_request({"jsonrpc": "2.0", "id": 1})
@@ -71,29 +71,37 @@ exercises:
       Write `handle(msg, tools)` implementing three methods over the envelope helpers (copy them in).
       `tools` maps a name to `{"description": str, "schema": dict, "fn": callable}`.
 
-      - `initialize` → result `{"protocolVersion": "2026-07-28", "capabilities": {"tools": {}},
-        "serverInfo": {"name": "lumen-demo", "version": "0.1.0"}}`
+      - `server/discover` → result `{"supportedVersions": ["2026-07-28"], "capabilities": {"tools": {}},
+        "_meta": {"io.modelcontextprotocol/serverInfo": {"name": "lumen-demo", "version": "0.1.0"}}}`
       - `tools/list` → result `{"tools": [{"name", "description", "inputSchema"}, ...]}` sorted by name
+      - both of those results also carry the caching hints `"ttlMs": 60000` and `"cacheScope": "private"`
       - `tools/call` with `params = {"name": ..., "arguments": {...}}` → run the function and return
         `{"content": [{"type": "text", "text": str(value)}]}`; if the function raises, return a **result**
         with `"isError": True` and the message in the text, *not* a JSON-RPC error
       - an unknown method → JSON-RPC error `-32601`
       - `tools/call` naming a tool that doesn't exist → JSON-RPC error `-32602`
       - a message with no `id` (a notification) → return `None`, sending nothing back
+      - **every** result (not the errors) carries `"resultType": "complete"`
+
+      To stay short, the checks leave out the `_meta` field that every real request must carry.
     starter: |
       def handle(msg, tools):
           return None
     checks:
-      - name: "initialize and tools/list"
+      - name: "server/discover and tools/list"
         code: |
           tools = {"b": {"description": "B", "schema": {"type": "object"}, "fn": lambda: "b"},
                    "a": {"description": "A", "schema": {"type": "object"}, "fn": lambda: "a"}}
-          init = student.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize"}, tools)
-          assert init["result"]["serverInfo"]["name"] == "lumen-demo", f"got {init}"
+          found = student.handle({"jsonrpc": "2.0", "id": 1, "method": "server/discover"}, tools)
+          assert found["result"]["supportedVersions"] == ["2026-07-28"], f"got {found}"
+          assert found["result"]["_meta"]["io.modelcontextprotocol/serverInfo"]["name"] == "lumen-demo", f"got {found}"
           listed = student.handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, tools)
           names = [t["name"] for t in listed["result"]["tools"]]
           assert names == ["a", "b"], f"got {names}"
           assert listed["result"]["tools"][0]["inputSchema"] == {"type": "object"}
+          for reply in (found, listed):
+              assert reply["result"]["resultType"] == "complete", f"got {reply}"
+              assert reply["result"]["ttlMs"] == 60000 and reply["result"]["cacheScope"] == "private", f"got {reply}"
       - name: "tools/call returns content, and tool failures use isError"
         code: |
           def blow_up(**kwargs):
@@ -103,9 +111,11 @@ exercises:
           ok = student.handle({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                                "params": {"name": "echo", "arguments": {"text": "hi"}}}, tools)
           assert ok["result"]["content"] == [{"type": "text", "text": "HI"}], f"got {ok}"
+          assert ok["result"]["resultType"] == "complete", f"got {ok}"
           bad = student.handle({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
                                 "params": {"name": "boom", "arguments": {}}}, tools)
           assert "error" not in bad, "a failing tool is not a protocol error"
+          assert bad["result"]["resultType"] == "complete", "a failed tool call is still a complete result"
           assert bad["result"]["isError"] is True and "city not found" in bad["result"]["content"][0]["text"], f"got {bad}"
       - name: "protocol errors and notifications"
         code: |
@@ -115,7 +125,7 @@ exercises:
           missing = student.handle({"jsonrpc": "2.0", "id": 6, "method": "tools/call",
                                     "params": {"name": "nope", "arguments": {}}}, tools)
           assert missing["error"]["code"] == -32602, f"got {missing}"
-          assert student.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}, tools) is None
+          assert student.handle({"jsonrpc": "2.0", "method": "notifications/cancelled"}, tools) is None
     hints:
       - "Check for a missing id first and return None."
       - "Wrap the tool call in try/except and build the isError result inside the except block."
@@ -129,22 +139,27 @@ exercises:
           return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
 
 
+      CACHE = {"ttlMs": 60000, "cacheScope": "private"}      # how long, and by whom, a list may be reused
+
+
       def handle(msg, tools):
           if "id" not in msg:                      # a notification expects no reply
               return None
           request_id, method = msg["id"], msg.get("method")
 
-          if method == "initialize":
+          if method == "server/discover":
               return success(request_id, {
-                  "protocolVersion": "2026-07-28",
+                  "resultType": "complete",
+                  "supportedVersions": ["2026-07-28"],
                   "capabilities": {"tools": {}},
-                  "serverInfo": {"name": "lumen-demo", "version": "0.1.0"},
+                  "_meta": {"io.modelcontextprotocol/serverInfo": {"name": "lumen-demo", "version": "0.1.0"}},
+                  **CACHE,
               })
 
           if method == "tools/list":
               listed = [{"name": name, "description": t["description"], "inputSchema": t["schema"]}
                         for name, t in sorted(tools.items())]
-              return success(request_id, {"tools": listed})
+              return success(request_id, {"resultType": "complete", "tools": listed, **CACHE})
 
           if method == "tools/call":
               params = msg.get("params", {})
@@ -154,15 +169,15 @@ exercises:
               try:
                   value = tool["fn"](**params.get("arguments", {}))
               except Exception as e:
-                  return success(request_id, {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}],
-                                              "isError": True})
-              return success(request_id, {"content": [{"type": "text", "text": str(value)}]})
+                  return success(request_id, {"resultType": "complete", "isError": True,
+                                              "content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}]})
+              return success(request_id, {"resultType": "complete", "content": [{"type": "text", "text": str(value)}]})
 
           return failure(request_id, -32601, f"method not found: {method}")
       ```
 
       That's a working MCP server's core. A real one adds resources, prompts, argument validation against
-      the schema (week 9) and a transport; the SDK gives you those, and now you know what it's doing.
+      the schema (week 9), a transport, and a check of each request's `_meta` (an unsupported version gets error `-32022`); the SDK gives you those, and now you know what it's doing.
 
   - id: e3
     title: "Drive it over a transport"
@@ -181,13 +196,13 @@ exercises:
       def serve(lines, tools):
           return []
     checks:
-      - name: "a session: initialize, list, call"
+      - name: "an exchange: discover, list, call"
         code: |
           import json
           tools = {"echo": {"description": "e", "schema": {}, "fn": lambda text: text.upper()}}
           lines = [
-            json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize"}),
-            json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}),
+            json.dumps({"jsonrpc": "2.0", "id": 1, "method": "server/discover"}),
+            json.dumps({"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 1}}),
             json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}),
             json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "echo", "arguments": {"text": "hi"}}}),
           ]
@@ -226,22 +241,27 @@ exercises:
           return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
 
 
+      CACHE = {"ttlMs": 60000, "cacheScope": "private"}
+
+
       def handle(msg, tools):
           if "id" not in msg:
               return None
           request_id, method = msg["id"], msg.get("method")
 
-          if method == "initialize":
+          if method == "server/discover":
               return success(request_id, {
-                  "protocolVersion": "2026-07-28",
+                  "resultType": "complete",
+                  "supportedVersions": ["2026-07-28"],
                   "capabilities": {"tools": {}},
-                  "serverInfo": {"name": "lumen-demo", "version": "0.1.0"},
+                  "_meta": {"io.modelcontextprotocol/serverInfo": {"name": "lumen-demo", "version": "0.1.0"}},
+                  **CACHE,
               })
 
           if method == "tools/list":
               listed = [{"name": name, "description": t["description"], "inputSchema": t["schema"]}
                         for name, t in sorted(tools.items())]
-              return success(request_id, {"tools": listed})
+              return success(request_id, {"resultType": "complete", "tools": listed, **CACHE})
 
           if method == "tools/call":
               params = msg.get("params", {})
@@ -251,9 +271,9 @@ exercises:
               try:
                   value = tool["fn"](**params.get("arguments", {}))
               except Exception as e:
-                  return success(request_id, {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}],
-                                              "isError": True})
-              return success(request_id, {"content": [{"type": "text", "text": str(value)}]})
+                  return success(request_id, {"resultType": "complete", "isError": True,
+                                              "content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}]})
+              return success(request_id, {"resultType": "complete", "content": [{"type": "text", "text": str(value)}]})
 
           return failure(request_id, -32601, f"method not found: {method}")
 
@@ -272,6 +292,6 @@ exercises:
           return out
       ```
 
-      Swap `lines` for `sys.stdin` and `out.append` for `print(..., flush=True)` and you have a real stdio
-      MCP server that a host could launch as a subprocess. The flush matters: without it the host waits
+      Swap `lines` for `sys.stdin` and `out.append` for `print(..., flush=True)` and you have the core of a
+      stdio MCP server that a host could launch as a subprocess. The flush matters: without it the host waits
       forever for a reply sitting in your output buffer.

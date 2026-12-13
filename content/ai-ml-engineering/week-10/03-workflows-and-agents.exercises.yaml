@@ -139,6 +139,7 @@ exercises:
           assert student.max_steps(0.95, 0.8) == 4, f"got {student.max_steps(0.95, 0.8)}"
           assert student.max_steps(0.99, 0.9) == 10, f"got {student.max_steps(0.99, 0.9)}"
           assert student.max_steps(0.5, 0.8) == 0, "one step already misses the target"
+          assert student.max_steps(0.99, 0.8) == 22, f"got {student.max_steps(0.99, 0.8)}"
       - name: "gates buy more steps"
         code: |
           plain = student.pipeline_reliability(0.95, 10)
@@ -166,5 +167,5 @@ exercises:
       ```
 
       At 95% per step you can chain **four** steps before dropping below 80% overall. Add gates that catch
-      80% of failures and the effective rate becomes 99%, which holds 10 steps at 90%. That's the whole
+      80% of failures and the effective rate becomes 99%: now you can chain **22** steps before dropping below 80%. That's the whole
       argument for checks between steps, in one line of arithmetic.

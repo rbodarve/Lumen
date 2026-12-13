@@ -10,7 +10,7 @@ cards:
     back: "Tools: actions, model-controlled. Resources: read-only data, application-controlled. Prompts: templates, user-invoked."
   - id: c4
     front: "MCP's message format and three common methods"
-    back: "JSON-RPC 2.0: initialize, tools/list, tools/call (a message with no id is a notification)."
+    back: "JSON-RPC 2.0: server/discover, tools/list, tools/call (a message with no id is a notification). Stateless since 2026-07-28; older versions start with an initialize handshake."
   - id: c5
     front: "Protocol error vs tool error"
     back: "Protocol: JSON-RPC error codes (-32601 method not found, -32602 invalid params). Tool failure: a result with isError, visible to the model."

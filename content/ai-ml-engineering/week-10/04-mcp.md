@@ -40,7 +40,7 @@ connect them to external systems, in the same spirit as device drivers or the la
 ```
 
 - **Host**: the application you use (a desktop assistant, an IDE, your own agent).
-- **Client**: the connector inside the host; one per server, holding that session.
+- **Client**: the connector inside the host; one per server, handling that connection.
 - **Server**: a program exposing capabilities. It might wrap a database, an API, a folder of files, or
   your own internal service.
 
@@ -56,28 +56,45 @@ MCP's docs are precise about *who decides* to use each, which is the part people
 | **Resources** | read-only data the application can fetch (file contents, a schema, documentation) | **the application** — it decides what to put in context |
 | **Prompts** | parameterised templates for common tasks ("plan a vacation", "summarise my meetings") | **the user** — explicitly invoked, e.g. from a menu |
 
-Keeping these apart avoids the two classic mistakes: exposing data as a tool (so the model must *guess*
-when to read it) and exposing an action as a resource (so it happens invisibly).
+The same data can be offered either way. Use a resource when the application or the user should choose it
+("attach this file"), and a tool when the model should look it up on demand, such as a search. What never belongs
+in a resource is an *action*: it would happen without anyone deciding to run it.
 
 ## The wire protocol
 
 MCP messages are **JSON-RPC 2.0**. Every request carries `jsonrpc`, an `id`, a `method` and `params`; the
-reply carries the same `id` and either `result` or `error`.
+reply carries the same `id` and either `result` or `error`. The examples follow protocol version **2026-07-28**.
 
 ```json
 → {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
-← {"jsonrpc": "2.0", "id": 1, "result": {"tools": [
+← {"jsonrpc": "2.0", "id": 1, "result": {"resultType": "complete", "tools": [
      {"name": "get_weather",
       "description": "Current weather for a city.",
       "inputSchema": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}]}}
 
 → {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
    "params": {"name": "get_weather", "arguments": {"city": "Manila"}}}
-← {"jsonrpc": "2.0", "id": 2, "result": {"content": [{"type": "text", "text": "31°C, humid"}]}}
+← {"jsonrpc": "2.0", "id": 2, "result": {"resultType": "complete",
+   "content": [{"type": "text", "text": "31°C, humid"}]}}
 ```
 
-The session starts with an `initialize` request in which both sides state their protocol version and
-capabilities. A message with **no `id`** is a *notification*: it gets no reply.
+Two things are left out here to keep the examples short. Every real request also carries a `_meta` field in its
+`params`, and list results carry two caching hints (`ttlMs` and `cacheScope`):
+
+```json
+"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientInfo": {"name": "my-app", "version": "1.0.0"},
+          "io.modelcontextprotocol/clientCapabilities": {}}
+```
+
+That makes the protocol **stateless**: each request says which version it speaks and what the client can do, so the
+server needs no memory of earlier requests. A client that first wants to know what a server supports sends
+`server/discover`, which every server must answer with its versions and capabilities.
+
+**Older servers.** Up to version 2025-11-25, a connection started with an `initialize` handshake that stated the
+version and capabilities once. You'll still meet it in existing servers and tutorials.
+
+A message with **no `id`** is a *notification*: it gets no reply.
 
 **Two kinds of error, and the difference matters:**
 
@@ -92,8 +109,8 @@ Those are exactly the tool definitions and results from lesson 2, given a standa
 ## Transports
 
 - **stdio**: the host starts the server as a subprocess and they exchange JSON lines over stdin/stdout.
-  Simple, fast, no network, and the operating system's process boundaries are the security boundary. This
-  is how local servers (filesystem, git, a local database) normally run.
+  Simple, fast, no network. But there's no sandbox either: the server runs with *your* user rights, so it can read
+  and change whatever you can. This is how local servers (filesystem, git, a local database) normally run.
 - **HTTP**: for remote servers, with normal HTTP authentication and infrastructure around it.
 
 Same messages either way; only the pipe differs.
@@ -116,7 +133,8 @@ responsibility you inherit when you build either side:
 - MCP turns M×N bespoke integrations into M+N: hosts speak it once, servers expose it once.
 - Host (application) → client (one per server) → server (capabilities).
 - Tools are model-controlled, resources application-controlled, prompts user-controlled.
-- Messages are JSON-RPC 2.0: `initialize`, `tools/list`, `tools/call`; no `id` means a notification.
+- Messages are JSON-RPC 2.0: `server/discover`, `tools/list`, `tools/call`; no `id` means a notification.
+- Since version 2026-07-28 MCP is stateless: version and capabilities travel in every request's `_meta`. Older servers start with an `initialize` handshake.
 - Protocol errors use the `error` field; tool failures come back as results with `isError` so the model can react.
 - stdio for local subprocesses, HTTP for remote; consent and least privilege are part of the design, and server output is untrusted.
 
