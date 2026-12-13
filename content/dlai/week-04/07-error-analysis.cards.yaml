@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Error analysis in one sentence"
+    back: "Read about 100 random mistakes from the dev set, tick categories and count them."
+  - id: c2
+    front: "Ceiling of a project"
+    back: "The lowest error it can reach: total error · (1 − share of the category)."
+  - id: c3
+    front: "Dev examples needed for about 100 mistakes"
+    back: "100 divided by the error rate. With 5% errors: 2,000."
+  - id: c4
+    front: "Eyeball and blackbox dev set"
+    back: "Eyeball: you read its mistakes. Blackbox: you only measure on it, so you do not adapt to it."
+  - id: c5
+    front: "When do you fix wrong labels in the dev set?"
+    back: "When they are a large part of the remaining errors. Fix the test set in the same way."
+  - id: c6
+    front: "Why compute the error rate for each group?"
+    back: "A good average can hide a group of users for whom the model fails."

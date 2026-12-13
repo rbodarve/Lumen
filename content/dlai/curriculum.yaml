@@ -69,14 +69,14 @@ weeks:
   - "supervised learning"
   - "dev/test sets"
   - "error analysis"
-  core_hours_est: 6.3
+  core_hours_est: 6.8
   core:
   - id: dlai-slides-mls
-    scope: "C1_W1.pdf p. 10-18 (supervised learning), p. 29-44 (linear regression and its cost function); C1_W2.pdf p. 16-30 (feature scaling, convergence, learning rate); C1_W3.pdf p. 2-28 (logistic regression, its loss and gradient), p. 29-48 (overfitting and regularization); C2_W3.pdf p. 5-41 (train/dev/test sets, bias and variance, learning curves), p. 48-51 (error analysis), p. 74-79 (precision, recall, F1)"
+    scope: "C1_W1.pdf p. 10-18 (supervised learning), p. 29-44 (linear regression and its cost function); C1_W2.pdf p. 16-30 (feature scaling, convergence, learning rate); C1_W3.pdf p. 2-28 (logistic regression, its loss and gradient), p. 29-48 (overfitting and regularization); C2_W3.pdf p. 5-41 (train/dev/test sets, bias and variance, learning curves), p. 42-51 (error analysis), p. 74-79 (precision, recall, F1)"
     est_hours: 3.3
   - id: dlai-mly
-    scope: "Chapters 5-19: dev/test sets and basic error analysis"
-    est_hours: 1.0
+    scope: "Chapters 5-23 (dev/test sets, error analysis, bias and variance) and 28-31 (learning curves)"
+    est_hours: 1.5
   - id: dlai-ml-specialization
     scope: "Modules you choose (online; hours not estimated yet)"
     est_hours: 0

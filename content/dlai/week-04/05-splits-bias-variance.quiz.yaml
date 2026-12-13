@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Humans make 1% errors on a task. Your model has 8% training error and 9% dev error. What do you try first?"
+    choices:
+      - "Collect more training data"
+      - "Use a larger model"
+      - "Use a larger λ"
+      - "Remove some features"
+    answer: 1
+    explain: "The gap of 7 points is between the baseline and the training error: high bias. The other three act against variance."
+
+  - id: q2
+    type: mcq
+    prompt: "The training error is 2%, the dev error is 13%, and humans make 1% errors. Which action fits?"
+    choices:
+      - "More training data"
+      - "A smaller λ"
+      - "More polynomial features"
+      - "Fewer training examples"
+    answer: 0
+    explain: "High variance: the gap between training and dev error is 11 points."
+
+  - id: q3
+    type: mcq
+    prompt: "You tried 50 models on a small dev set. The best one has 91% there. What do you expect on new data?"
+    choices:
+      - "About 91%"
+      - "Less than 91%"
+      - "More than 91%"
+      - "Exactly the test result"
+    answer: 1
+    explain: "The best of many was probably also lucky. A test set that was not part of the choice gives an honest number."
+
+  - id: q4
+    type: mcq
+    prompt: "A hospital has 10 X-ray pictures from each of 500 patients. How should you split them?"
+    choices:
+      - "At random, picture by picture"
+      - "By patient: all 10 in the same set"
+      - "8 pictures of each patient for training"
+      - "By the size of the file"
+    answer: 1
+    explain: "Otherwise the model can recognise a patient from the training set, and the dev result is too good."
+
+  - id: q5
+    type: mcq
+    prompt: "In a learning curve, training and dev error have met at 20%, but your target is 5%. What does this tell you?"
+    choices:
+      - "More data of the same kind will hardly help"
+      - "Twice the data gives about 10%"
+      - "The dev set is too large"
+      - "The model has high variance"
+    answer: 0
+    explain: "Both curves are flat and equal: high bias. The model itself must change."
+
+  - id: q6
+    type: short
+    prompt: "The baseline error is 4%, the training error 9% and the dev error 11%. How many points is the avoidable bias?"
+    answer: ["5", "5%", "5 points"]
+    explain: "9 − 4 = 5 points. The variance is 11 − 9 = 2 points."

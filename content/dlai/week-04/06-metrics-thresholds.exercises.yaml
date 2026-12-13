@@ -1,0 +1,89 @@
+exercises:
+  - id: e1
+    title: Precision, recall and F1 by hand
+    minutes: 20
+    prompt: |
+      Write `scores(truth, flagged)` with plain Python. Both lists hold 0 or 1. Return `(precision, recall, f1)`. If a number would
+      need a division by 0, return 0.0 for it.
+    starter: |
+      def scores(truth, flagged):
+          right = sum(t == f for t, f in zip(truth, flagged))
+          precision = right / sum(flagged)
+          recall = right / sum(truth)
+          return precision, recall, (precision + recall) / 2
+    checks:
+      - name: "the support team"
+        code: |
+          truth = [1] * 40 + [0] * 960
+          flagged = [1] * 30 + [0] * 10 + [1] * 20 + [0] * 940
+          p, r, f = student.scores(truth, flagged)
+          assert abs(p - 0.6) < 1e-9 and abs(r - 0.75) < 1e-9 and abs(f - 2 / 3) < 1e-9, (p, r, f)
+      - name: "always 'no'"
+        code: |
+          assert student.scores([1, 0, 0, 1], [0, 0, 0, 0]) == (0.0, 0.0, 0.0)
+      - name: "always 'yes'"
+        code: |
+          p, r, f = student.scores([1] + [0] * 49, [1] * 50)
+          assert abs(p - 0.02) < 1e-9 and r == 1 and abs(f - 0.0392157) < 1e-6, f
+      - name: "flags, but none is right"
+        code: |
+          assert student.scores([1, 0, 0], [0, 1, 1]) == (0.0, 0.0, 0.0)
+      - name: "no real cases at all"
+        code: |
+          assert student.scores([0, 0], [1, 0]) == (0.0, 0.0, 0.0)
+    hints:
+      - "A true positive needs both: `t == 1 and f == 1`. The starter also counts the true negatives."
+      - "Test the number below the line before you divide: `tp / n if n else 0.0`."
+    solution: |
+      ```python
+      def scores(truth, flagged):
+          tp = sum(t == 1 and f == 1 for t, f in zip(truth, flagged))
+          precision = tp / sum(flagged) if sum(flagged) else 0.0
+          recall = tp / sum(truth) if sum(truth) else 0.0
+          f1 = 2 * precision * recall / (precision + recall) if tp else 0.0
+          return precision, recall, f1
+      ```
+
+  - id: e2
+    title: The cheapest threshold
+    minutes: 20
+    prompt: |
+      Write `best_threshold(truth, probs, miss_cost, alarm_cost)`. Try every value in `probs` as a threshold, and also 1.01 (flag
+      nothing). A case is flagged if its probability is at least the threshold. Return the threshold with the lowest total cost. If
+      several have the same cost, return the **highest** one.
+    starter: |
+      def best_threshold(truth, probs, miss_cost, alarm_cost):
+          return 0.5
+    checks:
+      - name: "the lesson example: a miss is expensive"
+        code: |
+          truth = [1, 1, 0, 1, 1, 0, 1, 0, 0, 0]
+          probs = [0.95, 0.90, 0.80, 0.70, 0.60, 0.45, 0.40, 0.30, 0.20, 0.10]
+          assert student.best_threshold(truth, probs, 10, 1) == 0.40
+      - name: "a false alarm is expensive"
+        code: |
+          truth = [1, 1, 0, 1, 1, 0, 1, 0, 0, 0]
+          probs = [0.95, 0.90, 0.80, 0.70, 0.60, 0.45, 0.40, 0.30, 0.20, 0.10]
+          assert student.best_threshold(truth, probs, 1, 10) == 0.90
+      - name: "nothing to find: flag nothing"
+        code: |
+          assert student.best_threshold([0, 0, 0], [0.9, 0.5, 0.2], 10, 1) == 1.01
+      - name: "equal costs: the highest threshold"
+        code: |
+          assert student.best_threshold([1, 0], [0.4, 0.8], 1, 1) == 1.01
+      - name: "the order of the cases does not matter"
+        code: |
+          assert student.best_threshold([0, 1, 1, 0], [0.2, 0.6, 0.9, 0.7], 5, 1) == 0.6
+    hints:
+      - "Write an inner function `cost(threshold)` that counts misses and false alarms."
+      - "`min` returns the first of several equal values. So sort the thresholds from high to low."
+    solution: |
+      ```python
+      def best_threshold(truth, probs, miss_cost, alarm_cost):
+          def cost(threshold):
+              misses = sum(t == 1 and p < threshold for t, p in zip(truth, probs))
+              alarms = sum(t == 0 and p >= threshold for t, p in zip(truth, probs))
+              return misses * miss_cost + alarms * alarm_cost
+
+          return min(sorted({*probs, 1.01}, reverse=True), key=cost)
+      ```

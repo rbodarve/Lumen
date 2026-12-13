@@ -1,0 +1,97 @@
+exercises:
+  - id: e1
+    title: Rank the projects by their ceiling
+    minutes: 20
+    prompt: |
+      Write `ceilings(tags, error_rate)`. `tags` has one list of categories for each mistake that you read. A list can be empty or
+      hold several categories, and by accident the same one twice. Return a list of pairs `(category, best_error)`, where
+      `best_error = error_rate * (1 - share of the mistakes with this category)`. Put the lowest best_error first. Sort equal values
+      by the name of the category.
+    starter: |
+      def ceilings(tags, error_rate):
+          everything = [tag for row in tags for tag in row]
+          return [(tag, error_rate * (1 - everything.count(tag) / len(everything))) for tag in set(everything)]
+    checks:
+      - name: "four mistakes, with one example in two categories"
+        code: |
+          got = student.ceilings([["short"], ["mixed", "short"], ["mixed"], ["mixed"]], 12.0)
+          assert [g[0] for g in got] == ["mixed", "short"], got
+          assert abs(got[0][1] - 3.0) < 1e-9 and abs(got[1][1] - 6.0) < 1e-9, got
+      - name: "a mistake without a category still counts"
+        code: |
+          got = student.ceilings([["irony"], [], [], []], 8.0)
+          assert got == [("irony", 6.0)], got
+      - name: "the same tag twice in one row counts once"
+        code: |
+          got = student.ceilings([["blur", "blur"], ["dark"]], 10.0)
+          assert got == [("blur", 5.0), ("dark", 5.0)], got
+    hints:
+      - "Divide by the number of mistakes, `len(tags)`, not by the number of ticks."
+      - "`set(row)` removes the double tags of one row. `collections.Counter` can count them."
+      - "Sort with the key `(best_error, category)`."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def ceilings(tags, error_rate):
+          counts = Counter(tag for row in tags for tag in set(row))
+          result = [(tag, error_rate * (1 - n / len(tags))) for tag, n in counts.items()]
+          return sorted(result, key=lambda pair: (pair[1], pair[0]))
+      ```
+
+  - id: e2
+    title: Find the group that fails
+    minutes: 20
+    prompt: |
+      Write `worst_group(groups, truth, predictions, min_size=30)`. Return the pair `(group, error_rate)` for the group with the
+      highest error rate. Ignore groups with fewer than `min_size` examples, because their rate is mostly luck. If no group is
+      large enough, return `None`.
+    starter: |
+      from collections import Counter
+
+
+      def worst_group(groups, truth, predictions, min_size=30):
+          wrong = Counter(g for g, t, p in zip(groups, truth, predictions) if t != p)
+          group, count = wrong.most_common(1)[0]
+          return group, count / len(groups)
+    checks:
+      - name: "app and website"
+        code: |
+          groups = ["app"] * 600 + ["web"] * 400
+          truth = [1] * 1000
+          predictions = [0] * 36 + [1] * 564 + [0] * 84 + [1] * 316
+          assert student.worst_group(groups, truth, predictions) == ("web", 0.21)
+      - name: "most mistakes does not mean the highest rate"
+        code: |
+          groups = ["big"] * 900 + ["small"] * 100
+          predictions = [0] * 90 + [1] * 810 + [0] * 30 + [1] * 70
+          assert student.worst_group(groups, [1] * 1000, predictions) == ("small", 0.3)
+      - name: "tiny groups are ignored"
+        code: |
+          groups = ["a"] * 50 + ["b"] * 2
+          predictions = [0] * 5 + [1] * 45 + [0] * 2
+          assert student.worst_group(groups, [1] * 52, predictions) == ("a", 0.1)
+      - name: "no group is large enough"
+        code: |
+          assert student.worst_group(["a", "b"], [1, 0], [1, 1]) is None
+      - name: "no mistakes at all"
+        code: |
+          assert student.worst_group(["a"] * 40, [1] * 40, [1] * 40) == ("a", 0.0)
+    hints:
+      - "Count all the examples of each group, and the wrong ones."
+      - "Compute the rates only for groups with at least `min_size` examples. Then use `max`."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def worst_group(groups, truth, predictions, min_size=30):
+          size = Counter(groups)
+          wrong = Counter(g for g, t, p in zip(groups, truth, predictions) if t != p)
+          rates = {g: wrong[g] / n for g, n in size.items() if n >= min_size}
+          if not rates:
+              return None
+          group = max(rates, key=rates.get)
+          return group, rates[group]
+      ```

@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A filter flags 80 emails. 60 of them are spam. In total there are 100 spam emails. What is the recall?"
+    answer: ["0.6", "0.60", ".6", "60%"]
+    explain: "60 of the 100 spam emails were found. The precision is 60 / 80 = 0.75."
+
+  - id: q2
+    type: mcq
+    prompt: "Only 1% of parts are broken. A model has 99% accuracy. What do you know?"
+    choices:
+      - "It finds almost all the broken parts"
+      - "It may be no better than always saying 'fine'"
+      - "It has a high precision"
+      - "It needs a lower learning rate"
+    answer: 1
+    explain: "Always saying 'fine' also gives 99%. Ask for the recall and the precision of the class 'broken'."
+
+  - id: q3
+    type: mcq
+    prompt: "You lower the threshold from 0.5 to 0.3. What can NOT happen?"
+    choices:
+      - "The recall falls"
+      - "The precision falls"
+      - "The precision rises"
+      - "More cases are flagged"
+    answer: 0
+    explain: "Every case that was flagged before is still flagged. So no found case is lost. Precision can move in both directions."
+
+  - id: q4
+    type: short
+    prompt: "Precision is 0.5 and recall is 1.0. What is F1? (2 decimals)"
+    answer: ["0.67", ".67", "0.667", "2/3"]
+    explain: "2 · 0.5 · 1 / 1.5 = 0.67."
+
+  - id: q5
+    type: mcq
+    prompt: "A model locks bank accounts automatically, without a human check. A wrong lock is very expensive. What do you prefer?"
+    choices:
+      - "High precision, with a higher threshold"
+      - "High recall, with a lower threshold"
+      - "High accuracy, with the threshold 0.5"
+      - "Equal precision and recall"
+    answer: 0
+    explain: "Expensive false alarms call for few, sure flags."
+
+  - id: q6
+    type: mcq
+    prompt: "The rule is: at most 200 ms, then the best F1. Model X has 0.80 at 50 ms, Y has 0.84 at 190 ms, Z has 0.90 at 250 ms. Which one wins?"
+    choices:
+      - "X, because it is the fastest"
+      - "Y, the best within the limit"
+      - "Z, because it has the best F1"
+      - "X and Y are equal"
+    answer: 1
+    explain: "Time is only a limit here. Being much faster than 200 ms brings no extra points."

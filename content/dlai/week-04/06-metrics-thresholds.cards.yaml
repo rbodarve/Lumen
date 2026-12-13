@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Precision"
+    back: "True positives / all flagged. How many alarms are right?"
+  - id: c2
+    front: "Recall"
+    back: "True positives / all real cases. How many cases are found?"
+  - id: c3
+    front: "Why does accuracy fail for a rare class?"
+    back: "A program that always says 'no' is right almost every time and finds nothing."
+  - id: c4
+    front: "Effect of a lower threshold"
+    back: "More cases are flagged. Recall rises or stays the same, and precision usually falls."
+  - id: c5
+    front: "F1 score"
+    back: "2PR / (P + R). It is low as soon as precision or recall is low."
+  - id: c6
+    front: "Optimizing and satisficing metric"
+    back: "Optimizing: more is always better; choose one. Satisficing: it only has to meet a limit."
+  - id: c7
+    front: "On which data do you choose the threshold?"
+    back: "On the dev set, with the costs of a miss and of a false alarm."

@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A model has 10% errors. 30% of its mistakes are blurred pictures. What is the lowest error (in %) that you can reach by solving only the blurred pictures?"
+    answer: ["7", "7%", "7.0"]
+    explain: "10% · (1 − 0.3) = 7%. This is the ceiling of the project."
+
+  - id: q2
+    type: mcq
+    prompt: "Which examples do you read in an error analysis?"
+    choices:
+      - "Random examples from the test set"
+      - "Wrong predictions from the dev set"
+      - "Right predictions from the training set"
+      - "The examples with the highest loss"
+    answer: 1
+    explain: "The test set must stay unread. Only the highest losses would not be a random sample of the mistakes."
+
+  - id: q3
+    type: mcq
+    prompt: "The shares of your categories add up to 130%. What does that mean?"
+    choices:
+      - "There is an error in the count"
+      - "Some examples are in several categories"
+      - "You read too many examples"
+      - "The dev set is too small"
+    answer: 1
+    explain: "A picture can be blurred and dark at the same time. Tick both."
+
+  - id: q4
+    type: short
+    prompt: "Your model has 4% errors, and you want about 100 mistakes to read. How many dev examples do you need?"
+    answer: ["2500", "2,500"]
+    explain: "100 / 0.04 = 2,500."
+
+  - id: q5
+    type: mcq
+    prompt: "Wrong labels cause 0.5 points of error. In which case is it most useful to fix them?"
+    choices:
+      - "The total error is 20%"
+      - "The total error is 10%"
+      - "The total error is 1.5%"
+      - "It is equally useful in all cases"
+    answer: 2
+    explain: "There they are a third of the measured error, and they hide which model is better."
+
+  - id: q6
+    type: mcq
+    prompt: "60% of the mistakes come from phone users. What do you check before you call phones the problem?"
+    choices:
+      - "How many of all messages come from phones"
+      - "If phones have a newer version of the app"
+      - "If the learning rate is too large"
+      - "If the mistakes have a high loss"
+    answer: 0
+    explain: "If 80% of all messages come from phones, their error rate is below the average."

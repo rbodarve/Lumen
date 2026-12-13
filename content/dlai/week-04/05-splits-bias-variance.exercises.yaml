@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: Split without twins
+    minutes: 25
+    prompt: |
+      Write `split_by_group(groups, dev_share=0.2, test_share=0.2, seed=0)`. `groups[i]` is the customer of example i. Return three
+      lists of indexes `(train, dev, test)`. All examples of one customer must be in the same list.
+
+      Shuffle the customers with the seed. Then give the first customers to dev, the next ones to test and the rest to training.
+      The shares count **customers**, rounded with `round`.
+    starter: |
+      import random
+
+
+      def split_by_group(groups, dev_share=0.2, test_share=0.2, seed=0):
+          indexes = list(range(len(groups)))
+          random.Random(seed).shuffle(indexes)
+          a = round(len(indexes) * dev_share)
+          b = a + round(len(indexes) * test_share)
+          return indexes[b:], indexes[:a], indexes[a:b]
+    checks:
+      - name: "no customer is in two sets"
+        code: |
+          groups = [i // 4 for i in range(40)]
+          parts = student.split_by_group(groups)
+          seen = [{groups[i] for i in part} for part in parts]
+          assert not (seen[0] & seen[1] or seen[0] & seen[2] or seen[1] & seen[2])
+      - name: "every example is used exactly once"
+        code: |
+          groups = ["a", "b", "a", "c", "d", "e", "b", "a"]
+          train, dev, test = student.split_by_group(groups)
+          assert sorted([*train, *dev, *test]) == list(range(8))
+      - name: "the shares count customers"
+        code: |
+          groups = [i // 4 for i in range(40)]
+          train, dev, test = student.split_by_group(groups, 0.2, 0.3)
+          assert (len(train), len(dev), len(test)) == (20, 8, 12)
+      - name: "the same seed gives the same split, another seed another one"
+        code: |
+          groups = [i // 2 for i in range(60)]
+          assert student.split_by_group(groups, seed=1) == student.split_by_group(groups, seed=1)
+          assert student.split_by_group(groups, seed=1) != student.split_by_group(groups, seed=2)
+    hints:
+      - "Shuffle a list of the different customers: `sorted(set(groups))`. Sorting makes the result repeatable."
+      - "Then collect the indexes whose customer is in the dev set, and so on."
+    solution: |
+      ```python
+      import random
+
+
+      def split_by_group(groups, dev_share=0.2, test_share=0.2, seed=0):
+          names = sorted(set(groups))
+          random.Random(seed).shuffle(names)
+          a = round(len(names) * dev_share)
+          b = a + round(len(names) * test_share)
+
+          def members(part):
+              part = set(part)
+              return [i for i, g in enumerate(groups) if g in part]
+
+          return members(names[b:]), members(names[:a]), members(names[a:b])
+      ```
+
+      scikit-learn has `GroupShuffleSplit` and `GroupKFold` for the same job.
+
+  - id: e2
+    title: A diagnosis from three numbers
+    minutes: 15
+    prompt: |
+      Write `diagnose(baseline, train, dev, limit=2.0)`. The errors are in percent. A gap is a problem if it is **larger than**
+      `limit` points. Return one of the strings `"bias"`, `"variance"`, `"both"` or `"fine"`.
+    starter: |
+      def diagnose(baseline, train, dev, limit=2.0):
+          if train > limit:
+              return "bias"
+          if dev > limit:
+              return "variance"
+          return "fine"
+    checks:
+      - name: "the four systems of the lesson"
+        code: |
+          got = [student.diagnose(*s) for s in [(2, 3, 12), (2, 14, 15), (2, 14, 24), (13, 14, 15)]]
+          assert got == ["variance", "bias", "both", "fine"], got
+      - name: "a gap equal to the limit is no problem"
+        code: |
+          assert student.diagnose(1.0, 3.0, 5.0) == "fine"
+      - name: "another limit"
+        code: |
+          assert student.diagnose(1.0, 3.0, 5.0, limit=1.0) == "both"
+      - name: "better than the baseline on the training set"
+        code: |
+          assert student.diagnose(5.0, 1.0, 9.0) == "variance"
+    hints:
+      - "Compute the two gaps first: `train - baseline` and `dev - train`."
+    solution: |
+      ```python
+      def diagnose(baseline, train, dev, limit=2.0):
+          bias = train - baseline > limit
+          variance = dev - train > limit
+          if bias and variance:
+              return "both"
+          if bias:
+              return "bias"
+          return "variance" if variance else "fine"
+      ```

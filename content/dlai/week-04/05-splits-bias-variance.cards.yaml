@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Jobs of the training, dev and test set"
+    back: "Training: fit the weights. Dev: make decisions. Test: one honest estimate at the end."
+  - id: c2
+    front: "Why is the dev result of the best of 20 models too good?"
+    back: "You chose it because of this result, so part of it is luck. The effect is larger with a small dev set."
+  - id: c3
+    front: "Which data belong in the dev and test set?"
+    back: "Data like those in real use, and both sets from the same source."
+  - id: c4
+    front: "Data leakage"
+    back: "Information from the dev or test set gets into training: twins in both sets, future data, scaling with all the data."
+  - id: c5
+    front: "Avoidable bias and variance as two gaps"
+    back: "Avoidable bias: training error minus baseline error. Variance: dev error minus training error."
+  - id: c6
+    front: "Remedies for high bias"
+    back: "A larger model, more or better features, a smaller λ. Not more data."
+  - id: c7
+    front: "Learning curve of a model with high variance"
+    back: "A large gap between training and dev error, which closes slowly with more data."
