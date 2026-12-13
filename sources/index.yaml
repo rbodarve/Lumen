@@ -83,9 +83,57 @@ chip-sampling:
   method: pdf
   text: sources/text/chip-sampling.txt
   words: 3573
+dlai-career-ebook:
+  map: sources/maps/dlai-career-ebook.map.txt
+  map_entries: 90
+  method: pdf
+  text: sources/text/dlai-career-ebook.txt
+  words: 8292
+dlai-mly:
+  map: sources/maps/dlai-mly.map.txt
+  map_entries: 100
+  method: pdf
+  text: sources/text/dlai-mly.txt
+  words: 26187
+dlai-slides-ai4e:
+  map: sources/maps/dlai-slides-ai4e.map.txt
+  map_entries: 307
+  method: folder (4 files)
+  text: sources/text/dlai-slides-ai4e.txt
+  words: 4267
+dlai-slides-dls:
+  map: sources/maps/dlai-slides-dls.map.txt
+  map_entries: 885
+  method: folder (21 files)
+  text: sources/text/dlai-slides-dls.txt
+  words: 15907
+dlai-slides-gans:
+  map: sources/maps/dlai-slides-gans.map.txt
+  map_entries: 954
+  method: folder (10 files)
+  text: sources/text/dlai-slides-gans.txt
+  words: 13997
+dlai-slides-math:
+  map: sources/maps/dlai-slides-math.map.txt
+  map_entries: 326
+  method: folder (7 files)
+  text: sources/text/dlai-slides-math.txt
+  words: 136485
+dlai-slides-mls:
+  map: sources/maps/dlai-slides-mls.map.txt
+  map_entries: 865
+  method: folder (10 files)
+  text: sources/text/dlai-slides-mls.txt
+  words: 20525
+dlai-slides-nlp:
+  map: sources/maps/dlai-slides-nlp.map.txt
+  map_entries: 1464
+  method: folder (16 files)
+  text: sources/text/dlai-slides-nlp.txt
+  words: 26813
 dspy-docs:
   map: sources/maps/dspy-docs.map.txt
-  map_entries: 1017
+  map_entries: 1004
   method: folder (179 files)
   text: sources/text/dspy-docs.txt
   words: 118331
@@ -1051,7 +1099,7 @@ pro-git-2e:
   words: 150624
 python-data-science-handbook:
   map: sources/maps/python-data-science-handbook.map.txt
-  map_entries: 492
+  map_entries: 486
   method: folder (67 files)
   text: sources/text/python-data-science-handbook.txt
   words: 106379

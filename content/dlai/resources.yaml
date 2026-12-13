@@ -18,44 +18,45 @@ resources:
     title: "Mathematics for Machine Learning & Data Science: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
-    format: pdf
+    format: folder (PDF slides, one file per course week)
     url: https://www.deeplearning.ai/resources/
-    local_file: library/deeplearning-ai/math-for-ml-slides.pdf
+    local_file: library/deeplearning-ai/math-for-ml-slides
+    notes: "Courses 1 and 2 (linear algebra, calculus). The download has no Course 3 (probability and statistics)."
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-slides-mls
     weeks: [4]
     title: "Machine Learning Specialization: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
-    format: pdf
+    format: folder (PDF slides, one file per course week)
     url: https://www.deeplearning.ai/resources/
-    local_file: library/deeplearning-ai/ml-specialization-slides.pdf
+    local_file: library/deeplearning-ai/ml-specialization-slides
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-slides-dls
     weeks: [5]
     title: "Deep Learning Specialization: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
-    format: pdf
+    format: folder (PDF slides, one file per course week)
     url: https://www.deeplearning.ai/resources/
-    local_file: library/deeplearning-ai/deep-learning-specialization-slides.pdf
+    local_file: library/deeplearning-ai/deep-learning-specialization-slides
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-slides-nlp
     weeks: [7]
     title: "Natural Language Processing Specialization: Course Slides"
     provider: DeepLearning.AI
     role: offline_reading
-    format: pdf
+    format: folder (PDF slides, one file per course week)
     url: https://www.deeplearning.ai/resources/
-    local_file: library/deeplearning-ai/nlp-specialization-slides.pdf
+    local_file: library/deeplearning-ai/nlp-specialization-slides
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-mly
     weeks: [4]
@@ -68,7 +69,41 @@ resources:
     local_file: library/deeplearning-ai/machine-learning-yearning.pdf
     notes: "Practical advice on error analysis and structuring ML projects. Fits evaluation (week 11)."
     cost: free
-    downloaded: false
+    downloaded: true
+
+  - id: dlai-slides-ai4e
+    weeks: [4]
+    title: "AI for Everyone: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: folder (PDF slides, one file per course week)
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/ai-for-everyone-slides
+    cost: free
+    downloaded: true
+
+  - id: dlai-slides-gans
+    weeks: [6]
+    title: "Generative Adversarial Networks (GANs) Specialization: Course Slides"
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: folder (PDF slides, one file per course week)
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/gans-specialization-slides
+    cost: free
+    downloaded: true
+
+  - id: dlai-career-ebook
+    weeks: [24]
+    title: "How to Build Your Career in AI"
+    author: Andrew Ng
+    provider: DeepLearning.AI
+    role: offline_reading
+    format: pdf
+    url: https://www.deeplearning.ai/resources/
+    local_file: library/deeplearning-ai/build-a-career-in-ai.pdf
+    cost: free
+    downloaded: true
 
   - id: dlai-mlops
     weeks: [22]

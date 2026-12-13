@@ -4,7 +4,7 @@ version: 1
 name: DeepLearning.AI
 badge: DL
 intro: "DeepLearning.AI courses, slides and books, grouped by topic. Incomplete: more material will be added. Offline items (PDFs) come first; videos need internet."
-updated: '2026-12-11'
+updated: '2026-12-13'
 principles:
 - 'Offline first: download the PDFs with the site''s own download buttons into library/deeplearning-ai/.'
 - Stream videos on deeplearning.ai; never scrape or fetch their transcripts (site terms).
@@ -40,9 +40,8 @@ weeks:
   core_hours_est: 0.1
   core:
   - id: dlai-slides-math
-    scope: "Course slides (after you download the PDF)"
+    scope: "Course 1 and 2 slides you choose (hours not estimated yet)"
     est_hours: 0
-    online_or_pending: true
   - id: dlai-math-for-ml
     scope: "Modules you choose (online; hours not estimated yet)"
     est_hours: 0
@@ -67,13 +66,11 @@ weeks:
   core_hours_est: 3.0
   core:
   - id: dlai-slides-mls
-    scope: "Course slides (after you download the PDF)"
+    scope: "Course slides you choose (hours not estimated yet)"
     est_hours: 0
-    online_or_pending: true
   - id: dlai-mly
-    scope: "Chapters on dev/test sets and error analysis (after you download the PDF)"
+    scope: "Chapters 5-19: dev/test sets and basic error analysis"
     est_hours: 1.0
-    online_or_pending: true
   - id: dlai-ml-specialization
     scope: "Modules you choose (online; hours not estimated yet)"
     est_hours: 0
@@ -251,7 +248,8 @@ weeks:
     est_hours: 0.05
     dated: true
     online_or_pending: true
-  optional: []
+  optional:
+  - dlai-slides-ai4e
 - week: 5
   title: "Deep learning (1/2)"
   topics:
@@ -260,9 +258,8 @@ weeks:
   core_hours_est: 6.0
   core:
   - id: dlai-slides-dls
-    scope: "Course 1 slides (after you download the PDF)"
+    scope: "Course 1 slides: C1_W1 to C1_W4"
     est_hours: 1.5
-    online_or_pending: true
   - id: dlai-dl-specialization
     scope: "Mainly Course 1 (online; hours not estimated yet)"
     est_hours: 0
@@ -817,7 +814,8 @@ weeks:
     est_hours: 0.05
     dated: true
     online_or_pending: true
-  optional: []
+  optional:
+  - dlai-slides-gans
 - week: 7
   title: "NLP and transformers"
   topics:
@@ -827,9 +825,8 @@ weeks:
   core_hours_est: 3.6
   core:
   - id: dlai-slides-nlp
-    scope: "Course slides (after you download the PDF)"
+    scope: "Course slides you choose (hours not estimated yet)"
     est_hours: 0
-    online_or_pending: true
   - id: dlai-nlp-guide
     scope: "Whole guide (save with Print to PDF)"
     est_hours: 0.5
@@ -1998,4 +1995,5 @@ weeks:
     scope: "An offline Kaggle benchmark scores coding agents by medal rate"
     est_hours: 0.07
     online_or_pending: true
-  optional: []
+  optional:
+  - dlai-career-ebook
