@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A model has the error 0.5% on the training data and 14% on new data. What is the problem?"
+    choices:
+      - "Underfitting"
+      - "Overfitting"
+      - "A rate that is too small"
+      - "A penalty that is too strong"
+    answer: 1
+    explain: "The gap is the sign. An underfitting model would already be bad on the training data."
+
+  - id: q2
+    type: mcq
+    prompt: "You raise λ step by step, starting at 0. What happens to the error on the training data?"
+    choices:
+      - "It falls or stays the same"
+      - "It rises or stays the same"
+      - "It falls first and then rises"
+      - "It does not depend on λ"
+    answer: 1
+    explain: "The penalty can only make the fit to the training data worse. The error on new data usually falls first and then rises."
+
+  - id: q3
+    type: mcq
+    prompt: "λ is extremely large. What does a regularized linear regression predict?"
+    choices:
+      - "About the mean of the targets"
+      - "About 0 for every example"
+      - "Every training target exactly"
+      - "Random numbers"
+    answer: 0
+    explain: "All weights go to 0, but the bias has no penalty. The best bias alone is the mean."
+
+  - id: q4
+    type: short
+    prompt: "With α = 0.5, λ = 2 and m = 100, by which factor does weight decay multiply a weight in each step?"
+    answer: ["0.99", ".99", "99%"]
+    explain: "1 − 0.5 · 2 / 100 = 0.99."
+
+  - id: q5
+    type: mcq
+    prompt: "Your `LogisticRegression` from scikit-learn overfits. Which change helps?"
+    choices:
+      - "C = 100 in place of C = 1"
+      - "C = 0.01 in place of C = 1"
+      - "A threshold of 0.9"
+      - "More polynomial features"
+    answer: 1
+    explain: "C is the inverse of λ. A smaller C means a stronger penalty."
+
+  - id: q6
+    type: mcq
+    prompt: "Why do you scale the features before you add a penalty?"
+    choices:
+      - "The penalty needs positive features"
+      - "The size of a weight depends on the unit"
+      - "The bias would be penalised otherwise"
+      - "Scaled features cannot overfit"
+    answer: 1
+    explain: "In a small unit the feature has large values and a small weight, so the penalty hardly touches it."

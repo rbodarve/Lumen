@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A logistic regression has w = 2 and b = −6, with one feature x. At which x is the probability 0.5?"
+    answer: ["3", "3.0", "x=3", "x = 3"]
+    explain: "The score must be 0: 2x − 6 = 0."
+
+  - id: q2
+    type: mcq
+    prompt: "The score z of an example is −4. What does the model say?"
+    choices:
+      - "Class 1 is very likely"
+      - "Class 1 is very unlikely"
+      - "The probability is −4"
+      - "The example is on the boundary"
+    answer: 1
+    explain: "g(−4) is about 0.018. A negative score means a probability below 0.5."
+
+  - id: q3
+    type: mcq
+    prompt: "Why can one far, easy example spoil a straight line as a classifier?"
+    choices:
+      - "The line must move towards its target"
+      - "The example has a wrong label"
+      - "The sigmoid becomes flat there"
+      - "The threshold changes by itself"
+    answer: 0
+    explain: "The squared error punishes a prediction of 3 for the target 1, although the class is right. So the line tilts."
+
+  - id: q4
+    type: short
+    prompt: "The true class is 1, and the model gives class 1 the probability 0.5. What is the log loss? (natural logarithm, 2 decimals)"
+    answer: ["0.69", "0.693", ".69", "ln 2", "ln2"]
+    explain: "−ln 0.5 = 0.693."
+
+  - id: q5
+    type: mcq
+    prompt: "A fraud filter misses too many frauds. You cannot train again today. What can you do?"
+    choices:
+      - "Lower the threshold"
+      - "Raise the threshold"
+      - "Remove the sigmoid"
+      - "Use the squared error"
+    answer: 0
+    explain: "With a lower threshold more cases are flagged. You find more frauds and get more false alarms."
+
+  - id: q6
+    type: mcq
+    prompt: "You give the model the features x₁², x₂² and a bias. What can the boundary look like?"
+    choices:
+      - "Only a straight line"
+      - "A circle or an ellipse"
+      - "Any shape at all"
+      - "Two parallel curves"
+    answer: 1
+    explain: "The score w₁x₁² + w₂x₂² + b is 0 on an ellipse (or a hyperbola, if the signs of the weights differ)."

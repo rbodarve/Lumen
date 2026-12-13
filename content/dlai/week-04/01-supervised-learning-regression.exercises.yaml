@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: Predictions and cost for many features
+    minutes: 20
+    prompt: |
+      Write two functions with NumPy and without loops:
+
+      - `predict(X, w, b)`: the predictions for all rows of `X`.
+      - `cost(X, y, w, b)`: the squared error cost, with the factor 1/(2m).
+    starter: |
+      import numpy as np
+
+
+      def predict(X, w, b):
+          return X * w + b
+
+
+      def cost(X, y, w, b):
+          return float(((predict(X, w, b) - y) ** 2).sum())
+    checks:
+      - name: "predictions for two features"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 0], [2, 1], [4, 0], [5, 1]])
+          got = student.predict(X, np.array([3.5, 2.0]), 8.0)
+          assert np.allclose(got, [11.5, 17, 22, 27.5]), got
+      - name: "cost of the courier line with w = 3"
+        code: |
+          import numpy as np
+          X = np.array([[1.0], [2], [4], [5]])
+          y = np.array([12.0, 15, 23, 26])
+          assert abs(student.cost(X, y, np.array([3.0]), 8.0) - 2.5) < 1e-9
+      - name: "a perfect model has cost 0"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 2], [3, 4]])
+          w = np.array([2.0, -1])
+          assert student.cost(X, X @ w + 1, w, 1.0) == 0
+      - name: "twice the same data gives the same cost"
+        code: |
+          import numpy as np
+          X = np.array([[1.0], [2], [4], [5]])
+          y = np.array([12.0, 15, 23, 26])
+          w = np.array([2.0])
+          assert abs(student.cost(np.vstack([X, X]), np.hstack([y, y]), w, 8.0) - student.cost(X, y, w, 8.0)) < 1e-9
+    hints:
+      - "`X @ w` gives one dot product per row."
+      - "`mean()` already divides by m."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def predict(X, w, b):
+          return X @ w + b
+
+
+      def cost(X, y, w, b):
+          return float(((predict(X, w, b) - y) ** 2).mean() / 2)
+      ```
+
+  - id: e2
+    title: Better than the mean?
+    minutes: 15
+    prompt: |
+      Write `r_squared(y_train, y_new, predictions)`. It judges `predictions` for the new targets `y_new`. The baseline predicts the
+      mean of **`y_train`** for every new example, because at prediction time you do not know the new targets.
+      Return 1 − (squared error of the model) / (squared error of the baseline).
+    starter: |
+      import numpy as np
+
+
+      def r_squared(y_train, y_new, predictions):
+          y_new, predictions = np.array(y_new), np.array(predictions)
+          return float(1 - ((y_new - predictions) ** 2).sum())
+    checks:
+      - name: "the courier line on its training data"
+        code: |
+          y = [12.0, 15, 23, 26]
+          got = student.r_squared(y, y, [11.8, 15.4, 22.6, 26.2])
+          assert abs(got - 0.99692) < 1e-4, got
+      - name: "a perfect model gives 1"
+        code: |
+          assert student.r_squared([1.0, 2, 3], [5.0, 6], [5.0, 6]) == 1
+      - name: "the baseline itself gives 0"
+        code: |
+          assert abs(student.r_squared([10.0, 20], [12.0, 30], [15.0, 15])) < 1e-9
+      - name: "a bad model is below 0"
+        code: |
+          assert student.r_squared([10.0, 20], [14.0, 16], [0.0, 40]) < 0
+    hints:
+      - "The error of the baseline is the sum of `(y_new - mean of y_train) ** 2`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def r_squared(y_train, y_new, predictions):
+          y_new, predictions = np.array(y_new), np.array(predictions)
+          model = ((y_new - predictions) ** 2).sum()
+          baseline = ((y_new - np.mean(y_train)) ** 2).sum()
+          return float(1 - model / baseline)
+      ```
+
+      scikit-learn's `r2_score` uses the mean of `y_new` in the baseline. With enough data the two are almost the same.

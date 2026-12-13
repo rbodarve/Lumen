@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A feature has the mean 40 and the standard deviation 8 in the training set. What is the scaled value of 28?"
+    answer: ["-1.5", "−1.5"]
+    explain: "(28 − 40) / 8 = −1.5."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does gradient descent need a very small learning rate if one feature is much larger than the others?"
+    choices:
+      - "The slope for its weight is much larger"
+      - "The cost has several minima"
+      - "The computer rounds large numbers"
+      - "The bias becomes too large"
+    answer: 0
+    explain: "The slope is error times input. The rate must fit the steepest direction, and then it is too small for the others."
+
+  - id: q3
+    type: mcq
+    prompt: "Your app predicts well in tests, but the predictions for new users are absurdly large. What do you check first?"
+    choices:
+      - "If new inputs are scaled like the training data"
+      - "If the learning rate was large enough"
+      - "If the training set was too small"
+      - "If the cost has the factor one half"
+    answer: 0
+    explain: "Weights for scaled features, used on raw inputs, give huge numbers and no error message."
+
+  - id: q4
+    type: mcq
+    prompt: "The cost goes up and down and slowly grows. What do you do?"
+    choices:
+      - "Run more steps"
+      - "Use a smaller learning rate"
+      - "Use a larger learning rate"
+      - "Remove the bias"
+    answer: 1
+    explain: "The steps jump over the valley. More steps do not help."
+
+  - id: q5
+    type: mcq
+    prompt: "On which data do you compute the mean and the standard deviation for scaling?"
+    choices:
+      - "On all the data together"
+      - "On the training set only"
+      - "On each data set separately"
+      - "On the test set only"
+    answer: 1
+    explain: "All data would leak information about the test set. Separate values would give the same flat two different inputs."
+
+  - id: q6
+    type: mcq
+    prompt: "The cost has been flat for 50 steps. What do you know for certain?"
+    choices:
+      - "The weights are the best possible ones"
+      - "The steps bring almost no progress now"
+      - "The learning rate is too large"
+      - "The model fits new data well"
+    answer: 1
+    explain: "It can be the minimum, but also a flat valley floor with a rate that is too small."

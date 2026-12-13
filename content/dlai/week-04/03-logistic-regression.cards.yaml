@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Logistic regression in two steps"
+    back: "Score z = w · x + b. Probability of class 1 = sigmoid of z."
+  - id: c2
+    front: "Sigmoid: formula, and its value at 0"
+    back: "1 / (1 + e^(−z)). At 0 it is 0.5."
+  - id: c3
+    front: "Decision boundary with the threshold 0.5"
+    back: "All points where the score w · x + b is 0."
+  - id: c4
+    front: "Why not use linear regression for classes?"
+    back: "Far, easy examples move its boundary, and its outputs can be below 0 or above 1."
+  - id: c5
+    front: "Gradient of the log loss for logistic regression"
+    back: "Mean of (p − y) · x: the same form as for linear regression."
+  - id: c6
+    front: "Is the threshold learned in training?"
+    back: "No. You choose it, from the costs of the two kinds of mistakes."
+  - id: c7
+    front: "Meaning of a weight w in logistic regression"
+    back: "One unit more of the feature multiplies the odds p / (1 − p) by e^w."

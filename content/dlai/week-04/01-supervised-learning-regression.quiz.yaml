@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which task is a regression task?"
+    choices:
+      - "Predict the bus line number from a photo of the bus"
+      - "Predict the water level of a river tomorrow"
+      - "Decide if a review is positive or negative"
+      - "Sort support tickets into five teams"
+    answer: 1
+    explain: "The water level is a quantity. A bus line number is a category, although it is written with digits."
+
+  - id: q2
+    type: short
+    prompt: "A model has w = (3, −2) and b = 5. What does it predict for x = (4, 1)?"
+    answer: ["15", "15.0"]
+    explain: "3 · 4 − 2 · 1 + 5 = 15."
+
+  - id: q3
+    type: short
+    prompt: "The predictions are 2, 4 and 6. The targets are 2, 5 and 4. What is the cost J, with the factor 1/(2m)? (3 decimals)"
+    answer: ["0.833", ".833", "5/6", "0.83"]
+    explain: "The squared errors are 0, 1 and 4. 5 / (2 · 3) = 0.833."
+
+  - id: q4
+    type: mcq
+    prompt: "You plot the cost J over the weight w. What is one point on this curve?"
+    choices:
+      - "One training example"
+      - "One complete line with its cost"
+      - "One prediction of the model"
+      - "One feature of the data"
+    answer: 1
+    explain: "Each value of w gives a different line, and J measures that line on all the examples."
+
+  - id: q5
+    type: mcq
+    prompt: "A model has R² = −0.2 on new data. What does that mean?"
+    choices:
+      - "It explains 20% of the differences"
+      - "It is worse than predicting the mean"
+      - "Its weights are negative"
+      - "R² was computed wrongly"
+    answer: 1
+    explain: "R² is 0 for a rule that always predicts the mean. Below 0 the model is worse than that."
+
+  - id: q6
+    type: mcq
+    prompt: "A price model was trained on flats from 30 to 120 m². Someone asks for 600 m². What is the best reaction?"
+    choices:
+      - "Return the prediction, because the line has no end"
+      - "Say that this size is outside the known range"
+      - "Divide the size by 5 and predict again"
+      - "Return the mean price of all flats"
+    answer: 1
+    explain: "Extrapolation: nothing in the data shows that the line goes on to 600 m²."

@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Z-score normalization"
+    back: "Subtract the mean of the column and divide by its standard deviation, both from the training set."
+  - id: c2
+    front: "Why scale the features for gradient descent?"
+    back: "Different ranges make the cost a narrow valley: steep walls force tiny steps, and the flat floor needs very many."
+  - id: c3
+    front: "What must you save together with the weights of a model on scaled features?"
+    back: "The mean and the standard deviation of each feature. New inputs need the same scaling."
+  - id: c4
+    front: "How to search for a learning rate"
+    back: "Try 0.001, 0.003, 0.01, 0.03, 0.1 and so on. Take the largest one whose cost curve still falls smoothly."
+  - id: c5
+    front: "The cost grows even with a tiny learning rate"
+    back: "Look for a bug, such as a wrong sign in the update."
+  - id: c6
+    front: "Does a flat cost curve prove that you are at the minimum?"
+    back: "No. The steps may be too small, or the valley too flat."
+  - id: c7
+    front: "Feature engineering"
+    back: "Make new features from the old ones, such as area = width · depth. Scale after that."

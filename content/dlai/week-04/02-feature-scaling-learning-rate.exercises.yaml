@@ -1,0 +1,111 @@
+exercises:
+  - id: e1
+    title: A scaler that remembers
+    minutes: 20
+    prompt: |
+      Write two functions with NumPy:
+
+      - `fit_scaler(X_train)`: return `(mu, sigma)`, with one value per column. Use 1 in place of a sigma of 0.
+      - `scale(X, mu, sigma)`: return the scaled data.
+    starter: |
+      import numpy as np
+
+
+      def fit_scaler(X_train):
+          return X_train.mean(), X_train.std()
+
+
+      def scale(X, mu, sigma):
+          return (X - X.mean(axis=0)) / X.std(axis=0)
+    checks:
+      - name: "the columns get mean 0 and standard deviation 1"
+        code: |
+          import numpy as np
+          X = np.array([[50.0, 1], [70, 2], [80, 3], [100, 3], [120, 4], [60, 2]])
+          Z = student.scale(X, *student.fit_scaler(X))
+          assert np.allclose(Z.mean(axis=0), 0) and np.allclose(Z.std(axis=0), 1)
+      - name: "a new flat uses the numbers of the training set"
+        code: |
+          import numpy as np
+          X = np.array([[50.0, 1], [70, 2], [80, 3], [100, 3], [120, 4], [60, 2]])
+          new = student.scale(np.array([[120.0, 4]]), *student.fit_scaler(X))
+          assert np.allclose(new, [[1.6803, 1.5667]], atol=1e-3), new
+      - name: "a constant column gives 0, not nan"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 7], [2, 7], [3, 7]])
+          Z = student.scale(X, *student.fit_scaler(X))
+          assert np.allclose(Z[:, 1], 0), Z
+    hints:
+      - "`axis=0` computes one value per column."
+      - "`np.where(sigma == 0, 1, sigma)` replaces the zeros."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def fit_scaler(X_train):
+          sigma = X_train.std(axis=0)
+          return X_train.mean(axis=0), np.where(sigma == 0, 1, sigma)
+
+
+      def scale(X, mu, sigma):
+          return (X - mu) / sigma
+      ```
+
+  - id: e2
+    title: Choose the learning rate
+    minutes: 25
+    prompt: |
+      Write `best_rate(X, y, rates, steps=50)`. For each rate, run gradient descent for linear regression from w = 0 and b = 0 with
+      the given number of steps. Return the rate with the lowest final cost. A rate that diverges must never win, even if its cost
+      becomes `nan` or `inf`.
+
+      Use the gradient from week 3: mean of error times input for w, mean error for b.
+    starter: |
+      import numpy as np
+
+
+      def best_rate(X, y, rates, steps=50):
+          return max(rates)
+    checks:
+      - name: "scaled flats: 1 is better than 0.01 and 0.1, and 3 diverges"
+        code: |
+          import numpy as np
+          X = np.array([[50.0, 1], [70, 2], [80, 3], [100, 3], [120, 4], [60, 2]])
+          Z = (X - X.mean(axis=0)) / X.std(axis=0)
+          y = np.array([107.0, 142, 171, 200, 239, 131])
+          assert student.best_rate(Z, y, [0.01, 0.1, 1.0, 3.0], steps=100) == 1.0
+      - name: "a diverging rate does not win, also after very many steps"
+        code: |
+          import numpy as np
+          X = np.array([[1.0], [2], [3]])
+          y = np.array([2.0, 4, 6])
+          assert student.best_rate(X, y, [100.0, 0.1, 0.0001], steps=2000) == 0.1
+          assert student.best_rate(X, y, [0.1, 100.0], steps=2000) == 0.1
+      - name: "with few steps a tiny rate loses"
+        code: |
+          import numpy as np
+          X = np.array([[1.0], [2], [3]])
+          assert student.best_rate(X, np.array([2.0, 4, 6]), [0.001, 0.1], steps=20) == 0.1
+    hints:
+      - "Write an inner function that returns the final cost for one rate, and use it as the `key` of `min`."
+      - "Return `float('inf')` if the cost is not finite. `np.isfinite` tests this."
+      - "`with np.errstate(all='ignore'):` hides the overflow warnings."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def best_rate(X, y, rates, steps=50):
+          def final_cost(rate):
+              w, b = np.zeros(X.shape[1]), 0.0
+              with np.errstate(all="ignore"):
+                  for _ in range(steps):
+                      error = X @ w + b - y
+                      w, b = w - rate * X.T @ error / len(y), b - rate * error.mean()
+                  cost = ((X @ w + b - y) ** 2).mean() / 2
+              return cost if np.isfinite(cost) else float("inf")
+
+          return min(rates, key=final_cost)
+      ```

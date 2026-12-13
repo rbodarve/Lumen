@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Signs of underfitting and overfitting"
+    back: "Underfitting: high error already on the training data. Overfitting: low training error, much higher error on new data."
+  - id: c2
+    front: "Three remedies for overfitting"
+    back: "More data, fewer features, regularization."
+  - id: c3
+    front: "L2 regularization"
+    back: "Add λ/(2m) times the sum of the squared weights to the cost. The bias is left out."
+  - id: c4
+    front: "λ = 0 and λ extremely large"
+    back: "0: no protection from overfitting. Extremely large: all weights near 0, the model predicts the mean and underfits."
+  - id: c5
+    front: "Why is L2 regularization also called weight decay?"
+    back: "In each step of gradient descent it multiplies every weight by a factor slightly below 1."
+  - id: c6
+    front: "C in scikit-learn's LogisticRegression"
+    back: "The inverse of λ. A small C is a strong penalty. The default C = 1 already regularizes."
+  - id: c7
+    front: "L1 compared with L2"
+    back: "L1 penalises absolute values and sets many weights to exactly 0. L2 makes weights small, but rarely 0."

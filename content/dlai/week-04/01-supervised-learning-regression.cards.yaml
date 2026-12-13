@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Regression and classification"
+    back: "Regression predicts a number, classification one of a few categories."
+  - id: c2
+    front: "Meaning of x⁽²⁾ in machine learning notation"
+    back: "The input of the second training example. It is an index, not a power."
+  - id: c3
+    front: "Linear regression with many features, in NumPy"
+    back: "X @ w + b, with one row of X per example and one column per feature."
+  - id: c4
+    front: "Squared error cost J(w, b)"
+    back: "The sum of the squared errors, divided by 2m. The 2 only makes the derivative shorter."
+  - id: c5
+    front: "Baseline for a regression model"
+    back: "Always predict the mean of the training targets."
+  - id: c6
+    front: "R²"
+    back: "The share of the baseline's squared error that the model removes. 1 is perfect, 0 is as good as the mean."
+  - id: c7
+    front: "Extrapolation"
+    back: "A prediction outside the range of the training data. The model gives no warning."
