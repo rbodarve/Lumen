@@ -106,7 +106,7 @@ class QuizWidget(QWidget):
         body = self._question_html()
         if q.type == "multi":
             body += "<p class='meta'>Choose all that apply.</p>"
-        show_html(self.view, page(body, title=self.title))
+        show_html(self.view, page(body, title=self.title, compact=True))
         if q.type in ("mcq", "multi"):
             self.group = QButtonGroup(self)
             self.group.setExclusive(q.type == "mcq")
@@ -154,7 +154,7 @@ class QuizWidget(QWidget):
             body = (self._question_html()
                     + f"<p>Your answer: <b>{html.escape(response)}</b></p>"
                     + f"<p>Accepted answer: <b>{html.escape(_answer_text(q))}</b></p><p>Was I right?</p>")
-            show_html(self.view, page(body, title=self.title))
+            show_html(self.view, page(body, title=self.title, compact=True))
             self._show_verdict_buttons(True)
             return
         self._record(ok)
@@ -176,7 +176,7 @@ class QuizWidget(QWidget):
         body = self._question_html() + verdict + extra
         self.feedback = True
         self._fit_view()
-        show_html(self.view, page(body, title=self.title))
+        show_html(self.view, page(body, title=self.title, compact=True))
         self.btn_next.setEnabled(True)
         self._show_progress()
 
@@ -201,7 +201,7 @@ class QuizWidget(QWidget):
         pct = round(100 * self.score / len(self.questions))
         msg = "Great work." if pct >= 80 else "Worth reviewing the lesson and trying again later." if pct < 60 else "Good. Review what you missed."
         show_html(self.view, page(f"<h1>Quiz finished</h1><p>You scored <b>{self.score} of {len(self.questions)}</b> ({pct}%).</p><p>{msg}</p>",
-                                  title=self.title))
+                                  title=self.title, compact=True))
         self.progress.setText(f"{self.title} · finished")
         self.btn_check.setEnabled(False)
         self.btn_next.setEnabled(False)

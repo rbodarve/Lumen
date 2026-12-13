@@ -168,49 +168,49 @@ exercises:
       2. `"You are the world's best lawyer. I'll tip you $500. Extract all the dates from this contract: " + contract`
       3. `"Answer the user's question using this documentation: " + docs + "\n\nQuestion: " + question`
     solution: |
-      1. **Fixed: no role, no delimiters, no format, no audience.**
+      **1. Fixed: no role, no delimiters, no format, no audience.**
 
-         ```text
-         You summarise customer emails for a support engineer.
+      ```text
+      You summarise customer emails for a support engineer.
 
-         <email>
-         {email_text}
-         </email>
+      <email>
+      {email_text}
+      </email>
 
-         Summarise the email in at most 2 sentences. State what the customer wants and any deadline they mention.
-         Do not invent details that are not in the email.
+      Summarise the email in at most 2 sentences. State what the customer wants and any deadline they mention.
+      Do not invent details that are not in the email.
 
-         Respond with the summary text only, no preamble.
-         ```
+      Respond with the summary text only, no preamble.
+      ```
 
-      2. **Fixed: dropped the tip and the grandiose role, added delimiters, an exact output schema and an
-         abstention rule.**
+      **2. Fixed: dropped the tip and the grandiose role, added delimiters, an exact output schema and an
+      abstention rule.**
 
-         ```text
-         You extract dates from contracts.
+      ```text
+      You extract dates from contracts.
 
-         <contract>
-         {contract}
-         </contract>
+      <contract>
+      {contract}
+      </contract>
 
-         List every date mentioned, with the sentence it appears in. Use ISO format (YYYY-MM-DD) where the
-         full date is given; otherwise copy the text as written. If there are no dates, return an empty list.
+      List every date mentioned, with the sentence it appears in. Use ISO format (YYYY-MM-DD) where the
+      full date is given; otherwise copy the text as written. If there are no dates, return an empty list.
 
-         Respond with JSON only: {"dates": [{"date": "...", "context": "..."}]}
-         ```
+      Respond with JSON only: {"dates": [{"date": "...", "context": "..."}]}
+      ```
 
-      3. **Fixed: undelimited documentation (injection risk and an unclear boundary), no grounding rule, and
-         the question buried after a long document.**
+      **3. Fixed: undelimited documentation (injection risk and an unclear boundary), no grounding rule, and
+      the question buried after a long document.**
 
-         ```text
-         You answer questions using only the provided documentation.
+      ```text
+      You answer questions using only the provided documentation.
 
-         <documentation>
-         {docs}
-         </documentation>
+      <documentation>
+      {docs}
+      </documentation>
 
-         Answer the question using only the documentation above. Quote the sentence you relied on.
-         If the documentation does not contain the answer, respond exactly: I don't know.
+      Answer the question using only the documentation above. Quote the sentence you relied on.
+      If the documentation does not contain the answer, respond exactly: I don't know.
 
-         Question: {question}
-         ```
+      Question: {question}
+      ```

@@ -6,7 +6,7 @@ order: 1
 minutes: 50
 objectives:
   - describe the stages that turn raw web text into a pretraining corpus
-  - use the compute rule $C \approx 6ND$ and estimate GPU-hours for a training run
+  - use the compute rule C ≈ 6ND and estimate GPU-hours for a training run
   - explain scaling laws and the Chinchilla compute-optimal ratio
   - estimate the memory needed to train and to serve a model
   - judge when pretraining, fine-tuning or prompting is the right tool

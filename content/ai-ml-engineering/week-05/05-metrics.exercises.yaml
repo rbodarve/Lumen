@@ -87,7 +87,7 @@ exercises:
           assert np.isclose(got["mae"], mean_absolute_error(y, yh)) and np.isclose(got["rmse"], mean_squared_error(y, yh) ** 0.5)
           assert np.isclose(got["r2"], r2_score(y, yh)) and got["r2"] < 0, f"r2 {got['r2']}"
     hints:
-      - "R² = 1 - SS_res / SS_tot, with SS_tot = sum((y - y.mean())**2)."
+      - "R² = 1 - SS_res / SS_tot, with `SS_tot = sum((y - y.mean())**2)`."
     solution: |
       ```python
       import numpy as np

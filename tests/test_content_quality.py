@@ -19,6 +19,7 @@ import pytest
 
 from lumen import checker, paths
 from lumen.content import list_curricula, load_course
+from lumen.render import markdown_to_html
 
 COURSES = [load_course(paths.content_dir(cid)) for cid in list_curricula()]
 LESSONS = [l for c in COURSES for l in c.lessons]
@@ -66,3 +67,31 @@ def test_every_lesson_is_complete(lesson):
     assert len(lesson.exercises) >= 2, "at least 2 exercises"
     if "```python" in lesson.body:  # the checker runs Python only; Java/networking lessons use self-checked exercises
         assert any(x.auto_checked for x in lesson.exercises), "at least one auto-checked exercise"
+
+
+def _texts(lesson):
+    """Every Markdown text of a lesson, with a label for the failure message."""
+    yield "lesson", lesson.body
+    for x in lesson.exercises:
+        yield from ((f"{x.id} prompt", x.prompt), (f"{x.id} solution", x.solution), *((f"{x.id} hint", h) for h in x.hints))
+    for q in lesson.questions:
+        yield from ((f"{q.id} prompt", q.prompt), (f"{q.id} explain", q.explain))
+    for c in lesson.cards:
+        yield from (("card", c.front), ("card", c.back))
+
+
+RENDERED = re.compile(r"<pre.*?</pre>|<code.*?</code>|<(div|span) class=\"math.*?</\1>", re.S)  # code and math that did render
+
+
+@pytest.mark.parametrize("lesson", LESSONS, ids=lambda l: l.id)
+def test_no_raw_markup_is_shown(lesson):
+    """Lists, code fences, bold and math must render, not show up as typed."""
+    for where, text in _texts(lesson):
+        rest = RENDERED.sub("", markdown_to_html(text or ""))
+        for p in re.findall(r"<p>(.*?)</p>", rest, re.S):
+            assert not re.search(r"\n\s*[-*] |\n\s*\d+\. .*\n\s*\d+\. ", p), f"{where}: a list runs into the paragraph: {p[:80]}"
+        raw = re.search(r".{0,30}(\*\*|```|\$[A-Za-z\\{]).{0,30}", re.sub("<[^>]+>", "", rest))
+        assert not raw, f"{where}: {raw.group(0)}"
+    # these are shown as plain text: no math there
+    plain = lesson.objectives + [c for q in lesson.questions for c in q.choices or []]
+    assert not [t for t in plain if re.search(r"\$[^$]*[\\^_][^$]*\$|\$\w+\$", t)]

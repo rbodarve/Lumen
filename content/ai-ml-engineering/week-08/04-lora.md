@@ -5,7 +5,7 @@ week: 8
 order: 4
 minutes: 50
 objectives:
-  - explain the low-rank update $W + \frac{\alpha}{r}BA$ and why B starts at zero
+  - explain the low-rank update W + (α/r)BA and why B starts at zero
   - choose rank, alpha and which layers to adapt
   - count trainable parameters and the memory LoRA saves
   - describe QLoRA and what quantisation costs

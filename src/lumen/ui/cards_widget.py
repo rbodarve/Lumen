@@ -67,7 +67,7 @@ class CardsWidget(QWidget):
         body = "<h2>Question</h2>" + markdown_to_html(c.front)
         if back:
             body += "<hr><h2>Answer</h2>" + markdown_to_html(c.back)
-        return page(body, title="Flashcards")
+        return page(body, title="Flashcards", compact=True)
 
     def _show_front(self) -> None:
         if not self.queue:
@@ -78,7 +78,7 @@ class CardsWidget(QWidget):
                 body = ("<h1>No cards due</h1><p>A lesson's flashcards join your review schedule when you "
                         "<b>mark the lesson complete</b> (Ctrl+D). After that they come back on the "
                         "spaced-repetition schedule: a day later, then a few days, then weeks.</p>")
-            show_html(self.view, page(body, title="Flashcards"))
+            show_html(self.view, page(body, title="Flashcards", compact=True))
             self.progress.setText("No cards due")
             self.btn_show.setEnabled(False)
             for b in self.grade_buttons.values():

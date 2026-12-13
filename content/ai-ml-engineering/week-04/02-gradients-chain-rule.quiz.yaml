@@ -8,7 +8,7 @@ questions:
   - id: q2
     type: mcq
     prompt: "In which direction does $f$ decrease fastest?"
-    choices: ["$\\nabla f$", "$-\\nabla f$", "Perpendicular to $\\nabla f$", "Along the x-axis"]
+    choices: ["∇f", "−∇f", "Perpendicular to ∇f", "Along the x-axis"]
     answer: 1
     explain: "The gradient points to steepest ascent, so its negative is steepest descent. Perpendicular directions leave f unchanged to first order."
     source: {id: mml-book, scope: "5.2 Partial Differentiation and Gradients", page: 152}
@@ -31,8 +31,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "What is the gradient of $L(\\mathbf{w}) = \\frac{1}{n}\\lVert X\\mathbf{w} - \\mathbf{y}\\rVert^2$?"
-    choices: ["$\\frac{2}{n} X (X\\mathbf{w} - \\mathbf{y})$", "$\\frac{2}{n} X^\\top (X\\mathbf{w} - \\mathbf{y})$",
-              "$\\frac{1}{n} (X\\mathbf{w} - \\mathbf{y})^2$", "$2X^\\top X$"]
+    choices: ["(2/n) X(Xw − y)", "(2/n) Xᵀ(Xw − y)",
+              "(1/n) (Xw − y)²", "2XᵀX"]
     answer: 1
     explain: "The residual (Xw − y) is mapped back onto the weights by Xᵀ; the shapes (d×n)(n,) give (d,), matching w."
 

@@ -34,3 +34,14 @@ def test_page_references_only_local_assets():
     # the page itself must not pull in remote CSS/JS/fonts (remote images in lessons are blocked by offline.py)
     for tag in re.findall(r"<(?:script|link)[^>]+>", html):
         assert "http" not in tag, tag
+
+
+def test_list_directly_under_a_paragraph_becomes_a_list():
+    assert markdown_to_html("Three kinds:\n- a\n- b").count("<li>") == 2
+    assert markdown_to_html("Steps:\n1. a\n2. b").count("<li>") == 2
+
+
+def test_wrapped_sentences_and_existing_lists_stay_as_they_are():
+    assert "<li>" not in markdown_to_html("They don't add up to\n1. Divide each by the sum.")
+    assert "<p>" not in markdown_to_html("- a\n  more\n- b\n    - c")  # no blank line inside: the list stays tight
+    assert "<li>" not in markdown_to_html("```text\nx\n- y\n```")

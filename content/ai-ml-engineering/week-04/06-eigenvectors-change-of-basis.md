@@ -6,7 +6,7 @@ order: 6
 minutes: 55
 objectives:
   - express a vector's coordinates in a different basis, and convert back
-  - define eigenvectors and eigenvalues, geometrically and as $A\mathbf{v} = \lambda\mathbf{v}$
+  - define eigenvectors and eigenvalues, geometrically and as Av = λv
   - compute them with NumPy (`eig`, and `eigh` for symmetric matrices)
   - find the dominant eigenvector by power iteration
   - use the covariance matrix's eigenvectors for PCA, and connect it to embeddings

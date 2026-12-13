@@ -62,7 +62,7 @@ input. Write $dA$ for $\partial L / \partial A$ (same shape as $A$):
 
 Three patterns cover every layer you'll meet:
 
-- **Linear layer** $Y = XW + \mathbf{b}$: $dW = X^T dY$, $d\mathbf{b} = $ column sums of $dY$, $dX = dY\,W^T$.
+- **Linear layer** $Y = XW + \mathbf{b}$: $dW = X^T dY$, $d\mathbf{b}$ = column sums of $dY$, $dX = dY\,W^T$.
 - **Element-wise activation**: multiply by its derivative, element-wise ($\odot$). ReLU's derivative is 1 where the input was positive, else 0.
 - **Shapes check everything**: each gradient has the same shape as the thing it's for. If $dW$ doesn't match $W$, the formula is wrong.
 

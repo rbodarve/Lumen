@@ -17,6 +17,8 @@ _INLINE_CODE = re.compile(r"(`+)(?!`).+?(?<!`)\1", re.S)
 _DISPLAY_MATH = re.compile(r"\$\$(.+?)\$\$", re.S)
 _INLINE_MATH = re.compile(r"(?<![\\$\w])\$(?![\s$])([^\n$]+?)(?<![\s\\])\$(?![\w$])")
 
+_FIRST_ITEM = re.compile(r"(?<=\S)\n {0,3}([-*]|(\d+)\.) +(?=\S)")  # a list item right under another line
+
 _MD_EXTENSIONS = ["fenced_code", "codehilite", "tables", "toc", "sane_lists", "attr_list", "admonition"]
 _MD_CONFIG = {"codehilite": {"css_class": "highlight", "guess_lang": False}}
 
@@ -39,9 +41,21 @@ def _protect(text: str) -> tuple[str, list[str], list[tuple[bool, str]]]:
     text = _INLINE_CODE.sub(stash_code, text)
     text = _DISPLAY_MATH.sub(stash_math(True), text)
     text = _INLINE_MATH.sub(stash_math(False), text)
+    text = _separate_lists(text)  # while code is stashed, so code lines are never touched
     for i in range(len(code) - 1, -1, -1):  # restore code (nested placeholders resolve in reverse)
         text = text.replace(f"LUMENCODE{i}X", code[i])
     return text, code, math
+
+
+def _separate_lists(text: str) -> str:
+    """Markdown needs a blank line between a paragraph and a list; without one the items run into the paragraph.
+    A number starts a list only if the next number follows: a wrapped sentence can also begin a line with "1. "."""
+    blocks = text.split("\n\n")
+    for n, block in enumerate(blocks):
+        m = None if re.match(r"\s*([-*]|\d+\.) ", block) else _FIRST_ITEM.search(block)  # already a list: leave it
+        if m and (not m[2] or re.search(rf"\n {{0,3}}{int(m[2]) + 1}\. ", block[m.end():])):
+            blocks[n] = block[:m.start()] + "\n" + block[m.start():]
+    return "\n\n".join(blocks)
 
 
 def markdown_to_html(text: str) -> str:
@@ -59,8 +73,8 @@ _MD = markdown.Markdown(extensions=_MD_EXTENSIONS, extension_configs=_MD_CONFIG)
 _PYGMENTS_CSS = HtmlFormatter(style="friendly").get_style_defs(".highlight")
 
 
-def page(body_html: str, title: str = "", header_html: str = "") -> str:
-    """Wrap rendered HTML in a full page. Asset URLs are relative to the assets folder (set as base URL)."""
+def page(body_html: str, title: str = "", header_html: str = "", compact: bool = False) -> str:
+    """Wrap rendered HTML in a full page (compact: less empty space, for the small quiz and card boxes). Asset URLs are relative to the assets folder (set as base URL)."""
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>{html.escape(title)}</title>
 <link rel="stylesheet" href="katex/katex.min.css">
@@ -68,7 +82,7 @@ def page(body_html: str, title: str = "", header_html: str = "") -> str:
 <style>{_PYGMENTS_CSS}</style>
 <script defer src="katex/katex.min.js"></script>
 <script defer src="katex/contrib/auto-render.min.js"></script>
-</head><body><article>
+</head><body{' class="compact"' if compact else ""}><article>
 {header_html}
 {body_html}
 </article>
