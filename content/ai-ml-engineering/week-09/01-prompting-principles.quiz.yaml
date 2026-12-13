@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "What is a prompt, mechanically?"
-    choices: ["A command the model obeys", "Tokens that condition the model's distribution over what comes next",
-              "A configuration file", "A fine-tuning dataset"]
+    choices: ["A command that the model parses and then obeys", "Tokens that condition the model's distribution over what comes next",
+              "A configuration file that switches parts of the model on", "A small dataset that updates the model's weights"]
     answer: 1
     explain: "Good prompting makes the desired continuation the most likely one."
     source: {id: eyan-prompting, scope: "Mental model: prompts as conditioning", page: 1}
@@ -11,16 +11,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why wrap retrieved documents in tags such as <context>...</context>?"
-    choices: ["It saves tokens", "It marks where data ends and instructions begin, and limits prompt-injection damage",
-              "It's required by the API", "It improves tokenization"]
+    choices: ["It saves tokens, because the model skips everything inside the tags", "It marks where data ends and instructions begin, and limits prompt-injection damage",
+              "The API rejects requests that contain documents without tags", "It makes prompt injection impossible, so no other defence is needed"]
     answer: 1
     explain: "Never concatenate untrusted text into instructions without delimiters."
 
   - id: q3
     type: mcq
     prompt: "Which instruction most reduces invented answers in a question-answering prompt?"
-    choices: ["'Be accurate.'", "'If the context does not contain the answer, respond exactly: I don't know.'",
-              "'You are an expert.'", "'Please be careful, this is important.'"]
+    choices: ["'Be accurate, and never make a mistake in your answer.'", "'If the context does not contain the answer, respond exactly: I don't know.'",
+              "'You are a world-class expert who knows everything about this topic.'", "'Please be very careful, because this answer is important to us.'"]
     answer: 1
     explain: "Explicitly permitting and requiring abstention is the cheapest large improvement."
 

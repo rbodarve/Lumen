@@ -2,24 +2,24 @@ questions:
   - id: q1
     type: mcq
     prompt: "How are sentence-embedding models usually trained?"
-    choices: ["Next-token prediction", "Contrastively: pull matching pairs together, push other in-batch items apart",
-              "By hand-labelling similarity scores", "With reinforcement learning"]
+    choices: ["With next-token prediction, keeping the vector of the last token only", "Contrastively: pull matching pairs together, push other in-batch items apart",
+              "By regression on similarity scores that people assign to every pair", "With reinforcement learning, using search clicks as the only reward"]
     answer: 1
     explain: "In-batch negatives make the 'push apart' part cheap."
 
   - id: q2
     type: mcq
     prompt: "Why are embedding vectors normalised to unit length?"
-    choices: ["To save memory", "So cosine similarity is just a dot product, and ranking is one matrix multiplication",
-              "To remove outliers", "It's required by JSON"]
+    choices: ["So each vector needs fewer dimensions, which saves memory in the index", "So cosine similarity is just a dot product, and ranking is one matrix multiplication",
+              "So that outliers are removed, and unrelated texts get a similarity of exactly 0", "So the vectors can be stored as text, since JSON has no large numbers"]
     answer: 1
     explain: "Normalise once at indexing time; search becomes matrix multiplication."
 
   - id: q3
     type: mcq
     prompt: "Why prepend the document title and heading to a chunk before embedding?"
-    choices: ["To make it longer", "So the chunk is self-contained: 'It costs 20 euros' needs to say what 'it' is",
-              "To improve tokenization", "To satisfy the vector database"]
+    choices: ["So that every chunk reaches the model's minimum input length", "So the chunk is self-contained: 'It costs 20 euros' needs to say what 'it' is",
+              "So the tokenizer can recognise which language the chunk is written in", "So the vector database can sort the chunks alphabetically by title"]
     answer: 1
     explain: "Chunks are retrieved in isolation, so they must carry their context."
 

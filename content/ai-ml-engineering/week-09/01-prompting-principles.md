@@ -31,7 +31,8 @@ A reliable default layout (Eugene Yan's, aligned with Anthropic's own examples):
 3. **Instructions** — the task, constraints, edge cases, what to do when unsure.
 4. **Output format** — the schema, the field names, an example of the exact shape.
 5. **Examples** (optional) — a few input/output pairs (lesson 2).
-6. **Prefilled response start** (some APIs) — begin the assistant's turn with `{` to force JSON.
+6. **Prefilled response start** (some APIs) — begin the assistant's turn with `{` to force JSON. Check your model first:
+   some newer ones (Claude Opus 4.6, for example) reject prefilled replies, so use structured outputs there (lesson 3).
 
 ```text
 You are a support triage assistant.
@@ -48,7 +49,7 @@ Respond with JSON only: {"category": "...", "confidence": 0.0-1.0}
 
 **Delimiters matter.** Wrapping user or retrieved content in tags (`<ticket>`, `<context>`) tells the model
 where the data ends and your instructions begin. It also reduces the damage when the data itself contains
-something like "ignore previous instructions" — **prompt injection**, which lesson 2 covers and week 12
+something like "ignore previous instructions" — **prompt injection**, which lesson 2 covers and week 11
 revisits. Never concatenate untrusted text into instructions without a delimiter.
 
 ## Be specific about the output
@@ -88,7 +89,8 @@ Treat a prompt the way you'd treat a SQL query or a regular expression:
   final string. Most production surprises are visible in it immediately.
 - **Test them.** A handful of input/output pairs run on every change (week 5's minimum-functionality tests;
   the full treatment in week 11).
-- **Pin the decoding settings** (week 7): temperature 0 for anything you evaluate.
+- **Pin the decoding settings** (week 7). Evaluate with the settings you'll use in production; if those sample at random,
+  run each test several times.
 
 ## What matters less than people think
 

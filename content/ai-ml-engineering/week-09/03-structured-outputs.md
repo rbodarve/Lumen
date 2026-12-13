@@ -38,7 +38,8 @@ Three levels of reliability:
 
 1. **Ask for JSON in the prompt** and parse it. Better, still occasionally malformed.
 2. **JSON mode / structured outputs** in the API: the provider constrains decoding to valid JSON, often to
-   your exact schema (week 7's constrained decoding). Invalid JSON becomes impossible.
+   your exact schema (week 7's constrained decoding). Malformed JSON all but disappears, but an answer cut off at the token limit, or a refusal, can still
+   fail to parse.
 3. **Validate the parsed object against a schema** you control, and retry with the error when it fails.
 
 Level 3 is the one you implement, and it works even when the provider offers nothing.
@@ -93,7 +94,7 @@ feed back to the model.
 ```
 
 That's what you pass to a provider's structured-output or **tool-calling** parameter (tools are just
-functions described by a JSON schema; week 12). One Pydantic class is then the single source of truth for
+functions described by a JSON schema; week 10). One Pydantic class is then the single source of truth for
 the prompt, the API constraint and your application's type.
 
 ## The retry loop (Instructor's core idea)

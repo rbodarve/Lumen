@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "What's the main danger of extracting fields with string splitting?"
-    choices: ["It's slow", "It fails silently: you get a wrong value instead of an error",
-              "It needs an API key", "It can't handle JSON"]
+    choices: ["It's slow, because every string has to be copied twice", "It fails silently: you get a wrong value instead of an error",
+              "It raises an error on every answer that contains a newline", "It only works with models that support JSON mode"]
     answer: 1
     explain: "Schema validation turns a silent wrong value into a loud, located error."
 
@@ -31,8 +31,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "In the Instructor-style retry loop, what gets sent back to the model after a failure?"
-    choices: ["The same prompt again", "The invalid output plus the validation errors, with a request to correct it",
-              "A lower temperature", "Nothing; it raises immediately"]
+    choices: ["The same prompt again, unchanged, in the hope of a better sample", "The invalid output plus the validation errors, with a request to correct it",
+              "The same prompt with a lower temperature and a longer token limit", "Nothing: the loop raises the error as soon as validation fails"]
     answer: 1
     explain: "Validation errors are a precise critique that models fix well."
     source: {id: instructor-learning-path, scope: "Validation and retries"}

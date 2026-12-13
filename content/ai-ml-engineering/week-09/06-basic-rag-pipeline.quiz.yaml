@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "An answer is wrong. What should you check first?"
-    choices: ["The temperature", "Whether the retrieved chunks actually contained the answer",
-              "The embedding dimension", "The system prompt's tone"]
+    choices: ["Whether the temperature was set above zero for this request", "Whether the retrieved chunks actually contained the answer",
+              "Whether the embedding model has enough dimensions", "Whether the system prompt is polite and detailed enough"]
     answer: 1
     explain: "It splits retrieval failures from generation failures; most teams tune prompts when retrieval is at fault."
     source: {id: mllm-rag-basics, scope: "Debugging RAG", page: 1}
@@ -11,16 +11,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why number the sources in the prompt and ask for citations?"
-    choices: ["It saves tokens", "Citations make answers checkable and expose which chunk misled the model",
-              "The API requires it", "It improves retrieval"]
+    choices: ["Numbers are shorter than filenames, so the prompt costs fewer tokens", "Citations make answers checkable and expose which chunk misled the model",
+              "Numbered sources guarantee that every claim in the answer is true", "The citations are used to retrieve better chunks for the same answer"]
     answer: 1
     explain: "And you can validate that every cited number exists."
 
   - id: q3
     type: mcq
     prompt: "Retrieval recall@10 on your evaluation set is 0.6. What does that imply?"
-    choices: ["The prompt needs work", "For 40% of questions the answer isn't even in the context, so no prompt can fix it",
-              "The model is too small", "Faithfulness is 0.6"]
+    choices: ["The prompt needs work: the model ignores 40% of the chunks that it receives", "For 40% of questions the answer isn't even in the context, so no prompt can fix it",
+              "The model is too small: a larger one would find the answer in the same chunks", "Faithfulness is 0.6: the sources don't support 40% of the claims in the answers"]
     answer: 1
     explain: "Fix retrieval first: rerank, hybrid search, better chunks, query rewriting."
 

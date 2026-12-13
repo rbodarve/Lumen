@@ -10,16 +10,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "What does an ANN index trade away for speed?"
-    choices: ["Memory only", "Recall: it may miss some true nearest neighbours",
-              "Embedding quality", "Metadata"]
+    choices: ["Only memory: the results are the same as exact search", "Recall: it may miss some true nearest neighbours",
+              "Embedding quality: the model has to be smaller", "Metadata: filters no longer work with an index"]
     answer: 1
     explain: "Measure recall against exact search on your own data; every index has a recall/latency knob."
 
   - id: q3
     type: mcq
     prompt: "In BM25, what does the b parameter control?"
-    choices: ["Term-frequency saturation", "Length normalisation, so long documents don't win automatically",
-              "The IDF weighting", "The number of results"]
+    choices: ["Term-frequency saturation, so the 10th match adds less than the 2nd", "Length normalisation, so long documents don't win automatically",
+              "The IDF weighting, so rare terms count more than common ones", "The number of results that are returned for each query"]
     answer: 1
     explain: "k₁ controls saturation; b ≈ 0.75 controls document-length normalisation."
 
@@ -32,8 +32,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Where must document permissions be enforced?"
-    choices: ["In the prompt", "As a pre-filter (or in the data layer) before results are returned",
-              "As a post-filter after ranking", "In the embedding model"]
+    choices: ["In the prompt, by telling the model which documents are private", "As a pre-filter (or in the data layer) before results are returned",
+              "In the interface, by hiding private results from the list", "In the embedding model, by training it on public documents only"]
     answer: 1
     explain: "Showing a user another user's document is a breach regardless of ranking quality."
 

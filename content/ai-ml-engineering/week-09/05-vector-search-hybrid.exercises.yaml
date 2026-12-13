@@ -71,8 +71,9 @@ exercises:
           return scored[:k]
       ```
 
-      Notice document 3 ("the cat and the dog") beating document 1 for "the dog": it contains both terms,
-      even though "the" appears twice and saturation limits the second occurrence's contribution.
+      Notice document 3 ("the cat and the dog") beating document 1 for "the dog": both contain both
+      terms, and document 3 is longer, which costs it a little. Its second "the" decides it (1.063 vs 1.019), even though
+      saturation limits what a repeated word can add.
 
   - id: e2
     title: "Reciprocal rank fusion"
@@ -124,8 +125,8 @@ exercises:
           return [doc for doc, _ in rrf(lists, k=k)][:top]
       ```
 
-      Document 2 wins because both retrievers found it, even though the dense retriever preferred 7 and the
-      scales (0.91 vs 14.2) are meaningless to compare directly.
+      Both retrievers found documents 2 and 7, so both beat the rest. Document 2 wins on its ranks (2nd and 1st,
+      against 1st and 3rd), even though the dense retriever preferred 7 and the scales (0.91 vs 14.2) are meaningless to compare directly.
 
   - id: e3
     title: "Diversity with MMR"

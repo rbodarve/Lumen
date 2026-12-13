@@ -107,9 +107,13 @@ exercises:
           assert 0 < used < 10, f"used {used} chunks"
           big, used_all = student.build_within_budget("R", chunks, "I", "F", 10_000)
           assert used_all == 10
+          for budget in (315, 1015, 2015):              # the blank lines between chunks count too
+              p, _ = student.build_within_budget("R", ["x" * 400] * 30, "I", "F", budget)
+              assert student.estimate_tokens(p) <= budget, f"prompt is {student.estimate_tokens(p)} tokens, budget {budget}"
     hints:
       - "`math.ceil(len(text) / 4)`"
       - "Render the prompt with an empty context first; its token count is the overhead to subtract from the budget."
+      - "The `\"\\n\\n\"` between chunks costs tokens too: render, and drop the last chunk while the prompt is still over the budget."
     solution: |
       ```python
       import math
@@ -144,7 +148,11 @@ exercises:
       def build_within_budget(role, chunks, instructions, output_format, budget_tokens):
           overhead = estimate_tokens(render_prompt(role, "", instructions, output_format))
           kept = fit_context(chunks, max(0, budget_tokens - overhead))
-          return render_prompt(role, "\n\n".join(kept), instructions, output_format), len(kept)
+          prompt = render_prompt(role, "\n\n".join(kept), instructions, output_format)
+          while kept and estimate_tokens(prompt) > budget_tokens:      # the separators cost tokens too
+              kept.pop()
+              prompt = render_prompt(role, "\n\n".join(kept), instructions, output_format)
+          return prompt, len(kept)
       ```
 
       Real systems count tokens with the model's tokenizer rather than estimating, and drop the

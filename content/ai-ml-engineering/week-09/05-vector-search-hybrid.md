@@ -84,7 +84,7 @@ SQLite's FTS5 (which this app uses for its own search) and Elasticsearch impleme
 ## Hybrid: use both
 
 Dense retrieval finds paraphrases; lexical finds exact terms. Combining them beats either. The problem is
-that their scores aren't comparable (cosine in [0,1], BM25 unbounded), so the robust standard is
+that their scores aren't comparable (cosine in [−1, 1], BM25 unbounded), so the robust standard is
 **reciprocal rank fusion**, which uses only the ranks:
 
 $$\text{RRF}(d) = \sum_{\text{lists}} \frac{1}{k + \text{rank}_\text{list}(d)}, \qquad k \approx 60$$

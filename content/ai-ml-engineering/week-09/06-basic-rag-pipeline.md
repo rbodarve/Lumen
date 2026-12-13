@@ -63,7 +63,8 @@ Three deliberate choices:
 - **Sources near the top**, question last (lesson 1's placement).
 
 Then validate: if the answer cites `[3]` and you only supplied two sources, reject it and retry (lesson 3's
-loop). A `model_validator` that checks every citation number exists turns "please cite" into a guarantee.
+loop). A `model_validator` that checks every citation number exists guarantees that no source is
+invented. It doesn't prove that the source supports the claim; that's faithfulness, which you measure below.
 
 ## Debugging: which half failed?
 
@@ -107,7 +108,7 @@ Track cost and latency too: retrieved context dominates the token bill, and doub
 - The corpus is **noisy or contradictory**: retrieval will faithfully deliver the contradiction. Fix the
   documents first; no retrieval trick compensates for bad sources.
 
-Week 10 goes deeper: query rewriting, multi-hop, agentic retrieval, evaluation harnesses and production concerns.
+Week 10 goes deeper into retrieval, tools and agents; week 11 covers evaluation and week 12 production concerns.
 
 ## Summary
 

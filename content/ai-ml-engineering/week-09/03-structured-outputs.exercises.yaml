@@ -96,7 +96,7 @@ exercises:
       - on `ValidationError`, append the invalid output and the error text to the prompt and try again
       - after `max_attempts` failures, raise `ValueError`
 
-      Also return-count the attempts: make `extract` set an attribute `extract.last_attempts` to the number
+      Also count the attempts: make `extract` set an attribute `extract.last_attempts` to the number
       of calls made. The checks use stub models, so nothing here needs a network.
     starter: |
       from pydantic import ValidationError
@@ -125,7 +125,8 @@ exercises:
           got = student.extract(stub, "go", M)
           assert got.n == 5 and student.extract.last_attempts == 2, f"attempts {student.extract.last_attempts}"
           assert len(seen) == 2 and len(seen[1]) > len(seen[0]), "the retry prompt should include the failure"
-          assert "-5" in seen[1] and ("greater" in seen[1] or "ge" in seen[1] or "n" in seen[1]), "feed back the invalid output and the errors"
+          assert "-5" in seen[1], "feed back the invalid output"
+          assert "greater" in seen[1], "feed back the validation errors too"
       - name: "gives up after max_attempts"
         code: |
           from pydantic import BaseModel
@@ -171,7 +172,7 @@ exercises:
     prompt: |
       - `schema_summary(model_cls)`: from `model_cls.model_json_schema()`, return a dict with
         `"required"` (the list of required field names) and `"fields"` (a dict of field name → its
-        `"type"`, or `"enum"` when the field has one).
+        `"type"`, or its list of allowed values when the field has an `enum`).
       - `describe_for_prompt(model_cls)`: a compact string listing one line per field,
         `"- name (type): required|optional"`, suitable for pasting into a prompt.
 
@@ -194,7 +195,7 @@ exercises:
               note: Optional[str] = None
           s = student.schema_summary(M)
           assert set(s["required"]) == {"kind", "score"}, f"required {s['required']}"
-          assert s["fields"]["kind"] == ["a", "b"] or s["fields"]["kind"] == "enum", f"kind: {s['fields']['kind']}"
+          assert s["fields"]["kind"] == ["a", "b"], f"kind: {s['fields']['kind']}"
           assert s["fields"]["score"] == "number", f"score: {s['fields']['score']}"
       - name: "prompt description lists every field with required/optional"
         code: |
@@ -210,7 +211,7 @@ exercises:
           assert "b" in lines[1] and "optional" in lines[1], lines[1]
     hints:
       - "`schema[\"properties\"]` holds the fields; a Literal field has an `enum` key."
-      - "For optional fields Pydantic emits `anyOf`, so fall back to the name when there's no plain `type`."
+      - "For optional fields Pydantic emits `anyOf`, so when there's no plain `type`, take the first `anyOf` type that isn't `null`."
     solution: |
       ```python
       def schema_summary(model_cls):

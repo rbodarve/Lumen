@@ -61,14 +61,15 @@ you can strip (`<thinking>...</thinking>`), or use a separate call. With reasoni
 built in: asking for step-by-step on top adds little.
 
 **Self-consistency** (week 8) samples several chains at a non-zero temperature and takes the majority
-answer. It's the accuracy-for-tokens trade, and it only helps when the model is right more often than wrong.
+answer. It's the accuracy-for-tokens trade, and it only helps when the correct answer is the most common one: wrong answers may scatter,
+but they mustn't agree.
 
 ## Other techniques worth knowing
 
 | Technique | What it is | When |
 |---|---|---|
 | **Role prompting** | "You are a senior tax accountant." | Sets vocabulary and tone; modest effect on accuracy |
-| **Output priming / prefill** | Start the assistant's turn with `{` or `Category:` | Forces a format, saves a parsing step |
+| **Output priming / prefill** | Start the assistant's turn with `{` or `Category:` | Forces a format, saves a parsing step; some newer models reject a prefilled turn |
 | **Decomposition** | Split a task into several prompts (extract → classify → draft) | Long, multi-part tasks; more reliable and debuggable |
 | **Self-criticism** | Ask the model to check or revise its own answer | Catches format and consistency errors; poor at catching its own factual errors |
 | **Ensembling** | Several prompts or models, then vote | Expensive; for high-value decisions |
@@ -96,7 +97,7 @@ Defences, in order of effectiveness:
 
 There is **no prompt that makes injection impossible**, because the model can't reliably distinguish
 trusted from untrusted text in a single stream. Design the system so a successful injection is not a
-disaster. Week 12 returns to this with agents and tools, where the stakes are higher.
+disaster. Weeks 10 and 11 return to this with tools and agents, where the stakes are higher.
 
 ## Summary
 

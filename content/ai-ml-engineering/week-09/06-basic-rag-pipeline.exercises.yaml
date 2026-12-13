@@ -139,9 +139,10 @@ exercises:
           assert r.answer("refund", good_model, k=1) == "Within 30 days [1]."
           assert "refunds.md" in seen["prompt"] and "Question: refund" in seen["prompt"]
           assert r.answer("refund", lambda p: "See the appendix [7].", k=1) == "I don't know"
+          assert r.answer("refund", lambda p: "Yes [0].", k=1) == "I don't know", "source 0 was never supplied"
     hints:
       - "Reuse `chunk_words` from lesson 4 (30 words, 5 overlap) and `build_rag_prompt` / `cited_numbers` from exercise 1."
-      - "Filter by score before slicing to k, and compare `max(cited)` with the number of hits."
+      - "Filter by score before slicing to k, and check that every cited number is between 1 and the number of hits."
     solution: |
       ```python
       import re
@@ -214,14 +215,14 @@ exercises:
               prompt = build_rag_prompt(question, [(s, c) for s, c, _ in hits])
               reply = call_model(prompt)
               cited = cited_numbers(reply)
-              if cited and max(cited) > len(hits):
+              if any(n < 1 or n > len(hits) for n in cited):
                   return "I don't know"
               return reply
       ```
 
       Three properties worth keeping in any real system: a score floor so weak matches don't become
       confident answers, no model call when there's nothing to ground on, and citation validation between
-      the model and the user.
+      the model and the user. An answer with no citation at all still gets through here; a stricter system would retry it.
 
   - id: e3
     title: "Measure retrieval"
