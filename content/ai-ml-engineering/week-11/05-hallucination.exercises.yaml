@@ -3,12 +3,14 @@ exercises:
     title: "Decompose and check claims"
     minutes: 25
     prompt: |
-      Write `split_claims(answer)`: split on sentence endings (`.`, `!`, `?`), strip whitespace, drop empties.
+      Write `split_claims(answer)`: split on sentence endings (`.`, `!` or `?` followed by whitespace or the end of the
+      text, so that `2.5` stays whole), strip whitespace, drop empties.
 
       Write `is_supported(claim, sources, threshold=0.6)`: after lowercasing and removing punctuation, a
       claim is supported when the share of its **content words** (length > 3) appearing anywhere in the
-      combined sources is at least `threshold`. A claim with no content words counts as supported (it
-      asserts nothing checkable).
+      combined sources is at least `threshold`. Two special cases: a claim with a **number** that appears in no source
+      is never supported, and a claim with no numbers and no content words counts as supported (it asserts nothing
+      checkable).
 
       Write `faithfulness(answer, sources, threshold=0.6)` returning
       `{"score", "supported", "unsupported"}` where `score` is supported/total (1.0 for an empty answer)
@@ -33,6 +35,8 @@ exercises:
           got = student.split_claims("Refunds take 30 days. Shipping is free! Really?  ")
           assert got == ["Refunds take 30 days", "Shipping is free", "Really"], f"got {got}"
           assert student.split_claims("   ") == []
+          got = student.split_claims("The fee is 2.5 percent. It is fixed.")
+          assert got == ["The fee is 2.5 percent", "It is fixed"], f"got {got}"
       - name: "support by content-word overlap"
         code: |
           sources = "Customers can request a refund within 30 days of purchase."
@@ -40,6 +44,7 @@ exercises:
           assert student.is_supported("A refund can be requested within 30 days of purchase", sources) is True
           assert student.is_supported("Refunds are processed within 48 hours by our Manila office", sources) is False
           assert student.is_supported("Yes.", sources) is True, "no content words means nothing checkable"
+          assert student.is_supported("You can request a refund within 45 days of purchase", sources) is False, "45 is in no source"
       - name: "scoring an answer"
         code: |
           sources = "Customers can request a refund within 30 days of purchase. Shipping takes 3 to 5 business days."
@@ -52,7 +57,8 @@ exercises:
           out = student.faithfulness("", "anything")
           assert out["score"] == 1.0 and out["unsupported"] == []
     hints:
-      - "`re.split(r\"[.!?]\", answer)` then strip and filter."
+      - "`re.split(r\"[.!?]+(?=\\s|$)\", answer)` then strip and filter."
+      - "Numbers: compare `set(re.findall(r\"\\d+(?:\\.\\d+)?\", text))` for the claim and for the sources."
       - "Content words: `[w for w in re.findall(r\"[a-z0-9]+\", claim.lower()) if len(w) > 3]`."
     solution: |
       ```python
@@ -60,14 +66,20 @@ exercises:
 
 
       def split_claims(answer):
-          return [part.strip() for part in re.split(r"[.!?]", answer) if part.strip()]
+          return [part.strip() for part in re.split(r"[.!?]+(?=\s|$)", answer) if part.strip()]
 
 
       def _words(text):
           return [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 3]
 
 
+      def _numbers(text):
+          return set(re.findall(r"\d+(?:\.\d+)?", text))
+
+
       def is_supported(claim, sources, threshold=0.6):
+          if _numbers(claim) - _numbers(sources):      # a figure that no source mentions
+              return False
           words = _words(claim)
           if not words:
               return True
@@ -89,7 +101,8 @@ exercises:
       that reuses the source's words while reversing the meaning ("refunds are *not* available within 30
       days"), and it flags a faithful paraphrase that happens to use different word forms — "Refunds are
       available" scores only 0.5 against "can request a refund" because *refunds* ≠ *refund* and
-      *available* never appears. Stemming helps a little; in production the same structure carries an NLI
+      *available* never appears. The number rule catches the most dangerous slip, a wrong figure in a sentence that otherwise
+      matches, but it also flags "thirty days" written as "30 days". Stemming helps a little; in production the same structure carries an NLI
       model or a judge. The decomposition into claims is what makes any of those usable.
 
   - id: e2
@@ -103,6 +116,8 @@ exercises:
       - `"unsupported"`: the cited source exists but doesn't support the sentence
         (reuse `is_supported`, copied in, against **that source only**)
       - sentences with no citation are collected separately as `"uncited"`
+
+      A citation may stand before or after the full stop: `days [1].` and `days. [1]` both belong to that sentence.
 
       Return `{"ok": bool, "unknown": [...], "unsupported": [...], "uncited": [...]}` with the offending
       sentences (not the numbers), `ok` being True when all three lists are empty.
@@ -136,9 +151,18 @@ exercises:
           sources = ["Refund within 30 days of purchase."]
           out = student.check_citations("Refund within 30 days of purchase [1]. We also offer free gifts.", sources)
           assert out["unknown"] == [] and len(out["uncited"]) == 1 and "gifts" in out["uncited"][0], f"got {out}"
+      - name: "citations after the full stop, and wrong numbers"
+        code: |
+          sources = ["Customers can request a refund within 30 days of purchase.",
+                     "Standard shipping takes 3 to 5 business days."]
+          out = student.check_citations("You can request a refund within 30 days. [1] Shipping takes 3 to 5 business days. [2]", sources)
+          assert out["ok"] is True, f"got {out}"
+          out = student.check_citations("You can request a refund within 45 days [1].", sources)
+          assert len(out["unsupported"]) == 1, f"got {out}: source 1 says 30, not 45"
     hints:
       - "Split into sentences first, then `re.findall(r\"\\[(\\d+)\\]\", sentence)` per sentence."
       - "Strip the citation markers out of the sentence before checking support."
+      - "Before splitting, move citations in front of the full stop: `re.sub(r\"([.!?])\\s*((?:\\[\\d+\\]\\s*)+)\", r\" \\2\\1 \", answer)`."
     solution: |
       ```python
       import re
@@ -148,7 +172,13 @@ exercises:
           return [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 3]
 
 
+      def _numbers(text):
+          return set(re.findall(r"\d+(?:\.\d+)?", text))
+
+
       def is_supported(claim, sources, threshold=0.6):
+          if _numbers(claim) - _numbers(sources):      # a figure that no source mentions
+              return False
           words = _words(claim)
           if not words:
               return True
@@ -158,7 +188,8 @@ exercises:
 
       def check_citations(answer, sources):
           unknown, unsupported, uncited = [], [], []
-          for sentence in [s.strip() for s in re.split(r"[.!?]", answer) if s.strip()]:
+          answer = re.sub(r"([.!?])\s*((?:\[\d+\]\s*)+)", r" \2\1 ", answer)      # "days. [1]" -> "days [1]."
+          for sentence in [s.strip() for s in re.split(r"[.!?]+(?=\s|$)", answer) if s.strip()]:
               numbers = re.findall(r"\[(\d+)\]", sentence)
               text = re.sub(r"\[\d+\]", "", sentence).strip()
               if not numbers:

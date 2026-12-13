@@ -50,8 +50,8 @@ failures does.
 
 ## Sampling
 
-Random sampling over-represents whatever is most common, and you'll see the same failure twenty times
-while missing a category entirely. Sample across the dimensions that make your traffic different. Hamel's
+A random sample mostly contains whatever is most common, so you'll see the same failure twenty times
+and may miss a rare category entirely. Sample across the dimensions that make your traffic different. Hamel's
 judge guide suggests three:
 
 - **Features**: the things your product does (search, summarise, schedule, escalate).
@@ -59,8 +59,11 @@ judge guide suggests three:
 - **Personas**: who's asking (new user, power user, someone using the wrong vocabulary).
 
 Take a handful of traces from each interesting combination, including the **boring middle** of your
-traffic. Deliberately include successes as well: you need to know what "good" looks like, and the pass
-rate is only meaningful over a representative sample.
+traffic. Deliberately include successes as well: you need to know what "good" looks like.
+
+One warning: a sample balanced this way contains more rare cases than your real traffic does. It's right for *finding*
+failure modes, but its pass rate and percentages aren't those of your product. To report those, use a random sample, or
+weight each group by its share of the traffic.
 
 ## How much annotating is enough?
 

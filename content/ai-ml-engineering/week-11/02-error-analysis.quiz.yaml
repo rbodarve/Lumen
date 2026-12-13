@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "What is 'open coding' in error analysis?"
-    choices: ["Writing the fix immediately", "Writing free-text notes on what's wrong, before choosing categories",
-              "Open-sourcing your eval set", "Letting the model label its own errors"]
+    choices: ["Writing the fix as soon as you see the failure, before reading on", "Writing free-text notes on what's wrong, before choosing categories",
+              "Publishing your eval set so that other teams can add their labels", "Letting the model label its own errors from a fixed list of types"]
     answer: 1
     explain: "Categories come afterwards, from the notes: that's the bottom-up part."
     source: {id: hamel-field-guide, scope: "Bottom-up vs top-down analysis", page: 3}
@@ -11,16 +11,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why prefer bottom-up failure categories to generic metrics?"
-    choices: ["They're faster to compute", "Generic metrics miss domain-specific failures like 'relative dates are misparsed'",
-              "They need no annotation", "Benchmarks require them"]
+    choices: ["They're faster to compute, because no model call is needed to check them", "Generic metrics miss domain-specific failures like 'relative dates are misparsed'",
+              "They need no annotation, so you can start before reading any outputs", "Public benchmarks require them, so your scores can be compared with others"]
     answer: 1
     explain: "In the field guide's example, date handling failed 66% of the time — no generic metric names that."
 
   - id: q3
     type: mcq
     prompt: "How should a domain expert label a trace when starting out?"
-    choices: ["A 1-5 quality score", "Binary pass/fail plus a written critique",
-              "A percentage", "Three separate metric scores"]
+    choices: ["A quality score from 1 to 5, without comments", "Binary pass/fail plus a written critique",
+              "A percentage that shows how sure they are", "Three metric scores: tone, accuracy, length"]
     answer: 1
     explain: "Binary forces clarity and is actionable; the critique carries the nuance and feeds the judge prompt later."
     source: {id: hamel-llm-judge, scope: "Why are simple pass/fail metrics important?", page: 8}
@@ -34,8 +34,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Which three dimensions are suggested for sampling traces?"
-    choices: ["Length, language, latency", "Features, scenarios and personas",
-              "Model, temperature, seed", "Cost, tokens, region"]
+    choices: ["Length, language and latency", "Features, scenarios and personas",
+              "Model, temperature and seed", "Cost, tokens and user region"]
     answer: 1
     explain: "What the product does, what stresses it, and who is asking."
 

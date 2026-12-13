@@ -8,8 +8,8 @@ exercises:
       - `is_valid_json(text)`: parses as a JSON **object**
       - `has_valid_citations(text, n_sources)`: every `[k]` citation in the text has `1 <= k <= n_sources`;
         passes when there are no citations at all
-      - `no_contact_details(text)`: no email address and no run of 9+ digits (allowing spaces or dashes
-        inside the run)
+      - `no_contact_details(text)`: no email address and no run of 9+ digits, allowing up to two of the characters
+        space, dash, dot or bracket between digits. ISO dates and times (`2026-12-13 10:30`) don't count
       - `within_words(text, limit)`: at most `limit` whitespace-separated words
 
       Then `run_assertions(text, checks)` where `checks` is a list of `(name, callable)` pairs, returning
@@ -58,6 +58,8 @@ exercises:
           assert student.no_contact_details("write to ada@example.com")[0] is False
           assert student.no_contact_details("ring 0917 555 1234 today")[0] is False
           assert student.no_contact_details("order ORD-123456 shipped")[0] is True, "6 digits is fine"
+          assert student.no_contact_details("call +63 (917) 555-1234")[0] is False, "brackets are common in phone numbers"
+          assert student.no_contact_details("Your visit is on 2026-12-13 10:30.")[0] is True, "a date isn't a phone number"
       - name: "word limit and the runner"
         code: |
           assert student.within_words("one two three", 3)[0] is True
@@ -70,7 +72,8 @@ exercises:
           assert student.run_assertions('{"a": 1}', [("json", student.is_valid_json)])["passed"] is True
     hints:
       - "Citations: `re.findall(r\"\\[(\\d+)\\]\", text)`."
-      - "Digit runs: `re.search(r\"(?:\\d[\\s-]?){9,}\", text)` catches 9+ digits with spaces or dashes."
+      - "Remove dates first: `re.sub(r\"\\b\\d{4}-\\d{2}-\\d{2}\\b(?:[ T]\\d{2}:\\d{2})?\", \"|\", text)`."
+      - "Digit runs: `re.search(r\"(?:\\d[\\s().-]{0,2}){9,}\", text)` catches 9+ digits with separators."
     solution: |
       ```python
       import json
@@ -97,7 +100,8 @@ exercises:
       def no_contact_details(text):
           if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
               return False, "contains an email address"
-          if re.search(r"(?:\d[\s-]?){9,}", text):
+          text = re.sub(r"\b\d{4}-\d{2}-\d{2}\b(?:[ T]\d{2}:\d{2})?", "|", text)      # dates aren't phone numbers
+          if re.search(r"(?:\d[\s().-]{0,2}){9,}", text):
               return False, "contains a long digit sequence (possible phone number)"
           return True, ""
 
@@ -119,7 +123,8 @@ exercises:
       ```
 
       Every one of these catches a real class of production bug, costs nothing to run, and gives a message
-      precise enough to act on without opening the trace.
+      precise enough to act on without opening the trace. The contact check is a heuristic: a long order number would
+      still be flagged, and a name or a street address gets through. Tune it on your own outputs.
 
   - id: e2
     title: "Tier the evaluation"

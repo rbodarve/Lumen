@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "Why does judging outputs by reading them stop working?"
-    choices: ["Models get too fast", "You can't detect regressions, settle disagreements, or compare versions",
-              "Reading is banned in production", "It's too accurate"]
+    choices: ["Newer models write too fast for anyone to follow the output", "You can't detect regressions, settle disagreements, or compare versions",
+              "Privacy rules never allow anyone to read production outputs", "People are too strict, so good changes get rejected"]
     answer: 1
     explain: "A fix for one case silently breaks others, and nobody notices a model version change."
     source: {id: hamel-your-product-needs-evals, scope: "Why evals", page: 1}
@@ -19,22 +19,25 @@ questions:
   - id: q3
     type: mcq
     prompt: "What belongs in an evaluation case?"
-    choices: ["Only the input", "An input plus what a good output must and must not do",
-              "A star rating", "The model's temperature"]
+    choices: ["Only the input, so that nobody is biased", "An input plus what a good output must and must not do",
+              "A star rating from one to five for the output", "The model's name and its temperature setting"]
     answer: 1
     explain: "Concrete expectations are what make the case runnable and unambiguous."
 
   - id: q4
     type: short
     prompt: "What should you do with every new failure found in production?"
-    answer: ["add it as a case", "add it to the eval set", "add a test case", "add it as a test"]
+    answer: ["add it as a case", "add it to the eval set", "add a test case", "add it as a test",
+             "add it as a test case", "add it as a new case", "add it as an eval case", "add it to the evaluation set",
+             "add it to the test set", "add it to the evals", "add a case", "add a regression test", "turn it into a case",
+             "turn it into a test case", "make it a test case", "make it a regression test"]
     explain: "The eval set grows monotonically; each fixed bug gets a permanent regression case."
 
   - id: q5
     type: mcq
     prompt: "Why pin the model version and decoding settings when running evals?"
-    choices: ["To save money", "Otherwise you're measuring noise and can't attribute changes to your edits",
-              "The harness requires it", "To make outputs longer"]
+    choices: ["Pinned models cost less, because the provider can cache every answer", "Otherwise you're measuring noise and can't attribute changes to your edits",
+              "The harness can't compare results unless every output is identical", "Unpinned models give shorter outputs, which fail more of the checks"]
     answer: 1
     explain: "Same discipline as week 5: compare like with like."
 

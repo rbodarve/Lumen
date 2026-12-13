@@ -10,9 +10,9 @@ cards:
     back: "The model sees one token stream and can't reliably separate data from instructions. Design so a success isn't a disaster."
   - id: c4
     front: "Structural controls that hold"
-    back: "Instruction hierarchy, least-privilege tools, human approval for irreversible actions, sandboxed execution, rate and token limits."
+    back: "Least-privilege tools, human approval for irreversible actions, sandboxed execution, rate and token limits. (The instruction hierarchy and filters help, but don't hold on their own.)"
   - id: c5
-    front: "Insecure output handling (OWASP LLM02)"
+    front: "Improper output handling (an OWASP LLM Top 10 risk)"
     back: "Model output is untrusted input to whatever renders or executes it — a Markdown image URL can exfiltrate data."
   - id: c6
     front: "Red-teaming practice"

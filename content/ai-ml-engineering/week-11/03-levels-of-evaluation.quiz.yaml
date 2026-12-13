@@ -2,38 +2,41 @@ questions:
   - id: q1
     type: mcq
     prompt: "Which requirement belongs at the assertion level?"
-    choices: ["Is the tone appropriately empathetic?", "Does the output parse as JSON matching the schema?",
-              "Is the summary complete?", "Is the answer faithful to the sources?"]
+    choices: ["Is the tone empathetic enough for an upset customer?", "Does the output parse as JSON matching the schema?",
+              "Does the summary cover everything that matters?", "Is the answer faithful to the sources?"]
     answer: 1
     explain: "Anything mechanically checkable is free, instant and never disagrees with itself."
 
   - id: q2
     type: mcq
     prompt: "Why run assertions before the judge?"
-    choices: ["Judges are inaccurate", "Cases that already fail a cheap check need no expensive call, and the failure reason is more precise",
-              "The judge can't read JSON", "To avoid rate limits only"]
+    choices: ["A judge's verdict is never accurate enough to use on its own, so assertions must confirm it", "Cases that already fail a cheap check need no expensive call, and the failure reason is more precise",
+              "The judge can't read JSON, so the assertions have to turn the output into plain text first", "Assertions teach the judge which failures to look for, so it needs fewer examples in its prompt"]
     answer: 1
     explain: "'Missing citation' is a better failure message than 'unsatisfactory', and it costs nothing."
 
   - id: q3
     type: mcq
     prompt: "What is the role of human review in the pyramid?"
-    choices: ["To replace assertions", "Ground truth: calibrate the judge, find unknown failure modes, decide risky launches",
-              "To label every case", "To write the prompts"]
+    choices: ["To replace the assertions once the product has enough users to pay for it", "Ground truth: calibrate the judge, find unknown failure modes, decide risky launches",
+              "To label every case on every change, so that no judge is needed at all", "To write the prompts, because only people know what the users really want"]
     answer: 1
     explain: "It's the narrow top: expensive, sampled, and what keeps the lower levels honest."
 
   - id: q4
     type: short
     prompt: "Name one *implicit* online signal that a user was unhappy with an answer."
-    answer: ["rephrase", "retry", "edit", "escalation", "escalate", "abandon", "abandonment", "rephrased the question"]
+    answer: ["rephrase", "retry", "edit", "escalation", "escalate", "abandon", "abandonment", "rephrased the question",
+             "rephrasing", "rephrasing the question", "they rephrase the question", "rewording", "retrying", "trying again",
+             "asking again", "editing", "editing the answer", "editing the output", "they edit the answer", "escalating",
+             "escalating to a human", "asking for a human", "abandoning", "leaving", "they leave"]
     explain: "Rephrasing, editing, escalating to a human or abandoning: more honest than thumbs, and more work to instrument."
 
   - id: q5
     type: mcq
     prompt: "Why must eval cases never be used as examples in the prompt?"
-    choices: ["It makes prompts long", "It's leakage: scores look great while nothing improved",
-              "The model memorises tokens", "It breaks the schema"]
+    choices: ["It makes the prompt longer, so each test costs more", "It's leakage: scores look great while nothing improved",
+              "The model's weights memorise the cases permanently", "It breaks the output schema that the cases expect"]
     answer: 1
     explain: "Week 5's train/test discipline, applied to prompts."
 

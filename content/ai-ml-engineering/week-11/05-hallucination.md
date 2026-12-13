@@ -53,7 +53,8 @@ The workable recipe is **decompose, then check**:
 
 The checking step can be a natural-language-inference model, a judge (lesson 4, given the sources), or —
 in this offline course — a crude lexical overlap. Crude works surprisingly well as a *screen*: it flags
-the sentences worth a human's attention.
+the sentences worth a human's attention. Check numbers separately: a claim with a figure that appears in no source is suspect,
+however many of its other words match.
 
 Two related measures worth tracking:
 
