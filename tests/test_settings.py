@@ -22,6 +22,19 @@ def test_unknown_or_bad_values_fall_back_to_defaults():
     assert settings.load() == settings.DEFAULTS
 
 
+def test_a_failed_read_is_retried(monkeypatch):
+    """A locked file gives the defaults once; the next load reads the real values again."""
+    s = dict(settings.DEFAULTS, theme="dark", text_size=120)
+    settings.save(s)
+
+    def locked(*a, **k):
+        raise PermissionError
+    with monkeypatch.context() as m:
+        m.setattr(type(settings.FILE), "read_text", locked)
+        assert settings.load() == settings.DEFAULTS
+    assert settings.load() == s
+
+
 def test_metallic_is_the_default_theme():
     assert settings.DEFAULTS["theme"] == "metallic" == themes.CHOICES[0]
 

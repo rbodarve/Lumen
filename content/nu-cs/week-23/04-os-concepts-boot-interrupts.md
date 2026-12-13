@@ -33,7 +33,7 @@ Real-time systems are called **deterministic**: their worst-case response time c
 - **Cooperative:** the OS gives a process the CPU and waits until it gives the CPU back. One badly written program can freeze the whole machine. Early Windows versions worked this way.
 - **Preemptive:** the OS stays in control. A timer interrupt, a higher-priority task or an expiring time slice can replace the running process at any moment.
 
-This is the same distinction as non-preemptive and preemptive scheduling (lesson 1, week 22), seen from the OS designer's side. Round Robin needs preemptive multitasking.
+This is the same distinction as non-preemptive and preemptive scheduling (week 22, lesson 5, and lesson 1 of this week), seen from the OS designer's side. Round Robin needs preemptive multitasking.
 
 ## The boot procedure
 

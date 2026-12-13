@@ -1,6 +1,6 @@
 """Offline full-text search (SQLite FTS5) in data/search.db. No Qt here (testable).
 
-Two parts: 'course' (lessons, quiz questions, cards; rebuilt at every start, it's small) and 'sources'
+Two parts: 'course' (lessons, quiz questions, cards, exercises; rebuilt only when they change) and 'sources'
 (the converted text of your library in sources/text; rebuilt only when sources/index.yaml changes).
 Notes are searched straight from lumen.db so they're always current.
 """
@@ -52,13 +52,13 @@ class SearchIndex:
         r = self.conn.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
         return r[0] if r else None
 
-    def index_course(self, course: Course) -> None:
-        """(Re)index the lessons, quizzes, cards and exercises; skipped when nothing that is indexed has changed."""
+    def index_course(self, course: Course, force: bool = False) -> None:
+        """(Re)index the lessons, quizzes, cards and exercises; skipped when neither they nor the indexing code changed."""
         stamp = hashlib.sha256(repr([(l.id, l.title, l.body, [(q.prompt, q.choices, q.explain) for q in l.questions],
                                       [(c.front, c.back) for c in l.cards], [(x.title, x.prompt, x.hints) for x in l.exercises])
                                      for l in course.lessons]).encode()
-                               + inspect.getsource(plain_text).encode()).hexdigest()
-        if self._meta("course_stamp") == stamp:
+                               + (inspect.getsource(plain_text) + inspect.getsource(SearchIndex.index_course)).encode()).hexdigest()
+        if not force and self._meta("course_stamp") == stamp:
             return
         with self.conn:
             self.conn.execute("DELETE FROM docs WHERE kind IN ('lesson', 'question', 'card', 'exercise')")

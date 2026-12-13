@@ -27,7 +27,7 @@ With **demand paging**, a page is loaded only when the process first touches it.
 3. The OS finds a free frame. If none is free, it picks a **victim** page to evict (writing it to disk first if it was modified).
 4. The OS reads the needed page from disk, updates the page table and restarts the instruction.
 
-A disk read takes millions of times longer than a memory access. So the number of page faults dominates performance, and the choice of victim matters.
+A read takes about 100,000 times longer from a hard disk than from memory, and about 1,000 times longer from an SSD. So the number of page faults dominates performance, and the choice of victim matters.
 
 ## Three replacement policies
 

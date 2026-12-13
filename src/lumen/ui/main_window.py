@@ -333,6 +333,8 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage("Building the library search index (first time takes a little while)…")
         QApplication.processEvents()
         try:
+            if force:
+                self.search.index_course(self.course, force=True)
             n = self.search.index_sources(self.course, force=force)
         finally:
             QApplication.restoreOverrideCursor()
@@ -662,7 +664,7 @@ def run(argv: list[str] | None = None) -> int:
 
         done = []
 
-        def on_loaded(_ok=True):  # first of: the page finished loading, or the fallback timer (PDFs, slow pages)
+        def capture():  # first of: the page finished loading, or the fallback timer (PDFs, slow pages)
             if done:
                 return
             done.append(True)
@@ -671,6 +673,11 @@ def run(argv: list[str] | None = None) -> int:
             QTimer.singleShot(800, snap)  # a short pause lets KaTeX and the scroll paint
 
         view = getattr(win.stack.currentWidget(), "view", win.view)  # quiz and cards screens have their own web view
+
+        def on_loaded(ok):  # the PDF viewer says it finished before it has drawn a page, so PDFs wait for the timer
+            if ok and not view.url().path().lower().endswith(".pdf"):
+                capture()
+
         view.loadFinished.connect(on_loaded)
-        QTimer.singleShot(6500, on_loaded)
+        QTimer.singleShot(6500, capture)
     return app.exec()  # the open window's databases close with the process; every write is already committed

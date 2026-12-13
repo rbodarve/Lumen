@@ -34,7 +34,7 @@ def load() -> dict:
         try:
             saved = json.loads(FILE.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            saved = {}
+            return dict(DEFAULTS)  # not cached: a file that was only locked is read again next time
         _cache = (stamp, {k: saved[k] if k in saved and _valid(k, saved[k]) else d for k, d in DEFAULTS.items()})
     return dict(_cache[1])
 

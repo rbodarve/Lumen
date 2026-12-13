@@ -237,8 +237,8 @@ _loaded: dict[str, tuple[tuple, Course]] = {}
 def load_course_cached(content_dir: Path) -> Course:
     """load_course, reused while no file under content_dir has changed (the picker and a curriculum switch
     would otherwise parse every lesson, quiz and card again)."""
-    files = [f.stat() for f in content_dir.rglob("*") if f.is_file()]
-    stamp = (len(files), max((st.st_mtime_ns for st in files), default=0), sum(st.st_size for st in files))
+    files = [(str(f), f.stat()) for f in sorted(content_dir.rglob("*")) if f.is_file()]
+    stamp = tuple((name, st.st_mtime_ns, st.st_size) for name, st in files)
     hit = _loaded.get(str(content_dir))
     if hit and hit[0] == stamp:
         return hit[1]

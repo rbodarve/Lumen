@@ -110,3 +110,12 @@ def test_exercises_are_searchable(course, tmp_path):
     idx = SearchIndex(tmp_path / "s.db")
     idx.index_course(course)
     assert any(h["kind"] == "exercise" for h in idx.search("greeting"))
+
+
+def test_course_index_rebuild_restores_lost_rows(win, monkeypatch):
+    """Study > Rebuild search index repairs the course rows too, although the course itself hasn't changed."""
+    monkeypatch.setattr(win.search, "index_sources", lambda course, force=False: 0)  # the library part is slow and not under test
+    with win.search.conn:
+        win.search.conn.execute("DELETE FROM docs WHERE kind='lesson'")
+    win._ensure_source_index(force=True)
+    assert any(h["kind"] == "lesson" for h in win.search.search("variable"))

@@ -61,3 +61,21 @@ def test_closing_a_window_stops_its_timers(win):
     win._note_timer.start()
     win.close()
     assert not win._note_timer.isActive() and not win.timer.isActive()
+
+
+def test_cached_course_notices_a_renamed_file(tmp_path, courses):
+    """A rename keeps the file count, newest time and total size, but it still changes the course."""
+    import shutil
+
+    from lumen.content import load_course_cached
+    src = next(iter(courses.values())).content_dir
+    for name in ("curriculum.yaml", "resources.yaml"):
+        shutil.copy(src / name, tmp_path / name)
+    shutil.copytree(src / "week-01", tmp_path / "week-01")
+    quiz = next((tmp_path / "week-01").glob("*.quiz.yaml"))
+    wrong = quiz.rename(quiz.with_name(quiz.name.replace(".quiz.", ".quizz.")))
+    before = load_course_cached(tmp_path)
+    assert load_course_cached(tmp_path) is before  # nothing changed: reused
+    wrong.rename(quiz)
+    after = load_course_cached(tmp_path)
+    assert sum(len(l.questions) for l in after.lessons) > sum(len(l.questions) for l in before.lessons)
