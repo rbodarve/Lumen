@@ -37,11 +37,11 @@ weeks:
   - "linear algebra"
   - "calculus"
   - "probability and statistics"
-  core_hours_est: 0.1
+  core_hours_est: 5.6
   core:
   - id: dlai-slides-math
-    scope: "Course 1 and 2 slides you choose (hours not estimated yet)"
-    est_hours: 0
+    scope: "C1_W1.pdf p. 162-218 (singularity, linear dependence, determinant); C1_W2.pdf p. 166-217 (rank); C1_W3.pdf p. 6-35 (vectors and norms), p. 48-56 (distances), p. 70-130 (dot product), p. 148-261 (matrices as linear transformations, matrix multiplication, inverse); C1_W4.pdf p. 4-17 (PCA idea), p. 47-74 (determinant as area), p. 205-281 (eigenvalues and eigenvectors); C2_W1.pdf p. 56-115 (the derivative), p. 568-598 (derivative of e^x), p. 779-863 (product and chain rules), p. 864-894 (minima), p. 914-978 (squared loss), p. 1040-1102 (log loss); C2_W2.pdf p. 2-60 (partial derivatives), p. 91-104 (gradients), p. 261-313 (gradient descent in one variable), p. 380-428 (gradient descent for least squares)"
+    est_hours: 5.5
   - id: dlai-math-for-ml
     scope: "Modules you choose (online; hours not estimated yet)"
     est_hours: 0
@@ -63,11 +63,11 @@ weeks:
   - "supervised learning"
   - "dev/test sets"
   - "error analysis"
-  core_hours_est: 3.0
+  core_hours_est: 6.0
   core:
   - id: dlai-slides-mls
-    scope: "Course slides you choose (hours not estimated yet)"
-    est_hours: 0
+    scope: "C1_W1.pdf p. 10-18 (supervised learning), p. 29-44 (linear regression and its cost function); C1_W2.pdf p. 16-30 (feature scaling, convergence, learning rate); C1_W3.pdf p. 2-24 (logistic regression and its loss), p. 29-40 (overfitting and regularization); C2_W3.pdf p. 5-41 (train/dev/test sets, bias and variance, learning curves), p. 48-51 (error analysis), p. 74-79 (precision, recall, F1)"
+    est_hours: 3.0
   - id: dlai-mly
     scope: "Chapters 5-19: dev/test sets and basic error analysis"
     est_hours: 1.0
@@ -822,11 +822,11 @@ weeks:
   - "text processing"
   - "attention"
   - "the transformer"
-  core_hours_est: 3.6
+  core_hours_est: 6.2
   core:
   - id: dlai-slides-nlp
-    scope: "Course slides you choose (hours not estimated yet)"
-    est_hours: 0
+    scope: "C1_W1.pdf p. 30-37 (text preprocessing); C2_W4.pdf p. 6-18 (word vectors), p. 24-31 (continuous bag of words); C4_W1.pdf p. 2-12 (seq2seq and the information bottleneck), p. 21-33 (queries, keys, values); C4_W2.pdf p. 7-15 (transformer overview), p. 24-51 (scaled dot-product, masked and multi-head attention, the decoder); C4_W3.pdf p. 25-42 (ELMo, GPT, BERT, T5)"
+    est_hours: 2.6
   - id: dlai-nlp-guide
     scope: "Whole guide (save with Print to PDF)"
     est_hours: 0.5
