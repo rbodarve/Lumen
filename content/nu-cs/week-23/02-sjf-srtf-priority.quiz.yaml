@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Activity 2 under non-preemptive SJF: what is the average waiting time?"
+    answer: ["4.8"]
+    explain: "(3 + 11 + 3 + 0 + 7) / 5."
+
+  - id: q2
+    type: short
+    prompt: "Activity 2 under SRTF: what is the average waiting time?"
+    answer: ["3.8"]
+    explain: "(0 + 1 + 2 + 10 + 6) / 5."
+
+  - id: q3
+    type: mcq
+    prompt: "Under SRTF, which process's wait grew compared with non-preemptive SJF?"
+    choices:
+      - "P1"
+      - "P2"
+      - "P4, the longest job"
+      - "None"
+    answer: 2
+    explain: "From 0 to 10: shorter arrivals kept preempting it."
+
+  - id: q4
+    type: short
+    prompt: "Exponential averaging with α = 0.5: the previous guess is 8 and the last burst was 4. What is the next guess?"
+    answer: ["6"]
+    explain: "0.5 × 4 + 0.5 × 8."
+
+  - id: q5
+    type: mcq
+    prompt: "What does aging do?"
+    choices:
+      - "Lowers the priority of old processes"
+      - "Raises a waiting process's priority over time to prevent starvation"
+      - "Kills processes that run too long"
+      - "Predicts burst lengths"
+    answer: 1
+    explain: "Eventually every waiting process reaches the top."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements about SJF are true? Select all."
+    choices:
+      - "It minimises average waiting time when all jobs are ready together"
+      - "It needs to know or predict burst lengths"
+      - "It can starve long jobs"
+      - "It runs jobs in arrival order"
+    answer: [0, 1, 2]
+    explain: "Arrival order is FCFS, which the activity's copied introduction describes."

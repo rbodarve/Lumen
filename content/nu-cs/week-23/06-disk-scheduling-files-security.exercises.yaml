@@ -1,0 +1,94 @@
+exercises:
+  - id: e1
+    title: Disk-scheduling orders
+    minutes: 25
+    prompt: |
+      Write `disk_order(head, queue, algo)` returning the service order (a list of cylinders) for algo "fcfs", "sstf", "look" or
+      "clook". SSTF breaks ties towards the higher cylinder. LOOK and C-LOOK start moving towards higher cylinders. C-LOOK serves
+      requests above the head in increasing order, then jumps to the lowest remaining request and continues upwards. Also write
+      `movement(head, order)` returning the total head movement along that order (count the C-LOOK jump like any other move).
+    starter: |
+      def disk_order(head, queue, algo):
+          return list(queue)
+
+
+      def movement(head, order):
+          return 0
+    checks:
+      - name: "slides' example"
+        code: |
+          H, Q = 50, [30, 40, 10, 60, 20]
+          assert student.movement(H, student.disk_order(H, Q, "fcfs")) == 150
+          assert student.disk_order(H, Q, "sstf") == [60, 40, 30, 20, 10]
+          assert student.movement(H, student.disk_order(H, Q, "sstf")) == 60
+          assert student.disk_order(H, Q, "look") == [60, 40, 30, 20, 10]
+          assert student.disk_order(H, Q, "clook") == [60, 10, 20, 30, 40]
+          assert student.movement(H, student.disk_order(H, Q, "clook")) == 90
+      - name: "another queue"
+        code: |
+          Q = [98, 183, 37, 122, 14, 124, 65, 67]
+          assert student.movement(53, student.disk_order(53, Q, "fcfs")) == 640
+          assert student.movement(53, student.disk_order(53, Q, "sstf")) == 236
+          assert student.disk_order(53, Q, "look") == [65, 67, 98, 122, 124, 183, 37, 14]
+    hints:
+      - "SSTF: `min(left, key=lambda r: (abs(r - pos), -r))`."
+      - "LOOK: sorted requests ≥ head, then the rest in decreasing order."
+    solution: |
+      ```python
+      def disk_order(head, queue, algo):
+          if algo == "fcfs":
+              return list(queue)
+          if algo == "sstf":
+              left, pos, order = list(queue), head, []
+              while left:
+                  r = min(left, key=lambda x: (abs(x - pos), -x))
+                  order.append(r)
+                  left.remove(r)
+                  pos = r
+              return order
+          up = sorted(r for r in queue if r >= head)
+          below = sorted(r for r in queue if r < head)
+          if algo == "look":
+              return up + below[::-1]
+          return up + below
+
+
+      def movement(head, order):
+          total, pos = 0, head
+          for r in order:
+              total += abs(r - pos)
+              pos = r
+          return total
+      ```
+
+  - id: e2
+    title: Full SCAN on a sized disk
+    minutes: 10
+    prompt: |
+      Write `scan_movement(head, queue, max_cyl)`: the total head movement of SCAN moving towards higher cylinders. The arm always
+      travels up to `max_cyl`, the last cylinder. If any requests lie below the starting head position, it then reverses and travels
+      down to the lowest of them.
+    starter: |
+      def scan_movement(head, queue, max_cyl):
+          return 0
+    checks:
+      - name: "slides' queue on a 0-199 disk"
+        code: |
+          assert student.scan_movement(50, [30, 40, 10, 60, 20], 199) == 338
+      - name: "only requests above the head"
+        code: |
+          assert student.scan_movement(50, [60, 70], 199) == 149
+      - name: "only requests below the head"
+        code: |
+          assert student.scan_movement(50, [10, 20], 199) == 149 + 189
+    hints:
+      - "Moving up, the arm reaches max_cyl in any case; then it must come down to min(queue) if any request is below the head."
+    solution: |
+      ```python
+      def scan_movement(head, queue, max_cyl):
+          total = max_cyl - head
+          below = [r for r in queue if r < head]
+          if below:
+              total += max_cyl - min(below)
+          return total
+      ```

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Week 11 disk example (head 50; 30 40 10 60 20)"
+    back: "FCFS 150, SSTF 60 (tie to 60; 90 if tie to 40), LOOK 60, C-LOOK 90 including the jump."
+  - id: c2
+    front: "SCAN vs LOOK"
+    back: "SCAN runs to the disk's end before reversing; LOOK reverses at the last request."
+  - id: c3
+    front: "C-SCAN vs C-LOOK"
+    back: "C-SCAN sweeps to the end, returns to 0, sweeps again; C-LOOK turns at the last request and jumps to the lowest request."
+  - id: c4
+    front: "File access methods"
+    back: "Sequential (in order), direct (any block by number), indexed (index → block)."
+  - id: c5
+    front: "RAID 0 / 1 / 5 / 6 / 10"
+    back: "Striping; mirroring; striping + parity (1 failure); double parity (2); mirrored pairs striped."
+  - id: c6
+    front: "CIA triad; authentication vs authorisation"
+    back: "Confidentiality, integrity, availability. Authentication: who you are. Authorisation: what you may do."

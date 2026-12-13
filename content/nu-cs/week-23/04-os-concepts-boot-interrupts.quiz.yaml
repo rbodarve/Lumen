@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In which kind of multitasking can one badly written program freeze the whole machine?"
+    choices:
+      - "Preemptive"
+      - "Cooperative"
+      - "Real-time"
+      - "Multiuser"
+    answer: 1
+    explain: "The OS waits for the program to give the CPU back."
+
+  - id: q2
+    type: mcq
+    prompt: "What makes a real-time OS 'deterministic'?"
+    choices:
+      - "It never crashes"
+      - "Its worst-case response time can be calculated in advance"
+      - "It uses one CPU"
+      - "It has no interrupts"
+    answer: 1
+    explain: "Deadlines matter more than averages."
+
+  - id: q3
+    type: mcq
+    prompt: "In the boot procedure, what does the firmware do right before the OS is loaded into RAM?"
+    choices:
+      - "Starts user services"
+      - "Locates the OS (via the bootloader)"
+      - "Formats the disk"
+      - "Logs the user in"
+    answer: 1
+    explain: "Steps: power, CPU start, firmware routines, locate OS, load OS into RAM, start services."
+
+  - id: q4
+    type: mcq
+    prompt: "How does a user-mode program ask for a kernel service?"
+    choices:
+      - "By calling a privileged instruction directly"
+      - "Through a system call, using a trap (software interrupt)"
+      - "By polling the kernel"
+      - "By editing the BIOS"
+    answer: 1
+    explain: "The trap switches the CPU into kernel mode at a controlled entry point."
+
+  - id: q5
+    type: short
+    prompt: "Polling 1 000 times per second at 2 µs per check costs how many milliseconds of CPU per second?"
+    answer: ["2", "2 ms"]
+    explain: "1 000 × 2 µs = 2 000 µs."
+
+  - id: q6
+    type: mcq
+    prompt: "Which is a typical cause of a non-maskable interrupt?"
+    choices:
+      - "A key press"
+      - "A memory error or watchdog timeout"
+      - "A finished disk read"
+      - "A system call"
+    answer: 1
+    explain: "Divide-by-zero, listed in the module, is usually a CPU exception instead."

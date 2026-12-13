@@ -1,0 +1,77 @@
+exercises:
+  - id: e1
+    title: SJF and SRTF
+    minutes: 25
+    prompt: |
+      Write `sjf(procs, preemptive=False)`. `procs` is a list of `(name, arrival, burst)`. Return a dict from name to completion time.
+      Non-preemptive: when the CPU is free, run the ready process with the smallest burst to completion. Preemptive (SRTF): always run
+      the ready process with the smallest remaining time, re-deciding at every arrival. Break ties by earlier arrival, then by name. If
+      nothing is ready, jump to the next arrival.
+    starter: |
+      def sjf(procs, preemptive=False):
+          return {}
+    checks:
+      - name: "Activity 2, non-preemptive"
+        code: |
+          A = [("P1", 3, 1), ("P2", 1, 4), ("P3", 4, 2), ("P4", 0, 6), ("P5", 2, 3)]
+          assert student.sjf(A) == {"P4": 6, "P1": 7, "P3": 9, "P5": 12, "P2": 16}
+      - name: "Activity 2, SRTF"
+        code: |
+          A = [("P1", 3, 1), ("P2", 1, 4), ("P3", 4, 2), ("P4", 0, 6), ("P5", 2, 3)]
+          c = student.sjf(A, preemptive=True)
+          assert c == {"P1": 4, "P2": 6, "P3": 8, "P5": 11, "P4": 16}
+      - name: "idle gap"
+        code: |
+          assert student.sjf([("A", 0, 2), ("B", 5, 1)], preemptive=True) == {"A": 2, "B": 6}
+    hints:
+      - "Keep a dict of remaining times. In SRTF, run until the next arrival or until the process finishes, whichever is first."
+    solution: |
+      ```python
+      def sjf(procs, preemptive=False):
+          arr = {n: a for n, a, _ in procs}
+          left = {n: b for n, _, b in procs}
+          t, done = 0, {}
+          while len(done) < len(procs):
+              ready = [n for n in left if left[n] > 0 and arr[n] <= t]
+              if not ready:
+                  t = min(arr[n] for n in left if left[n] > 0)
+                  continue
+              p = min(ready, key=lambda n: (left[n], arr[n], n))
+              run = left[p]
+              if preemptive:  # stop at the next arrival, if one comes first
+                  run = min([run] + [arr[n] - t for n in arr if arr[n] > t])
+              t += run
+              left[p] -= run
+              if left[p] == 0:
+                  done[p] = t
+          return done
+      ```
+
+  - id: e2
+    title: Predicting the next burst
+    minutes: 10
+    prompt: |
+      Write `predict_bursts(bursts, alpha=0.5, first_guess=10)`. Return the list of guesses: the first guess, then the guess after
+      each actual burst, using τ(next) = α·t + (1 − α)·τ. The result has one more item than `bursts`.
+    starter: |
+      def predict_bursts(bursts, alpha=0.5, first_guess=10):
+          return [first_guess]
+    checks:
+      - name: "lesson sequence"
+        code: |
+          g = student.predict_bursts([6, 4, 6, 4, 13, 13, 13])
+          assert [round(x, 6) for x in g] == [10, 8, 6, 6, 5, 9, 11, 12]
+      - name: "alpha extremes"
+        code: |
+          assert student.predict_bursts([3, 7], alpha=1) == [10, 3, 7]
+          assert student.predict_bursts([3, 7], alpha=0) == [10, 10, 10]
+    hints:
+      - "Loop over bursts, appending each new guess."
+    solution: |
+      ```python
+      def predict_bursts(bursts, alpha=0.5, first_guess=10):
+          guesses = [first_guess]
+          for t in bursts:
+              guesses.append(alpha * t + (1 - alpha) * guesses[-1])
+          return guesses
+      ```

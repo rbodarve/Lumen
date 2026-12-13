@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Counting page faults
+    minutes: 25
+    prompt: |
+      Write `page_faults(refs, frames, policy)` with policy "fifo", "lru" or "opt". Start with empty frames; while a frame is free, a
+      fault just fills it. Return the number of faults. For "opt", evict the page whose next use is furthest away (a page never used
+      again counts as furthest; break ties by the page that was loaded first).
+    starter: |
+      def page_faults(refs, frames, policy):
+          return len(refs)
+    checks:
+      - name: "Week 11 string"
+        code: |
+          R = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3]
+          assert student.page_faults(R, 3, "fifo") == 9
+          assert student.page_faults(R, 3, "lru") == 8
+          assert student.page_faults(R, 3, "opt") == 6
+      - name: "Belady's anomaly"
+        code: |
+          B = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+          assert student.page_faults(B, 3, "fifo") == 9 and student.page_faults(B, 4, "fifo") == 10
+          assert student.page_faults(B, 3, "lru") == 10 and student.page_faults(B, 4, "lru") == 8
+    hints:
+      - "FIFO: keep a queue of load order. LRU: keep the time of last use. OPT: find each page's next use with `refs.index(page, i + 1)`."
+    solution: |
+      ```python
+      def page_faults(refs, frames, policy):
+          loaded, last_use, faults = [], {}, 0   # loaded: pages in memory, oldest first
+          for i, p in enumerate(refs):
+              if p not in loaded:
+                  faults += 1
+                  if len(loaded) == frames:
+                      if policy == "fifo":
+                          victim = loaded[0]
+                      elif policy == "lru":
+                          victim = min(loaded, key=lambda x: last_use[x])
+                      else:
+                          def next_use(x):
+                              try:
+                                  return refs.index(x, i + 1)
+                              except ValueError:
+                                  return len(refs)
+                          victim = max(loaded, key=next_use)
+                      loaded.remove(victim)
+                  loaded.append(p)
+              last_use[p] = i
+          return faults
+      ```
+
+  - id: e2
+    title: Checking a replacement table
+    minutes: 15
+    prompt: |
+      Write `first_wrong_step(refs, frames, table)`. `table` is a list of frame contents (each a list) after each reference, as a
+      textbook or slide might print it, for LRU replacement. Simulate LRU yourself and return the 1-based step number of the first row
+      whose **set** of pages differs from yours, or `None` if every row matches.
+    starter: |
+      def first_wrong_step(refs, frames, table):
+          return None
+    checks:
+      - name: "slides' LRU table"
+        code: |
+          R = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3]
+          slides = [[7], [7, 0], [7, 0, 1], [0, 1, 2], [0, 1, 2], [1, 2, 3], [1, 2, 3], [2, 3, 0], [3, 0, 2], [0, 2, 3]]
+          assert student.first_wrong_step(R, 3, slides) == 6
+      - name: "a correct table"
+        code: |
+          R = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3]
+          ok = [[7], [7, 0], [7, 0, 1], [2, 0, 1], [2, 0, 1], [2, 0, 3], [2, 0, 3], [4, 0, 3], [4, 0, 2], [4, 3, 2]]
+          assert student.first_wrong_step(R, 3, ok) is None
+    hints:
+      - "Compare `set(row)` with `set(your_frames)` after each step."
+    solution: |
+      ```python
+      def first_wrong_step(refs, frames, table):
+          mem, last_use = [], {}
+          for i, p in enumerate(refs):
+              if p not in mem:
+                  if len(mem) == frames:
+                      mem.remove(min(mem, key=lambda x: last_use[x]))
+                  mem.append(p)
+              last_use[p] = i
+              if set(table[i]) != set(mem):
+                  return i + 1
+          return None
+      ```

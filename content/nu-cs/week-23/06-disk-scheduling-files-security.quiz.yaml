@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Head at 50, queue 30 40 10 60 20. What is the total head movement under FCFS?"
+    answer: ["150"]
+    explain: "20 + 10 + 30 + 50 + 40."
+
+  - id: q2
+    type: short
+    prompt: "Same queue under SSTF, breaking the first tie towards the LOWER cylinder (40). What is the total?"
+    answer: ["90"]
+    explain: "40, 30, 20, 10, then 60: 10 + 10 + 10 + 10 + 50."
+
+  - id: q3
+    type: mcq
+    prompt: "The arm turns around at the last request instead of the disk's end. Which algorithm is that?"
+    choices:
+      - "SCAN"
+      - "LOOK"
+      - "SSTF"
+      - "FCFS"
+    answer: 1
+    explain: "SCAN goes to the end of the disk before reversing."
+
+  - id: q4
+    type: short
+    prompt: "Disk with cylinders 0–199, head at 50, queue 30 40 10 60 20. SCAN moving up: total head movement?"
+    answer: ["338"]
+    explain: "50 → 199 (149), then 199 → 10 (189)."
+
+  - id: q5
+    type: mcq
+    prompt: "Which RAID level survives one disk failure using distributed parity?"
+    choices:
+      - "RAID 0"
+      - "RAID 1"
+      - "RAID 5"
+      - "RAID 6"
+    answer: 2
+    explain: "RAID 6 uses two parity blocks and survives two failures."
+
+  - id: q6
+    type: mcq
+    prompt: "A user signs in with a password, then is refused write access to a folder. Which check refused it?"
+    choices:
+      - "Authentication"
+      - "Authorisation"
+      - "Availability"
+      - "Encryption"
+    answer: 1
+    explain: "Authentication succeeded (who you are); authorisation decided what you may do."

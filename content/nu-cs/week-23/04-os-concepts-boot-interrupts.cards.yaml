@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Three OS classification axes (Module 1)"
+    back: "Single- vs multitasking; single- vs multiuser; general-purpose vs real-time."
+  - id: c2
+    front: "Cooperative vs preemptive multitasking"
+    back: "Cooperative: the process gives the CPU back. Preemptive: the OS can take it away at any time."
+  - id: c3
+    front: "Six boot steps"
+    back: "Power on, CPU starts, firmware routines (POST), firmware locates OS, OS loaded into RAM, OS services start."
+  - id: c4
+    front: "Kernel mode vs user mode"
+    back: "Kernel: all hardware and privileged instructions. User: own memory only; asks the OS via system calls (traps)."
+  - id: c5
+    front: "Polling vs interrupts"
+    back: "Polling: OS checks devices in turn. Interrupt: device signals on an IRQ line; CPU runs the ISR."
+  - id: c6
+    front: "Interrupt masking and NMIs"
+    back: "ISRs mask equal/lower priorities; NMIs cannot be masked (serious hardware errors, watchdogs)."

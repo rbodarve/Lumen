@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "SJF (non-preemptive)"
+    back: "When the CPU is free, run the ready process with the smallest burst to completion."
+  - id: c2
+    front: "SRTF"
+    back: "Preemptive SJF: a newcomer with a shorter burst than the running process's remaining time takes the CPU."
+  - id: c3
+    front: "Activity 2 results"
+    back: "Non-preemptive SJF: avg TAT 8, avg WT 4.8. SRTF: avg TAT 7, avg WT 3.8."
+  - id: c4
+    front: "Exponential averaging"
+    back: "τ(next) = α·t(last) + (1 − α)·τ(prev)."
+  - id: c5
+    front: "Priority scheduling and starvation"
+    back: "Highest priority runs first; low-priority jobs can starve unless aging raises their priority."
+  - id: c6
+    front: "SJF as priority scheduling"
+    back: "Priority = predicted next burst (shorter = higher priority)."

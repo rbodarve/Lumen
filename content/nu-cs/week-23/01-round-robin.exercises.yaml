@@ -1,0 +1,92 @@
+exercises:
+  - id: e1
+    title: A Round Robin simulator
+    minutes: 25
+    prompt: |
+      Write `round_robin(procs, q)`. `procs` is a list of `(name, arrival, burst)`. Simulate Round Robin with quantum `q`. New
+      arrivals join the queue before a process preempted at the same time. If the queue is empty, the CPU idles until the next
+      arrival. Return `(gantt, completion)`: `gantt` is a list of `(name, start, end)` slices in order; `completion` is a dict from name
+      to completion time.
+    starter: |
+      def round_robin(procs, q):
+          return [], {}
+    checks:
+      - name: "slides' example"
+        code: |
+          P = [("P1", 0, 5), ("P2", 1, 6), ("P3", 2, 3), ("P4", 3, 1), ("P5", 4, 5)]
+          g, c = student.round_robin(P, 4)
+          assert [x[0] for x in g] == ["P1", "P2", "P3", "P4", "P5", "P1", "P2", "P5"]
+          assert c == {"P1": 17, "P2": 19, "P3": 11, "P4": 12, "P5": 20}
+      - name: "idle CPU and a large quantum"
+        code: |
+          g, c = student.round_robin([("A", 0, 2), ("B", 5, 3)], 10)
+          assert g == [("A", 0, 2), ("B", 5, 8)] and c == {"A": 2, "B": 8}
+      - name: "quantum 1"
+        code: |
+          P = [("P1", 0, 5), ("P2", 1, 6), ("P3", 2, 3), ("P4", 3, 1), ("P5", 4, 5)]
+          g, c = student.round_robin(P, 1)
+          waits = [c[n] - a - b for n, a, b in P]
+          assert abs(sum(waits) / 5 - 8.6) < 1e-9
+    hints:
+      - "Sort by arrival. Keep an index of the next process that has not arrived yet."
+      - "After each slice: first enqueue everyone who arrived by the new time, then re-enqueue the preempted process."
+    solution: |
+      ```python
+      from collections import deque
+
+
+      def round_robin(procs, q):
+          procs = sorted(procs, key=lambda p: p[1])
+          left = {name: burst for name, _, burst in procs}
+          ready, gantt, completion = deque(), [], {}
+          t, i = 0, 0
+
+          def admit():  # queue everyone who has arrived by time t
+              nonlocal i
+              while i < len(procs) and procs[i][1] <= t:
+                  ready.append(procs[i][0])
+                  i += 1
+
+          while len(completion) < len(procs):
+              admit()
+              if not ready:
+                  t = procs[i][1]
+                  continue
+              p = ready.popleft()
+              run = min(q, left[p])
+              gantt.append((p, t, t + run))
+              t += run
+              left[p] -= run
+              admit()  # new arrivals go before the preempted process
+              if left[p]:
+                  ready.append(p)
+              else:
+                  completion[p] = t
+          return gantt, completion
+      ```
+
+  - id: e2
+    title: Response times from a Gantt chart
+    minutes: 10
+    prompt: |
+      Write `response_times(gantt, arrivals)`. `gantt` is a list of `(name, start, end)` slices; `arrivals` maps name to arrival time.
+      Return a dict from name to response time (first start − arrival).
+    starter: |
+      def response_times(gantt, arrivals):
+          return {n: 0 for n in arrivals}
+    checks:
+      - name: "slides' example"
+        code: |
+          g = [("P1", 0, 4), ("P2", 4, 8), ("P3", 8, 11), ("P4", 11, 12), ("P5", 12, 16), ("P1", 16, 17), ("P2", 17, 19), ("P5", 19, 20)]
+          r = student.response_times(g, {"P1": 0, "P2": 1, "P3": 2, "P4": 3, "P5": 4})
+          assert r == {"P1": 0, "P2": 3, "P3": 6, "P4": 8, "P5": 8}
+    hints:
+      - "`dict.setdefault(name, start)` keeps the first start only."
+    solution: |
+      ```python
+      def response_times(gantt, arrivals):
+          first = {}
+          for name, start, _ in gantt:
+              first.setdefault(name, start)
+          return {n: first[n] - arrivals[n] for n in arrivals}
+      ```

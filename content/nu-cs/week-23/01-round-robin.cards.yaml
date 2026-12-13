@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Round Robin rule"
+    back: "FIFO queue; run the front process for up to q; unfinished processes rejoin the back."
+  - id: c2
+    front: "RR tie rule at preemption time"
+    back: "Processes arriving by that time join the queue before the preempted process."
+  - id: c3
+    front: "Slides' RR example (q = 4) results"
+    back: "Completions P1 17, P2 19, P3 11, P4 12, P5 20; waits 12, 12, 6, 8, 11 → average 9.8."
+  - id: c4
+    front: "Response time"
+    back: "Arrival → first time on the CPU."
+  - id: c5
+    front: "Quantum trade-off"
+    back: "Small q: good response, many switches. Large q: approaches FCFS."
+  - id: c6
+    front: "RR waiting bound"
+    back: "With n processes, each waits at most (n − 1) × q before its next turn."

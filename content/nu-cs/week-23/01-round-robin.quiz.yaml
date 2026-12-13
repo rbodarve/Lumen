@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A process is preempted at time 4, and two new processes arrived at times 1 and 3. Under the usual convention, what is the queue order?"
+    choices:
+      - "Preempted process first, then the new ones"
+      - "New arrivals first, then the preempted process"
+      - "Random order"
+      - "Shortest first"
+    answer: 1
+    explain: "New arrivals join before the process that was just preempted."
+
+  - id: q2
+    type: short
+    prompt: "In the slides' example (q = 4), what is the average waiting time?"
+    answer: ["9.8"]
+    explain: "(12 + 12 + 6 + 8 + 11) / 5."
+
+  - id: q3
+    type: short
+    prompt: "In the same example, at what time does P1 complete?"
+    answer: ["17"]
+    explain: "P1 runs 0–4, waits for P2…P5, then runs 16–17."
+
+  - id: q4
+    type: mcq
+    prompt: "What does Round Robin become when the quantum is at least the longest burst?"
+    choices:
+      - "SJF"
+      - "FCFS"
+      - "Priority scheduling"
+      - "It stops working"
+    answer: 1
+    explain: "No process is ever preempted."
+
+  - id: q5
+    type: multi
+    prompt: "What happens as the quantum gets very small? Select all."
+    choices:
+      - "More context switches"
+      - "Better response time"
+      - "Switching overhead takes a larger share of CPU time"
+      - "Processes start to starve"
+    answer: [0, 1, 2]
+    explain: "RR never starves anyone; it only gets slower overall."
+
+  - id: q6
+    type: short
+    prompt: "Five processes are in the ready queue and q = 3. What is the longest a process waits before its next turn?"
+    answer: ["12"]
+    explain: "(n − 1) × q = 4 × 3."

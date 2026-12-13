@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Coffman conditions"
+    back: "Mutual exclusion, hold and wait, no preemption, circular wait. All four are needed for deadlock."
+  - id: c2
+    front: "Resource-allocation graph edges"
+    back: "P → R: request. R → P: assignment. Cycle with single instances = deadlock."
+  - id: c3
+    front: "Safe state"
+    back: "Some order exists in which every process can get its maximum need and finish."
+  - id: c4
+    front: "Banker's safety check"
+    back: "work = available; repeatedly pick an unfinished process with need ≤ work; work += its allocation."
+  - id: c5
+    front: "Prevention by ordering"
+    back: "Number resource types and always request in increasing order: breaks circular wait."
+  - id: c6
+    front: "Deadlock recovery"
+    back: "Abort processes in the cycle, or preempt resources from a victim and roll it back."

@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: The Banker's safety check
+    minutes: 20
+    prompt: |
+      Write `is_safe(available, allocation, maximum)`. `available` is a list of counts per resource type; `allocation` and `maximum`
+      are lists of such lists, one per process. Run the safety check from the lesson. Return `(safe, order)`, where `order` is the
+      list of process indices in the order they finish (it may be partial when the state is unsafe). Any valid finishing order is
+      accepted.
+    starter: |
+      def is_safe(available, allocation, maximum):
+          return True, []
+    checks:
+      - name: "lesson example"
+        code: |
+          avail = [2, 1, 1]
+          alloc = [[1, 0, 1], [2, 1, 0], [0, 1, 1], [1, 0, 0]]
+          mx = [[3, 2, 2], [2, 2, 1], [1, 2, 3], [4, 1, 1]]
+          safe, order = student.is_safe(avail, alloc, mx)
+          assert safe is True and sorted(order) == [0, 1, 2, 3]
+          work = list(avail)
+          for i in order:  # replay: each process must fit when its turn comes
+              assert all(m - a <= w for m, a, w in zip(mx[i], alloc[i], work)), order
+              work = [w + a for w, a in zip(work, alloc[i])]
+      - name: "unsafe after P2's request"
+        code: |
+          alloc = [[1, 0, 1], [2, 1, 0], [1, 2, 1], [1, 0, 0]]
+          mx = [[3, 2, 2], [2, 2, 1], [1, 2, 3], [4, 1, 1]]
+          safe, order = student.is_safe([1, 0, 1], alloc, mx)
+          assert safe is False
+    hints:
+      - "need[i][j] = maximum[i][j] − allocation[i][j]."
+      - "Loop until a full pass finds no process that fits."
+    solution: |
+      ```python
+      def is_safe(available, allocation, maximum):
+          need = [[m - a for m, a in zip(mx, al)] for mx, al in zip(maximum, allocation)]
+          work = list(available)
+          order = []
+          while True:
+              i = next((i for i in range(len(allocation))
+                        if i not in order and all(n <= w for n, w in zip(need[i], work))), None)
+              if i is None:
+                  break
+              work = [w + a for w, a in zip(work, allocation[i])]
+              order.append(i)
+          return len(order) == len(allocation), order
+      ```
+
+  - id: e2
+    title: Finding a cycle in a wait-for graph
+    minutes: 15
+    prompt: |
+      Write `deadlocked(waits_for)`. `waits_for` maps each process to the list of processes it waits for. Return the sorted list of
+      processes that lie on a cycle (with single-instance resources, these are deadlocked). Processes that only wait for a
+      deadlocked process, but are not on a cycle themselves, are not included.
+    starter: |
+      def deadlocked(waits_for):
+          return []
+    checks:
+      - name: "two-process cycle"
+        code: |
+          assert student.deadlocked({"A": ["B"], "B": ["A"], "C": ["A"]}) == ["A", "B"]
+      - name: "no cycle and a longer cycle"
+        code: |
+          assert student.deadlocked({"A": ["B"], "B": ["C"], "C": []}) == []
+          assert student.deadlocked({"P1": ["P2"], "P2": ["P3"], "P3": ["P1"], "P4": []}) == ["P1", "P2", "P3"]
+    hints:
+      - "A process is on a cycle if, following arrows from it, you can get back to it."
+    solution: |
+      ```python
+      def deadlocked(waits_for):
+          def reaches(start, target):
+              seen, stack = set(), list(waits_for.get(start, []))
+              while stack:
+                  p = stack.pop()
+                  if p == target:
+                      return True
+                  if p not in seen:
+                      seen.add(p)
+                      stack.extend(waits_for.get(p, []))
+              return False
+          return sorted(p for p in waits_for if reaches(p, p))
+      ```

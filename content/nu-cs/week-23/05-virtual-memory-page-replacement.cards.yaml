@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Page fault steps"
+    back: "Trap → find a free frame or evict a victim → read the page from disk → update the page table → restart the instruction."
+  - id: c2
+    front: "FIFO / LRU / optimal"
+    back: "Evict the oldest loaded page / the least recently used page / the page used furthest in the future."
+  - id: c3
+    front: "Week 11 reference string results (3 frames)"
+    back: "7 0 1 2 0 3 0 4 2 3: FIFO 9 faults, LRU 8, optimal 6; all end with {2, 3, 4}."
+  - id: c4
+    front: "Belady's anomaly"
+    back: "FIFO can fault more with more frames: 1 2 3 4 1 2 5 1 2 3 4 5 gives 9 faults with 3 frames, 10 with 4."
+  - id: c5
+    front: "Stack algorithms"
+    back: "Pages held with n frames ⊆ pages held with n + 1; LRU and optimal; immune to Belady's anomaly."
+  - id: c6
+    front: "Thrashing"
+    back: "Too few frames for the working sets → constant faults → CPU idle → more processes admitted → worse."

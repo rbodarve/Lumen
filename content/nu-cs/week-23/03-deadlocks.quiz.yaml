@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: multi
+    prompt: "Which are Coffman's four necessary conditions for deadlock? Select all."
+    choices:
+      - "Mutual exclusion"
+      - "Hold and wait"
+      - "No preemption"
+      - "Circular wait"
+    answer: [0, 1, 2, 3]
+    explain: "All four must hold at once."
+
+  - id: q2
+    type: mcq
+    prompt: "Always requesting resources in increasing numbered order breaks which condition?"
+    choices:
+      - "Mutual exclusion"
+      - "Hold and wait"
+      - "No preemption"
+      - "Circular wait"
+    answer: 3
+    explain: "A cycle would need some process to request a lower number while holding a higher one."
+
+  - id: q3
+    type: mcq
+    prompt: "A resource-allocation graph has a cycle, and one resource in the cycle has two instances. What can you conclude?"
+    choices:
+      - "There is definitely a deadlock"
+      - "A deadlock is possible but not certain"
+      - "There is no deadlock"
+      - "The graph is invalid"
+    answer: 1
+    explain: "With one instance per resource, a cycle would mean deadlock."
+
+  - id: q4
+    type: short
+    prompt: "In the lesson's Banker's example, which process is the first to fit in the safety check? (e.g. P3)"
+    answer: ["P1", "p1"]
+    explain: "Need (0, 1, 1) ≤ available (2, 1, 1)."
+
+  - id: q5
+    type: mcq
+    prompt: "P2 requests (1, 1, 0) and the resources are free. What does the Banker's algorithm do?"
+    choices:
+      - "Grants it, because the resources exist"
+      - "Makes P2 wait, because the resulting state would be unsafe"
+      - "Aborts P2"
+      - "Preempts P0"
+    answer: 1
+    explain: "After granting, no process's need fits the remaining (1, 0, 1)."
+
+  - id: q6
+    type: mcq
+    prompt: "What does avoidance need that prevention does not?"
+    choices:
+      - "Each process's maximum demand in advance"
+      - "A wait-for graph"
+      - "Preemptible resources"
+      - "A single resource type"
+    answer: 0
+    explain: "Safety checks compare needs (max − allocation) against what is available."
