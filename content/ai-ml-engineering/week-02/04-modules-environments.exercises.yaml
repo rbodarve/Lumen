@@ -101,7 +101,7 @@ exercises:
     title: "Inspect your environments"
     minutes: 10
     prompt: |
-      In the Ubuntu terminal:
+      In a Git Bash terminal:
 
       1. Run `conda env list`. Which environments exist, and which is active?
       2. Activate `datasci` and run `python -c "import sys; print(sys.version); print(sys.executable)"`.

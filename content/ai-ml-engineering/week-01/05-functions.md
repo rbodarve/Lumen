@@ -12,8 +12,8 @@ objectives:
   - build a function in small, tested steps
 sources:
   - {id: think-python-3e, scope: "Chapter 3 (3.1-3.5, 3.8) and Chapter 6 (6.1-6.4 return values, None, incremental development); 4.8 Docstrings"}
-  - {id: python-tutorial-312, scope: "Section 4.7 Defining Functions", page: 29}
-  - {id: python-tutorial-312, scope: "Section 4.8 More on Defining Functions (defaults, keyword arguments, docstrings)", page: 31}
+  - {id: python-tutorial-312, scope: "Section 4.8 Defining Functions", page: 29}
+  - {id: python-tutorial-312, scope: "Section 4.9 More on Defining Functions (defaults, keyword arguments, docstrings)", page: 31}
 verified: true
 ---
 # Functions
@@ -133,4 +133,4 @@ Small steps mean that when something breaks, you know it was the last few lines 
 - Defaults (`greeting="Hello"`) make parameters optional; keyword arguments name them at the call.
 - Give every function a one-line docstring, and build complicated ones in small, tested steps.
 
-**Read next:** Think Python chapters 3 and 6, and the Python Tutorial sections 4.7-4.8.
+**Read next:** Think Python chapters 3 and 6, and the Python Tutorial sections 4.8-4.9.

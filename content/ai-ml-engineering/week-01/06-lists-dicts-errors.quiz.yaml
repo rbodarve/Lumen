@@ -32,7 +32,7 @@ questions:
   - id: q4
     type: mcq
     prompt: "In a traceback, where do you look first?"
-    choices: ["The first line", "The last line: error type and message", "The middle", "The file name"]
+    choices: ["The first line: where the program started", "The last line: error type and message", "The middle: the longest chain of calls", "The file name: which file to open"]
     answer: 1
     explain: "Read bottom up: the last line says what went wrong, and the line above it shows where."
     source: {id: python-tutorial-312, scope: "Errors and Exceptions", page: 67}

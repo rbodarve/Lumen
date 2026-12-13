@@ -35,8 +35,8 @@ questions:
   - id: q4
     type: mcq
     prompt: "Why doesn't `x != 0 and 10 / x > 1` crash when `x` is 0?"
-    choices: ["Python ignores division by zero", "`and` stops as soon as the left side is False",
-              "10 / 0 is infinity in Python", "It does crash"]
+    choices: ["Python skips any division by zero inside an `if`", "`and` stops as soon as the left side is False",
+              "`10 / 0` gives infinity, which is greater than 1", "It does crash, with a ZeroDivisionError"]
     answer: 1
     explain: "Short-circuiting: when the left side of `and` is False the whole thing must be False, so the right side never runs."
 

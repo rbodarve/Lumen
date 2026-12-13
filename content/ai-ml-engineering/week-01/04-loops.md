@@ -99,9 +99,10 @@ while amount < 2000:        # repeat until the money has doubled
 print(years)                # 11
 ```
 
-Every `while` loop needs something inside it that eventually makes the condition false. Forget
-`years += 1`-style updates and the loop runs forever. If that happens, press **Ctrl+C** to stop it.
-(Lumen's checks stop your code after 20 seconds for the same reason.)
+Every `while` loop needs something inside it that eventually makes the condition false. Here that's
+`amount *= 1.07`: without it, `amount` stays at 1000 and the loop runs forever. (Without `years += 1` the
+loop would still stop, but the count would be wrong.) If a loop never ends, press **Ctrl+C** to stop it.
+Lumen's checks stop your code after a time limit for the same reason: 20 seconds, unless you change it in Settings.
 
 ## break and continue
 

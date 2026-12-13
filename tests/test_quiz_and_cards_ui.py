@@ -52,7 +52,7 @@ def test_ampersand_in_quiz_choice_is_shown_not_a_shortcut(course, app, tmp_path)
     qw.start([Question("q", "L", "mcq", "Which?", ["a & b", "a and b"], 0)], "T")
     buttons = qw.group.buttons()
     assert all(b.shortcut().isEmpty() for b in buttons)
-    assert buttons[0].text().replace("&&", "&") == "a & b"
+    assert qw.group.button(0).text().replace("&&", "&") == "a & b"
 
 
 def test_card_counter_counts_cards_not_repeats(app, tmp_path):
@@ -67,3 +67,21 @@ def test_card_counter_counts_cards_not_repeats(app, tmp_path):
         cw._grade(grade)
     assert not cw.queue
     assert len(cw.seen) == 2
+
+
+def test_choices_are_shuffled_and_still_graded_by_content(course, app, tmp_path):
+    """The content files put the right answer at B most of the time; the screen must not."""
+    from lumen.ui.quiz_widget import QuizWidget
+    qw = QuizWidget(Database(tmp_path / "t.db"), course)
+    q = Question("q", "L", "mcq", "Which?", ["w0", "right", "w2", "w3"], 1)
+    places = set()
+    for _ in range(60):
+        qw.start([q], "T")
+        shown = [qw.inputs.itemAt(i).widget() for i in range(qw.inputs.count())]
+        assert sorted(b.text() for b in shown) == sorted(q.choices)
+        right = next(b for b in shown if b.text() == "right")
+        places.add(shown.index(right))
+        right.setChecked(True)
+        qw._check()
+        assert qw.score == 1
+    assert places == {0, 1, 2, 3}

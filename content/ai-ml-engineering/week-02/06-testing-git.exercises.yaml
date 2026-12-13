@@ -149,7 +149,7 @@ exercises:
     title: "Your first Git repository"
     minutes: 20
     prompt: |
-      In the Ubuntu terminal (in any folder outside Lumen, e.g. `~/projects/python/practice`):
+      In a Git Bash terminal (in any folder outside Lumen, e.g. `~/projects/python/practice`):
 
       1. Create `slug.py` and `test_slug.py` from this lesson; run `pytest -q` until it passes.
       2. `git init`, create a `.gitignore` containing `__pycache__/` and `.pytest_cache/`.

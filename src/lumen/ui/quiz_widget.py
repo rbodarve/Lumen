@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import random
 
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QRadioButton,
@@ -109,7 +110,8 @@ class QuizWidget(QWidget):
         if q.type in ("mcq", "multi"):
             self.group = QButtonGroup(self)
             self.group.setExclusive(q.type == "mcq")
-            for n, c in enumerate(q.choices):
+            # a new order each time, so the position says nothing; the button id stays the choice's index in the content
+            for n, c in random.sample(list(enumerate(q.choices)), len(q.choices)):
                 label = c.replace("&", "&&")  # Qt reads a single & as a keyboard-shortcut marker and hides it
                 w = QRadioButton(label) if q.type == "mcq" else QCheckBox(label)
                 self.group.addButton(w, n)

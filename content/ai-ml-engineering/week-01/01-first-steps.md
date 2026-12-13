@@ -22,7 +22,7 @@ asking Python small questions and reading its answers.
 
 ## Two ways to run Python
 
-**1. Interactively (the REPL).** In your Ubuntu terminal:
+**1. Interactively (the REPL).** In a terminal (PowerShell or Git Bash):
 
 ```bash
 conda activate datasci
@@ -113,8 +113,8 @@ seconds = 7 * 24 * 60 * 60   # days x hours x minutes x seconds in one week
 Mistakes are normal and Python tells you what went wrong. Read the **last line first**:
 
 ```text
->>> print("hi"
-SyntaxError: '(' was never closed
+>>> print "hi"
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
 >>> prnt("hi")
 NameError: name 'prnt' is not defined. Did you mean: 'print'?
 >>> "age: " + 30
@@ -124,6 +124,11 @@ TypeError: can only concatenate str (not "int") to str
 - `SyntaxError`: the code isn't valid Python (typo, missing bracket or quote).
 - `NameError`: you used a name Python doesn't know (often a spelling mistake).
 - `TypeError`: you combined values of types that don't fit together.
+
+!!! note "The prompt changed to `...`"
+    If you forget a closing bracket at the `>>>` prompt, Python doesn't complain. It shows `...` and
+    waits for the rest. Type the missing `)` and press Enter, or press Ctrl+C to start over. In a file,
+    the same mistake gives `SyntaxError: '(' was never closed`.
 
 Lesson 6 goes deeper into reading errors. For now: read the last line, then look at the line it points to.
 

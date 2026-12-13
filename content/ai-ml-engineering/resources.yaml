@@ -525,7 +525,7 @@ resources:
     provider: Mastering LLMs (Parlance Labs)
     role: video_companion
     url: https://parlance-labs.com/education/rag/jo.html
-    video: https://www.youtube.com/watch?v=GDM4cUsvaWg
+    video: https://www.youtube.com/watch?v=nc0BupOkrhI
     weeks: [9]
     transcript: full
     local_file: private-copies/mastering-llms/mllm-rag-basics.pdf

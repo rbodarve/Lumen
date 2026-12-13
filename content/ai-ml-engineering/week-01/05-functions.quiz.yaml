@@ -63,8 +63,8 @@ questions:
   - id: q6
     type: mcq
     prompt: "What does a docstring do?"
-    choices: ["Makes the function run", "Documents what the function does (shown by help())",
-              "Declares the parameter types", "Nothing, it's a comment Python deletes"]
+    choices: ["Prints a message each time the function is called", "Documents what the function does (shown by help())",
+              "Declares the types of the parameters and the result", "Nothing: it's a comment that Python throws away"]
     answer: 1
     explain: "The first string in a function body is its documentation; `help(function)` displays it."
     source: {id: python-tutorial-312, scope: "Documentation Strings", page: 37}

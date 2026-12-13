@@ -130,4 +130,4 @@ else:
 - `if` / `elif` / `else`: the first true branch runs, and the rest are skipped, so order your tests.
 - Blocks are defined by indentation.
 
-**Read next:** Think Python chapter 5, sections 5.1-5.7 (recursion, 5.8 onward, comes later in the course).
+**Read next:** Think Python chapter 5, sections 5.1-5.7 (recursion, 5.8 onward, is optional: this course doesn't need it).
