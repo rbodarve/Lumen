@@ -68,8 +68,8 @@ change $r$ without re-tuning the learning rate. A common setting is $\alpha = 2r
 | learning rate | 1e-4 to 2e-4 | ~10× higher than full fine-tuning, since only small matrices move |
 
 Applying $r = 16$ LoRA to the q and v projections of all 32 layers of Llama 3 8B gives **6.8M trainable
-parameters, 0.085% of the model**. AdamW state for those is about 0.1 GB instead of 112 GB; the frozen
-base weights still need to be held (16 GB in bf16) but need no gradients or optimiser state.
+parameters, 0.085% of the model**. At 16 bytes each (weights, gradients and AdamW state), training those takes about 0.1 GB,
+against about 128 GB for all 8B. The frozen base weights still need to be held (16 GB in bf16) but need no gradients or optimiser state.
 
 ## QLoRA
 
@@ -99,7 +99,7 @@ The merged weights are identical to the two-path forward pass, up to floating-po
 - LoRA freezes $W$ and learns $\frac{\alpha}{r}BA$ with rank $r \ll d$: about 0.1% of the parameters.
 - $B$ starts at zero so training begins exactly at the pretrained model; $A$ is random.
 - $r$ 8-64 ($\alpha \approx 2r$), adapt attention projections or all linear layers, learning rate ~1e-4.
-- Llama 3 8B, $r$ = 16 on q and v: 6.8M trainable parameters; optimiser state ~0.1 GB instead of ~112 GB.
+- Llama 3 8B, $r$ = 16 on q and v: 6.8M trainable parameters; ~0.1 GB of training memory for them instead of ~128 GB, plus the frozen base (16 GB).
 - QLoRA quantises the frozen base to 4-bit, fitting single-GPU fine-tuning, at some quality and speed cost.
 - Adapters can be merged into the weights or served separately, many against one base model.
 

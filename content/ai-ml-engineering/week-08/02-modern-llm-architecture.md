@@ -30,7 +30,9 @@ reason: stability, quality per parameter, or serving cost.
 | GELU MLP, 2 matrices | **SwiGLU**, 3 matrices | better quality per parameter |
 | multi-head attention | **grouped-query attention** | 4-8× smaller KV cache when serving |
 | biases everywhere | **no biases** in linear layers | they add little; removing them is simpler and slightly faster |
-| post-norm in places | **pre-norm** throughout | more stable training (week 6) |
+
+One thing did *not* change: both use **pre-norm** (normalise before each sub-layer), which trains more stably than the
+post-norm of the original 2017 transformer.
 
 ## RMSNorm
 
@@ -80,8 +82,8 @@ several of them. Llama 3 8B has 32 query heads and 8 KV heads:
 | full MHA (32 KV heads) | 512 KB | 4.3 GB | 69 GB |
 | GQA (8 KV heads) | **128 KB** | 1.07 GB | 17.2 GB |
 
-The cache is per *sequence*, so serving 50 users at 8k context needs 50 copies. That's why GQA is
-universal now, why long contexts are expensive to serve, and why the KV cache is the target of so much
+The cache is per *sequence*, so serving 50 users at 8k context needs 50 copies. That's why GQA (or
+another cache-saving design) is now common, why long contexts are expensive to serve, and why the KV cache is the target of so much
 inference engineering (paged attention, cache quantisation, sliding windows).
 
 ## Accounting for a real model
@@ -98,7 +100,7 @@ vocabulary 128,256, no weight tying.
 | embeddings + output head (2 × 128,256 × 4096) | 1.05B |
 | **total** | **8.03B** |
 
-Three quarters of the parameters are in the feed-forward layers, and the vocabulary now costs a full
+About 70% of the parameters are in the feed-forward layers, and the vocabulary now costs a full
 billion parameters, which is why small models often share ("tie") the input and output embeddings.
 
 ## Summary
@@ -108,6 +110,6 @@ billion parameters, which is why small models often share ("tie") the input and 
 - SwiGLU: $(\text{SiLU}(xW_1) \odot xW_3)W_2$, hidden ≈ $\frac{8}{3}d$.
 - RoPE rotates queries and keys by position, giving relative positions and extendable context.
 - KV cache bytes = $2 L H_{kv} d_\text{head} \times$ bytes × tokens; GQA cuts it 4× for Llama 3 8B (128 KB per token).
-- Parameters: ~$12d^2$-ish per layer, mostly MLP, plus a big embedding table.
+- Parameters: about $13d^2$ per layer in Llama 3 8B, mostly MLP, plus a big embedding table.
 
 **Watch / read next:** Umar Jamil's "Llama explained" (online); the FSDL LLM foundations lecture.

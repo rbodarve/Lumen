@@ -123,8 +123,9 @@ exercises:
           return cost / best_of_n_prob(p, n)
       ```
 
-      Cost per *solved* problem is lowest at n = 1 and rises with n, while cost per *attempted* problem stays
-      flat. So best-of-n buys coverage, not efficiency: use it when an unsolved problem costs more than the
+      Cost per *solved* problem is lowest at n = 1 and rises with n, while the cost per *attempt* stays
+      flat: later samples are often spent on problems that are already solved. (Checking after each attempt and stopping at
+      the first success avoids that waste.) So best-of-n with a fixed n buys coverage, not efficiency: use it when an unsolved problem costs more than the
       extra tokens (an unfixed bug, a failed extraction), not to save money.
 
   - id: e3

@@ -2,26 +2,26 @@ questions:
   - id: q1
     type: mcq
     prompt: "Why does writing out reasoning steps improve an LLM's answers?"
-    choices: ["It retrains the model", "Each token is another forward pass, so the text acts as both extra computation and a scratchpad",
-              "It increases the parameter count", "It changes the tokenizer"]
+    choices: ["Each step updates the model's weights a little, so it has learned the problem by the end", "Each token is another forward pass, so the text acts as both extra computation and a scratchpad",
+              "Longer outputs switch on extra layers that are skipped when the model answers immediately", "The steps let the API look up the answer in the training data before the model replies"]
     answer: 1
     explain: "The model has no hidden scratchpad; what it writes is what it can reuse."
 
   - id: q2
     type: mcq
     prompt: "What makes RL with verifiable rewards (RLVR) different from RLHF?"
-    choices: ["It needs more labellers", "Correctness is checked by a program (tests, known answers), so there's no learned reward model to hack",
-              "It skips pretraining", "It only works for chat"]
+    choices: ["It needs more labellers, because every reasoning step has to be compared with another one by hand", "Correctness is checked by a program (tests, known answers), so there's no learned reward model to hack",
+              "It skips pretraining: the model learns language and reasoning together from the rewards alone", "It only works for open-ended chat, where there is no single correct answer to compare with"]
     answer: 1
     explain: "That's why maths and code are the natural domains for it."
     source: {id: raschka-reasoning-llms, scope: "Pure reinforcement learning", page: 10}
 
   - id: q3
     type: mcq
-    prompt: "A model answers correctly 40% of the time. What does majority voting over 21 samples give, roughly?"
-    choices: ["About 0.40", "About 0.17: voting amplifies the wrong answer", "About 0.83", "About 0.99"]
+    prompt: "A model answers correctly 40% of the time, and all its wrong answers are the same wrong answer. How often is a majority vote over 21 independent samples right, roughly?"
+    choices: ["About 0.40: voting changes nothing", "About 0.17: voting amplifies the wrong answer", "About 0.83: voting cancels the errors", "About 0.99: 21 samples are plenty"]
     answer: 1
-    explain: "Below 50%, self-consistency makes things worse."
+    explain: "When the errors agree, the correct answer needs a majority, so below 50% voting makes things worse. If the wrong answers scatter, a plurality is enough and voting can help a lot."
 
   - id: q4
     type: short
@@ -32,7 +32,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "Which task is LEAST likely to benefit from a reasoning model?"
-    choices: ["Multi-step algebra", "Debugging a failing test", "Classifying a support email into one of 8 categories", "Planning a multi-step migration"]
+    choices: ["Solving a multi-step algebra problem", "Debugging a failing test in a large codebase", "Classifying a support email into one of 8 categories", "Planning a multi-step migration"]
     answer: 2
     explain: "Short classification gains little and pays 5-20× the cost and latency."
 

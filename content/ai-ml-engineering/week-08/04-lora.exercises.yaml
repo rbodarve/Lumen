@@ -178,7 +178,7 @@ exercises:
       - `lora_params(d_model, kv_dim, n_layers, r, targets=("q", "v"))`: trainable parameters when LoRA is
         applied to the listed projections. Use $2 d r$ for "q" and "o" (square, d×d) and $(d + \text{kv\_dim})r$
         for "k" and "v".
-      - `optimizer_memory_gb(n_trainable, bytes_per_param=16)`.
+      - `optimizer_memory_gb(n_trainable, bytes_per_param=16)`: GB for the trainable weights, their gradients and the AdamW state.
       - `lora_fraction(n_trainable, n_total)`: the percentage of the model being trained.
 
       Then compute Llama 3 8B with r = 16 on q and v, and compare with full fine-tuning.
@@ -211,7 +211,7 @@ exercises:
         code: |
           full = 8.03e9 * 16 / 1e9
           lora = student.optimizer_memory_gb(student.lora_params(4096, 1024, 32, 16))
-          assert full / lora > 1000, f"LoRA should save >1000x on optimiser memory, got {full / lora:.0f}x"
+          assert full / lora > 1000, f"LoRA should save >1000x on training memory, got {full / lora:.0f}x"
     hints:
       - "Per layer: sum 2*d*r for each square target and (d + kv_dim)*r for each k/v target; multiply by n_layers."
     solution: |
@@ -234,6 +234,6 @@ exercises:
           return 100 * n_trainable / n_total
       ```
 
-      6.8M trainable parameters (0.085% of the model) and about 0.11 GB of optimiser state, against ~128 GB
+      6.8M trainable parameters (0.085% of the model) and about 0.11 GB for their weights, gradients and optimiser state, against ~128 GB
       for full fine-tuning: a saving of more than 1,000×. The frozen base weights (16 GB in bf16, or ~5 GB at
       4-bit with QLoRA) are what actually decide whether it fits on your GPU.

@@ -65,7 +65,7 @@ probability $\sum_{k>n/2} \binom{n}{k}p^k(1-p)^{n-k}$:
 | $p$ | $n=1$ | $n=5$ | $n=11$ | $n=21$ |
 |---|---|---|---|---|
 | 0.8 | 0.80 | 0.942 | 0.988 | 0.999 |
-| 0.6 | 0.60 | 0.683 | 0.754 | 0.826 |
+| 0.6 | 0.60 | 0.683 | 0.753 | 0.826 |
 | 0.4 | 0.40 | 0.317 | 0.247 | 0.174 |
 
 Note the last row: when all the errors agree, voting **amplifies** whatever the model tends to do, and below

@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "The rule of thumb for choosing between fine-tuning and RAG is..."
-    choices: ["Fine-tuning for facts, RAG for style", "Fine-tuning for form (syntax, style, format, rules), RAG for facts",
-              "Always fine-tune first", "They're interchangeable"]
+    choices: ["Fine-tuning for facts and fresh data, RAG for style and format", "Fine-tuning for form (syntax, style, format, rules), RAG for facts",
+              "Fine-tuning first in every project, RAG only if it fails", "Either one: they solve the same problems at the same cost"]
     answer: 1
     explain: "Facts change and are better retrieved; form is better baked into the weights."
     source: {id: hamel-finetuning-valuable, scope: "Where fine-tuning works well", page: 2}
@@ -11,16 +11,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why set the prompt tokens' labels to -100 during SFT?"
-    choices: ["To save memory", "So the loss is computed only on the assistant's response, not on the instruction",
-              "To mark padding", "To stop the tokenizer merging them"]
+    choices: ["So the prompt tokens are dropped from the input, which saves GPU memory", "So the loss is computed only on the assistant's response, not on the instruction",
+              "So the model can't attend to the prompt while it writes the response", "So the tokenizer doesn't merge the prompt with the start of the response"]
     answer: 1
     explain: "PyTorch's cross-entropy ignores -100; otherwise the model learns to generate your prompts."
 
   - id: q3
     type: mcq
     prompt: "What makes template mismatch between training and inference so dangerous?"
-    choices: ["It raises an error", "It silently degrades quality, since the model sees a format it never trained on",
-              "It doubles the cost", "It changes the tokenizer"]
+    choices: ["It raises an error at inference, so the service stops answering", "It silently degrades quality, since the model sees a format it never trained on",
+              "It doubles the number of tokens, and so the cost of each request", "It changes the tokenizer's vocabulary, so the old token IDs are invalid"]
     answer: 1
     explain: "Nothing crashes; the model just gets worse, which is hard to debug."
     source: {id: mllm-when-why-finetune, scope: "Template consistency", page: 5}
@@ -28,7 +28,10 @@ questions:
   - id: q4
     type: short
     prompt: "According to Hamel Husain, what must exist before fine-tuning can be done effectively?"
-    answer: ["an eval system", "evals", "evaluation", "eval harness", "a domain-specific eval"]
+    answer: ["an eval system", "evals", "evaluation", "eval harness", "a domain-specific eval",
+             "eval", "an eval", "eval system", "an evaluation", "evaluation system", "an evaluation system",
+             "eval set", "an eval set", "evaluation set", "an evaluation set", "evaluations",
+             "a domain-specific evaluation", "a domain-specific evaluation system", "a domain-specific eval system"]
     explain: "Without evaluation you can't tell whether the fine-tune helped."
 
   - id: q5

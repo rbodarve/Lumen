@@ -16,8 +16,8 @@ questions:
   - id: q3
     type: mcq
     prompt: "Llama 3 8B was trained on 15T tokens, about 1,875 per parameter. Why go so far past compute-optimal?"
-    choices: ["A mistake", "To make a small model as capable as possible, since inference cost dominates in deployment",
-              "Chinchilla was disproven", "To use up the data"]
+    choices: ["The team misread the scaling laws and only noticed after training had finished", "To make a small model as capable as possible, since inference cost dominates in deployment",
+              "Later work showed that loss doesn't depend on the number of tokens at all", "Small models need more tokens than large ones to reach the same loss"]
     answer: 1
     explain: "Overtraining a small model buys a cheaper, faster model to serve."
 
@@ -30,8 +30,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Why is full AdamW fine-tuning about 16 bytes per parameter?"
-    choices: ["Weights only", "Weights + gradients + fp32 master weights + two optimiser moments",
-              "Because of the tokenizer", "Because of the KV cache"]
+    choices: ["Weights only, stored at double precision (fp64) twice", "Weights + gradients + fp32 master weights + two optimiser moments",
+              "Weights plus the token embeddings of the whole dataset", "Weights plus the KV cache for every training sequence"]
     answer: 1
     explain: "2 + 2 + 4 + 8 bytes, plus activations: ~112 GB for a 7B model."
 

@@ -76,8 +76,9 @@ $$\mathcal{L}_\text{DPO} = -\log \sigma\!\Big(\beta\big[(\log \pi_\theta(y_w|x) 
 
 Read it as: raise the policy's log-probability of the preferred answer **relative to the frozen reference
 model**, and lower it for the rejected one. The implicit reward is
-$\beta \log \frac{\pi_\theta}{\pi_\text{ref}}$, and $\beta$ (typically 0.1-0.5) plays the KL-penalty role: small
-$\beta$ stays close to the reference, large $\beta$ moves further and risks degeneration.
+$\beta \log \frac{\pi_\theta}{\pi_\text{ref}}$, and $\beta$ (typically 0.1-0.5) plays the KL-penalty role: a **large**
+$\beta$ keeps the policy close to the reference, and a small $\beta$ lets it move further and risks degeneration. (With a large $\beta$, a small
+move already makes the loss flat, so there's little push to go on.)
 
 Sanity checks you can verify yourself (exercise 2): if the policy equals the reference, the loss is exactly
 $-\log 0.5 = 0.693$. If the policy has moved the preferred response up by 2 nats relative to the reference and
@@ -100,7 +101,7 @@ wins in some large-scale settings, and reinforcement learning returns in force f
 - Pretraining → SFT → preference optimisation; comparisons are easier to collect than ideal answers.
 - Reward model: $P(y_w \succ y_l) = \sigma(r_w - r_l)$, loss $-\log\sigma(r_w - r_l)$.
 - RLHF = PPO against the reward model, with a KL penalty to the SFT reference to limit reward hacking.
-- DPO optimises preferences directly with a frozen reference; $\beta$ controls how far the policy may move; equal-to-reference gives loss 0.693.
+- DPO optimises preferences directly with a frozen reference; a larger $\beta$ keeps the policy closer to it; equal-to-reference gives loss 0.693.
 - Watch for length bias, sycophancy and other reward hacks; alignment doesn't fix hallucination or knowledge.
 
 **Read next:** Chip Huyen's RLHF post; Lilian Weng on reward hacking (optional); the Mastering LLMs notes on DPO.

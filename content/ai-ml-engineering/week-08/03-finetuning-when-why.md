@@ -55,7 +55,7 @@ A rule that has held up well:
 
 | Symptom | Reach for |
 |---|---|
-| The model doesn't know a fact, or facts change | **RAG** (week 10) |
+| The model doesn't know a fact, or facts change | **RAG** (week 9) |
 | Output format is idiosyncratic and must be exact | **fine-tuning** |
 | The prompt is ballooning with rules and examples, and repeated on every call | **fine-tuning** |
 | You need lower latency or cost than a frontier model | **fine-tuning** a small model |

@@ -117,8 +117,9 @@ exercises:
           return beta * (policy_logp - ref_logp)
       ```
 
-      Note that only *differences* from the reference matter. A response the reference already liked needs
-      less movement, which is exactly the KL-penalty behaviour RLHF gets from PPO, without any RL.
+      Note that only *differences* from the reference matter: the loss doesn't care how likely the reference found a
+      response, only how far the policy has moved from it. Measuring everything from the reference is how DPO keeps
+      RLHF's KL penalty without any RL.
 
   - id: e3
     title: "Spot the reward hack"

@@ -82,8 +82,8 @@ improving.
 | int8 | 1 | 7 GB | 70 GB |
 | int4 | 0.5 | 3.5 GB | 35 GB |
 
-Plus the KV cache (lesson 2). Your GPU has 4 GB, so a 7B model fits only at 4-bit, and comfortably only
-for smaller models; CPU inference works for small models too, just slowly.
+Plus the KV cache (lesson 2). On a 4 GB GPU, a 7B model at 4-bit leaves almost no room for anything else, so
+3-4B models are the realistic limit. CPU inference works too, just more slowly.
 
 **Full fine-tuning** with AdamW needs roughly **16 bytes per parameter**: 2 (bf16 weights) + 2 (gradients)
 + 4 (fp32 master copy) + 8 (Adam's two moments in fp32), plus activations. That's about 112 GB for a 7B
@@ -95,7 +95,7 @@ model: several data-centre GPUs. This number is the reason LoRA exists (lesson 4
 |---|---|---|
 | new capability, new language, new modality, from scratch | pretraining | millions |
 | a base model to follow your format, style or domain conventions | fine-tuning (LoRA) | tens to hundreds of dollars |
-| the model needs facts it wasn't trained on | retrieval (RAG, week 10) | cheap, and updatable |
+| the model needs facts it wasn't trained on | retrieval (RAG, week 9) | cheap, and updatable |
 | a different behaviour in a known situation | prompting (week 9) | free |
 
 Most product problems are the bottom two rows. Pretraining is a supplier's job; your job is to use its

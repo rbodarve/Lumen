@@ -2,16 +2,16 @@ questions:
   - id: q1
     type: mcq
     prompt: "In LoRA, what is trained?"
-    choices: ["The whole weight matrix W", "Two small matrices A and B whose product is added to the frozen W",
-              "Only the embeddings", "The tokenizer"]
+    choices: ["The whole weight matrix W, with a smaller learning rate than usual", "Two small matrices A and B whose product is added to the frozen W",
+              "Only the token embeddings, while every other layer stays frozen", "Only the last layer, while the other layers are removed"]
     answer: 1
     explain: "W' = W + (α/r)BA, with W frozen."
 
   - id: q2
     type: mcq
     prompt: "Why is B initialised to zeros?"
-    choices: ["To save memory", "So the adapted model starts exactly equal to the pretrained model",
-              "Because A must be zero too", "To make the rank higher"]
+    choices: ["Zeros take no GPU memory until the first optimiser step", "So the adapted model starts exactly equal to the pretrained model",
+              "A is zero as well, and the two matrices have to match", "A zero matrix has the highest rank, which adds capacity"]
     answer: 1
     explain: "BA = 0 at the start, so training begins from the known-good weights. A is random so gradients aren't zero."
     source: {id: umar-lora, scope: "LoRA initialisation"}
@@ -25,16 +25,16 @@ questions:
   - id: q4
     type: mcq
     prompt: "What does QLoRA add to LoRA?"
-    choices: ["More adapters", "The frozen base model is quantised to 4-bit, cutting memory further",
-              "Quantised adapters", "A different loss function"]
+    choices: ["Several adapters are trained at once and then averaged", "The frozen base model is quantised to 4-bit, cutting memory further",
+              "The adapters are quantised to 4-bit, while the base stays in bf16", "The loss compares the model with a larger teacher model"]
     answer: 1
     explain: "Base at 4-bit, adapters in higher precision: single-GPU fine-tuning at some quality and speed cost."
 
   - id: q5
     type: mcq
     prompt: "What's the advantage of NOT merging adapters at serving time?"
-    choices: ["Lower latency", "One base model in memory can serve many task-specific adapters",
-              "Better quality", "Smaller adapters"]
+    choices: ["Lower latency, because the adapter path skips the base weights", "One base model in memory can serve many task-specific adapters",
+              "Better answers, because merging always loses the adapter's update", "Smaller adapters, because the server compresses them"]
     answer: 1
     explain: "Merging is faster per request; keeping them separate lets one base serve many variants."
 

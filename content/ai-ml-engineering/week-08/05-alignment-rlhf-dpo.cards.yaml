@@ -13,7 +13,7 @@ cards:
     back: "$-\\log\\sigma(\\beta[(\\log\\pi_\\theta(y_w) - \\log\\pi_{ref}(y_w)) - (\\log\\pi_\\theta(y_l) - \\log\\pi_{ref}(y_l))])$"
   - id: c5
     front: "What β controls in DPO"
-    back: "How far the policy may move from the reference: small β stays close, large β risks degeneration (0.1-0.5 typical)."
+    back: "How strongly the policy is held to the reference, like the KL penalty: large β stays close, small β moves further and risks degeneration (0.1-0.5 typical)."
   - id: c6
     front: "Three things alignment does NOT fix"
     back: "Hallucination, missing knowledge, and jailbreak robustness; it shapes behaviour, not facts."

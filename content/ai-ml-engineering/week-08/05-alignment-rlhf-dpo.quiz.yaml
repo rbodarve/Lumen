@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "Why collect preference comparisons instead of more demonstration data?"
-    choices: ["Comparisons are more expensive but more accurate", "Judging which of two answers is better is far easier than writing the ideal answer",
-              "Comparisons need no labellers", "SFT can't be done on chat data"]
+    choices: ["Comparisons cost more per example, but they contain the ideal answer", "Judging which of two answers is better is far easier than writing the ideal answer",
+              "Comparisons need no labellers, because the model can count its own errors", "Demonstration data can't be used for chat models, only for base models"]
     answer: 1
     explain: "For open-ended questions there's no single right answer, but people can compare."
     source: {id: chip-rlhf, scope: "Why RLHF", page: 1}
@@ -18,8 +18,8 @@ questions:
   - id: q3
     type: mcq
     prompt: "What does the KL penalty in RLHF do?"
-    choices: ["Speeds up training", "Keeps the policy close to the SFT reference, limiting reward hacking",
-              "Increases the reward", "Replaces the reward model"]
+    choices: ["Speeds up training by skipping low-reward responses", "Keeps the policy close to the SFT reference, limiting reward hacking",
+              "Raises the reward of long answers to balance length bias", "Replaces the reward model once the policy is good enough"]
     answer: 1
     explain: "Optimising a proxy reward without constraint breaks it (Goodhart's law)."
 
@@ -32,8 +32,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "What does DPO remove compared with RLHF?"
-    choices: ["The reference model", "The separate reward model and the RL loop",
-              "The preference data", "The need for SFT"]
+    choices: ["The frozen reference model", "The separate reward model and the RL loop",
+              "The preference pairs from labellers", "The need for a pretrained model"]
     answer: 1
     explain: "DPO trains the policy directly on pairs, keeping only a frozen reference."
     source: {id: mllm-when-why-finetune, scope: "Direct Preference Optimization", page: 5}
