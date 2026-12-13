@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "Which section of the design doc should be written before any code?"
-    choices: ["The architecture diagram", "The evaluation set and how you'll score it",
-              "The UI mockup", "The deployment plan"]
+    choices: ["The architecture, as a detailed diagram", "The evaluation set and how you'll score it",
+              "The UI mockup, one for each screen", "The deployment plan and its monitoring"]
     answer: 1
     explain: "If you can't write the eval, the problem isn't defined yet — week 11's rule applied to your own project."
 
@@ -28,7 +28,9 @@ questions:
   - id: q4
     type: short
     prompt: "How much of the final day should be reserved for the write-up rather than code?"
-    answer: ["half a day", "half-day", "a half day", "final half-day", "half"]
+    answer: ["half a day", "half-day", "a half day", "final half-day", "half", "half day", "a half-day", "the final half-day",
+             "the last half-day", "last half-day", "the final half day", "the last half day", "half of it", "half the day",
+             "half of the day", "0.5 day", "0.5 days", "1/2 day", "50%", "the afternoon", "4 hours", "about 4 hours", "four hours"]
     explain: "The write-up carries the eval numbers, what didn't work, and what you'd do next."
 
   - id: q5
@@ -43,7 +45,7 @@ questions:
   - id: q6
     type: mcq
     prompt: "Following Chip's build order, what comes first when designing the architecture?"
-    choices: ["Routing and caching", "Enhancing context (retrieval, tools)",
-              "A fine-tune", "Complex agent logic"]
+    choices: ["Routing requests and caching answers", "Enhancing context (retrieval, tools)",
+              "Fine-tuning on your own data", "Complex agent logic"]
     answer: 1
     explain: "Context → guardrails → routing/gateway → caches → complex logic, with observability throughout."

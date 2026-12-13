@@ -9,8 +9,10 @@ exercises:
 
       Return `{"first_bad_turn", "propagated_to", "keys"}`:
       - `first_bad_turn`: the earliest suspect turn number, or `None`
-      - `propagated_to`: the later turn numbers that repeat any bad value
+      - `propagated_to`: the later turn numbers that repeat a bad value (same key, same value) from an earlier turn
       - `keys`: sorted list of the contradicted keys
+
+      Values may contain a decimal point (`rate=2.5`), and turns may arrive out of order: work in turn order.
     starter: |
       import re
 
@@ -43,26 +45,38 @@ exercises:
           ]
           out = student.find_poison(turns, {"refund_days": "30", "shipping_days": "3"})
           assert out["keys"] == ["refund_days", "shipping_days"] and out["first_bad_turn"] == 2, f"got {out}"
+      - name: "a new error is not an echo, and order and decimals are handled"
+        code: |
+          facts = {"refund_days": "30", "shipping_days": "3", "rate": "2.5"}
+          turns = [
+            {"turn": 3, "role": "assistant", "text": "so refund_days=45."},
+            {"turn": 1, "role": "assistant", "text": "refund_days=45 and rate=2.5."},
+            {"turn": 2, "role": "assistant", "text": "shipping_days=9"},
+          ]
+          out = student.find_poison(turns, facts)
+          assert out["keys"] == ["refund_days", "shipping_days"], f"got {out}: rate=2.5 is correct"
+          assert out["first_bad_turn"] == 1 and out["propagated_to"] == [3], f"got {out}: turn 2 is a different error"
     hints:
-      - "`re.findall(r\"(\\w+)=(\\w+)\", text)` gives the pairs."
+      - "`re.findall(r\"(\\w+)=(\\w+(?:\\.\\w+)*)\", text)` gives the pairs and keeps `2.5` whole."
+      - "Keep a set of the bad `(key, value)` pairs seen so far."
     solution: |
       ```python
       import re
 
-      PAIR = re.compile(r"(\w+)=(\w+)")
+      PAIR = re.compile(r"(\w+)=(\w+(?:\.\w+)*)")
 
 
       def find_poison(turns, verified_facts):
-          bad_turns, keys = [], set()
-          for turn in turns:
-              contradictions = [(k, v) for k, v in PAIR.findall(turn["text"])
-                                if k in verified_facts and v != verified_facts[k]]
-              if contradictions:
-                  bad_turns.append(turn["turn"])            # the turn is counted once
-                  keys.update(k for k, _ in contradictions)  # but every bad key is recorded
-          if not bad_turns:
-              return {"first_bad_turn": None, "propagated_to": [], "keys": []}
-          return {"first_bad_turn": bad_turns[0], "propagated_to": bad_turns[1:], "keys": sorted(keys)}
+          first, propagated, seen = None, [], set()
+          for turn in sorted(turns, key=lambda t: t["turn"]):
+              bad = {(k, v) for k, v in PAIR.findall(turn["text"])
+                     if k in verified_facts and v != verified_facts[k]}
+              if bad and first is None:
+                  first = turn["turn"]
+              elif bad & seen:                        # an earlier error, reused
+                  propagated.append(turn["turn"])
+              seen |= bad
+          return {"first_bad_turn": first, "propagated_to": propagated, "keys": sorted({k for k, _ in seen})}
       ```
 
       `propagated_to` is the part that matters operationally: it shows the error being *reused*, which is
@@ -76,7 +90,7 @@ exercises:
       Too many tools cause confusion. Write `select_tools(query, tools, k=5, always=())`:
 
       - score each tool by word overlap between the query and the tool's `"description"`
-        (lowercased words longer than 3 characters; score = number of shared words)
+        (lowercased words longer than 3 characters, punctuation ignored; score = number of shared words)
       - always include the names in `always` (they don't need to score)
       - fill the rest of the `k` slots with the highest-scoring tools with a score above 0, best first,
         ties alphabetical
@@ -101,6 +115,8 @@ exercises:
           }
           got = student.select_tools("what is the refund policy in the documentation?", tools, k=2)
           assert set(got) == {"search_docs", "refund"}, f"got {got}"
+          got = student.select_tools("How do I get a refund?", tools, k=2)
+          assert got == ["refund"], f"got {got}: 'refund?' is the word 'refund'"
       - name: "always-on tools come first and don't need to match"
         code: |
           tools = {"a": {"description": "alpha things"}, "b": {"description": "beta things"},
@@ -119,8 +135,11 @@ exercises:
       - "Score with set intersection, then `sorted(candidates, key=lambda n: (-score[n], n))`."
     solution: |
       ```python
+      import re
+
+
       def _words(text):
-          return {w for w in text.lower().split() if len(w) > 3}
+          return {w for w in re.findall(r"\w+", text.lower()) if len(w) > 3}
 
 
       def select_tools(query, tools, k=5, always=()):
@@ -157,7 +176,8 @@ exercises:
       - return `{"resolved", "clashes"}` where `resolved` maps each key to its **latest** value
       - `clashes` lists, for each key with more than one distinct value, a dict
         `{"key", "values": [...], "kept": latest_value, "superseded_turns": [...]}`
-      - values in the order they appeared; clash entries sorted by key
+      - values in the order they first appeared; `superseded_turns` are the turns whose value differs from the kept one;
+        clash entries sorted by key
 
       Then `rebuild_context(statements)` returning the lines `"key=value"` for the resolved values only,
       sorted by key — the superseded statements are **removed**, not corrected in place.
@@ -187,6 +207,11 @@ exercises:
           statements = [{"turn": 1, "key": "k", "value": "v"}, {"turn": 2, "key": "k", "value": "v"}]
           out = student.resolve_clashes(statements)
           assert out["clashes"] == [] and out["resolved"] == {"k": "v"}, f"got {out}"
+      - name: "a turn that states the current value isn't superseded"
+        code: |
+          statements = [{"turn": n, "key": "k", "value": v} for n, v in [(1, "old"), (2, "new"), (3, "new")]]
+          clash = student.resolve_clashes(statements)["clashes"][0]
+          assert clash["kept"] == "new" and clash["superseded_turns"] == [1], f"got {clash}"
       - name: "the rebuilt context contains only current values"
         code: |
           statements = [
@@ -218,7 +243,7 @@ exercises:
                       "key": key,
                       "values": values,
                       "kept": entries[-1]["value"],
-                      "superseded_turns": [e["turn"] for e in entries[:-1]],
+                      "superseded_turns": [e["turn"] for e in entries if e["value"] != entries[-1]["value"]],
                   })
           return {"resolved": resolved, "clashes": clashes}
 

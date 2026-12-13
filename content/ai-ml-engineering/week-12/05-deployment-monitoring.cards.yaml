@@ -4,7 +4,7 @@ cards:
     back: "Shadow: run the new version on real traffic but serve the old one (zero risk, full comparison). Canary: serve a small traffic slice and watch."
   - id: c2
     front: "The monitoring layers, outside in"
-    back: "Outcomes → user behaviour → quality proxies → system metrics → input distribution (where shift shows first)."
+    back: "Outcomes → user behaviour → quality proxies → system metrics → input distribution (where covariate shift shows first; concept drift doesn't show there)."
   - id: c3
     front: "Covariate vs label shift vs concept drift"
     back: "Inputs change; the mix of correct outputs changes; the correct answer itself changes (stale corpus)."

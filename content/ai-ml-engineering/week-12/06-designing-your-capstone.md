@@ -71,8 +71,9 @@ problem is worth solving, what the system does, how it works in *methodology* (d
 - **Alternatives considered and rejected.** One line each for the approaches you didn't take, with the
   reason. "Fine-tune instead of retrieval — rejected, facts change weekly." This is often the most
   informative part of the doc, and it stops a reviewer re-proposing what you already thought through.
-- **Review in two stages.** Get the *methodology* agreed before you write the implementation section; it
-  is much cheaper to change approach at that point than after you've built it.
+- **Review in two stages.** First an informal *pre-review* of a rough outline with one or two people, while the approach is
+  still easy to change. Then the formal *review* of the finished doc, with estimates and diagrams. Big changes should come
+  out of the first stage. Working alone? Let the outline rest for a day, then be your own pre-reviewer.
 
 ## Define done
 
@@ -105,7 +106,7 @@ built in weeks 3–8 — arrays, gradients, attention, tokenization — are the 
 ## Summary
 
 - Scope to one user and one task, a fixed corpus, one model call, and a demo you can give in ninety seconds.
-- The design doc: problem/user, evaluation, architecture, data, risks, milestones — evals written before code; Eugene Yan's Why/What/How framing, plus "alternatives considered and rejected" and a two-stage review (methodology agreed before implementation).
+- The design doc: problem/user, evaluation, architecture, data, risks, milestones — evals written before code; Eugene Yan's Why/What/How framing, plus "alternatives considered and rejected" and a two-stage review (rough pre-review, then the finished doc).
 - Order milestones so the riskiest assumption is tested first, in half-day units with a demoable artefact.
 - Define done as numbers you can lose against; an honest score plus error analysis beats an unmeasured claim.
 - Reserve the last half-day for the write-up, including what didn't work and what you'd do next.

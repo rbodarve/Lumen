@@ -149,7 +149,8 @@ exercises:
       Return `{"total_cost", "by_model", "unrouted"}`: the summed cost (reuse `request_cost`, copied in,
       with no caching), a dict of model name → number of requests, and the ids with no suitable model.
       Then `compare_to_single(requests, models, model_name, router)` returning
-      `(routed_cost, single_model_cost, saved_percent)` rounded to 1 decimal for the percent.
+      `(routed_cost, single_model_cost, saved_percent)` rounded to 1 decimal for the percent. Compare like with like:
+      leave requests that the router can't place out of **both** costs, or unanswered requests look like savings.
     starter: |
       def simulate_routing(requests, models, router):
           return {"total_cost": 0.0, "by_model": {}, "unrouted": []}
@@ -185,6 +186,14 @@ exercises:
                    "min_quality": 1 if i < 9 else 5} for i in range(10)]
           routed, single, saved = student.compare_to_single(reqs, models, "large", router)
           assert single > routed and 70 < saved < 90, f"got routed {routed}, single {single}, saved {saved}%"
+      - name: "an unanswered request isn't a saving"
+        code: |
+          models = {"large": {"price_in": 3.0, "price_out": 15.0, "quality": 5, "capabilities": ["chat"]}}
+          router = lambda r, m: "large" if r["needs"] == "chat" else None
+          reqs = [{"id": 1, "input_tokens": 1000, "output_tokens": 100, "needs": "chat", "min_quality": 1},
+                  {"id": 2, "input_tokens": 1000, "output_tokens": 100, "needs": "video", "min_quality": 1}]
+          routed, single, saved = student.compare_to_single(reqs, models, "large", router)
+          assert saved == 0.0 and routed == single, f"got {(routed, single, saved)}: both answer one request with one model"
     hints:
       - "For the single-model comparison, cost every request with that model's prices."
     solution: |
@@ -208,6 +217,7 @@ exercises:
 
 
       def compare_to_single(requests, models, model_name, router):
+          requests = [r for r in requests if router(r, models) is not None]      # same work on both sides
           routed = simulate_routing(requests, models, router)["total_cost"]
           model = models[model_name]
           single = sum(request_cost(r["input_tokens"], r["output_tokens"],

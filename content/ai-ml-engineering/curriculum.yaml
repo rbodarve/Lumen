@@ -588,11 +588,11 @@ weeks:
   - breunig-fix-context
   - llama-cpp-docs
 - week: 13
-  title: Buffer, review, capstone design
+  title: Buffer, review, capstone
   topics:
   - catch up on any week
   - review weak topics (flashcards, weekly quizzes)
-  - write a capstone design doc
+  - finish the capstone design doc (week 12, lesson 6), then build it
   core_hours_est: 1.7
   core:
   - id: llmeng-interview-questions

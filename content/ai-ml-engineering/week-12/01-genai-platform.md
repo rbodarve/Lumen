@@ -51,7 +51,7 @@ falls back to another provider, and gives you one place to log every call.
 
 **Step 4: reduce latency with caches.** Three kinds, in increasing cleverness and risk:
 - **Prompt cache** (provider-side): reuse of a long shared prefix — a big win when your system prompt and tools are large.
-- **Exact cache**: identical request → stored response. Trivial and safe, and surprisingly effective for repeated queries (embeddings too).
+- **Exact cache**: identical request → stored response. Simple, and surprisingly effective for repeated queries (embeddings too). Don't cache answers that depend on the user ("where is my order?") or on the time ("what's the weather?"), or put the user in the key; give the rest an expiry date, or a changed policy keeps returning the old answer.
 - **Semantic cache**: *similar* request → stored response, matched by embedding similarity. It catches rephrasings an exact cache misses, but Chip rates its value as "more dubious": it needs good embeddings, a working vector search and a threshold found by trial and error, the vector search itself costs time, and a false match returns someone else's answer. Treat the threshold as a tuned parameter with its own evaluation.
 
 **Step 5: add complex logic and write actions.** Loops, branches, agents (week 10) and actions that

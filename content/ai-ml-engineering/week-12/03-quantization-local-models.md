@@ -69,15 +69,19 @@ The KV cache is the part people forget (week 8): 128 KB per token for a Llama-3-
 
 | Model | int4 weights | + 4k KV | Verdict |
 |---|---|---|---|
-| 1B | 0.5 GB | ~0.7 GB | comfortable |
-| 3B | 1.5 GB | ~1.9 GB | comfortable |
-| 7-8B | 3.5-4 GB | 4.5 GB+ | doesn't fit; offload to CPU and it crawls |
+| 1B | 0.5 GB | ~0.6 GB | comfortable |
+| 3B | 1.5 GB | ~2.0 GB | comfortable |
+| 4B | 2.0 GB | ~2.6 GB | the edge: fits only with a small context |
+| 7-8B | 3.5-4 GB | 4.0 GB+ | doesn't fit; offload to CPU and it crawls |
 
+These are ideal sizes. Real "4-bit" files are bigger, because some parts stay at higher precision: the common `Q4_K_M` format
+averages nearly 5 bits per weight. In Ollama's library a 3B model is about 2.0 GB, a 4B 2.5 GB and an 8B 4.9 GB. Add roughly
+0.5-1 GB for activations and the framework too.
 The KV column uses each model's *own* shape, not a flat 128 KB per token: KV per token scales with layers
 × KV heads × head dimension, so a 1B model costs roughly 32 KB per token and a 3B one roughly 112 KB.
 (The exercise uses 128 KB as its default, which is the 8B figure — pass a smaller rate for smaller models.)
 
-So: 1-3B models on the GPU, larger ones on the CPU at a few tokens per second, or rent a GPU by the hour
+So: 1-3B models on the GPU (4B at the edge), larger ones on the CPU at a few tokens per second, or rent a GPU by the hour
 when you need one. That's a real constraint, and it's also why "which model can I actually run?" is a
 memory-arithmetic question, not a taste question.
 
@@ -86,17 +90,27 @@ memory-arithmetic question, not a taste question.
 Ollama wraps llama.cpp and handles the download, the quantised format (GGUF) and a local server:
 
 ```bash
-ollama run gemma4                 # pull if needed, then chat
-ollama pull qwen3:4b              # just fetch
+ollama run llama3.2:3b            # pull if needed (about 2 GB), then chat
+ollama pull qwen3:4b              # just fetch (about 2.5 GB)
 ollama list                       # what's installed, with sizes
+ollama ps                         # what's loaded, and how much of it is on the GPU
 ```
+
+Check the size on the model's page before you pull. A name without a tag gets the default size, which can be far too big:
+plain `gemma4` is more than 6 GB.
 
 It exposes a REST API on `localhost:11434`, and there are Python and JavaScript clients; a `Modelfile`
 lets you pin a system prompt and parameters into a named local model.
 
 **Set the context length deliberately.** A larger context costs KV-cache memory (the table above), and
-the default may be smaller than you expect — if a long prompt seems to be silently ignored, the context
-setting is the first thing to check.
+the default is small: 4k tokens on a GPU with less than 24 GB. If the start of a long prompt seems to be silently ignored,
+the context setting is the first thing to check. Three ways to set it:
+
+- in a chat: `/set parameter num_ctx 8192`
+- per model: `PARAMETER num_ctx 8192` in a Modelfile (or `num_ctx` in the API's `options`)
+- for the whole server: `OLLAMA_CONTEXT_LENGTH=8192 ollama serve`
+
+Then run `ollama ps`. If part of the model moved to the CPU, the context is too large for your card.
 
 **A note for this course:** Lumen stays offline, so none of this runs as part of a lesson. When you do
 try it, remember the 4 GB ceiling above, and that a quantised 3B model is a genuinely useful tool for
@@ -119,8 +133,8 @@ hardware is wasted), and any case where you'd rather not operate a service.
 
 - Quantization stores weights in fewer bits with a scale (symmetric or asymmetric); PTQ is cheap and standard, QAT is better and costly.
 - bf16 2 bytes/param, int8 1, int4 0.5; quality degrades first on rare knowledge, reasoning and code — evaluate on your task.
-- Fitting = weights + KV cache + activations + overhead; on a 4 GB card that means 1-3B models at int4.
-- Ollama (`run`, `pull`, `list`, REST API, Modelfile) runs GGUF models locally; set the context length deliberately.
+- Fitting = weights + KV cache + activations + overhead; on a 4 GB card that means 1-3B models at int4, with 4B at the edge. Real 4-bit files average nearly 5 bits per weight.
+- Ollama (`run`, `pull`, `list`, REST API, Modelfile) runs GGUF models locally; set the context length deliberately (`num_ctx`, default 4k on small GPUs) and check with `ollama ps`.
 - Local wins for privacy, volume, offline, latency floor and control; APIs win for frontier reasoning, long contexts and spiky traffic.
 
 **Read next:** Maarten Grootendorst's "A Visual Guide to Quantization"; the Ollama docs (get started, API, Modelfile).

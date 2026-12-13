@@ -81,7 +81,9 @@ exercises:
       - `call(name)` returns `{"ok": True, "text": ..., "cost": float}` or `{"ok": False, "error": ...}`
       - stop at the first success and return `{"text", "model", "attempts", "spent"}`
       - accumulate `spent` from every attempt that reports a cost (failures can cost too)
-      - never exceed `budget`: if the next attempt would push `spent` over it, stop and raise `RuntimeError`
+      - you learn a call's cost only after it returns, so check the budget **before each new attempt**: when `spent` has
+        already reached `budget`, don't call the next model; raise `RuntimeError`. (The last call can overshoot a little;
+        a success is still returned, because you've paid for it.)
       - if every model fails, raise `RuntimeError`
     starter: |
       def route(task, models):
@@ -113,12 +115,14 @@ exercises:
           assert abs(out["spent"] - 0.03) < 1e-9, f"got {out['spent']}"
       - name: "budget and total failure both raise"
         code: |
-          expensive = lambda name: {"ok": False, "error": "nope", "cost": 0.6}
+          calls = []
+          expensive = lambda name: calls.append(name) or {"ok": False, "error": "nope", "cost": 0.6}
           try:
               student.call_with_fallback(["a", "b", "c"], expensive, budget=1.0)
               raise AssertionError("should raise")
           except RuntimeError:
               pass
+          assert calls == ["a", "b"], f"called {calls}: after two calls 1.2 of 1.0 is spent, so 'c' must not run"
           cheap_fail = lambda name: {"ok": False, "error": "nope", "cost": 0.0}
           try:
               student.call_with_fallback(["a"], cheap_fail, budget=1.0)
@@ -127,7 +131,7 @@ exercises:
               pass
     hints:
       - "Sort candidates with `sorted(..., key=lambda n: (models[n]['cost_per_1k'], n))`."
-      - "Track `spent` and check `spent + result['cost'] > budget` after each call, or stop before the next attempt."
+      - "Add each cost to `spent`; after a failure, raise if `spent >= budget` instead of trying the next model."
     solution: |
       ```python
       def route(task, models):
@@ -151,7 +155,8 @@ exercises:
       ```
 
       Two things worth keeping in any real gateway: failed attempts still cost money, and the budget check
-      lives *inside* the retry loop. Without both, a provider outage turns into a retry storm with a bill.
+      lives *inside* the retry loop. Without both, a provider outage turns into a retry storm with a bill. For a hard
+      limit, estimate the maximum cost of a call first (input tokens plus `max_tokens`) and refuse it if it doesn't fit.
 
   - id: e3
     title: "Read the traces"
@@ -228,5 +233,6 @@ exercises:
           }
       ```
 
-      Report p95, not just the mean: one request in twenty taking four seconds is what users complain
-      about, and an average of 1.2 s hides it completely.
+      Report p95, not just the mean: one request in ten taking four seconds is what users complain
+      about, and an average of 1.2 s hides it completely. p95 has a limit too: it shows only slowness that hits more
+      than 5% of requests, so add p99 once you have the traffic for it.

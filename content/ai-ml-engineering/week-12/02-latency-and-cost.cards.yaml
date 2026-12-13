@@ -10,7 +10,7 @@ cards:
     back: "Perceived latency only — and a whole-response output guardrail cancels the benefit."
   - id: c4
     front: "Cost per request formula"
-    back: "input_tokens × input_price + output_tokens × output_price. Output is usually the majority of the bill."
+    back: "input_tokens × input_price + output_tokens × output_price. At a 5:1 price ratio, output is the bigger half only while the prompt is under 5× the answer; with long RAG prompts, input is."
   - id: c5
     front: "Latency and cost levers, in order"
     back: "Fewer output tokens → route to a smaller model → cache → shorten input → parallelise → stream."

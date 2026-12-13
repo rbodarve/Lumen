@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "In shadow mode, which version's output is served to users?"
-    choices: ["The new one", "The old one; the new one only runs and logs",
-              "Both, alternating", "Neither"]
+    choices: ["The new one, while the old one is kept as a backup", "The old one; the new one only runs and logs",
+              "Both, alternating from one user to the next", "Neither"]
     answer: 1
     explain: "You get real inputs and both outputs to compare, with zero user risk."
 
@@ -18,22 +18,23 @@ questions:
   - id: q3
     type: mcq
     prompt: "A cheap, effective early warning that users are asking about something you don't have?"
-    choices: ["Average response length", "The share of queries whose retrieval scores fall below the threshold",
-              "GPU temperature", "Token price"]
+    choices: ["The average length of the answers, compared with last week's", "The share of queries whose retrieval scores fall below the threshold",
+              "The GPU's memory use and temperature during peak hours", "The average price per request over the last month"]
     answer: 1
     explain: "It rises sharply on covariate shift, before quality metrics move."
 
   - id: q4
     type: short
     prompt: "What kind of loop forms when a system's own outputs become the inputs it later learns from?"
-    answer: ["degenerate feedback loop", "feedback loop", "degenerate feedback"]
+    answer: ["degenerate feedback loop", "feedback loop", "degenerate feedback", "a degenerate feedback loop", "a feedback loop",
+             "degenerate", "degenerate loop", "a degenerate loop", "feedback", "degenerative feedback loop"]
     explain: "Keep un-influenced holdouts, add randomisation, and mark machine-generated content."
 
   - id: q5
     type: mcq
     prompt: "Which monitoring layer is the truest signal, and hardest to instrument?"
-    choices: ["Latency percentiles", "Outcomes: was the ticket actually resolved?",
-              "Token counts", "Cache hit rate"]
+    choices: ["Latency: the p50 and p95 of each stage", "Outcomes: was the ticket actually resolved?",
+              "Token counts per request and per user", "Cache hit rate: how often was it reused?"]
     answer: 1
     explain: "Work outside in: outcomes → behaviour → quality proxies → system metrics → input distribution."
 

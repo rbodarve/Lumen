@@ -2,7 +2,7 @@ questions:
   - id: q1
     type: mcq
     prompt: "What's the first layer to build in a GenAI platform?"
-    choices: ["A model router", "Context enhancement (retrieval, tools)", "A semantic cache", "An orchestration framework"]
+    choices: ["A model router and gateway", "Context enhancement (retrieval, tools)", "A semantic cache for common questions", "An orchestration framework"]
     answer: 1
     explain: "The most common failure is a model answering without the information it needed."
     source: {id: chip-genai-platform, scope: "Step 1: Enhance Context", page: 2}
@@ -10,28 +10,31 @@ questions:
   - id: q2
     type: mcq
     prompt: "What does a model *gateway* give you?"
-    choices: ["Faster tokens", "One place for credentials, rate limits, retries, fallbacks and logging of every model call",
-              "Better retrieval", "Automatic evaluation"]
+    choices: ["Faster generation, because requests are split across several models at the same time", "One place for credentials, rate limits, retries, fallbacks and logging of every model call",
+              "Better retrieval, because it rewrites each query before the search", "Automatic evaluation of every answer before it reaches the user"]
     answer: 1
     explain: "The router chooses which model; the gateway is the single door all calls pass through."
 
   - id: q3
     type: mcq
-    prompt: "Which cache can return a wrong answer if misconfigured?"
+    prompt: "Which cache can return the answer to a *different* question than the one asked?"
     choices: ["Exact cache", "Prompt cache", "Semantic cache", "None of them"]
     answer: 2
-    explain: "It matches *similar* requests by embedding distance; a loose threshold serves someone else's answer."
+    explain: "It matches *similar* requests by embedding distance; a loose threshold serves another question's answer. (An exact cache has its own risk: stale or user-specific answers.)"
 
   - id: q4
     type: short
     prompt: "If you can log only one thing for debugging, what should it be?"
-    answer: ["the rendered prompt", "the prompt", "the full prompt", "rendered prompt"]
+    answer: ["the rendered prompt", "the prompt", "the full prompt", "rendered prompt", "prompt", "full prompt",
+             "the full rendered prompt", "full rendered prompt", "the final prompt", "final prompt", "the exact prompt",
+             "the complete prompt", "the prompt sent to the model", "the rendered prompt with a request id",
+             "rendered prompt with request id", "the prompt with a request id"]
     explain: "With a request id. Most production mysteries are solved by reading what was actually sent."
 
   - id: q5
     type: mcq
     prompt: "'It should know our refund policy.' Which layer?"
-    choices: ["Fine-tuning", "Context: retrieval", "Guardrails", "Router"]
+    choices: ["Training: fine-tuning", "Context: retrieval", "Guardrails", "Router"]
     answer: 1
     explain: "Facts come from retrieval (week 8's rule: fine-tuning teaches form, retrieval supplies facts)."
 

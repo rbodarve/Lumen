@@ -12,6 +12,11 @@ exercises:
       bad direction by more than its tolerance, `"hold"` when nothing is violated but no metric improved,
       and `"promote"` when nothing is violated and at least one metric improved. Violations are
       `(metric, control_value, treatment_value)`, sorted by metric.
+
+      Two edge cases where a careless version promotes a broken release:
+      - the control value is 0 (no errors, for example): any change from 0 counts as infinitely large
+      - a metric with a rule is missing from `control` or `treatment`: never promote; `"hold"` unless something else
+        is violated
     starter: |
       def canary_decision(control, treatment, rules):
           return {"decision": "hold", "violations": []}
@@ -43,17 +48,34 @@ exercises:
           rules = {"pass_rate": {"direction": "up", "tolerance": 0.02}}
           out = student.canary_decision({"pass_rate": 0.8, "tokens": 100}, {"pass_rate": 0.85, "tokens": 900}, rules)
           assert out["decision"] == "promote", f"got {out}"
+      - name: "a control value of zero and a missing metric"
+        code: |
+          rules = {"error_rate": {"direction": "down", "tolerance": 0.10}, "pass_rate": {"direction": "up", "tolerance": 0.02}}
+          out = student.canary_decision({"error_rate": 0.0, "pass_rate": 0.80}, {"error_rate": 0.2, "pass_rate": 0.85}, rules)
+          assert out == {"decision": "rollback", "violations": [("error_rate", 0.0, 0.2)]}, f"got {out}: errors went from 0 to 20%"
+          out = student.canary_decision({"error_rate": 0.0, "pass_rate": 0.80}, {"error_rate": 0.0, "pass_rate": 0.85}, rules)
+          assert out["decision"] == "promote", f"got {out}"
+          out = student.canary_decision({"error_rate": 0.01, "pass_rate": 0.80}, {"pass_rate": 0.85}, rules)
+          assert out == {"decision": "hold", "violations": []}, f"got {out}: nobody knows the new error rate"
     hints:
       - "Relative change = (treatment - control) / control; flip the sign when the good direction is 'down'."
+      - "From a control value of 0, use `math.copysign(math.inf, new)` when `new` isn't 0."
     solution: |
       ```python
+      import math
+
+
       def canary_decision(control, treatment, rules):
-          violations, improved = [], False
+          violations, improved, missing = [], False, False
           for metric, rule in sorted(rules.items()):
               if metric not in control or metric not in treatment:
+                  missing = True
                   continue
               base, new = control[metric], treatment[metric]
-              change = (new - base) / base if base else 0.0
+              if base:
+                  change = (new - base) / base
+              else:
+                  change = math.copysign(math.inf, new) if new else 0.0
               good = change if rule["direction"] == "up" else -change
               if good < -rule["tolerance"]:
                   violations.append((metric, base, new))
@@ -61,12 +83,15 @@ exercises:
                   improved = True
           if violations:
               return {"decision": "rollback", "violations": violations}
-          return {"decision": "promote" if improved else "hold", "violations": []}
+          return {"decision": "promote" if improved and not missing else "hold", "violations": []}
       ```
 
       Note the second check: the pass rate rose 10 points and it still rolls back, because latency blew
       its budget. Writing the rules down *before* the canary is what stops "well, the quality is better
       though" from becoming the decision.
+
+      One thing this function can't see is noise: a pass rate of 0.8001 against 0.80 counts as an improvement. In
+      practice, decide in advance how many requests the canary must serve, and compare with confidence intervals.
 
   - id: e2
     title: "Detect the shift"
@@ -79,7 +104,8 @@ exercises:
       - `"biggest_move"`: the category whose share changed most in absolute terms, with its delta,
         as `(category, delta)` rounded to 3 decimals
       - `"unseen"`: sorted categories present in `current` but absent from `bins` (new topics)
-      - `"total_variation"`: half the sum of absolute share differences over `bins`, rounded to 3
+      - `"total_variation"`: half the sum of absolute share differences over **all** categories, including those outside
+        `bins`, rounded to 3
 
       Then `retrieval_miss_alert(scores, threshold, baseline_rate, tolerance=0.05)`: the share of `scores`
       below `threshold`, and whether it exceeds `baseline_rate + tolerance`.
@@ -104,6 +130,8 @@ exercises:
           out = student.distribution_report(["a", "a", "b"], ["a", "c", "d"], ["a", "b"])
           assert out["unseen"] == ["c", "d"], f"got {out['unseen']}"
           assert out["current_share"]["b"] == 0.0, f"got {out['current_share']}"
+          out = student.distribution_report(["a", "b"], ["a", "z"], ["a", "b"])
+          assert out["total_variation"] == 0.5, f"got {out['total_variation']}: half the traffic moved to a new topic"
       - name: "retrieval miss alerting"
         code: |
           scores = [0.9, 0.8, 0.05, 0.02, 0.7]
@@ -112,7 +140,7 @@ exercises:
           quiet = student.retrieval_miss_alert([0.9, 0.8], threshold=0.1, baseline_rate=0.1)
           assert quiet["miss_rate"] == 0.0 and quiet["alert"] is False, f"got {quiet}"
     hints:
-      - "Total variation distance = 0.5 × Σ |p_ref - p_cur| over the known bins."
+      - "Total variation distance = 0.5 × Σ |p_ref - p_cur| over `set(reference) | set(current)`."
     solution: |
       ```python
       def _shares(items, bins):
@@ -129,7 +157,9 @@ exercises:
           cur_share = _shares(current, bins)
           moves = [(b, cur_share[b] - ref_share[b]) for b in bins]
           biggest = max(moves, key=lambda pair: abs(pair[1]))
-          tv = 0.5 * sum(abs(cur_share[b] - ref_share[b]) for b in bins)
+          everything = set(reference) | set(current)            # new topics count too
+          ref_all, cur_all = _shares(reference, everything), _shares(current, everything)
+          tv = 0.5 * sum(abs(cur_all[c] - ref_all[c]) for c in everything)
           unseen = sorted({c for c in current if c not in bins})
           return {
               "reference_share": ref_share,

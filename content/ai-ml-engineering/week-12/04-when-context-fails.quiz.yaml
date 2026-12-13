@@ -10,16 +10,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "Beyond about 100k tokens, the Gemini agent playing Pokémon tended to..."
-    choices: ["Forget the goal entirely", "Repeat actions from its history rather than form new plans",
-              "Crash", "Answer faster"]
+    choices: ["Forget its goal entirely and start exploring at random", "Repeat actions from its history rather than form new plans",
+              "Stop calling tools and only describe the next step", "Answer faster, with shorter and more general plans"]
     answer: 1
     explain: "Context distraction: over-focusing on accumulated history instead of what it learned in training."
 
   - id: q3
     type: mcq
     prompt: "You attach twenty MCP servers and answers get worse, with odd tool calls. Which failure, and which fix?"
-    choices: ["Clash; restart the session", "Confusion; select a small per-request tool loadout",
-              "Poisoning; validate memory", "Distraction; summarise"]
+    choices: ["Clash; restart the session with a written summary", "Confusion; select a small per-request tool loadout",
+              "Poisoning; validate each fact before it's stored", "Distraction; summarise the history more often"]
     answer: 1
     explain: "Superfluous tool definitions get used because they're there. Retrieve the relevant few."
 
@@ -32,8 +32,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Why doesn't a million-token window solve these problems?"
-    choices: ["It always costs too much", "Long context serves retrieval and summarisation well, but multi-step reasoning degrades well before the window is full",
-              "Models refuse long inputs", "Tokenizers break"]
+    choices: ["Its cost is the only problem: with prompt caching, a full window works as well as a short one", "Long context serves retrieval and summarisation well, but multi-step reasoning degrades well before the window is full",
+              "Models refuse long inputs for safety reasons, so most of the window can never be used in practice", "Tokenizers become unreliable on long inputs, so the model reads different text than you sent"]
     answer: 1
     explain: "Correctness fell from around 32k for Llama 3.1 405B, and earlier for smaller models."
 
@@ -41,6 +41,6 @@ questions:
     type: multi
     prompt: "Which are symptoms of context clash? (choose all that apply)"
     choices: ["Hedging and inconsistency between turns", "Mixing an old requirement with a new one",
-              "Repeating a past action verbatim", "Reconciling two tools with overlapping purposes"]
-    answer: [0, 1, 3]
-    explain: "Verbatim repetition is distraction; clash is about contradiction."
+              "Repeating a past action verbatim", "Calling an unneeded tool only because its definition is in the prompt"]
+    answer: [0, 1]
+    explain: "Clash is about contradiction. Verbatim repetition is distraction; using superfluous tools is confusion."

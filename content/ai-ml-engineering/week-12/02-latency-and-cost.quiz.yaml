@@ -9,8 +9,8 @@ questions:
   - id: q2
     type: mcq
     prompt: "What does streaming actually improve?"
-    choices: ["Total generation time", "Time to first token as experienced by the user",
-              "Token cost", "Model quality"]
+    choices: ["The total time needed to generate the answer", "Time to first token as experienced by the user",
+              "The cost of each output token", "Model quality"]
     answer: 1
     explain: "Nothing gets faster; the wait becomes visible progress. Whole-response output guardrails undo it."
 
@@ -23,15 +23,15 @@ questions:
   - id: q4
     type: mcq
     prompt: "Which lever reduces latency AND cost together?"
-    choices: ["A bigger context window", "Producing fewer output tokens", "More retrieved chunks", "More retries"]
+    choices: ["Using a bigger context window", "Producing fewer output tokens", "Retrieving more chunks per query", "More retries"]
     answer: 1
     explain: "Shorter answers, structured output and max_tokens hit both at once."
 
   - id: q5
     type: mcq
     prompt: "Why report p95 latency rather than the mean?"
-    choices: ["It's easier to compute", "The tail is what users complain about; an average hides one slow request in twenty",
-              "Means are biased low", "p95 is cheaper to log"]
+    choices: ["It needs fewer requests than the mean before the number becomes reliable", "The tail is what users complain about; an average hides one slow request in ten",
+              "Means are always lower than the latency of the typical request", "p95 is cheaper to log"]
     answer: 1
     explain: "Tail causes: retries, long outputs, cold caches, queueing."
 

@@ -5,7 +5,7 @@ week: 12
 order: 2
 minutes: 50
 objectives:
-  - explain why output tokens dominate both latency and cost
+  - explain why output tokens dominate latency and weigh heavily in cost
   - compute cost per request and project it to a monthly bill
   - budget latency per stage and report percentiles, not averages
   - "apply the levers in order of effect: fewer output tokens, routing, caching, streaming"
@@ -20,7 +20,7 @@ verified: true
 Two numbers decide whether an LLM feature survives contact with production: how long a user waits, and
 what it costs per request. Both come from the same place — tokens — so they're one lesson.
 
-## Why output tokens dominate
+## Why output tokens dominate latency
 
 Generation has two phases (week 7):
 
@@ -52,7 +52,12 @@ example, at $3 per million input tokens and $15 per million output:
 1,000,000 requests/month      = $10,500
 ```
 
-Note that the 400 output tokens cost **more than** the 1,500 input tokens: 57% of the bill. Now suppose
+Note that the 400 output tokens cost **more than** the 1,500 input tokens: 57% of the bill. That isn't a law. At these
+prices an output token costs five times an input token, so input is the bigger half once the prompt is more than five
+times the answer. A RAG request with 6,000 input and 300 output tokens is 80% input ($0.018 against $0.0045), and agents
+are often more extreme. Work out your own ratio before choosing a lever.
+
+Back to the example. Suppose
 prompt caching covers 90% of that input — realistic when a long system prompt and tool definitions are
 shared across requests — and cached input is billed at a tenth of the normal price:
 
@@ -83,8 +88,9 @@ month and a serious business decision at 10 million.
 
 ## Measure percentiles
 
-Report **p50 and p95** (lesson 1's trace summariser), never just the mean. One request in twenty taking
-four seconds is what generates complaints, and an average of 1.2 s hides it entirely.
+Report **p50 and p95** (lesson 1's trace summariser), never just the mean. One request in ten taking
+four seconds is what generates complaints, and an average of 1.2 s hides it entirely. p95 hides things too: it shows only
+slowness that hits more than 5% of requests. With enough traffic, add **p99**.
 
 Tail latency has specific causes worth knowing: retries after a provider error (each one adds a full
 round trip), unusually long outputs, cold caches, and queueing under load. A retry policy with no cap
@@ -112,9 +118,9 @@ re-run the comparison on your own workload. The method survives; the leaderboard
 
 - Latency scales with **output** tokens (decode is sequential); prompt length mostly costs money, not time.
 - Track TTFT and total separately; streaming improves TTFT-as-experienced and conflicts with whole-response output guardrails.
-- Cost = input × input price + output × output price; in a typical shape output is the majority of the bill, and prompt caching can cut a third.
+- Cost = input × input price + output × output price; which half dominates depends on your token ratio (long RAG prompts: input; short prompts: output). Prompt caching cut a third in the example.
 - Levers in order: fewer output tokens → routing → caching → shorter input → parallelism → streaming.
-- Report p50/p95 and budget latency per stage; cap retries, since they drive the tail.
+- Report p50/p95 (p99 for rarer slowness) and budget latency per stage; cap retries, since they drive the tail.
 - Benchmark on your own workload; published tool comparisons age fast.
 
 **Read next:** Chip Huyen's platform post (caching, router); Hamel Husain's latency note for the benchmarking method.

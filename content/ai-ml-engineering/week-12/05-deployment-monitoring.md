@@ -53,7 +53,8 @@ Work from the outside in; the deeper layers explain the shallower ones:
    guardrail trigger rate, token counts.
 5. **Inputs**: the distribution of what users are asking — length, language, topic mix, novel phrasings.
 
-That last one is where **shift** shows up first, and it's the layer teams skip.
+That last one is where a change in your users' questions shows up first, and it's the layer teams skip. It can't show
+everything: when the questions stay the same and the right *answer* changes, the inputs look normal.
 
 ## Distribution shift
 
@@ -70,7 +71,8 @@ reference period; alert on large divergence. Statistical tests help, but for LLM
 effective monitor is often "what fraction of queries retrieve nothing above the score threshold?" —
 which rises sharply when people start asking about something you don't have.
 
-Concept drift is the one that bites LLM systems hardest, and its fix is unglamorous: keep the corpus
+Neither monitor sees concept drift: people ask the same question, and retrieval still finds the (outdated) document.
+Only fresh labels, user corrections and outcomes reveal it. That's why it bites LLM systems hardest, and its fix is unglamorous: keep the corpus
 fresh, timestamp documents, and add "is this still true?" to the review loop.
 
 ## Degenerate feedback loops
@@ -98,7 +100,7 @@ content in your corpus so retrieval and future training can exclude or discount 
 ## Summary
 
 - Roll out with shadow (log both, serve old), canary (small slice), A/B (product questions), staged; decide the success metric and rollback trigger in advance.
-- Monitor outcomes → behaviour → quality proxies → system metrics → input distribution; the input layer reveals shift first.
+- Monitor outcomes → behaviour → quality proxies → system metrics → input distribution; the input layer reveals covariate shift first, but not concept drift.
 - Shift types: covariate (inputs change), label (output mix changes), concept (the correct answer changes — the corpus-freshness problem).
 - Degenerate feedback loops form when your outputs become your inputs; keep un-influenced holdouts and mark machine-generated content.
 - Before launch: tested rollback, few meaningful alerts, a read-only kill switch for tools, logs with request ids, and a named owner.

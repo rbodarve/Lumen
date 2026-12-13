@@ -160,6 +160,9 @@ exercises:
       people: the same model fits at 4k context and doesn't at 32k, because the KV cache scales with
       context while the weights don't.
 
+      `bits=4` is the ideal case. Real 4-bit files average nearly 5 bits per weight, so try
+      `largest_that_fits(4.0, 4.9, 4096)`: the answer drops from 5 to 4, and 4B is a tight fit.
+
   - id: e3
     title: "Local or API?"
     minutes: 20
