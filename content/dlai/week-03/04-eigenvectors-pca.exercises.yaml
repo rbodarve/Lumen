@@ -1,0 +1,111 @@
+exercises:
+  - id: e1
+    title: Eigenvalues of a 2x2 matrix
+    minutes: 15
+    prompt: |
+      Write `eigenvalues(M)` for a 2x2 matrix `M` (a list of two rows). Return a tuple with the two eigenvalues, the larger one
+      first. Use the trace `t` and the determinant `d`: the eigenvalues solve λ² − tλ + d = 0.
+
+      Raise `ValueError` if there are no real eigenvalues. Do not use NumPy.
+    starter: |
+      import math
+
+
+      def eigenvalues(M):
+          (a, b), (c, d) = M
+          return (max(a, d), min(a, d))
+    checks:
+      - name: "the matrix from the lesson"
+        code: |
+          big, small = student.eigenvalues([[4, 1], [2, 3]])
+          assert abs(big - 5) < 1e-9 and abs(small - 2) < 1e-9, (big, small)
+      - name: "negative and repeated eigenvalues"
+        code: |
+          big, small = student.eigenvalues([[0, 2], [2, 0]])
+          assert abs(big - 2) < 1e-9 and abs(small + 2) < 1e-9, (big, small)
+          assert student.eigenvalues([[1, 1], [0, 1]]) == (1, 1)
+      - name: "a quarter turn has no real eigenvalues"
+        code: |
+          try:
+              student.eigenvalues([[0, -1], [1, 0]])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("a rotation must raise ValueError")
+    hints:
+      - "The quadratic formula gives (t ± √(t² − 4d)) / 2."
+      - "Check the number under the root before you call `math.sqrt`."
+    solution: |
+      ```python
+      import math
+
+
+      def eigenvalues(M):
+          (a, b), (c, d) = M
+          trace, det = a + d, a * d - b * c
+          under_root = trace ** 2 - 4 * det
+          if under_root < 0:
+              raise ValueError("no real eigenvalues")
+          root = math.sqrt(under_root)
+          return ((trace + root) / 2, (trace - root) / 2)
+      ```
+
+  - id: e2
+    title: PCA to one dimension
+    minutes: 25
+    prompt: |
+      Write `pca_1d(X)`. `X` is a 2D array with one row per example. Return a tuple `(direction, share, scores)`:
+
+      - `direction`: the first principal direction, with length 1. Choose the sign so that its sum is not negative.
+      - `share`: the share of the total variance that it keeps, from 0 to 1.
+      - `scores`: one number per row, the centred row projected onto `direction`.
+    starter: |
+      import numpy as np
+
+
+      def pca_1d(X):
+          X = np.array(X, float)
+          values, vectors = np.linalg.eigh(X.T @ X)
+          direction = vectors[0]
+          return direction, values[0] / values.sum(), X @ direction
+    checks:
+      - name: "the five students"
+        code: |
+          import numpy as np
+          X = [[1, 2], [2, 1], [3, 4], [4, 3], [5, 5]]
+          direction, share, scores = student.pca_1d(X)
+          assert np.allclose(direction, [0.5 ** 0.5, 0.5 ** 0.5]), direction
+          assert abs(share - 0.9) < 1e-9, share
+          assert np.allclose(scores, [-2.1213, -2.1213, 0.7071, 0.7071, 2.8284], atol=1e-3), scores
+      - name: "moving all points changes nothing"
+        code: |
+          import numpy as np
+          X = np.array([[1, 2], [2, 1], [3, 4], [4, 3], [5, 5]], float)
+          a = student.pca_1d(X); b = student.pca_1d(X + [100, -50])
+          assert np.allclose(a[0], b[0]) and np.allclose(a[2], b[2]), "centre the data first"
+      - name: "works with more columns"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          t = rng.normal(size=200)
+          X = np.outer(t, [2, 1, 2]) / 3 * 5 + rng.normal(size=(200, 3)) * 0.1
+          direction, share, scores = student.pca_1d(X)
+          assert np.allclose(direction, [2 / 3, 1 / 3, 2 / 3], atol=0.02), direction
+          assert share > 0.99 and np.shape(scores) == (200,)
+    hints:
+      - "Centre with `Z = X - X.mean(axis=0)`. `np.cov(Z.T)` gives the covariance matrix."
+      - "`eigh` sorts from small to large, so you need the last value and the last **column**."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def pca_1d(X):
+          X = np.array(X, float)
+          Z = X - X.mean(axis=0)
+          values, vectors = np.linalg.eigh(np.cov(Z.T))
+          direction = vectors[:, -1]
+          if direction.sum() < 0:
+              direction = -direction
+          return direction, values[-1] / values.sum(), Z @ direction
+      ```

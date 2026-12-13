@@ -1,0 +1,53 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A matrix sends (1, 0) to (3, 5) and (0, 1) to (−2, 4). What are its rows?"
+    choices:
+      - "(3, 5) and (−2, 4)"
+      - "(3, −2) and (5, 4)"
+      - "(−2, 3) and (4, 5)"
+      - "(5, 3) and (4, −2)"
+    answer: 1
+    explain: "The two landing points are the columns. Reading across gives the rows (3, −2) and (5, 4)."
+
+  - id: q2
+    type: mcq
+    prompt: "In the product ABx, which matrix acts on x first?"
+    choices: ["A", "B", "Both at the same time", "It depends on the shapes"]
+    answer: 1
+    explain: "ABx = A(Bx). The matrix next to the vector acts first."
+
+  - id: q3
+    type: mcq
+    prompt: "X has the shape (32, 10) and W has the shape (10, 5). What is the shape of X @ W?"
+    choices: ["(10, 10)", "(5, 32)", "(32, 5)", "The product is not defined"]
+    answer: 2
+    explain: "The inner numbers (10 and 10) match, and the outer numbers stay."
+
+  - id: q4
+    type: short
+    prompt: "A matrix has the rows (2, 3) and (1, 4). By which factor does it change areas?"
+    answer: ["5", "5.0"]
+    explain: "The determinant is 2·4 − 3·1 = 5."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does a singular matrix have no inverse?"
+    choices:
+      - "It moves the origin to another point"
+      - "It sends different points to the same point"
+      - "It always has more rows than columns"
+      - "It flips the plane like a pancake"
+    answer: 1
+    explain: "It squeezes the plane flat, so the starting point cannot be recovered. In the formula you would divide by 0."
+
+  - id: q6
+    type: multi
+    prompt: "A 2×2 matrix has determinant −4. Which statements are true?"
+    choices:
+      - "It has an inverse"
+      - "It makes areas 4 times as large"
+      - "It flips the orientation of the plane"
+      - "It is singular"
+    answer: [0, 1, 2]
+    explain: "Only a determinant of 0 means singular. The minus sign reports the flip."

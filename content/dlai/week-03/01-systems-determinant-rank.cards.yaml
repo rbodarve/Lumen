@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Singular system"
+    back: "A system without exactly one solution: it has none or infinitely many."
+  - id: c2
+    front: "Determinant of the 2×2 matrix with rows (a, b) and (c, d)"
+    back: "ad − bc. It is 0 exactly when the matrix is singular."
+  - id: c3
+    front: "Linearly dependent rows"
+    back: "At least one row is a combination of the other rows, so it adds no information."
+  - id: c4
+    front: "Rank of a matrix"
+    back: "The number of independent rows = number of unknowns − dimension of the solution space (totals 0)."
+  - id: c5
+    front: "Why not test det == 0 in code?"
+    back: "Rounding gives tiny non-zero values such as 6.7e-18. Use np.linalg.matrix_rank."
+  - id: c6
+    front: "Redundant or contradictory: what decides?"
+    back: "The totals. The coefficients are dependent in both cases."

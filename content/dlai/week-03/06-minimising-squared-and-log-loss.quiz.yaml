@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The derivative of f is 0 at x = 4. What do you know?"
+    choices:
+      - "x = 4 is the global minimum"
+      - "The curve is flat at x = 4"
+      - "f(4) = 0"
+      - "x = 4 is a local maximum"
+    answer: 1
+    explain: "It can be a minimum, a maximum or neither (such as x³ at 0). Compare values to find out."
+
+  - id: q2
+    type: short
+    prompt: "Which single number minimises the squared loss for 1, 4 and 10?"
+    answer: ["5", "5.0"]
+    explain: "The mean: (1 + 4 + 10) / 3 = 5."
+
+  - id: q3
+    type: mcq
+    prompt: "House prices contain a few extreme villas. You want to predict the price of a typical house. Which loss suits best?"
+    choices:
+      - "Squared loss, because it predicts the mean"
+      - "Absolute loss, because it predicts the median"
+      - "Log loss, because prices are positive"
+      - "Squared loss, because it ignores outliers"
+    answer: 1
+    explain: "The median hardly moves when a few values are extreme."
+
+  - id: q4
+    type: short
+    prompt: "In 20 visits there are 5 purchases. Which constant probability of a purchase minimises the log loss?"
+    answer: ["0.25", "1/4", "25%", ".25"]
+    explain: "The share in the data: 5 / 20."
+
+  - id: q5
+    type: mcq
+    prompt: "Why may you maximise the logarithm of the likelihood and not the likelihood itself?"
+    choices:
+      - "The two always have the same value"
+      - "The best p is the same for both"
+      - "The logarithm removes the outliers"
+      - "The likelihood has no maximum"
+    answer: 1
+    explain: "The logarithm grows when its input grows. The values differ, but the place of the maximum does not."
+
+  - id: q6
+    type: mcq
+    prompt: "Which prediction gets the largest log loss?"
+    choices:
+      - "True class with probability 0.5"
+      - "True class with probability 0.9"
+      - "True class with probability 0.02"
+      - "True class with probability 0.3"
+    answer: 2
+    explain: "Minus the logarithm of 0.02 is about 3.9. A confident wrong prediction costs most."

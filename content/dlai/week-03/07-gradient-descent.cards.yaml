@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Partial derivative"
+    back: "The derivative for one input, while all other inputs are treated as fixed numbers."
+  - id: c2
+    front: "Gradient"
+    back: "The vector of all partial derivatives. It points in the direction of the fastest rise."
+  - id: c3
+    front: "The gradient descent step"
+    back: "New weights = weights − learning rate · gradient. Then compute the gradient again."
+  - id: c4
+    front: "Signs of a learning rate that is too large"
+    back: "The loss jumps up and down, grows, or becomes nan."
+  - id: c5
+    front: "Why can two starting points give two results?"
+    back: "Gradient descent sees only the local slope, so it can end in different local minima."
+  - id: c6
+    front: "Slopes of half the mean squared error for the line mx + b"
+    back: "For m: the mean of error · x. For b: the mean error. Error = prediction − target."
+  - id: c7
+    front: "Why update m and b at the same time?"
+    back: "The gradient belongs to one point. Both slopes must use the same old values."

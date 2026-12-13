@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Eigenvector and eigenvalue"
+    back: "A non-zero v with Av = λv. The matrix only stretches v, by the factor λ."
+  - id: c2
+    front: "Equation for the eigenvalues"
+    back: "det(A − λI) = 0, the zeros of the characteristic polynomial."
+  - id: c3
+    front: "Two quick checks for eigenvalues"
+    back: "Their sum is the trace (sum of the diagonal). Their product is the determinant."
+  - id: c4
+    front: "np.linalg.eig: where are the eigenvectors?"
+    back: "In the columns: vectors[:, i] belongs to values[i]. Use eigh for symmetric matrices."
+  - id: c5
+    front: "The four steps of PCA"
+    back: "Centre the columns, compute the covariance matrix, take the eigenvectors with the largest eigenvalues, project."
+  - id: c6
+    front: "Share of variance kept by the first component"
+    back: "The largest eigenvalue divided by the sum of all eigenvalues."
+  - id: c7
+    front: "PCA on columns with different units"
+    back: "Standardise first. Otherwise the column with the largest numbers wins."

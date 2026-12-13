@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is the derivative of f(x) = x³ + 2x at x = 2?"
+    answer: ["14", "14.0"]
+    explain: "f'(x) = 3x² + 2, and 3 · 4 + 2 = 14."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the derivative of (5x + 2)³?"
+    choices: ["3(5x + 2)²", "15(5x + 2)²", "15x²", "5(5x + 2)³"]
+    answer: 1
+    explain: "Outer derivative 3 · (inside)², times the inner derivative 5."
+
+  - id: q3
+    type: mcq
+    prompt: "What is special about eˣ?"
+    choices:
+      - "Its slope is the same at every point"
+      - "Its slope equals its value at every point"
+      - "Its slope is always 1"
+      - "It has no derivative at 0"
+    answer: 1
+    explain: "eˣ is its own derivative."
+
+  - id: q4
+    type: short
+    prompt: "A pump fills 3 litres per minute. Each litre raises the water by 2 cm. How many cm per minute does the water rise?"
+    answer: ["6", "6.0", "6 cm", "6 cm per minute"]
+    explain: "The chain rule: rates along a chain multiply, 2 · 3 = 6."
+
+  - id: q5
+    type: mcq
+    prompt: "Your numerical derivative gets worse when you change h from 1e-5 to 1e-15. Why?"
+    choices:
+      - "The formula needs h larger than 1"
+      - "The function has no derivative"
+      - "Rounding errors dominate the tiny difference"
+      - "Python cannot store a number such as 1e-15"
+    answer: 2
+    explain: "f(x+h) and f(x−h) agree in almost all of their 16 digits, so the difference is mostly noise."
+
+  - id: q6
+    type: mcq
+    prompt: "Why can a long chain of sigmoid functions stop the first layers from learning?"
+    choices:
+      - "Each sigmoid adds 1 to the derivative"
+      - "Each sigmoid's derivative is at most 0.25"
+      - "The sigmoid has no derivative at 0"
+      - "The outputs become larger than 1"
+    answer: 1
+    explain: "The chain rule multiplies the derivatives, so the product shrinks quickly: vanishing gradients."

@@ -1,0 +1,107 @@
+exercises:
+  - id: e1
+    title: Matrix multiplication from scratch
+    minutes: 20
+    prompt: |
+      Write `matmul(A, B)` in plain Python, without NumPy. `A` and `B` are lists of rows. Return the product as a list of rows.
+      Raise `ValueError` if the shapes do not fit.
+    starter: |
+      def matmul(A, B):
+          return [[a * b for a, b in zip(row_a, row_b)] for row_a, row_b in zip(A, B)]
+    checks:
+      - name: "the two products from the lesson"
+        code: |
+          T = [[2, -1], [1, 1]]
+          R = [[0, -1], [1, 0]]
+          assert student.matmul(R, T) == [[-1, -1], [2, -1]]
+          assert student.matmul(T, R) == [[-1, -2], [1, -1]]
+      - name: "shapes that are not square"
+        code: |
+          assert student.matmul([[1, 2, 3]], [[1], [2], [3]]) == [[14]]
+          assert student.matmul([[1], [2]], [[3, 4, 5]]) == [[3, 4, 5], [6, 8, 10]]
+      - name: "wrong shapes raise ValueError"
+        code: |
+          try:
+              student.matmul([[1, 2]], [[1, 2]])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("(1, 2) @ (1, 2) must raise ValueError")
+      - name: "matches NumPy"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          A = rng.integers(-5, 6, (4, 3)); B = rng.integers(-5, 6, (3, 6))
+          assert student.matmul(A.tolist(), B.tolist()) == (A @ B).tolist()
+    hints:
+      - "`zip(*B)` gives the columns of B."
+      - "Compare `len(A[0])` (columns of A) with `len(B)` (rows of B)."
+    solution: |
+      ```python
+      def matmul(A, B):
+          if len(A[0]) != len(B):
+              raise ValueError(f"cannot multiply: {len(A[0])} columns and {len(B)} rows")
+          columns = list(zip(*B))
+          return [[sum(a * b for a, b in zip(row, col)) for col in columns] for row in A]
+      ```
+
+  - id: e2
+    title: Build a matrix from where points land
+    minutes: 20
+    prompt: |
+      Write two functions. Use NumPy.
+
+      - `from_landing_points(p, q)`: return the 2x2 matrix that sends (1, 0) to `p` and (0, 1) to `q`.
+      - `undo(M)`: return the inverse of the 2x2 matrix `M` with the formula from the lesson. Raise `ValueError` if the
+        determinant is 0. Do not use `np.linalg.inv`.
+    starter: |
+      import numpy as np
+
+
+      def from_landing_points(p, q):
+          return np.array([p, q], float)
+
+
+      def undo(M):
+          return -np.array(M, float)
+    checks:
+      - name: "landing points become columns"
+        code: |
+          import numpy as np
+          M = student.from_landing_points((3, 5), (-2, 4))
+          assert np.allclose(M @ [1, 0], [3, 5]), M
+          assert np.allclose(M @ [0, 1], [-2, 4]), M
+      - name: "undo brings every point home"
+        code: |
+          import numpy as np
+          T = np.array([[2.0, -1.0], [1.0, 1.0]])
+          assert np.allclose(student.undo(T), np.array([[1, 1], [-1, 2]]) / 3)
+          assert np.allclose(student.undo(T) @ (T @ [3, 2]), [3, 2])
+          assert np.allclose(student.undo([[0, -1], [1, 0]]), [[0, 1], [-1, 0]])
+      - name: "a singular matrix raises ValueError"
+        code: |
+          try:
+              student.undo([[1, 2], [2, 4]])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("undo([[1, 2], [2, 4]]) must raise ValueError")
+    hints:
+      - "`np.column_stack([p, q])` uses p and q as columns."
+      - "Unpack the matrix with `(a, b), (c, d) = M`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def from_landing_points(p, q):
+          return np.column_stack([p, q]).astype(float)
+
+
+      def undo(M):
+          (a, b), (c, d) = M
+          det = a * d - b * c
+          if det == 0:
+              raise ValueError("a singular matrix has no inverse")
+          return np.array([[d, -b], [-c, a]]) / det
+      ```

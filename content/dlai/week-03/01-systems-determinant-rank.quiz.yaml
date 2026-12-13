@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The system x + 2y = 6 and 3x + 6y = 18 has…"
+    choices:
+      - "infinitely many solutions"
+      - "no solution"
+      - "exactly one solution"
+      - "exactly two solutions"
+    answer: 0
+    explain: "Equation 2 is 3 times equation 1, totals included, so it repeats the same fact."
+
+  - id: q2
+    type: short
+    prompt: "What is the determinant of the matrix with rows (4, −1) and (2, 3)?"
+    answer: ["14", "14.0"]
+    explain: "4·3 − (−1)·2 = 12 + 2 = 14."
+
+  - id: q3
+    type: mcq
+    prompt: "You change only the totals on the right-hand side of a singular system. What can happen?"
+    choices:
+      - "The system becomes non-singular"
+      - "It can go from no solution to infinitely many"
+      - "The determinant changes sign"
+      - "The rank of the coefficient matrix goes up"
+    answer: 1
+    explain: "Singularity, determinant and rank depend only on the coefficients. The totals decide whether the equations agree."
+
+  - id: q4
+    type: short
+    prompt: "A matrix has the rows (1, 0, 2), (0, 1, 1) and (1, 1, 3). What is its rank?"
+    answer: ["2"]
+    explain: "Row 3 = row 1 + row 2, so only two rows are independent. No row is a multiple of a single other row."
+
+  - id: q5
+    type: mcq
+    prompt: "Three unknowns, all totals 0, and a coefficient matrix of rank 1. What is the solution space?"
+    choices:
+      - "a single point"
+      - "a line, of dimension 1"
+      - "a plane, of dimension 2"
+      - "the whole space, of dimension 3"
+    answer: 2
+    explain: "Dimension of the solution space = unknowns − rank = 3 − 1 = 2."
+
+  - id: q6
+    type: multi
+    prompt: "Which of these mean that a square matrix is singular?"
+    choices:
+      - "Its determinant is 0"
+      - "One row is a combination of the others"
+      - "Its rank is smaller than its number of rows"
+      - "It contains a 0"
+    answer: [0, 1, 2]
+    explain: "The first three are the same fact. A single 0 proves nothing: the rows (1, 0) and (0, 1) have determinant 1."

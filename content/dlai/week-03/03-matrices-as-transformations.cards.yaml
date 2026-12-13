@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "What do the columns of a 2×2 matrix show?"
+    back: "Where the basis vectors (1, 0) and (0, 1) land."
+  - id: c2
+    front: "Entry (i, j) of the product AB"
+    back: "The dot product of row i of A and column j of B."
+  - id: c3
+    front: "Shape rule for matrix multiplication"
+    back: "(m, n) @ (n, p) → (m, p)."
+  - id: c4
+    front: "ABx: which matrix acts first?"
+    back: "B. Read from right to left. AB and BA are usually different."
+  - id: c5
+    front: "Inverse of the matrix with rows (a, b) and (c, d)"
+    back: "1/(ad − bc) times the matrix with rows (d, −b) and (−c, a). It exists only if ad − bc ≠ 0."
+  - id: c6
+    front: "Geometric meaning of the determinant"
+    back: "Its size is the factor by which areas change. A negative sign means that the plane is flipped."
+  - id: c7
+    front: "Two linear layers with nothing between them"
+    back: "They equal one linear layer, because W₂W₁ is a single matrix."

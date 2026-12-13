@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "L1 norm and L2 norm"
+    back: "L1: sum of absolute values. L2: square root of the sum of squares."
+  - id: c2
+    front: "Distance between two vectors"
+    back: "The norm of their difference, u − v."
+  - id: c3
+    front: "Dot product, two forms"
+    back: "Σ uᵢvᵢ = |u| |v| cos θ. The result is one number."
+  - id: c4
+    front: "Dot product equal to 0 (non-zero vectors)"
+    back: "The vectors are orthogonal: the angle between them is 90°."
+  - id: c5
+    front: "Cosine similarity and cosine distance"
+    back: "Similarity = u·v / (|u| |v|), from −1 to 1. Distance = 1 − similarity."
+  - id: c6
+    front: "Dot product of a vector with itself"
+    back: "Its squared L2 norm."

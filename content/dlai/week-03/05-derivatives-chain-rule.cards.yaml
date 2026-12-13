@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "What is a derivative?"
+    back: "The limit of the average slope when the step shrinks to 0: the rate of change at one point."
+  - id: c2
+    front: "Derivative of x to the power n"
+    back: "n · x to the power (n − 1)."
+  - id: c3
+    front: "Product rule"
+    back: "(f·g)' = f'·g + f·g'."
+  - id: c4
+    front: "Chain rule for f(g(x))"
+    back: "f'(g(x)) · g'(x). Evaluate the outer derivative at the inner value."
+  - id: c5
+    front: "Derivative of the sigmoid σ(z)"
+    back: "σ(z)·(1 − σ(z)). Its largest value is 0.25, at z = 0."
+  - id: c6
+    front: "Central difference"
+    back: "(f(x+h) − f(x−h)) / (2h), with h ≈ 1e-5. A much smaller h gives rounding noise."
+  - id: c7
+    front: "Vanishing gradient"
+    back: "The chain rule multiplies many small derivatives, so the first layers get almost no signal."

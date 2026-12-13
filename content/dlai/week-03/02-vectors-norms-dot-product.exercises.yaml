@@ -1,0 +1,116 @@
+exercises:
+  - id: e1
+    title: Norms and distances by hand
+    minutes: 15
+    prompt: |
+      Write three functions in plain Python (no NumPy). Vectors are lists of numbers of any length.
+
+      - `dot(u, v)`: the dot product. Raise `ValueError` if the lengths differ.
+      - `l2(u)`: the L2 norm. Use `dot`.
+      - `l1_distance(u, v)`: the L1 distance.
+    starter: |
+      import math
+
+
+      def dot(u, v):
+          return sum(a * b for a, b in zip(u, v))
+
+
+      def l2(u):
+          return sum(u)
+
+
+      def l1_distance(u, v):
+          return sum(u) - sum(v)
+    checks:
+      - name: "dot product"
+        code: |
+          assert student.dot([3, 2, 5], [40, 15, 8]) == 190
+          assert student.dot([4, 2], [-1, 2]) == 0
+      - name: "different lengths raise ValueError"
+        code: |
+          try:
+              student.dot([1, 2, 3], [1, 2])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("dot([1, 2, 3], [1, 2]) must raise ValueError")
+      - name: "L2 norm"
+        code: |
+          assert abs(student.l2([5, 12]) - 13) < 1e-9
+          assert abs(student.l2([8, -6]) - 10) < 1e-9
+      - name: "L1 distance"
+        code: |
+          assert student.l1_distance([2, 1], [5, 5]) == 7
+          assert student.l1_distance([1, 4], [3, -1]) == 7, "use absolute values"
+    hints:
+      - "`zip` stops at the shorter list without a warning. Check `len` first."
+      - "`l2(u)` is the square root of `dot(u, u)`."
+    solution: |
+      ```python
+      import math
+
+
+      def dot(u, v):
+          if len(u) != len(v):
+              raise ValueError("the vectors have different lengths")
+          return sum(a * b for a, b in zip(u, v))
+
+
+      def l2(u):
+          return math.sqrt(dot(u, u))
+
+
+      def l1_distance(u, v):
+          return sum(abs(a - b) for a, b in zip(u, v))
+      ```
+
+  - id: e2
+    title: A tiny semantic search
+    minutes: 20
+    prompt: |
+      Write `search(query, docs, k)`. `query` is a vector, and `docs` is a 2D array with one document vector per row.
+      Return a list with the row numbers of the `k` documents with the highest cosine similarity, best first.
+
+      A document that is all zeros gets similarity 0. Your code must not divide by 0. You may assume that the query is not
+      all zeros.
+    starter: |
+      import numpy as np
+
+
+      def search(query, docs, k):
+          query = np.array(query, float)
+          docs = np.array(docs, float)
+          scores = docs @ query
+          return [int(i) for i in np.argsort(-scores)[:k]]
+    checks:
+      - name: "direction wins over length"
+        code: |
+          docs = [[0, 1, 4], [6, 2, 0], [20, 30, 40]]
+          assert student.search([3, 1, 0], docs, 2) == [1, 2], student.search([3, 1, 0], docs, 2)
+      - name: "opposite directions come last"
+        code: |
+          docs = [[-1, -1], [1, 0], [1, 1]]
+          assert student.search([1, 1], docs, 3) == [2, 1, 0]
+      - name: "a zero document gets similarity 0, with no warning"
+        code: |
+          import warnings
+          with warnings.catch_warnings():
+              warnings.simplefilter("error")
+              assert student.search([1, 0], [[0, 0], [-1, 0], [1, 5]], 3) == [2, 0, 1]
+    hints:
+      - "`np.linalg.norm(docs, axis=1)` gives one length per row."
+      - "Replace every length 0 by 1 before you divide: `np.where(lengths == 0, 1, lengths)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def search(query, docs, k):
+          query = np.array(query, float)
+          docs = np.array(docs, float)
+          lengths = np.linalg.norm(docs, axis=1)
+          lengths = np.where(lengths == 0, 1, lengths)
+          scores = docs @ query / (lengths * np.linalg.norm(query))
+          return [int(i) for i in np.argsort(-scores)[:k]]
+      ```

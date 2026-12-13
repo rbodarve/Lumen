@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Candidates for the minimum of f on an interval"
+    back: "The points with f'(x) = 0 and the two ends of the interval. Compare the values of f."
+  - id: c2
+    front: "Local and global minimum"
+    back: "Local: lower than its neighbours. Global: the lowest value of all."
+  - id: c3
+    front: "Which number minimises the squared loss? The absolute loss?"
+    back: "Squared: the mean. Absolute: the median."
+  - id: c4
+    front: "Likelihood"
+    back: "The probability that the model gives to the observed data. For independent examples it is a product."
+  - id: c5
+    front: "Log loss of one example"
+    back: "Minus the logarithm of the probability that the model gave to the true class."
+  - id: c6
+    front: "Underflow"
+    back: "A product of many small probabilities is rounded to 0. Add logarithms to avoid it."
+  - id: c7
+    front: "Input for PyTorch's CrossEntropyLoss"
+    back: "Raw scores (logits), not probabilities. The loss applies the softmax itself."

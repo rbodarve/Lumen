@@ -1,0 +1,104 @@
+exercises:
+  - id: e1
+    title: A numerical derivative and a checker
+    minutes: 15
+    prompt: |
+      Write two functions.
+
+      - `numeric_derivative(f, x, h=1e-5)`: the central difference of `f` at `x`.
+      - `is_right(f, df, points)`: return `True` if your formula `df` agrees with the numerical derivative of `f` at all `points`.
+        Accept a small difference: use `math.isclose` with `rel_tol=1e-4` and `abs_tol=1e-6`.
+    starter: |
+      import math
+
+
+      def numeric_derivative(f, x, h=1e-5):
+          return f(x + h) - f(x)
+
+
+      def is_right(f, df, points):
+          return True
+    checks:
+      - name: "known derivatives"
+        code: |
+          import math
+          assert abs(student.numeric_derivative(lambda t: 2 * t ** 2, 2) - 8) < 1e-6
+          assert abs(student.numeric_derivative(math.exp, 1) - math.e) < 1e-6
+      - name: "it steps to both sides"
+        code: |
+          v = student.numeric_derivative(lambda t: t ** 2, 3, h=0.5)
+          assert abs(v - 6) < 1e-9, f"the central difference of t**2 is exact: 6, not {v}"
+      - name: "the checker accepts right formulas and finds wrong ones"
+        code: |
+          import math
+          f = lambda t: t ** 2 * math.exp(t)
+          right = lambda t: (2 * t + t ** 2) * math.exp(t)
+          wrong = lambda t: 2 * t * math.exp(t)
+          assert student.is_right(f, right, [-1, 0, 1, 2]) is True
+          assert student.is_right(f, wrong, [-1, 0, 1, 2]) is False
+          assert student.is_right(f, wrong, [0, 1]) is False, "every point must agree"
+    hints:
+      - "Divide by `2 * h`."
+      - "`all(... for x in points)` is True only if every point agrees."
+    solution: |
+      ```python
+      import math
+
+
+      def numeric_derivative(f, x, h=1e-5):
+          return (f(x + h) - f(x - h)) / (2 * h)
+
+
+      def is_right(f, df, points):
+          return all(
+              math.isclose(df(x), numeric_derivative(f, x), rel_tol=1e-4, abs_tol=1e-6)
+              for x in points
+          )
+      ```
+
+  - id: e2
+    title: The chain rule for a chain of any length
+    minutes: 25
+    prompt: |
+      Write `chain(fs, dfs, x)`. `fs` is a list of functions, and `dfs` holds their derivatives in the same order. The first
+      function acts first on `x`, its result goes into the second one, and so on.
+
+      Return a tuple `(value, derivative)`: the final result, and the derivative of the whole chain at `x`.
+    starter: |
+      def chain(fs, dfs, x):
+          derivative = 1
+          for df in dfs:
+              derivative *= df(x)
+          for f in fs:
+              x = f(x)
+          return x, derivative
+    checks:
+      - name: "(3x + 1) squared at x = 2"
+        code: |
+          value, d = student.chain([lambda x: 3 * x + 1, lambda u: u ** 2], [lambda x: 3, lambda u: 2 * u], 2)
+          assert (value, d) == (49, 42), (value, d)
+      - name: "an empty chain changes nothing"
+        code: |
+          assert student.chain([], [], 5) == (5, 1)
+      - name: "three functions agree with a numerical derivative"
+        code: |
+          import math
+          fs = [lambda x: x ** 2, math.sin, math.exp]
+          dfs = [lambda x: 2 * x, math.cos, math.exp]
+          whole = lambda x: math.exp(math.sin(x ** 2))
+          value, d = student.chain(fs, dfs, 0.7)
+          h = 1e-5
+          assert abs(value - whole(0.7)) < 1e-12
+          assert abs(d - (whole(0.7 + h) - whole(0.7 - h)) / (2 * h)) < 1e-6, d
+    hints:
+      - "Each derivative must be evaluated at the input of **its own** function, not at the first x."
+      - "Use one loop: first multiply by `df(x)`, then replace x by `f(x)`."
+    solution: |
+      ```python
+      def chain(fs, dfs, x):
+          derivative = 1
+          for f, df in zip(fs, dfs):
+              derivative *= df(x)
+              x = f(x)
+          return x, derivative
+      ```

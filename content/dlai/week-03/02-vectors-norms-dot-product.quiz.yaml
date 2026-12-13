@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is the L2 norm of (8, −6)?"
+    answer: ["10", "10.0"]
+    explain: "√(64 + 36) = √100 = 10. Squaring removes the minus sign."
+
+  - id: q2
+    type: short
+    prompt: "What is the L1 distance between (1, 4) and (3, −1)?"
+    answer: ["7", "7.0"]
+    explain: "The difference is (2, −5), and |2| + |−5| = 7."
+
+  - id: q3
+    type: short
+    prompt: "Compute the dot product of (2, −1, 3) and (4, 5, 1)."
+    answer: ["6", "6.0"]
+    explain: "8 − 5 + 3 = 6."
+
+  - id: q4
+    type: mcq
+    prompt: "The dot product of two non-zero vectors is negative. What do you know?"
+    choices:
+      - "Both vectors have only negative components"
+      - "The angle between them is more than 90°"
+      - "One vector is shorter than the other"
+      - "They are orthogonal"
+    answer: 1
+    explain: "The sign comes from the cosine of the angle. Orthogonal would give 0."
+
+  - id: q5
+    type: mcq
+    prompt: "Vector v is 10 times vector u. Which value does not change if you replace v by u itself?"
+    choices:
+      - "the L2 distance to u"
+      - "the dot product with u"
+      - "the L1 norm"
+      - "the cosine similarity with u"
+    answer: 3
+    explain: "The cosine similarity is 1 in both cases, because it divides the lengths away."
+
+  - id: q6
+    type: mcq
+    prompt: "A library returns cosine distance (1 − cos θ). Which documents should a search show first?"
+    choices:
+      - "those with the smallest values"
+      - "those with the largest values"
+      - "those with values nearest to 1"
+      - "those with negative values"
+    answer: 0
+    explain: "Similar direction means cos θ near 1, so the distance is near 0."

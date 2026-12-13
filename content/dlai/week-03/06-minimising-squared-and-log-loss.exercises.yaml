@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: The smallest value on an interval
+    minutes: 15
+    prompt: |
+      Write `minimise(f, flat_points, low, high)`. `flat_points` is a list of all x with f'(x) = 0. Return the x between `low`
+      and `high` (both included) where `f` is smallest. Ignore flat points outside the interval.
+    starter: |
+      def minimise(f, flat_points, low, high):
+          return min(flat_points, key=f)
+    checks:
+      - name: "the minimum can be at an end"
+        code: |
+          f = lambda x: x ** 3 - 3 * x
+          assert student.minimise(f, [-1, 1], -3, 2) == -3
+      - name: "or at a flat point"
+        code: |
+          f = lambda x: x ** 3 - 3 * x
+          assert student.minimise(f, [-1, 1], 0, 2) == 1
+      - name: "flat points outside the interval do not count"
+        code: |
+          assert student.minimise(lambda x: (x - 5) ** 2, [5], 0, 3) == 3
+      - name: "no flat points at all"
+        code: |
+          assert student.minimise(lambda x: 2 * x, [], -1, 4) == -1
+    hints:
+      - "Build one list of candidates: the two ends, and the flat points inside."
+    solution: |
+      ```python
+      def minimise(f, flat_points, low, high):
+          inside = [x for x in flat_points if low <= x <= high]
+          return min([low, high, *inside], key=f)
+      ```
+
+  - id: e2
+    title: A safe log loss
+    minutes: 20
+    prompt: |
+      Write `log_loss(labels, probs, eps=1e-12)`. `labels` holds 0 or 1, and `probs` holds the predicted probability of class 1.
+      Return the **mean** log loss. Clip every probability to the range from `eps` to `1 - eps` first, so that 0 and 1 do not cause
+      an error.
+    starter: |
+      import math
+
+
+      def log_loss(labels, probs, eps=1e-12):
+          likelihood = 1.0
+          for y, p in zip(labels, probs):
+              likelihood *= p
+          return -math.log(likelihood)
+    checks:
+      - name: "the spam example"
+        code: |
+          labels = [1] * 4 + [0] * 6
+          assert abs(student.log_loss(labels, [0.4] * 10) - 0.67301) < 1e-4
+          assert abs(student.log_loss(labels, [0.7] * 10) - 0.86505) < 1e-4
+      - name: "the share of class 1 is the best constant"
+        code: |
+          labels = [1] * 4 + [0] * 6
+          best = min((k / 100 for k in range(1, 100)), key=lambda p: student.log_loss(labels, [p] * 10))
+          assert best == 0.4, best
+      - name: "2000 examples do not underflow"
+        code: |
+          import math
+          assert abs(student.log_loss([1, 0] * 1000, [0.5] * 2000) - math.log(2)) < 1e-9
+      - name: "0 and 1 are safe"
+        code: |
+          import math
+          assert student.log_loss([1, 0], [1.0, 0.0]) < 1e-9
+          bad = student.log_loss([1], [0.0])
+          assert math.isfinite(bad) and bad > 20, bad
+    hints:
+      - "The probability of the true class is p if the label is 1, and 1 − p if it is 0."
+      - "Add `-math.log(...)` for every example, and divide by the number of examples."
+      - "`min(max(p, eps), 1 - eps)` clips p."
+    solution: |
+      ```python
+      import math
+
+
+      def log_loss(labels, probs, eps=1e-12):
+          total = 0.0
+          for y, p in zip(labels, probs):
+              p = min(max(p, eps), 1 - eps)
+              total -= math.log(p if y == 1 else 1 - p)
+          return total / len(labels)
+      ```

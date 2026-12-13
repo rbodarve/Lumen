@@ -1,0 +1,52 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A matrix with the rows (3, 1) and (0, 2) sends (1, −1) to a multiple of itself. What is the eigenvalue?"
+    answer: ["2", "2.0"]
+    explain: "The result is (3 − 1, −2) = (2, −2), which is 2 · (1, −1)."
+
+  - id: q2
+    type: mcq
+    prompt: "How do you find the eigenvalues of A?"
+    choices:
+      - "Solve det(A) = λ"
+      - "Solve det(A − λI) = 0"
+      - "Read them from the columns of A"
+      - "Solve A − λ = 1"
+    answer: 1
+    explain: "Av = λv has a non-zero solution only if A − λI is singular."
+
+  - id: q3
+    type: short
+    prompt: "A 2×2 matrix has trace 9 and determinant 14. What is its larger eigenvalue?"
+    answer: ["7", "7.0"]
+    explain: "Two numbers with sum 9 and product 14: 7 and 2."
+
+  - id: q4
+    type: mcq
+    prompt: "v is an eigenvector of A with the eigenvalue 3. What is A applied twice to v?"
+    choices: ["3v", "6v", "9v", "v + 6"]
+    answer: 2
+    explain: "A(Av) = A(3v) = 3 · Av = 9v. The factors multiply."
+
+  - id: q5
+    type: mcq
+    prompt: "In PCA, what is an eigenvalue of the covariance matrix?"
+    choices:
+      - "The mean of one centred column"
+      - "The number of clusters"
+      - "The variance along its eigenvector"
+      - "The error of the model on new data"
+    answer: 2
+    explain: "So the largest eigenvalue belongs to the direction with the most spread."
+
+  - id: q6
+    type: multi
+    prompt: "What should you do before you trust a 2D PCA plot of data with mixed units?"
+    choices:
+      - "Put the columns on a common scale"
+      - "Check the share of variance that the two directions keep"
+      - "Repeat it on other samples of the data"
+      - "Remove the column with the largest variance"
+    answer: [0, 1, 2]
+    explain: "A large variance can be real information or only a small unit. Scaling solves the unit problem without losing the column."
