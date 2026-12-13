@@ -19,7 +19,7 @@ questions:
     type: mcq
     prompt: "You run `pip install requests`, but your script says `ModuleNotFoundError: No module named 'requests'`. Most likely cause?"
     choices: ["requests is part of the standard library, so pip skipped it", "You installed into a different environment than the one running the script",
-              "The import has to name the version, like requests==2.32", "New packages only work after you restart the computer"]
+              "The import line has to name the version too, like requests==2.32", "New packages only start to work after you restart the computer"]
     answer: 1
     explain: "Packages live inside an environment. Check the active one (`conda env list`, `sys.executable`) before installing."
 
