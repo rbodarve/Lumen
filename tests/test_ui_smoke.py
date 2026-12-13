@@ -91,7 +91,6 @@ def test_week_progress_bars_in_course_map(win):
 
 
 def test_quiz_source_links_are_handled(win):
-    from PySide6.QtCore import QUrl
     win._select_lesson("w01-00-welcome")
     win.act_quiz.trigger()
     win.quiz.view.page().internalLink.emit(QUrl("lumen:resource?id=python-tutorial-312"))
@@ -99,7 +98,6 @@ def test_quiz_source_links_are_handled(win):
 
 
 def test_exercise_tracking_and_auto_check(win, tmp_path, monkeypatch):
-    from PySide6.QtCore import QUrl
     monkeypatch.setattr(checker, "work_file", lambda lid, week, eid, root=None: tmp_path / "work" / f"{lid}__{eid}.py")
     lesson = win.course.lesson("w01-00-welcome")
     lid = lesson.id
@@ -123,14 +121,12 @@ def test_exercise_tracking_and_auto_check(win, tmp_path, monkeypatch):
 
 
 def test_malformed_exercise_link_is_ignored(win):
-    from PySide6.QtCore import QUrl
     win._on_link(QUrl("lumen:exercise?lesson=w01-00-welcome&id=e1&status=bogus"))
     win._on_link(QUrl("lumen:exercise?lesson=w01-00-welcome&id=no-such-exercise&status=done"))
     assert win.db.exercise_statuses() == {}
 
 
 def test_practise_mistakes(win):
-    from PySide6.QtCore import QUrl
     win.db.record_answer("w01-00-welcome", "q1", False)
     win.db.record_answer("w01-00-welcome", "q2", True)
     win._on_link(QUrl("lumen:practice"))

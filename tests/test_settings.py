@@ -136,3 +136,39 @@ def test_exercise_check_uses_time_limit(win, monkeypatch):
     lesson = next(l for l in win.course.lessons if l.exercises)
     win._exercise_action("excheck", lesson.id, lesson.exercises[0].id, None)
     assert seen["timeout"] == 75
+
+
+def test_dialog_opened_while_the_file_is_locked_keeps_the_other_values(app, monkeypatch):
+    """The dialog then shows defaults; OK saves only what the user changed in it."""
+    from lumen.ui.settings_dialog import SettingsDialog
+    s = dict(settings.DEFAULTS, theme="dark", text_size=120, exercise_timeout=45, clock="12")
+    settings.save(s)
+
+    def locked(*a, **k):
+        raise PermissionError
+    with monkeypatch.context() as m:
+        m.setattr(type(settings.FILE), "read_text", locked)
+        dlg = SettingsDialog()
+    dlg.text_size.setValue(90)
+    dlg.accept()
+    assert settings.load() == dict(s, text_size=90)
+
+
+def test_settings_labels_use_the_theme_text_colour(app):
+    """The picker's white text must not reach the dialog opened on top of it."""
+    from PySide6.QtWidgets import QLabel
+
+    from lumen.ui.picker import CurriculumPicker
+    from lumen.ui.settings_dialog import SettingsDialog
+    themes.apply_qt(app, "metallic")
+    p = CurriculumPicker(lambda cid: None)
+    p.show()
+    dlg = SettingsDialog(p)
+    dlg.show()
+    colours = {w.text(): w.palette().color(w.foregroundRole()).name() for w in dlg.findChildren(QLabel)}
+    clock = p.clock.palette().color(p.clock.foregroundRole()).name()
+    dlg.close()
+    p.close()
+    themes.apply_qt(app, "system")
+    assert colours and set(colours.values()) == {themes.THEMES["metallic"][2]["text"]}, colours
+    assert clock == "#ffffff"

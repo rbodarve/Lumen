@@ -14,11 +14,7 @@ SKIP_DIRS = {".git", "node_modules", "img", "images", "assets", "_images", "_sta
 
 def inside_root(p: Path) -> bool:
     """Only files under the project folder may be opened (links are built by us, but be strict anyway)."""
-    try:
-        p.resolve().relative_to(paths.ROOT.resolve())
-        return True
-    except ValueError:
-        return False
+    return p.resolve().is_relative_to(paths.ROOT.resolve())
 
 
 def local_path(resource: dict) -> Path | None:
@@ -38,15 +34,9 @@ def open_kind(p: Path) -> str:
             ".txt": "text", ".ipynb": "notebook"}.get(suf, "text")
 
 
-def folder_files(d: Path, limit: int = 2000) -> list[Path]:
-    out = []
-    for f in sorted(d.rglob("*")):
-        if len(out) >= limit:
-            break
-        rel_parts = f.relative_to(d).parts
-        if f.is_file() and f.suffix.lower() in VIEWABLE and not (set(rel_parts[:-1]) & SKIP_DIRS):
-            out.append(f)
-    return out
+def folder_files(d: Path) -> list[Path]:
+    return [f for f in sorted(d.rglob("*")) if f.suffix.lower() in VIEWABLE and f.is_file()
+            and not (set(f.relative_to(d).parts[:-1]) & SKIP_DIRS)][:2000]
 
 
 def notebook_markdown(p: Path) -> str:

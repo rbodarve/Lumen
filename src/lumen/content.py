@@ -72,7 +72,6 @@ class Week:
 class Course:
     weeks: list[Week]
     resources: dict[str, dict]
-    principles: list[str]
     budget: dict
     problems: list[str]
     name: str = ""
@@ -221,7 +220,7 @@ def load_course(content_dir: Path | None = None) -> Course:
                 problems.append(f"{lesson.id}: week {lesson.week} not in curriculum")
     for w in weeks:
         w.lessons.sort(key=lambda l: (l.order, l.id))
-    return Course(weeks=weeks, resources=resources, principles=list(cur.get("principles", [])),
+    return Course(weeks=weeks, resources=resources,
                   budget=dict(cur.get("budget", {})), problems=problems, name=str(cur.get("name", content_dir.name)),
                   intro=str(cur.get("intro", "")), badge=str(cur.get("badge") or ""), content_dir=content_dir)
 

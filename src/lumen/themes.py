@@ -36,7 +36,6 @@ THEMES = {
               "accent": "#4493f8", "soft": "#161b22"},
              ("#0d1117", "#1f2937", "#090c10")),
 }
-SYSTEM_GRADIENT = ("#0b2a4a", "#134a7c", "#0a1f36")  # the picker's original look
 CHOICES = ("metallic", "system", *[k for k in THEMES if k != "metallic"])
 LABELS = {"system": "Follow Windows", **{k: v[0] for k, v in THEMES.items()}}
 
@@ -56,7 +55,7 @@ def page_css(theme: str) -> str:
 
 
 def gradient(theme: str) -> tuple[str, str, str]:
-    return THEMES[theme][3] if theme in THEMES else SYSTEM_GRADIENT
+    return THEMES.get(theme, THEMES["light"])[3]
 
 
 def apply_qt(app, theme: str) -> None:

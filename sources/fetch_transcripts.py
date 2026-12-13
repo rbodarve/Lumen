@@ -10,10 +10,7 @@ OUT = Path(__file__).resolve().parent / "transcripts"
 OUT.mkdir(exist_ok=True)
 
 def fetch(video_id):
-    try:  # library v1.x
-        return [(s.start, s.text) for s in YouTubeTranscriptApi().fetch(video_id, languages=["en"])]
-    except AttributeError:  # older versions
-        return [(d["start"], d["text"]) for d in YouTubeTranscriptApi.get_transcript(video_id, languages=["en"])]
+    return [(s.start, s.text) for s in YouTubeTranscriptApi().fetch(video_id, languages=["en"])]
 
 def stamp(sec):
     sec = int(sec)

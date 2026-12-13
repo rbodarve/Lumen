@@ -67,7 +67,6 @@ class Database:
     def __init__(self, path: Path | str):
         self.conn = connect(path)
         self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA foreign_keys = ON")
         self.migrate()
 
     @property

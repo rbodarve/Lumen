@@ -10,7 +10,7 @@ class SettingsDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Settings")
-        s = settings.load()
+        s = self._shown = settings.load()
 
         self.theme = QComboBox()
         for value in themes.CHOICES:
@@ -41,6 +41,8 @@ class SettingsDialog(QDialog):
         form.addRow(buttons)
 
     def accept(self) -> None:
-        settings.save({"theme": self.theme.currentData(), "text_size": self.text_size.value(),
-                       "exercise_timeout": self.timeout.value(), "clock": self.clock.currentData()})
+        values = {"theme": self.theme.currentData(), "text_size": self.text_size.value(),
+                  "exercise_timeout": self.timeout.value(), "clock": self.clock.currentData()}
+        # only what the user changed: if the file was locked when the dialog opened, the rest shows defaults, not their values
+        settings.save({**settings.load(), **{k: v for k, v in values.items() if v != self._shown[k]}})
         super().accept()

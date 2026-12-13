@@ -9,11 +9,6 @@ from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineUrlRequestIntercep
 REMOTE_SCHEMES = {"http", "https", "ws", "wss", "ftp"}
 
 
-def open_external(url: str) -> bool:
-    """Open a web link in the default browser."""
-    return QDesktopServices.openUrl(QUrl(url))
-
-
 class BlockRemote(QWebEngineUrlRequestInterceptor):
     """Any request to a remote URL (images, scripts, fonts, pages) is blocked."""
 
@@ -32,7 +27,7 @@ class LocalPage(QWebEnginePage):
         clicked = nav_type == QWebEnginePage.NavigationType.NavigationTypeLinkClicked
         if scheme in REMOTE_SCHEMES:
             if clicked:
-                open_external(url.toString())
+                QDesktopServices.openUrl(url)
             return False
         if scheme == "lumen":
             if clicked:

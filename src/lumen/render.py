@@ -61,12 +61,11 @@ _PYGMENTS_CSS = HtmlFormatter(style="friendly").get_style_defs(".highlight")
 
 def page(body_html: str, title: str = "", header_html: str = "") -> str:
     """Wrap rendered HTML in a full page. Asset URLs are relative to the assets folder (set as base URL)."""
-    pyg = _PYGMENTS_CSS
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>{html.escape(title)}</title>
 <link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="lumen.css">
-<style>{pyg}</style>
+<style>{_PYGMENTS_CSS}</style>
 <script defer src="katex/katex.min.js"></script>
 <script defer src="katex/contrib/auto-render.min.js"></script>
 </head><body><article>

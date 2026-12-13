@@ -15,7 +15,7 @@ from lumen.ui.settings_dialog import SettingsDialog
 
 STYLE = """
 #picker { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 %s, stop:0.55 %s, stop:1 %s); }
-#picker QLabel { color: white; background: transparent; }
+#clock, #date, #name, #progress { color: white; }  /* by name: a plain QLabel rule would also reach the Settings dialog */
 #clock { font-size: 64px; font-weight: 300; }
 #date { font-size: 20px; }
 #tile { background: transparent; border: none; border-radius: 12px; }
@@ -42,10 +42,6 @@ def curriculum_progress(cid: str, course: Course) -> str:
         return progress_line(total, done, None, max(db.study_days(1), default=None))
     finally:
         db.close()
-
-
-def initials(name: str) -> str:
-    return "".join(w[0] for w in name.split()[:2]).upper()
 
 
 class CurriculumPicker(QWidget):

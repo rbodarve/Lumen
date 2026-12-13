@@ -19,24 +19,13 @@ def _valid(key: str, value) -> bool:
     return isinstance(value, int) and lo <= value <= hi
 
 
-_cache: tuple = (None, None)  # (file stamp, values): every page render asks for the settings
-
-
 def load() -> dict:
     """The saved settings; a missing file, an unknown key or a bad value falls back to the default."""
-    global _cache
     try:
-        st = FILE.stat()
-        stamp = (str(FILE), st.st_mtime_ns, st.st_size)
-    except OSError:
-        stamp = (str(FILE), None, None)
-    if _cache[0] != stamp:
-        try:
-            saved = json.loads(FILE.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return dict(DEFAULTS)  # not cached: a file that was only locked is read again next time
-        _cache = (stamp, {k: saved[k] if k in saved and _valid(k, saved[k]) else d for k, d in DEFAULTS.items()})
-    return dict(_cache[1])
+        saved = json.loads(FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        saved = {}
+    return {k: saved[k] if k in saved and _valid(k, saved[k]) else d for k, d in DEFAULTS.items()}
 
 
 def save(values: dict) -> None:

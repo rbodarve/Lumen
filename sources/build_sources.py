@@ -81,14 +81,18 @@ def html_file(p: Path):
 
 
 # ---------- Markdown / notebooks ----------
-def md_file(p: Path):
-    t = p.read_text(encoding="utf-8", errors="replace")
+def md_heads(t: str):
     heads, fence = [], False
     for line in t.splitlines():
         if line.lstrip().startswith("```"): fence = not fence
         m = None if fence else re.match(r"^(#{1,3})\s+(.+)", line)
         if m: heads.append((len(m.group(1)) - 1, re.sub(r"[`*_]|\{#.*\}", "", m.group(2)).strip()))
-    return t, heads
+    return heads
+
+
+def md_file(p: Path):
+    t = p.read_text(encoding="utf-8", errors="replace")
+    return t, md_heads(t)
 
 
 def ipynb_file(p: Path):
@@ -98,14 +102,10 @@ def ipynb_file(p: Path):
         src = "".join(c.get("source", []))
         if c.get("cell_type") == "markdown":
             parts.append(src)
-            heads += md_file_str(src)
+            heads += md_heads(src)
         elif c.get("cell_type") == "code":
             parts.append("```python\n" + src + "\n```")
     return "\n\n".join(parts), heads
-
-
-def md_file_str(s):
-    return [(len(m.group(1)) - 1, m.group(2).strip()) for m in re.finditer(r"^(#{1,3})\s+(.+)$", s, re.M)]
 
 
 def one_file(p: Path):

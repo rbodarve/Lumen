@@ -200,8 +200,7 @@ def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = N
             f"<tr><td>Streak</td><td>{stats['streak']} day(s) with 10+ minutes</td></tr>"
             + (f"<tr><td>Exercises</td><td>{stats['exercises_attempted']} of {stats['exercises_total']} attempted"
                f" ({stats.get('exercises_needed', 0)} needed the solution)</td></tr>" if stats.get("exercises_total") else "")
-            + f""
-            f"<tr><td>Flashcards due</td><td>{stats['cards_due']}</td></tr>"
+            + f"<tr><td>Flashcards due</td><td>{stats['cards_due']}</td></tr>"
             f"<tr><td>Pace</td><td>{e(stats['pace'])} You're in week {int(stats['actual_week'])}; "
             f"the plan puts you in week {int(stats['expected_week'])}.</td></tr>"
             f"<tr><td>Plan</td><td>started {e(stats['start'])}, {stats['total_weeks']} weeks, "

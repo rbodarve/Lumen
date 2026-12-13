@@ -19,10 +19,6 @@ class Question:
     explain: str = ""
     source: dict | None = None
 
-    @property
-    def key(self) -> str:
-        return f"{self.lesson_id}:{self.id}"
-
 
 def normalize(s: str) -> str:
     s = re.sub(r"\s+", " ", str(s).strip().lower())
