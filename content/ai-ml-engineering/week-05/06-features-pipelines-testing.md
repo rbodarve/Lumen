@@ -72,8 +72,8 @@ and loaded in production, where the same preprocessing then runs automatically.
 vector of word counts: one column per vocabulary word, most of them 0 (a *sparse* matrix). Word order is lost.
 
 **TF-IDF** (`TfidfVectorizer`) rescales the counts: a word's weight rises with how often it appears in *this*
-text (term frequency) and falls with how many texts contain it (inverse document frequency). So "the" gets
-almost no weight and "refund" gets a lot. Each row is then normalised to unit length, so the dot product of two
+text (term frequency) and falls with how many texts contain it (inverse document frequency). So one "the"
+counts for less than one "refund". Each row is then normalised to unit length, so the dot product of two
 rows is their **cosine similarity** (week 3).
 
 ```python
@@ -83,8 +83,12 @@ text_model.fit(train_texts, train_labels)
 text_model.predict(["the app crashes on login"])
 ```
 
+One detail to know: in the textbook formula, a word that appears in every text gets weight 0. scikit-learn's version never
+lets the IDF factor fall below 1, so a "the" repeated many times in a text can still get a large weight. `stop_words="english"` removes such
+words, and `sublinear_tf=True` softens the effect of repeats.
+
 TF-IDF + logistic regression is a strong, fast, cheap text-classification baseline, and TF-IDF-style
-keyword search (BM25) is still used next to embeddings in RAG systems (week 10). Embeddings (week 8) fix its
+keyword search (BM25) is still used next to embeddings in RAG systems (week 9). Embeddings (week 9) fix its
 main weakness: "car" and "automobile" share no words, so bag-of-words sees no similarity between them at all.
 
 ## Testing ML code
@@ -116,8 +120,8 @@ def test_name_does_not_change_prediction(model, customer):
     assert model.predict_proba(to_frame(customer))[0, 1] == model.predict_proba(to_frame(other))[0, 1]
 ```
 
-These carry straight over to LLM applications: invariance ("rephrasing the question shouldn't change the
-answer's facts"), directional ("adding 'urgent!!' shouldn't change the routed department"), minimum
+These carry straight over to LLM applications: invariance ("adding 'urgent!!' shouldn't change the
+routed department"), directional ("adding 'our whole site is down' shouldn't lower the ticket's priority"), minimum
 functionality (a golden set of must-pass prompts), and evaluation thresholds in CI. You'll build exactly
 that in week 11.
 

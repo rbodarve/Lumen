@@ -2,19 +2,19 @@ questions:
   - id: q1
     type: mcq
     prompt: "Why use one-hot encoding for a 'colour' column instead of red=1, green=2, blue=3?"
-    choices: ["It uses less memory", "Integers invent an order and distances that the model takes literally",
-              "scikit-learn can't read integers", "One-hot removes missing values"]
+    choices: ["One-hot columns use less memory than a single integer column", "Integers invent an order and distances that the model takes literally",
+              "scikit-learn models can't be trained on integer columns", "One-hot encoding fills in the missing values automatically"]
     answer: 1
     explain: "One column per category lets each category have its own weight with no fake ordering."
     source: {id: python-data-science-handbook, scope: "Notebook 5.04: categorical features"}
 
   - id: q2
     type: mcq
-    prompt: "In TF-IDF, why does a word like 'the' get almost no weight?"
-    choices: ["It's short", "It appears in nearly every document, so its inverse document frequency is tiny",
-              "It's removed by the tokenizer", "It's always misspelled"]
+    prompt: "In TF-IDF, why does one 'the' count for less than one 'refund'?"
+    choices: ["Short words are scaled down by their number of letters", "It appears in nearly every document, so its inverse document frequency is low",
+              "The default tokenizer removes it before anything is counted", "It appears many times in one text, which lowers its term frequency"]
     answer: 1
-    explain: "IDF falls as more documents contain the word."
+    explain: "IDF falls as more documents contain the word. (In scikit-learn it never falls below 1, so a much-repeated 'the' can still weigh a lot.)"
 
   - id: q3
     type: mcq
@@ -33,8 +33,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "What's the main weakness of bag-of-words compared with embeddings?"
-    choices: ["It's too slow", "It sees no similarity between different words with the same meaning",
-              "It can't handle long texts", "It needs a GPU"]
+    choices: ["It's much slower to compute than a neural embedding", "It sees no similarity between different words with the same meaning",
+              "It can't represent texts longer than a few hundred words", "It needs labelled data to build its vocabulary"]
     answer: 1
     explain: "'car' and 'automobile' share no columns; embeddings place them close together."
 

@@ -63,8 +63,8 @@ For **multi-class** problems, precision and recall are computed per class and th
 
 ## Thresholds: trading precision for recall
 
-Most classifiers output a score or probability (`predict_proba`), and `predict` just applies a threshold of 0.5.
-You can choose a different one:
+Most classifiers output a score or probability (`predict_proba`), and for two classes `predict` just applies a
+threshold of 0.5. You can choose a different one:
 
 - **Lower threshold:** flag more cases, so recall rises and precision usually falls (more false alarms).
 - **Higher threshold:** flag fewer, surer cases, so precision rises and recall falls.
@@ -92,7 +92,8 @@ For true values $y = [3, 5, 2, 8]$ and predictions $\hat{y} = [2.5, 5, 4, 7]$:
 | **R²** | $1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$ | 0.75 | share of variance explained; 1 is perfect, 0 = predicting the mean |
 
 Use MAE when every unit of error costs the same, RMSE when big misses are disproportionately bad, and R²
-to compare across problems. R² can be negative: a model worse than always predicting the mean.
+when you want a score without units. R² can be negative: a model worse than always predicting the mean. Be careful when you
+compare R² between datasets: it depends on how spread out the target is, so the same size of error can give very different values.
 
 ## Choosing a metric
 

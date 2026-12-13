@@ -126,6 +126,7 @@ No `y` anywhere: `fit` learns from `X` alone.
 - Estimator API: instantiate with hyperparameters, then `fit`, `predict`, `score`. Learned parameters end in `_`.
 - k-NN votes among the nearest training points; logistic regression is a linear layer + softmax, with `predict_proba`.
 - Transformers: `fit` on training data, then `transform` both sets. `make_pipeline` chains them with a model.
-- Scaling matters for gradient-trained models such as logistic regression.
+- Scaling matters for gradient-trained models such as logistic regression, and for distance-based ones such as k-NN, where the
+  feature with the largest numbers dominates the distance (on the breast-cancer split, scaling lifts k-NN from 0.916 to 0.951).
 
 **Read next:** PDSH notebook 5.02, Introducing Scikit-Learn.

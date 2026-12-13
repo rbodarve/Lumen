@@ -21,7 +21,7 @@ This lesson shows why, and how to split data so your scores are honest.
 
 ## Why you need unseen data
 
-A 1-nearest-neighbour classifier on the digits data (from lesson 2's split):
+A 1-nearest-neighbour classifier on the digits data, split the same way as in lesson 2:
 
 ```python
 from sklearn.datasets import load_digits

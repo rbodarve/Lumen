@@ -17,8 +17,8 @@ questions:
   - id: q3
     type: mcq
     prompt: "90% of emails in your data are not spam. A model reaches 91% accuracy. What should you conclude?"
-    choices: ["It's excellent", "It barely beats always predicting 'not spam' (90%)",
-              "Accuracy can't be computed for spam", "It's overfitting"]
+    choices: ["It's excellent: more than nine in ten emails are right", "It barely beats always predicting 'not spam' (90%)",
+              "Accuracy can't be computed when one class is rare", "It's overfitting, because 91% is higher than 90%"]
     answer: 1
     explain: "The majority-class baseline already gets 90%, so compare against it."
     source: {id: eyan-first-rule-of-ml, scope: "Start without machine learning"}

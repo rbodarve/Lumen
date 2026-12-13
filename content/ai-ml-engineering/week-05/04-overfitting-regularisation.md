@@ -111,13 +111,14 @@ zero, performing feature selection. Use it when you suspect only a few of many f
 
 ## The same idea in deep learning
 
-- **Weight decay** is L2 regularisation for neural networks (the "W" in the AdamW optimiser).
+- **Weight decay** shrinks every weight a little at each step. With plain SGD that's the same as L2 regularisation; with Adam it
+  isn't, because Adam rescales the penalty's gradient. AdamW (the "W") applies the decay separately, which works better.
 - **Early stopping**: watch validation loss during training and stop (or keep the checkpoint) when it
   starts rising, even though training loss is still falling.
 - **Dropout** randomly switches off units during training so the network can't rely on any single one.
 - **More data** is the most reliable regulariser of all.
 
-When you fine-tune an LLM on a small dataset (week 12), the classic symptom is exactly the table above:
+When you fine-tune an LLM on a small dataset (week 8), the classic symptom is exactly the table above:
 training loss keeps dropping while validation loss turns upward after an epoch or two. The model starts
 reciting training examples and gets worse at everything else.
 

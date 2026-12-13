@@ -66,7 +66,7 @@ because it's a matrix) and `y` a 1-D array of length `n_samples`.
 
 LLMs fit this picture too. Pre-training is "self-supervised": the label is simply the next token of the
 text, so labels come free with any text. Fine-tuning on question/answer pairs is ordinary supervised
-learning, and embedding models (week 8) power clustering and search.
+learning, and embedding models (week 9) power clustering and search.
 
 ## The first rule: start without machine learning
 

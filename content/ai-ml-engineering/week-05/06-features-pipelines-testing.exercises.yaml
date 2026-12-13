@@ -103,7 +103,7 @@ exercises:
       "Money taken two times" shares no words with the training data. Its TF-IDF vector is all zeros, and
       the probabilities come out about 0.35 / 0.35 / 0.30: a guess (it happens to say "bug"). "Two deductions
       appeared on my statement" matches only "my", which appears in every class, and gets routed to "howto". That's the synonym
-      problem that embeddings (week 8) and LLM-based classifiers solve.
+      problem that embeddings (week 9) and LLM-based classifiers solve.
 
   - id: e3
     title: "Behavioural test helpers"

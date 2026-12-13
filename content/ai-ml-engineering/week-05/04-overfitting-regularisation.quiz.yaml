@@ -10,7 +10,7 @@ questions:
   - id: q2
     type: mcq
     prompt: "Training and validation errors are both high and close together. What will most likely help?"
-    choices: ["More training data", "A more flexible model or better features", "Stronger regularisation", "A smaller test set"]
+    choices: ["More training data of the same kind", "A more flexible model or better features", "Stronger regularisation (a larger α)", "A smaller test set"]
     answer: 1
     explain: "That's underfitting (high bias); more data and more regularisation won't fix it."
 
@@ -31,7 +31,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "In ridge regression, what happens as α becomes very large?"
-    choices: ["Weights grow", "Weights shrink towards 0 and the model underfits", "It becomes lasso", "Training error drops to 0"]
+    choices: ["Weights grow and the model overfits more", "Weights shrink towards 0 and the model underfits", "Some weights become exactly 0, as in lasso", "Training error drops to 0"]
     answer: 1
     explain: "The penalty dominates the fit, flattening the model."
 

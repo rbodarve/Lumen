@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "A 1-nearest-neighbour model scores 1.0 on its training data. What does that tell you?"
-    choices: ["It's a perfect model", "Almost nothing: each training point's nearest neighbour is itself",
-              "It will score 1.0 on the test set", "It's underfitting"]
+    choices: ["It's a perfect model: it has learned the pattern completely", "Almost nothing: each training point's nearest neighbour is itself",
+              "It will score 1.0 on the test set too, if the split was random", "It's underfitting, so a larger k would fit the training data better"]
     answer: 1
     explain: "Training scores reward memorising; only held-out data measures generalisation."
     source: {id: python-data-science-handbook, scope: "Notebook 5.03: model validation the wrong way"}
@@ -11,16 +11,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "You try 20 hyperparameter settings and pick the one with the best validation score. Why is that score optimistic?"
-    choices: ["Validation sets are always too small", "You selected the setting that happened to do best on that data",
-              "Cross-validation adds bias", "It isn't optimistic"]
+    choices: ["Validation sets are always too small to give a useful score", "You selected the setting that happened to do best on that data",
+              "The model was trained on the validation data 20 times", "It isn't optimistic: the best score is the most accurate one"]
     answer: 1
     explain: "Selection makes the winner's score partly luck; that's why the test set is kept for one final estimate."
 
   - id: q3
     type: mcq
     prompt: "You standardise the whole dataset, then split into train and test. What's wrong?"
-    choices: ["Nothing", "Leakage: the test data's statistics influenced training",
-              "Standardising removes information", "The split must come from pandas"]
+    choices: ["Nothing, as long as both parts use the same scaler", "Leakage: the test data's statistics influenced training",
+              "Standardising removes information the model needs", "The labels should have been standardised as well"]
     answer: 1
     explain: "Fit preprocessing on training data only, e.g. inside a Pipeline."
 
@@ -33,8 +33,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "You predict next month's sales from past months. How should you split?"
-    choices: ["Random shuffle", "By time: train on earlier months, test on later ones",
-              "Stratify by sales", "Use the test set for training too"]
+    choices: ["Randomly: shuffle all months, then take 20% for testing", "By time: train on earlier months, test on later ones",
+              "Stratified: keep the share of high-sales months equal", "By size: train on low-sales months, test on high ones"]
     answer: 1
     explain: "A random split lets the model learn from the future (leakage). Use TimeSeriesSplit."
 
