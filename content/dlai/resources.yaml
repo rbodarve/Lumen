@@ -67,7 +67,7 @@ resources:
     format: pdf
     url: https://www.deeplearning.ai/resources/
     local_file: library/deeplearning-ai/machine-learning-yearning.pdf
-    notes: "Practical advice on error analysis and structuring ML projects. Fits evaluation (week 11)."
+    notes: "Practical advice on error analysis and structuring ML projects."
     cost: free
     downloaded: true
 
@@ -182,7 +182,7 @@ resources:
     length: "11h30m"
     level: beginner
     url: https://www.deeplearning.ai/courses/ai-python-for-beginners
-    cost: check
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-math-for-ml
     weeks: [3]
@@ -193,7 +193,7 @@ resources:
     level: beginner
     url: https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science
     notes: "Too long to take in full at your pace. Use only the modules matching each lesson."
-    cost: check
+    cost: "PAID after the first module (Coursera subscription) (checked 2026-12-13)"
 
   - id: dlai-ml-specialization
     weeks: [4]
@@ -203,7 +203,7 @@ resources:
     length: "94h58m (use selectively)"
     level: beginner
     url: https://www.deeplearning.ai/specializations/machine-learning
-    cost: check
+    cost: "PAID (Pro membership); no free access stated (checked 2026-12-13)"
 
   - id: dlai-dl-specialization
     weeks: [5]
@@ -213,7 +213,7 @@ resources:
     length: "127h29m (use selectively, mainly Course 1)"
     level: intermediate
     url: https://www.deeplearning.ai/specializations/deep-learning
-    cost: check
+    cost: "PAID (Pro membership); no free access stated (checked 2026-12-13)"
 
   - id: dlai-attention-transformers
     weeks: [7]
@@ -223,7 +223,7 @@ resources:
     length: "1h16m"
     level: beginner
     url: https://www.deeplearning.ai/courses/attention-in-transformers-concepts-and-code-in-pytorch
-    cost: check
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-genai-with-llms
     weeks: [8, 9, 10]
@@ -233,7 +233,7 @@ resources:
     length: "13h18m"
     level: intermediate
     url: https://www.deeplearning.ai/courses/generative-ai-with-llms
-    cost: check
+    cost: "PAID after the first module (Coursera subscription) (checked 2026-12-13)"
 
   - id: dlai-post-training
     weeks: [10]
@@ -243,7 +243,7 @@ resources:
     length: "1h26m"
     level: intermediate
     url: https://www.deeplearning.ai/courses/post-training-of-llms
-    cost: check
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-pydantic-llm
     weeks: [12]
@@ -254,7 +254,7 @@ resources:
     level: intermediate
     url: https://www.deeplearning.ai/courses/pydantic-for-llm-workflows
     notes: "Structured outputs. Notebooks may need paid API access to run, so watch and read the code only."
-    cost: check
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-rag
     weeks: [13, 14, 15, 16, 17]
@@ -264,7 +264,7 @@ resources:
     length: "26h3m"
     level: intermediate
     url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
-    cost: check
+    cost: "PAID after the first module (checked 2026-12-13)"
 
   - id: dlai-advanced-retrieval-chroma
     weeks: [18]
@@ -274,7 +274,7 @@ resources:
     length: "1h2m"
     level: intermediate
     url: https://www.deeplearning.ai/courses/advanced-retrieval-for-ai
-    cost: check
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-agentic-ai
     weeks: [19, 20]
@@ -284,7 +284,7 @@ resources:
     length: "9h55m"
     level: intermediate
     url: https://www.deeplearning.ai/courses/agentic-ai
-    cost: check
+    cost: "videos free to audit; quizzes and labs need Pro (checked 2026-12-13)"
 
   - id: dlai-guardrails
     weeks: [22]
@@ -294,7 +294,7 @@ resources:
     length: "1h42m"
     level: beginner
     url: https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails
-    cost: check
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-vllm
     weeks: [22]
@@ -304,7 +304,7 @@ resources:
     length: "1h38m"
     level: intermediate
     url: https://www.deeplearning.ai/courses/fast-and-efficient-llm-inference-with-vllm
-    cost: check
+    cost: "free access not stated; quizzes and projects need Pro (checked 2026-12-13)"
 
   # ---------- For building the app (for you, not course content) ----------
 
@@ -316,19 +316,19 @@ resources:
     length: "2h"
     level: intermediate
     url: https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant
-    notes: "Watch before Phase A. Helps you steer our build sessions and use fewer Pro limits."
-    cost: check
+    notes: "How to steer a coding agent: context, planning, and review of its changes."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-spec-driven
     weeks: [24]
     title: "Spec-Driven Development with Coding Agents"
     provider: DeepLearning.AI + JetBrains
     role: app_building
-    length: "1h16m"
+    length: "1h26m"
     level: beginner
     url: https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents
     notes: "Writing clear specs before coding. Fits the plan-first build approach."
-    cost: check
+    cost: "free access not stated; quizzes and projects need Pro (checked 2026-12-13)"
 
   # ---------- Short courses on agents and memory (online) ----------
 
@@ -338,9 +338,9 @@ resources:
     author: "DeepLearning.AI + Anthropic"
     role: video_companion
     url: https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic
-    level: optional
-    notes: "1h58m short course. Online only; cost: check."
-    cost: check
+    level: intermediate
+    notes: "1h58m short course. Online only."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
     downloaded: false
 
   - id: dlai-agentic-memory-langgraph
@@ -349,9 +349,9 @@ resources:
     author: "DeepLearning.AI + LangChain"
     role: video_companion
     url: https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph
-    level: optional
-    notes: "1h24m short course: semantic, episodic, procedural memory. Online only; cost: check."
-    cost: check
+    level: intermediate
+    notes: "1h24m short course: semantic, episodic, procedural memory. Online only."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
     downloaded: false
 
   # ---------- The Batch research summaries (online; save with Print to PDF for offline) ----------

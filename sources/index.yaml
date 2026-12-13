@@ -4,7 +4,7 @@ anthropic-building-effective-agents:
   map_entries: 28
   method: pdf
   text: sources/text/anthropic-building-effective-agents.txt
-  words: 3041
+  words: 3042
 anthropic-context-engineering:
   map: sources/maps/anthropic-context-engineering.map.txt
   map_entries: 9
@@ -16,121 +16,121 @@ breunig-contexts-fail:
   map_entries: 7
   method: pdf
   text: sources/text/breunig-contexts-fail.txt
-  words: 1656
+  words: 1660
 breunig-fix-context:
   map: sources/maps/breunig-fix-context.map.txt
   map_entries: 9
   method: pdf
   text: sources/text/breunig-fix-context.txt
-  words: 2278
+  words: 2281
 chip-agents:
   map: sources/maps/chip-agents.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/chip-agents.txt
-  words: 9273
+  words: 9294
 chip-distribution-shifts:
   map: sources/maps/chip-distribution-shifts.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/chip-distribution-shifts.txt
-  words: 14743
+  words: 14794
 chip-genai-platform:
   map: sources/maps/chip-genai-platform.map.txt
   map_entries: 26
   method: pdf
   text: sources/text/chip-genai-platform.txt
-  words: 9340
+  words: 9368
 chip-llm-engineering:
   map: sources/maps/chip-llm-engineering.map.txt
   map_entries: 23
   method: pdf
   text: sources/text/chip-llm-engineering.txt
-  words: 5899
+  words: 5903
 chip-model-routing:
   map: sources/maps/chip-model-routing.map.txt
   map_entries: 12
   method: pdf
   text: sources/text/chip-model-routing.txt
-  words: 2698
+  words: 2704
 chip-multimodal:
   map: sources/maps/chip-multimodal.map.txt
   map_entries: 31
   method: pdf
   text: sources/text/chip-multimodal.txt
-  words: 5623
+  words: 5643
 chip-open-challenges:
   map: sources/maps/chip-open-challenges.map.txt
   map_entries: 14
   method: pdf
   text: sources/text/chip-open-challenges.txt
-  words: 4153
+  words: 4164
 chip-pitfalls:
   map: sources/maps/chip-pitfalls.map.txt
   map_entries: 11
   method: pdf
   text: sources/text/chip-pitfalls.txt
-  words: 2218
+  words: 2225
 chip-rlhf:
   map: sources/maps/chip-rlhf.map.txt
   map_entries: 16
   method: pdf
   text: sources/text/chip-rlhf.txt
-  words: 7002
+  words: 7072
 chip-sampling:
   map: sources/maps/chip-sampling.map.txt
   map_entries: 14
   method: pdf
   text: sources/text/chip-sampling.txt
-  words: 3573
+  words: 3577
 dlai-career-ebook:
   map: sources/maps/dlai-career-ebook.map.txt
   map_entries: 90
   method: pdf
   text: sources/text/dlai-career-ebook.txt
-  words: 8292
+  words: 8320
 dlai-mly:
   map: sources/maps/dlai-mly.map.txt
   map_entries: 100
   method: pdf
   text: sources/text/dlai-mly.txt
-  words: 26187
+  words: 26215
 dlai-slides-ai4e:
   map: sources/maps/dlai-slides-ai4e.map.txt
   map_entries: 307
   method: folder (4 files)
   text: sources/text/dlai-slides-ai4e.txt
-  words: 4267
+  words: 4292
 dlai-slides-dls:
   map: sources/maps/dlai-slides-dls.map.txt
   map_entries: 885
   method: folder (21 files)
   text: sources/text/dlai-slides-dls.txt
-  words: 15907
+  words: 16157
 dlai-slides-gans:
   map: sources/maps/dlai-slides-gans.map.txt
   map_entries: 954
   method: folder (10 files)
   text: sources/text/dlai-slides-gans.txt
-  words: 13997
+  words: 14611
 dlai-slides-math:
   map: sources/maps/dlai-slides-math.map.txt
   map_entries: 326
   method: folder (7 files)
   text: sources/text/dlai-slides-math.txt
-  words: 136485
+  words: 143266
 dlai-slides-mls:
   map: sources/maps/dlai-slides-mls.map.txt
   map_entries: 865
   method: folder (10 files)
   text: sources/text/dlai-slides-mls.txt
-  words: 20525
+  words: 22592
 dlai-slides-nlp:
   map: sources/maps/dlai-slides-nlp.map.txt
   map_entries: 1464
   method: folder (16 files)
   text: sources/text/dlai-slides-nlp.txt
-  words: 26813
+  words: 27949
 dspy-docs:
   map: sources/maps/dspy-docs.map.txt
   map_entries: 1004
@@ -148,7 +148,7 @@ eyan-abstractive:
   map_entries: 9
   method: pdf
   text: sources/text/eyan-abstractive.txt
-  words: 4840
+  words: 4870
 eyan-attention:
   map: sources/maps/eyan-attention.map.txt
   map_entries: 10
@@ -160,7 +160,7 @@ eyan-challenges-after-deploying-machine-learn:
   map_entries: 10
   method: pdf
   text: sources/text/eyan-challenges-after-deploying-machine-learn.txt
-  words: 2956
+  words: 2958
 eyan-conf-lessons:
   map: sources/maps/eyan-conf-lessons.map.txt
   map_entries: 9
@@ -172,7 +172,7 @@ eyan-design-patterns:
   map_entries: 5
   method: pdf
   text: sources/text/eyan-design-patterns.txt
-  words: 2751
+  words: 2753
 eyan-eval-process:
   map: sources/maps/eyan-eval-process.map.txt
   map_entries: 3
@@ -184,43 +184,43 @@ eyan-evals:
   map_entries: 12
   method: pdf
   text: sources/text/eyan-evals.txt
-  words: 6843
+  words: 6855
 eyan-first-rule-of-ml:
   map: sources/maps/eyan-first-rule-of-ml.map.txt
   map_entries: 8
   method: pdf
   text: sources/text/eyan-first-rule-of-ml.txt
-  words: 1693
+  words: 1695
 eyan-how-to-keep-learning:
   map: sources/maps/eyan-how-to-keep-learning.map.txt
   map_entries: 2
   method: pdf
   text: sources/text/eyan-how-to-keep-learning.txt
-  words: 1440
+  words: 1441
 eyan-labeling-guidelines:
   map: sources/maps/eyan-labeling-guidelines.map.txt
   map_entries: 6
   method: pdf
   text: sources/text/eyan-labeling-guidelines.txt
-  words: 1289
+  words: 1290
 eyan-llm-evaluators:
   map: sources/maps/eyan-llm-evaluators.map.txt
   map_entries: 10
   method: pdf
   text: sources/text/eyan-llm-evaluators.txt
-  words: 10152
+  words: 10185
 eyan-llm-lessons:
   map: sources/maps/eyan-llm-lessons.map.txt
   map_entries: 70
   method: pdf
   text: sources/text/eyan-llm-lessons.txt
-  words: 14349
+  words: 14357
 eyan-llm-patterns:
   map: sources/maps/eyan-llm-patterns.map.txt
   map_entries: 12
   method: pdf
   text: sources/text/eyan-llm-patterns.txt
-  words: 13498
+  words: 13514
 eyan-llm-problems:
   map: sources/maps/eyan-llm-problems.map.txt
   map_entries: 4
@@ -244,7 +244,7 @@ eyan-practical-guide-to-maintaining-machine-l:
   map_entries: 12
   method: pdf
   text: sources/text/eyan-practical-guide-to-maintaining-machine-l.txt
-  words: 3440
+  words: 3442
 eyan-product-evals:
   map: sources/maps/eyan-product-evals.map.txt
   map_entries: 6
@@ -256,7 +256,7 @@ eyan-prompting:
   map_entries: 15
   method: pdf
   text: sources/text/eyan-prompting.txt
-  words: 3681
+  words: 3683
 eyan-qa-evals:
   map: sources/maps/eyan-qa-evals.map.txt
   map_entries: 6
@@ -268,37 +268,37 @@ eyan-search-query-matching:
   map_entries: 10
   method: pdf
   text: sources/text/eyan-search-query-matching.txt
-  words: 4420
+  words: 4435
 eyan-setting-up-python-project-for-automation:
   map: sources/maps/eyan-setting-up-python-project-for-automation.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/eyan-setting-up-python-project-for-automation.txt
-  words: 3268
+  words: 3282
 eyan-synthetic:
   map: sources/maps/eyan-synthetic.map.txt
   map_entries: 6
   method: pdf
   text: sources/text/eyan-synthetic.txt
-  words: 8817
+  words: 8847
 eyan-testing-ml:
   map: sources/maps/eyan-testing-ml.map.txt
   map_entries: 191
   method: pdf
   text: sources/text/eyan-testing-ml.txt
-  words: 2850
+  words: 2851
 eyan-testing-pipelines:
   map: sources/maps/eyan-testing-pipelines.map.txt
   map_entries: 10
   method: pdf
   text: sources/text/eyan-testing-pipelines.txt
-  words: 3913
+  words: 3915
 eyan-unit-testing-ml:
   map: sources/maps/eyan-unit-testing-ml.map.txt
   map_entries: 5
   method: pdf
   text: sources/text/eyan-unit-testing-ml.txt
-  words: 1826
+  words: 1828
 fsdl-agents:
   map: sources/maps/fsdl-agents.map.txt
   map_entries: 18
@@ -400,97 +400,97 @@ grootendorst-quantization:
   map_entries: 24
   method: pdf
   text: sources/text/grootendorst-quantization.txt
-  words: 4530
+  words: 4544
 hamel-adversarial-validation:
   map: sources/maps/hamel-adversarial-validation.map.txt
   map_entries: 4
   method: pdf
   text: sources/text/hamel-adversarial-validation.txt
-  words: 698
+  words: 708
 hamel-ai-product-engineering:
   map: sources/maps/hamel-ai-product-engineering.map.txt
   map_entries: 2
   method: pdf
   text: sources/text/hamel-ai-product-engineering.txt
-  words: 513
+  words: 518
 hamel-eval-smell:
   map: sources/maps/hamel-eval-smell.map.txt
   map_entries: 7
   method: pdf
   text: sources/text/hamel-eval-smell.txt
-  words: 3002
+  words: 3030
 hamel-eval-tools:
   map: sources/maps/hamel-eval-tools.map.txt
   map_entries: 16
   method: pdf
   text: sources/text/hamel-eval-tools.txt
-  words: 1415
+  words: 1418
 hamel-evals-faq:
   map: sources/maps/hamel-evals-faq.map.txt
   map_entries: 130
   method: pdf
   text: sources/text/hamel-evals-faq.txt
-  words: 14714
+  words: 14729
 hamel-field-guide:
   map: sources/maps/hamel-field-guide.map.txt
   map_entries: 28
   method: pdf
   text: sources/text/hamel-field-guide.txt
-  words: 6464
+  words: 6468
 hamel-finetuning-valuable:
   map: sources/maps/hamel-finetuning-valuable.map.txt
   map_entries: 10
   method: pdf
   text: sources/text/hamel-finetuning-valuable.txt
-  words: 579
+  words: 582
 hamel-inspect-ai:
   map: sources/maps/hamel-inspect-ai.map.txt
   map_entries: 38
   method: pdf
   text: sources/text/hamel-inspect-ai.txt
-  words: 2913
+  words: 2917
 hamel-llm-judge:
   map: sources/maps/hamel-llm-judge.map.txt
   map_entries: 63
   method: pdf
   text: sources/text/hamel-llm-judge.txt
-  words: 7645
+  words: 7652
 hamel-llm-latency:
   map: sources/maps/hamel-llm-latency.map.txt
   map_entries: 16
   method: pdf
   text: sources/text/hamel-llm-latency.txt
-  words: 2806
+  words: 2821
 hamel-rag-not-dead:
   map: sources/maps/hamel-rag-not-dead.map.txt
   map_entries: 4
   method: pdf
   text: sources/text/hamel-rag-not-dead.txt
-  words: 612
+  words: 620
 hamel-show-me-the-prompt:
   map: sources/maps/hamel-show-me-the-prompt.map.txt
   map_entries: 19
   method: pdf
   text: sources/text/hamel-show-me-the-prompt.txt
-  words: 4532
+  words: 4536
 hamel-tokenizer-gotchas:
   map: sources/maps/hamel-tokenizer-gotchas.map.txt
   map_entries: 19
   method: pdf
   text: sources/text/hamel-tokenizer-gotchas.txt
-  words: 692
+  words: 697
 hamel-vllm-large-models:
   map: sources/maps/hamel-vllm-large-models.map.txt
   map_entries: 8
   method: pdf
   text: sources/text/hamel-vllm-large-models.txt
-  words: 961
+  words: 968
 hamel-your-product-needs-evals:
   map: sources/maps/hamel-your-product-needs-evals.map.txt
   map_entries: 22
   method: pdf
   text: sources/text/hamel-your-product-needs-evals.txt
-  words: 3939
+  words: 3946
 instructor-concepts:
   map: sources/maps/instructor-concepts.map.txt
   map_entries: 346
@@ -532,115 +532,115 @@ lilog-adversarial:
   map_entries: 14
   method: pdf
   text: sources/text/lilog-adversarial.txt
-  words: 7152
+  words: 7223
 lilog-agents:
   map: sources/maps/lilog-agents.map.txt
   map_entries: 16
   method: pdf
   text: sources/text/lilog-agents.txt
-  words: 6692
+  words: 6699
 lilog-attention:
   map: sources/maps/lilog-attention.map.txt
   map_entries: 22
   method: pdf
   text: sources/text/lilog-attention.txt
-  words: 4551
+  words: 4578
 lilog-dl-overview:
   map: sources/maps/lilog-dl-overview.map.txt
   map_entries: 12
   method: pdf
   text: sources/text/lilog-dl-overview.txt
-  words: 2528
+  words: 2529
 lilog-generalized-lm:
   map: sources/maps/lilog-generalized-lm.map.txt
   map_entries: 38
   method: pdf
   text: sources/text/lilog-generalized-lm.txt
-  words: 8018
+  words: 8095
 lilog-hallucination:
   map: sources/maps/lilog-hallucination.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/lilog-hallucination.txt
-  words: 6445
+  words: 6452
 lilog-harness:
   map: sources/maps/lilog-harness.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/lilog-harness.txt
-  words: 6858
+  words: 6871
 lilog-human-data:
   map: sources/maps/lilog-human-data.map.txt
   map_entries: 12
   method: pdf
   text: sources/text/lilog-human-data.txt
-  words: 4424
+  words: 4494
 lilog-inference-opt:
   map: sources/maps/lilog-inference-opt.map.txt
   map_entries: 22
   method: pdf
   text: sources/text/lilog-inference-opt.txt
-  words: 6558
+  words: 6602
 lilog-odqa:
   map: sources/maps/lilog-odqa.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/lilog-odqa.txt
-  words: 7144
+  words: 7226
 lilog-overfit:
   map: sources/maps/lilog-overfit.map.txt
   map_entries: 26
   method: pdf
   text: sources/text/lilog-overfit.txt
-  words: 4585
+  words: 4623
 lilog-prompt-engineering:
   map: sources/maps/lilog-prompt-engineering.map.txt
   map_entries: 17
   method: pdf
   text: sources/text/lilog-prompt-engineering.txt
-  words: 4568
+  words: 4586
 lilog-reward-hacking:
   map: sources/maps/lilog-reward-hacking.map.txt
   map_entries: 20
   method: pdf
   text: sources/text/lilog-reward-hacking.txt
-  words: 7990
+  words: 8024
 lilog-scaling-laws:
   map: sources/maps/lilog-scaling-laws.map.txt
   map_entries: 13
   method: pdf
   text: sources/text/lilog-scaling-laws.txt
-  words: 5424
+  words: 5529
 lilog-toxicity:
   map: sources/maps/lilog-toxicity.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/lilog-toxicity.txt
-  words: 4907
+  words: 4930
 lilog-train-large:
   map: sources/maps/lilog-train-large.map.txt
   map_entries: 16
   method: pdf
   text: sources/text/lilog-train-large.txt
-  words: 4611
+  words: 4645
 lilog-transformer-family-v2:
   map: sources/maps/lilog-transformer-family-v2.map.txt
   map_entries: 106
   method: pdf
   text: sources/text/lilog-transformer-family-v2.txt
-  words: 10042
+  words: 10261
 lilog-why-we-think:
   map: sources/maps/lilog-why-we-think.map.txt
   map_entries: 20
   method: pdf
   text: sources/text/lilog-why-we-think.txt
-  words: 8593
+  words: 8649
 lilog-word-embedding:
   map: sources/maps/lilog-word-embedding.map.txt
   map_entries: 14
   method: pdf
   text: sources/text/lilog-word-embedding.txt
-  words: 3990
+  words: 4051
 llama-cpp-docs:
   map: sources/maps/llama-cpp-docs.map.txt
   map_entries: 580
@@ -688,7 +688,7 @@ lmartin-context-engineering:
   map_entries: 9
   method: pdf
   text: sources/text/lmartin-context-engineering.txt
-  words: 1879
+  words: 1880
 mcp-docs:
   map: sources/maps/mcp-docs.map.txt
   map_entries: 4919
@@ -706,7 +706,7 @@ memgpt-paper:
   map_entries: 23
   method: pdf
   text: sources/text/memgpt-paper.txt
-  words: 8594
+  words: 8609
 mlabonne-llm-course:
   map: sources/maps/mlabonne-llm-course.map.txt
   map_entries: 29
@@ -856,151 +856,151 @@ mllm-data-curation:
   map_entries: 5
   method: pdf
   text: sources/text/mllm-data-curation.txt
-  words: 10181
+  words: 10184
 mllm-deploying-finetuned:
   map: sources/maps/mllm-deploying-finetuned.map.txt
   map_entries: 17
   method: pdf
   text: sources/text/mllm-deploying-finetuned.txt
-  words: 27006
+  words: 27013
 mllm-eval-deep-dive:
   map: sources/maps/mllm-eval-deep-dive.map.txt
   map_entries: 5
   method: pdf
   text: sources/text/mllm-eval-deep-dive.txt
-  words: 9274
+  words: 9277
 mllm-eval-text2sql:
   map: sources/maps/mllm-eval-text2sql.map.txt
   map_entries: 9
   method: pdf
   text: sources/text/mllm-eval-text2sql.txt
-  words: 9208
+  words: 9213
 mllm-finetune-in-prod:
   map: sources/maps/mllm-finetune-in-prod.map.txt
   map_entries: 12
   method: pdf
   text: sources/text/mllm-finetune-in-prod.txt
-  words: 7109
+  words: 7114
 mllm-finetuning-dead:
   map: sources/maps/mllm-finetuning-dead.map.txt
   map_entries: 6
   method: pdf
   text: sources/text/mllm-finetuning-dead.txt
-  words: 10352
+  words: 10357
 mllm-function-calling:
   map: sources/maps/mllm-function-calling.map.txt
   map_entries: 15
   method: pdf
   text: sources/text/mllm-function-calling.txt
-  words: 14100
+  words: 14103
 mllm-inspect-evals:
   map: sources/maps/mllm-inspect-evals.map.txt
   map_entries: 12
   method: pdf
   text: sources/text/mllm-inspect-evals.txt
-  words: 9771
+  words: 9776
 mllm-instrument-evaluate:
   map: sources/maps/mllm-instrument-evaluate.map.txt
   map_entries: 12
   method: pdf
   text: sources/text/mllm-instrument-evaluate.txt
-  words: 29001
+  words: 29006
 mllm-llms-command-line:
   map: sources/maps/mllm-llms-command-line.map.txt
   map_entries: 17
   method: pdf
   text: sources/text/mllm-llms-command-line.txt
-  words: 12912
+  words: 12915
 mllm-napkin-math-1:
   map: sources/maps/mllm-napkin-math-1.map.txt
   map_entries: 6
   method: pdf
   text: sources/text/mllm-napkin-math-1.txt
-  words: 10846
+  words: 10851
 mllm-napkin-math-2:
   map: sources/maps/mllm-napkin-math-2.map.txt
   map_entries: 4
   method: pdf
   text: sources/text/mllm-napkin-math-2.txt
-  words: 595
+  words: 597
 mllm-prompt-engineering:
   map: sources/maps/mllm-prompt-engineering.map.txt
   map_entries: 6
   method: pdf
   text: sources/text/mllm-prompt-engineering.txt
-  words: 10874
+  words: 10880
 mllm-rag-basics:
   map: sources/maps/mllm-rag-basics.map.txt
   map_entries: 6
   method: pdf
   text: sources/text/mllm-rag-basics.txt
-  words: 7847
+  words: 7852
 mllm-rag-beyond-basics:
   map: sources/maps/mllm-rag-beyond-basics.map.txt
   map_entries: 6
   method: pdf
   text: sources/text/mllm-rag-beyond-basics.txt
-  words: 10200
+  words: 10205
 mllm-rag-systematic:
   map: sources/maps/mllm-rag-systematic.map.txt
   map_entries: 5
   method: pdf
   text: sources/text/mllm-rag-systematic.txt
-  words: 798
+  words: 801
 mllm-when-why-finetune:
   map: sources/maps/mllm-when-why-finetune.map.txt
   map_entries: 18
   method: pdf
   text: sources/text/mllm-when-why-finetune.txt
-  words: 20365
+  words: 20370
 mml-book:
   map: sources/maps/mml-book.map.txt
   map_entries: 104
   method: pdf
   text: sources/text/mml-book.txt
-  words: 157354
+  words: 160832
 nu-ccadmacl:
   map: sources/maps/nu-ccadmacl.map.txt
   map_entries: 1174
   method: folder (108 files)
   text: sources/text/nu-ccadmacl.txt
-  words: 173957
+  words: 174274
 nu-ccdatscl:
   map: sources/maps/nu-ccdatscl.map.txt
   map_entries: 113
   method: folder (18 files)
   text: sources/text/nu-ccdatscl.txt
-  words: 29938
+  words: 30023
 nu-ccdeplrl:
   map: sources/maps/nu-ccdeplrl.map.txt
   map_entries: 1656
   method: folder (86 files)
   text: sources/text/nu-ccdeplrl.txt
-  words: 84527
+  words: 84951
 nu-ccinthci:
   map: sources/maps/nu-ccinthci.map.txt
   map_entries: 95
   method: folder (9 files)
   text: sources/text/nu-ccinthci.txt
-  words: 3575
+  words: 3614
 nu-ccmaclrl:
   map: sources/maps/nu-ccmaclrl.map.txt
   map_entries: 3247
   method: folder (156 files)
   text: sources/text/nu-ccmaclrl.txt
-  words: 350467
+  words: 353999
 nu-ccmaclrl-book-1:
   map: sources/maps/nu-ccmaclrl-book-1.map.txt
   map_entries: 55
   method: pdf
   text: sources/text/nu-ccmaclrl-book-1.txt
-  words: 24224
+  words: 26495
 nu-ccmaclrl-book-2:
   map: sources/maps/nu-ccmaclrl-book-2.map.txt
   map_entries: 127
   method: pdf
   text: sources/text/nu-ccmaclrl-book-2.txt
-  words: 153033
+  words: 153394
 nu-ccobjprg:
   map: sources/maps/nu-ccobjprg.map.txt
   map_entries: 69
@@ -1012,79 +1012,79 @@ nu-ccopsysl:
   map_entries: 411
   method: folder (16 files)
   text: sources/text/nu-ccopsysl.txt
-  words: 23213
+  words: 23306
 nu-ccprgg2l:
   map: sources/maps/nu-ccprgg2l.map.txt
   map_entries: 176
   method: folder (16 files)
   text: sources/text/nu-ccprgg2l.txt
-  words: 10965
+  words: 11022
 nu-ccrnflrl:
   map: sources/maps/nu-ccrnflrl.map.txt
   map_entries: 949
   method: folder (23 files)
   text: sources/text/nu-ccrnflrl.txt
-  words: 450722
+  words: 453086
 nu-ccrnflrl-book-1:
   map: sources/maps/nu-ccrnflrl-book-1.map.txt
   map_entries: 195
   method: pdf
   text: sources/text/nu-ccrnflrl-book-1.txt
-  words: 168116
+  words: 168777
 nu-ccrnflrl-book-2:
   map: sources/maps/nu-ccrnflrl-book-2.map.txt
   map_entries: 180
   method: pdf
   text: sources/text/nu-ccrnflrl-book-2.txt
-  words: 254531
+  words: 255603
 nu-ccsfen2l:
   map: sources/maps/nu-ccsfen2l.map.txt
   map_entries: 551
   method: folder (20 files)
   text: sources/text/nu-ccsfen2l.txt
-  words: 344180
+  words: 344569
 nu-ccsfen2l-book-1:
   map: sources/maps/nu-ccsfen2l-book-1.map.txt
   map_entries: 173
   method: pdf
   text: sources/text/nu-ccsfen2l-book-1.txt
-  words: 308053
+  words: 308121
 nu-ctapdevl:
   map: sources/maps/nu-ctapdevl.map.txt
   map_entries: 156
   method: folder (12 files)
   text: sources/text/nu-ctapdevl.txt
-  words: 4823
+  words: 4956
 nu-ctbasntl:
   map: sources/maps/nu-ctbasntl.map.txt
   map_entries: 280
   method: folder (28 files)
   text: sources/text/nu-ctbasntl.txt
-  words: 24526
+  words: 24778
 nu-cthasopl:
   map: sources/maps/nu-cthasopl.map.txt
   map_entries: 138
   method: folder (8 files)
   text: sources/text/nu-cthasopl.txt
-  words: 5099
+  words: 5243
 nu-ctinassl:
   map: sources/maps/nu-ctinassl.map.txt
   map_entries: 683
   method: folder (43 files)
   text: sources/text/nu-ctinassl.txt
-  words: 75041
+  words: 75163
 nu-ctinfmgl:
   map: sources/maps/nu-ctinfmgl.map.txt
   map_entries: 1579
   method: folder (42 files)
   text: sources/text/nu-ctinfmgl.txt
-  words: 601434
+  words: 603249
 nu-ctinfmgl-book-1:
   map: sources/maps/nu-ctinfmgl-book-1.map.txt
   map_entries: 320
   method: pdf
   text: sources/text/nu-ctinfmgl-book-1.txt
-  words: 549116
+  words: 550706
 ollama-docs:
   map: sources/maps/ollama-docs.map.txt
   map_entries: 471
@@ -1096,7 +1096,7 @@ pro-git-2e:
   map_entries: 123
   method: pdf
   text: sources/text/pro-git-2e.txt
-  words: 150624
+  words: 151271
 python-data-science-handbook:
   map: sources/maps/python-data-science-handbook.map.txt
   map_entries: 486
@@ -1114,7 +1114,7 @@ raschka-reasoning-llms:
   map_entries: 17
   method: pdf
   text: sources/text/raschka-reasoning-llms.txt
-  words: 4831
+  words: 4834
 think-python-3e:
   map: sources/maps/think-python-3e.map.txt
   map_entries: 370
@@ -1132,7 +1132,7 @@ web-colah-understanding-lstms:
   map_entries: 11
   method: pdf
   text: sources/text/web-colah-understanding-lstms.txt
-  words: 2404
+  words: 2405
 web-tae-pytorch-rnn:
   map: sources/maps/web-tae-pytorch-rnn.map.txt
   map_entries: 9
@@ -1144,4 +1144,4 @@ web-voita-word-embeddings:
   map_entries: 44
   method: pdf
   text: sources/text/web-voita-word-embeddings.txt
-  words: 5616
+  words: 5675

@@ -21,13 +21,13 @@ SKIP_DIRS = {".git", "node_modules", "img", "images", "assets", "_images", "_sta
 
 # ---------- PDF ----------
 def pdf_text(p: Path) -> str:
-    raw = subprocess.run(["pdftotext", "-q", "-layout", str(p), "-"], capture_output=True, text=True, errors="replace").stdout
+    raw = subprocess.run(["pdftotext", "-q", "-enc", "UTF-8", "-layout", str(p), "-"], capture_output=True, encoding="utf-8", errors="replace").stdout
     pages = raw.split("\f")
     return "\n".join(f"=== PAGE {i} ===\n{t.rstrip()}" for i, t in enumerate(pages, 1) if t.strip() or i == 1)
 
 
 def pdf_map(p: Path) -> list[str]:
-    xml = subprocess.run(["pdftohtml", "-xml", "-i", "-q", "-stdout", str(p)], capture_output=True, text=True, errors="replace").stdout
+    xml = subprocess.run(["pdftohtml", "-xml", "-i", "-q", "-stdout", str(p)], capture_output=True, encoding="utf-8", errors="replace").stdout
     m = re.search(r"<outline>(.*)</outline>", xml, re.S)
     if m:  # the PDF's own bookmarks
         out, depth = [], -1

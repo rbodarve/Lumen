@@ -1,4 +1,6 @@
+import importlib.util
 import json
+import shutil
 import sqlite3
 from pathlib import Path
 
@@ -119,3 +121,25 @@ def test_course_index_rebuild_restores_lost_rows(win, monkeypatch):
         win.search.conn.execute("DELETE FROM docs WHERE kind='lesson'")
     win._ensure_source_index(force=True)
     assert any(h["kind"] == "lesson" for h in win.search.search("variable"))
+
+
+@pytest.mark.skipif(not shutil.which("pdftotext"), reason="needs poppler")
+def test_pdf_text_keeps_accents_and_math(tmp_path):
+    page = rb"BT /F1 12 Tf 50 100 Td (Na\357ve) Tj /F2 12 Tf 50 0 Td (\161) Tj ET"  # "Naïve" and, in the Symbol font, "θ"
+    pdf = tmp_path / "t.pdf"
+    pdf.write_bytes(b"""%%PDF-1.4
+1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj
+2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj
+3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</Font<<
+/F1 <</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>
+/F2 <</Type/Font/Subtype/Type1/BaseFont/Symbol>> >> >> >> endobj
+4 0 obj <</Length %d>> stream
+%s
+endstream endobj
+trailer <</Root 1 0 R>>
+""" % (len(page), page))
+    spec = importlib.util.spec_from_file_location("build_sources", paths.ROOT / "sources/build_sources.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    text = build.pdf_text(pdf)
+    assert "Naïve" in text and "θ" in text
