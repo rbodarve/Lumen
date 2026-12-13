@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "When does `__init__` run?"
-    choices: ["When the class is defined", "Each time you create an object from the class",
-              "When the program ends", "Only when you call obj.__init__()"]
+    choices: ["Once, when Python reads the class definition", "Each time you create an object from the class",
+              "Each time you call any method on the object", "Only when you call obj.__init__() yourself"]
     answer: 1
     explain: "`BankAccount(\"Ada\")` creates a new object and runs __init__ to set it up."
     source: {id: python-tutorial-312, scope: "A First Look at Classes", page: 79}
@@ -18,7 +18,7 @@ questions:
   - id: q3
     type: mcq
     prompt: |
-      What does this print?
+      What happens when this runs?
 
       ```python
       class Counter:
@@ -30,8 +30,8 @@ questions:
       c = Counter()
       c.up()
       ```
-    choices: ["Nothing; count is now 1", "AttributeError: 'Counter' object has no attribute 'count'",
-              "NameError", "0"]
+    choices: ["Nothing: it runs without an error and count is now 1", "AttributeError: 'Counter' object has no attribute 'count'",
+              "NameError: name 'count' is not defined", "TypeError: up() takes 0 positional arguments but 1 was given"]
     answer: 1
     explain: "`count = 0` in __init__ is only a local variable. It must be `self.count = 0` to become an attribute."
 
@@ -46,7 +46,7 @@ questions:
     type: mcq
     prompt: "`class SavingsAccount(BankAccount):` means..."
     choices: ["SavingsAccount inherits BankAccount's attributes and methods",
-              "BankAccount inherits from SavingsAccount", "The two classes are unrelated",
+              "BankAccount inherits SavingsAccount's attributes and methods", "SavingsAccount stores a BankAccount object as an attribute",
               "SavingsAccount is a copy that can't add methods"]
     answer: 0
     explain: "The class in parentheses is the parent; the child reuses its code and can add or override methods."

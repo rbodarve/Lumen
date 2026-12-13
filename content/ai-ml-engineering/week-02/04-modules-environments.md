@@ -107,7 +107,9 @@ conda deactivate
 The golden rule: **check which environment is active before installing anything.** Most "I installed
 it but Python can't find it" problems come from installing into one environment and running another.
 
-Python's built-in alternative to conda is `venv` (`python -m venv .venv`, then `source .venv/bin/activate`).
+Python's built-in alternative to conda is `venv` (`python -m venv .venv`, then
+`source .venv/Scripts/activate` in Git Bash or `.venv\Scripts\Activate.ps1` in PowerShell; on Linux and macOS
+the folder is `bin`, not `Scripts`).
 It works the same way; the Python Tutorial's chapter 12 explains it.
 
 ### Recording what a project needs
@@ -115,10 +117,14 @@ It works the same way; the Python Tutorial's chapter 12 explains it.
 So a project can be rebuilt later or on another machine, record its packages:
 
 ```bash
-pip freeze > requirements.txt             # exact versions of pip-installed packages
+pip freeze > requirements.txt             # exact versions of the installed Python packages
 pip install -r requirements.txt           # recreate them elsewhere
 conda env export > environment.yml        # the whole conda environment
 ```
+
+In a conda environment, use `pip list --format=freeze > requirements.txt` instead. There, `pip freeze` can write
+lines like `packaging @ file:///...`, which point to a folder on the computer that built the package, so
+installing from them fails.
 
 Modern projects list their dependencies in `pyproject.toml`; Lumen's own `pyproject.toml` is a small example.
 

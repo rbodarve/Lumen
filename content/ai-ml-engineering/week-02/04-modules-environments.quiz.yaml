@@ -11,15 +11,15 @@ questions:
     type: mcq
     prompt: "In `helpers.py`, code under `if __name__ == \"__main__\":` runs when...?"
     choices: ["helpers.py is imported by another file", "helpers.py is run directly with python helpers.py",
-              "Always", "Never"]
+              "helpers.py is either run or imported", "a function called main() exists in helpers.py"]
     answer: 1
     explain: "When run directly, `__name__` is \"__main__\"; when imported, it's \"helpers\", so the block is skipped."
 
   - id: q3
     type: mcq
     prompt: "You run `pip install requests`, but your script says `ModuleNotFoundError: No module named 'requests'`. Most likely cause?"
-    choices: ["requests doesn't exist", "You installed into a different environment than the one running the script",
-              "pip is broken", "You need to restart the computer"]
+    choices: ["requests is part of the standard library, so pip skipped it", "You installed into a different environment than the one running the script",
+              "The import has to name the version, like requests==2.32", "New packages only work after you restart the computer"]
     answer: 1
     explain: "Packages live inside an environment. Check the active one (`conda env list`, `sys.executable`) before installing."
 

@@ -9,16 +9,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "How do you test that `mean([])` raises a ValueError?"
-    choices: ["assert mean([]) == ValueError", "with pytest.raises(ValueError):\n    mean([])",
-              "assert raises(mean([]))", "try: mean([]) then assert True"]
+    choices: ["result = mean([])\nassert result == ValueError", "with pytest.raises(ValueError):\n    mean([])",
+              "assert pytest.raises(mean([]),\n    ValueError)", "try:\n    mean([])\nexcept ValueError:\n    assert False"]
     answer: 1
     explain: "`with pytest.raises(ValueError):` passes only if the block raises that exception."
 
   - id: q3
     type: mcq
     prompt: "What does `git add file.py` do?"
-    choices: ["Creates a commit", "Stages the file's current changes for the next commit",
-              "Uploads the file to GitHub", "Adds the file to .gitignore"]
+    choices: ["Saves the file's current changes in a new commit", "Stages the file's current changes for the next commit",
+              "Uploads the file's current changes to GitHub", "Adds the file to .gitignore so that Git skips it"]
     answer: 1
     explain: "add moves changes into the staging area; commit then saves them to the history."
     source: {id: pro-git-2e, scope: "Recording Changes to the Repository", page: 34}
@@ -26,7 +26,7 @@ questions:
   - id: q4
     type: mcq
     prompt: "Which is the most useful commit message?"
-    choices: ["update", "stuff", "Fix off-by-one in last_item for single-item lists", "asdf"]
+    choices: ["Update some files and fix a few small things", "Work in progress from Tuesday afternoon", "Fix off-by-one in last_item for single-item lists", "Change last_item.py, test_last_item.py and README.md"]
     answer: 2
     explain: "A good message says what changed and why, in the imperative mood."
 
@@ -40,7 +40,7 @@ questions:
   - id: q6
     type: mcq
     prompt: "Why is an empty test function (just `pass`) harmful?"
-    choices: ["It crashes pytest", "It always passes, giving false confidence that the code works",
-              "It deletes the code", "It isn't harmful"]
+    choices: ["It makes pytest stop before it reaches the other tests", "It always passes, giving false confidence that the code works",
+              "It always fails, so you can't see which other tests fail", "It isn't harmful: pytest reports it as skipped, not passed"]
     answer: 1
     explain: "A test is only useful if it can fail when the code is wrong."

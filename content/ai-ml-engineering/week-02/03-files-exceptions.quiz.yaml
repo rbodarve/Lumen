@@ -11,8 +11,8 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why use `with open(...) as f:` instead of plain `f = open(...)`?"
-    choices: ["It's faster", "It closes the file automatically, even if an error happens",
-              "It's the only way to write files", "It reads the file into memory"]
+    choices: ["It reads large files faster than a plain open() does", "It closes the file automatically, even if an error happens",
+              "It's the only way to open a file for writing", "It creates the file if it doesn't exist, even in read mode"]
     answer: 1
     explain: "The with block guarantees the file is closed when the block ends, error or not."
 
@@ -45,8 +45,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Why is a bare `except:` a bad idea?"
-    choices: ["It's a SyntaxError", "It catches everything, hiding bugs like typos (NameError)",
-              "It only catches ValueError", "It makes the program slower"]
+    choices: ["It's a SyntaxError: an exception name is required", "It catches everything, hiding bugs like typos (NameError)",
+              "It only catches ValueError, so other errors still crash", "It makes every line inside the try block run slower"]
     answer: 1
     explain: "Catch the specific exceptions you expect; let real bugs surface."
 

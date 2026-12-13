@@ -152,7 +152,7 @@ exercises:
       In a Git Bash terminal (in any folder outside Lumen, e.g. `~/projects/python/practice`):
 
       1. Create `slug.py` and `test_slug.py` from this lesson; run `pytest -q` until it passes.
-      2. `git init`, create a `.gitignore` containing `__pycache__/` and `.pytest_cache/`.
+      2. `git init -b main`, create a `.gitignore` containing `__pycache__/` and `.pytest_cache/`.
       3. `git status`, then `git add` the three files and commit with a good message.
       4. Change `slugify` to also turn `_` into `-`, add a test for it, run pytest, and commit again.
       5. Run `git log --oneline` and `git diff HEAD~1` to see your history and the last change.

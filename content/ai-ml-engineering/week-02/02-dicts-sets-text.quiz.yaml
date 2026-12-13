@@ -37,8 +37,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "Why is `x in big_set` usually much faster than `x in big_list`?"
-    choices: ["Sets are sorted", "Sets use hashing to jump straight to the answer; lists are searched item by item",
-              "Sets are stored on the GPU", "It isn't faster"]
+    choices: ["Sets keep their items sorted, so Python can stop searching halfway through", "Sets use hashing to jump straight to the answer; lists are searched item by item",
+              "Sets are kept in faster memory, while lists are kept on the disk", "It isn't faster: both look at every item until they find x"]
     answer: 1
     explain: "Hashing lets sets and dictionaries find a key without scanning every element."
 

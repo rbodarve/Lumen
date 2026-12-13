@@ -117,7 +117,7 @@ Staging lets you commit related changes together and leave unfinished work out.
 git config --global user.name "Your Name"          # once per computer
 git config --global user.email "you@example.com"
 
-git init                     # start tracking the current folder (creates .git/)
+git init -b main             # start tracking the current folder (creates .git/); the first branch is called main
 git status                   # what changed? what's staged? (run this constantly)
 git add slug.py test_slug.py # stage specific files
 git commit -m "Add slugify with tests"

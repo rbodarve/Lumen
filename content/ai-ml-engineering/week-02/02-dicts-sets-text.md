@@ -99,8 +99,9 @@ answer. For large collections that's the difference between seconds and microsec
 
 ## Working with text
 
-Almost every NLP pipeline, including the ones inside LLM tools, starts by turning raw text into
-clean tokens. A simple version:
+Almost every NLP pipeline starts by turning raw text into **tokens**, small pieces it can count or look up.
+Classic pipelines also clean the text first: they lowercase it and drop punctuation. (The tokenizers inside LLMs,
+which you'll meet in week 7, usually keep both, because they carry meaning.) A simple version:
 
 ```python
 import string
