@@ -226,7 +226,7 @@ resources:
     cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-genai-with-llms
-    weeks: [8, 9, 10]
+    weeks: [8]
     title: "Generative AI with Large Language Models"
     provider: DeepLearning.AI + AWS
     role: video_companion
@@ -257,7 +257,7 @@ resources:
     cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
 
   - id: dlai-rag
-    weeks: [13, 14, 15, 16, 17]
+    weeks: [13]
     title: "Retrieval Augmented Generation (RAG)"
     provider: DeepLearning.AI
     role: video_companion
@@ -353,6 +353,374 @@ resources:
     notes: "1h24m short course: semantic, episodic, procedural memory. Online only."
     cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
     downloaded: false
+
+  # ---------- Free short courses that replace the paid LLM and RAG courses (weeks 8-10, 13-17) ----------
+
+  - id: dlai-how-transformers-work
+    weeks: [8]
+    title: "How Transformer LLMs Work"
+    provider: "DeepLearning.AI + Jay Alammar, Maarten Grootendorst"
+    role: video_companion
+    length: "1h44m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/how-transformer-llms-work
+    notes: "Tokenization, embeddings, self-attention, KV cache, mixture of experts."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-pretraining-llms
+    weeks: [8]
+    title: "Pretraining LLMs"
+    provider: "DeepLearning.AI + Upstage"
+    role: video_companion
+    length: "1h29m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/pretraining-llms
+    notes: "Data preparation, model setup, a training run, evaluation."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-finetuning-llms
+    weeks: [9]
+    title: "Finetuning Large Language Models"
+    provider: "DeepLearning.AI + Lamini"
+    role: video_companion
+    length: "1h35m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/finetuning-large-language-models
+    notes: "When to fine-tune, data preparation, training and evaluation."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-quantization-fundamentals
+    weeks: [9]
+    title: "Quantization Fundamentals with Hugging Face"
+    provider: "DeepLearning.AI + Hugging Face"
+    role: video_companion
+    length: "1h14m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/quantization-fundamentals-with-hugging-face
+    notes: "Number formats, linear quantization, bfloat16."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-quantization-in-depth
+    weeks: [9]
+    title: "Quantization in Depth"
+    provider: "DeepLearning.AI + Hugging Face"
+    role: video_companion
+    length: "2h20m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/quantization-in-depth
+    notes: "Build a linear quantizer in PyTorch."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-rlhf
+    weeks: [10]
+    title: "Reinforcement Learning From Human Feedback"
+    provider: "DeepLearning.AI + Google Cloud"
+    role: video_companion
+    length: "1h32m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/reinforcement-learning-from-human-feedback
+    notes: "Concepts and datasets. Tunes Llama 2 on Google Cloud, which is a paid service: watch and read the code only."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-semantic-search
+    weeks: [13]
+    title: "Large Language Models with Semantic Search"
+    provider: "DeepLearning.AI + Cohere"
+    role: video_companion
+    length: "1h32m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/large-language-models-semantic-search
+    notes: "Keyword search, dense retrieval, reranking. Uses Cohere's models: if it asks for your own key, watch and read the code only."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-embedding-models
+    weeks: [13]
+    title: "Embedding Models: from Architecture to Implementation"
+    provider: "DeepLearning.AI + Vectara"
+    role: video_companion
+    length: "1h"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/embedding-models-from-architecture-to-implementation
+    notes: "Sentence and cross-encoder embeddings; training a dual encoder with contrastive loss."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-vector-databases
+    weeks: [13]
+    title: "Vector Databases: from Embeddings to Applications"
+    provider: "DeepLearning.AI + Weaviate"
+    role: video_companion
+    length: "1h5m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/vector-databases-embeddings-applications
+    notes: "Approximate nearest neighbour search; sparse, dense and hybrid search."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-preprocessing-data
+    weeks: [14]
+    title: "Preprocessing Unstructured Data for LLM Applications"
+    provider: "DeepLearning.AI + Unstructured"
+    role: video_companion
+    length: "1h22m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/preprocessing-unstructured-data-for-llm-applications
+    notes: "Extracting PDFs, Office files, HTML and tables; metadata and chunking."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-chat-with-your-data
+    weeks: [14]
+    title: "LangChain Chat with Your Data"
+    provider: "DeepLearning.AI + LangChain"
+    role: video_companion
+    length: "1h18m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/langchain-chat-with-your-data
+    notes: "Loading, splitting, vector stores, retrieval, question answering. LangChain's API has changed since: learn the steps, not the calls."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-retrieval-optimization
+    weeks: [15]
+    title: "Retrieval Optimization: Tokenization to Vector Quantization"
+    provider: "DeepLearning.AI + Qdrant"
+    role: video_companion
+    length: "1h43m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/retrieval-optimization-from-tokenization-to-vector-quantization
+    notes: "Tokenizers and search, search quality metrics, HNSW tuning, vector quantization."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-advanced-rag
+    weeks: [16]
+    title: "Building and Evaluating Advanced RAG"
+    provider: "DeepLearning.AI + TruEra and LlamaIndex"
+    role: video_companion
+    length: "2h5m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/building-evaluating-advanced-rag
+    notes: "Sentence-window and auto-merging retrieval; context relevance, groundedness, answer relevance."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-knowledge-graphs-rag
+    weeks: [17]
+    title: "Knowledge Graphs for RAG"
+    provider: "DeepLearning.AI + Neo4j"
+    role: video_companion
+    length: "2h4m"
+    level: intermediate
+    url: https://www.deeplearning.ai/courses/knowledge-graphs-rag
+    notes: "Cypher queries, a vector index in a graph, building a graph from documents."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  - id: dlai-agentic-rag
+    weeks: [17]
+    title: "Building Agentic RAG with LlamaIndex"
+    provider: "DeepLearning.AI + LlamaIndex"
+    role: video_companion
+    length: "54m"
+    level: beginner
+    url: https://www.deeplearning.ai/courses/building-agentic-rag-with-llamaindex
+    notes: "Router agent, tool calling, multi-document research agent."
+    cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  # ---------- Free items shared with the AI/ML curriculum (same files; they fill up weeks 8-10 and 13-17) ----------
+
+  - id: lilog-scaling-laws
+    title: "Scaling Laws, Carefully"
+    author: Lilian Weng
+    date: 2026-06-24
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2026-06-24-scaling-laws/
+    weeks: [8]
+    local_file: private-copies/lilianweng/2026-06-24-scaling-laws.pdf
+    downloaded: true
+    cost: free
+
+  - id: fsdl-train-your-own-llm
+    title: "How To Train Your Own LLM"
+    provider: Full Stack Deep Learning (LLM Bootcamp 2023)
+    speaker: Reza Shabani
+    role: video_companion
+    url: https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/shabani-train-your-own/
+    year: 2023
+    weeks: [8]
+    cost: free
+    video: https://www.youtube.com/watch?v=roEKOzxilq4
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/fsdl-train-your-own-llm.txt
+    local_file: private-copies/fsdl/fsdl-train-your-own-llm.pdf
+    downloaded: true
+
+  - id: mllm-when-why-finetune
+    title: "When and Why to Fine Tune an LLM"
+    speaker: Hamel Husain, Dan Becker
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/fine_tuning_course/workshop_1.html
+    video: https://www.youtube.com/watch?v=cPn0nHFsvFg
+    weeks: [9]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-when-why-finetune.pdf
+    cost: free
+    downloaded: true
+
+  - id: umar-lora
+    title: "LoRA: Low-Rank Adaptation of Large Language Models, explained visually + PyTorch code"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=PXWYUTMt-AU
+    length: "26:55"
+    level: core
+    weeks: [9]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: grootendorst-quantization
+    title: "A Visual Guide to Quantization"
+    author: "Maarten Grootendorst"
+    role: further_reading
+    url: https://www.maartengrootendorst.com/blog/quantization/
+    local_file: private-copies/2026-topics/grootendorst-visual-guide-quantization.pdf
+    level: core
+    weeks: [9]
+    notes: "60+ illustrations: number formats, symmetric/asymmetric, GPTQ, GGUF, BitNet. Best beginner explanation of quantization."
+    cost: free
+    downloaded: true
+
+  - id: chip-rlhf
+    title: "RLHF: Reinforcement Learning from Human Feedback"
+    author: Chip Huyen
+    date: 2023-05-02
+    role: further_reading
+    url: https://huyenchip.com/2023/05/02/rlhf.html
+    local_file: private-copies/huyenchip/chip-rlhf.pdf
+    weeks: [10]
+    notes: "Pairs with Umar Jamil's RLHF video and Lil'Log's reward hacking post."
+    cost: free
+    downloaded: true
+
+  - id: raschka-reasoning-llms
+    title: "Understanding Reasoning LLMs"
+    author: "Sebastian Raschka"
+    role: further_reading
+    url: https://magazine.sebastianraschka.com/p/understanding-reasoning-llms
+    local_file: private-copies/2026-topics/raschka-understanding-reasoning-llms.pdf
+    level: core
+    weeks: [10]
+    notes: "Four ways to build reasoning models (inference-time scaling, RL, SFT+RL, distillation). 2025."
+    cost: free
+    downloaded: true
+
+  - id: umar-dpo
+    title: "Direct Preference Optimization (DPO) explained: Bradley-Terry model, log probabilities, math"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=hvGa5Mba4c8
+    length: "48:46"
+    level: deep-dive
+    weeks: [10]
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: eyan-search-query-matching
+    title: "Search: Query Matching via Lexical, Graph, and Embedding Methods"
+    author: Eugene Yan
+    date: 2021-04-25
+    role: further_reading
+    url: https://eugeneyan.com/writing/search-query-matching/
+    weeks: [13]
+    notes: "Retrieval methods behind RAG."
+    local_file: private-copies/eugeneyan/eyan-search-query-matching.pdf
+    downloaded: true
+    cost: free
+
+  - id: umar-rag
+    title: "Retrieval Augmented Generation (RAG) explained: Embedding, Sentence BERT, Vector Database"
+    author: Umar Jamil
+    role: video_companion
+    url: https://www.youtube.com/watch?v=rhZgXNdhWDY
+    length: "49:24"
+    level: core
+    weeks: [14]
+    notes: "The main RAG explainer."
+    transcript: pending (queued in sources/transcripts-retry.txt)
+    cost: free
+    downloaded: false
+
+  - id: mllm-rag-basics
+    title: "Back to Basics for RAG"
+    speaker: Jo  # surname not confirmed on page
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/rag/jo.html
+    video: https://www.youtube.com/watch?v=nc0BupOkrhI
+    weeks: [14]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-rag-basics.pdf
+    cost: free
+    downloaded: true
+
+  - id: mllm-rag-beyond-basics
+    title: "Beyond the Basics of RAG"
+    speaker: Ben Clavie
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/rag/ben.html
+    video: https://www.youtube.com/watch?v=0nA5QG3087g
+    weeks: [15]
+    transcript: full
+    local_file: private-copies/mastering-llms/mllm-rag-beyond-basics.pdf
+    cost: free
+    downloaded: true
+
+  - id: lilog-odqa
+    title: "How to Build an Open-Domain Question Answering System?"
+    author: Lilian Weng
+    date: 2020-10-29
+    role: further_reading
+    url: https://lilianweng.github.io/posts/2020-10-29-odqa/
+    weeks: [15]
+    notes: "Retriever + reader systems, the groundwork for RAG."
+    local_file: private-copies/lilianweng/2020-10-29-odqa.pdf
+    downloaded: true
+    cost: free
+
+  - id: mllm-rag-systematic
+    title: "Systematically improving RAG applications"
+    speaker: Jason Liu
+    provider: Mastering LLMs (Parlance Labs)
+    role: video_companion
+    url: https://parlance-labs.com/education/rag/jason.html
+    video: https://www.youtube.com/watch?v=RrDBV6odPKo
+    weeks: [16]
+    transcript: full (YouTube, fetched 2026-09-19)
+    transcript_file: sources/transcripts/mllm-rag-systematic.txt
+    local_file: private-copies/mastering-llms/mllm-rag-systematic.pdf
+    cost: free
+    downloaded: true
+
+  - id: eyan-qa-evals
+    title: "Evaluating Long-Context Question & Answer Systems"
+    author: Eugene Yan
+    date: 2025-06-22
+    role: further_reading
+    url: https://eugeneyan.com/writing/qa-evals/
+    weeks: [16]
+    local_file: private-copies/eugeneyan/eyan-qa-evals.pdf
+    downloaded: true
+    cost: free
+
+  - id: llmeng-rag-chatbot
+    title: "Project: local RAG chatbot (LlamaIndex + Ollama + Qdrant)"
+    author: tal7aouy and contributors
+    role: exercise
+    license: MIT
+    url: https://github.com/tal7aouy/LLM-Engineering/tree/main/projects/rag-chatbot
+    local_file: library/llm-engineering-roadmap/projects/rag-chatbot/
+    weeks: [17]
+    notes: "Free and fully local, but needs Ollama plus a downloaded local model (several GB) and about 16 GB of RAM. Install packages only into conda env datasci."
+    cost: free
+    downloaded: true
 
   # ---------- The Batch research summaries (online; save with Print to PDF for offline) ----------
 
