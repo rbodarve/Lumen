@@ -56,6 +56,10 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d}}\right)
 ```python
 import numpy as np
 
+def softmax(z):                                 # week 4's softmax, applied to each row separately
+    e = np.exp(z - z.max(axis=-1, keepdims=True))
+    return e / e.sum(axis=-1, keepdims=True)
+
 def attention(Q, K, V):
     d = Q.shape[-1]
     scores = Q @ K.T / np.sqrt(d)               # (n, n): how much each token attends to each other
@@ -98,8 +102,9 @@ engineering (FlashAttention's tiling, sliding windows, grouped-query attention, 
 this operation. At generation time, the **KV cache** stores past keys and values so each new token attends
 without recomputing them.
 
-A weaker but important point: attention is **permutation-invariant**. Shuffle the input tokens and, on its own,
-it produces the same set of outputs. Order has to be injected separately, which is what positional encodings
+A less obvious but important point: attention ignores order. Shuffle the input tokens and, without a mask, you get the same output
+vectors, shuffled in the same way (the precise term is **permutation-equivariant**). The causal mask gives only a weak hint about order.
+So order has to be injected separately, which is what positional encodings
 do in the next lesson.
 
 ## Summary

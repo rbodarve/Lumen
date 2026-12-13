@@ -188,5 +188,6 @@ exercises:
       ```
 
       On the toy corpus, *cat*-*kitten* scores 0.96 and *dog*-*puppy* 0.91, but *man* and *woman* come out at
-      exactly 1.00: they appear in identical contexts, so this method can't tell them apart. Real embeddings
-      are trained on billions of words, where contexts differ enough to separate almost everything.
+      1.00. Their contexts do differ (coffee vs tea), and the uncompressed PPMI rows score only 0.33, but keeping 8 dimensions
+      discards that rare difference. Keep 12 dimensions instead and the score falls to about 0.32. Real embeddings are trained on billions of words
+      with hundreds of dimensions, enough to separate almost everything.

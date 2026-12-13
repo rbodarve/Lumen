@@ -2,15 +2,15 @@ questions:
   - id: q1
     type: mcq
     prompt: "Why do modern LLMs use subword tokens rather than words?"
-    choices: ["Subwords are faster to type", "A word vocabulary can't cover unknown words, misspellings, names or code; subwords always can",
-              "Subwords make sequences shorter than words", "Word tokenizers need a GPU"]
+    choices: ["Subword vocabularies are smaller than character vocabularies, so the model trains faster", "A word vocabulary can't cover unknown words, misspellings, names or code; subwords always can",
+              "Subwords make sequences shorter than whole words do, which lowers the cost of long texts", "Subwords always match grammatical units, such as stems and endings, in every language"]
     answer: 1
     explain: "Subwords fall back to characters or bytes, so nothing is out-of-vocabulary."
 
   - id: q2
     type: mcq
     prompt: "In BPE training, which pair gets merged at each step?"
-    choices: ["A random pair", "The most frequent adjacent pair in the corpus", "The longest pair", "The alphabetically first pair"]
+    choices: ["The pair whose two pieces are the rarest", "The most frequent adjacent pair in the corpus", "The pair that makes the longest new piece", "The alphabetically first pair in the corpus"]
     answer: 1
     explain: "Merge the most frequent adjacent pair, record it, repeat."
 
@@ -23,18 +23,18 @@ questions:
   - id: q4
     type: mcq
     prompt: "Why is 'how many r's are in strawberry?' unusually hard for an LLM?"
-    choices: ["The word is rare", "It sees tokens, not letters, so individual characters aren't directly visible",
-              "Counting is impossible for neural networks", "The tokenizer removes duplicate letters"]
+    choices: ["The word is rare, so the model has hardly seen it in its training text", "It sees tokens, not letters, so individual characters aren't directly visible",
+              "Counting is impossible for any neural network, whatever its input looks like", "The tokenizer removes duplicate letters before the model can see the word"]
     answer: 1
     explain: "Character-level questions fight the tokenizer."
 
   - id: q5
     type: mcq
     prompt: "Is `enc(\"Ok\\n\") + enc(\"<|im_start|>\")` the same as `enc(\"Ok\\n<|im_start|>\")`?"
-    choices: ["Always the same", "Not necessarily: the tokenizer may merge across the boundary, so concatenating token lists can differ",
-              "Only for chat models", "Only if the strings are short"]
+    choices: ["Always the same, because encoding works strictly from left to right, one character at a time", "Not necessarily: the tokenizer can treat text at the boundary differently, so the IDs can differ",
+              "Only for chat models, because they are the only ones trained with special tokens in the text", "Only if both strings are short enough to fit into a single token in the model's vocabulary"]
     answer: 1
-    explain: "Build the string first, then encode once; that's Hamel's tokenization gotcha."
+    explain: "In Hamel's example the newline before the special token disappears from the second version. Build the string first, then encode it once."
     source: {id: hamel-tokenizer-gotchas, scope: "Concatenating tokens vs strings", page: 1}
 
   - id: q6

@@ -77,7 +77,7 @@ This matters for three practical reasons:
 To count exactly you need the model's own tokenizer, e.g. `tiktoken` for OpenAI models or the tokenizer
 that ships with an open-weight model. (`tiktoken` downloads its vocabulary on first use, so it needs an
 internet connection once; it isn't installed in your offline environment. The estimates above are enough
-for planning, and week 9 revisits exact counting.)
+for planning; week 10's context-engineering lesson tells you to measure the real numbers.)
 
 ## Gotchas
 
@@ -92,12 +92,13 @@ for planning, and week 9 revisits exact counting.)
   markers like `<|im_start|>`. The model was trained with them in specific places; a **chat template**
   puts them there for you.
 
-**Hamel's tokenizer gotcha**, worth internalising before week 12's fine-tuning: encoding two strings and
+**Hamel's tokenizer gotcha**, worth internalising before week 8's fine-tuning: encoding two strings and
 concatenating the token lists is *not* the same as encoding the concatenated string. `enc("Ok\n") + enc("<|im_start|>")`
-can differ from `enc("Ok\n<|im_start|>")`, because the tokenizer would have merged across the boundary.
+can differ from `enc("Ok\n<|im_start|>")`. In his example, with a Mistral-based model, the second version silently **drops the newline** before
+the special token. With ordinary text, pieces can also merge across the boundary: "low" + "er" may become one token.
 Frameworks that build prompts by concatenating token lists can therefore produce sequences the model
-never saw in training, and the failure is invisible in the decoded text. Check by decoding token by
-token, and prefer building the string first, then encoding it once.
+never saw in training, and nothing warns you. Check by decoding the exact IDs you send to the model and comparing them with the
+training data, and prefer building the string first, then encoding it once.
 
 ## Summary
 

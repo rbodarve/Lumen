@@ -19,8 +19,8 @@ verified: true
 
 The model gives you a probability distribution over the whole vocabulary at every step. **Decoding** is the
 policy that turns those distributions into text. It's the cheapest knob you have on an LLM's behaviour:
-no retraining, no prompt changes, just how you pick tokens. Every API exposes these settings, and knowing
-what they do prevents a lot of mysterious output.
+no retraining, no prompt changes, just how you pick tokens. Most APIs expose at least some of these settings (some reasoning models fix them),
+and knowing what they do prevents a lot of mysterious output.
 
 Throughout, take one step's logits $[3, 2, 1, 0.5, 0, -1]$ over six tokens. Softmax gives
 
@@ -61,10 +61,11 @@ certain, 40 candidates include junk; when it's unsure, 40 may cut off good optio
 **Top-p (nucleus)** keeps the smallest set of top tokens whose probabilities sum to at least $p$, then
 renormalises. On the example, $p = 0.9$ keeps three tokens ($0.605 + 0.222 + 0.082 = 0.909$), giving
 $[0.665, 0.245, 0.090, 0, 0, 0]$, while $p = 0.5$ keeps only the first. The size adapts to the model's
-confidence, which is why top-p is the usual default. Many APIs apply top-k and top-p together, then temperature.
+confidence, which is why top-p is the usual default. You can combine the filters with
+temperature. The order differs between libraries and changes the result; this course applies temperature first, then top-k, then top-p.
 
-**Repetition penalties** divide the logits of tokens that already appeared (or penalise their frequency),
-to counter loops. They're blunt: a high penalty degrades text that legitimately repeats words, such as code.
+**Repetition penalties** lower the logits of tokens that already appeared, to counter loops. A common version divides positive logits by
+the penalty and multiplies negative ones by it (dividing a negative logit would raise it); others subtract an amount that grows with the count. They're blunt: a high penalty degrades text that legitimately repeats words, such as code.
 
 ## Stopping
 
@@ -84,8 +85,8 @@ structured output, a truncated JSON is invalid JSON, so leave headroom and check
   than merely unlikely. That's how the "JSON mode" and structured-output features work; you'll use them in
   week 9 with Instructor.
 - **Test-time compute.** Sample several answers and pick the best (by majority vote, a scoring model, or
-  self-consistency). It buys accuracy with tokens, and it's the idea behind reasoning models that "think"
-  before answering.
+  self-consistency). It buys accuracy with tokens. Reasoning models (week 8) also spend extra tokens,
+  but in a different way: they're trained to write one long chain of thought before answering.
 
 ## What to use when
 

@@ -196,7 +196,7 @@ exercises:
       3. A code assistant completing a function body inside an editor.
       4. Summarising a 40-page report into one page, where the summary is shown to customers.
     solution: |
-      1. **Temperature 0**, JSON/structured-output mode, generous max tokens, stop after the closing brace.
+      1. **Temperature 0**, JSON/structured-output mode, generous max tokens, no stop sequence (stopping at `}` would cut off nested objects).
          Deterministic output is testable, which is the whole point of a nightly eval, and constrained
          decoding makes invalid JSON impossible. Leave headroom so long invoices don't truncate mid-object.
       2. **Temperature 0.9-1.0, top-p 0.95**, and either sample five times or ask for five in one response.

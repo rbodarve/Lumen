@@ -2,16 +2,16 @@ questions:
   - id: q1
     type: mcq
     prompt: "How are the targets built for next-token training?"
-    choices: ["Hand-labelled by annotators", "The input sequence shifted by one position",
-              "Random tokens", "The reversed sequence"]
+    choices: ["Annotators label each token by hand", "The input sequence shifted by one position",
+              "Random tokens from the vocabulary", "The input sequence in reverse order"]
     answer: 1
     explain: "Text labels itself, which is why pre-training scales to trillions of tokens."
 
   - id: q2
     type: mcq
     prompt: "A model's output for a batch has shape (B, T, vocab_size). Why logits at every position?"
-    choices: ["A bug", "Each position predicts its own next token, giving T training signals per sequence",
-              "To save memory", "Because of the softmax"]
+    choices: ["The loss function only accepts three-dimensional input, so the shape is padded", "Each position predicts its own next token, giving T training signals per sequence",
+              "It saves memory, because the positions can share a single softmax", "The model averages the positions to predict one final token"]
     answer: 1
     explain: "The causal mask makes this valid: no position can see its own answer."
 
@@ -24,8 +24,8 @@ questions:
   - id: q4
     type: mcq
     prompt: "What is perplexity?"
-    choices: ["The number of parameters", "e raised to the cross-entropy loss: roughly how many options the model is choosing between",
-              "The accuracy", "The context length"]
+    choices: ["The share of tokens the model gets wrong: the lower, the better its predictions are", "e raised to the cross-entropy loss: roughly how many options the model is choosing between",
+              "The number of tokens the model can read at once before it starts to forget", "The natural log of the vocabulary size: the loss a model has before any training"]
     answer: 1
     explain: "Loss 0.17 is a perplexity of about 1.2: nearly certain."
 

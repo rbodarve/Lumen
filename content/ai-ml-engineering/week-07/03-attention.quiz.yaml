@@ -10,16 +10,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why divide the scores by √d before the softmax?"
-    choices: ["To normalise the values", "Large dot products saturate softmax, making it nearly one-hot with near-zero gradients",
-              "To make the matrix square", "To save memory"]
+    choices: ["The values in V have to have mean 0 and standard deviation 1 before they can be mixed", "Large dot products saturate softmax, making it nearly one-hot with near-zero gradients",
+              "The score matrix must be square, and dividing by √d removes the extra columns", "Smaller numbers need fewer bits, so the score matrix takes up less GPU memory"]
     answer: 1
     explain: "Dot products grow like √d; scaling keeps softmax soft and gradients flowing."
 
   - id: q3
     type: mcq
     prompt: "What does the causal mask do?"
-    choices: ["Removes padding tokens", "Sets scores for future positions to −∞ so their softmax weights are 0",
-              "Normalises the weights", "Adds positional information"]
+    choices: ["Removes padding tokens, so that short sequences cost less", "Sets scores for future positions to −∞ so their softmax weights are 0",
+              "Divides each row of weights by its sum, so that it adds up to 1", "Adds a position vector to each token before attention"]
     answer: 1
     explain: "That's how a decoder-only model trains on every position at once without leaking the answer."
 
@@ -31,11 +31,11 @@ questions:
 
   - id: q5
     type: mcq
-    prompt: "Self-attention on its own is permutation-invariant. What follows?"
-    choices: ["It can't be trained", "Word order must be supplied separately, by positional encodings",
-              "It only works on short sequences", "The mask is unnecessary"]
+    prompt: "Self-attention without a mask ignores order: shuffled tokens give the same output vectors, just shuffled. What follows?"
+    choices: ["It can't be trained with gradient descent on ordered text", "Word order must be supplied separately, by positional encodings",
+              "It only works on sequences shorter than the number of heads", "Tokens must be sorted by ID before they enter the model"]
     answer: 1
-    explain: "Shuffling inputs would otherwise give the same outputs."
+    explain: "Otherwise 'dog bites man' and 'man bites dog' would give each word the same vector."
 
   - id: q6
     type: multi

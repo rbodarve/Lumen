@@ -19,8 +19,8 @@ verified: true
 
 Everything from this week now fits together into a working language model: a tokenizer (here, characters),
 an embedding table, transformer blocks and an output layer. Trained for a few seconds on a page of text, it
-produces sentences in the style of its training data. It's the same architecture and the same objective as a
-frontier model, about 100,000 times smaller in every dimension.
+produces sentences in the style of its training data. It's the same basic architecture and the same pre-training objective as a
+frontier model, with millions of times fewer parameters.
 
 ## The model
 
@@ -114,16 +114,16 @@ greedy and sampling properly.
 
 ## How this relates to a real LLM
 
-| | TinyLM here | GPT-2 small | A 2026 frontier model |
+| | TinyLM here | GPT-2 small | A 2026 frontier model (estimates; labs rarely publish these) |
 |---|---|---|---|
-| parameters | 104k | 124M | hundreds of billions |
+| parameters | 104k | 124M | hundreds of billions or more |
 | vocabulary | 22 characters | 50k BPE tokens | ~100-200k tokens |
 | context | 16 | 1,024 | 100k-1M+ |
 | training data | 1,692 characters | ~10B tokens | ~10-30T tokens |
 | hardware / time | 1 CPU, ~5 seconds | many GPUs, days | tens of thousands of GPUs, months |
 
 The architecture and the loss are the same. What differs is scale, data quality, and the stages that come
-after pre-training (instruction tuning and preference training, week 12), which turn a text-continuation
+after pre-training (instruction tuning and preference training, week 8), which turn a text-continuation
 engine into something that answers questions.
 
 ## Summary

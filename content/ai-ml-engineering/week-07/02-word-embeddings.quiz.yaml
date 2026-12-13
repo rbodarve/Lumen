@@ -2,23 +2,23 @@ questions:
   - id: q1
     type: mcq
     prompt: "What's the main problem with one-hot word vectors?"
-    choices: ["They're too small", "Every pair of words is equally dissimilar, and the vectors are enormous",
-              "They can't be multiplied", "They need a GPU"]
+    choices: ["They're too small to give each word in the vocabulary its own vector", "Every pair of words is equally dissimilar, and the vectors are enormous",
+              "They can't be multiplied by a weight matrix, so networks can't use them", "They put similar words close together, which confuses the model"]
     answer: 1
     explain: "One-hot vectors carry no similarity structure; embeddings are dense and learned."
 
   - id: q2
     type: mcq
     prompt: "An nn.Embedding layer is essentially..."
-    choices: ["A convolution", "A lookup table of learned rows, one per token ID", "A softmax", "A tokenizer"]
+    choices: ["A convolution that slides over neighbouring tokens", "A lookup table of learned rows, one per token ID", "A softmax over all the words in the vocabulary", "A tokenizer that splits words into known pieces"]
     answer: 1
     explain: "Multiplying a one-hot vector by a weight matrix selects one row, so it's implemented as a lookup."
 
   - id: q3
     type: mcq
     prompt: "Why reweight a co-occurrence matrix with PPMI instead of using raw counts?"
-    choices: ["To make it sparse", "Because very common words co-occur with everything, so raw counts overstate their relevance",
-              "To make the matrix square", "To normalise sentence length"]
+    choices: ["To fill in the zero entries, so that every pair of words gets some positive relevance", "Because very common words co-occur with everything, so raw counts overstate their relevance",
+              "To make the matrix square, because the SVD can only be applied to square matrices", "To correct for sentence length, since long sentences contain more words than short ones"]
     answer: 1
     explain: "PMI compares the joint probability with independence; clipping negatives gives PPMI."
     source: {id: web-voita-word-embeddings, scope: "Count-based methods and PMI"}
@@ -32,8 +32,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "What's the difference between static and contextual embeddings?"
-    choices: ["Static ones are bigger", "Static gives one vector per word regardless of sentence; contextual vectors are rewritten by the surrounding words",
-              "Contextual embeddings don't need a tokenizer", "There is none"]
+    choices: ["Static embeddings are trained on text, while contextual ones are written by hand for each sentence", "Static gives one vector per word regardless of sentence; contextual vectors are rewritten by the surrounding words",
+              "Contextual embeddings work on whole sentences, so they need neither a tokenizer nor a vocabulary", "There is no difference: both names describe the lookup table at the start of a language model"]
     answer: 1
     explain: "'bank' by the river and 'bank' with money differ only in contextual vectors."
 

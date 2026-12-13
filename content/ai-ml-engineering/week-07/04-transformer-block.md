@@ -106,7 +106,7 @@ Three ingredients, each with a reason:
 
 | Family | Attention | Trained to | Used for |
 |---|---|---|---|
-| **Encoder-only** (BERT) | bidirectional | fill in masked tokens | embeddings, classification, retrieval (week 8) |
+| **Encoder-only** (BERT) | bidirectional | fill in masked tokens | embeddings, classification, retrieval (week 9) |
 | **Decoder-only** (GPT, Llama, Claude) | causal | predict the next token | generation, chat: nearly all LLMs today |
 | **Encoder-decoder** (T5, original transformer) | encoder bidirectional, decoder causal + cross-attention | map one sequence to another | translation, some summarisation |
 

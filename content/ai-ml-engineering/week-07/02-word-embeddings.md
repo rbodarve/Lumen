@@ -21,7 +21,7 @@ verified: true
 Lesson 1 turned text into token IDs: integers with no meaning of their own (token 4,215 isn't "more" than
 token 27). An **embedding** turns each ID into a vector of numbers that carries meaning, so that similar
 words have similar vectors. It's the first layer of every language model, and the basis of the semantic
-search you'll build in week 10.
+search you'll build in week 9.
 
 ## From one-hot to dense
 
@@ -48,7 +48,7 @@ Similarity between embeddings is measured with the cosine similarity from week 3
 similar things: *cat* and *kitten* both appear near *purred*, *drank* and *chased*. So: describe each word by
 the words around it, then compress that description.
 
-**Count-based recipe** (the classic one, and exercise 2-3):
+**Count-based recipe** (the classic one, and exercises 1-3):
 
 1. **Co-occurrence matrix** $C$: $C_{ij}$ = how often word $j$ appears within a window of a few words around word $i$.
 2. **PPMI** re-weighting: raw counts over-value common words ("the" co-occurs with everything).
@@ -62,9 +62,9 @@ the words around it, then compress that description.
 
 On a toy corpus of 18 short sentences about cats, dogs and people, an 8-dimensional version of this gives
 cosine similarities of 0.96 between *cat* and *kitten*, and 0.91 between *dog* and *puppy*, while *cat* and *dog*
-sit at 0.23. *man* and *woman* come out at exactly 1.00, because in that tiny corpus they appear in
-identical contexts: the method sees contexts, not meanings, and can only distinguish what the data
-distinguishes.
+sit at 0.23. *man* and *woman* come out at 1.00, although their contexts aren't quite identical: the man drinks coffee and
+the woman drinks tea. Before the compression their similarity is only 0.33; squeezing everything into 8 dimensions throws that rare
+difference away. The method sees contexts, not meanings, and the compression keeps only the strongest patterns.
 
 ## word2vec
 
@@ -95,7 +95,7 @@ share a vector. That's a **static** embedding.
 Inside a transformer, a token's vector starts as a static lookup and is then **rewritten layer by layer**
 using its neighbours (that's what attention does, in the next lesson). By the upper layers, the two
 "bank"s have quite different vectors. Those are **contextual** embeddings, and modern sentence-embedding
-models (week 8) pool them into one vector per sentence or document for search.
+models (week 9) pool them into one vector per sentence or document for search.
 
 So the pipeline of every LLM begins:
 

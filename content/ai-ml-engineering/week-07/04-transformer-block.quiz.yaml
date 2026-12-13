@@ -9,10 +9,10 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why does a transformer need positional encodings?"
-    choices: ["To normalise activations", "Attention is permutation-invariant, so order has to be supplied",
-              "To reduce the parameter count", "To mask the future"]
+    choices: ["Activations grow with sequence length unless they're normalised", "Attention itself ignores order, so it has to be supplied",
+              "They reduce the number of parameters in each block", "They hide future tokens from earlier positions"]
     answer: 1
-    explain: "Without positions, shuffling the tokens wouldn't change the outputs."
+    explain: "Without positions (and without a mask), shuffling the tokens only shuffles the output vectors."
 
   - id: q3
     type: mcq

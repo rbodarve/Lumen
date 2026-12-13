@@ -2,7 +2,7 @@ questions:
   - id: q1
     type: mcq
     prompt: "What does temperature = 0 mean in practice?"
-    choices: ["Random sampling", "Greedy decoding: always the most likely token", "Top-p = 0", "The model is frozen"]
+    choices: ["Uniform sampling: every token is equally likely", "Greedy decoding: always the most likely token", "Short answers: the model stops after one token", "No filtering: top-k and top-p are switched off"]
     answer: 1
     explain: "As T → 0 the softmax concentrates on the maximum."
     source: {id: chip-sampling, scope: "Temperature", page: 2}
@@ -17,8 +17,8 @@ questions:
   - id: q3
     type: mcq
     prompt: "Main advantage of top-p over top-k?"
-    choices: ["It's faster", "The number of candidates adapts to how confident the model is",
-              "It never repeats tokens", "It guarantees valid JSON"]
+    choices: ["It's faster, because it doesn't need to sort the tokens", "The number of candidates adapts to how confident the model is",
+              "It never repeats a token that's already in the text", "It guarantees that the output is valid JSON"]
     answer: 1
     explain: "A fixed k is too wide when the model is sure and too narrow when it isn't."
 
@@ -31,8 +31,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "How does constrained decoding guarantee valid JSON?"
-    choices: ["By retrying until it parses", "By masking out tokens that would break the grammar before sampling",
-              "By lowering the temperature", "By using beam search"]
+    choices: ["By parsing the finished text and retrying until it is valid", "By masking out tokens that would break the grammar before sampling",
+              "By lowering the temperature until only one token is likely", "By running beam search and keeping a sequence that parses"]
     answer: 1
     explain: "Invalid continuations are made impossible, not just unlikely."
     source: {id: chip-sampling, scope: "Constraint sampling", page: 11}
