@@ -17,8 +17,8 @@ questions:
   - id: q3
     type: mcq
     prompt: "Why wrap the weight update `w -= lr * w.grad` in `torch.no_grad()`?"
-    choices: ["It's faster to type", "The update isn't part of the model and mustn't be recorded in the computation graph",
-              "It zeroes the gradient", "It moves w to the GPU"]
+    choices: ["Without it, the subtraction would also change the stored gradient in w.grad", "The update isn't part of the model and mustn't be recorded in the computation graph",
+              "It resets w.grad to zero, so that the next backward() starts from scratch", "It makes sure that w and w.grad are on the same device before subtracting"]
     answer: 1
     explain: "Operations on requires_grad tensors are tracked unless you disable tracking."
 

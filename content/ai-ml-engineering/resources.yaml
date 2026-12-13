@@ -1644,7 +1644,7 @@ resources:
     url: https://www.youtube.com/playlist?list=PLqnslRFeH2UrcDBWF5mfPGpqQDSta6VK4
     weeks: [6, 7]
     videos: 22
-    transcripts: "0 of 22 fetched 2026-09-19 (sources/transcripts/loeber-pytorch-NN.txt)"
+    transcripts: "4 of 22 fetched (videos 1-4; sources/transcripts/loeber-pytorch-NN.txt); the rest pending"
     notes: "22 videos: tensors, autograd, training loops, CNNs, RNNs. Code-along friendly (use conda env datasci)."
     cost: free
     downloaded: true

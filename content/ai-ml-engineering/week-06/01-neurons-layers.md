@@ -83,7 +83,7 @@ $h_2 = \text{ReLU}(x_1 + x_2 - 1)$, output $= h_1 - 2h_2$. Check the four rows y
 The hidden layer bends the input space so that a straight line *can* separate the classes.
 
 More generally, the **universal approximation theorem** says one wide enough hidden layer can approximate
-any continuous function. In practice, *deep* networks (many layers) learn the same functions with far
+any continuous function on a bounded region as closely as you like. In practice, *deep* networks (many layers) learn the same functions with far
 fewer parameters, building features on features.
 
 ## Activation functions

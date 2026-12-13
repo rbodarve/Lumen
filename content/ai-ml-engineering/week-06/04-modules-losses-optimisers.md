@@ -11,7 +11,7 @@ objectives:
   - use optimisers (SGD with momentum, AdamW) and write the standard five-line training step
   - avoid the plain-list trap when a module holds sub-layers
 sources:
-  - {id: yt-loeber-pytorch-tutorials, scope: "Videos 5-8: training pipeline, linear and logistic regression, the nn module (online; transcripts pending)"}
+  - {id: yt-loeber-pytorch-tutorials, scope: "Videos 5-8: gradient descent with autograd, training pipeline, linear regression, logistic regression (online; transcripts pending)"}
   - {id: lilog-dl-overview, scope: "Toolkits and libraries", page: 11}
 verified: true
 ---

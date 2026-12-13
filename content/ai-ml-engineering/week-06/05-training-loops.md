@@ -11,7 +11,7 @@ objectives:
   - keep the best checkpoint with early stopping
   - make runs repeatable with seeds
 sources:
-  - {id: yt-loeber-pytorch-tutorials, scope: "Videos 9-12: Dataset and DataLoader, transforms, softmax and cross-entropy, a feed-forward network on MNIST (online; transcripts pending)"}
+  - {id: yt-loeber-pytorch-tutorials, scope: "Videos 9-11 and 13: Dataset and DataLoader, transforms, softmax and cross-entropy, a feed-forward network (online; transcripts pending)"}
   - {id: fsdl-l3-troubleshooting, scope: "2.3 Use memorization testing on training", page: 11}
 verified: true
 ---
@@ -136,4 +136,4 @@ That's the first tool of the next lesson.
 - Early stopping: keep a deep copy of the best `state_dict`, stop after `patience` epochs without improvement, and reload the best.
 - Seed everything; compare ideas across seeds.
 
-**Watch / read next:** Patrick Loeber's PyTorch tutorials 9-12 (online); FSDL lecture 3, section 2.3 (memorisation testing).
+**Watch / read next:** Patrick Loeber's PyTorch tutorials 9-11 and 13 (online); FSDL lecture 3, section 2.3 (memorisation testing).

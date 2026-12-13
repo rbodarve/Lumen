@@ -16,4 +16,4 @@ cards:
     back: "$\\nabla_{\\mathbf{w}} \\frac{1}{n}\\lVert X\\mathbf{w}-\\mathbf{y}\\rVert^2 = \\frac{2}{n}X^\\top(X\\mathbf{w}-\\mathbf{y})$"
   - id: c6
     front: "Why not train with numerical gradients?"
-    back: "They need two loss evaluations per parameter and are noisy; backprop is exact and costs about one extra pass."
+    back: "They need two loss evaluations per parameter and are noisy; backprop is exact and costs only about two extra forward passes in total."

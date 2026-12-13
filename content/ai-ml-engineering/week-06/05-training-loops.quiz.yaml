@@ -2,8 +2,8 @@ questions:
   - id: q1
     type: mcq
     prompt: "What does `model.eval()` do?"
-    choices: ["Turns off gradient tracking", "Switches layers like dropout and batch norm to evaluation behaviour",
-              "Evaluates the model on the test set", "Freezes the weights"]
+    choices: ["Turns off gradient tracking, which saves memory and time", "Switches layers like dropout and batch norm to evaluation behaviour",
+              "Runs the model on the validation set and returns the score", "Freezes the weights, so that opt.step() can't change them"]
     answer: 1
     explain: "Gradient tracking is switched off separately, with torch.no_grad()."
 
@@ -17,8 +17,8 @@ questions:
   - id: q3
     type: mcq
     prompt: "Why use copy.deepcopy(model.state_dict()) when saving the best weights in memory?"
-    choices: ["It compresses them", "state_dict() returns references to live tensors that keep changing during training",
-              "It moves them to the CPU", "It's required by load_state_dict"]
+    choices: ["It compresses the weights, so that many snapshots fit in memory at once", "state_dict() returns references to live tensors that keep changing during training",
+              "It moves the weights to the CPU, which frees memory on the GPU", "load_state_dict() accepts only dictionaries that were deep-copied"]
     answer: 1
     explain: "Without a copy, your 'best' snapshot silently becomes the latest weights."
 

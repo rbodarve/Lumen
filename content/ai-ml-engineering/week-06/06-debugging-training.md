@@ -20,7 +20,7 @@ verified: true
 
 Ordinary code crashes when it's wrong. Training code usually doesn't: it runs, the loss goes down a little,
 and the model is just worse than it should be. This lesson is a toolkit of quick checks that catch most
-problems in minutes. You'll use them again when fine-tuning in week 12, where each run is far more expensive.
+problems in minutes. You'll use them again when fine-tuning LLMs (week 8), where each run is far more expensive.
 
 All numbers below come from the digits data and the 64 → 64 → 10 MLP of lesson 5.
 
@@ -28,8 +28,8 @@ All numbers below come from the digits data and the 64 → 64 → 10 MLP of less
 
 Before any training, a classifier should be guessing uniformly, so its cross-entropy should be about
 $\log C$: $\log 10 = 2.303$ for digits (the fresh model gives 2.307). A much larger initial loss means the
-initial logits are too big (a bad initialisation or an unscaled input); a much smaller one suggests leakage or
-a bug in the loss.
+initial logits are too big (a bad initialisation or an unscaled input); a much smaller one suggests a bug in
+the loss, or a model whose weights are already trained.
 
 ## Check 2: overfit one batch
 
@@ -63,14 +63,15 @@ still stable. For AdamW, 1e-3 is a sensible first try.
 
 - **Shapes that broadcast.** `nn.MSELoss()(pred, target)` with `pred` of shape `(n, 1)` and `target` of shape `(n,)`
   broadcasts to `(n, n)`: every prediction is compared with every target. PyTorch only warns ("target size ...
-  different to the input size"). Assert shapes, e.g. `assert pred.shape == target.shape`. FSDL lists shape errors as
-  the most common bug; annotating expected shapes in comments helps.
+  different to the input size"). Assert shapes, e.g. `assert pred.shape == target.shape`. FSDL lists shape errors
+  first among the bugs that stop a model from running; annotating expected shapes in comments helps.
 - **Wrong mode.** Evaluating in `train()` mode (dropout still active) or training in `eval()` mode.
 - **Wrong labels dtype or meaning.** CrossEntropyLoss wants int64 class indices; BCEWithLogitsLoss wants float 0/1.
 - **Data problems.** Look at a few batches *as the model sees them* (after preprocessing): are images and labels
   still paired? Were inputs scaled? Leakage between splits (week 5)?
 - **Gradients not flowing.** After `backward()`, check that every parameter has a non-zero `.grad`. A `None` means
-  the layer isn't connected (or isn't registered, lesson 4).
+  the layer isn't connected to the loss. A layer kept in a plain list (lesson 4) is different: it does get a gradient, but it's missing from
+  `model.parameters()`, so the optimiser never updates it. Count the parameters to catch that.
 
 ## NaNs and exploding gradients
 
@@ -80,7 +81,7 @@ by zero in custom code, or an exploding gradient. Tools:
 - `torch.isfinite(loss)`: stop and investigate on the first bad step, rather than 1,000 steps later.
 - **Gradient clipping:** `torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)` between `backward()` and
   `step()`. It rescales the gradients when their overall norm exceeds the limit, and returns the norm, which is
-  worth logging. LLM training runs clip at 1.0 almost universally.
+  worth logging. Clipping at 1.0 is a common choice in LLM training.
 - FSDL's tip: if switching to float64 makes the NaNs disappear, it's a numerical precision problem.
 
 ## Make it run, make it fast, make it right

@@ -2,7 +2,7 @@ questions:
   - id: q1
     type: mcq
     prompt: "Your model can't get the loss on a single batch of 32 examples below 1.5. What does that suggest?"
-    choices: ["You need more data", "There's a bug in the model or training loop", "The learning rate is perfect", "It's overfitting"]
+    choices: ["You need more data than 32 examples", "There's a bug in the model or training loop", "The learning rate is already perfect", "The model is overfitting the batch"]
     answer: 1
     explain: "A working setup can memorise one batch; failing that is the memorisation test catching a bug."
     source: {id: fsdl-l3-troubleshooting, scope: "2.3 Use memorization testing on training", page: 11}
@@ -10,16 +10,16 @@ questions:
   - id: q2
     type: mcq
     prompt: "A fresh 10-class classifier starts with a loss of 25. What's the most likely cause?"
-    choices: ["Perfect initialisation", "Initial logits are far too large (bad initialisation or unscaled inputs)",
-              "The model is too small", "The batch size is wrong"]
+    choices: ["A good initialisation: high loss leaves more room to learn", "Initial logits are far too large (bad initialisation or unscaled inputs)",
+              "The model is too small to represent ten different classes", "The batch is too small to give a useful average loss"]
     answer: 1
     explain: "Uniform guessing gives about log 10 = 2.3; huge logits make confident wrong guesses."
 
   - id: q3
     type: mcq
     prompt: "`pred` has shape (64, 1) and `target` has shape (64,). What does nn.MSELoss compute?"
-    choices: ["The correct loss", "A (64, 64) broadcast comparison of every prediction with every target, with only a warning",
-              "An error", "The loss for the first example only"]
+    choices: ["The correct loss, because PyTorch removes the extra dimension before subtracting", "A (64, 64) broadcast comparison of every prediction with every target, with only a warning",
+              "Nothing: it raises an error, because the two shapes are not exactly the same", "The loss for the first example only, because target is read as one single row"]
     answer: 1
     explain: "Broadcasting silently changes the meaning. Squeeze pred or assert matching shapes."
 
@@ -32,8 +32,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "With SGD at learning rate 10, the loss stays at 2.30 (guessing) forever. What likely happened?"
-    choices: ["The model converged", "Huge early steps pushed the ReLUs into always-negative inputs, so gradients stopped flowing",
-              "The data was shuffled", "The model is too deep"]
+    choices: ["The model converged: 2.30 is the lowest loss that ten classes allow", "Huge early steps pushed the ReLUs into always-negative inputs, so gradients stopped flowing",
+              "The data was shuffled, so the labels no longer belong to the images they were made for", "The model is too deep, so gradients vanish before the first layer"]
     answer: 1
     explain: "Dead ReLUs output 0 with zero gradient; lower the learning rate."
 

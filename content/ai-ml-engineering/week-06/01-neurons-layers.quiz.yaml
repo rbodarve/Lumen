@@ -9,8 +9,8 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why can't a network with no activation functions learn XOR, however many layers it has?"
-    choices: ["It has too few parameters", "Stacked linear layers collapse into one linear map, which can only draw straight boundaries",
-              "XOR needs a sigmoid output", "Gradients vanish"]
+    choices: ["Each layer has too few parameters to store all four rows of the truth table", "Stacked linear layers collapse into one linear map, which can only draw straight boundaries",
+              "XOR needs a sigmoid output, because its answers are only 0 and 1", "The gradients vanish before they can reach the first layer"]
     answer: 1
     explain: "(XW1)W2 = X(W1W2): still linear, and XOR isn't linearly separable."
     source: {id: yt-3b1b-what-is-a-neural-network, scope: "Layers, weights and activations"}
@@ -31,8 +31,8 @@ questions:
   - id: q5
     type: mcq
     prompt: "What is the 'vanishing gradient' problem?"
-    choices: ["Weights become zero after training", "Gradients shrink towards zero as they're multiplied back through many saturating layers",
-              "The loss can't be computed", "The learning rate is too large"]
+    choices: ["Weights shrink to exactly zero during training, so neurons switch off for good", "Gradients shrink towards zero as they're multiplied back through many saturating layers",
+              "The loss becomes nan because the logits are too large to exponentiate", "The learning rate is so large that each step jumps over the minimum"]
     answer: 1
     explain: "Sigmoid's derivative is at most 0.25; a product of many such factors becomes tiny."
 

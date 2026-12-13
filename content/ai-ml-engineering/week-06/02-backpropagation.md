@@ -114,14 +114,15 @@ for step in range(2000):
 # loss ≈ 0.0004; predictions [0, 1, 1, 0]
 ```
 
-This worked for each of the ten random seeds I tried.
+With ten different random seeds, it worked every time.
 
 **Why random initialisation?** Start every weight at zero and every hidden neuron computes the same thing
 and receives the same gradient, so they stay identical forever: the network effectively has one hidden
 neuron. With zeros, this XOR network stays stuck at loss $\log 2 \approx 0.693$ (pure guessing). Random
 weights **break the symmetry**. Their *scale* matters too: modern schemes (He / Kaiming for ReLU, Xavier / Glorot
 for tanh) choose a variance of about $2/d_\text{in}$ or $1/d_\text{in}$, so activations neither explode nor vanish
-through many layers. PyTorch's layers do this for you.
+through many layers. PyTorch's layers also scale their random weights
+by size automatically (`nn.Linear`'s default variance is smaller, $1/(3 d_\text{in})$); for He initialisation, call `nn.init.kaiming_normal_`.
 
 ## Summary
 

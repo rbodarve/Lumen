@@ -2,7 +2,7 @@ questions:
   - id: q1
     type: mcq
     prompt: "What is the gradient of softmax + cross-entropy with respect to the logits?"
-    choices: ["p", "p − e_y (probabilities minus one-hot of the true class)", "−log p_y", "e_y − p squared"]
+    choices: ["p (the probabilities themselves, for every class)", "p − e_y (probabilities minus one-hot of the true class)", "−log p_y (the loss value of the true class)", "e_y − p² (one-hot minus squared probabilities)"]
     answer: 1
     explain: "∂L/∂z = p − e_y: raise the true class's score, lower the others."
     source: {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation", page: 165}
@@ -17,14 +17,14 @@ questions:
   - id: q3
     type: short
     prompt: "A 10-class classifier guesses uniformly. Roughly what is its cross-entropy loss? (to 1 decimal place)"
-    answer: ["2.3", "2.30", "ln 10", "log 10"]
+    answer: ["2.3", "2.30", "2.303", "ln 10", "log 10", "ln(10)", "log(10)"]
     explain: "log(10) ≈ 2.303."
 
   - id: q4
     type: mcq
     prompt: "All weights start at exactly zero. What happens to the hidden neurons during training?"
-    choices: ["They learn different features", "They stay identical forever: symmetry is never broken",
-              "Training is faster", "The loss becomes nan"]
+    choices: ["They learn different features, but more slowly than usual", "They stay identical forever: symmetry is never broken",
+              "They all switch off, and the loss becomes nan at once", "They separate after the first step, when gradients arrive"]
     answer: 1
     explain: "Identical neurons get identical gradients, so they remain copies of each other."
 

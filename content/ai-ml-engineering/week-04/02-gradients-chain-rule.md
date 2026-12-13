@@ -83,7 +83,7 @@ $$\frac{\partial L}{\partial \hat{y}} = 2(\hat{y} - y), \qquad
 \frac{\partial L}{\partial b} = \frac{\partial L}{\partial z}$$
 
 Each step reuses the one before, so **one backward pass gives the derivative with respect to every
-parameter** at about the cost of a forward pass. That efficiency is backpropagation, the algorithm that
+parameter** at roughly twice the cost of a forward pass. That efficiency is backpropagation, the algorithm that
 made deep learning practical. PyTorch automates it (week 6), and knowing what it computes makes its errors
 understandable.
 

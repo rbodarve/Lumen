@@ -169,7 +169,7 @@ weeks:
     scope: Whole video
     est_hours: 0.3
   - id: yt-loeber-pytorch-tutorials
-    scope: Videos 1-12
+    scope: Videos 1-13
     est_hours: 2.5
   - id: lilog-dl-overview
     scope: Whole post

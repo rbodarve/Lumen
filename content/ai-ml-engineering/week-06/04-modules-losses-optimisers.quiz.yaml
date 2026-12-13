@@ -6,13 +6,13 @@ questions:
               "backward, forward, loss, step, zero_grad", "forward, backward, loss, zero_grad, step"]
     answer: 1
     explain: "Clear old gradients, compute the loss, backpropagate, then update."
-    source: {id: yt-loeber-pytorch-tutorials, scope: "Video 5: training pipeline"}
+    source: {id: yt-loeber-pytorch-tutorials, scope: "Video 6: training pipeline"}
 
   - id: q2
     type: mcq
     prompt: "A module stores its layers as `self.layers = [nn.Linear(4, 4), nn.Linear(4, 2)]`. What goes wrong?"
-    choices: ["Nothing", "The layers aren't registered, so model.parameters() misses them and they never train",
-              "forward can't loop over a list", "It raises an error at construction"]
+    choices: ["Nothing: a list inside a module works just like nn.ModuleList", "The layers aren't registered, so model.parameters() misses them and they never train",
+              "forward can't loop over a Python list, so calling model(x) raises an error", "PyTorch raises an error in __init__, because lists aren't modules"]
     answer: 1
     explain: "Use nn.ModuleList (or nn.Sequential) so the layers are registered."
 

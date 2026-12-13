@@ -11,7 +11,7 @@ objectives:
   - "avoid the classic autograd traps: accumulating .grad, tracking what shouldn't be tracked, .item() and .detach()"
   - check that autograd reproduces the backprop you wrote by hand
 sources:
-  - {id: yt-loeber-pytorch-tutorials, scope: "Videos 2-4: tensor basics, autograd, backpropagation (online; transcripts pending)"}
+  - {id: yt-loeber-pytorch-tutorials, scope: "Videos 2-4: tensor basics, autograd, backpropagation (online, or transcripts loeber-pytorch-02 to 04)"}
   - {id: mml-book, scope: "5.6 Backpropagation and Automatic Differentiation (automatic differentiation)", page: 165}
 verified: true
 ---
@@ -42,8 +42,9 @@ alongside `.reshape()`).
 bfloat16 for large models; week 12). Watch out:
 
 - `torch.tensor([1, 2])` is **int64**; `torch.tensor([1.0, 2.0])` is float32.
-- A NumPy float array arrives as **float64**: `torch.from_numpy(np.array([1.0]))` has dtype float64. Mixing it
-  with float32 model weights raises an error, so convert with `.float()`.
+- A NumPy float array arrives as **float64**: `torch.from_numpy(np.array([1.0]))` has dtype float64. Multiplying it
+  with float32 model weights (`@`, or any layer) raises an error, so convert with `.float()`. Element-wise maths such as `+` gives no
+  error: it silently converts the result to float64.
 
 **NumPy interop.** `torch.from_numpy(a)` and `t.numpy()` **share memory** with the original: changing one
 changes the other. `torch.tensor(a)` makes a copy.
@@ -116,4 +117,4 @@ $10^{-6}$ (float32 precision). That's exercise 3. From here on you'll write only
 - Zero gradients each step (they accumulate); update weights and evaluate inside `torch.no_grad()`; log with `.item()`; `.detach()` to cut the graph.
 - `F.cross_entropy` takes logits and integer labels.
 
-**Watch next:** Patrick Loeber's PyTorch tutorials 2-4 (online): tensor basics, autograd, backpropagation.
+**Watch next:** Patrick Loeber's PyTorch tutorials 2-4 (online, or the transcripts offline): tensor basics, autograd, backpropagation.
