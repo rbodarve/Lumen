@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: Mean and standard error
+    minutes: 15
+    prompt: |
+      Write `summarise(xs)`. Return the tuple `(mean, s, standard_error)`, where `s` is the sample standard deviation (divide by
+      n − 1). If there is only one value, `s` and the standard error are unknown: return `None` for both.
+    starter: |
+      import numpy as np
+
+
+      def summarise(xs):
+          x = np.array(xs, dtype=float)
+          return float(x.mean()), float(x.std()), float(x.std() / len(x))
+    checks:
+      - name: "the delivery times"
+        code: |
+          mean, s, se = student.summarise([2, 3, 10])
+          assert abs(mean - 5) < 1e-9
+          assert abs(s - 4.3589) < 1e-3, s
+          assert abs(se - 2.5166) < 1e-3, se
+      - name: "equal values have no spread"
+        code: |
+          assert student.summarise([4, 4, 4, 4]) == (4, 0, 0)
+      - name: "one value"
+        code: |
+          assert student.summarise([7]) == (7, None, None)
+      - name: "four copies of the data: about half the error"
+        code: |
+          small = student.summarise([1, 2, 3, 4, 5] * 20)[2]
+          large = student.summarise([1, 2, 3, 4, 5] * 80)[2]
+          assert 0.48 < large / small < 0.52
+    hints:
+      - "`x.std(ddof=1)` divides by n − 1."
+      - "The standard error divides by the square root of n."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def summarise(xs):
+          x = np.array(xs, dtype=float)
+          if len(x) == 1:
+              return float(x[0]), None, None
+          s = float(x.std(ddof=1))
+          return float(x.mean()), s, s / len(x) ** 0.5
+      ```
+
+  - id: e2
+    title: The best p, with and without a prior
+    minutes: 20
+    prompt: |
+      Write `best_p(k, n, log_prior=None)` for k successes in n trials. Try p = 0.01, 0.02, ... 0.99, and return the p with the
+      largest log likelihood. If `log_prior` is given, it is a function of p: add its value.
+    starter: |
+      def best_p(k, n, log_prior=None):
+          grid = [i / 100 for i in range(1, 100)]
+          return max(grid, key=lambda p: p ** k * (1 - p) ** (n - k))
+    checks:
+      - name: "maximum likelihood gives the share"
+        code: |
+          assert student.best_p(4, 10) == 0.4
+      - name: "3 of 3 without a prior: the largest p of the grid"
+        code: |
+          assert student.best_p(3, 3) == 0.99
+      - name: "3 of 3 with the prior p(1 - p)"
+        code: |
+          import math
+          assert student.best_p(3, 3, lambda p: math.log(p) + math.log(1 - p)) == 0.8
+      - name: "much data does not underflow"
+        code: |
+          assert student.best_p(3000, 10000) == 0.3
+      - name: "much data beats the prior"
+        code: |
+          import math
+          assert student.best_p(3000, 10000, lambda p: math.log(p) + math.log(1 - p)) == 0.3
+    hints:
+      - "The log likelihood is k · ln p + (n − k) · ln(1 − p)."
+      - "Write a small inner function `score(p)`, and use it as the `key`."
+    solution: |
+      ```python
+      import math
+
+
+      def best_p(k, n, log_prior=None):
+          def score(p):
+              total = k * math.log(p) + (n - k) * math.log(1 - p)
+              return total + log_prior(p) if log_prior else total
+
+          return max((i / 100 for i in range(1, 100)), key=score)
+      ```

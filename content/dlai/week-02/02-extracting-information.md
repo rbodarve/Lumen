@@ -11,6 +11,8 @@ objectives:
   - decide when plain Python is enough and a model is not needed
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 3: Reading journals from food critics; Extracting restaurant information from journal entries"}
+  - {id: python-tutorial-312, scope: "Section 7.2.2 Saving structured data with json", page: 65}
+  - {id: python-tutorial-312, scope: "Section 8.3 Handling Exceptions", page: 68}
 verified: false
 ---
 # Extracting information from text with a model

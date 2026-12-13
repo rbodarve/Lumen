@@ -37,11 +37,17 @@ weeks:
   - "linear algebra"
   - "calculus"
   - "probability and statistics"
-  core_hours_est: 5.6
+  core_hours_est: 7.8
   core:
   - id: dlai-slides-math
     scope: "C1_W1.pdf p. 162-218 (singularity, linear dependence, determinant); C1_W2.pdf p. 166-217 (rank); C1_W3.pdf p. 6-35 (vectors and norms), p. 48-56 (distances), p. 70-130 (dot product), p. 148-261 (matrices as linear transformations, matrix multiplication, inverse); C1_W4.pdf p. 4-17 (PCA idea), p. 47-74 (determinant as area), p. 205-281 (eigenvalues and eigenvectors); C2_W1.pdf p. 56-115 (the derivative), p. 568-598 (derivative of e^x), p. 779-863 (product and chain rules), p. 864-894 (minima), p. 914-978 (squared loss), p. 1040-1102 (log loss); C2_W2.pdf p. 2-60 (partial derivatives), p. 91-104 (gradients), p. 261-313 (gradient descent in one variable), p. 380-428 (gradient descent for least squares)"
     est_hours: 5.5
+  - id: mml-book
+    scope: "Probability: 6.1 and 6.3 (PDF p. 178-183, 189-192), 6.4.1-6.4.5 (p. 192-200). Estimation: 8.3.1-8.3.2 (p. 271-276). Skip the proofs"
+    est_hours: 1.2
+  - id: yt-statquest-statistics
+    scope: "Videos 25 (central limit theorem), 28 (standard error), 55 (maximum likelihood), 30 (bootstrapping), 11 (p-values), 14 (p-hacking), 16 (power)"
+    est_hours: 1.0
   - id: dlai-math-for-ml
     scope: "Modules you choose (online; hours not estimated yet)"
     est_hours: 0
@@ -1641,14 +1647,19 @@ weeks:
   - "guardrails"
   - "MLOps"
   - "LLM serving"
-  core_hours_est: 6.0
+  core_hours_est: 7.0
   core:
   - id: dlai-guardrails
     scope: "Whole short course (online)"
     est_hours: 1.7
     online_or_pending: true
+  - id: yt-mlops-data-centric
+    scope: "Whole talk (online). It covers the subject of the slides below"
+    est_hours: 1.0
+    dated: true
+    online_or_pending: true
   - id: dlai-mlops
-    scope: "All slides (after you download the PDF; hours not estimated yet)"
+    scope: "Slides of the talk above (needs your download; no extra hours)"
     est_hours: 0
     online_or_pending: true
   - id: dlai-vllm

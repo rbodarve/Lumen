@@ -11,6 +11,9 @@ objectives:
   - write results to a new file without destroying the input
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 3: Using files in Python; Loading and using your own data; Reading journals from food critics"}
+  - {id: python-tutorial-312, scope: "Section 7.2 Reading and Writing Files", page: 63}
+  - {id: python-tutorial-312, scope: "Section 5.1.3 List Comprehensions", page: 41}
+  - {id: think-python-3e, scope: "13.1 Filenames and paths"}
 verified: false
 ---
 # Files: loading your own data

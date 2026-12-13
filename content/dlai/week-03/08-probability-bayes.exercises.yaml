@@ -1,0 +1,100 @@
+exercises:
+  - id: e1
+    title: Update a belief, test by test
+    minutes: 20
+    prompt: |
+      Write `update(prior, results, hit_rate, false_alarm)`. `results` is a list of `True` (flagged) and `False` (not flagged) from
+      independent checks. `hit_rate` is P(flagged | defect), and `false_alarm` is P(flagged | good). Return the probability of a
+      defect after all the checks.
+
+      A check that does not flag is evidence too.
+    starter: |
+      def update(prior, results, hit_rate, false_alarm):
+          p = prior
+          for flagged in results:
+              if flagged:
+                  p = hit_rate * p / (hit_rate * p + false_alarm * p)
+          return p
+    checks:
+      - name: "one flag: the camera example"
+        code: |
+          assert abs(student.update(0.02, [True], 0.95, 0.04) - 0.32646) < 1e-4
+      - name: "two flags"
+        code: |
+          assert abs(student.update(0.02, [True, True], 0.95, 0.04) - 0.92007) < 1e-4
+      - name: "no flag lowers the probability"
+        code: |
+          p = student.update(0.2, [False], 0.95, 0.04)
+          assert abs(p - 0.01 / 0.778) < 1e-9, p
+      - name: "the order of the results does not matter"
+        code: |
+          a = student.update(0.1, [True, False, True], 0.8, 0.3)
+          b = student.update(0.1, [False, True, True], 0.8, 0.3)
+          assert abs(a - b) < 1e-12
+      - name: "no checks, no change"
+        code: |
+          assert student.update(0.1, [], 0.8, 0.3) == 0.1
+    hints:
+      - "The second part of the evidence is about good products. Their share is 1 − p."
+      - "For a check that does not flag, the two likelihoods are 1 − hit_rate and 1 − false_alarm."
+    solution: |
+      ```python
+      def update(prior, results, hit_rate, false_alarm):
+          p = prior
+          for flagged in results:
+              if_defect = hit_rate if flagged else 1 - hit_rate
+              if_good = false_alarm if flagged else 1 - false_alarm
+              p = if_defect * p / (if_defect * p + if_good * (1 - p))
+          return p
+      ```
+
+  - id: e2
+    title: A naive Bayes spam filter
+    minutes: 25
+    prompt: |
+      Write `spam_probability(words, prior, word_probs)`. `word_probs` maps a word to the pair
+      `(P(word | spam), P(word | ham))`. Ignore words that are not in `word_probs`. Use logarithms, so that a long text does not
+      cause an error.
+    starter: |
+      def spam_probability(words, prior, word_probs):
+          spam, ham = prior, 1 - prior
+          for word in words:
+              p_spam, p_ham = word_probs[word]
+              spam *= p_spam
+              ham *= p_ham
+          return spam / (spam + ham)
+    checks:
+      - name: "one word"
+        code: |
+          probs = {"refund": (0.45, 0.075)}
+          assert abs(student.spam_probability(["refund"], 0.2, probs) - 0.6) < 1e-9
+      - name: "unknown words change nothing"
+        code: |
+          probs = {"refund": (0.45, 0.075)}
+          assert abs(student.spam_probability(["hello", "refund", "you"], 0.2, probs) - 0.6) < 1e-9
+      - name: "no words: the prior"
+        code: |
+          assert abs(student.spam_probability([], 0.2, {}) - 0.2) < 1e-9
+      - name: "2,000 words do not underflow"
+        code: |
+          probs = {"a": (0.01, 0.02), "b": (0.02, 0.01)}
+          p = student.spam_probability(["a", "b"] * 1000, 0.3, probs)
+          assert abs(p - 0.3) < 1e-6, p
+    hints:
+      - "Start with `math.log(prior)` and `math.log(1 - prior)`, and add one logarithm per known word."
+      - "With d = spam score − ham score, the answer is 1 / (1 + e^(−d))."
+    solution: |
+      ```python
+      import math
+
+
+      def spam_probability(words, prior, word_probs):
+          d = math.log(prior) - math.log(1 - prior)
+          for word in words:
+              if word in word_probs:
+                  p_spam, p_ham = word_probs[word]
+                  d += math.log(p_spam) - math.log(p_ham)
+          return 1 / (1 + math.exp(-d))
+      ```
+
+      For an extremely long ham text, `math.exp(-d)` can overflow. Libraries use a sigmoid that is safe on both sides.

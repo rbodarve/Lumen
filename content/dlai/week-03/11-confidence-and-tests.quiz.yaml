@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A model gets 50 of 100 questions right. What is the standard error of its accuracy?"
+    answer: ["0.05", ".05", "5%"]
+    explain: "√(0.5 · 0.5 / 100) = 0.05. The 95% interval is about 0.40 to 0.60."
+
+  - id: q2
+    type: mcq
+    prompt: "Which sentence describes a 95% confidence interval correctly?"
+    choices:
+      - "95% of the data lie inside it"
+      - "95% of such intervals hold the true value"
+      - "The estimate is 95% correct"
+      - "The next sample mean is inside it"
+    answer: 1
+    explain: "The 95% describe the method over many repetitions."
+
+  - id: q3
+    type: mcq
+    prompt: "In a bootstrap you draw n values from n data values without replacement. What happens?"
+    choices:
+      - "Every sample gives the same median"
+      - "The interval becomes more exact"
+      - "The interval becomes too wide"
+      - "The result is the standard deviation"
+    answer: 0
+    explain: "You only change the order of the same values. The interval then has the width 0."
+
+  - id: q4
+    type: mcq
+    prompt: "A test gives p = 0.03. What does that mean?"
+    choices:
+      - "The null hypothesis is true with probability 3%"
+      - "Luck alone gives such a difference in 3% of tests"
+      - "The new model is 3% better"
+      - "The result will be repeated in 97% of tests"
+    answer: 1
+    explain: "The p-value is computed as if the null hypothesis were true: a difference at least this large is then rare."
+
+  - id: q5
+    type: mcq
+    prompt: "You compare 30 prompts and the best one has p = 0.04. What should you do?"
+    choices:
+      - "Use it, because p is below 0.05"
+      - "Test it again on new questions"
+      - "Add data until p is below 0.01"
+      - "Report only this prompt"
+    answer: 1
+    explain: "Among 30 equal prompts you expect 1 or 2 with p below 0.05. New data show whether the gain is real."
+
+  - id: q6
+    type: mcq
+    prompt: "A test with 40 questions finds no significant difference. What follows?"
+    choices:
+      - "The two models are equally good"
+      - "The test may have too little power"
+      - "The null hypothesis is proved"
+      - "The p-value was below 0.05"
+    answer: 1
+    explain: "A small sample often misses a real difference (a false negative)."

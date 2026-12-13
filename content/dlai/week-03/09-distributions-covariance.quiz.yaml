@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A test has 20 independent yes/no questions. You guess each with probability 0.5. What is the expected number of correct answers?"
+    answer: ["10", "10.0"]
+    explain: "The mean of the binomial distribution: np = 20 · 0.5."
+
+  - id: q2
+    type: short
+    prompt: "Two independent requests fail with probability 0.1 each. What is the probability that exactly one fails?"
+    answer: ["0.18", ".18", "18%"]
+    explain: "Two ways, each with 0.1 · 0.9 = 0.09. Together 0.18."
+
+  - id: q3
+    type: mcq
+    prompt: "A density has the height 3 at some point. What does that mean?"
+    choices:
+      - "The density is wrong, because it is above 1"
+      - "Values near that point are relatively likely"
+      - "The point has the probability 3"
+      - "The distribution has the mean 3"
+    answer: 1
+    explain: "Only the area must be 1. A narrow density must be high."
+
+  - id: q4
+    type: short
+    prompt: "Scores are normal with mean 70 and standard deviation 8. What is the z-score of 86?"
+    answer: ["2", "2.0", "+2"]
+    explain: "(86 − 70) / 8 = 2."
+
+  - id: q5
+    type: mcq
+    prompt: "You change a column from metres to centimetres. What changes?"
+    choices:
+      - "Its correlation with other columns"
+      - "Its covariance with other columns"
+      - "Both covariance and correlation"
+      - "Neither covariance nor correlation"
+    answer: 1
+    explain: "The covariance becomes 100 times larger. The correlation has no units."
+
+  - id: q6
+    type: mcq
+    prompt: "The correlation of x and y is 0. Which statement is right?"
+    choices:
+      - "x and y are independent"
+      - "There is no straight-line relation"
+      - "y does not change with x"
+      - "x and y have the same variance"
+    answer: 1
+    explain: "A curved relation, such as y = x² around 0, can also have correlation 0."

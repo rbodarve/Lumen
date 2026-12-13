@@ -11,6 +11,8 @@ objectives:
   - build a larger task, such as a multi-city itinerary, from small functions
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 3: Turning code blocks into reusable functions; Creating detailed itineraries for multiple cities"}
+  - {id: think-python-3e, scope: "3.2 Parameters; 3.5 Variables and parameters are local; 3.8 Why functions?"}
+  - {id: python-tutorial-312, scope: "Section 4.9 More on Defining Functions (defaults, keyword arguments, docstrings)", page: 31}
 verified: false
 ---
 # Turning code blocks into reusable functions

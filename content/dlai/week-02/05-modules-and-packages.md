@@ -11,6 +11,9 @@ objectives:
   - read a short pandas and matplotlib example and know what each line does
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 4: Using functions from a local file; Built-in packages; Using third-party packages; Installing packages; Install Python on your computer"}
+  - {id: python-tutorial-312, scope: "Chapter 6 Modules (6.1.2 The Module Search Path, p. 51)", page: 49}
+  - {id: python-tutorial-312, scope: "Section 10.6 Mathematics, 10.8 Dates and Times", page: 92}
+  - {id: python-tutorial-312, scope: "Section 12.3 Managing Packages with pip", page: 106}
 verified: false
 ---
 # Modules and packages: using other people's code
@@ -33,9 +36,9 @@ from helpers import itinerary_prompt
 print(itinerary_prompt("Kyoto", 4))
 ```
 
-This is how the course gives you `print_llm_response`: it lives in a file of helper functions next to the notebooks. Python finds a
-module in the current folder, in the standard library, or among installed packages, in that order. So do not name your own file
-`random.py` or `csv.py`: it hides the real module, and the errors that follow make no sense.
+This is how the course gives you `print_llm_response`: it lives in a file of helper functions next to the notebooks. Python looks for
+a module among its built-in ones first, then in the folder of your script or notebook, then in the rest of the standard library, and
+last among the installed packages. So do not name your own file `random.py` or `csv.py`: it hides the real module, and the errors that follow make no sense.
 
 ## Three ways to import
 

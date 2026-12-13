@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Of 200 emails, 50 contain a link, and 20 of these 50 are phishing. What is P(phishing | link)?"
+    answer: ["0.4", ".4", "40%", "2/5", "20/50"]
+    explain: "Keep only the 50 emails with a link: 20 / 50 = 0.4. The total of 200 is not needed."
+
+  - id: q2
+    type: mcq
+    prompt: "P(A) = 0.5, P(B) = 0.4 and P(A, B) = 0.3. What follows?"
+    choices:
+      - "A and B are independent"
+      - "A and B are not independent"
+      - "P(A | B) is 0.3"
+      - "A and B never happen together"
+    answer: 1
+    explain: "For independent events the joint probability would be 0.5 · 0.4 = 0.2. P(A | B) is 0.3 / 0.4 = 0.75."
+
+  - id: q3
+    type: short
+    prompt: "A pipeline has 3 independent steps. Each works with probability 0.9. What is the probability that at least one fails? (3 decimals)"
+    answer: ["0.271", ".271", "27.1%"]
+    explain: "The complement: 1 − 0.9³ = 1 − 0.729 = 0.271."
+
+  - id: q4
+    type: mcq
+    prompt: "A filter catches 99% of attacks and flags 1% of normal requests. One request in 1,000 is an attack. What are most flagged requests?"
+    choices:
+      - "Attacks, because the filter is 99% accurate"
+      - "Normal requests, because attacks are rare"
+      - "Half attacks and half normal requests"
+      - "Impossible to say without more data"
+    answer: 1
+    explain: "Of 1,000 requests about 1 attack and about 10 normal ones are flagged. So about 9% of the flags are real attacks."
+
+  - id: q5
+    type: mcq
+    prompt: "In Bayes' theorem, what is the prior?"
+    choices:
+      - "The belief before you see the evidence"
+      - "The probability of the evidence in total"
+      - "The belief after you see the evidence"
+      - "How well the cause explains the evidence"
+    answer: 0
+    explain: "The others are the evidence, the posterior and the likelihood."
+
+  - id: q6
+    type: mcq
+    prompt: "You run the same model twice on the same photo, and it flags the photo both times. How should the second flag change your belief?"
+    choices:
+      - "Apply Bayes' theorem a second time"
+      - "Hardly at all: it is not new evidence"
+      - "Multiply the two error rates"
+      - "Lower it, because flags are often false"
+    answer: 1
+    explain: "A second update needs a check whose mistakes are independent of the first one."

@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "95% confidence interval for an accuracy p from n questions"
+    back: "p ± 1.96 · √(p(1 − p)/n). For n = 100 and p = 0.8: about ± 8 points."
+  - id: c2
+    front: "What does the 95% in a confidence interval mean?"
+    back: "If you repeat the experiment many times, about 95% of the intervals contain the true value."
+  - id: c3
+    front: "Bootstrap in four steps"
+    back: "Draw n values with replacement. Compute the number. Repeat some thousand times. Take the middle 95%."
+  - id: c4
+    front: "p-value"
+    back: "The probability of a difference at least as large as yours, if the null hypothesis is true."
+  - id: c5
+    front: "Type I and type II error"
+    back: "Type I: a false positive, you see a difference that is not there. Type II: a false negative, you miss a real one."
+  - id: c6
+    front: "Power of a test"
+    back: "The probability that it finds a real difference. It grows with the sample size and the size of the difference."
+  - id: c7
+    front: "Why are 20 tests with the limit 0.05 a problem?"
+    back: "With no real effect, at least one false positive has probability 1 − 0.95²⁰ ≈ 0.64."

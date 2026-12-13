@@ -11,6 +11,8 @@ objectives:
   - use a chatbot to write code, and check that code before you trust it
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 1: What is computer programming?; Writing code with chatbots; Running your first program; How to succeed in coding"}
+  - {id: think-python-3e, scope: "1.7 Debugging; 1.9.1 Ask a virtual assistant; 3.7 Tracebacks"}
+  - {id: python-tutorial-312, scope: "Section 8.1 Syntax Errors, 8.2 Exceptions", page: 67}
 verified: false
 ---
 # Programs, chatbots and your first run

@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Binomial distribution: what it counts, mean and variance"
+    back: "The number of successes in n independent trials. Mean np, variance np(1 − p)."
+  - id: c2
+    front: "Expected value"
+    back: "Every value times its probability, added up. The average over many repetitions."
+  - id: c3
+    front: "Can a density be larger than 1?"
+    back: "Yes. The area under it must be 1. The height is not a probability."
+  - id: c4
+    front: "Normal distribution: share within 1, 2 and 3 standard deviations"
+    back: "About 68%, 95% and 99.7%."
+  - id: c5
+    front: "From covariance to correlation"
+    back: "Divide by both standard deviations. The result has no units and lies from −1 to 1."
+  - id: c6
+    front: "Does correlation 0 mean independent?"
+    back: "No. Correlation sees only straight-line relations: y = x² around 0 has correlation 0."
+  - id: c7
+    front: "Variance of X + Y"
+    back: "Var(X) + Var(Y) + 2 Cov(X, Y). For independent variables the last term is 0."

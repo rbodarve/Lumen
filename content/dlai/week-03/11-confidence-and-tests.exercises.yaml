@@ -1,0 +1,119 @@
+exercises:
+  - id: e1
+    title: A bootstrap interval
+    minutes: 20
+    prompt: |
+      Write `bootstrap_ci(xs, stat, rounds=2000, seed=0)`. `stat` is a function such as `statistics.median`. Return `(low, high)`:
+      the 2.5th and the 97.5th percentile of `stat` over `rounds` bootstrap samples. The same seed must give the same result.
+    starter: |
+      import random
+
+      import numpy as np
+
+
+      def bootstrap_ci(xs, stat, rounds=2000, seed=0):
+          rng = random.Random(seed)
+          values = [stat(rng.sample(xs, k=len(xs))) for _ in range(rounds)]
+          low, high = np.percentile(values, [2.5, 97.5])
+          return float(low), float(high)
+    checks:
+      - name: "median of the answer times"
+        code: |
+          import statistics
+          times = [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.5, 1.9, 2.4, 6.0]
+          low, high = student.bootstrap_ci(times, statistics.median)
+          assert 0.9 <= low <= 1.1 and 1.6 <= high <= 2.2, (low, high)
+      - name: "accuracy: close to the formula"
+        code: |
+          import statistics
+          low, high = student.bootstrap_ci([1] * 80 + [0] * 20, statistics.fmean)
+          assert abs(low - 0.722) < 0.025 and abs(high - 0.878) < 0.025, (low, high)
+      - name: "the same seed gives the same result"
+        code: |
+          import statistics
+          xs = list(range(30))
+          assert student.bootstrap_ci(xs, statistics.fmean, seed=3) == student.bootstrap_ci(xs, statistics.fmean, seed=3)
+      - name: "equal values give an interval of width 0"
+        code: |
+          import statistics
+          assert student.bootstrap_ci([5, 5, 5], statistics.fmean) == (5, 5)
+    hints:
+      - "`rng.sample` draws without replacement. So every sample holds the same values."
+      - "`rng.choices(xs, k=len(xs))` draws with replacement."
+    solution: |
+      ```python
+      import random
+
+      import numpy as np
+
+
+      def bootstrap_ci(xs, stat, rounds=2000, seed=0):
+          rng = random.Random(seed)
+          values = [stat(rng.choices(xs, k=len(xs))) for _ in range(rounds)]
+          low, high = np.percentile(values, [2.5, 97.5])
+          return float(low), float(high)
+      ```
+
+  - id: e2
+    title: A permutation test
+    minutes: 25
+    prompt: |
+      Write `p_value(a, b, rounds=2000, seed=0)` for two lists of results from **different** questions. Mix both lists, split them
+      into groups with the old sizes, and compare the means. Return the share of rounds in which the difference, in **either**
+      direction, is at least as large as the real one. Subtract 1e-9 from the real difference before you compare, because floats are
+      not exact.
+    starter: |
+      import random
+
+
+      def p_value(a, b, rounds=2000, seed=0):
+          rng = random.Random(seed)
+          real = sum(b) / len(b) - sum(a) / len(a)
+          pool = a + b
+          count = 0
+          for _ in range(rounds):
+              rng.shuffle(pool)
+              x, y = pool[:len(a)], pool[len(a):]
+              if sum(y) / len(y) - sum(x) / len(x) >= real - 1e-9:
+                  count += 1
+          return count / rounds
+    checks:
+      - name: "80 against 86 of 100 is weak evidence"
+        code: |
+          p = student.p_value([1] * 80 + [0] * 20, [1] * 86 + [0] * 14)
+          assert 0.29 < p < 0.41, p
+      - name: "the order of the two lists does not matter much"
+        code: |
+          p = student.p_value([1] * 86 + [0] * 14, [1] * 80 + [0] * 20)
+          assert 0.29 < p < 0.41, p
+      - name: "a clear difference"
+        code: |
+          assert student.p_value([1] * 50 + [0] * 50, [1] * 90 + [0] * 10) < 0.01
+      - name: "no difference"
+        code: |
+          assert student.p_value([1, 0, 1, 0], [0, 1, 0, 1]) == 1
+      - name: "different group sizes"
+        code: |
+          p = student.p_value([10, 11, 12, 13, 14, 15], [30, 31, 32])
+          assert p < 0.05, p
+    hints:
+      - "The starter counts only one direction."
+      - "Use `abs(...)` for the real difference and for every shuffled one."
+    solution: |
+      ```python
+      import random
+
+
+      def p_value(a, b, rounds=2000, seed=0):
+          def difference(x, y):
+              return abs(sum(x) / len(x) - sum(y) / len(y))
+
+          rng = random.Random(seed)
+          real = difference(a, b) - 1e-9
+          pool = a + b
+          count = 0
+          for _ in range(rounds):
+              rng.shuffle(pool)
+              count += difference(pool[:len(a)], pool[len(a):]) >= real
+          return count / rounds
+      ```

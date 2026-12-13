@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Marginal, joint and conditional probability"
+    back: "One event alone, P(A). Both together, P(A, B). One when the other is known, P(A | B) = P(A, B) / P(B)."
+  - id: c2
+    front: "Test for independent events"
+    back: "P(A, B) = P(A) · P(B). In words: knowing B does not change the probability of A."
+  - id: c3
+    front: "Bayes' theorem"
+    back: "P(A | B) = P(B | A) · P(A) / P(B). Posterior = likelihood · prior / evidence."
+  - id: c4
+    front: "Base rate fallacy"
+    back: "Ignoring the prior. For a rare event, most alarms can be false, even from a good detector."
+  - id: c5
+    front: "Probability of at least one failure in n independent steps"
+    back: "1 − (probability that one step works) to the power n."
+  - id: c6
+    front: "What is naive in naive Bayes?"
+    back: "It treats the words as independent within a class, which real text is not."

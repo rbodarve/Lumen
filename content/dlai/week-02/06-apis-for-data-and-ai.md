@@ -11,6 +11,7 @@ objectives:
   - describe a call to a language-model API as a request with messages and a response with text and token counts
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 4: APIs to get data from the web; APIs to use AI models; Conclusion"}
+  - {id: python-tutorial-312, scope: "Section 7.2.2 Saving structured data with json", page: 65}
 verified: false
 ---
 # APIs: getting data and AI answers from the web

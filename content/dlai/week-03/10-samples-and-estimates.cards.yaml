@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Why does the sample variance divide by n − 1?"
+    back: "Distances to the sample mean are too small on average, because the sample mean fits the sample best. n − 1 corrects this."
+  - id: c2
+    front: "Standard deviation and standard error"
+    back: "Standard deviation: how much single values differ. Standard error, s / √n: how much the mean differs from sample to sample."
+  - id: c3
+    front: "Data needed for half the standard error"
+    back: "4 times as much."
+  - id: c4
+    front: "Central limit theorem"
+    back: "The mean of many independent values is approximately normal, even if the values are not (finite variance needed)."
+  - id: c5
+    front: "Maximum likelihood estimation (MLE)"
+    back: "Choose the parameters that give the observed data the highest probability. In practice: minimise minus the logarithm."
+  - id: c6
+    front: "Maximum a posteriori estimation (MAP)"
+    back: "Maximise log likelihood + log prior. It protects against extreme answers from small samples."
+  - id: c7
+    front: "Which error distribution leads to the squared loss?"
+    back: "The normal distribution."

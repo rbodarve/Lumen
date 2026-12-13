@@ -11,6 +11,8 @@ objectives:
   - write a multi-line prompt with triple quotes
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 1: Variables; Building LLM prompts with variables"}
+  - {id: think-python-3e, scope: "2.1 Variables; 2.3 Variable names; 7.3 Updating variables"}
+  - {id: python-tutorial-312, scope: "Section 3.1.2 Text (triple quotes)", page: 15}
 verified: false
 ---
 # Variables, and building prompts with them
@@ -41,7 +43,8 @@ Python runs top to bottom, so a variable must be assigned **before** a line uses
 ## Naming rules and good names
 
 Rules: letters, digits and `_`; no spaces; not starting with a digit; case matters (`Name` and `name` are two variables). Python's
-own words such as `if`, `for` and `print` should not be reused as names.
+**keywords**, such as `if` and `for`, cannot be names: you get a `SyntaxError`. Built-in names such as `print` and `list` can be
+reused, but then you lose the original, so avoid them.
 
 Good names say what the value **means**: `nights`, `price_per_night`, `guest_name`. Python style uses lowercase words joined by `_`
 (snake_case). Avoid `x`, `data2` or `temp` for anything that lives longer than a line or two: you will not remember what they

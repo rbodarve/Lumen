@@ -11,6 +11,8 @@ objectives:
   - fill a prompt template from each row of a table
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 3: Vacation planning using CSV files"}
+  - {id: think-python-3e, scope: "8.4 String comparison"}
+  - {id: python-tutorial-312, scope: "Section 10.12 Batteries Included (the csv module)", page: 95}
 verified: false
 ---
 # CSV files: tables of data
@@ -49,7 +51,7 @@ lets the reader handle line breaks inside quoted fields.
 Look at `'days': '4'`. CSV has no types: every value arrives as a **string**. So:
 
 ```python
-rows[0]["days"] + 1          # TypeError: can only concatenate str to str
+rows[0]["days"] + 1          # TypeError: can only concatenate str (not "int") to str
 "10" < "9"                   # True! strings compare letter by letter
 int(rows[0]["days"]) + 1     # 5
 ```

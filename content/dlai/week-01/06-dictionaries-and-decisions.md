@@ -11,6 +11,8 @@ objectives:
   - choose between actions with if, elif and else, and keep decisions in code rather than in a prompt
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 2: Prioritizing tasks with dictionaries and AI; Customizing recipes with lists, dictionaries and AI; Comparing data in Python; Helping AI make decisions"}
+  - {id: think-python-3e, scope: "5.2-5.6 boolean expressions and conditionals; 10.1-10.6 Dictionaries"}
+  - {id: python-tutorial-312, scope: "Section 5.5 Dictionaries", page: 45}
 verified: false
 ---
 # Dictionaries, comparisons and decisions
@@ -80,6 +82,7 @@ case-sensitively: `"Rice" == "rice"` is `False`, so compare `a.lower() == b.lowe
 Combine conditions with `and` (both), `or` (at least one) and `not` (the opposite):
 
 ```python
+task = tasks[0]
 quick = task["minutes"] <= 30 and task["priority"] != "low"
 ```
 

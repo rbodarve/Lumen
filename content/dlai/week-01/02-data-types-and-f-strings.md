@@ -11,6 +11,9 @@ objectives:
   - combine text and calculations in an f-string, with a set number of decimals
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 1: Data in Python; Combining text and calculations"}
+  - {id: think-python-3e, scope: "1.1 Arithmetic operators; 1.4 Strings; 1.5 Values and types; 5.1 Integer division and modulus"}
+  - {id: python-tutorial-312, scope: "Section 7.1.1 Formatted String Literals", page: 60}
+  - {id: python-tutorial-312, scope: "Chapter 15 Floating-Point Arithmetic: Issues and Limitations", page: 113}
 verified: false
 ---
 # Data in Python: text, numbers and f-strings

@@ -11,6 +11,9 @@ objectives:
   - build one prompt per item, and collect results in a new list
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 2: Completing a task list with AI; Repeating tasks with for loops"}
+  - {id: think-python-3e, scope: "3.4 Repetition; 9.1-9.7 Lists"}
+  - {id: python-tutorial-312, scope: "Section 4.2 for Statements, 4.3 The range() Function", page: 23}
+  - {id: python-tutorial-312, scope: "Section 5.1 More on Lists", page: 39}
 verified: false
 ---
 # Lists and for loops: working through a task list

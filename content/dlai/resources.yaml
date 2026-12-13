@@ -21,7 +21,7 @@ resources:
     format: folder (PDF slides, one file per course week)
     url: https://www.deeplearning.ai/resources/
     local_file: library/deeplearning-ai/math-for-ml-slides
-    notes: "Courses 1 and 2 (linear algebra, calculus). The download has no Course 3 (probability and statistics)."
+    notes: "Courses 1 and 2 (linear algebra, calculus). The download has no Course 3 (probability and statistics); mml-book and yt-statquest-statistics cover that topic."
     cost: free
     downloaded: true
 
@@ -520,6 +520,79 @@ resources:
     url: https://www.deeplearning.ai/courses/building-agentic-rag-with-llamaindex
     notes: "Router agent, tool calling, multi-document research agent."
     cost: "free for a limited time (platform beta); certificate needs Pro (checked 2026-12-13)"
+
+  # ---------- Free items shared with the AI/ML curriculum, weeks 1-3 (they back the lessons; math Course 3 has no slides) ----------
+
+  - id: python-tutorial-312
+    title: "The Python Tutorial (Python 3.12)"
+    author: Python Software Foundation
+    role: offline_reading
+    format: pdf
+    url: https://docs.python.org/3.12/tutorial/
+    license: "PSF License v2 (docs); code examples Zero-Clause BSD"
+    local_file: library/python-docs/python-3.12-tutorial.pdf
+    text: sources/text/python-3.12-tutorial.txt
+    map: sources/maps/python-3.12-tutorial.map.txt
+    pages: 162
+    weeks: [1, 2]
+    cost: free
+    downloaded: true
+
+  - id: think-python-3e
+    title: "Think Python, 3rd edition"
+    author: Allen B. Downey
+    role: offline_reading
+    format: html (offline copy of the author's site)
+    url: https://allendowney.github.io/ThinkPython/
+    license: "CC BY-NC-SA 4.0"
+    local_file: library/thinkpython/index.html
+    text: sources/text/thinkpython-3e.txt
+    map: sources/maps/thinkpython-3e.map.txt
+    chapters: 20
+    weeks: [1, 2]
+    notes: "Primary source for weeks 1-2. Beginner-friendly, from scratch."
+    cost: free
+    downloaded: true
+
+  - id: mml-book
+    title: "Mathematics for Machine Learning"
+    author: Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong
+    publisher: Cambridge University Press (2020)
+    role: offline_reading
+    license: "Copyright the authors; PDF kept freely available by the authors (personal study)"
+    url: https://mml-book.github.io/
+    local_file: library/mml-book/mml-book.pdf
+    text: sources/text/mml-book.txt
+    map: sources/maps/mml-book.map.txt
+    pages: 417
+    weeks: [3]
+    notes: "Written source for probability and estimation in week 3 (chapters 6 and 8), in place of the missing math Course 3 slides."
+    cost: free
+    downloaded: true
+
+  - id: yt-statquest-statistics
+    title: "Statistics Fundamentals"
+    author: "Josh Starmer (StatQuest)"
+    role: video_companion
+    url: https://www.youtube.com/watch?v=qBigTkBLU6g&list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9
+    weeks: [3]
+    videos: 62
+    transcripts: "45 of 62 fetched 2026-09-19 (sources/transcripts/statquest-stats-NN.txt)"
+    notes: "Week 3 needs 7 short videos: 11, 14, 16, 25, 28, 30 and 55."
+    cost: free
+    downloaded: true
+
+  - id: yt-mlops-data-centric
+    weeks: [22]
+    title: "A Chat with Andrew on MLOps: From Model-centric to Data-centric AI"
+    author: Andrew Ng
+    provider: DeepLearning.AI
+    role: video_companion
+    length: "1h00m"
+    published: '2021-03-24'
+    url: https://www.youtube.com/watch?v=06-AZXmwHjo
+    notes: "The talk behind the dlai-mlops slides, on the official channel. Watch it if you do not have the slides."
+    cost: free
 
   # ---------- Free items shared with the AI/ML curriculum (same files; they fill up weeks 8-10 and 13-17) ----------
 

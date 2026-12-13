@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "What is the sample variance (divide by n − 1) of 1, 2 and 6?"
+    answer: ["7", "7.0"]
+    explain: "The mean is 3, and the squared distances are 4, 1 and 9. 14 / 2 = 7."
+
+  - id: q2
+    type: short
+    prompt: "The standard deviation is 20 and n is 100. What is the standard error of the mean?"
+    answer: ["2", "2.0"]
+    explain: "20 / √100 = 2."
+
+  - id: q3
+    type: mcq
+    prompt: "You want to cut the standard error to one third. How much data do you need?"
+    choices:
+      - "3 times as much"
+      - "6 times as much"
+      - "9 times as much"
+      - "27 times as much"
+    answer: 2
+    explain: "The error falls with the square root of n, and √9 = 3."
+
+  - id: q4
+    type: mcq
+    prompt: "Answer times have a long tail. What does the central limit theorem say about a large sample?"
+    choices:
+      - "The answer times become normal"
+      - "Their mean is approximately normal"
+      - "The long tail disappears"
+      - "The median equals the mean"
+    answer: 1
+    explain: "The data keep their shape. Only the mean, seen over many samples, follows the bell curve."
+
+  - id: q5
+    type: mcq
+    prompt: "NumPy's `x.std()` and pandas' `s.std()` give different results for the same 5 values. Why?"
+    choices:
+      - "pandas removes outliers first"
+      - "NumPy divides by n, pandas by n − 1"
+      - "NumPy rounds its results"
+      - "pandas returns the standard error"
+    answer: 1
+    explain: "Write `x.std(ddof=1)` in NumPy to get the pandas result."
+
+  - id: q6
+    type: mcq
+    prompt: "When does a prior change the estimate most?"
+    choices:
+      - "When the sample is small"
+      - "When the sample is large"
+      - "When the data are normal"
+      - "Always by the same amount"
+    answer: 0
+    explain: "The likelihood grows with every example, but the prior counts once."

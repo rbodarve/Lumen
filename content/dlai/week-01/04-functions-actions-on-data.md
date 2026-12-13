@@ -11,6 +11,7 @@ objectives:
   - write a small function with def and return
 sources:
   - {id: dlai-ai-python-beginners, scope: "Module 1: Functions: Actions on Data; Building LLM prompts with variables (the helper functions)"}
+  - {id: think-python-3e, scope: "2.7 Arguments; 3.1-3.3 functions; 6.1 return values; 6.2 And some have None; 8.3 Strings are immutable; 8.5 String methods"}
 verified: false
 ---
 # Functions: actions on data
