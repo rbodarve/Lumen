@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Forward propagation, one layer"
+    back: "Z = W · A(before) + b, then A = g(Z). Start with A(0) = X."
+  - id: c2
+    front: "Shape of W in layer l"
+    back: "(neurons of layer l, neurons of layer l − 1): to, from."
+  - id: c3
+    front: "What is one row of W?"
+    back: "All weights of one neuron."
+  - id: c4
+    front: "Rows and columns of A (examples in columns)"
+    back: "Column: one example, all neurons. Row: one neuron, all examples."
+  - id: c5
+    front: "What does the output layer see?"
+    back: "Only the activations of the last hidden layer. It is a linear model on learned features."
+  - id: c6
+    front: "Which shapes contain the number of examples m?"
+    back: "X, Z and A. Never W and b."

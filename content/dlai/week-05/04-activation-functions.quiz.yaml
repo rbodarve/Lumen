@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A sigmoid neuron has the activation a = 0.9. What is the derivative of the sigmoid there? (2 decimals)"
+    answer: ["0.09", ".09", "0.090"]
+    explain: "a(1 − a) = 0.9 · 0.1 = 0.09."
+
+  - id: q2
+    type: mcq
+    prompt: "A network has 5 layers and no activation functions. What can it learn?"
+    choices:
+      - "Only a linear function of the inputs"
+      - "A curve with 5 bends"
+      - "A curve with 4 bends"
+      - "Nothing, because its gradient is 0"
+    answer: 0
+    explain: "The product of the five weight matrices is one matrix. The network trains, but it stays linear."
+
+  - id: q3
+    type: mcq
+    prompt: "You predict tomorrow's change in temperature, which can be negative. What goes on the output neuron?"
+    choices:
+      - "A sigmoid"
+      - "A ReLU"
+      - "Nothing (linear)"
+      - "A softmax"
+    answer: 2
+    explain: "The target can be any number. The sigmoid, softmax and ReLU cannot give a negative number."
+
+  - id: q4
+    type: mcq
+    prompt: "When is a ReLU neuron dead?"
+    choices:
+      - "Its weights are all equal"
+      - "Its z is negative for every example"
+      - "Its activation is larger than 1"
+      - "Its z is negative for one example"
+    answer: 1
+    explain: "Then its output and its derivative are 0 for all examples, so it gets no more updates."
+
+  - id: q5
+    type: mcq
+    prompt: "Why is tanh usually better than the sigmoid in a hidden layer?"
+    choices:
+      - "It never saturates"
+      - "It is zero for negative inputs"
+      - "Its outputs lie around 0 and its slope is larger"
+      - "It gives probabilities for the next layer"
+    answer: 2
+    explain: "Its largest derivative is 1, not 0.25. But tanh also has flat ends."
+
+  - id: q6
+    type: short
+    prompt: "A leaky ReLU has the slope 0.01 on the negative side. What is its output for z = −300?"
+    answer: ["-3", "−3", "-3.0"]
+    explain: "max(0.01 · (−300), −300) = max(−3, −300) = −3."

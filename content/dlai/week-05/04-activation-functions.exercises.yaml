@@ -1,0 +1,110 @@
+exercises:
+  - id: e1
+    title: Functions and their derivatives
+    minutes: 20
+    prompt: |
+      Write `activation(name, z)` with NumPy. `z` is an array. Return the pair `(a, slope)`: the activation and its derivative, both with
+      the shape of `z`. Support the names `"sigmoid"`, `"tanh"`, `"relu"` and `"leaky_relu"` (slope 0.01). At z = 0, use the derivative 0 for
+      the ReLU and 0.01 for the leaky ReLU.
+    starter: |
+      import numpy as np
+
+
+      def activation(name, z):
+          if name == "sigmoid":
+              a = 1 / (1 + np.exp(-z))
+              return a, a
+          if name == "tanh":
+              a = np.tanh(z)
+              return a, 1 - a
+          if name == "relu":
+              return np.maximum(0, z), np.ones_like(z)
+    checks:
+      - name: "the activations"
+        code: |
+          import numpy as np
+          z = np.array([-2.0, 0.0, 3.0])
+          assert np.allclose(student.activation("sigmoid", z)[0], [0.119203, 0.5, 0.952574], atol=1e-5)
+          assert np.allclose(student.activation("relu", z)[0], [0, 0, 3])
+          assert np.allclose(student.activation("leaky_relu", z)[0], [-0.02, 0, 3])
+      - name: "the derivatives agree with a numerical check"
+        code: |
+          import numpy as np
+          z = np.array([[-3.0, -0.7], [0.4, 2.5]])
+          for name in ("sigmoid", "tanh", "relu", "leaky_relu"):
+              numerical = (student.activation(name, z + 1e-6)[0] - student.activation(name, z - 1e-6)[0]) / 2e-6
+              slope = student.activation(name, z)[1]
+              assert slope.shape == z.shape and np.allclose(slope, numerical, atol=1e-6), (name, slope)
+      - name: "the corner at 0"
+        code: |
+          import numpy as np
+          assert student.activation("relu", np.array([0.0]))[1][0] == 0
+          assert student.activation("leaky_relu", np.array([0.0]))[1][0] == 0.01
+    hints:
+      - "Sigmoid: `a * (1 - a)`. Tanh: `1 - a ** 2`."
+      - "`np.where(z > 0, 1.0, 0.0)` chooses a value for each element."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def activation(name, z):
+          if name == "sigmoid":
+              a = 1 / (1 + np.exp(-z))
+              return a, a * (1 - a)
+          if name == "tanh":
+              a = np.tanh(z)
+              return a, 1 - a ** 2
+          if name == "relu":
+              return np.maximum(0, z), np.where(z > 0, 1.0, 0.0)
+          if name == "leaky_relu":
+              return np.maximum(0.01 * z, z), np.where(z > 0, 1.0, 0.01)
+          raise ValueError(f"unknown activation: {name}")
+      ```
+
+  - id: e2
+    title: Collapse the linear layers
+    minutes: 20
+    prompt: |
+      Write `collapse(layers)`. `layers` is a list of pairs `(W, b)`, from the first layer to the last. The network has **no** activation
+      functions. Return one pair `(W, b)` that gives the same output for every input.
+    starter: |
+      def collapse(layers):
+          W, b = layers[0]
+          for W_next, b_next in layers[1:]:
+              W, b = W @ W_next, b + b_next
+          return W, b
+    checks:
+      - name: "the example from the lesson"
+        code: |
+          import numpy as np
+          W, b = student.collapse([(np.array([[1, 2], [3, -1]]), np.array([[1], [0]])), (np.array([[2, 1]]), np.array([[-1]]))])
+          assert np.array_equal(W, [[5, 3]]) and np.array_equal(b, [[1]]), (W, b)
+      - name: "four layers"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          sizes = [3, 6, 4, 5, 2]
+          layers = [(rng.normal(size=(to, frm)), rng.normal(size=(to, 1))) for frm, to in zip(sizes, sizes[1:])]
+          X = rng.normal(size=(3, 10))
+          out = X
+          for W, b in layers:
+              out = W @ out + b
+          W, b = student.collapse(layers)
+          assert W.shape == (2, 3) and np.allclose(W @ X + b, out)
+      - name: "one layer stays as it is"
+        code: |
+          import numpy as np
+          W, b = student.collapse([(np.array([[4.0, 1]]), np.array([[2.0]]))])
+          assert np.array_equal(W, [[4, 1]]) and np.array_equal(b, [[2]])
+    hints:
+      - "The later matrix stands on the left: W_next · (W x + b) + b_next."
+      - "The new bias is `W_next @ b + b_next`."
+    solution: |
+      ```python
+      def collapse(layers):
+          W, b = layers[0]
+          for W_next, b_next in layers[1:]:
+              W, b = W_next @ W, W_next @ b + b_next
+          return W, b
+      ```

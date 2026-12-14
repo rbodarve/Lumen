@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "The two steps of a neuron"
+    back: "z = w · x + b, then a = g(z) with the activation function g."
+  - id: c2
+    front: "ReLU"
+    back: "g(z) = max(0, z). A line with one bend."
+  - id: c3
+    front: "Which network is the same as logistic regression?"
+    back: "One neuron with a sigmoid: a network with 1 layer."
+  - id: c4
+    front: "What does a hidden layer learn?"
+    back: "Its own features. You give only inputs and answers, so the values between them are free."
+  - id: c5
+    front: "Meaning of a with superscripts [2] and (5)"
+    back: "The activations of layer 2 for training example 5."
+  - id: c6
+    front: "Parameters of a dense layer"
+    back: "neurons × inputs weights + one bias for each neuron."
+  - id: c7
+    front: "How many layers: 4 inputs, 3 hidden neurons, 1 output?"
+    back: "2. The input layer is not counted."

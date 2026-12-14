@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A layer has 6 neurons and receives 4 values. What is the shape of W in this course?"
+    choices:
+      - "(4, 6)"
+      - "(6, 4)"
+      - "(6, 1)"
+      - "(4, 4)"
+    answer: 1
+    explain: "The shape is (to, from): 6 neurons, each with 4 weights in its row."
+
+  - id: q2
+    type: short
+    prompt: "A hidden layer gives the activations (3, 0). The output neuron has the weights (2, 5), the bias −4 and no activation function. What is the output?"
+    answer: ["2", "2.0"]
+    explain: "2 · 3 + 5 · 0 − 4 = 2."
+
+  - id: q3
+    type: mcq
+    prompt: "A1 has one row with only zeros, for 1,000 different examples. What does this tell you?"
+    choices:
+      - "One example is empty"
+      - "One neuron is silent for all of them"
+      - "The output is 0 for all of them"
+      - "One input feature is always 0"
+    answer: 1
+    explain: "A row belongs to a neuron. This one adds nothing to the output for these examples."
+
+  - id: q4
+    type: mcq
+    prompt: "You trained with 800 examples. Now you want a prediction for 1 example. What changes?"
+    choices:
+      - "Only the number of columns of X, Z and A"
+      - "The shapes of all weights and biases"
+      - "You must fill X with 799 empty columns"
+      - "The number of hidden neurons"
+    answer: 0
+    explain: "The number of examples is not in the shape of W or b."
+
+  - id: q5
+    type: mcq
+    prompt: "What does the output neuron of a network with one hidden layer receive?"
+    choices:
+      - "The original features"
+      - "The features and the activations"
+      - "The activations of the hidden layer"
+      - "The weights of the hidden layer"
+    answer: 2
+    explain: "Each layer sees only the layer directly before it. The hidden activations are its features."
+
+  - id: q6
+    type: mcq
+    prompt: "Why can you compute all examples with one product W X?"
+    choices:
+      - "Column i of W X depends only on column i of X"
+      - "All examples have the same label"
+      - "The weights are the same for all neurons"
+      - "The ReLU removes the differences"
+    answer: 0
+    explain: "The columns do not mix. The product is the single calculation, done once for each column."

@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "What is a network without activation functions?"
+    back: "One linear model, whatever the number of layers."
+  - id: c2
+    front: "Derivative of the sigmoid and its largest value"
+    back: "a(1 − a), at most 0.25 (at z = 0)."
+  - id: c3
+    front: "Derivative of tanh and its largest value"
+    back: "1 − a², at most 1 (at z = 0)."
+  - id: c4
+    front: "Derivative of the ReLU"
+    back: "0 for z < 0 and 1 for z > 0. At 0, programs simply choose one of them."
+  - id: c5
+    front: "Saturated neuron"
+    back: "It sits on a flat end of the sigmoid or tanh. The derivative is almost 0, so it learns very slowly."
+  - id: c6
+    front: "Dead ReLU neuron"
+    back: "z is negative for all examples. Output and derivative are 0, so it never changes again."
+  - id: c7
+    front: "Output function for: yes/no, several classes, any number"
+    back: "Sigmoid, softmax, none (linear)."

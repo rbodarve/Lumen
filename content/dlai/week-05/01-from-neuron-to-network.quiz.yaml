@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A network has 3 inputs, one hidden layer with 5 neurons, and 1 output neuron. All layers are dense and have biases. How many parameters does it have?"
+    answer: ["26"]
+    explain: "Hidden layer: 5 · 3 + 5 = 20. Output layer: 1 · 5 + 1 = 6."
+
+  - id: q2
+    type: short
+    prompt: "A ReLU neuron has w = 2 and b = −6. Its input is x = 1. What is its activation?"
+    answer: ["0", "0.0"]
+    explain: "z = 2 · 1 − 6 = −4. The ReLU replaces a negative number with 0."
+
+  - id: q3
+    type: mcq
+    prompt: "The output of a network is max(0, x − 1) − 3 · max(0, x − 4). What does it do for x greater than 4?"
+    choices:
+      - "It falls by 2 for each unit of x"
+      - "It falls by 3 for each unit of x"
+      - "It rises by 1 for each unit of x"
+      - "It stays constant from there on"
+    answer: 0
+    explain: "Both neurons are active. Their slopes add up: 1 − 3 = −2."
+
+  - id: q4
+    type: mcq
+    prompt: "What is written in x with the superscript (7)?"
+    choices:
+      - "The inputs of layer 7"
+      - "The seventh feature"
+      - "The seventh training example"
+      - "x to the power of 7"
+    answer: 2
+    explain: "Round brackets count the examples. Square brackets count the layers. A feature number is written below."
+
+  - id: q5
+    type: mcq
+    prompt: "Who decides what a hidden neuron stands for?"
+    choices:
+      - "You give a label for each hidden neuron"
+      - "Training does, to make the cost smaller"
+      - "The activation function fixes the meaning"
+      - "Neuron k always stands for feature k"
+    answer: 1
+    explain: "The data contains only inputs and answers. The values between them are free, and often have no simple name."
+
+  - id: q6
+    type: mcq
+    prompt: "You have a table with 300 customers and 8 columns. What is a sensible first model?"
+    choices:
+      - "A network with 10 hidden layers"
+      - "A simple model as a baseline"
+      - "A network with one million weights"
+      - "No model works with a table"
+    answer: 1
+    explain: "Networks show their strength with much data and with images, sound or text. With a small table, begin simply."

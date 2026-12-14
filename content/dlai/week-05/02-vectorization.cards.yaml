@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Vectorization"
+    back: "Replace a Python loop with one operation on whole arrays. It runs in compiled code."
+  - id: c2
+    front: "Shape of X in this course, and in PyTorch"
+    back: "This course: (features, examples). PyTorch: (examples, features)."
+  - id: c3
+    front: "Gradient of logistic regression without a loop (examples in columns)"
+    back: "dZ = A − Y, dw = X dZᵀ / m, db = mean of dZ."
+  - id: c4
+    front: "Broadcasting rule"
+    back: "Align the shapes on the right. Each pair of sizes must be equal, or one must be 1."
+  - id: c5
+    front: "Result shape of (m,) minus (m, 1)"
+    back: "(m, m), without an error. A common silent bug."
+  - id: c6
+    front: "What does keepdims=True do in a sum?"
+    back: "It keeps the added axis with size 1, so the result still broadcasts against the original array."
+  - id: c7
+    front: "Which loop stays in a vectorized training?"
+    back: "The loop over the training steps: each step needs the weights from the one before."
