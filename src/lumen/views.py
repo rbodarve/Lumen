@@ -185,7 +185,7 @@ def _hm(minutes: int) -> str:
 
 def _spent(seconds: int) -> str:
     """' · 25 min' after a lesson in the week list; nothing under a minute."""
-    return f" <span class='spent meta'>· {_hm(seconds // 60)}</span>" if seconds >= 60 else ""
+    return f" <span class='spent'>· {_hm(seconds // 60)}</span>" if seconds >= 60 else ""
 
 
 def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = None, extra_html: str = "") -> str:

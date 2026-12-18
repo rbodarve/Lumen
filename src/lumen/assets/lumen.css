@@ -29,6 +29,7 @@ blockquote { margin: 1em 0; padding: .2em 1em; border-left: 4px solid var(--line
 .math.display { overflow-x: auto; margin: 1em 0; }
 .meta { color: var(--muted); font-size: .92rem; border: 1px solid var(--line); border-radius: 8px; padding: .7em 1em; background: var(--soft); }
 .meta ul { margin: .3em 0 0; padding-left: 1.2em; }
+.spent { color: var(--muted); font-size: .92rem; }
 .tag { display: inline-block; font-size: .78rem; padding: .05em .5em; border-radius: 10px; border: 1px solid var(--line); margin-left: .3em; color: var(--muted); }
 .tag.dated { border-color: #d4a72c; color: #9a6700; }
 .tag.online { border-color: #54aeff; color: #0969da; }

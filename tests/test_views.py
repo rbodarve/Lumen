@@ -68,7 +68,9 @@ def test_week_page_shows_time_spent_per_lesson(course, tmp_path):
     assert seconds == {first.id: 5400}
     html = views.week_page(course, course.weeks[0], set(), seconds=seconds)
     assert "1 h 30 min" in html
-    assert html.count("class='spent meta'") == 1, "a lesson with no time shows nothing"
+    assert html.count("class='spent'") == 1, "a lesson with no time shows nothing"
+    css = (views.paths.ASSETS / 'lumen.css').read_text(encoding='utf-8')
+    assert '.spent {' in css, 'plain muted text, not the boxed .meta style'
     db.close()
 
 
