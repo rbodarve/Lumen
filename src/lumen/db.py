@@ -107,6 +107,10 @@ class Database:
     def completed_ids(self) -> set[str]:
         return {r[0] for r in self.conn.execute("SELECT lesson_id FROM lesson_progress WHERE status='completed'")}
 
+    def seconds_by_lesson(self) -> dict[str, int]:
+        """lesson_id -> seconds studied with that lesson open (lessons with no time are left out)."""
+        return dict(self.conn.execute("SELECT lesson_id, seconds_spent FROM lesson_progress WHERE seconds_spent > 0"))
+
     def last_completed(self) -> sqlite3.Row | None:
         return self.conn.execute("SELECT lesson_id, completed_at FROM lesson_progress WHERE status='completed' "
                                  "ORDER BY completed_at DESC LIMIT 1").fetchone()

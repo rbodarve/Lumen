@@ -148,7 +148,8 @@ def weak_topics_html(course: Course, weak: dict[str, list[str]], n_wrong: int = 
     return "".join(out)
 
 
-def week_page(course: Course, week: Week, completed_ids: set[str], ex_statuses: dict[str, str] | None = None) -> str:
+def week_page(course: Course, week: Week, completed_ids: set[str], ex_statuses: dict[str, str] | None = None,
+              seconds: dict[str, int] | None = None) -> str:
     done = sum(1 for l in week.lessons if l.id in completed_ids)
     parts = [f"<h1>Week {week.number}: {e(week.title)}</h1>"]
     if week.lessons:
@@ -163,7 +164,7 @@ def week_page(course: Course, week: Week, completed_ids: set[str], ex_statuses: 
     parts.append("<h2>Lessons</h2>")
     if week.lessons:
         parts.append("<ol>" + "".join(f"<li>{'✓ ' if l.id in completed_ids else ''}<a href='lumen:lesson?id={_q(l.id)}'>"
-                                      f"{e(l.title)}</a></li>" for l in week.lessons) + "</ol>")
+                                      f"{e(l.title)}</a>{_spent((seconds or {}).get(l.id, 0))}</li>" for l in week.lessons) + "</ol>")
     else:
         parts.append("<p><i>Lessons for this week haven't been written yet.</i></p>")
     parts.append("<h2>Core resources</h2><table><tr><th>Resource</th><th>Part</th><th>Hours</th></tr>")
@@ -180,6 +181,11 @@ def week_page(course: Course, week: Week, completed_ids: set[str], ex_statuses: 
 
 def _hm(minutes: int) -> str:
     return f"{minutes // 60} h {minutes % 60:02d} min" if minutes >= 60 else f"{minutes} min"
+
+
+def _spent(seconds: int) -> str:
+    """' · 25 min' after a lesson in the week list; nothing under a minute."""
+    return f" <span class='spent meta'>· {_hm(seconds // 60)}</span>" if seconds >= 60 else ""
 
 
 def welcome_page(course: Course, completed_ids: set[str], stats: dict | None = None, extra_html: str = "") -> str:

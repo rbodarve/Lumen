@@ -427,7 +427,8 @@ class MainWindow(QMainWindow):
 
     def _show_week(self, number: int) -> None:
         week = self.course.week(number)
-        self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
+        self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses(),
+                                   self.db.seconds_by_lesson()))
 
     def _on_select(self) -> None:
         items = self.tree.selectedItems()

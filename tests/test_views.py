@@ -58,6 +58,20 @@ def test_week_and_home_pages_show_bars(course):
     assert "class='bar'" in home and "this week 1 h 15 min" in home and "in total 10 h 00 min" in home
 
 
+def test_week_page_shows_time_spent_per_lesson(course, tmp_path):
+    from lumen.db import Database
+    db = Database(tmp_path / "t.db")
+    first = course.weeks[0].lessons[0]
+    db.mark_started(first.id)
+    db.add_study_time("2026-12-19", 90 * 60, first.id)
+    seconds = db.seconds_by_lesson()
+    assert seconds == {first.id: 5400}
+    html = views.week_page(course, course.weeks[0], set(), seconds=seconds)
+    assert "1 h 30 min" in html
+    assert html.count("class='spent meta'") == 1, "a lesson with no time shows nothing"
+    db.close()
+
+
 def test_links_encode_plus_and_ampersand():
     assert views._q("a+b&c d") == "a%2Bb%26c%20d"
 
