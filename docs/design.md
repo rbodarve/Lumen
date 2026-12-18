@@ -1,6 +1,6 @@
 # Lumen design (v1, 2026-09-19)
 
-An offline desktop app for self-studying AI engineering over 12+1 weeks.
+An offline desktop app for self-study, with one curriculum per folder in content/: AI/ML engineering (12+1 weeks), DeepLearning.AI (24 weeks) and the NU CS degree subjects (57 weeks).
 **No AI inside the app. No network access at runtime.** Content is plain files; the app reads them.
 
 ## Folders
@@ -25,7 +25,7 @@ lumen/
     ui/                 Qt widgets (start picker, main window, quiz, flashcards, pace dialog, settings dialog)
     assets/             lumen.css, katex/ (vendored, MIT)
   content/              course content (committed; original text only), one folder per curriculum:
-    ai-ml-engineering/  the main course; dlai/ = DeepLearning.AI material (incomplete)
+    ai-ml-engineering/  the main course; dlai/ = DeepLearning.AI material (lessons written for weeks 1-6 so far)
                         nu-cs/ = the student's NU CS subjects: tools/nu_import.py copies the course files to
                         library/nu-cs/ (office files -> PDF), tools/nu_build_curriculum.py packs them into ~6 h weeks.
                         Java lessons have self-checked exercises (the checker runs Python only).
@@ -68,7 +68,7 @@ Side files next to a lesson (all optional): `NN-slug.quiz.yaml` (mcq / multi / s
 `NN-slug.cards.yaml` (flashcards), `NN-slug.exercises.yaml` (id, title, minutes, prompt, hints[], solution,
 optional starter + checks[{name, code}] for auto-checking; a check's code uses `student` (the learner's module)
 and `output` (what their file printed) and fails by raising, e.g. `assert student.mean([2]) == 2, "..."`).
-See content/week-01/00-welcome.* for working examples of all four files.
+See content/ai-ml-engineering/week-01/00-welcome.* for working examples of all four files.
 
 Internal links usable inside lesson Markdown (handled by the app, never go online):
 `[MML ch. 7](lumen:open?id=mml-book&page=236)` opens a PDF at a page;
