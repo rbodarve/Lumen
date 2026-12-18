@@ -34,10 +34,10 @@ exercises:
         code: |
           assert student.majority_correct_prob(0.4, 21) < 0.4
           assert abs(student.majority_correct_prob(0.4, 21) - 0.17438) < 1e-4
-          assert student.majority_correct_prob(0.5, 9) == 0.5 or abs(student.majority_correct_prob(0.5, 9) - 0.5) < 1e-9
+          assert abs(student.majority_correct_prob(0.5, 9) - 0.5) < 1e-9
     hints:
       - "`sum(comb(n, k) * p**k * (1 - p)**(n - k) for k in range(n // 2 + 1, n + 1))`"
-      - "For the tie rule, `max(set, key=...)` isn't stable; count first, then scan the original list."
+      - "`Counter(answers).most_common(1)[0][0]`: on a tie, `most_common` keeps the order in which answers first appeared."
     solution: |
       ```python
       from collections import Counter
@@ -45,11 +45,7 @@ exercises:
 
 
       def majority_vote(answers):
-          counts = Counter(answers)
-          best = max(counts.values())
-          for a in answers:                      # first one that reaches the top count
-              if counts[a] == best:
-                  return a
+          return Counter(answers).most_common(1)[0][0]
 
 
       def majority_correct_prob(p, n):

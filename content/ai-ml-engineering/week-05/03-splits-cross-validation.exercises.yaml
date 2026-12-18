@@ -30,7 +30,8 @@ exercises:
         code: |
           import numpy as np
           X = np.arange(500).reshape(-1, 1); y = (np.arange(500) % 2)
-          for Xs, ys in zip(student.split_three(X, y)[:3], student.split_three(X, y)[3:]):
+          s = student.split_three(X, y)
+          for Xs, ys in zip(s[:3], s[3:]):
               assert np.array_equal(Xs.ravel() % 2, ys), "X and y rows no longer match"
     hints:
       - "First `train_test_split(X, y, test_size=0.2, stratify=y, random_state=seed)`; then split the rest with `test_size=0.25` (25% of 80% = 20%)."

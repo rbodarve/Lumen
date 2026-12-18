@@ -81,7 +81,8 @@ exercises:
     checks:
       - name: "the table from the lesson"
         code: |
-          assert student.chinchilla_tokens(70e9) == 1.4e12
+          import math
+          assert math.isclose(student.chinchilla_tokens(70e9), 1.4e12)
           assert abs(student.tokens_per_param(175e9, 300e9) - 1.714285714) < 1e-6
           assert abs(student.tokens_per_param(8e9, 15e12) - 1875) < 1e-9
       - name: "best_model_size inverts the budget"
@@ -136,15 +137,17 @@ exercises:
     checks:
       - name: "the lesson's table"
         code: |
-          assert student.inference_memory_gb(7e9) == 14.0
-          assert student.inference_memory_gb(7e9, bits=4) == 3.5
-          assert student.inference_memory_gb(70e9, bits=8) == 70.0
-          assert student.full_finetune_memory_gb(7e9) == 112.0
+          import math
+          assert math.isclose(student.inference_memory_gb(7e9), 14.0)
+          assert math.isclose(student.inference_memory_gb(7e9, bits=4), 3.5)
+          assert math.isclose(student.inference_memory_gb(70e9, bits=8), 70.0)
+          assert math.isclose(student.full_finetune_memory_gb(7e9), 112.0)
       - name: "a 4 GB GPU at 4-bit"
         code: |
+          import math
           n = student.largest_model_that_fits(4.0)
           assert abs(n - 6e9) < 1e6, f"got {n:.3e} parameters"
-          assert student.largest_model_that_fits(24.0, bits=16, overhead_gb=2.0) == 11e9
+          assert math.isclose(student.largest_model_that_fits(24.0, bits=16, overhead_gb=2.0), 11e9)
     hints:
       - "bytes per parameter = bits / 8; GB = bytes / 1e9."
     solution: |

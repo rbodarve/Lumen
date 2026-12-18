@@ -156,8 +156,6 @@ exercises:
           chunks = []
           for i in range(0, len(words), step):
               piece = words[i:i + size]
-              if not piece:
-                  break
               chunks.append(" ".join(piece))
               if i + size >= len(words):
                   break

@@ -107,7 +107,7 @@ model = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Linear(16, 2))
 opt = torch.optim.AdamW(model.parameters(), lr=0.01)
 loss_fn = nn.CrossEntropyLoss()
 
-for step in range(500):
+for _ in range(500):
     opt.zero_grad()                 # 1. clear old gradients (they accumulate)
     logits = model(X)               # 2. forward
     loss = loss_fn(logits, y)       # 3. loss

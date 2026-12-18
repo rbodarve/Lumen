@@ -40,7 +40,7 @@ exercises:
           assert any(c.startswith("## Shipping\n") for c in got), f"got {got}"
           assert any("intro words here" in c and not c.startswith("#") for c in got), "text before the first heading should survive"
     hints:
-      - "`words[i:i + size]` for `i` in `range(0, len(words), size - overlap)`, stopping when a chunk would be empty."
+      - "`words[i:i + size]` for `i` in `range(0, len(words), size - overlap)`, stopping after the chunk that reaches the last word (`i + size >= len(words)`)."
       - "For markdown: iterate lines, start a new section whenever a line starts with '#'."
     solution: |
       ```python
@@ -52,8 +52,6 @@ exercises:
           chunks = []
           for i in range(0, len(words), step):
               piece = words[i:i + size]
-              if not piece:
-                  break
               chunks.append(" ".join(piece))
               if i + size >= len(words):
                   break

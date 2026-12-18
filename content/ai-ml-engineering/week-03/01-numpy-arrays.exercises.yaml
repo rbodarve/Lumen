@@ -127,7 +127,7 @@ exercises:
 
 
       def best_student(scores):
-          return int(np.argmax(scores.sum(axis=1)))
+          return int(np.argmax(student_totals(scores)))
       ```
 
   - id: e3

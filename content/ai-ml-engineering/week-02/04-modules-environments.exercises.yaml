@@ -44,7 +44,7 @@ exercises:
 
 
       def hypotenuse(a, b):
-          return math.sqrt(a * a + b * b)
+          return math.hypot(a, b)
 
 
       def median_of(values):

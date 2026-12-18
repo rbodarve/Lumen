@@ -107,7 +107,7 @@ y = np.array([0, 1, 1, 0])
 rng = np.random.default_rng(0)
 params = {"W1": rng.normal(0, 1, (2, 8)), "b1": np.zeros(8),
           "W2": rng.normal(0, 0.5, (8, 2)), "b2": np.zeros(2)}
-for step in range(2000):
+for _ in range(2000):
     loss, grads = forward_backward(X, y, **params)
     for k in params:
         params[k] -= 0.5 * grads[k]

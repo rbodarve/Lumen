@@ -91,9 +91,12 @@ groups? Are there outliers? Always look at the distribution of a feature before 
 
 ```python
 fig, axes = plt.subplots(1, 3, figsize=(12, 3.5))
-axes[0].plot(steps, loss);          axes[0].set_title("Loss")
-axes[1].scatter(height, weight, s=8); axes[1].set_title("Height vs weight")
-axes[2].hist(height, bins=20);      axes[2].set_title("Height distribution")
+axes[0].plot(steps, loss)
+axes[0].set_title("Loss")
+axes[1].scatter(height, weight, s=8)
+axes[1].set_title("Height vs weight")
+axes[2].hist(height, bins=20)
+axes[2].set_title("Height distribution")
 fig.tight_layout()                  # stop labels overlapping
 ```
 

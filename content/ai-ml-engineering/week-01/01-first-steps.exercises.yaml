@@ -15,7 +15,8 @@ exercises:
     checks:
       - name: "prints the seconds in a week (604800)"
         code: |
-          assert "604800" in output.split(), "expected 604800 among the printed values"
+          nums = output.split()
+          assert nums[:1] == ["604800"], f"first value should be 604800, got {nums[:1]}"
       - name: "prints the whole weeks in a million seconds (1)"
         code: |
           nums = output.split()

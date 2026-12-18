@@ -52,11 +52,7 @@ exercises:
       - name: "an outlier costs precision everywhere"
         code: |
           import numpy as np
-          normal = np.array([0.1, -0.2, 0.15, -0.05])
           with_outlier = np.array([0.1, -0.2, 0.15, -0.05, 50.0])
-          e1 = student.quantization_error(normal, 4)
-          e2 = student.quantization_error(with_outlier[:4], 4)
-          assert e2 == e1, "sanity: same values, same error"
           q, scale = student.quantize_symmetric(with_outlier, bits=4)
           back = student.dequantize(q, scale)
           # scale becomes 50/7 ≈ 7.1, so every small value rounds to the same bucket: zero

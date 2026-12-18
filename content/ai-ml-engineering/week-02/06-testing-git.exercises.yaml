@@ -118,7 +118,7 @@ exercises:
         code: |
           for name in ["test_double_spaces", "test_many_spaces_tabs_and_newlines", "test_trims_ends", "test_empty"]:
               getattr(student, name)()
-      - name: "the tests themselves weren't weakened"
+      - name: "normalize_spaces works on an unseen input"
         code: |
           assert student.normalize_spaces("x \n\t y") == "x y", "normalize_spaces('x \\n\\t y') should be 'x y'"
     hints:

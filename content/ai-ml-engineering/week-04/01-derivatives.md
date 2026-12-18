@@ -92,8 +92,13 @@ error, the analytic one is almost certainly wrong. This technique, "gradient che
 hours of debugging.
 
 ```python
-sigmoid = lambda x: 1 / (1 + np.exp(-x))
-analytic = lambda x: sigmoid(x) * (1 - sigmoid(x))
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+def analytic(x):
+    s = sigmoid(x)
+    return s * (1 - s)
+
 x = 0.7
 abs(analytic(x) - numerical_derivative(sigmoid, x))   # ~1e-12: they agree
 ```

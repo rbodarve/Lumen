@@ -41,7 +41,7 @@ exercises:
           a.add("x", 1.0)
           assert b.count() == 0, "items added to one cart appeared in another: use self.items, set up in __init__"
     hints:
-      - "In `__init__`: `self.items = {}`. In `add`: `price, old = self.items.get(name, (price, 0))` then store `(price, old + qty)`."
+      - "In `__init__`: `self.items = {}`. In `add`: `old = self.items.get(name, (price, 0))[1]` (the quantity so far) then store `(price, old + qty)`."
       - "`total`: `sum(price * qty for price, qty in self.items.values())`."
     solution: |
       ```python
@@ -50,7 +50,7 @@ exercises:
               self.items = {}
 
           def add(self, name, price, qty=1):
-              _, old_qty = self.items.get(name, (price, 0))
+              old_qty = self.items.get(name, (price, 0))[1]
               self.items[name] = (price, old_qty + qty)
 
           def total(self):

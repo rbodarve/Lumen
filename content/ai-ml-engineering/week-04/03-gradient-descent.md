@@ -68,7 +68,9 @@ x = rng.uniform(0, 10, 100)
 y = 2.5 * x - 4 + rng.normal(0, 1, 100)          # true slope 2.5, intercept -4, plus noise
 
 X = np.column_stack([x, np.ones_like(x)])         # shape (100, 2)
-grad = lambda w: 2 / len(y) * X.T @ (X @ w - y)
+def grad(w):
+    return 2 / len(y) * X.T @ (X @ w - y)
+
 w = gradient_descent(grad, [0.0, 0.0], lr=0.01, steps=5000)
 w                                                 # ≈ [2.5, -4]  (slope, intercept)
 
@@ -91,7 +93,7 @@ descent (SGD)** estimates the gradient from a small random **mini-batch** (say 3
 ```python
 lr, steps = 0.01, 5000
 w = np.zeros(2)
-for step in range(steps):
+for _ in range(steps):
     idx = rng.choice(len(y), size=32, replace=False)
     w -= lr * 2 / 32 * X[idx].T @ (X[idx] @ w - y[idx])
 ```

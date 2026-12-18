@@ -216,14 +216,14 @@ exercises:
           import math
           text = ("the cat sat on the mat . the dog sat on the rug . a cat chased a dog . " * 12 +
                   "the kitten drank milk . the puppy drank water . the man fed the cat . " * 12)
-          model, chars, stoi, losses = student.train(text, steps=400)
+          model, chars, stoi, losses = student._trained = student.train(text, steps=400)   # reused by the next check
           assert len(losses) == 400 and losses[0] > 2.5, f"first loss {losses[0]}"
           assert min(losses[-20:]) < 0.6, f"last losses {[round(l, 3) for l in losses[-5:]]} (log 22 = {math.log(22):.2f})"
       - name: "greedy continuations follow the corpus"
         code: |
           text = ("the cat sat on the mat . the dog sat on the rug . a cat chased a dog . " * 12 +
                   "the kitten drank milk . the puppy drank water . the man fed the cat . " * 12)
-          model, chars, stoi, losses = student.train(text, steps=400)
+          model, chars, stoi, losses = vars(student).get("_trained") or student.train(text, steps=400)
           out = student.greedy(model, "the cat sat on the ", 3, chars, stoi)
           assert out.startswith("the cat sat on the ") and out[-3:] in ("mat", "rug"), f"got {out!r}"
           out2 = student.greedy(model, "the man fed the ", 3, chars, stoi)

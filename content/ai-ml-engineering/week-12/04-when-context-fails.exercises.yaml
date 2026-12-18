@@ -234,10 +234,7 @@ exercises:
           for key in sorted(history):
               entries = history[key]
               resolved[key] = entries[-1]["value"]
-              values = []
-              for e in entries:
-                  if e["value"] not in values:
-                      values.append(e["value"])
+              values = list(dict.fromkeys(e["value"] for e in entries))
               if len(values) > 1:
                   clashes.append({
                       "key": key,

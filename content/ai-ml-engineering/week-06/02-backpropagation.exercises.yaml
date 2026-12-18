@@ -154,7 +154,7 @@ exercises:
           H = np.maximum(0, X @ params["W1"] + params["b1"])
           pred = (H @ params["W2"] + params["b2"]).argmax(axis=1)
           assert list(pred) == [0, 1, 1, 0], f"predictions {pred}"
-      - name: "loss falls from about log 2 to below 0.01"
+      - name: "loss falls to below 0.01"
         code: |
           params, losses = student.train_xor(seed=3)
           assert len(losses) == 2000, f"{len(losses)} losses recorded"

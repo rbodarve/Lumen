@@ -104,11 +104,10 @@ exercises:
           with torch.no_grad():
               want = m.w2(F.silu(m.w1(x)) * m.w3(x))
               assert torch.allclose(m(x), want, atol=1e-6), "forward doesn't match (SiLU(w1 x) * w3 x) w2"
-      - name: "hidden size rounding, and Llama 3 8B's 14336"
+      - name: "hidden size rounding"
         code: |
           assert student.swiglu_hidden(4096, multiple_of=1024) == 11264, f"got {student.swiglu_hidden(4096, multiple_of=1024)}"
           assert student.swiglu_hidden(64, multiple_of=8) == 176
-          assert 3 * 4096 * 14336 == 176_160_768, "sanity: Llama 3 8B's MLP is 176.2M parameters"
     hints:
       - "`nn.Linear(d, hidden, bias=False)`"
       - "Round up: `((value + multiple_of - 1) // multiple_of) * multiple_of`."

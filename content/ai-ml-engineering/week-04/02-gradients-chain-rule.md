@@ -51,7 +51,9 @@ def numerical_gradient(f, x, h=1e-5):
         grad[i] = (f(x + step) - f(x - step)) / (2 * h)
     return grad
 
-f = lambda p: p[0] ** 2 * p[1] + 3 * p[1]
+def f(p):
+    return p[0] ** 2 * p[1] + 3 * p[1]
+
 numerical_gradient(f, np.array([1.0, 2.0]))    # ≈ [4. 4.]
 ```
 

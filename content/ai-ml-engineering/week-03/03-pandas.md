@@ -89,6 +89,7 @@ Missing values show up as `NaN` (or `None`). Find them before they quietly break
 df.isna().sum()          # missing values per column
 df.dropna()              # drop rows with any missing value
 df["score"].fillna(df["score"].mean())   # or fill them, here with the column mean
+# each returns a new object; keep the change with df = df.dropna() or df["score"] = df["score"].fillna(...)
 ```
 
 Comparisons hide missing values: `NaN >= 90` is `False`, so the `passed` column above says Linus failed, when his

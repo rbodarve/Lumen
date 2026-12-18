@@ -52,7 +52,8 @@ pre-training efficient.
 Take a text, map each character to an ID, and cut random windows. The target is the input shifted by one:
 
 ```python
-text = "the cat sat on the mat . " ...                    # a small repeated corpus, 1,692 characters
+text = ("the cat sat on the mat . the dog sat on the rug . a cat chased a dog . " * 12 +
+        "the kitten drank milk . the puppy drank water . the man fed the cat . " * 12)   # 1,692 characters
 chars = sorted(set(text))                                  # 22 distinct characters
 stoi = {c: i for i, c in enumerate(chars)}
 data = torch.tensor([stoi[c] for c in text])

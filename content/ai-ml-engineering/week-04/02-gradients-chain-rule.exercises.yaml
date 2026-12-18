@@ -143,7 +143,8 @@ exercises:
           _, dw, db = student.forward_backward(2.0, 0.3, -1.5, 0.0)
           h = 1e-6
           num_w = (loss(2.0 + h, 0.3) - loss(2.0 - h, 0.3)) / (2 * h)
-          assert abs(dw - num_w) < 1e-7, f"got {dw!r}, expected {num_w!r}"
+          num_b = (loss(2.0, 0.3 + h) - loss(2.0, 0.3 - h)) / (2 * h)
+          assert abs(dw - num_w) < 1e-7 and abs(db - num_b) < 1e-7, f"got ({dw!r}, {db!r}), expected ({num_w!r}, {num_b!r})"
     hints:
       - "Forward: `z = w * x + b`, `yhat = 1 / (1 + math.exp(-z))`, `L = (yhat - y) ** 2`."
       - "Backward: `dL_dyhat = 2 * (yhat - y)`, `dL_dz = dL_dyhat * yhat * (1 - yhat)`, then `dL_dw = dL_dz * x` and `dL_db = dL_dz`."

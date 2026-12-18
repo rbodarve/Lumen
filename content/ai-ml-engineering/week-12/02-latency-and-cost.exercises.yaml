@@ -117,18 +117,18 @@ exercises:
           stage_ms = sum(ms for _, ms in stages)
           total = stage_ms + generation_ms
 
-          perceived, running, seen_ttft = total, 0, False
+          perceived, running = total, 0
           for name, ms in stages:
               running += ms
               if name == "ttft":
-                  perceived, seen_ttft = running, True
+                  perceived = running
                   break
 
           over = sorted((name, ms, budgets[name]) for name, ms in stages
                         if name in budgets and ms > budgets[name])
           return {
               "total_ms": total,
-              "perceived_ms": perceived if seen_ttft else total,
+              "perceived_ms": perceived,
               "over_budget": over,
               "generation_share": round(generation_ms / total, 2) if total else 0.0,
           }
