@@ -76,7 +76,7 @@ exercises:
           assert student.make_leaf_or_none(["cat", "dog", "cat", "dog"], 0, 9, 4) is None
       - name: "a tie goes to the first label"
         code: |
-          assert student.make_leaf_or_none(["dog", "cat", "cat", "dog"], 5, 5, 1) == "dog"
+          assert student.make_leaf_or_none([3, 1, 1, 3], 5, 5, 1) == 3, "take max over the list, not over a set"
     hints:
       - "The depth rule uses `>=`: a node at the maximum depth may not split again."
       - "`max(labels, key=labels.count)` returns the first label with the highest count."

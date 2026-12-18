@@ -20,12 +20,12 @@ exercises:
       - name: "an f-string with a calculation"
         code: |
           import pathlib
-          src = pathlib.Path(student.__file__).read_text()
+          src = pathlib.Path(student.__file__).read_text(encoding="utf-8")
           assert 'f"' in src or "f'" in src, "use an f-string"
           assert "255" not in src, "calculate the total instead of typing 255"
     hints:
       - "`f\"{3 * 85:.2f}\"` shows `255.00`."
-      - "Text such as the item name can go inside the braces as a string: `{'Mango shake'}`, or outside them as plain text."
+      - "Text such as the item name can go inside the braces as a string: `{'Mango shake'}`."
     solution: |
       ```python
       print(f"{3} x {'Mango shake'} @ {85:.2f} = {3 * 85:.2f}")

@@ -61,17 +61,20 @@ exercises:
           groups = ["app"] * 600 + ["web"] * 400
           truth = [1] * 1000
           predictions = [0] * 36 + [1] * 564 + [0] * 84 + [1] * 316
-          assert student.worst_group(groups, truth, predictions) == ("web", 0.21)
+          name, rate = student.worst_group(groups, truth, predictions)
+          assert name == "web" and abs(rate - 0.21) < 1e-9, (name, rate)
       - name: "most mistakes does not mean the highest rate"
         code: |
           groups = ["big"] * 900 + ["small"] * 100
           predictions = [0] * 90 + [1] * 810 + [0] * 30 + [1] * 70
-          assert student.worst_group(groups, [1] * 1000, predictions) == ("small", 0.3)
+          name, rate = student.worst_group(groups, [1] * 1000, predictions)
+          assert name == "small" and abs(rate - 0.3) < 1e-9, (name, rate)
       - name: "tiny groups are ignored"
         code: |
           groups = ["a"] * 50 + ["b"] * 2
           predictions = [0] * 5 + [1] * 45 + [0] * 2
-          assert student.worst_group(groups, [1] * 52, predictions) == ("a", 0.1)
+          name, rate = student.worst_group(groups, [1] * 52, predictions)
+          assert name == "a" and abs(rate - 0.1) < 1e-9, (name, rate)
       - name: "no group is large enough"
         code: |
           assert student.worst_group(["a", "b"], [1, 0], [1, 1]) is None

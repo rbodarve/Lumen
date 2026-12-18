@@ -97,6 +97,8 @@ To find it, use gradient descent (week 3, lesson 7). For linear regression there
 Libraries solve it for you:
 
 ```python
+import numpy as np
+
 x = np.array([1.0, 2, 4, 5])
 y = np.array([12.0, 15, 23, 26])
 w, b = np.polyfit(x, y, 1)

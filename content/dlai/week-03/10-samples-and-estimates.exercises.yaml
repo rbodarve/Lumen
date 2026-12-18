@@ -85,7 +85,7 @@ exercises:
       def best_p(k, n, log_prior=None):
           def score(p):
               total = k * math.log(p) + (n - k) * math.log(1 - p)
-              return total + log_prior(p) if log_prior else total
+              return total + log_prior(p) if log_prior is not None else total
 
           return max((i / 100 for i in range(1, 100)), key=score)
       ```

@@ -21,7 +21,7 @@ exercises:
           assert student.parse_weather('{"city": "Baguio", "current": {"temp_c": 17.6}}') == "Baguio: 18°C, no description"
     hints:
       - "`data = json.loads(body)` first: `body` is a string, not a dictionary."
-      - "`conditions = data[\"current\"].get(\"conditions\") or []` covers both a missing and an empty list."
+      - "`conditions = data[\"current\"].get(\"conditions\")`, then `if conditions:` is false for both a missing and an empty list."
       - "`{temp:.0f}` or `round(temp)` gives a whole number."
     solution: |
       ```python
@@ -31,7 +31,7 @@ exercises:
       def parse_weather(body):
           data = json.loads(body)
           current = data["current"]
-          conditions = current.get("conditions") or []
+          conditions = current.get("conditions")
           desc = conditions[0]["description"] if conditions else "no description"
           return f"{data['city']}: {round(current['temp_c'])}°C, {desc}"
       ```
@@ -76,8 +76,8 @@ exercises:
                   raise AssertionError(f"{name} is not set: raise RuntimeError")
       - name: "no key in the file"
         code: |
-          import pathlib
-          assert "sk-" not in pathlib.Path(student.__file__).read_text(), "remove the key from your code"
+          import pathlib, re
+          assert not re.search(r"\bsk-", pathlib.Path(student.__file__).read_text(encoding="utf-8")), "remove the key from your code"
       - name: "retry rules"
         code: |
           assert [student.should_retry(s) for s in (200, 400, 401, 404, 429, 500, 503, 599)] == [False, False, False, False, True, True, True, True]

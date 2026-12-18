@@ -22,7 +22,9 @@ exercises:
         code: |
           import numpy as np
           X = np.array([[50.0, 1], [70, 2], [80, 3], [100, 3], [120, 4], [60, 2]])
-          Z = student.scale(X, *student.fit_scaler(X))
+          mu, sigma = student.fit_scaler(X)
+          assert np.allclose(mu, X.mean(axis=0)) and np.allclose(sigma, X.std(axis=0)), "one mean and one standard deviation per column"
+          Z = student.scale(X, mu, sigma)
           assert np.allclose(Z.mean(axis=0), 0) and np.allclose(Z.std(axis=0), 1)
       - name: "a new flat uses the numbers of the training set"
         code: |
@@ -69,7 +71,7 @@ exercises:
       def best_rate(X, y, rates, steps=50):
           return max(rates)
     checks:
-      - name: "scaled flats: 1 is better than 0.01 and 0.1, and 3 diverges"
+      - name: "scaled flats: 1 is better than 0.01 and 0.1"
         code: |
           import numpy as np
           X = np.array([[50.0, 1], [70, 2], [80, 3], [100, 3], [120, 4], [60, 2]])

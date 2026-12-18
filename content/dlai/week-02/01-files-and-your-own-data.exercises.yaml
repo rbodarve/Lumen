@@ -13,19 +13,21 @@ exercises:
       - name: "three entries"
         code: |
           import pathlib, tempfile
-          p = pathlib.Path(tempfile.mkdtemp()) / "journal.txt"
-          p.write_text("Ate at Lola's.\nGreat sisig.\n\nTried Café Ñora.\n\n\n  Ramen at Hoshi.  \n\n", encoding="utf-8")
-          r = student.read_entries(p)
-          assert r == ["Ate at Lola's.\nGreat sisig.", "Tried Café Ñora.", "Ramen at Hoshi."], r
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+              p = pathlib.Path(d) / "journal.txt"
+              p.write_text("Ate at Lola's.\nGreat sisig.\n\nTried Café Ñora.\n\n\n  Ramen at Hoshi.  \n\n", encoding="utf-8")
+              r = student.read_entries(p)
+              assert r == ["Ate at Lola's.\nGreat sisig.", "Tried Café Ñora.", "Ramen at Hoshi."], r
       - name: "an empty file"
         code: |
           import pathlib, tempfile
-          p = pathlib.Path(tempfile.mkdtemp()) / "empty.txt"
-          p.write_text("", encoding="utf-8")
-          assert student.read_entries(p) == []
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+              p = pathlib.Path(d) / "empty.txt"
+              p.write_text("", encoding="utf-8")
+              assert student.read_entries(p) == []
     hints:
       - "Use `with open(path, encoding=\"utf-8\") as f:`."
-      - "Split on `\"\\n\\n\"`, strip each piece and keep only the non-empty ones. Three line breaks in a row leave a piece that strips to an empty string."
+      - "Split on `\"\\n\\n\"`, strip each piece and keep only the non-empty ones. A leftover line break stays on the next piece, and `strip` removes it. Some pieces are empty: one after a final `\"\\n\\n\"`, or one after four line breaks in a row."
     solution: |
       ```python
       def read_entries(path):
@@ -51,17 +53,19 @@ exercises:
       - name: "file contents"
         code: |
           import pathlib, tempfile
-          p = pathlib.Path(tempfile.mkdtemp()) / "summary.txt"
-          n = student.save_summary(["Ate at Lola's.\nGreat sisig and halo-halo.", "Café Ñora"], p)
-          assert n == 2, n
-          assert p.read_text(encoding="utf-8") == "1: Ate at Lola's. Great\n2: Café Ñora\n", repr(p.read_text(encoding="utf-8"))
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+              p = pathlib.Path(d) / "summary.txt"
+              n = student.save_summary(["Ate at Lola's.\nGreat sisig and halo-halo.", "Café Ñora"], p)
+              assert n == 2, n
+              assert p.read_text(encoding="utf-8") == "1: Ate at Lola's. Great\n2: Café Ñora\n", repr(p.read_text(encoding="utf-8"))
       - name: "running twice gives the same file"
         code: |
           import pathlib, tempfile
-          p = pathlib.Path(tempfile.mkdtemp()) / "summary.txt"
-          student.save_summary(["a"], p)
-          student.save_summary(["a"], p)
-          assert p.read_text(encoding="utf-8") == "1: a\n", "open with \"w\", not \"a\""
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+              p = pathlib.Path(d) / "summary.txt"
+              student.save_summary(["a"], p)
+              student.save_summary(["a"], p)
+              assert p.read_text(encoding="utf-8") == "1: a\n", "open with \"w\", not \"a\""
     hints:
       - "`e.replace(\"\\n\", \" \")[:20]` gives the first 20 characters; a slice past the end is fine."
       - "Mode \"w\" starts the file afresh each time; give `encoding=\"utf-8\"` too."

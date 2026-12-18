@@ -115,7 +115,7 @@ import numpy as np
 x = np.array([1.0, 2.0, 3.0])
 y = np.array([3.0, 5.0, 6.0])
 m = b = 0.0
-for step in range(1000):
+for _ in range(1000):
     error = m * x + b - y          # both slopes use the same old m and b
     m, b = m - 0.1 * (error * x).mean(), b - 0.1 * error.mean()
 print(round(m, 4), round(b, 4))    # 1.5 1.6667

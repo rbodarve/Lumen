@@ -69,6 +69,9 @@ exercises:
         code: |
           assert student.total_minutes([25, 40, 15]) == 80
           assert student.total_minutes([]) == 0
+          import ast, inspect, textwrap
+          names = {n.id for n in ast.walk(ast.parse(textwrap.dedent(inspect.getsource(student.total_minutes)))) if isinstance(n, ast.Name)}
+          assert "sum" not in names, "add up with a for loop, not sum"
     hints:
       - "`enumerate(tasks, start=1)` gives the number and the task. Collect the lines in a list, then join them with `\"\\n\".join(lines)`."
       - "For the total: start at 0 before the loop, `+=` inside it, return after it."

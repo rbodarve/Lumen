@@ -84,6 +84,8 @@ Why is $X\, dZ^T$ correct? The shapes are $(2, 3) \cdot (3, 1) = (2, 1)$: one nu
 features.
 
 ```python
+import numpy as np
+
 w, b = np.array([[2.0], [-1.0]]), 0.5
 X = np.array([[1.0, 1, 2], [3, 1, 0]])
 Y = np.array([[0, 1, 1]])

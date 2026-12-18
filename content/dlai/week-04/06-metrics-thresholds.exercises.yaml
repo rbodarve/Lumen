@@ -38,8 +38,9 @@ exercises:
       ```python
       def scores(truth, flagged):
           tp = sum(t == 1 and f == 1 for t, f in zip(truth, flagged))
-          precision = tp / sum(flagged) if sum(flagged) else 0.0
-          recall = tp / sum(truth) if sum(truth) else 0.0
+          n_flagged, n_true = sum(flagged), sum(truth)
+          precision = tp / n_flagged if n_flagged else 0.0
+          recall = tp / n_true if n_true else 0.0
           f1 = 2 * precision * recall / (precision + recall) if tp else 0.0
           return precision, recall, f1
       ```

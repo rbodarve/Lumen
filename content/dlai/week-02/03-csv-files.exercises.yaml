@@ -17,21 +17,23 @@ exercises:
       - name: "types and a quoted comma"
         code: |
           import pathlib, tempfile
-          p = pathlib.Path(tempfile.mkdtemp()) / "trips.csv"
-          p.write_text('city,country,days,budget\nKyoto,Japan,4,52000\n"Seoul, Gangnam",South Korea,5,60000.5\n', encoding="utf-8")
-          r = student.load_trips(p)
-          assert r == [
-              {"city": "Kyoto", "country": "Japan", "days": 4, "budget": 52000.0},
-              {"city": "Seoul, Gangnam", "country": "South Korea", "days": 5, "budget": 60000.5},
-          ], r
-          assert isinstance(r[0]["days"], int) and isinstance(r[0]["budget"], float)
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+              p = pathlib.Path(d) / "trips.csv"
+              p.write_text('city,country,days,budget\nKyoto,Japan,4,52000\n"Seoul, Gangnam",South Korea,5,60000.5\n', encoding="utf-8")
+              r = student.load_trips(p)
+              assert r == [
+                  {"city": "Kyoto", "country": "Japan", "days": 4, "budget": 52000.0},
+                  {"city": "Seoul, Gangnam", "country": "South Korea", "days": 5, "budget": 60000.5},
+              ], r
+              assert isinstance(r[0]["days"], int) and isinstance(r[0]["budget"], float)
       - name: "empty cells are skipped"
         code: |
           import pathlib, tempfile
-          p = pathlib.Path(tempfile.mkdtemp()) / "trips.csv"
-          p.write_text("city,country,days,budget\nHanoi,Vietnam,,21000\nCebu,Philippines,3,\nDavao,Philippines,2,9000\n", encoding="utf-8")
-          r = student.load_trips(p)
-          assert [t["city"] for t in r] == ["Davao"], r
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+              p = pathlib.Path(d) / "trips.csv"
+              p.write_text("city,country,days,budget\nHanoi,Vietnam,,21000\nCebu,Philippines,3,\nDavao,Philippines,2,9000\n", encoding="utf-8")
+              r = student.load_trips(p)
+              assert [t["city"] for t in r] == ["Davao"], r
     hints:
       - "`csv.DictReader(f)` with `open(path, encoding=\"utf-8\", newline=\"\")`."
       - "`if not row[\"days\"] or not row[\"budget\"]: continue` before converting."

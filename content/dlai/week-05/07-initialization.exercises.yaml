@@ -60,10 +60,12 @@ exercises:
 
       def initialize(sizes, method, seed=0):
           rng = np.random.default_rng(seed)
-          scale = {"zeros": 0.0, "he": 2.0, "xavier": 1.0}[method]
           params = []
           for n_prev, n in zip(sizes, sizes[1:]):
-              W = rng.normal(size=(n, n_prev)) * np.sqrt(scale / n_prev)
+              if method == "zeros":
+                  W = np.zeros((n, n_prev))
+              else:
+                  W = rng.normal(size=(n, n_prev)) * np.sqrt({"he": 2, "xavier": 1}[method] / n_prev)
               params.append((W, np.zeros((n, 1))))
           return params
       ```

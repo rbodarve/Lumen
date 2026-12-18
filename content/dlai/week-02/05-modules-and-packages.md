@@ -27,8 +27,8 @@ Any `.py` file is a **module**. If `helpers.py` sits next to your notebook or sc
 
 ```python
 # helpers.py
-def itinerary_prompt(city, days):
-    return f"Plan a {days}-day trip to {city}."
+def itinerary_prompt(city, days, style="relaxed"):
+    return f"Plan a {style} {days}-day trip to {city}. One activity per day."
 ```
 
 ```python

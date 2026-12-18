@@ -22,7 +22,7 @@ exercises:
       - name: "the file only defines the function"
         code: |
           assert output == "", f"your file printed {output!r}; return instead of printing"
-          assert not hasattr(student, "city"), "remove the outside variable city"
+          assert not hasattr(student, "city") and not hasattr(student, "days"), "remove the outside variables city and days"
     hints:
       - "`def itinerary_prompt(city, days, style=\"relaxed\"):` then `return f\"Plan a {style} ...\"`."
     solution: |
@@ -53,7 +53,9 @@ exercises:
       - name: "even split with extra days first"
         code: |
           assert student.split_days(7, ["Kyoto", "Osaka", "Nara"]) == [("Kyoto", 3), ("Osaka", 2), ("Nara", 2)]
-          assert student.split_days(6, ["A", "B"]) == [("A", 3), ("B", 3)]
+          r = student.split_days(6, ["A", "B"])
+          assert r == [("A", 3), ("B", 3)], r
+          assert all(type(d) is int for _, d in r), "days must be whole numbers: use // and %"
       - name: "too few days"
         code: |
           try:

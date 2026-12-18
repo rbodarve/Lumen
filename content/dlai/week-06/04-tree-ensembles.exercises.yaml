@@ -71,16 +71,12 @@ exercises:
         code: |
           assert list(student.vote([["b", "x"], ["a", "y"], ["a", "x"], ["b", "y"]])) == ["b", "x"]
     hints:
-      - "Collect the votes for example i: `[p[i] for p in predictions]`."
+      - "`zip(*predictions)` gives the votes of all trees for one example at a time."
       - "`max(votes, key=votes.count)` returns the first label with the highest count."
     solution: |
       ```python
       def vote(predictions):
-          result = []
-          for i in range(len(predictions[0])):
-              votes = [p[i] for p in predictions]
-              result.append(max(votes, key=votes.count))
-          return result
+          return [max(votes, key=votes.count) for votes in zip(*predictions)]
       ```
       With an odd number of trees, a vote between two classes can never tie. Random forests often use the mean of the trees' predicted
       probabilities instead of a hard vote. Scikit-learn does this.

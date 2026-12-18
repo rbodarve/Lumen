@@ -85,7 +85,7 @@ for name, std in [("0.01", 0.01), ("Xavier", np.sqrt(1 / 256)), ("He", np.sqrt(2
     a, rng = x, np.random.default_rng(1)
     for _ in range(50):
         a = np.maximum(0, rng.normal(scale=std, size=(256, 256)) @ a)
-    print(name, a.std())
+    print(name, a.std())    # about 1e-47, 6e-08, 2.1 and 1e+53
 ```
 
 The right variance keeps the signal alive at the start of training. It does not guarantee this for the whole training. Other tools,

@@ -14,6 +14,11 @@ exercises:
         code: |
           r = student.budget_summary([52000, 21000, 60000, 9000, 900000])
           assert r == {"mean": 208400.0, "median": 52000, "min": 9000, "max": 900000}, r
+          import ast, pathlib
+          tree = ast.parse(pathlib.Path(student.__file__).read_text(encoding="utf-8"))
+          imported = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+          imported |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+          assert "statistics" in imported, "use the statistics module"
       - name: "rounding"
         code: |
           assert student.budget_summary([1, 2, 2])["mean"] == 1.67

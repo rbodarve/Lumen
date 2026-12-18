@@ -22,7 +22,7 @@ exercises:
       - name: "a large rate jumps forever"
         code: |
           path = student.descend(lambda x: 2 * (x - 3), 0, 1.0, 4)
-          assert all(abs(a - b) < 1e-9 for a, b in zip(path, [0, 6, 0, 6, 0])), path
+          assert len(path) == 5 and all(abs(a - b) < 1e-9 for a, b in zip(path, [0, 6, 0, 6, 0])), path
       - name: "two starts, two valleys"
         code: |
           df = lambda x: 4 * x ** 3 - 8 * x + 1

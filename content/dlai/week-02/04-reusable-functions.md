@@ -92,9 +92,9 @@ its own small function:
 
 ```python
 def load_trips(path): ...            # lesson 3
-def itinerary_prompt(trip): ...      # one prompt
+def trip_prompt(trip): ...           # one prompt
 def plan_all(trips):                 # uses the one above
-    return [itinerary_prompt(t) for t in trips]
+    return [trip_prompt(t) for t in trips]
 ```
 
 Small functions each do one thing, are easy to name, and can be tested one by one. When a plan looks wrong, you can check the prompt

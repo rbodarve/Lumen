@@ -49,6 +49,9 @@ exercises:
         code: |
           assert student.is_short("a b c", 3) is True
           assert student.is_short("a b c d", 3) is False
+          import ast, inspect, textwrap
+          names = {n.id for n in ast.walk(ast.parse(textwrap.dedent(inspect.getsource(student.is_short)))) if isinstance(n, ast.Name)}
+          assert "word_count" in names, "use word_count inside is_short"
     hints:
       - "`answer.split()` with no argument splits on any run of spaces or line breaks, and gives `[]` for an empty string."
       - "`return word_count(answer) <= limit` already is `True` or `False`."

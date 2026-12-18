@@ -98,7 +98,7 @@ import numpy as np
 hours = np.arange(1, 9)
 passed = np.array([0, 0, 0, 1, 0, 1, 1, 1])
 w = b = 0.0
-for step in range(20_000):
+for _ in range(20_000):
     p = 1 / (1 + np.exp(-(w * hours + b)))
     error = p - passed
     w, b = w - 0.1 * (error * hours).mean(), b - 0.1 * error.mean()
@@ -122,8 +122,8 @@ without end. The next lesson has the remedy.
 from sklearn.linear_model import LogisticRegression
 
 model = LogisticRegression().fit(hours.reshape(-1, 1), passed)
-model.predict_proba([[6]])    # probabilities of class 0 and class 1
-model.predict([[6]])          # the class, with the threshold 0.5
+print(model.predict_proba([[6]]))    # about [[0.214 0.786]]: probabilities of class 0 and class 1
+print(model.predict([[6]]))          # [1]: the class, with the threshold 0.5
 ```
 
 The weight is smaller than above, 0.868 in place of 1.282, because scikit-learn adds a penalty by default (lesson 4).

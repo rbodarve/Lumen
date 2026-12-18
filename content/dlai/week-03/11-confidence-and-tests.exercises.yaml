@@ -89,7 +89,7 @@ exercises:
       - name: "a clear difference"
         code: |
           assert student.p_value([1] * 50 + [0] * 50, [1] * 90 + [0] * 10) < 0.01
-      - name: "no difference"
+      - name: "a zero difference counts every round"
         code: |
           assert student.p_value([1, 0, 1, 0], [0, 1, 0, 1]) == 1
       - name: "different group sizes"

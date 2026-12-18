@@ -44,7 +44,7 @@ exercises:
           assert student.l1_distance([2, 1], [5, 5]) == 7
           assert student.l1_distance([1, 4], [3, -1]) == 7, "use absolute values"
     hints:
-      - "`zip` stops at the shorter list without a warning. Check `len` first."
+      - "`zip` stops at the shorter list without a warning. `zip(u, v, strict=True)` raises `ValueError` instead."
       - "`l2(u)` is the square root of `dot(u, u)`."
     solution: |
       ```python
@@ -52,9 +52,7 @@ exercises:
 
 
       def dot(u, v):
-          if len(u) != len(v):
-              raise ValueError("the vectors have different lengths")
-          return sum(a * b for a, b in zip(u, v))
+          return sum(a * b for a, b in zip(u, v, strict=True))
 
 
       def l2(u):
@@ -62,7 +60,7 @@ exercises:
 
 
       def l1_distance(u, v):
-          return sum(abs(a - b) for a, b in zip(u, v))
+          return sum(abs(a - b) for a, b in zip(u, v, strict=True))
       ```
 
   - id: e2

@@ -74,7 +74,8 @@ A model can **invent** an answer that fits the format perfectly. Asked for resta
 plausible name rather than NONE. For extraction you have a strong check: a real name should appear in the text you gave it.
 
 ```python
-grounded = [n for n in names if n.lower() in entry.lower()]
+text = entry.lower()
+grounded = [n for n in names if n.lower() in text]
 ```
 
 This catches made-up names and spelling changes. It is a simple test (a name split over a line break, or written differently, would

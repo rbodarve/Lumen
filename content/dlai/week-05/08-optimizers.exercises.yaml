@@ -74,7 +74,7 @@ exercises:
               w = student.adam_step(w, np.array(g), state, lr=0.1)
               assert np.allclose(w, e, atol=1e-7), (w, e)
           assert state["t"] == 3
-      - name: "the state is kept per call"
+      - name: "each state counts its own steps"
         code: |
           import numpy as np
           a, b = {}, {}

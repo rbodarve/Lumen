@@ -89,7 +89,7 @@ import numpy as np
 
 A = np.array([[4, 1], [2, 3]])
 values, vectors = np.linalg.eig(A)
-print(values)          # [5. 2.]
+print(values)          # [5. 2.] (NumPy promises no order)
 print(vectors[:, 0])   # [0.707 0.707], the direction (1, 1) with length 1
 ```
 

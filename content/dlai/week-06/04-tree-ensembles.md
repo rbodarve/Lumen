@@ -82,7 +82,7 @@ regularization, and a long record of winning competitions on tables of data. Its
 from xgboost import XGBClassifier     # or XGBRegressor
 
 model = XGBClassifier()
-model.fit(X_train, y_train)
+model.fit(X_train, y_train)          # X_train, y_train, X_test: your own data
 y_pred = model.predict(X_test)
 ```
 

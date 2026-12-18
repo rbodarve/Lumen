@@ -85,15 +85,13 @@ exercises:
           assert r == {"today": 2, "ask again": 1, "later": 1}, r
           assert student.count_levels([]) == {}
     hints:
-      - "`answer.strip().lower()`, then `if text.endswith(\".\"): text = text[:-1]`."
+      - "`answer.strip().lower().removesuffix(\".\")` removes one final full stop, if there is one."
       - "The starter's `else` turns every unknown answer into \"later\": that is the bug to avoid. Check \"low\" with its own `elif`."
       - "Counting: `counts[step] = counts.get(step, 0) + 1`."
     solution: |
       ```python
       def next_step(answer):
-          text = answer.strip().lower()
-          if text.endswith("."):
-              text = text[:-1]
+          text = answer.strip().lower().removesuffix(".")
           if text == "high":
               return "today"
           elif text == "medium":

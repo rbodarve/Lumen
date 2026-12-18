@@ -23,7 +23,7 @@ exercises:
         code: |
           big, small = student.eigenvalues([[0, 2], [2, 0]])
           assert abs(big - 2) < 1e-9 and abs(small + 2) < 1e-9, (big, small)
-          assert student.eigenvalues([[1, 1], [0, 1]]) == (1, 1)
+          assert all(abs(a - 1) < 1e-9 for a in student.eigenvalues([[1, 1], [0, 1]]))
       - name: "a quarter turn has no real eigenvalues"
         code: |
           try:
