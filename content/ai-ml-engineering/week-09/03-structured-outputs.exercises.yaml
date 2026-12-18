@@ -13,14 +13,14 @@ exercises:
 
       Also write `parse_ticket(raw_json)` returning a `Ticket`, letting `ValidationError` propagate.
     starter: |
-      from typing import Literal, Optional
+      from typing import Literal
       from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 
       class Ticket(BaseModel):
           category: str
           confidence: float
-          order_number: Optional[str] = None
+          order_number: str | None = None
 
 
       def parse_ticket(raw_json):
@@ -57,17 +57,17 @@ exercises:
               assert "order_number" in str(e), f"unhelpful error: {e}"
     hints:
       - "`category: Literal[\"billing\", \"bug\", \"howto\", \"other\"]`"
-      - "`confidence: float = Field(ge=0.0, le=1.0)`; `order_number: Optional[str] = Field(default=None, pattern=r\"^ORD-\\d{6}$\")`"
+      - "`confidence: float = Field(ge=0.0, le=1.0)`; `order_number: str | None = Field(default=None, pattern=r\"^ORD-\\d{6}$\")`"
     solution: |
       ```python
-      from typing import Literal, Optional
+      from typing import Literal
       from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 
       class Ticket(BaseModel):
           category: Literal["billing", "bug", "howto", "other"]
           confidence: float = Field(ge=0.0, le=1.0)
-          order_number: Optional[str] = Field(default=None, pattern=r"^ORD-\d{6}$")
+          order_number: str | None = Field(default=None, pattern=r"^ORD-\d{6}$")
 
           @field_validator("category", mode="before")
           @classmethod
@@ -187,23 +187,22 @@ exercises:
     checks:
       - name: "summary of a simple model"
         code: |
-          from typing import Literal, Optional
+          from typing import Literal
           from pydantic import BaseModel, Field
           class M(BaseModel):
               kind: Literal["a", "b"]
               score: float = Field(ge=0)
-              note: Optional[str] = None
+              note: str | None = None
           s = student.schema_summary(M)
           assert set(s["required"]) == {"kind", "score"}, f"required {s['required']}"
           assert s["fields"]["kind"] == ["a", "b"], f"kind: {s['fields']['kind']}"
           assert s["fields"]["score"] == "number", f"score: {s['fields']['score']}"
       - name: "prompt description lists every field with required/optional"
         code: |
-          from typing import Optional
           from pydantic import BaseModel
           class M(BaseModel):
               a: int
-              b: Optional[str] = None
+              b: str | None = None
           text = student.describe_for_prompt(M)
           lines = [l for l in text.strip().splitlines() if l.strip()]
           assert len(lines) == 2, f"got {lines}"
@@ -222,7 +221,7 @@ exercises:
                   fields[name] = spec["enum"]
               elif "type" in spec:
                   fields[name] = spec["type"]
-              else:                                   # Optional[...] becomes anyOf
+              else:                                   # X | None becomes anyOf
                   types = [s.get("type") for s in spec.get("anyOf", []) if s.get("type") != "null"]
                   fields[name] = types[0] if types else "any"
           return {"required": schema.get("required", []), "fields": fields}

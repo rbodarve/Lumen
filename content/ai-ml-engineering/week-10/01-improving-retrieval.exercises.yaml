@@ -12,8 +12,9 @@ exercises:
       - strip a leading conversational filler from this set: `"hey"`, `"quick one"`, `"hi"` (followed by
         a comma or space), and keep the rest unchanged
 
-      Also write `split_questions(question)`, returning the parts of a question joined by `" and "` when
-      both parts end up containing a question word, else the whole question as a single item.
+      Also write `split_questions(question)`, returning the two parts of a question joined by `" and "` when
+      both parts contain a question word, else the whole question as a single item. Give the first part a
+      closing `"?"`, so that each part is a complete question for retrieval.
     starter: |
       import re
 
@@ -45,6 +46,7 @@ exercises:
         code: |
           got = student.split_questions("What is the refund window and who approves exceptions?")
           assert len(got) == 2 and "refund window" in got[0] and "approves" in got[1], f"got {got}"
+          assert got[0].endswith("?") and got[1].endswith("?"), f"each part should end with ?, got {got}"
           single = student.split_questions("What is the refund window and deadline?")
           assert len(single) == 1, f"got {single}: no question word in the second half"
     hints:

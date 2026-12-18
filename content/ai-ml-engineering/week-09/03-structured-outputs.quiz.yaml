@@ -10,7 +10,7 @@ questions:
   - id: q2
     type: mcq
     prompt: "Which Pydantic feature makes an invalid category a parse error?"
-    choices: ["Optional[str]", "Literal[...] or an Enum", "Field(default=None)", "model_json_schema()"]
+    choices: ["str | None", "Literal[...] or an Enum", "Field(default=None)", "model_json_schema()"]
     answer: 1
     explain: "A closed set of allowed values is enforced at validation time."
 

@@ -47,13 +47,13 @@ Level 3 is the one you implement, and it works even when the provider offers not
 ## A schema with Pydantic
 
 ```python
-from typing import Literal, Optional
+from typing import Literal
 from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 class Ticket(BaseModel):
     category: Literal["billing", "bug", "howto", "other"]      # an enum: nothing else parses
     confidence: float = Field(ge=0.0, le=1.0)                   # range enforced
-    order_number: Optional[str] = Field(default=None, pattern=r"^ORD-\d{6}$")
+    order_number: str | None = Field(default=None, pattern=r"^ORD-\d{6}$")
 
     @field_validator("category", mode="before")
     @classmethod
@@ -74,7 +74,7 @@ What each part buys you:
 
 - **`Literal` (or an `Enum`)** makes an invalid category a *parse error*, not a downstream surprise.
 - **`Field(ge=, le=, pattern=)`** puts ranges and formats in one place, checked automatically.
-- **`Optional` with a default** distinguishes "absent" from "wrong".
+- **`str | None` with a default** distinguishes "absent" from "wrong".
 - **Validators** hold the rules that types can't express. `mode="before"` normalises raw input;
   `model_validator(mode="after")` sees the whole object.
 - **Field names and docstrings are part of the prompt.** `order_number` tells the model far more than `num`.
@@ -126,7 +126,7 @@ schema doesn't mean a *correct* value: validation proves the shape, evaluation (
 ## Summary
 
 - Parsing free text fails silently; schemas fail loudly and precisely.
-- Pydantic: `Literal`/enums for closed sets, `Field` for ranges and patterns, `Optional` for absence, validators for rules.
+- Pydantic: `Literal`/enums for closed sets, `Field` for ranges and patterns, `X | None` for absence, validators for rules.
 - `model_json_schema()` feeds provider structured-output and tool-calling features; one class, one source of truth.
 - Retry on `ValidationError` with the error text appended: that's what Instructor does for you.
 - Cap and log retries; valid ≠ correct.

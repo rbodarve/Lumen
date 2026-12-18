@@ -105,19 +105,30 @@ read_number("42")    # 42
 read_number("abc")   # None
 ```
 
-The full form:
+The full form adds `else` and `finally`:
+
+```python
+def parse_age(text):
+    try:
+        age = int(text)                  # the only line that can fail
+    except ValueError:
+        print(f"{text!r} is not a number")
+        return None
+    else:
+        print("parsed", age)             # runs only if the try block raised nothing
+        return age
+    finally:
+        print("checked", repr(text))     # always runs, error or not
+```
+
+For files, put the `with` block inside the `try`. `with` closes the file even when an error happens:
 
 ```python
 try:
-    f = open("config.json", encoding="utf-8")
+    with open("config.json", encoding="utf-8") as f:
+        config = json.load(f)
 except FileNotFoundError:
-    print("No config yet, using defaults")
-    config = {}
-else:
-    with f:
-        config = json.load(f)    # runs only if the try block raised nothing
-finally:
-    print("checked config")      # always runs, error or not
+    config = {}                          # no config yet: use the defaults
 ```
 
 Rules of thumb:

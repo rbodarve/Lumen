@@ -77,19 +77,22 @@ More tool-design rules that pay off:
 
 ## Validating and executing
 
-Never pass model output into a system call unchecked. Validate against the schema, then run:
+Never pass model output into a system call unchecked. Validate against the schema, then run. Here the
+registry maps each tool name to `{"fn": function, "description": text, "args_model": Pydantic model}`:
 
 ```python
-def call_tool(name, raw_args):
-    tool = REGISTRY.get(name)
-    if tool is None:
-        return {"ok": False, "error": f"unknown tool {name!r}; available: {sorted(REGISTRY)}"}
+from pydantic import ValidationError
+
+def call_tool(registry, name, raw_args):
+    entry = registry.get(name)
+    if entry is None:
+        return {"ok": False, "error": f"unknown tool {name!r}; available: {sorted(registry)}"}
     try:
-        args = tool.args_model.model_validate(raw_args)
+        args = entry["args_model"].model_validate(raw_args)
     except ValidationError as e:
         return {"ok": False, "error": f"invalid arguments: {e}"}
     try:
-        return {"ok": True, "result": tool.fn(**args.model_dump())}
+        return {"ok": True, "result": entry["fn"](**args.model_dump())}
     except Exception as e:                      # a failing tool must not kill the loop
         return {"ok": False, "error": f"{type(e).__name__}: {e}"}
 ```
