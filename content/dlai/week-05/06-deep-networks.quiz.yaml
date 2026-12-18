@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A network has the sizes (20, 8, 8, 1). What is the shape of W[2]?"
+    choices:
+      - "(8, 8)"
+      - "(8, 20)"
+      - "(1, 8)"
+      - "(20, 8)"
+    answer: 0
+    explain: "W[l] has the shape (n[l], n[l-1]). Layer 2 turns 8 numbers into 8 numbers."
+
+  - id: q2
+    type: short
+    prompt: "How many parameters (weights and biases) does a layer with 10 inputs and 5 neurons have?"
+    answer: ["55"]
+    explain: "5 · 10 weights + 5 biases = 55."
+
+  - id: q3
+    type: mcq
+    prompt: "What is L for logistic regression in the notation of the slides?"
+    choices:
+      - "0"
+      - "1"
+      - "2"
+      - "The number of features"
+    answer: 1
+    explain: "The input layer does not count. Logistic regression has one layer: its output neuron."
+
+  - id: q4
+    type: multi
+    prompt: "Which of these are hyperparameters? (choose all that apply)"
+    choices:
+      - "The learning rate"
+      - "The bias b[1]"
+      - "The number of hidden layers"
+      - "The activation function of the hidden layers"
+    answer: [0, 2, 3]
+    explain: "The biases and weights are parameters: gradient descent learns them. The others are chosen before training."
+
+  - id: q5
+    type: mcq
+    prompt: "A shallow network computes the parity of 10 bits with the classic construction. How many hidden neurons does it need?"
+    choices:
+      - "9"
+      - "10"
+      - "512"
+      - "1,024"
+    answer: 2
+    explain: "One per input pattern with odd parity: 2^(10−1) = 512. A tree of XORs needs only 9."
+
+  - id: q6
+    type: mcq
+    prompt: "In a vectorized L-layer network, which loop do you still need?"
+    choices:
+      - "A loop over the examples"
+      - "A loop over the layers"
+      - "A loop over the neurons of a layer"
+      - "No loop at all"
+    answer: 1
+    explain: "Each layer needs the output of the layer before it. The examples and neurons are handled by the matrix product."

@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Backpropagation in one sentence"
+    back: "The chain rule, applied from the loss back to the first layer, so that each step reuses the step after it."
+  - id: c2
+    front: "dW and db of a layer"
+    back: "dW = dZ · A_prevᵀ / m. db = mean of dZ over the examples (keepdims=True)."
+  - id: c3
+    front: "dZ of the layer before"
+    back: "dZ_prev = Wᵀ dZ ⊙ g'(Z_prev): a matrix product, then an element-by-element product with the slope."
+  - id: c4
+    front: "dZ of a sigmoid output with log loss"
+    back: "A − Y."
+  - id: c5
+    front: "What does the forward cache hold, and why?"
+    back: "Each layer's input and Z. The backward pass needs them for dW and for the slope g'(Z)."
+  - id: c6
+    front: "Two-sided numerical gradient"
+    back: "(J(θ + ε) − J(θ − ε)) / 2ε. Its error is of order ε², the one-sided version's is of order ε."
+  - id: c7
+    front: "Gradient check: what relative difference means a bug?"
+    back: "About 1e-3 (with ε = 1e-7). About 1e-7 is fine; about 1e-5 needs a careful look."

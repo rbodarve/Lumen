@@ -1,0 +1,129 @@
+exercises:
+  - id: e1
+    title: Three ways to start
+    minutes: 20
+    prompt: |
+      Write `initialize(sizes, method, seed=0)`. `sizes` lists the neurons per layer, from the input to the output. Return a list of
+      pairs `(W, b)`, one per layer, with `W` of shape `(n, n_prev)` and `b` of shape `(n, 1)`. The biases are always 0.
+
+      - `"zeros"`: all weights 0.
+      - `"he"`: normal weights with variance `2 / n_prev`.
+      - `"xavier"`: normal weights with variance `1 / n_prev`.
+
+      Use `np.random.default_rng(seed)` once, so the same seed gives the same weights.
+    starter: |
+      import numpy as np
+
+
+      def initialize(sizes, method, seed=0):
+          rng = np.random.default_rng(seed)
+          params = []
+          for n_prev, n in zip(sizes, sizes[1:]):
+              if method == "zeros":
+                  W = np.zeros((n, n_prev))
+              else:
+                  W = rng.normal(size=(n, n_prev)) * 0.01
+              params.append((W, np.zeros((n, 1))))
+          return params
+    checks:
+      - name: "shapes and zero biases"
+        code: |
+          import numpy as np
+          params = student.initialize([5, 4, 3, 1], "he")
+          assert [(W.shape, b.shape) for W, b in params] == [((4, 5), (4, 1)), ((3, 4), (3, 1)), ((1, 3), (1, 1))]
+          assert all(np.all(b == 0) for _, b in params)
+          assert np.all(student.initialize([3, 2], "zeros")[0][0] == 0)
+      - name: "He has variance 2 / n_prev"
+        code: |
+          import numpy as np
+          W, _ = student.initialize([1000, 500], "he")[0]
+          assert abs(W.var() - 2 / 1000) < 0.0001, W.var()
+      - name: "Xavier has variance 1 / n_prev"
+        code: |
+          import numpy as np
+          W, _ = student.initialize([800, 600], "xavier")[0]
+          assert abs(W.var() - 1 / 800) < 0.0001, W.var()
+      - name: "the same seed gives the same weights, layers differ"
+        code: |
+          import numpy as np
+          a = student.initialize([50, 50, 50], "he", seed=3)
+          b = student.initialize([50, 50, 50], "he", seed=3)
+          assert np.array_equal(a[0][0], b[0][0]) and np.array_equal(a[1][0], b[1][0])
+          assert not np.array_equal(a[0][0], a[1][0])
+    hints:
+      - "A normal sample with standard deviation s: `rng.normal(size=shape) * s`. The standard deviation is the square root of the variance."
+      - "He: `np.sqrt(2 / n_prev)`. Xavier: `np.sqrt(1 / n_prev)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def initialize(sizes, method, seed=0):
+          rng = np.random.default_rng(seed)
+          scale = {"zeros": 0.0, "he": 2.0, "xavier": 1.0}[method]
+          params = []
+          for n_prev, n in zip(sizes, sizes[1:]):
+              W = rng.normal(size=(n, n_prev)) * np.sqrt(scale / n_prev)
+              params.append((W, np.zeros((n, 1))))
+          return params
+      ```
+      With 0.01, the variance is 0.0001. For 1000 inputs, He asks for 0.002, which is 20 times more.
+
+  - id: e2
+    title: Normalize with the training statistics
+    minutes: 15
+    prompt: |
+      The examples are the **columns** of `X`, so each row is one feature.
+
+      - `fit_scaler(X_train)`: return `(mu, sigma)`, each of shape `(n_features, 1)`. Use the population standard deviation (divide by m).
+      - `scale(X, mu, sigma)`: return `(X - mu) / sigma`.
+    starter: |
+      import numpy as np
+
+
+      def fit_scaler(X_train):
+          mu = X_train.mean(axis=0, keepdims=True)
+          sigma2 = ((X_train - mu) ** 2).mean(axis=0, keepdims=True)
+          return mu, sigma2
+
+
+      def scale(X, mu, sigma):
+          return (X - mu) / sigma
+    checks:
+      - name: "the training set gets mean 0 and spread 1"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X = np.vstack([rng.normal(50, 10, size=(1, 200)), rng.normal(-3, 0.5, size=(1, 200))])
+          mu, sigma = student.fit_scaler(X)
+          assert np.shape(mu) == (2, 1) and np.shape(sigma) == (2, 1), (np.shape(mu), np.shape(sigma))
+          Xs = student.scale(X, mu, sigma)
+          assert np.allclose(Xs.mean(axis=1), 0) and np.allclose(Xs.std(axis=1), 1)
+      - name: "divides by sigma, not by the variance"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 7.0, 1.0, 7.0]])      # mean 4, spread 3
+          mu, sigma = student.fit_scaler(X)
+          assert np.allclose(sigma, [[3.0]]), sigma
+          assert np.allclose(student.scale(X, mu, sigma), [[-1, 1, -1, 1]])
+      - name: "the test set uses the training statistics"
+        code: |
+          import numpy as np
+          mu, sigma = student.fit_scaler(np.array([[0.0, 2.0, 4.0, 6.0]]))
+          assert np.allclose(student.scale(np.array([[3.0, 100.0]]), mu, sigma), [[0.0, 97 / np.sqrt(5)]])
+    hints:
+      - "Each feature is a row, so average over the columns: `axis=1, keepdims=True`."
+      - "Return the standard deviation: `X_train.std(axis=1, keepdims=True)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def fit_scaler(X_train):
+          return X_train.mean(axis=1, keepdims=True), X_train.std(axis=1, keepdims=True)
+
+
+      def scale(X, mu, sigma):
+          return (X - mu) / sigma
+      ```
+      The starter had the two faults of this lesson in one place: it averaged over the wrong axis, and it returned the variance.

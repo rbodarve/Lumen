@@ -261,11 +261,11 @@ weeks:
   topics:
   - "neural networks"
   - "forward and backward propagation"
-  core_hours_est: 6.0
+  core_hours_est: 6.8
   core:
   - id: dlai-slides-dls
-    scope: "Course 1 slides: C1_W1 to C1_W4"
-    est_hours: 1.5
+    scope: "Course 1 slides: C1_W1 to C1_W4; Course 2 slides: C2_W1.pdf p. 27-40 (normalizing inputs, initialization, gradient checking), C2_W2.pdf p. 2-32 (mini-batches, momentum, RMSprop, Adam, learning-rate decay)"
+    est_hours: 2.3
   - id: dlai-dl-specialization
     scope: "Mainly Course 1 (online; hours not estimated yet)"
     est_hours: 0

@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A layer has 4 neurons and gets 3 inputs. You train on m = 100 examples. What is the shape of dW for this layer?"
+    choices:
+      - "(4, 3)"
+      - "(3, 4)"
+      - "(4, 100)"
+      - "(4, 1)"
+    answer: 0
+    explain: "A gradient has the shape of its parameter. W is (neurons, inputs) = (4, 3). The examples are averaged out."
+
+  - id: q2
+    type: short
+    prompt: "A sigmoid output with log loss gives a = 0.8 for an example with y = 0. What is dz for this example?"
+    answer: ["0.8", ".8", "0.80"]
+    explain: "dz = a − y = 0.8 − 0 = 0.8."
+
+  - id: q3
+    type: mcq
+    prompt: "In dZ[1] = W[2]ᵀ dZ[2] ⊙ g'(Z[1]), what does ⊙ mean?"
+    choices:
+      - "A matrix product"
+      - "An element-by-element product"
+      - "A sum over the examples"
+      - "A transpose of the right side"
+    answer: 1
+    explain: "Each entry of W[2]ᵀ dZ[2] is multiplied by the slope of the same neuron for the same example."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does training a network need more memory than using it for prediction?"
+    choices:
+      - "The weights are stored twice during training"
+      - "The backward pass needs the activations of every layer"
+      - "Training always uses float64"
+      - "The loss function needs its own copy of the data"
+    answer: 1
+    explain: "The forward pass caches each layer's input and Z. The backward pass reads them, so they stay in memory until it reaches them."
+
+  - id: q5
+    type: mcq
+    prompt: "Your gradient check gives a relative difference of 0.002 with ε = 1e-7. What do you conclude?"
+    choices:
+      - "The gradient is correct"
+      - "The gradient is probably correct, but check again"
+      - "There is probably a bug in the backward pass"
+      - "ε is too large"
+    answer: 2
+    explain: "About 1e-7 is fine, about 1e-5 needs a look, about 1e-3 means a bug."
+
+  - id: q6
+    type: multi
+    prompt: "Which rules apply to gradient checking? (choose all that apply)"
+    choices:
+      - "Run it at every training step"
+      - "Include the regularization term in J"
+      - "Switch off dropout during the check"
+      - "Use the two-sided difference"
+    answer: [1, 2, 3]
+    explain: "It is far too slow for training: two forward passes per parameter. Use it to debug, then switch it off."

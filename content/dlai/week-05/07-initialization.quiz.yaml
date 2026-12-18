@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "All weights of a hidden layer start at 0.5. What happens during training?"
+    choices:
+      - "The neurons become different after the first step"
+      - "The neurons stay identical to each other"
+      - "The weights cannot change at all"
+      - "Training diverges"
+    answer: 1
+    explain: "Equal neurons get equal gradients, so they stay equal. The weights can change, but all in the same way."
+
+  - id: q2
+    type: mcq
+    prompt: "Which initialization suits a hidden layer of ReLU neurons with 400 inputs?"
+    choices:
+      - "Normal with variance 2/400"
+      - "Normal with variance 1/400"
+      - "Normal with standard deviation 0.01"
+      - "All zeros"
+    answer: 0
+    explain: "He initialization: variance 2/n. The ReLU halves the variance, so the factor 2 makes up for it."
+
+  - id: q3
+    type: short
+    prompt: "A deep linear network has W = 0.9·I in each of its 100 layers. By what factor is the input scaled at the output? (2 significant digits, e.g. 1.2e-5)"
+    answer: ["2.7e-5", "2.7e-05", "0.000027", "2.66e-5", "2.66e-05", "0.0000266"]
+    explain: "0.9^100 ≈ 2.66 · 10⁻⁵. Even 0.9 per layer makes the signal vanish in a deep network."
+
+  - id: q4
+    type: mcq
+    prompt: "You normalize the inputs. Where do the mean and the standard deviation for the test set come from?"
+    choices:
+      - "From the test set"
+      - "From the training set"
+      - "From training and test set together"
+      - "From the dev set"
+    answer: 1
+    explain: "Every input must pass through the same function. So reuse the training statistics for all other data."
+
+  - id: q5
+    type: mcq
+    prompt: "A feature has the standard deviation 4 after you subtract its mean. You divide it by its variance. What is its new standard deviation?"
+    choices:
+      - "1"
+      - "0.25"
+      - "4"
+      - "0.0625"
+    answer: 1
+    explain: "The variance is 16, and 4/16 = 0.25. This is the fault on C2_W1.pdf p. 28. Divide by σ = 4 to get 1."
+
+  - id: q6
+    type: mcq
+    prompt: "What is the variance of the weights of a default nn.Linear layer with n inputs in PyTorch?"
+    choices:
+      - "2/n"
+      - "1/n"
+      - "1/(3n)"
+      - "0.01²"
+    answer: 2
+    explain: "The weights are uniform on [−1/√n, 1/√n]. A uniform distribution on [−c, c] has the variance c²/3."

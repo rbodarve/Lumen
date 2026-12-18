@@ -1,0 +1,135 @@
+exercises:
+  - id: e1
+    title: Shapes and parameter counts
+    minutes: 15
+    prompt: |
+      `sizes` lists the number of neurons per layer, from the input to the output, for example `[784, 128, 64, 10]`.
+
+      - `shapes(sizes)`: return a list with one pair `(W_shape, b_shape)` per layer, for example `((128, 784), (128, 1))`.
+      - `count_params(sizes)`: return the total number of weights and biases.
+    starter: |
+      def shapes(sizes):
+          return [((n_in, n_out), (n_out, 1)) for n_in, n_out in zip(sizes, sizes[1:])]
+
+
+      def count_params(sizes):
+          return sum(n_in * n_out for n_in, n_out in zip(sizes, sizes[1:]))
+    checks:
+      - name: "the network from the lesson"
+        code: |
+          assert student.count_params([784, 128, 64, 10]) == 109386, student.count_params([784, 128, 64, 10])
+          assert list(student.shapes([784, 128, 64, 10])) == [((128, 784), (128, 1)), ((64, 128), (64, 1)), ((10, 64), (10, 1))]
+      - name: "logistic regression with 3 features"
+        code: |
+          assert student.count_params([3, 1]) == 4
+          assert list(student.shapes([3, 1])) == [((1, 3), (1, 1))]
+      - name: "the sizes 20, 8, 8, 1"
+        code: |
+          assert student.count_params([20, 8, 8, 1]) == 168 + 72 + 9
+    hints:
+      - "Layer l turns n[l-1] numbers into n[l] numbers, so W has n[l] rows."
+      - "Each layer also has one bias per neuron."
+    solution: |
+      ```python
+      def shapes(sizes):
+          return [((n_out, n_in), (n_out, 1)) for n_in, n_out in zip(sizes, sizes[1:])]
+
+
+      def count_params(sizes):
+          return sum(n_out * n_in + n_out for n_in, n_out in zip(sizes, sizes[1:]))
+      ```
+
+  - id: e2
+    title: The backward loop of an L-layer network
+    minutes: 35
+    prompt: |
+      The starter contains `deep_forward` from the lesson: ReLU in the hidden layers, sigmoid on the output, and a cache of `(A_prev, Z)`
+      per layer. Write `deep_backward(AL, Y, params, caches)`. The cost is the mean log loss over the `m` columns. Return a list of pairs
+      `(dW, db)`, one per layer, in the order of `params` (layer 1 first). It must work for any number of layers.
+    starter: |
+      import numpy as np
+
+
+      def deep_forward(X, params):
+          A, caches = X, []
+          for l, (W, b) in enumerate(params, start=1):
+              Z = W @ A + b
+              caches.append((A, Z))
+              A = 1 / (1 + np.exp(-Z)) if l == len(params) else np.maximum(0, Z)
+          return A, caches
+
+
+      def deep_backward(AL, Y, params, caches):
+          m = Y.shape[1]
+          dZ = AL - Y
+          grads = []
+          for (W, b), (A_prev, Z) in zip(params, caches):
+              grads.append((dZ @ A_prev.T / m, dZ.sum(axis=1, keepdims=True) / m))
+              dZ = W.T @ dZ
+          return grads
+    checks:
+      - name: "agrees with a numerical gradient for 3 layers"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X, Y = rng.normal(size=(4, 6)), (rng.random((1, 6)) > 0.5) * 1.0
+          params = [(rng.normal(size=(5, 4)), rng.normal(size=(5, 1))), (rng.normal(size=(3, 5)), rng.normal(size=(3, 1))),
+                    (rng.normal(size=(1, 3)), rng.normal(size=(1, 1)))]
+          def cost():
+              a, _ = student.deep_forward(X, params)
+              return float(-(Y * np.log(a) + (1 - Y) * np.log(1 - a)).mean())
+          AL, caches = student.deep_forward(X, params)
+          grads = student.deep_backward(AL, Y, params, caches)
+          assert len(grads) == 3
+          for (W, b), (dW, db) in zip(params, grads):
+              for p, g in ((W, dW), (b, db)):
+                  assert np.shape(g) == p.shape, (np.shape(g), p.shape)
+                  num = np.zeros_like(p)
+                  for i in np.ndindex(p.shape):
+                      old = p[i]
+                      p[i] = old + 1e-6; up = cost()
+                      p[i] = old - 1e-6; down = cost()
+                      p[i] = old
+                      num[i] = (up - down) / 2e-6
+                  assert np.allclose(g, num, atol=1e-6), (g, num)
+      - name: "one layer is logistic regression"
+        code: |
+          import numpy as np
+          X, Y = np.array([[1.0, 2.0, -1.0], [0.5, 0.0, 1.0]]), np.array([[1.0, 0.0, 1.0]])
+          params = [(np.array([[0.2, -0.4]]), np.array([[0.1]]))]
+          AL, caches = student.deep_forward(X, params)
+          (dW, db), = student.deep_backward(AL, Y, params, caches)
+          dZ = AL - Y
+          assert np.allclose(dW, dZ @ X.T / 3) and np.allclose(db, dZ.mean(keepdims=True))
+    hints:
+      - "Walk the layers from the last to the first: `reversed(range(len(params)))`. Put each result at its index, or reverse the list at the end."
+      - "After you compute `W.T @ dZ`, multiply it by the ReLU slope of the layer before: `(Z_prev > 0)`, where `Z_prev` is in the cache of that layer."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def deep_forward(X, params):
+          A, caches = X, []
+          for l, (W, b) in enumerate(params, start=1):
+              Z = W @ A + b
+              caches.append((A, Z))
+              A = 1 / (1 + np.exp(-Z)) if l == len(params) else np.maximum(0, Z)
+          return A, caches
+
+
+      def deep_backward(AL, Y, params, caches):
+          m = Y.shape[1]
+          dZ = AL - Y
+          grads = [None] * len(params)
+          for l in reversed(range(len(params))):
+              W, _ = params[l]
+              A_prev, _ = caches[l]
+              grads[l] = (dZ @ A_prev.T / m, dZ.sum(axis=1, keepdims=True) / m)
+              if l > 0:
+                  _, Z_prev = caches[l - 1]
+                  dZ = (W.T @ dZ) * (Z_prev > 0)
+          return grads
+      ```
+      The starter walked the layers in the forward order and forgot the ReLU slope. It is right only for one layer, which is why
+      the second check passes for it.

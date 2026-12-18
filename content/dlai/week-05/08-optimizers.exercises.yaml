@@ -1,0 +1,103 @@
+exercises:
+  - id: e1
+    title: A running average with bias correction
+    minutes: 15
+    prompt: |
+      Write `ewa(values, beta, correct=False)`. Start with v = 0. For each value, compute `v = beta * v + (1 - beta) * value`. Return the
+      list of all v. If `correct` is true, return each v divided by `1 - beta ** t` instead, where t counts from 1.
+    starter: |
+      def ewa(values, beta, correct=False):
+          v, out = 0.0, []
+          for value in values:
+              v = beta * v + (1 - beta) * value
+              out.append(v)
+          return out
+    checks:
+      - name: "without correction"
+        code: |
+          import numpy as np
+          assert np.allclose(student.ewa([40, 49, 45], 0.98), [0.8, 1.764, 2.62872]), student.ewa([40, 49, 45], 0.98)
+      - name: "with correction: the table of the lesson"
+        code: |
+          import numpy as np
+          out = student.ewa([40, 49, 45], 0.98, correct=True)
+          assert np.allclose(out, [40.0, 44.5455, 44.7000], atol=1e-3), out
+      - name: "a constant series stays constant after correction"
+        code: |
+          import numpy as np
+          assert np.allclose(student.ewa([7.0] * 20, 0.9, correct=True), [7.0] * 20)
+    hints:
+      - "Count the steps with `enumerate(values, start=1)`."
+      - "Append `v / (1 - beta ** t)` when `correct` is true. Keep `v` itself uncorrected for the next step."
+    solution: |
+      ```python
+      def ewa(values, beta, correct=False):
+          v, out = 0.0, []
+          for t, value in enumerate(values, start=1):
+              v = beta * v + (1 - beta) * value
+              out.append(v / (1 - beta ** t) if correct else v)
+          return out
+      ```
+      A common mistake is to store the corrected value in `v`. Then the next step corrects it a second time.
+
+  - id: e2
+    title: One step of Adam
+    minutes: 25
+    prompt: |
+      Write `adam_step(w, dw, state, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8)`. `w` and `dw` are NumPy arrays of the same shape.
+      `state` is a dictionary. It is empty before the first step. Keep the averages `v` and `s` and the step count `t` in it, and update
+      them. Return the new `w`. Use the bias correction, as in the lesson.
+    starter: |
+      import numpy as np
+
+
+      def adam_step(w, dw, state, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8):
+          v = state.get("v", np.zeros_like(w))
+          s = state.get("s", np.zeros_like(w))
+          v = beta1 * v + (1 - beta1) * dw
+          s = beta2 * s + (1 - beta2) * dw
+          state["v"], state["s"] = v, s
+          return w - lr * v / (np.sqrt(s) + eps)
+    checks:
+      - name: "the first step moves each weight by lr"
+        code: |
+          import numpy as np
+          state = {}
+          w = student.adam_step(np.array([0.0, 0.0]), np.array([1000.0, -0.001]), state, lr=0.1)
+          assert np.allclose(w, [-0.1, 0.1], atol=1e-5), w
+      - name: "three steps match torch.optim.Adam"
+        code: |
+          import numpy as np
+          state, w = {}, np.array([1.0, -2.0])
+          expected = [[0.9, -1.9], [0.80425099, -1.84889739], [0.74211057, -1.83547343]]
+          for g, e in zip([[0.5, -1.0], [0.3, 0.2], [-0.1, 0.4]], expected):
+              w = student.adam_step(w, np.array(g), state, lr=0.1)
+              assert np.allclose(w, e, atol=1e-7), (w, e)
+          assert state["t"] == 3
+      - name: "the state is kept per call"
+        code: |
+          import numpy as np
+          a, b = {}, {}
+          student.adam_step(np.zeros(1), np.array([1.0]), a)
+          student.adam_step(np.zeros(1), np.array([1.0]), a)
+          student.adam_step(np.zeros(1), np.array([1.0]), b)
+          assert a["t"] == 2 and b["t"] == 1
+    hints:
+      - "`t = state.get(\"t\", 0) + 1`, and store it back into the state."
+      - "S averages the squared gradient: `dw ** 2`. Correct both averages: `v / (1 - beta1 ** t)` and `s / (1 - beta2 ** t)`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def adam_step(w, dw, state, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8):
+          t = state.get("t", 0) + 1
+          v = beta1 * state.get("v", np.zeros_like(w)) + (1 - beta1) * dw
+          s = beta2 * state.get("s", np.zeros_like(w)) + (1 - beta2) * dw ** 2
+          state.update(v=v, s=s, t=t)
+          v_hat = v / (1 - beta1 ** t)
+          s_hat = s / (1 - beta2 ** t)
+          return w - lr * v_hat / (np.sqrt(s_hat) + eps)
+      ```
+      The starter had the fault of the Adam slide (no square in S), had no bias correction and did not count the steps. The expected
+      numbers of the second check come from `torch.optim.Adam` with the same gradients.

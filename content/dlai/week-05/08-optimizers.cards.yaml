@@ -1,0 +1,25 @@
+cards:
+  - id: c1
+    front: "Batch, mini-batch and stochastic gradient descent"
+    back: "One step per: all m examples / a piece of about 64-512 examples / one example. Mini-batch is the usual choice."
+  - id: c2
+    front: "Epoch"
+    back: "One pass through all the training examples. With mini-batches, it contains m / (batch size) steps."
+  - id: c3
+    front: "Exponentially weighted average and its window"
+    back: "v = βv + (1 − β)θ. It covers about 1 / (1 − β) recent values."
+  - id: c4
+    front: "Bias correction"
+    back: "Divide v_t by 1 − β^t. It fixes the too-small first averages that come from v₀ = 0."
+  - id: c5
+    front: "Momentum update"
+    back: "v = βv + (1 − β)dW, then W ← W − αv. Usually β = 0.9."
+  - id: c6
+    front: "RMSprop update"
+    back: "S = β₂S + (1 − β₂)dW², then W ← W − α dW / (√S + ε)."
+  - id: c7
+    front: "Adam: the default hyperparameters"
+    back: "β₁ = 0.9, β₂ = 0.999, ε = 1e-8. Tune α."
+  - id: c8
+    front: "Saddle point vs local minimum in high dimensions"
+    back: "A zero gradient is almost always a saddle point: the cost goes up in some directions and down in others."

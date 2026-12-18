@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Symmetry problem"
+    back: "Hidden neurons with equal starting weights get equal gradients and stay equal. Random weights break the symmetry."
+  - id: c2
+    front: "May the biases start at 0?"
+    back: "Yes. The random weights already make the neurons different."
+  - id: c3
+    front: "He initialization"
+    back: "For the ReLU: weights normal with variance 2 / n[l-1]."
+  - id: c4
+    front: "Xavier initialization"
+    back: "For tanh: weights normal with variance 1 / n[l-1] (or 2 / (n[l-1] + n[l]))."
+  - id: c5
+    front: "Why does the signal vanish or explode in a deep network?"
+    back: "Each layer multiplies by its weights again, so the scale grows or shrinks like a power of the weight scale."
+  - id: c6
+    front: "Normalize inputs: the two rules"
+    back: "x ← (x − μ) / σ per feature. Take μ and σ from the training set, and reuse them for dev, test and new data."
+  - id: c7
+    front: "Default init of PyTorch nn.Linear"
+    back: "Uniform on [−1/√n, 1/√n]: variance 1/(3n). Set He yourself for a deep ReLU network."

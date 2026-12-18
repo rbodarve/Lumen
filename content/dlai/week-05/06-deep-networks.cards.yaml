@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Shape of W[l] and b[l]"
+    back: "W[l]: (n[l], n[l-1]). b[l]: (n[l], 1)."
+  - id: c2
+    front: "What is L, and does the input count?"
+    back: "The number of layers with weights. The input does not count, so logistic regression has L = 1."
+  - id: c3
+    front: "Building block of a deep network"
+    back: "Per layer: a forward function (A_prev → A, keeps a cache) and a backward function (dA → dA_prev, dW, db)."
+  - id: c4
+    front: "Why depth helps (two reasons)"
+    back: "Features build on earlier features (edges → parts → faces). Some functions, such as parity, need exponentially more neurons in a shallow network."
+  - id: c5
+    front: "Parity of n bits: deep vs shallow network"
+    back: "Deep: n − 1 XORs in about log₂ n levels. One hidden layer: 2^(n−1) neurons in the classic construction."
+  - id: c6
+    front: "Parameters vs hyperparameters"
+    back: "Parameters (W, b) are learned. Hyperparameters (learning rate, layers, neurons, activations, iterations) are chosen by experiment."

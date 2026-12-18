@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A training set has 50,000 examples. The mini-batch size is 500. How many update steps does one epoch take?"
+    answer: ["100"]
+    explain: "50,000 / 500 = 100 steps. Batch gradient descent would take 1 step per epoch."
+
+  - id: q2
+    type: mcq
+    prompt: "About how many recent values does an exponentially weighted average with β = 0.95 cover?"
+    choices:
+      - "5"
+      - "20"
+      - "95"
+      - "50"
+    answer: 1
+    explain: "1 / (1 − β) = 1 / 0.05 = 20."
+
+  - id: q3
+    type: short
+    prompt: "β = 0.9, v₀ = 0 and the first value is θ₁ = 30. What is v₁ after bias correction?"
+    answer: ["30", "30.0"]
+    explain: "v₁ = 0.1 · 30 = 3. Corrected: 3 / (1 − 0.9¹) = 30."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does momentum help in a long, narrow valley of the cost?"
+    choices:
+      - "It makes every gradient larger"
+      - "The zigzag parts cancel in the average, the parts along the valley add up"
+      - "It lowers the learning rate in the steep direction only"
+      - "It removes the noise of the mini-batches completely"
+    answer: 1
+    explain: "Momentum averages the gradients. RMSprop is the method that scales each direction separately."
+
+  - id: q5
+    type: mcq
+    prompt: "On its first step, Adam gets the gradient 1000 for one weight and 0.001 for another. How do the two steps compare?"
+    choices:
+      - "The first is a million times larger"
+      - "The first is a thousand times larger"
+      - "Both are about α"
+      - "Both are 0 because of the bias correction"
+    answer: 2
+    explain: "After bias correction, v̂ = g and Ŝ = g², so the step is α · g / |g| = ±α for each weight."
+
+  - id: q6
+    type: mcq
+    prompt: "What usually slows down the training of a large network the most, according to the slides?"
+    choices:
+      - "Bad local minima"
+      - "Plateaus, where the gradient stays tiny for many steps"
+      - "Global minima that are too flat"
+      - "Saddle points with gradient 1"
+    answer: 1
+    explain: "In millions of dimensions, a point with zero gradient is almost always a saddle point. Long flat regions are the real cost."
