@@ -151,7 +151,7 @@ def convert(r):
 
 def main():
     TEXT.mkdir(parents=True, exist_ok=True); MAPS.mkdir(parents=True, exist_ok=True)
-    res = [r for f in sorted(ROOT.glob("content/*/resources.yaml")) for r in yaml.safe_load(f.open())["resources"]]
+    res = [r for f in sorted(ROOT.glob("content/*/resources.yaml")) for r in yaml.safe_load(f.read_text(encoding="utf-8"))["resources"]]
     index, fails, skipped = {}, [], 0
     for r in res:
         if not (r.get("downloaded") and r.get("local_file")):
