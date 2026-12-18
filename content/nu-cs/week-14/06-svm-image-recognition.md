@@ -49,8 +49,13 @@ directions of greatest variance and keeps the top few. The in-depth notebook kee
 the digits, 28 components already keep 95% of the pixel variance:
 
 ```python
+from sklearn.datasets import load_digits
 from sklearn.decomposition import PCA
-PCA(n_components=0.95).fit(X_train).n_components_    # 28 (from 64)
+from sklearn.model_selection import train_test_split
+
+digits = load_digits()
+X_tr, X_te, y_tr, y_te = train_test_split(digits.data, digits.target, test_size=0.25, random_state=42)
+PCA(n_components=0.95).fit(X_tr).n_components_    # 28 (from 64)
 ```
 
 `whiten=True` rescales each component to unit variance, which suits the RBF kernel's distances. PCA appears here as a preprocessing

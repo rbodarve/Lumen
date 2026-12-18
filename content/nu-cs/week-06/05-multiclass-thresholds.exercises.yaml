@@ -111,9 +111,10 @@ exercises:
 
       def sweep(y_true, proba, thresholds):
           y = np.asarray(y_true) == 1
+          proba = np.asarray(proba)
           rows = []
           for t in thresholds:
-              pred = np.asarray(proba) >= t
+              pred = proba >= t
               tp, fn = (pred & y).sum(), (~pred & y).sum()
               fp, tn = (pred & ~y).sum(), (~pred & ~y).sum()
               rows.append((t, tp / (tp + fn), fp / (fp + tn)))

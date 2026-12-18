@@ -26,6 +26,8 @@ covers how to glue arrays together and cut them apart. It ends with **broadcasti
 `np.concatenate` joins along an axis that **already exists**. `np.stack` creates a **new** axis.
 
 ```python
+import numpy as np
+
 a = np.array([[1, 2], [3, 4]])     # shape (2, 2)
 b = np.array([[5, 6], [7, 8]])
 

@@ -88,7 +88,9 @@ exercises:
       - name: "small lottery"
         code: |
           got = student.lotto(10, 2, 5)
-          assert got == {"combinations": 45, "p_win": 1 / 45, "odds_against": 44, "cost_all": 225}, got
+          p = got.pop("p_win", None)
+          assert p is not None, f"no p_win key: {got}"
+          assert got == {"combinations": 45, "odds_against": 44, "cost_all": 225} and abs(p - 1 / 45) < 1e-15, got
     hints:
       - "`from math import comb`."
     solution: |

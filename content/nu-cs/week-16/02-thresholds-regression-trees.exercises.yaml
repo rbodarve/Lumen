@@ -18,7 +18,9 @@ exercises:
           import numpy as np
           x = np.arange(1, 9.0); y = np.array([5, 6, 5, 7, 20, 22, 21, 23.0])
           t, sse, l, r = student.best_regression_split(x, y)
-          assert t == 4.5 and abs(sse - 7.75) < 1e-9 and l == 5.75 and r == 21.5
+          assert t == 4.5 and abs(sse - 7.75) < 1e-9 and abs(l - 5.75) < 1e-9 and abs(r - 21.5) < 1e-9
+          t, sse, l, r = student.best_regression_split(np.array([1, 2, 3, 4.0]), np.array([0, 3, 3, 0.0]))
+          assert t == 1.5 and sse == 6, f"a tie between 1.5 and 3.5 keeps the smaller: got {t}"
       - name: "agrees with DecisionTreeRegressor"
         code: |
           import numpy as np
@@ -53,8 +55,9 @@ exercises:
     title: Only class boundaries matter
     minutes: 15
     prompt: |
-      Write `boundary_thresholds(x, y)`: sort the records by x and return the sorted list of midpoints between neighbours whose
-      **labels differ** (skip pairs with equal x values). These are the only candidates the lecture says can be optimal.
+      Write `boundary_thresholds(x, y)`. Take the sorted unique x values and return the sorted list of midpoints between neighbours
+      u[i] and u[i + 1] whose records do **not all share one label** (several records can share an x value). These are the only
+      candidates the lecture says can be optimal.
     starter: |
       import numpy as np
 
@@ -67,6 +70,11 @@ exercises:
         code: |
           x = [1, 2, 3, 4, 5, 6]; y = ["a", "a", "b", "b", "b", "a"]
           assert list(student.boundary_thresholds(x, y)) == [2.5, 5.5]
+      - name: "repeated x values with mixed labels"
+        code: |
+          assert list(student.boundary_thresholds([1, 2, 2, 3], ["a", "a", "b", "b"])) == [1.5, 2.5]
+          assert list(student.boundary_thresholds([1, 2, 2, 3], ["a", "b", "a", "b"])) == [1.5, 2.5]
+          assert list(student.boundary_thresholds([1, 2, 2, 3], ["a", "a", "a", "b"])) == [2.5]
       - name: "the best entropy split is always among them"
         code: |
           import numpy as np
@@ -83,7 +91,7 @@ exercises:
               assert len(cands) <= len(mids)
               assert min((x <= t).mean() * H(y[x <= t]) + (x > t).mean() * H(y[x > t]) for t in cands) <= best + 1e-12
     hints:
-      - "`order = np.argsort(x)`; walk neighbouring pairs of `x[order]` and `y[order]`."
+      - "`u = np.unique(x)`; the labels at one value v are `set(y[x == v])`. Keep a midpoint when the two sets together hold more than one label."
     solution: |
       ```python
       import numpy as np
@@ -91,8 +99,7 @@ exercises:
 
       def boundary_thresholds(x, y):
           x, y = np.asarray(x, float), np.asarray(y)
-          o = np.argsort(x, kind="stable")
-          xs, ys = x[o], y[o]
-          out = [(a + b) / 2 for a, b, ya, yb in zip(xs, xs[1:], ys, ys[1:]) if a != b and ya != yb]
-          return sorted(out)
+          u = np.unique(x)
+          labels = [set(y[x == v].tolist()) for v in u]
+          return [(a + b) / 2 for a, b, la, lb in zip(u, u[1:], labels, labels[1:]) if len(la | lb) > 1]
       ```

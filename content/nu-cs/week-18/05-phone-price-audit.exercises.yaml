@@ -51,17 +51,12 @@ exercises:
       - name: "diabetes data"
         code: |
           from sklearn.datasets import load_diabetes
-          from sklearn.model_selection import train_test_split, GridSearchCV, KFold
-          from sklearn.pipeline import make_pipeline
-          from sklearn.preprocessing import MinMaxScaler
-          from sklearn.neighbors import KNeighborsRegressor
+          from sklearn.model_selection import train_test_split
           X, y = load_diabetes(return_X_y=True)
           Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42)
           ks = list(range(1, 31))
-          g = GridSearchCV(make_pipeline(MinMaxScaler(), KNeighborsRegressor()), {"kneighborsregressor__n_neighbors": ks},
-                           cv=KFold(5, shuffle=True, random_state=0), scoring="neg_mean_squared_error").fit(Xtr, ytr)
           k = student.choose_k(Xtr, ytr, ks)
-          assert k == g.best_params_["kneighborsregressor__n_neighbors"] and k != 1
+          assert k == 23, f"the scaled 5-fold search picks k = 23, got {k}"
     hints:
       - "The parameter name inside a pipeline is `kneighborsregressor__n_neighbors`."
     solution: |

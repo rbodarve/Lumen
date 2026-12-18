@@ -22,6 +22,8 @@ last time step. This lesson covers the syntax and one trap that causes silent bu
 ## Indexing: one index per axis
 
 ```python
+import numpy as np
+
 a = np.array([10, 20, 30, 40])
 a[0], a[-1]          # 10, 40       negative counts from the end
 

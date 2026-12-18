@@ -48,6 +48,8 @@ gradient points almost straight at the minimum (lesson w05-05, exercise 2).
 Store the cost at every epoch and plot it:
 
 ```python
+import matplotlib.pyplot as plt
+
 costs = []
 for epoch in range(epochs):
     y_pred = m * X + b
@@ -74,7 +76,7 @@ A fixed number of epochs is either wasteful or too short. Stop when progress bec
 ```python
 for epoch in range(max_epochs):
     ...
-    if abs(costs[-2] - costs[-1]) < tol * costs[-2]:     # relative change in cost below tol
+    if len(costs) >= 2 and abs(costs[-2] - costs[-1]) < tol * costs[-2]:     # relative change in cost below tol
         break
 ```
 

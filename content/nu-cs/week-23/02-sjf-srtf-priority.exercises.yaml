@@ -23,6 +23,7 @@ exercises:
       - name: "idle gap"
         code: |
           assert student.sjf([("A", 0, 2), ("B", 5, 1)], preemptive=True) == {"A": 2, "B": 6}
+          assert student.sjf([("A", 0, 2), ("B", 5, 1)]) == {"A": 2, "B": 6}
     hints:
       - "Keep a dict of remaining times. In SRTF, run until the next arrival or until the process finishes, whichever is first."
     solution: |

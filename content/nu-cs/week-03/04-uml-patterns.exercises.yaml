@@ -72,7 +72,7 @@ exercises:
       price to 1000 with no discount, then switch to a 20% student discount. Expected last two lines:
       `A: final price: 800.00` and `B: final price: 800.00`.
     hints:
-      - "Keep a private `notifyAll()` helper. Don't name it `notify`: `Object` already has a final `notify()`."
+      - "Keep a private `notifyAllObservers()` helper. Don't name it `notify` or `notifyAll`: both are final in `Object`."
       - "Start with the identity strategy `p -> p`."
     solution: |
       ```java

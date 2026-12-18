@@ -53,7 +53,8 @@ confusion_matrix(y_true, y_pred, labels=["spam", "ham"])
 # [[3 1]      row "actual spam": 3 predicted spam (TP), 1 predicted ham (FN)
 #  [1 3]]     row "actual ham":  1 predicted spam (FP), 3 predicted ham (TN)
 
-tn, fp, fn, tp = confusion_matrix(y_true_01, y_pred_01).ravel()   # for 0/1 labels, positive = 1
+# with 0/1 labels (positive = 1), ravel gives the four counts in this order:
+tn, fp, fn, tp = confusion_matrix([0, 1, 1, 0], [0, 1, 0, 1]).ravel()   # 1 1 1 1
 ```
 
 The two layouts are transposes of each other. The diagonal (correct predictions) is the same in both, but FP and FN swap places.

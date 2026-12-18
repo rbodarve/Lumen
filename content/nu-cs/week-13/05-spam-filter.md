@@ -39,7 +39,7 @@ The first notebook splits 70/30 (`random_state=1`), converts text with `TfidfVec
 
 ```python
 from sklearn.pipeline import make_pipeline
-from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 
 model = make_pipeline(TfidfVectorizer(stop_words="english", max_df=0.5), MultinomialNB())

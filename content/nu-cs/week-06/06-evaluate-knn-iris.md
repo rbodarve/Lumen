@@ -45,6 +45,8 @@ as the scatter plot predicted.
 The notebook tries many values of `n_neighbors` and plots the test accuracy:
 
 ```python
+import matplotlib.pyplot as plt
+
 ks = range(1, 31)
 scores = [KNeighborsClassifier(k).fit(X_train, y_train).score(X_test, y_test) for k in ks]
 plt.plot(ks, scores, "o-"); plt.xlabel("k"); plt.ylabel("test accuracy")

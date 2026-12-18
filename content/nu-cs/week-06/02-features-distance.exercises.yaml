@@ -89,7 +89,7 @@ exercises:
           import numpy as np
           X = np.array([[100.0, 1], [102, 4], [130, 1], [60, 1]])
           raw = student.nearest_index(X[1:], X[0])
-          Z = student.standardise(X)
+          Z = (X - X.mean(axis=0)) / X.std(axis=0)
           scaled = student.nearest_index(Z[1:], Z[0])
           assert raw == 0, f"raw nearest should be the 102 m² house (index 0), got {raw}"
           assert scaled == 1, f"scaled nearest should be the 130 m² house (index 1), got {scaled}"

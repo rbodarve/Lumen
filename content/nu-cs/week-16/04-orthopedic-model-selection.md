@@ -61,6 +61,7 @@ cross-validation, and only then touches the test set once:
 from sklearn.model_selection import GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
 
+# x_train, y_train, x_test, y_test: the notebook's split
 search = GridSearchCV(KNeighborsClassifier(), {"n_neighbors": range(1, 51)}, cv=5).fit(x_train, y_train)
 print(search.best_params_, search.score(x_test, y_test))
 ```

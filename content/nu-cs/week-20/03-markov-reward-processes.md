@@ -80,7 +80,7 @@ The value of a state is its reward plus the discounted average value of where yo
 > v = (I − γP)⁻¹ R
 
 ```python
-v = np.linalg.solve(np.eye(n) - gamma * P, R)
+v = np.linalg.solve(np.eye(n) - gamma * P, R)   # needs γ < 1; with γ = 1, drop the terminal states first (exercise e2)
 ```
 
 This direct solve costs about n³ operations: fine for seven states, impossible for millions. Lesson 5's dynamic programming and

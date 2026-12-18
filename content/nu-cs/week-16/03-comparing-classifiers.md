@@ -94,7 +94,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
-for name, model in models:
+for name, model in models:         # models: a list of (name, classifier) pairs
     scores = cross_val_score(make_pipeline(StandardScaler(), model), X, y, cv=cv)
     print(f"{name}: {scores.mean():.3f} ± {scores.std():.3f}")
 ```

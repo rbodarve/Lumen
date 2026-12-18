@@ -74,7 +74,9 @@ It measures similarity: 1 for identical points, falling towards 0 with distance.
 kernel value is a single cheap computation.
 
 ```python
-clf = SVC(kernel="rbf", C=1e6).fit(X, y)     # 100% training accuracy on the rings
+from sklearn.svm import SVC
+
+clf = SVC(kernel="rbf", C=1e6).fit(X, y)     # X, y: the rings; 100% training accuracy
 ```
 
 Other built-in kernels: `"poly"` (polynomial features of a chosen degree) and `"sigmoid"`. RBF is the default (`kernel="rbf"`).

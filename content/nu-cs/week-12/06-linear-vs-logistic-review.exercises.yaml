@@ -65,6 +65,7 @@ exercises:
         code: |
           import numpy as np
           assert student.choose([0, 1, 1, 0]) == ("logistic", "roc_auc")
+          assert student.choose([0.0, 1.0, 1.0]) == ("logistic", "roc_auc"), "float 0/1 values are still 0 or 1"
           assert student.choose(np.array([3, 1, 2, 9, 0])) == ("softmax", "accuracy")
           assert student.choose(["cat", "dog", "cat"]) == ("softmax", "accuracy")
           assert student.choose([350.0, 460.5, 300.25]) == ("linear", "rmse")
@@ -78,7 +79,7 @@ exercises:
 
       def choose(y):
           v = np.asarray(y)
-          if v.dtype.kind in "iub" and set(np.unique(v).tolist()) <= {0, 1}:
+          if set(np.unique(v).tolist()) <= {0, 1}:
               return ("logistic", "roc_auc")
           if v.dtype.kind in "iuUO" and len(np.unique(v)) <= 20:
               return ("softmax", "accuracy")

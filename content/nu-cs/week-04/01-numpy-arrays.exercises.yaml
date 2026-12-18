@@ -87,6 +87,7 @@ exercises:
         code: |
           a, b = student.sum_of_squares_list(100_000), student.sum_of_squares_numpy(100_000)
           assert a == b == 333328333350000, f"list={a!r} numpy={b!r}"
+          assert type(b) is int, f"return a Python int, not {type(b).__name__}"
     hints:
       - "NumPy: `a = np.arange(n, dtype=np.int64)`, then `int((a * a).sum())`."
       - "Use int64: with a smaller int type, the squares would overflow."

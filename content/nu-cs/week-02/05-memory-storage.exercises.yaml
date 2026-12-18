@@ -28,6 +28,8 @@ exercises:
         code: |
           got = student.bandwidth_gbs(3200)
           assert got == 25.6, f"got {got!r}"
+          got = student.bandwidth_gbs(2666)
+          assert got == 21.3, f"bandwidth_gbs(2666): got {got!r}; round to 1 decimal"
       - name: "bandwidth_gbs(3200, 2) == 51.2"
         code: |
           got = student.bandwidth_gbs(3200, 2)

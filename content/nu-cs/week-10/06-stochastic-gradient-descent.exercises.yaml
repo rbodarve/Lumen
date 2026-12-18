@@ -38,6 +38,19 @@ exercises:
           for _ in range(50):
               r = X @ wr + br - y; wr = wr - 0.1 * 2 * X.T @ r / 30; br = br - 0.1 * 2 * r.mean()
           assert np.allclose(w, wr) and np.isclose(b, br), (w, wr)
+      - name: "batch size 4 follows the shuffled order exactly"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(5)
+          X = rng.normal(size=(15, 2)); y = X @ [1.0, 2.0] + rng.normal(0, 0.1, 15)
+          w, b = student.minibatch_gd(X, y, 0.1, 3, 4, seed=7)
+          g, wr, br = np.random.default_rng(7), np.zeros(2), 0.0
+          for _ in range(3):
+              idx = g.permutation(15)
+              for k in range(0, 15, 4):
+                  j = idx[k:k + 4]; r = X[j] @ wr + br - y[j]
+                  wr = wr - 0.1 * 2 * X[j].T @ r / len(j); br = br - 0.1 * 2 * r.mean()
+          assert np.allclose(w, wr) and np.isclose(b, br), (w, wr)
     hints:
       - "`for k in range(0, n, batch_size): j = idx[k:k + batch_size]`."
     solution: |

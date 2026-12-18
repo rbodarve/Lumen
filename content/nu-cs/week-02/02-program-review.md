@@ -61,7 +61,7 @@ The edge cases are the whole point: 2024 (leap), 2023 (not), 1900 (divisible by 
 
 ```java
 double d = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
-double d = Math.hypot(x2 - x1, y2 - y1);           // same result, shorter, avoids overflow for huge values
+// or: double d = Math.hypot(x2 - x1, y2 - y1);  // same result, shorter, avoids overflow for huge values
 ```
 
 Before writing a formula, check whether `Math` (or `String`, `Arrays`, `Collections`) already has it.
@@ -74,7 +74,7 @@ A "character replacer" that compiles whatever the user typed as a pattern breaks
 
 ```java
 String result = text.replace(target, replacement);                       // plain text, no regex at all
-String result = text.replaceAll(Pattern.quote(target), Matcher.quoteReplacement(replacement));
+// or: String result = text.replaceAll(Pattern.quote(target), Matcher.quoteReplacement(replacement));
 ```
 
 `Matcher.quoteReplacement` matters too: in a replacement, `$1` means "group 1", and a lone `$` throws.
@@ -92,6 +92,8 @@ The safe habit is to write `sum / 3.0`, or to cast. The same care applies to uni
 ```
 
 ```java
+import java.util.Scanner;
+
 public class SumAvgProduct {
     record Stats(double sum, double average, double product) {}
 

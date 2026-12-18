@@ -23,7 +23,7 @@ exercises:
       def best_by_cv(scores):
           return ()
     checks:
-      - name: "seven subsets; training R² favours all three; CV does not pick gas"
+      - name: "seven subsets; training R² favours all three; CV picks miles + deliveries"
         code: |
           import numpy as np
           import pandas as pd

@@ -58,7 +58,6 @@ exercises:
       - "`cross_val_score` accepts a GridSearchCV as the model: it clones it, so each outer fold runs its own inner search."
     solution: |
       ```python
-      from sklearn.base import clone
       from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_score
       from sklearn.tree import DecisionTreeClassifier
 
@@ -66,7 +65,7 @@ exercises:
       def nested(X, y, depths):
           grid = GridSearchCV(DecisionTreeClassifier(random_state=0), {"max_depth": depths},
                               cv=StratifiedKFold(5, shuffle=True, random_state=1))
-          best = clone(grid).fit(X, y).best_score_
+          best = grid.fit(X, y).best_score_
           outer = cross_val_score(grid, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=2))
           return float(best), float(outer.mean())
       ```

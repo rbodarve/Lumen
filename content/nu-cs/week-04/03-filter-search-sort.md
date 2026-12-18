@@ -25,6 +25,8 @@ with **masks**, not loops. pandas uses the same idea, so `df[df["age"] > 30]` fr
 A comparison on an array gives a **boolean array** of the same shape:
 
 ```python
+import numpy as np
+
 x = np.array([3, 8, 1, 9, 4])
 mask = x > 3          # [False  True False  True  True]
 x[mask]               # [8 9 4]      keep where True (always a copy, always 1-D)
@@ -88,11 +90,11 @@ It takes $O(\log n)$ time. It is the tool for binning: "which price band does ea
 
 ```python
 np.sort(x)             # [1 3 4 8 9]   returns a sorted copy
-x.sort()               # sorts x in place, returns None
 np.sort(x)[::-1]       # descending
 np.argsort(x)          # [2 0 4 1 3]   the indices that would sort x
 np.sort(np.array(["banana", "apple", "cherry"]))   # alphabetical
 np.sort(m, axis=1)     # sorts each row (axis=1 is the default for 2-D)
+x.sort()               # sorts x in place, returns None
 ```
 
 `argsort` is the more useful one. Use it to sort one array **by another**, or to find the top k:

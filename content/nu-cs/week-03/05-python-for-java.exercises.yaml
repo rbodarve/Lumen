@@ -99,6 +99,14 @@ exercises:
               raise AssertionError("no ValueError raised")
           except ValueError:
               pass
+      - name: "a non-positive withdrawal raises ValueError"
+        code: |
+          a = student.Account("Cy", 50)
+          try:
+              a.withdraw(0)
+              raise AssertionError("withdraw(0) raised no ValueError")
+          except ValueError:
+              pass
       - name: "balance is read-only"
         code: |
           a = student.Account("Dee", 10)

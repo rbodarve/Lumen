@@ -34,6 +34,17 @@ exercises:
           new = X.head(2).copy(); new["Embarked"] = ["Z", None]; new["Age"] = [np.nan, 30]
           p = m.predict_proba(new)[:, 1]
           assert p.shape == (2,) and np.all((p >= 0) & (p <= 1))
+      - name: "the imputers, scaler and encoder from the prompt"
+        code: |
+          from sklearn.compose import ColumnTransformer
+          m = student.make_titanic_model()
+          ct = next((s for _, s in m.steps if isinstance(s, ColumnTransformer)), None)
+          assert ct is not None, "use a ColumnTransformer for the two column groups"
+          parts = {tuple(cols): repr(t) for _, t, cols in ct.transformers}
+          num = next(v for k, v in parts.items() if "Age" in k)
+          cat = next(v for k, v in parts.items() if "Sex" in k)
+          assert "strategy='median'" in num and "StandardScaler" in num, num
+          assert "strategy='most_frequent'" in cat and "handle_unknown='ignore'" in cat, cat
       - name: "ends in LogisticRegression"
         code: |
           from sklearn.linear_model import LogisticRegression

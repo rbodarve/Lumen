@@ -88,6 +88,8 @@ Subclasses depend on parent internals, so harmless-looking parent changes can br
 The usual advice is **"prefer composition over inheritance"**: hold an object and delegate to it.
 
 ```java
+interface Depositable { void deposit(double amt); }
+
 class AuditedAccount implements Depositable {
     private final Depositable inner;            // has-a, not is-a
     AuditedAccount(Depositable inner) { this.inner = inner; }

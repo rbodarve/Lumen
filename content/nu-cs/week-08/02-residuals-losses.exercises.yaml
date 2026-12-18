@@ -65,7 +65,7 @@ exercises:
       def best_mae_line(x, y, slopes, intercepts):
           return slopes[0], intercepts[0]
     checks:
-      - name: "the outlier triples the slope"
+      - name: "the outlier pulls the slope from 0.6 to 2.6"
         code: |
           import numpy as np
           x = np.arange(1, 6.0); y = np.array([2, 4, 5, 4, 5.0])
@@ -78,7 +78,7 @@ exercises:
           x = np.arange(1, 6.0); y = np.array([2, 4, 5, 4, 15.0])
           m, b = student.best_mae_line(x, y, np.round(np.arange(0, 3.01, 0.25), 2), np.round(np.arange(0, 4.01, 0.25), 2))
           mae = np.abs(y - (m * x + b)).mean()
-          assert mae <= 2.2 + 1e-9 and m < 2.6, f"got m={m}, b={b}, MAE={mae}"
+          assert abs(mae - 2.0) < 1e-9, f"got m={m}, b={b}, MAE={mae}; the lowest MAE on this grid is 2.0"
     hints:
       - "`np.polyfit(x, y, 1)[0]` is the slope. Use `y2 = y.copy()` before changing a value."
       - "Two nested loops over slopes and intercepts; keep the pair with the smallest `np.abs(y - (m * x + b)).mean()`."

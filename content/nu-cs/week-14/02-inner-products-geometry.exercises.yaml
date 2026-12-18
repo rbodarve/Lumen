@@ -27,7 +27,7 @@ exercises:
           assert abs(student.angle_deg([1, 1], [2, 0]) - 45) < 1e-9
           assert abs(student.angle_deg([1, 2, 3], [2, 4, 6])) < 1e-6
     hints:
-      - "`c = x @ y / (np.linalg.norm(x) * np.linalg.norm(y))`; `np.degrees(np.arccos(np.clip(c, -1, 1)))`."
+      - "`x, y = np.asarray(x, float), np.asarray(y, float)`, then `c = x @ y / (np.linalg.norm(x) * np.linalg.norm(y))`; `np.degrees(np.arccos(np.clip(c, -1, 1)))`."
     solution: |
       ```python
       import numpy as np

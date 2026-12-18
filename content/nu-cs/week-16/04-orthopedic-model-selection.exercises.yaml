@@ -27,6 +27,7 @@ exercises:
           kl, sl = student.leaky_k(Xtr, ytr, Xte, yte, ks)
           kh, sh = student.honest_k(Xtr, ytr, Xte, yte, ks)
           assert kl in ks and kh in ks
+          assert kh == 13, f"the 5-fold search on the training rows picks k = 13, got {kh}"
           assert sl >= sh
           from sklearn.neighbors import KNeighborsClassifier
           assert abs(sh - KNeighborsClassifier(kh).fit(Xtr, ytr).score(Xte, yte)) < 1e-12

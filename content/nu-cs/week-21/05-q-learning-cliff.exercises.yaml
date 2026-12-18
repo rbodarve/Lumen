@@ -8,7 +8,7 @@ exercises:
       1 ≤ c ≤ 10 gives −100 and returns you to the start (not terminal); every other move gives −1; reaching the goal ends the episode.
       Q is a numpy array of zeros, shape (4, 12, 4). Policy: `int(rng.integers(4)) if rng.random() < eps else int(np.argmax(Q[s]))`
       with `rng = np.random.default_rng(seed)`. Choose A before the loop; each step: take A, observe R and S′, choose A′, update
-      (target R if done), then S, A ← S′, A′. Return `(Q, rewards)` where rewards is a numpy array of each episode's total reward.
+      with γ = 1 (SARSA target R + Q[S′][A′], Q-learning target R + max Q[S′]; target R if done), then S, A ← S′, A′. Return `(Q, rewards)` where rewards is a numpy array of each episode's total reward.
     starter: |
       import numpy as np
 

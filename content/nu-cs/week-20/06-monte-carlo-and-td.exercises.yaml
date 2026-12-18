@@ -14,7 +14,7 @@ exercises:
         code: |
           eps = [[("A", 0), ("B", 0)]] + [[("B", 1)]] * 6 + [[("B", 0)]]
           V = student.mc_first_visit(eps)
-          assert V == {"A": 0.0, "B": 0.75}
+          assert V.keys() == {"A", "B"} and V["A"] == 0 and abs(V["B"] - 0.75) < 1e-12, V
       - name: "first visit only, with discount"
         code: |
           V = student.mc_first_visit([[("X", 1), ("Y", 0), ("X", 2)]], gamma=0.5)

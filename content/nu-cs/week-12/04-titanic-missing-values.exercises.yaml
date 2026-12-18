@@ -72,6 +72,14 @@ exercises:
           assert te.loc[1, "Age"] == 30, te
           assert te.loc[2, "Age"] == 99
           assert np.isnan(train.loc[5, "Age"]), "input was modified"
+      - name: "a title with no known train age uses the overall median"
+        code: |
+          import numpy as np
+          import pandas as pd
+          train = pd.DataFrame({"Name": ["A, Mr. X", "B, Mr. Y", "C, Miss. Z", "D, Rev. Q"], "Age": [30, 50, 4, np.nan]})
+          test = pd.DataFrame({"Name": ["E, Rev. P"], "Age": [np.nan]})
+          tr, te = student.impute_age_by_title(train, test)
+          assert tr.loc[3, "Age"] == 30 and te.loc[0, "Age"] == 30, (tr, te)
     hints:
       - "`title = df[\"Name\"].str.extract(r\",\\s*([^.]+)\\.\")[0]`."
       - "`fill = title.map(medians).fillna(overall)`; `out[\"Age\"] = out[\"Age\"].fillna(fill)`."

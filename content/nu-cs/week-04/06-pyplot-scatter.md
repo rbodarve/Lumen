@@ -40,6 +40,7 @@ matplotlib has two styles:
 
 ```python
 import matplotlib.pyplot as plt
+import numpy as np
 
 # 1. pyplot state style: plt.* acts on "the current Axes"
 plt.plot([1, 2, 3], [2, 4, 1])

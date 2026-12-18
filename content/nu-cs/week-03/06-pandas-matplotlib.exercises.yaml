@@ -76,7 +76,7 @@ exercises:
       (`fig, (ax1, ax2) = plt.subplots(1, 2)`): a bar chart of total pay per department, and a scatter plot of hours
       against pay. Label every axis with units, give each plot a title, and save the figure as `payroll.png`.
     hints:
-      - "`totals = pay_by_dept(cleaned)`, then `ax1.bar(list(totals), list(totals.values()))`."
+      - "`totals = df.groupby(\"dept\")[\"pay\"].sum()`, then `ax1.bar(totals.index, totals.values)`."
       - "`fig.tight_layout()` before saving stops labels from overlapping."
     solution: |
       ```python

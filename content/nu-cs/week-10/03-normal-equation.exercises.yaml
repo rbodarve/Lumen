@@ -24,10 +24,13 @@ exercises:
         code: |
           import numpy as np
           assert np.allclose(student.normal_equation([[1], [2], [3]], [1, 3, 2]), [1, 0.5])
-      - name: "does not call np.linalg.inv"
+      - name: "uses np.linalg.solve, not inv or scikit-learn"
         code: |
-          import inspect
-          assert "inv(" not in inspect.getsource(student.normal_equation).replace("pinv(", "")
+          import ast, inspect, pathlib, textwrap
+          tree = ast.parse(textwrap.dedent(inspect.getsource(student.normal_equation)))
+          names = {getattr(n, "attr", getattr(n, "id", None)) for n in ast.walk(tree)}
+          assert "solve" in names and not names & {"inv", "pinv", "lstsq"}, "solve the system with np.linalg.solve"
+          assert "sklearn" not in pathlib.Path(student.__file__).read_text(encoding="utf-8"), "do not use scikit-learn"
     hints:
       - "`Xb = np.c_[np.ones(len(X)), X]`, then `np.linalg.solve(Xb.T @ Xb, Xb.T @ y)`."
     solution: |

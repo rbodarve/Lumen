@@ -44,7 +44,10 @@ with labels yᵢ ∈ {−1, +1}. Every point must be on its correct side, at lea
 The notebook uses a linear kernel and a huge C, which makes the margin "hard": no violations allowed. Lesson 4 explains C.
 
 ```python
+import numpy as np
 from sklearn.svm import SVC
+
+# X, y: the notebook's points
 model = SVC(kernel="linear", C=1e10).fit(X, y)
 model.coef_, model.intercept_      # w ≈ (0.235, −1.413), b ≈ 3.296
 2 / np.linalg.norm(model.coef_)    # margin width ≈ 1.397

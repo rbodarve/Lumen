@@ -60,12 +60,16 @@ print(df.to_string())                  # print everything once, ignoring the lim
 JSON from files and APIs comes in a few common shapes. `read_json` handles the flat ones:
 
 ```python
+import io
+
+import pandas as pd
+
 # 1. a list of records: one object per row (the most common)
-'[{"name": "Ana", "age": 23}, {"name": "Ben", "age": 31}]'
+text = '[{"name": "Ana", "age": 23}, {"name": "Ben", "age": 31}]'
 pd.read_json(io.StringIO(text))                   # 2 rows, columns name and age
 
 # 2. a dict of columns: each key holds {row label: value}
-'{"name": {"0": "Ana", "1": "Ben"}, "age": {"0": 23, "1": 31}}'
+text = '{"name": {"0": "Ana", "1": "Ben"}, "age": {"0": 23, "1": 31}}'
 pd.read_json(io.StringIO(text))                   # the same table
 ```
 

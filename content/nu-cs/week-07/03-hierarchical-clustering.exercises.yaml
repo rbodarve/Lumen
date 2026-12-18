@@ -88,7 +88,7 @@ exercises:
                         [245, 240, 255, 0, 60], [270, 265, 280, 60, 0]], dtype=float)
           got = student.merge_heights(D, "complete")
           assert np.allclose(got, [12, 25, 60, 280]), f"got {got}"
-      - name: "cutting at 100 gives two clusters"
+      - name: "cluster counts at a cut height"
         code: |
           import numpy as np
           D = np.array([[0, 12, 25, 245, 270], [12, 0, 18, 240, 265], [25, 18, 0, 255, 280],

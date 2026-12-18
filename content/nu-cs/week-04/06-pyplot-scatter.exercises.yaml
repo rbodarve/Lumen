@@ -27,6 +27,7 @@ exercises:
           lines = ax.get_lines()
           assert [l.get_label() for l in lines] == ["train", "validation"], f"labels {[l.get_label() for l in lines]}"
           assert list(lines[0].get_xdata()) == [1, 2, 3], f"x values {list(lines[0].get_xdata())}"
+          assert list(lines[0].get_ydata()) == [1.0, 0.5, 0.2], "train line y values"
           assert list(lines[1].get_ydata()) == [1.1, 0.7, 0.6]
       - name: "axis labels, log scale and legend"
         code: |

@@ -13,7 +13,7 @@ exercises:
       def gradient_mc(episodes, feats, n_weights, alpha):
           return np.zeros(n_weights)
     checks:
-      - name: "one-hot equals running averages"
+      - name: "one-hot features, α = 0.5, by hand"
         code: |
           import numpy as np
           eps = [[(0, 0.0), (1, 1.0)], [(1, 0.0)]]

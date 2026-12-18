@@ -104,8 +104,9 @@ exercises:
           assert go(T, ("Sunny", "Hot", "High", "Weak")) == "No"
       - name: "majority leaf when attributes run out"
         code: |
-          rows = [("x", "A"), ("x", "A"), ("x", "B")]
-          assert student.id3(rows, [0]) == {"feature": 0, "branches": {"x": "A"}} or student.id3(rows, [0]) == "A"
+          rows = [("x", "B"), ("x", "A"), ("x", "A")]
+          r = student.id3(rows, [0])
+          assert r in ({"feature": 0, "branches": {"x": "A"}}, "A"), r
           assert student.id3(rows, []) == "A"
     hints:
       - "`best = max(attrs, key=lambda i: gain(rows, i))` keeps the first on ties."

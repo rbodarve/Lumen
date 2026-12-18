@@ -21,8 +21,8 @@ exercises:
       - name: "bounds on a simple series"
         code: |
           import pandas as pd
-          low, high = student.iqr_bounds(pd.Series([10, 20, 30, 40, 50, 1000]))
           s = pd.Series([10, 20, 30, 40, 50, 1000])
+          low, high = student.iqr_bounds(s)
           q1, q3 = s.quantile(0.25), s.quantile(0.75)
           assert abs(low - (q1 - 1.5 * (q3 - q1))) < 1e-9 and abs(high - (q3 + 1.5 * (q3 - q1))) < 1e-9, f"got {low}, {high}"
       - name: "test rows are filtered with training bounds"

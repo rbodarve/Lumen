@@ -91,7 +91,7 @@ On the breast-cancer data with 200 trees, OOB accuracy is 0.965 with m = √30 (
 ```python
 from sklearn.ensemble import RandomForestClassifier
 
-rf = RandomForestClassifier(n_estimators=200, oob_score=True, random_state=0).fit(X, y)
+rf = RandomForestClassifier(n_estimators=200, oob_score=True, random_state=0).fit(X, y)   # X, y: your data
 print(rf.oob_score_)
 ```
 

@@ -68,7 +68,6 @@ The same with scikit-learn, 100 trees and two features per split:
 
 ```python
 import numpy as np
-from collections import Counter
 from sklearn.ensemble import RandomForestClassifier
 
 X = np.array([[1, 1, 1], [1, 0, 5], [0, 1, 6], [0, 1, 7], [1, 0, 7], [1, 0, 8], [1, 0, 9]])
