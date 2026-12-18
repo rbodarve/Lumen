@@ -3,6 +3,7 @@ import json
 from datetime import datetime
 
 from lumen import emblem, settings, themes
+from qt_helpers import wait_for
 
 
 def test_defaults_when_no_file():
@@ -135,7 +136,43 @@ def test_exercise_check_uses_time_limit(win, monkeypatch):
     settings.save(dict(settings.DEFAULTS, exercise_timeout=75))
     lesson = next(l for l in win.course.lessons if l.exercises)
     win._exercise_action("excheck", lesson.id, lesson.exercises[0].id, None)
-    assert seen["timeout"] == 75
+    assert wait_for(lambda: not win._checking) and seen["timeout"] == 75
+
+
+def test_running_checks_does_not_freeze_the_window(win, monkeypatch):
+    """A slow check runs in the background: the click returns at once, and the run is saved when it ends."""
+    import time
+    from lumen import checker, views
+
+    def slow_run(path, checks, timeout=checker.TIMEOUT_S):
+        time.sleep(1.0)
+        return {"passed": 1, "total": 1, "results": [], "error": None}
+
+    monkeypatch.setattr(checker, "run_checks", slow_run)
+    lesson = next(l for l in win.course.lessons if l.exercises)
+    key = views.exercise_key(lesson, lesson.exercises[0])
+    win.open_lesson(lesson.id)
+    t0 = time.monotonic()
+    win._exercise_action("excheck", lesson.id, lesson.exercises[0].id, None)
+    assert time.monotonic() - t0 < 0.5, "the click waited for the checks"
+    from PySide6.QtCore import QUrl
+    win._on_link(QUrl(f"lumen:resource?id={next(iter(win.course.resources))}"))  # moves on to a source card meanwhile
+    assert wait_for(lambda: not win._checking, 5000) and key in win.db.latest_runs()
+    assert win._lesson_shown is None, "the finished run pulled the learner back to the lesson"
+
+
+def test_a_checker_that_raises_does_not_lock_the_check_button(win, monkeypatch):
+    from lumen import checker, views
+
+    def broken_run(path, checks, timeout=checker.TIMEOUT_S):
+        raise OSError("no python")
+
+    monkeypatch.setattr(checker, "run_checks", broken_run)
+    lesson = next(l for l in win.course.lessons if l.exercises)
+    key = views.exercise_key(lesson, lesson.exercises[0])
+    win._exercise_action("excheck", lesson.id, lesson.exercises[0].id, None)
+    assert wait_for(lambda: not win._checking, 5000), "the window still thinks checks are running"
+    assert "no python" in win.db.latest_runs()[key]["details"]
 
 
 def test_dialog_opened_while_the_file_is_locked_keeps_the_other_values(app, monkeypatch):

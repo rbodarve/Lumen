@@ -8,6 +8,7 @@ from lumen import checker, paths, views
 from lumen.content import load_exercises
 from lumen.db import Database
 from lumen.study import weak_lessons
+from qt_helpers import wait_for
 
 CHECKS = [{"name": "adds", "code": "assert student.add(2, 3) == 5, f'got {student.add(2, 3)!r}'"},
           {"name": "prints hello", "code": "assert 'hello' in output"}]
@@ -82,6 +83,7 @@ def test_passing_run_keeps_needed_solution(course, win, tmp_path, monkeypatch):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n\n".join(re.findall(r"```python\n(.*?)```", ex.solution, re.S)), encoding="utf-8")
     win._on_link(QUrl(f"lumen:excheck?lesson={lesson.id}&id={ex.id}"))
+    assert wait_for(lambda: not win._checking, 30000)
     assert win.db.latest_runs()[key]["passed"] == len(ex.checks)
     assert win.db.exercise_statuses()[key] == "needed_solution"
 

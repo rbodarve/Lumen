@@ -113,9 +113,11 @@ def test_exercise_tracking_and_auto_check(win, tmp_path, monkeypatch):
     f = tmp_path / "work" / f"{lid}__{auto.id}.py"
     assert f.exists() and auto.starter.strip() in f.read_text(encoding="utf-8")
     link(f"lumen:excheck?lesson={lid}&id={auto.id}")  # starter only: checks fail, not marked done
+    assert wait_for(lambda: not win._checking, 30000)
     assert win.db.latest_runs()[key]["passed"] < len(auto.checks) and key not in win.db.exercise_statuses()
     f.write_text("\n\n".join(re.findall(r"```python\n(.*?)```", auto.solution, re.S)), encoding="utf-8")
     link(f"lumen:excheck?lesson={lid}&id={auto.id}")  # all checks pass -> marked done automatically
+    assert wait_for(lambda: not win._checking, 30000)
     assert win.db.latest_runs()[key]["passed"] == len(auto.checks) and win.db.exercise_statuses()[key] == "done"
     assert win.stats()["exercises_attempted"] == 3
 

@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from typing import Callable
 from urllib.parse import parse_qs
 
-from PySide6.QtCore import QTimer, QUrl, Qt
+from PySide6.QtCore import QThreadPool, QTimer, QUrl, Qt, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeySequence
 from PySide6.QtWebEngineCore import QWebEngineSettings
 from PySide6.QtWidgets import (QApplication, QDockWidget, QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow,
@@ -55,9 +55,15 @@ TICK_SECONDS = 60  # study time is counted in 1-minute steps while the window is
 
 
 class MainWindow(QMainWindow):
+    checks_done = Signal(str, str, dict)  # lesson id, exercise id, run: sent from the worker thread, handled on the GUI thread
+
     def __init__(self, course: Course, db: Database, search: SearchIndex, on_switch: Callable[[], None] | None = None):
         super().__init__()
         self.course, self.db, self.search = course, db, search
+        self._checking = False  # one check run at a time
+        self._closed = False  # a run that ends after the window closed is dropped (its database may be closed)
+        self._lesson_shown: str | None = None
+        self.checks_done.connect(self._on_checks_done)
         self.current_lesson: str | None = None
         self.current_week: int | None = None
         self.setWindowTitle(f"Lumen {__version__} · {course.name}")
@@ -176,6 +182,7 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(self.view)
         show_html(self.view, html)
         self._home_shown = False  # show_home sets it back after its own _page call
+        self._lesson_shown: str | None = None  # open_lesson sets it after its own _page call
 
     def _exercise_keys(self) -> set[str]:
         """Keys of the exercises in the current content (stored rows may name removed ones)."""
@@ -284,16 +291,44 @@ class MainWindow(QMainWindow):
             open_folder(path.parent)
             return
         elif action == "excheck":
-            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            try:
-                run = checker.run_checks(path, ex.checks, settings.load()["exercise_timeout"])
-            finally:
-                QApplication.restoreOverrideCursor()
-            self.db.record_run(key, lesson.id, run["passed"], run["total"], json.dumps(run))
-            if checker.all_passed(run) and self.db.exercise_statuses().get(key) != "needed_solution":  # passing after the solution is still "needed"
-                self.db.set_exercise_status(key, lesson.id, "done")
+            if self._checking:
+                self.statusBar().showMessage("Checks are already running…", 3000)
+                return
+            self._checking = True
+            self.statusBar().showMessage(f"Running the checks for “{ex.title}”…")
+            checks, timeout = ex.checks, settings.load()["exercise_timeout"]
+            # the subprocess runs in a pool thread, so the window stays responsive for up to the time limit
+            def work() -> None:
+                try:
+                    run = checker.run_checks(path, checks, timeout)
+                except Exception as e:  # always answer, or the window would wait forever
+                    run = {"passed": 0, "total": len(checks), "results": [], "output": "", "error": f"The checker failed: {e}"}
+                try:
+                    self.checks_done.emit(lesson.id, ex.id, run)
+                except RuntimeError:  # the window was closed and deleted meanwhile
+                    pass
+
+            QThreadPool.globalInstance().start(work)
+            return
         self._scroll_to = f"ex-{ex.id}"
         self.open_lesson(lesson.id)
+
+    def _on_checks_done(self, lesson_id: str, ex_id: str, run: dict) -> None:
+        self._checking = False
+        if self._closed:
+            return
+        lesson, ex = self._find_exercise(lesson_id, ex_id)
+        if not ex:
+            return
+        result = run["error"] or f"{run['passed']}/{run['total']} passed"
+        self.statusBar().showMessage(f"Checks for “{ex.title}”: {result}", 8000)
+        key = views.exercise_key(lesson, ex)
+        self.db.record_run(key, lesson.id, run["passed"], run["total"], json.dumps(run))
+        if checker.all_passed(run) and self.db.exercise_statuses().get(key) != "needed_solution":  # passing after the solution is still "needed"
+            self.db.set_exercise_status(key, lesson.id, "done")
+        if self._lesson_shown == lesson.id and self.stack.currentWidget() is self.view:  # still on that lesson: show the result
+            self._scroll_to = f"ex-{ex.id}"
+            self.open_lesson(lesson.id)
 
     def _ex_state(self, lesson) -> dict:
         runs = {k: json.loads(r["details"]) for k, r in self.db.latest_runs().items() if k.startswith(lesson.id + ":")}
@@ -421,6 +456,7 @@ class MainWindow(QMainWindow):
         self._set_context(lesson_id, lesson.week)
         self._page(views.lesson_page(self.course, lesson, lesson_id in self.db.completed_ids(),
                                      self._is_verified(lesson_id), self._ex_state(lesson)))
+        self._lesson_shown = lesson_id
 
     def _is_verified(self, lesson_id: str) -> bool:
         """Verified in the lesson file, or ticked by the learner."""
@@ -588,6 +624,7 @@ class MainWindow(QMainWindow):
         if not self._leave_quiz_ok():
             event.ignore()
             return
+        self._closed = True  # nor may a check run that ends later
         self._note_timer.stop()  # no timer may write after a curriculum switch closes the databases
         self.timer.stop()
         self._save_note()
