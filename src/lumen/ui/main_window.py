@@ -39,6 +39,15 @@ def _shorten_label(text: str, limit: int) -> str:
     return (text[:cut] if cut > 0 else text[:limit]).rstrip(",") + "…"
 
 
+def _lesson_label(lesson, done: set) -> str:
+    return _shorten_label(("✓ " if lesson.id in done else "    ") + lesson.title, 40)
+
+
+def _week_tooltip(week, n_done: int) -> str:
+    title = f"Week {week.number}: {week.title}"
+    return title + (f" ({n_done} of {len(week.lessons)} lessons done)" if week.lessons else "")
+
+
 def open_folder(folder) -> None:
     """Show a folder in the system file manager (Windows Explorer)."""
     QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
@@ -93,7 +102,6 @@ class MainWindow(QMainWindow):
 
         # notes panel (one note per lesson, saved automatically)
         self.notes = QPlainTextEdit()
-        self.notes.setPlaceholderText("Your notes for this lesson (saved automatically).")
         self.notes.textChanged.connect(lambda: self._note_timer.start())
         self._note_timer = QTimer(self, singleShot=True, interval=800, timeout=self._save_note)
         self.notes_dock = QDockWidget("Notes", self)
@@ -358,14 +366,12 @@ class MainWindow(QMainWindow):
         done = self.db.completed_ids()
         for w in self.course.weeks:
             n_done = sum(1 for l in w.lessons if l.id in done)
-            title = f"Week {w.number}: {w.title}"
-            wi = QTreeWidgetItem([_shorten_label(title, 46)])
-            wi.setToolTip(0, title + (f" ({n_done} of {len(w.lessons)} lessons done)" if w.lessons else ""))
+            wi = QTreeWidgetItem([_shorten_label(f"Week {w.number}: {w.title}", 46)])
+            wi.setToolTip(0, _week_tooltip(w, n_done))
             wi.setData(0, ROLE_KIND, "week")
             wi.setData(0, ROLE_ID, w.number)
             for l in w.lessons:
-                prefix = "✓ " if l.id in done else "    "
-                li = QTreeWidgetItem([_shorten_label(prefix + l.title, 40)])
+                li = QTreeWidgetItem([_lesson_label(l, done)])
                 li.setToolTip(0, l.title)
                 li.setData(0, ROLE_KIND, "lesson")
                 li.setData(0, ROLE_ID, l.id)
@@ -377,9 +383,16 @@ class MainWindow(QMainWindow):
                 bar.setMaximumHeight(14)
                 self.tree.setItemWidget(wi, 1, bar)
         self.tree.blockSignals(False)
+        self._update_status(done)
+
+    def _update_status(self, done: set) -> None:
         total = len(self.course.lessons)
         self.status.setText(f"{len(done & {l.id for l in self.course.lessons})} of {total} lessons completed")
         self._update_card_count()
+
+    def _show_week(self, number: int) -> None:
+        week = self.course.week(number)
+        self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
 
     def _on_select(self) -> None:
         items = self.tree.selectedItems()
@@ -396,9 +409,8 @@ class MainWindow(QMainWindow):
         if kind == "lesson":
             self.open_lesson(ident)
         elif kind == "week":
-            week = self.course.week(ident)
-            self._set_context(None, week.number)
-            self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
+            self._set_context(None, ident)
+            self._show_week(ident)
 
     # ---------- lessons ----------
     def open_lesson(self, lesson_id: str) -> None:
@@ -482,14 +494,11 @@ class MainWindow(QMainWindow):
             if wi.data(0, ROLE_ID) != number:
                 continue
             for j, l in enumerate(week.lessons):
-                wi.child(j).setText(0, _shorten_label(("✓ " if l.id in done else "    ") + l.title, 40))
+                wi.child(j).setText(0, _lesson_label(l, done))
             n_done = sum(1 for l in week.lessons if l.id in done)
-            title = f"Week {week.number}: {week.title}"
-            wi.setToolTip(0, title + f" ({n_done} of {len(week.lessons)} lessons done)")
+            wi.setToolTip(0, _week_tooltip(week, n_done))
             self.tree.itemWidget(wi, 1).setValue(n_done)
-        total = len(self.course.lessons)
-        self.status.setText(f"{len(done & {l.id for l in self.course.lessons})} of {total} lessons completed")
-        self._update_card_count()
+        self._update_status(done)
 
     def _select_lesson(self, lesson_id: str, reload: bool = True) -> None:
         for i in range(self.tree.topLevelItemCount()):
@@ -511,8 +520,7 @@ class MainWindow(QMainWindow):
         if self.current_lesson:
             self.open_lesson(self.current_lesson)
         elif self.current_week:  # e.g. after a week quiz: back to that week's page
-            week = self.course.week(self.current_week)
-            self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses()))
+            self._show_week(self.current_week)
         else:
             self.show_home()
 
@@ -572,7 +580,7 @@ class MainWindow(QMainWindow):
         """A personal copy on this disk (never uploaded): progress database, notes, problem reports, course content."""
         self._save_note()
         dest = paths.ROOT / "backups" / self.course.content_dir.name  # one folder per curriculum
-        files = backup.make_backup(self.db, self.course, self.course.content_dir, dest)
+        files = backup.make_backup(self.db, self.course, dest)
         QMessageBox.information(self, "Backed up", "Saved to " + str(dest) + ":\n" +
                                 "\n".join(f"  {k}: {p.name}" for k, p in files.items()))
 

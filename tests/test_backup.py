@@ -1,4 +1,4 @@
-from lumen import backup, paths
+from lumen import backup
 from lumen.db import Database
 
 """Backups and the problem-report CLI."""
@@ -8,7 +8,7 @@ def test_backup_includes_content_notes_and_reports(course, tmp_path):
     db = Database(tmp_path / "l.db")
     db.set_note("w01-00-welcome", "my note")
     db.add_error_report("w01-00-welcome", "hint 2 is confusing")
-    files = backup.make_backup(db, course, paths.CONTENT, tmp_path / "backups", stamp="T")
+    files = backup.make_backup(db, course, tmp_path / "backups", stamp="T")
     assert files["database"].exists() and "my note" in files["notes"].read_text()
     rep = files["reports"].read_text()
     assert "hint 2 is confusing" in rep and "w01-00-welcome" in rep

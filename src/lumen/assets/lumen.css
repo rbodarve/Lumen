@@ -45,10 +45,8 @@ a.btn { display: inline-block; padding: .25em .8em; border: 1px solid var(--line
         text-decoration: none; font-size: .9rem; margin: .2em .3em .2em 0; color: var(--fg); }
 a.btn:hover { border-color: var(--accent); }
 a.btn.primary { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-a.btn.ok { border-color: #2da44e; color: #1a7f37; }
-a.btn.warn { border-color: #d4a72c; color: #9a6700; }
-.tag.ok { border-color: #2da44e; color: #1a7f37; }
-.tag.warn { border-color: #d4a72c; color: #9a6700; }
+a.btn.ok, .tag.ok { border-color: #2da44e; color: #1a7f37; }
+a.btn.warn, .tag.warn { border-color: #d4a72c; color: #9a6700; }
 .check.pass { color: #1a7f37; font-weight: 600; margin-bottom: .2em; }
 .check.fail { color: #cf222e; font-weight: 600; margin-bottom: .2em; }
 ul.checks { margin-top: .2em; }

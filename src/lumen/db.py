@@ -44,6 +44,12 @@ MIGRATIONS = [
     CREATE TABLE IF NOT EXISTS exercise_runs (id INTEGER PRIMARY KEY, exercise_key TEXT NOT NULL, lesson_id TEXT NOT NULL,
         passed INTEGER NOT NULL, total INTEGER NOT NULL, details TEXT NOT NULL, ran_at TEXT NOT NULL);
     """,
+    # 4: indexes for the "latest row per item" queries (these tables only grow)
+    """
+    CREATE INDEX IF NOT EXISTS quiz_attempts_latest ON quiz_attempts(lesson_id, question_id, id);
+    CREATE INDEX IF NOT EXISTS card_reviews_latest ON card_reviews(card_id, id);
+    CREATE INDEX IF NOT EXISTS exercise_runs_latest ON exercise_runs(exercise_key, id);
+    """,
 ]
 
 
@@ -272,8 +278,7 @@ class Database:
 
     # --- backup (personal copy on this disk only) ---
     def backup_to(self, dest: Path | str) -> None:
-        Path(dest).parent.mkdir(parents=True, exist_ok=True)
-        out = sqlite3.connect(str(dest))
+        out = connect(dest)
         with out:
             self.conn.backup(out)
         out.close()

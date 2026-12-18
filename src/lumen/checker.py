@@ -16,9 +16,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from lumen import paths
+from lumen import paths, settings
 
-TIMEOUT_S = 20  # PyTorch alone can take 3-5 s to import cold
+TIMEOUT_S = settings.DEFAULTS["exercise_timeout"]  # PyTorch alone can take 3-5 s to import cold
 
 _MARKER = "@@lumen-result@@"  # the runner prints this right before its JSON line
 _RUNNER = r"""

@@ -19,7 +19,7 @@ def reports_markdown(db: Database, course: Course) -> str:
     return "\n".join(out)
 
 
-def make_backup(db: Database, course: Course, content_dir: Path, dest_root: Path, stamp: str | None = None) -> dict[str, Path]:
+def make_backup(db: Database, course: Course, dest_root: Path, stamp: str | None = None) -> dict[str, Path]:
     stamp = stamp or datetime.now().strftime("%Y%m%d-%H%M")
     dest_root.mkdir(parents=True, exist_ok=True)
     files = {"database": dest_root / f"lumen-{stamp}.db", "notes": dest_root / f"notes-{stamp}.md",
@@ -31,5 +31,5 @@ def make_backup(db: Database, course: Course, content_dir: Path, dest_root: Path
         md.append(f"## {course.lesson_title(n['lesson_id'])}\n\n{n['body']}\n")
     files["notes"].write_text("\n".join(md), encoding="utf-8")
     files["reports"].write_text(reports_markdown(db, course), encoding="utf-8")
-    shutil.copytree(content_dir, files["content"], dirs_exist_ok=True)
+    shutil.copytree(course.content_dir, files["content"], dirs_exist_ok=True)
     return files

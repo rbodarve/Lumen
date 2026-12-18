@@ -21,13 +21,8 @@ ROLE_NAMES = {"offline_reading": "Reading (offline)", "video_companion": "Video"
               "exercise": "Exercise", "colab_notebook": "Colab notebook", "app_building": "For building the app"}
 
 
-def resource_label(course: Course, rid: str) -> str:
-    r = course.resources.get(rid, {})
-    return r.get("title", rid)
-
-
-def res_link(course: Course, rid: str, text: str | None = None) -> str:
-    return f"<a href='lumen:resource?id={_q(rid)}'>{e(text or resource_label(course, rid))}</a>"
+def res_link(course: Course, rid: str) -> str:
+    return f"<a href='lumen:resource?id={_q(rid)}'>{e(course.resources.get(rid, {}).get('title', rid))}</a>"
 
 
 def open_link(course: Course, rid: str, page=None) -> str:
@@ -281,7 +276,7 @@ def text_file_page(p: Path, kind: str) -> str:
     elif kind == "markdown":
         body = markdown_to_html(library.mdx_to_markdown(raw) if p.suffix.lower() == ".mdx" else raw)
     else:
-        body = f"<pre style='white-space:pre-wrap'>{e(raw)}</pre>"
+        body = f"<pre>{e(raw)}</pre>"
     return page(f"<p class='meta'>{e(p.name)}</p>{body}", title=p.name)
 
 

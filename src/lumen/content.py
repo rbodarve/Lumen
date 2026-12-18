@@ -15,6 +15,11 @@ LESSON_FILE = re.compile(r"^\d{2}-[a-z0-9-]+\.md$")
 QTYPES = {"mcq", "multi", "short"}
 
 
+def _yaml(text: str):
+    """yaml.safe_load, with the C loader when PyYAML has it (several times faster on ~1,000 content files)."""
+    return yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+
+
 @dataclass
 class Lesson:
     id: str
@@ -104,7 +109,7 @@ def split_front_matter(text: str) -> tuple[dict, str]:
     parts = text.split("\n---", 1)
     if len(parts) < 2:
         return {}, text
-    meta = yaml.safe_load(parts[0][3:]) or {}
+    meta = _yaml(parts[0][3:]) or {}
     body = parts[1].split("\n", 1)[1] if "\n" in parts[1] else ""
     return meta, body.lstrip("\n")
 
@@ -122,7 +127,7 @@ def load_lesson(path: Path) -> Lesson:
 
 def _items(path: Path, key: str, kind: str) -> list[tuple[str, dict]]:
     """The (id, item) pairs under `key` in a lesson's YAML side file; a repeated id is an error."""
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = _yaml(path.read_text(encoding="utf-8")) or {}
     out, ids = [], set()
     for item in data.get(key, []) or []:
         iid = str(item["id"])
@@ -176,8 +181,8 @@ def load_exercises(path: Path, lesson_id: str) -> list[Exercise]:
 
 def load_course(content_dir: Path | None = None) -> Course:
     content_dir = content_dir or paths.CONTENT
-    resources = {r["id"]: r for r in yaml.safe_load((content_dir / "resources.yaml").read_text(encoding="utf-8"))["resources"]}
-    cur = yaml.safe_load((content_dir / "curriculum.yaml").read_text(encoding="utf-8"))
+    resources = {r["id"]: r for r in _yaml((content_dir / "resources.yaml").read_text(encoding="utf-8"))["resources"]}
+    cur = _yaml((content_dir / "curriculum.yaml").read_text(encoding="utf-8"))
     problems: list[str] = []
     weeks = []
     for w in cur["weeks"]:

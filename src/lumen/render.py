@@ -6,6 +6,7 @@ left alone. Only local assets are referenced; the web view also blocks any remot
 """
 from __future__ import annotations
 
+import functools
 import html
 import re
 
@@ -23,7 +24,7 @@ _MD_EXTENSIONS = ["fenced_code", "codehilite", "tables", "toc", "sane_lists", "a
 _MD_CONFIG = {"codehilite": {"css_class": "highlight", "guess_lang": False}}
 
 
-def _protect(text: str) -> tuple[str, list[str], list[tuple[bool, str]]]:
+def _protect(text: str) -> tuple[str, list[tuple[bool, str]]]:
     code: list[str] = []
     math: list[tuple[bool, str]] = []
 
@@ -44,7 +45,7 @@ def _protect(text: str) -> tuple[str, list[str], list[tuple[bool, str]]]:
     text = _separate_lists(text)  # while code is stashed, so code lines are never touched
     for i in range(len(code) - 1, -1, -1):  # restore code (nested placeholders resolve in reverse)
         text = text.replace(f"LUMENCODE{i}X", code[i])
-    return text, code, math
+    return text, math
 
 
 def _separate_lists(text: str) -> str:
@@ -58,8 +59,9 @@ def _separate_lists(text: str) -> str:
     return "\n\n".join(blocks)
 
 
+@functools.lru_cache(maxsize=256)  # pure while _MD and its config never change at runtime; a lesson reloads on every exercise click
 def markdown_to_html(text: str) -> str:
-    protected, _, math = _protect(text)
+    protected, math = _protect(text)
     body = _MD.reset().convert(protected)
     for i, (display, tex) in enumerate(math):
         tex = html.escape(tex, quote=False)
