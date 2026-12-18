@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does an ensemble of trees beat a single tree?"
+    choices:
+      - "Each tree in the ensemble is deeper"
+      - "The vote outweighs the mistakes of single unstable trees"
+      - "The ensemble uses a different impurity measure"
+      - "The ensemble needs no stop rules"
+    answer: 1
+    explain: "A single tree has high variance. Trees trained on different samples make different mistakes, and the vote cancels many of them."
+
+  - id: q2
+    type: mcq
+    prompt: "A bootstrap sample is drawn from 1,000 examples. About how many different examples does it contain?"
+    choices:
+      - "1,000"
+      - "500"
+      - "630"
+      - "370"
+    answer: 2
+    explain: "Each example is missed with probability (1 − 1/1000)^1000 ≈ 0.37, so about 63% are in the sample."
+
+  - id: q3
+    type: mcq
+    prompt: "What does a random forest add to bagged decision trees?"
+    choices:
+      - "Each tree sees a random subset of the examples"
+      - "Each node may choose only from a random subset of the features"
+      - "Each tree is fitted to the errors of the trees before it"
+      - "Each tree has a random maximum depth"
+    answer: 1
+    explain: "The bootstrap sample is already part of bagging. The feature subset at each node makes the trees differ more."
+
+  - id: q4
+    type: short
+    prompt: "A dataset has 64 features. How many features may each node of a random forest consider with the common choice k = √n?"
+    answer: ["8", "eight"]
+    explain: "√64 = 8."
+
+  - id: q5
+    type: mcq
+    prompt: "How do boosted trees differ from bagged trees?"
+    choices:
+      - "They are trained one after another, each one aimed at the remaining errors"
+      - "They use fewer features per node"
+      - "They are trained independently and in parallel"
+      - "They use only one tree"
+    answer: 0
+    explain: "Bagging trains its trees independently. Boosting builds them in sequence."
+
+  - id: q6
+    type: mcq
+    prompt: "You must classify X-ray images. Which model family do the slides recommend?"
+    choices:
+      - "A single decision tree"
+      - "A random forest"
+      - "XGBoost"
+      - "A neural network"
+    answer: 3
+    explain: "Trees are not recommended for unstructured data such as images. A network can also start from a pretrained model."

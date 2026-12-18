@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In the tree of the lesson, an animal has floppy ears, a round face and no whiskers. What does the tree predict?"
+    choices:
+      - "Cat"
+      - "Not cat"
+      - "It asks about the face shape next"
+      - "It cannot decide"
+    answer: 1
+    explain: "Floppy goes right to the whiskers question. Absent goes to the leaf 'Not cat'. The face shape is never asked on this path."
+
+  - id: q2
+    type: mcq
+    prompt: "Where does a decision tree store its predictions?"
+    choices:
+      - "In the root node"
+      - "In the decision nodes"
+      - "In the leaf nodes"
+      - "In the weights of each split"
+    answer: 2
+    explain: "Each leaf predicts the majority class of the training examples that reached it."
+
+  - id: q3
+    type: multi
+    prompt: "Which are rules from the slides for when to stop splitting a node? (choose all that apply)"
+    choices:
+      - "The node holds only one class"
+      - "The split would exceed the maximum depth"
+      - "The node holds fewer examples than a threshold"
+      - "The learning rate has become too small"
+    answer: [0, 1, 2]
+    explain: "The fourth rule is a small gain in purity. Trees have no learning rate."
+
+  - id: q4
+    type: mcq
+    prompt: "A tree grows until every leaf is pure. Its training accuracy is 100%, its dev accuracy is 70%. What is the most likely problem?"
+    choices:
+      - "High bias: the tree is too small"
+      - "High variance: the tree memorized the training set"
+      - "The features need scaling"
+      - "The tree needs more splits"
+    answer: 1
+    explain: "A large gap between training and dev error is high variance. Limit the depth or the leaf size."
+
+  - id: q5
+    type: short
+    prompt: "A leaf holds 7 training examples: 5 cats and 2 non-cats. What fraction of its training examples does it predict wrongly? (a fraction like 1/3, or a decimal)"
+    answer: ["2/7", "0.29", "0.286", ".29", "0.2857"]
+    explain: "The leaf predicts the majority class, cat. The 2 non-cats are wrong: 2/7."
+
+  - id: q6
+    type: mcq
+    prompt: "Which scikit-learn setting is the stop rule 'maximum depth'?"
+    choices:
+      - "max_depth"
+      - "min_samples_leaf"
+      - "min_impurity_decrease"
+      - "criterion"
+    answer: 0
+    explain: "min_samples_leaf limits the leaf size, min_impurity_decrease the gain, and criterion chooses entropy or Gini."

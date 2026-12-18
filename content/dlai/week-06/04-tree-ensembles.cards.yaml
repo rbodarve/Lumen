@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Why is a single tree unstable?"
+    back: "A small change in the data can change the root split, and then the whole tree. High variance."
+  - id: c2
+    front: "Bootstrap sample"
+    back: "m draws with replacement from m examples. It holds about 63% of the different examples (1 − 1/e)."
+  - id: c3
+    front: "Out-of-bag examples"
+    back: "The ~37% of examples that a tree's bootstrap sample missed. A free validation set for that tree."
+  - id: c4
+    front: "Bagged trees"
+    back: "Train one tree on each of B bootstrap samples (B often about 100). Predict by vote, or by the mean for regression."
+  - id: c5
+    front: "Random forest"
+    back: "Bagging, plus at each node a random subset of k features (often √n). The trees differ more, so the vote helps more."
+  - id: c6
+    front: "Boosted trees"
+    back: "Trees trained in sequence. Each new tree targets the remaining errors of the ensemble. XGBoost is the classic implementation."
+  - id: c7
+    front: "Trees vs neural networks"
+    back: "Tables: both work, boosted trees are fast and strong. Images, audio, text: neural networks, often pretrained."

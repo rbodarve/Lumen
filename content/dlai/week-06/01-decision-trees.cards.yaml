@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Root node, decision node, leaf node"
+    back: "Root: the first question. Decision nodes: later questions. Leaves: the predictions (the majority class)."
+  - id: c2
+    front: "How does a tree predict?"
+    back: "Start at the root, follow the answers to the questions, and return the class of the leaf you reach."
+  - id: c3
+    front: "The two decisions of tree learning"
+    back: "1. Which feature to split on (the purest split). 2. When to stop splitting."
+  - id: c4
+    front: "Four rules to stop splitting"
+    back: "The node is pure; the maximum depth is reached; the purity gain is below a threshold; the node has too few examples."
+  - id: c5
+    front: "Why limit the size of a tree?"
+    back: "A tree that splits until all leaves are pure can memorize noise: high variance. Depth and leaf limits act as regularization."
+  - id: c6
+    front: "Why is tree learning recursive?"
+    back: "Each branch after a split is the same problem with fewer examples, so the algorithm calls itself on each branch."

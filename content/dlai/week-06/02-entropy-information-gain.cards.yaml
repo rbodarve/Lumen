@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Entropy of a node"
+    back: "H(p₁) = −p₁ log₂ p₁ − (1 − p₁) log₂(1 − p₁), with 0 log 0 = 0. 0 for a pure node, 1 for 50/50."
+  - id: c2
+    front: "Information gain"
+    back: "H(root) − (w_left · H(left) + w_right · H(right)), with w = share of the node's examples."
+  - id: c3
+    front: "Cat example: gains at the root"
+    back: "Ear shape 0.28, whiskers 0.12, face shape 0.03. Ear shape wins."
+  - id: c4
+    front: "Entropy and log loss"
+    back: "The mean log loss of a node that predicts its own share p₁ is H(p₁), in natural log instead of log₂."
+  - id: c5
+    front: "Why not choose splits by the error rate?"
+    back: "A split can make progress (a pure child) without changing the number of mistakes. The error rate then shows no gain."
+  - id: c6
+    front: "Gini impurity"
+    back: "1 − p₁² − (1 − p₁)². The scikit-learn default. It almost always chooses the same splits as entropy."
+  - id: c7
+    front: "Greedy tree learning"
+    back: "Choose the best split now, never reconsider it. Fast, but not guaranteed to give the best tree overall."

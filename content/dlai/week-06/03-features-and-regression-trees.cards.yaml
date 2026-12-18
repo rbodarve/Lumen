@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "One-hot encoding"
+    back: "A feature with k values becomes k binary features. Exactly one is 1 in each row."
+  - id: c2
+    front: "Why not number the values of a category?"
+    back: "Models that multiply by weights read the numbers as an order and a distance that do not exist."
+  - id: c3
+    front: "Splitting on a numeric feature"
+    back: "Sort the values, try the midpoints between neighbours as thresholds, keep the one with the largest gain."
+  - id: c4
+    front: "Regression tree: leaf prediction and split criterion"
+    back: "A leaf predicts the mean of its targets. Splits maximize the variance reduction."
+  - id: c5
+    front: "Variance reduction"
+    back: "Var(node) − (w_left · Var(left) + w_right · Var(right))."
+  - id: c6
+    front: "Shape of a regression tree's predictions"
+    back: "A step function. Every prediction is a mean of training targets, so it never leaves their range."

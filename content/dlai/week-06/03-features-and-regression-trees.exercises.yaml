@@ -1,0 +1,127 @@
+exercises:
+  - id: e1
+    title: The best threshold
+    minutes: 25
+    prompt: |
+      Write `best_threshold(x, y)`. `x` is a list of numbers (one feature), `y` the list of 0/1 labels. Try every midpoint between two
+      neighbouring **distinct** sorted values of `x` as the threshold t, where "x ≤ t" goes left. Return `(t, gain)` for the largest
+      information gain (entropy, base 2). For a tie, return the smaller threshold. If all values of `x` are equal, return `(None, 0.0)`.
+    starter: |
+      import math
+
+
+      def entropy(labels):
+          if not labels:
+              return 0.0
+          p = sum(labels) / len(labels)
+          if p in (0, 1):
+              return 0.0
+          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+
+
+      def best_threshold(x, y):
+          best = (None, 0.0)
+          for t in sorted(x):
+              left = [b for a, b in zip(x, y) if a <= t]
+              right = [b for a, b in zip(x, y) if a > t]
+              g = entropy(y) - (len(left) * entropy(left) + len(right) * entropy(right)) / len(y)
+              if g > best[1]:
+                  best = (t, g)
+          return best
+    checks:
+      - name: "the weights of the cats"
+        code: |
+          x = [7.2, 8.8, 15, 9.2, 8.4, 7.6, 11, 10.2, 18, 20]
+          y = [1, 1, 0, 0, 1, 1, 0, 1, 0, 0]
+          t, g = student.best_threshold(x, y)
+          assert abs(t - 9.0) < 1e-9 and abs(g - 0.6100) < 1e-4, (t, g)
+      - name: "repeated values"
+        code: |
+          t, g = student.best_threshold([1, 1, 2, 2, 3], [0, 0, 1, 1, 1])
+          assert abs(t - 1.5) < 1e-9 and abs(g - 0.970951) < 1e-6, (t, g)
+      - name: "one value only"
+        code: |
+          assert student.best_threshold([4, 4, 4], [0, 1, 0]) == (None, 0.0)
+    hints:
+      - "`v = sorted(set(x))`, then the candidates are `(v[i] + v[i + 1]) / 2`."
+      - "Keep `>` in the comparison, so a tie keeps the smaller threshold."
+    solution: |
+      ```python
+      import math
+
+
+      def entropy(labels):
+          if not labels:
+              return 0.0
+          p = sum(labels) / len(labels)
+          if p in (0, 1):
+              return 0.0
+          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+
+
+      def best_threshold(x, y):
+          values = sorted(set(x))
+          best = (None, 0.0)
+          for lo, hi in zip(values, values[1:]):
+              t = (lo + hi) / 2
+              left = [b for a, b in zip(x, y) if a <= t]
+              right = [b for a, b in zip(x, y) if a > t]
+              g = entropy(y) - (len(left) * entropy(left) + len(right) * entropy(right)) / len(y)
+              if best[0] is None or g > best[1]:
+                  best = (t, g)
+          return best
+      ```
+      The starter used the data values themselves as thresholds (8.8 instead of 9.0). This gives the same groups on the training set,
+      but a new animal of 9.0 lb would go the other way. The midpoint keeps the same distance to both neighbours.
+
+  - id: e2
+    title: Variance reduction
+    minutes: 15
+    prompt: |
+      Write `variance_reduction(targets, goes_left)` for a regression tree. Use the **sample** variance (divide by n − 1), as the slides
+      do. A group with fewer than 2 targets has variance 0. Return the variance of all targets minus the weighted variance of the two
+      children, with weights = share of the examples.
+    starter: |
+      import statistics
+
+
+      def variance_reduction(targets, goes_left):
+          left = [t for t, g in zip(targets, goes_left) if g]
+          right = [t for t, g in zip(targets, goes_left) if not g]
+          n = len(targets)
+          return statistics.pvariance(targets) - (len(left) / n * statistics.pvariance(left) + len(right) / n * statistics.pvariance(right))
+    checks:
+      - name: "the ear-shape split of the slides"
+        code: |
+          w = [7.2, 8.8, 15, 9.2, 8.4, 7.6, 11, 10.2, 18, 20]
+          ear = [True, False, False, True, True, True, False, True, False, False]
+          r = student.variance_reduction(w, ear)
+          assert abs(r - 8.84) < 0.01, r
+      - name: "the whiskers split"
+        code: |
+          w = [7.2, 8.8, 15, 9.2, 8.4, 7.6, 11, 10.2, 18, 20]
+          whiskers = [True, True, False, True, True, False, False, False, False, False]
+          assert abs(student.variance_reduction(w, whiskers) - 6.22) < 0.01
+      - name: "a child with one example"
+        code: |
+          r = student.variance_reduction([1.0, 2.0, 9.0], [False, False, True])
+          assert abs(r - (19.0 - 2 / 3 * 0.5)) < 1e-9, r
+    hints:
+      - "`statistics.variance` divides by n − 1. It raises an error for fewer than 2 values, so check the length first."
+      - "A small helper `var(v)` that returns 0.0 for `len(v) < 2` keeps the formula short."
+    solution: |
+      ```python
+      import statistics
+
+
+      def variance_reduction(targets, goes_left):
+          def var(v):
+              return statistics.variance(v) if len(v) >= 2 else 0.0
+
+          left = [t for t, g in zip(targets, goes_left) if g]
+          right = [t for t, g in zip(targets, goes_left) if not g]
+          n = len(targets)
+          return var(targets) - (len(left) / n * var(left) + len(right) / n * var(right))
+      ```
+      The starter used the population variance, as scikit-learn does. It gives 9.12 for the ear-shape split instead of the 8.84 of the
+      slides.

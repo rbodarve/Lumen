@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: Walk the tree
+    minutes: 15
+    prompt: |
+      A tree is stored as nested dictionaries. A decision node is `{"feature": name, "yes": subtree, "no": subtree}`. A leaf is
+      `{"leaf": prediction}`. An example is a dictionary from feature names to `True` or `False`.
+
+      Write `predict(tree, example)`. It returns the prediction of the leaf that the example reaches. It must work for trees of any depth.
+    starter: |
+      def predict(tree, example):
+          if "leaf" in tree:
+              return tree["leaf"]
+          if example[tree["feature"]]:
+              return tree["yes"]["leaf"]
+          return tree["no"]["leaf"]
+    checks:
+      - name: "the tree of the lesson"
+        code: |
+          tree = {"feature": "pointy", "yes": {"feature": "round", "yes": {"leaf": "cat"}, "no": {"leaf": "not cat"}},
+                  "no": {"feature": "whiskers", "yes": {"leaf": "cat"}, "no": {"leaf": "not cat"}}}
+          assert student.predict(tree, {"pointy": True, "round": True, "whiskers": True}) == "cat"
+          assert student.predict(tree, {"pointy": False, "round": True, "whiskers": False}) == "not cat"
+          assert student.predict(tree, {"pointy": True, "round": False, "whiskers": True}) == "not cat"
+      - name: "a tree of depth 3"
+        code: |
+          tree = {"feature": "a", "no": {"leaf": 0},
+                  "yes": {"feature": "b", "no": {"leaf": 1}, "yes": {"feature": "c", "yes": {"leaf": 2}, "no": {"leaf": 3}}}}
+          assert student.predict(tree, {"a": True, "b": True, "c": False}) == 3
+          assert student.predict(tree, {"a": True, "b": True, "c": True}) == 2
+      - name: "a single leaf"
+        code: |
+          assert student.predict({"leaf": "cat"}, {}) == "cat"
+    hints:
+      - "Choose the branch with `tree[\"yes\"] if example[tree[\"feature\"]] else tree[\"no\"]`."
+      - "Then call `predict` again on that branch, or loop until you reach a leaf."
+    solution: |
+      ```python
+      def predict(tree, example):
+          while "leaf" not in tree:
+              tree = tree["yes"] if example[tree["feature"]] else tree["no"]
+          return tree["leaf"]
+      ```
+      The starter assumed that every branch ends in a leaf after one question. It fails at depth 3.
+
+  - id: e2
+    title: When to stop
+    minutes: 15
+    prompt: |
+      Write `make_leaf_or_none(labels, depth, max_depth, min_size)`. `labels` is a non-empty list of class labels at a node. If one of these
+      stop rules holds, return the majority label (the leaf's prediction). Otherwise return `None` (keep splitting).
+
+      - all labels are equal,
+      - `depth >= max_depth`,
+      - `len(labels) < min_size`.
+
+      For a tie in the majority, return the label that comes first in the list.
+    starter: |
+      def make_leaf_or_none(labels, depth, max_depth, min_size):
+          if len(set(labels)) == 1:
+              return labels[0]
+          if depth > max_depth:
+              return max(set(labels), key=labels.count)
+          return None
+    checks:
+      - name: "a pure node"
+        code: |
+          assert student.make_leaf_or_none([1, 1, 1], 0, 5, 2) == 1
+      - name: "the maximum depth"
+        code: |
+          assert student.make_leaf_or_none([1, 0, 0], 3, 3, 1) == 0
+          assert student.make_leaf_or_none([1, 0, 0], 2, 3, 1) is None
+      - name: "too few examples"
+        code: |
+          assert student.make_leaf_or_none(["cat", "dog", "cat"], 0, 9, 4) == "cat"
+          assert student.make_leaf_or_none(["cat", "dog", "cat", "dog"], 0, 9, 4) is None
+      - name: "a tie goes to the first label"
+        code: |
+          assert student.make_leaf_or_none(["dog", "cat", "cat", "dog"], 5, 5, 1) == "dog"
+    hints:
+      - "The depth rule uses `>=`: a node at the maximum depth may not split again."
+      - "`max(labels, key=labels.count)` returns the first label with the highest count."
+    solution: |
+      ```python
+      def make_leaf_or_none(labels, depth, max_depth, min_size):
+          if len(set(labels)) == 1 or depth >= max_depth or len(labels) < min_size:
+              return max(labels, key=labels.count)
+          return None
+      ```
+      The starter used `>` where the rule needs `>=`, and it forgot the size rule. It also took `max` over a set. A set of strings has
+      no fixed order between runs, so ties could go either way. `max` over the list keeps the first label with the highest count.

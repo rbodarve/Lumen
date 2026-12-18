@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A node holds 6 cats and 6 dogs. What is its entropy?"
+    choices:
+      - "0"
+      - "0.5"
+      - "1"
+      - "6"
+    answer: 2
+    explain: "p₁ = 0.5, and H(0.5) = −0.5·log₂0.5 − 0.5·log₂0.5 = 1, the maximum."
+
+  - id: q2
+    type: mcq
+    prompt: "Node A has 90% cats, node B has 10% cats. How do their entropies compare?"
+    choices:
+      - "A has the larger entropy"
+      - "B has the larger entropy"
+      - "They are equal"
+      - "Both are 0"
+    answer: 2
+    explain: "Entropy is symmetric: H(p) = H(1 − p). Both are 0.47."
+
+  - id: q3
+    type: short
+    prompt: "A root with entropy 1 is split. The left child holds 40% of the examples and has entropy 0. The right child has entropy 0.5. What is the information gain? (2 decimals)"
+    answer: ["0.70", "0.7", ".7", ".70"]
+    explain: "1 − (0.4 · 0 + 0.6 · 0.5) = 1 − 0.3 = 0.70."
+
+  - id: q4
+    type: mcq
+    prompt: "Why are the children's entropies weighted by their share of the examples?"
+    choices:
+      - "So that the gain is always between 0 and 1"
+      - "So that a pure child with very few examples does not count as much as a large child"
+      - "Because entropy uses log₂"
+      - "Because the root has more examples than the children"
+    answer: 1
+    explain: "Making 1 of 100 examples pure is almost no progress. The weight 0.01 says so."
+
+  - id: q5
+    type: mcq
+    prompt: "What does it mean that tree learning is greedy?"
+    choices:
+      - "It uses all features at every node"
+      - "It chooses the best split at each node without looking ahead"
+      - "It grows until every leaf is pure"
+      - "It always finds the smallest possible tree"
+    answer: 1
+    explain: "It never reconsiders a split. So it does not always find the best tree as a whole."
+
+  - id: q6
+    type: mcq
+    prompt: "A split creates a pure child, but both children keep the same majority class as the parent. Which measure shows a gain?"
+    choices:
+      - "The error rate"
+      - "The entropy"
+      - "Neither"
+      - "The number of leaves"
+    answer: 1
+    explain: "The number of mistakes stays the same, so the error rate gain is 0. Entropy is curved and rewards the pure child."

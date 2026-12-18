@@ -1,0 +1,147 @@
+exercises:
+  - id: e1
+    title: Entropy and gain
+    minutes: 20
+    prompt: |
+      Write two functions. Labels are lists of 0 and 1.
+
+      - `entropy(labels)`: the entropy (base 2) of the share of ones. An empty list or a pure list has entropy 0.
+      - `information_gain(labels, goes_left)`: `goes_left` is a list of booleans of the same length. It says which examples go to the left
+        child. Return the entropy of all labels minus the weighted entropy of the two children.
+    starter: |
+      import math
+
+
+      def entropy(labels):
+          p = sum(labels) / len(labels)
+          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+
+
+      def information_gain(labels, goes_left):
+          left = [y for y, g in zip(labels, goes_left) if g]
+          right = [y for y, g in zip(labels, goes_left) if not g]
+          return entropy(labels) - (entropy(left) + entropy(right)) / 2
+    checks:
+      - name: "entropy values"
+        code: |
+          assert abs(student.entropy([1, 0]) - 1) < 1e-12
+          assert abs(student.entropy([1, 1, 1, 1, 0]) - 0.721928) < 1e-6
+          assert student.entropy([1, 1, 1]) == 0 and student.entropy([0, 0]) == 0 and student.entropy([]) == 0
+      - name: "the three splits of the cat example"
+        code: |
+          y = [1, 1, 0, 0, 1, 1, 0, 1, 0, 0]
+          ear = [True, False, False, True, True, True, False, True, False, False]
+          face = [True, False, True, False, True, True, False, True, True, True]
+          whiskers = [True, True, False, True, True, False, False, False, False, False]
+          for split, expected in ((ear, 0.2781), (face, 0.0349), (whiskers, 0.1245)):
+              g = student.information_gain(y, split)
+              assert abs(g - expected) < 1e-4, (g, expected)
+      - name: "a split that sends everything left gains nothing"
+        code: |
+          assert abs(student.information_gain([1, 0, 1], [True, True, True])) < 1e-12
+    hints:
+      - "Return 0 first when `p` is 0 or 1 (this also covers the empty list if you check its length)."
+      - "Weight each child by `len(child) / len(labels)`."
+    solution: |
+      ```python
+      import math
+
+
+      def entropy(labels):
+          if not labels:
+              return 0.0
+          p = sum(labels) / len(labels)
+          if p in (0, 1):
+              return 0.0
+          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+
+
+      def information_gain(labels, goes_left):
+          left = [y for y, g in zip(labels, goes_left) if g]
+          right = [y for y, g in zip(labels, goes_left) if not g]
+          n = len(labels)
+          return entropy(labels) - (len(left) / n * entropy(left) + len(right) / n * entropy(right))
+      ```
+      The starter crashed on pure nodes (`log2(0)`) and averaged the children without weights. For the face-shape split, the unweighted
+      average gives 0.05 instead of 0.03.
+
+  - id: e2
+    title: Choose the best feature
+    minutes: 20
+    prompt: |
+      Write `best_feature(X, y)`. `X` is a list of rows, and each row is a list of 0/1 features. `y` is the list of 0/1 labels. A feature
+      sends an example left when its value is 1. Return `(index, gain)` of the feature with the largest information gain. For a tie, return
+      the smaller index. Include your `entropy` and `information_gain` from exercise 1 in the same file.
+    starter: |
+      import math
+
+
+      def entropy(labels):
+          if not labels:
+              return 0.0
+          p = sum(labels) / len(labels)
+          if p in (0, 1):
+              return 0.0
+          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+
+
+      def information_gain(labels, goes_left):
+          left = [y for y, g in zip(labels, goes_left) if g]
+          right = [y for y, g in zip(labels, goes_left) if not g]
+          n = len(labels)
+          return entropy(labels) - (len(left) / n * entropy(left) + len(right) / n * entropy(right))
+
+
+      def best_feature(X, y):
+          return 0, information_gain(y, [row[0] == 1 for row in X])
+    checks:
+      - name: "the root of the cat example"
+        code: |
+          X = [[1, 1, 1], [0, 0, 1], [0, 1, 0], [1, 0, 1], [1, 1, 1], [1, 1, 0], [0, 0, 0], [1, 1, 0], [0, 1, 0], [0, 1, 0]]
+          y = [1, 1, 0, 0, 1, 1, 0, 1, 0, 0]
+          i, g = student.best_feature(X, y)
+          assert i == 0 and abs(g - 0.2781) < 1e-4, (i, g)
+      - name: "the floppy branch chooses the whiskers"
+        code: |
+          X = [[0, 0, 1], [0, 1, 0], [0, 0, 0], [0, 1, 0], [0, 1, 0]]
+          y = [1, 0, 0, 0, 0]
+          i, g = student.best_feature(X, y)
+          assert i == 2 and abs(g - 0.7219) < 1e-4, (i, g)
+      - name: "a tie goes to the smaller index"
+        code: |
+          i, g = student.best_feature([[1, 1], [0, 0]], [1, 0])
+          assert i == 0 and abs(g - 1) < 1e-12
+    hints:
+      - "Loop over `range(len(X[0]))` and compute the gain of each column."
+      - "Update the best only when a gain is strictly larger. Then ties keep the smaller index."
+    solution: |
+      ```python
+      import math
+
+
+      def entropy(labels):
+          if not labels:
+              return 0.0
+          p = sum(labels) / len(labels)
+          if p in (0, 1):
+              return 0.0
+          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+
+
+      def information_gain(labels, goes_left):
+          left = [y for y, g in zip(labels, goes_left) if g]
+          right = [y for y, g in zip(labels, goes_left) if not g]
+          n = len(labels)
+          return entropy(labels) - (len(left) / n * entropy(left) + len(right) / n * entropy(right))
+
+
+      def best_feature(X, y):
+          best = (None, -1.0)
+          for j in range(len(X[0])):
+              g = information_gain(y, [row[j] == 1 for row in X])
+              if g > best[1]:
+                  best = (j, g)
+          return best
+      ```
+      The starter always chose feature 0. This happens to be right at the root. In the floppy branch, the ear-shape feature is 0 for every example. Its
+      split sends nothing left, so its gain is 0, as the last check of exercise 1 showed.

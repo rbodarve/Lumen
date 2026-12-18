@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A feature 'colour' has the 5 values red, green, blue, black and white. How many binary features does one-hot encoding create?"
+    answer: ["5", "five"]
+    explain: "One binary feature per value. Exactly one of them is 1 in each row."
+
+  - id: q2
+    type: mcq
+    prompt: "Why should you not encode pointy = 1, floppy = 2, oval = 3 for a neural network?"
+    choices:
+      - "The network cannot read integers"
+      - "The network treats the numbers as an order and a distance"
+      - "It needs more memory than one-hot encoding"
+      - "Trees cannot split on it"
+    answer: 1
+    explain: "A weight times 3 is three times a weight times 1, so 'oval' would mean 'more' than 'pointy'. The values have no such order."
+
+  - id: q3
+    type: mcq
+    prompt: "A numeric feature has 50 different values in the training set. How many thresholds must the tree try at most?"
+    choices:
+      - "49"
+      - "50"
+      - "2,500"
+      - "As many as the step size allows"
+    answer: 0
+    explain: "Only the midpoints between neighbouring sorted values give different groups: at most 50 − 1."
+
+  - id: q4
+    type: mcq
+    prompt: "What does a leaf of a regression tree predict?"
+    choices:
+      - "The median of its training targets"
+      - "The mean of its training targets"
+      - "A line fitted to its examples"
+      - "The majority value"
+    answer: 1
+    explain: "The mean minimizes the squared error of the leaf. All examples that reach the leaf get the same prediction."
+
+  - id: q5
+    type: short
+    prompt: "A regression leaf holds the targets 4, 6 and 11. What does it predict?"
+    answer: ["7", "7.0"]
+    explain: "The mean: (4 + 6 + 11) / 3 = 7."
+
+  - id: q6
+    type: mcq
+    prompt: "The training targets of a regression tree lie between 10 and 50. What can it predict for a new example?"
+    choices:
+      - "Any number"
+      - "Only numbers between 10 and 50"
+      - "Only 10 or 50"
+      - "Only whole numbers"
+    answer: 1
+    explain: "Each prediction is the mean of some training targets, so it stays inside their range. Trees do not extrapolate."
