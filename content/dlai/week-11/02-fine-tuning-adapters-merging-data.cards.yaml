@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "LoRA"
+    back: "Freeze W; learn W' = W + (alpha/r) B A with rank r. Trainable: r (d_in + d_out). B starts at 0."
+  - id: c2
+    front: "Surgical fine-tuning"
+    back: "Inputs look different: tune early layers. Same inputs, different labels: tune late layers."
+  - id: c3
+    front: "Task vector"
+    back: "Fine-tuned weights minus base weights. Merging adds task vectors to the base model."
+  - id: c4
+    front: "Why plain averaging can fail"
+    back: "Different fine-tuned models may use the same weights for different jobs; the average blurs both."
+  - id: c5
+    front: "SERAC (model editing)"
+    back: "Edit memory + scope classifier + counterfactual model; the base model stays unchanged. Measure edit success and drawdown."
+  - id: c6
+    front: "Good synthetic data"
+    back: "Generate several and select; seed from real text; measure diversity; spell out the steps (e.g. partial products)."

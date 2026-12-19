@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Your compute budget grows four times. By the Chinchilla rule, how should model size and training tokens change?"
+    choices:
+      - "Model 4 times larger, same tokens"
+      - "Both twice as large"
+      - "Same model, 4 times more tokens"
+      - "Model 16 times larger, half the tokens"
+    answer: 1
+    explain: "C ≈ 6ND. Doubling both N and D multiplies C by 4: the compute-optimal split grows them together."
+
+  - id: q2
+    type: short
+    prompt: "A compute-optimal model has 10 billion parameters. About how many training tokens does the Chinchilla rule give? (in billions)"
+    answer: ["200", "200 billion", "200b", "200B"]
+    explain: "About 20 tokens per parameter: 20 × 10 billion = 200 billion tokens."
+
+  - id: q3
+    type: mcq
+    prompt: "You can now afford 5 times more training examples than before. What does the CMU data-quality study suggest?"
+    choices:
+      - "Keep only the top 10% of the data and repeat it more"
+      - "Add some slightly lower-quality data instead of repeating the best"
+      - "Remove the quality filter completely"
+      - "Quality filtering never matters for large models"
+    answer: 1
+    explain: "Each repeat of an example is worth less. With more compute, the best subset grew from the top 10% to 30% to 40%."
+
+  - id: q4
+    type: multi
+    prompt: "Which statements about model collapse are supported by the week's posts?"
+    choices:
+      - "Each generation under-samples rare examples"
+      - "Errors pile up from one generation to the next"
+      - "Mixing 10% original data limited the damage"
+      - "Any use of synthetic data causes collapse"
+    answer: [0, 1, 2]
+    explain: "OPT went from perplexity 34 to 53 on generated data only, 37 with 10% real data. Planned, filtered synthetic data is widely used."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does the goldfish loss choose masked tokens with a hash of the previous tokens, and not at random?"
+    choices:
+      - "Hashing is faster than drawing a random number for every token"
+      - "So a repeated passage is masked the same way each time"
+      - "Random masking would hurt the perplexity on new text more"
+      - "The hash also hides the training data from attackers"
+    answer: 1
+    explain: "With random masking, many repeats would still show every token. A fixed mask per context hides the same tokens each time."
+
+  - id: q6
+    type: mcq
+    prompt: "In DeepSeek-V3, why does a mixture of experts cost fewer operations per token than a dense model of the same total size?"
+    choices:
+      - "It uses 8-bit numbers"
+      - "Each token is processed by only some of the weights"
+      - "It skips the attention layers"
+      - "It trains on fewer tokens"
+    answer: 1
+    explain: "A router sends each token to a few experts. FP8 saves memory and time too, but it is a separate trick."

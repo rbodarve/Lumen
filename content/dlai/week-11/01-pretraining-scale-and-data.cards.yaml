@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Training compute of a transformer"
+    back: "C ≈ 6ND: N parameters, D training tokens (about 2 operations per parameter forward, 4 backward)."
+  - id: c2
+    front: "Chinchilla rule"
+    back: "For the least training compute, scale parameters and tokens together: about 20 tokens per parameter. Chinchilla: 70B, 1.4T tokens."
+  - id: c3
+    front: "Data quality vs compute"
+    back: "Repeated examples lose value. With more compute, keep more of the slightly worse data (top 10% → 30% → 40%)."
+  - id: c4
+    front: "Model collapse"
+    back: "Training each model on the previous model's output loses rare examples and piles up errors. Mixing in real data limits it."
+  - id: c5
+    front: "Memorization capacity"
+    back: "About 3.5-3.6 bits per parameter for GPT-style models. Once full, models start to generalize."
+  - id: c6
+    front: "Goldfish loss"
+    back: "Leave out of the loss the tokens picked by a hash of the preceding tokens, so repeated passages are never learned verbatim."

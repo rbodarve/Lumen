@@ -1,0 +1,115 @@
+exercises:
+  - id: e1
+    title: A LoRA layer
+    minutes: 20
+    prompt: |
+      Write two functions with NumPy:
+
+      - `lora_init(d_in, d_out, r, rng)` returns `(A, B)`: `A` has shape (r, d_in) with normal values times 0.01 (use `rng`), and
+        `B` has shape (d_out, r) and is all zeros.
+      - `lora_forward(x, W, A, B, alpha)` returns `x @ (W + (alpha / r) * B @ A).T`, where `r` is the number of rows of `A`.
+        `x` has shape (n, d_in) and `W` has shape (d_out, d_in).
+    starter: |
+      import numpy as np
+
+      def lora_init(d_in, d_out, r, rng):
+          return rng.normal(size=(r, d_in)), rng.normal(size=(d_out, r))
+
+      def lora_forward(x, W, A, B, alpha):
+          return x @ W.T
+    checks:
+      - name: "shapes and a zero B"
+        code: |
+          import numpy as np
+          A, B = student.lora_init(6, 4, 2, np.random.default_rng(0))
+          assert A.shape == (2, 6) and B.shape == (4, 2) and not B.any() and A.any()
+      - name: "a fresh adapter does not change the output"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          W, x = rng.normal(size=(4, 6)), rng.normal(size=(3, 6))
+          A, B = student.lora_init(6, 4, 2, rng)
+          assert np.allclose(student.lora_forward(x, W, A, B, alpha=16), x @ W.T)
+      - name: "a trained adapter adds (alpha/r) B A"
+        code: |
+          import numpy as np
+          W = np.zeros((2, 3)); A = np.array([[1., 0, 0], [0, 1, 0]]); B = np.array([[1., 0], [0, 2]])
+          x = np.array([[1., 1, 1]])
+          assert np.allclose(student.lora_forward(x, W, A, B, alpha=4), [[2., 4.]])
+    hints:
+      - "`np.zeros((d_out, r))` for B; `0.01 * rng.normal(size=(r, d_in))` for A."
+      - "`r = A.shape[0]`."
+    solution: |
+      ```python
+      import numpy as np
+
+      def lora_init(d_in, d_out, r, rng):
+          return 0.01 * rng.normal(size=(r, d_in)), np.zeros((d_out, r))
+
+      def lora_forward(x, W, A, B, alpha):
+          r = A.shape[0]
+          return x @ (W + (alpha / r) * B @ A).T
+      ```
+      In the last check, alpha / r = 2 and B A = [[1, 0, 0], [0, 2, 0]], so the output is 2 × [1, 2] = [2, 4]. In practice you never
+      form W + BA during training: compute `x @ W.T + (alpha / r) * (x @ A.T) @ B.T`, which is cheaper.
+
+  - id: e2
+    title: Merge with sparse task vectors
+    minutes: 20
+    prompt: |
+      Weights are 1-D NumPy arrays. Write two merges of several fine-tuned models of one base model:
+
+      - `merge_average(base, finetuned)` returns the plain average of the fine-tuned weights.
+      - `merge_sparse(base, finetuned, keep)` computes each task vector `t = f - base`, keeps only its `keep` entries with the largest
+        absolute value (the others become 0), and returns `base` plus the **sum** of the sparse task vectors.
+
+      `finetuned` is a list of arrays. You can assume no ties.
+    starter: |
+      import numpy as np
+
+      def merge_average(base, finetuned):
+          return base
+
+      def merge_sparse(base, finetuned, keep):
+          return np.mean(finetuned, axis=0)
+    checks:
+      - name: "plain average"
+        code: |
+          import numpy as np
+          base = np.zeros(4)
+          assert np.allclose(student.merge_average(base, [np.array([1., 0, 0, 0]), np.array([0., 0, 3, 0])]), [0.5, 0, 1.5, 0])
+      - name: "non-overlapping changes survive in full"
+        code: |
+          import numpy as np
+          base = np.array([1., 1, 1, 1])
+          f1 = base + np.array([2., 0.01, 0, 0])
+          f2 = base + np.array([0., 0, -3, 0.02])
+          assert np.allclose(student.merge_sparse(base, [f1, f2], keep=1), [3., 1, -2, 1])
+      - name: "keep = 2"
+        code: |
+          import numpy as np
+          base = np.zeros(5)
+          f = np.array([0.1, -4., 0.2, 3., 0.3])
+          assert np.allclose(student.merge_sparse(base, [f], keep=2), [0, -4., 0, 3., 0])
+    hints:
+      - "`np.argsort(np.abs(t))[-keep:]` gives the indices of the `keep` largest entries."
+      - "Start from `sparse = np.zeros_like(t)` and copy those entries."
+    solution: |
+      ```python
+      import numpy as np
+
+      def merge_average(base, finetuned):
+          return np.mean(finetuned, axis=0)
+
+      def merge_sparse(base, finetuned, keep):
+          merged = base.copy()
+          for f in finetuned:
+              t = f - base
+              idx = np.argsort(np.abs(t))[-keep:]
+              sparse = np.zeros_like(t)
+              sparse[idx] = t[idx]
+              merged += sparse
+          return merged
+      ```
+      In the second check the plain average gives [2, 1.005, -0.5, 1.01]: each task keeps only half of its change. The sparse merge keeps
+      both changes in full because they touch different weights. This is the idea behind Localize-and-Stitch and TIES.

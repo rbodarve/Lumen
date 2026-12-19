@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "A LoRA adapter of rank r = 16 is added to a 1024 × 4096 weight matrix. How many trainable parameters does it have?"
+    answer: ["81920", "81,920", "81 920"]
+    explain: "r (d_in + d_out) = 16 × (1024 + 4096) = 81,920, against 4.2 million for the full matrix."
+
+  - id: q2
+    type: mcq
+    prompt: "Why does LoRA initialize B to zero?"
+    choices:
+      - "To make the adapter smaller on disk"
+      - "So the fine-tuned model starts exactly as the pretrained model"
+      - "So that A receives no gradient"
+      - "To keep the rank of BA at r"
+    answer: 1
+    explain: "B = 0 makes BA = 0, so W' = W at the start. A is random, so B still gets a non-zero gradient."
+
+  - id: q3
+    type: mcq
+    prompt: "Your camera images are now blurrier than the pretraining images, but the classes are the same. Which layers does surgical fine-tuning suggest you tune?"
+    choices:
+      - "Only the last layer"
+      - "The early layers"
+      - "All layers equally"
+      - "None: use a merge instead"
+    answer: 1
+    explain: "A change in appearance is a change in low-level features, which the early layers compute."
+
+  - id: q4
+    type: mcq
+    prompt: "Why can plain weight averaging of two fine-tuned models hurt both tasks?"
+    choices:
+      - "Averaging changes the architecture"
+      - "The two models may use the same weights for different jobs"
+      - "Averaging removes the base model's weights"
+      - "Averaged weights are always too large"
+    answer: 1
+    explain: "If one model uses a region for HTML and the other for city names, the average does neither well. Localize-and-Stitch keeps regions apart."
+
+  - id: q5
+    type: multi
+    prompt: "How does SERAC update a fact?"
+    choices:
+      - "It stores the new fact in an edit memory"
+      - "A scope classifier decides whether a query concerns an edited fact"
+      - "It fine-tunes the base model on the new fact"
+      - "Unrelated queries still go to the unchanged base model"
+    answer: [0, 1, 3]
+    explain: "The base model is never changed; relevant queries go to a counterfactual model with the edit memory."
+
+  - id: q6
+    type: mcq
+    prompt: "Which way of making synthetic data best keeps the variety of real-world inputs?"
+    choices:
+      - "Ask one model to write 100,000 prompts about anything"
+      - "Prompt a model with one persona at a time, as a group member"
+      - "Turn each text of a large, varied real collection into prompts and answers"
+      - "Repeat the best synthetic examples several times"
+    answer: 2
+    explain: "AgentInstruct seeds from real text, so the data inherits its spread. Persona prompts alone gave average answers."

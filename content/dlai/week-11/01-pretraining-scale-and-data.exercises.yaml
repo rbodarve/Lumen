@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: Split a compute budget
+    minutes: 15
+    prompt: |
+      Write `chinchilla(C, tokens_per_param=20)`. It returns `(N, D)`: the number of parameters and of training tokens that use the
+      compute `C` (in floating point operations) with `C = 6 * N * D` and `D = tokens_per_param * N`.
+    starter: |
+      def chinchilla(C, tokens_per_param=20):
+          N = C / 6
+          return N, tokens_per_param * N
+    checks:
+      - name: "Chinchilla's own budget gives about 70B and 1.4T"
+        code: |
+          N, D = student.chinchilla(5.76e23)
+          assert 6.8e10 < N < 7.0e10 and 1.37e12 < D < 1.40e12
+      - name: "the budget is used exactly"
+        code: |
+          import math
+          N, D = student.chinchilla(1e21, tokens_per_param=50)
+          assert math.isclose(6 * N * D, 1e21, rel_tol=1e-9) and math.isclose(D, 50 * N)
+      - name: "four times the compute doubles both"
+        code: |
+          import math
+          N1, D1 = student.chinchilla(1e22)
+          N2, D2 = student.chinchilla(4e22)
+          assert math.isclose(N2, 2 * N1) and math.isclose(D2, 2 * D1)
+    hints:
+      - "Substitute D: C = 6 * N * (k * N) = 6k N²."
+      - "So N = sqrt(C / (6k))."
+    solution: |
+      ```python
+      import math
+
+      def chinchilla(C, tokens_per_param=20):
+          N = math.sqrt(C / (6 * tokens_per_param))
+          return N, tokens_per_param * N
+      ```
+      For C = 5.76e23: N ≈ 69 billion and D ≈ 1.39 trillion, the size of Chinchilla.
+
+  - id: e2
+    title: Simulate model collapse
+    minutes: 25
+    prompt: |
+      Each "model" is a normal distribution with a mean and a standard deviation. Generation 0 is N(0, 1), the real data.
+
+      Write `collapse(generations, n, real_fraction, rng)`. In each generation:
+
+      1. Draw `n` samples: `round(n * real_fraction)` from the real N(0, 1), the rest from the current model.
+      2. Fit the next model: the mean and the standard deviation (`np.std`) of those `n` samples.
+
+      Return the list of fitted standard deviations, one per generation. `rng` is a `np.random.Generator`; use it for all draws.
+    starter: |
+      import numpy as np
+
+      def collapse(generations, n, real_fraction, rng):
+          return [1.0] * generations
+    checks:
+      - name: "one value per generation"
+        code: |
+          import numpy as np
+          assert len(student.collapse(7, 20, 0.0, np.random.default_rng(0))) == 7
+      - name: "trained only on its own output, the model collapses"
+        code: |
+          import numpy as np
+          for seed in range(3):
+              assert student.collapse(500, 20, 0.0, np.random.default_rng(seed))[-1] < 0.05
+      - name: "10% real data keeps the spread"
+        code: |
+          import numpy as np
+          for seed in range(3):
+              assert student.collapse(500, 20, 0.1, np.random.default_rng(seed))[-1] > 0.25
+    hints:
+      - "`rng.normal(mu, sd, k)` draws k samples."
+      - "`np.concatenate` joins the model samples and the real samples."
+    solution: |
+      ```python
+      import numpy as np
+
+      def collapse(generations, n, real_fraction, rng):
+          mu, sd = 0.0, 1.0
+          n_real = round(n * real_fraction)
+          stds = []
+          for _ in range(generations):
+              x = np.concatenate([rng.normal(mu, sd, n - n_real), rng.normal(0.0, 1.0, n_real)])
+              mu, sd = x.mean(), x.std()
+              stds.append(sd)
+          return stds
+      ```
+      With 20 samples, the fitted spread is a little too small on average and noisy. The errors multiply over generations, and the spread
+      shrinks towards 0: the tails are lost first. Two real samples per generation keep pulling the spread back.
