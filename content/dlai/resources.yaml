@@ -127,7 +127,7 @@ resources:
     local_file: library/deeplearning-ai/nlp-guide.pdf   # save with your browser's "Print to PDF"
     notes: "About 5,500 words, last updated 2023-01-11 (dated: classic NLP before LLMs). Static page, prints fully."
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-ai-engineering-skills
     weeks: [18, 22, 24]
@@ -141,7 +141,7 @@ resources:
       02 software engineering fundamentals, 03 using coding agents, 04 shaping the build. The clickable
       skills map does not survive printing; the text does."
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-ai-notes-initialization
     weeks: [5]
@@ -155,7 +155,7 @@ resources:
     notes: "About 2,500 words (2019). Why initialization matters, vanishing/exploding gradients, Xavier/He.
       The interactive training widgets need the online page; the printed text and math stay."
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-ai-notes-optimization
     weeks: [5]
@@ -169,7 +169,7 @@ resources:
     notes: "About 3,000 words (2019). Loss and cost, gradient descent, learning rate, batch size, momentum,
       RMSprop, Adam. The interactive optimizer comparisons need the online page."
     cost: free
-    downloaded: false
+    downloaded: true
 
   # ---------- Video companions (online; watch on deeplearning.ai) ----------
   # Large specializations: follow only the modules matching the week's lessons.
@@ -807,7 +807,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/principal-component-analysis-can-negatively-impact-science.pdf   # save with your browser's "Print to PDF"
     published: '2023-03-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-linear-regression-straight-narrow
     weeks: [3]
@@ -819,7 +819,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/linear-regression-straight-narrow.pdf   # save with your browser's "Print to PDF"
     published: '2022-05-25'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells
     weeks: [4]
@@ -831,7 +831,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells.pdf   # save with your browser's "Print to PDF"
     published: '2025-04-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes
     weeks: [4]
@@ -843,7 +843,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes.pdf   # save with your browser's "Print to PDF"
     published: '2025-01-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-reinforcement-learning-from-human-feedback-to-train-robots
     weeks: [4]
@@ -855,7 +855,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/reinforcement-learning-from-human-feedback-to-train-robots.pdf   # save with your browser's "Print to PDF"
     published: '2023-07-12'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-reinforcement-learning-plus-transformers-equals-efficiency
     weeks: [4]
@@ -867,7 +867,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/reinforcement-learning-plus-transformers-equals-efficiency.pdf   # save with your browser's "Print to PDF"
     published: '2023-03-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-new-method-rapidly-trains-robots-in-the-real-world
     weeks: [4]
@@ -879,7 +879,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-new-method-rapidly-trains-robots-in-the-real-world.pdf   # save with your browser's "Print to PDF"
     published: '2023-03-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-robots-trained-in-lo-fi-simulation-perform-better-in-reality
     weeks: [4]
@@ -891,7 +891,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/robots-trained-in-lo-fi-simulation-perform-better-in-reality.pdf   # save with your browser's "Print to PDF"
     published: '2023-02-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-decision-trees-perform-best-on-most-tabular-data
     weeks: [4]
@@ -903,7 +903,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/decision-trees-perform-best-on-most-tabular-data.pdf   # save with your browser's "Print to PDF"
     published: '2022-11-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ensemble-models-simplified
     weeks: [4]
@@ -915,7 +915,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ensemble-models-simplified.pdf   # save with your browser's "Print to PDF"
     published: '2022-08-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-humanized-training-for-robot-arms
     weeks: [4]
@@ -927,7 +927,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/humanized-training-for-robot-arms.pdf   # save with your browser's "Print to PDF"
     published: '2022-07-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-tradeoffs-for-higher-accuracy
     weeks: [4]
@@ -939,7 +939,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/tradeoffs-for-higher-accuracy.pdf   # save with your browser's "Print to PDF"
     published: '2022-07-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-learning-after-overfitting
     weeks: [4]
@@ -951,7 +951,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/learning-after-overfitting.pdf   # save with your browser's "Print to PDF"
     published: '2022-04-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-fine-tune-your-fine-tuning
     weeks: [4]
@@ -963,7 +963,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/fine-tune-your-fine-tuning.pdf   # save with your browser's "Print to PDF"
     published: '2022-02-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-fake-faces-are-good-training-data
     weeks: [4]
@@ -975,7 +975,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/fake-faces-are-good-training-data.pdf   # save with your browser's "Print to PDF"
     published: '2022-02-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-why-active-learning-fails
     weeks: [4]
@@ -987,7 +987,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/why-active-learning-fails.pdf   # save with your browser's "Print to PDF"
     published: '2022-01-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-oddball-recognition
     weeks: [4]
@@ -999,7 +999,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/oddball-recognition.pdf   # save with your browser's "Print to PDF"
     published: '2021-10-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-more-thinking-solves-harder-problems
     weeks: [4]
@@ -1011,7 +1011,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/more-thinking-solves-harder-problems.pdf   # save with your browser's "Print to PDF"
     published: '2021-09-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-behavioral-cloning-shootout
     weeks: [4]
@@ -1023,7 +1023,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/behavioral-cloning-shootout.pdf   # save with your browser's "Print to PDF"
     published: '2021-07-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-pattern-for-efficient-learning
     weeks: [4]
@@ -1035,7 +1035,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/pattern-for-efficient-learning.pdf   # save with your browser's "Print to PDF"
     published: '2021-06-30'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-computers-making-computers
     weeks: [4]
@@ -1047,7 +1047,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/computers-making-computers.pdf   # save with your browser's "Print to PDF"
     published: '2021-06-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-facing-failure-to-generalize
     weeks: [4]
@@ -1059,7 +1059,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/facing-failure-to-generalize.pdf   # save with your browser's "Print to PDF"
     published: '2021-02-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-performance-guaranteed
     weeks: [4]
@@ -1071,7 +1071,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/performance-guaranteed.pdf   # save with your browser's "Print to PDF"
     published: '2021-02-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-striding-toward-the-minimum
     weeks: [4]
@@ -1083,7 +1083,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/striding-toward-the-minimum.pdf   # save with your browser's "Print to PDF"
     published: '2021-01-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-optimizer-shootout
     weeks: [4]
@@ -1095,7 +1095,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/optimizer-shootout.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-all-examples-are-not-equal
     weeks: [4]
@@ -1107,7 +1107,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/all-examples-are-not-equal.pdf   # save with your browser's "Print to PDF"
     published: '2020-08-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-when-optimization-is-suboptimal
     weeks: [4]
@@ -1119,7 +1119,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/when-optimization-is-suboptimal.pdf   # save with your browser's "Print to PDF"
     published: '2020-08-12'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-less-video-is-more-examples
     weeks: [4]
@@ -1131,7 +1131,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/less-video-is-more-examples.pdf   # save with your browser's "Print to PDF"
     published: '2020-07-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-augmentation-for-features
     weeks: [4]
@@ -1143,7 +1143,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/augmentation-for-features.pdf   # save with your browser's "Print to PDF"
     published: '2020-06-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-human-level-x-ray-diagnosis
     weeks: [4]
@@ -1155,7 +1155,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/human-level-x-ray-diagnosis.pdf   # save with your browser's "Print to PDF"
     published: '2020-05-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-moderating-the-ml-roller-coaster
     weeks: [4]
@@ -1167,7 +1167,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/moderating-the-ml-roller-coaster.pdf   # save with your browser's "Print to PDF"
     published: '2020-04-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-beyond-neural-architecture-search
     weeks: [4]
@@ -1179,7 +1179,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/beyond-neural-architecture-search.pdf   # save with your browser's "Print to PDF"
     published: '2020-04-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-optimize-your-training-parameters
     weeks: [4]
@@ -1191,7 +1191,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/optimize-your-training-parameters.pdf   # save with your browser's "Print to PDF"
     published: '2020-04-01'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-less-labels-more-learning
     weeks: [4]
@@ -1203,7 +1203,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/less-labels-more-learning.pdf   # save with your browser's "Print to PDF"
     published: '2020-03-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-neural-networks-generalize
     weeks: [4]
@@ -1215,7 +1215,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-neural-networks-generalize.pdf   # save with your browser's "Print to PDF"
     published: '2019-10-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-cracking-open-doctors-notes
     weeks: [4]
@@ -1227,7 +1227,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/cracking-open-doctors-notes.pdf   # save with your browser's "Print to PDF"
     published: '2019-10-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-scaling-bayes
     weeks: [4]
@@ -1239,7 +1239,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/scaling-bayes.pdf   # save with your browser's "Print to PDF"
     published: '2019-08-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-retrieval-for-rag-resistant-docs
     weeks: [18]
@@ -1251,7 +1251,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/retrieval-for-rag-resistant-docs.pdf   # save with your browser's "Print to PDF"
     published: '2026-11-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code
     weeks: [18]
@@ -1263,7 +1263,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code.pdf   # save with your browser's "Print to PDF"
     published: '2026-08-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-web-retrieval-flusters-llms
     weeks: [18]
@@ -1275,7 +1275,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/web-retrieval-flusters-llms.pdf   # save with your browser's "Print to PDF"
     published: '2026-07-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window
     weeks: [18]
@@ -1287,7 +1287,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window.pdf   # save with your browser's "Print to PDF"
     published: '2026-03-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents
     weeks: [18]
@@ -1299,7 +1299,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents.pdf   # save with your browser's "Print to PDF"
     published: '2026-01-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance
     weeks: [18]
@@ -1311,7 +1311,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance.pdf   # save with your browser's "Print to PDF"
     published: '2025-10-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters
     weeks: [18]
@@ -1323,7 +1323,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters.pdf   # save with your browser's "Print to PDF"
     published: '2024-10-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-method-to-process-large-spreadsheets-for-accurate-question-answering
     weeks: [18]
@@ -1335,7 +1335,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-method-to-process-large-spreadsheets-for-accurate-question-answering.pdf   # save with your browser's "Print to PDF"
     published: '2024-10-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-measuring-language-model-hallucinations-during-information-retrieval
     weeks: [18]
@@ -1347,7 +1347,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/measuring-language-model-hallucinations-during-information-retrieval.pdf   # save with your browser's "Print to PDF"
     published: '2024-09-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs
     weeks: [18]
@@ -1359,7 +1359,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs.pdf   # save with your browser's "Print to PDF"
     published: '2024-05-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval
     weeks: [18]
@@ -1371,7 +1371,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval.pdf   # save with your browser's "Print to PDF"
     published: '2024-04-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-swiss-army-llm
     weeks: [18]
@@ -1383,7 +1383,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/swiss-army-llm.pdf   # save with your browser's "Print to PDF"
     published: '2024-02-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting
     weeks: [18]
@@ -1395,7 +1395,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting.pdf   # save with your browser's "Print to PDF"
     published: '2023-10-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ai-generated-reference-text-improves-llm-output
     weeks: [18]
@@ -1407,7 +1407,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ai-generated-reference-text-improves-llm-output.pdf   # save with your browser's "Print to PDF"
     published: '2023-05-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-research-summary-automatic-prompt-engineer-ape
     weeks: [18]
@@ -1419,7 +1419,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/research-summary-automatic-prompt-engineer-ape.pdf   # save with your browser's "Print to PDF"
     published: '2023-04-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-small-language-models-can-perform-specialized-tasks
     weeks: [18]
@@ -1431,7 +1431,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-small-language-models-can-perform-specialized-tasks.pdf   # save with your browser's "Print to PDF"
     published: '2022-12-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-large-language-models-shrink
     weeks: [18]
@@ -1443,7 +1443,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/large-language-models-shrink.pdf   # save with your browser's "Print to PDF"
     published: '2021-12-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-this-chatbot-does-its-research
     weeks: [18]
@@ -1455,7 +1455,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/this-chatbot-does-its-research.pdf   # save with your browser's "Print to PDF"
     published: '2021-11-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ask-me-in-a-different-way
     weeks: [18]
@@ -1467,7 +1467,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ask-me-in-a-different-way.pdf   # save with your browser's "Print to PDF"
     published: '2021-09-01'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-helpful-neighbors
     weeks: [18]
@@ -1479,7 +1479,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/helpful-neighbors.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-bigger-corpora-better-answers
     weeks: [18]
@@ -1491,7 +1491,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/bigger-corpora-better-answers.pdf   # save with your browser's "Print to PDF"
     published: '2019-12-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-putting-text-generators-on-a-leash
     weeks: [18]
@@ -1503,7 +1503,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/putting-text-generators-on-a-leash.pdf   # save with your browser's "Print to PDF"
     published: '2019-10-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-communicating-agents-thoughts
     weeks: [21]
@@ -1515,7 +1515,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/communicating-agents-thoughts.pdf   # save with your browser's "Print to PDF"
     published: '2026-11-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-adaptive-memory-management
     weeks: [21]
@@ -1527,7 +1527,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/adaptive-memory-management.pdf   # save with your browser's "Print to PDF"
     published: '2026-11-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-context-engineering-for-images
     weeks: [21]
@@ -1539,7 +1539,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/context-engineering-for-images.pdf   # save with your browser's "Print to PDF"
     published: '2026-11-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-pick-the-right-tools-for-the-right-job
     weeks: [21]
@@ -1551,7 +1551,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/pick-the-right-tools-for-the-right-job.pdf   # save with your browser's "Print to PDF"
     published: '2026-10-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-agents-that-can-check-their-own-work-piece-by-piece
     weeks: [21]
@@ -1563,7 +1563,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/agents-that-can-check-their-own-work-piece-by-piece.pdf   # save with your browser's "Print to PDF"
     published: '2026-10-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-agents-work-better-when-they-can-pass-each-other-notes
     weeks: [21]
@@ -1575,7 +1575,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/agents-work-better-when-they-can-pass-each-other-notes.pdf   # save with your browser's "Print to PDF"
     published: '2026-09-25'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-even-agents-benefit-from-reminders
     weeks: [21]
@@ -1587,7 +1587,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/even-agents-benefit-from-reminders.pdf   # save with your browser's "Print to PDF"
     published: '2026-09-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-tool-for-better-context-management
     weeks: [21]
@@ -1599,7 +1599,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-tool-for-better-context-management.pdf   # save with your browser's "Print to PDF"
     published: '2026-09-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-llms-take-out-the-agents-trash
     weeks: [21]
@@ -1611,7 +1611,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/llms-take-out-the-agents-trash.pdf   # save with your browser's "Print to PDF"
     published: '2026-08-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions
     weeks: [21]
@@ -1623,7 +1623,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions.pdf   # save with your browser's "Print to PDF"
     published: '2026-03-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments
     weeks: [21]
@@ -1635,7 +1635,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments.pdf   # save with your browser's "Print to PDF"
     published: '2026-01-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data
     weeks: [21]
@@ -1647,7 +1647,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data.pdf   # save with your browser's "Print to PDF"
     published: '2025-10-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training
     weeks: [21]
@@ -1659,7 +1659,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training.pdf   # save with your browser's "Print to PDF"
     published: '2025-07-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail
     weeks: [21]
@@ -1671,7 +1671,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail.pdf   # save with your browser's "Print to PDF"
     published: '2025-07-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-scale-up-production-of-training-data-for-web-agents
     weeks: [21]
@@ -1683,7 +1683,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-scale-up-production-of-training-data-for-web-agents.pdf   # save with your browser's "Print to PDF"
     published: '2025-07-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery
     weeks: [21]
@@ -1695,7 +1695,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery.pdf   # save with your browser's "Print to PDF"
     published: '2025-03-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks
     weeks: [21]
@@ -1707,7 +1707,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks.pdf   # save with your browser's "Print to PDF"
     published: '2025-02-12'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ui-tars-shows-strong-computer-use-capabilities-in-benchmarks
     weeks: [21]
@@ -1719,7 +1719,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ui-tars-shows-strong-computer-use-capabilities-in-benchmarks.pdf   # save with your browser's "Print to PDF"
     published: '2025-02-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-agentic-workflow-generates-novel-scientific-research-papers
     weeks: [21]
@@ -1731,7 +1731,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/agentic-workflow-generates-novel-scientific-research-papers.pdf   # save with your browser's "Print to PDF"
     published: '2024-08-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow
     weeks: [21]
@@ -1743,7 +1743,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow.pdf   # save with your browser's "Print to PDF"
     published: '2024-08-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks
     weeks: [21]
@@ -1755,7 +1755,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks.pdf   # save with your browser's "Print to PDF"
     published: '2024-06-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-the-generative-agents-that-mimic-human-behavior-in-a-simulated-town
     weeks: [21]
@@ -1767,7 +1767,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/the-generative-agents-that-mimic-human-behavior-in-a-simulated-town.pdf   # save with your browser's "Print to PDF"
     published: '2023-08-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-facebook-chatbot
     weeks: [21]
@@ -1779,7 +1779,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/facebook-chatbot.pdf   # save with your browser's "Print to PDF"
     published: '2021-11-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai
     weeks: [24]
@@ -1791,7 +1791,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai.pdf   # save with your browser's "Print to PDF"
     published: '2025-08-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-openais-mle-bench-tests-ai-coding-agents
     weeks: [24]
@@ -1803,7 +1803,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/openais-mle-bench-tests-ai-coding-agents.pdf   # save with your browser's "Print to PDF"
     published: '2024-11-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-agents-come-to-speech-recognition
     weeks: [7]
@@ -1815,7 +1815,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/agents-come-to-speech-recognition.pdf   # save with your browser's "Print to PDF"
     published: '2026-08-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token
     weeks: [7]
@@ -1827,7 +1827,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token.pdf   # save with your browser's "Print to PDF"
     published: '2025-09-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens
     weeks: [7]
@@ -1839,7 +1839,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens.pdf   # save with your browser's "Print to PDF"
     published: '2025-09-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources
     weeks: [7]
@@ -1851,7 +1851,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources.pdf   # save with your browser's "Print to PDF"
     published: '2025-05-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation
     weeks: [7]
@@ -1863,7 +1863,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation.pdf   # save with your browser's "Print to PDF"
     published: '2025-04-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-mamba-a-new-approach-that-may-outperform-transformers
     weeks: [7]
@@ -1875,7 +1875,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/mamba-a-new-approach-that-may-outperform-transformers.pdf   # save with your browser's "Print to PDF"
     published: '2024-04-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-agent-develops-language-skills-through-simulated-exploration-tasks
     weeks: [7]
@@ -1887,7 +1887,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/agent-develops-language-skills-through-simulated-exploration-tasks.pdf   # save with your browser's "Print to PDF"
     published: '2024-03-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-find-new-strategies-to-accelerate-transformer-architecture
     weeks: [7]
@@ -1899,7 +1899,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-find-new-strategies-to-accelerate-transformer-architecture.pdf   # save with your browser's "Print to PDF"
     published: '2023-11-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-machine-learning-model-trained-to-translate-1-000-languages
     weeks: [7]
@@ -1911,7 +1911,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/machine-learning-model-trained-to-translate-1-000-languages.pdf   # save with your browser's "Print to PDF"
     published: '2022-11-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-nlp-model-translates-200-different-languages
     weeks: [7]
@@ -1923,7 +1923,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/nlp-model-translates-200-different-languages.pdf   # save with your browser's "Print to PDF"
     published: '2022-10-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ai-learns-to-mimic-conversational-pauses-and-interruptions
     weeks: [7]
@@ -1935,7 +1935,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ai-learns-to-mimic-conversational-pauses-and-interruptions.pdf   # save with your browser's "Print to PDF"
     published: '2022-10-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-pale-transformer
     weeks: [7]
@@ -1947,7 +1947,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/pale-transformer.pdf   # save with your browser's "Print to PDF"
     published: '2022-09-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-pile-on-the-layers
     weeks: [7]
@@ -1959,7 +1959,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/pile-on-the-layers.pdf   # save with your browser's "Print to PDF"
     published: '2022-06-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-from-sequences-to-symbols
     weeks: [7]
@@ -1971,7 +1971,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/from-sequences-to-symbols.pdf   # save with your browser's "Print to PDF"
     published: '2022-04-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-perceptrons-are-all-you-need
     weeks: [7]
@@ -1983,7 +1983,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/perceptrons-are-all-you-need.pdf   # save with your browser's "Print to PDF"
     published: '2021-09-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformers-smarter-than-you-think
     weeks: [7]
@@ -1995,7 +1995,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformers-smarter-than-you-think.pdf   # save with your browser's "Print to PDF"
     published: '2021-07-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-what-ai-knows-about-proteins
     weeks: [7]
@@ -2007,7 +2007,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/what-ai-knows-about-proteins.pdf   # save with your browser's "Print to PDF"
     published: '2021-06-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformer-variants-head-to-head
     weeks: [7]
@@ -2019,7 +2019,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformer-variants-head-to-head.pdf   # save with your browser's "Print to PDF"
     published: '2021-03-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-sharper-eyes-for-vision-language
     weeks: [7]
@@ -2031,7 +2031,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/sharper-eyes-for-vision-language.pdf   # save with your browser's "Print to PDF"
     published: '2021-02-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-better-zero-shot-translations
     weeks: [7]
@@ -2043,7 +2043,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/better-zero-shot-translations.pdf   # save with your browser's "Print to PDF"
     published: '2021-02-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-better-language-through-vision
     weeks: [7]
@@ -2055,7 +2055,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/better-language-through-vision.pdf   # save with your browser's "Print to PDF"
     published: '2021-02-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-the-measure-of-a-muppet
     weeks: [7]
@@ -2067,7 +2067,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/the-measure-of-a-muppet.pdf   # save with your browser's "Print to PDF"
     published: '2020-12-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-do-muppet-have-common-sense
     weeks: [7]
@@ -2079,7 +2079,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/do-muppet-have-common-sense.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformers-transformed
     weeks: [7]
@@ -2091,7 +2091,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformers-transformed.pdf   # save with your browser's "Print to PDF"
     published: '2020-03-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-upgrading-softmax
     weeks: [7]
@@ -2103,7 +2103,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/upgrading-softmax.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-neural-networks-study-math
     weeks: [7]
@@ -2115,7 +2115,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/neural-networks-study-math.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-language-modeling-on-one-gpu
     weeks: [7]
@@ -2127,7 +2127,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/language-modeling-on-one-gpu.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-finer-tuning
     weeks: [7]
@@ -2139,7 +2139,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/finer-tuning.pdf   # save with your browser's "Print to PDF"
     published: '2019-11-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-two-steps-to-better-summaries
     weeks: [7]
@@ -2151,7 +2151,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/two-steps-to-better-summaries.pdf   # save with your browser's "Print to PDF"
     published: '2019-10-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-speech-recognition-with-an-accent
     weeks: [7]
@@ -2163,7 +2163,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/speech-recognition-with-an-accent.pdf   # save with your browser's "Print to PDF"
     published: '2019-09-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-bert-is-back
     weeks: [7]
@@ -2175,7 +2175,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/bert-is-back.pdf   # save with your browser's "Print to PDF"
     published: '2019-08-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-llms-can-fine-tune-neural-networks
     weeks: [10]
@@ -2187,7 +2187,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/llms-can-fine-tune-neural-networks.pdf   # save with your browser's "Print to PDF"
     published: '2026-11-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-data-mixing-minus-the-guesswork
     weeks: [10]
@@ -2199,7 +2199,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/data-mixing-minus-the-guesswork.pdf   # save with your browser's "Print to PDF"
     published: '2026-10-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-better-reward-models-for-robots
     weeks: [11]
@@ -2211,7 +2211,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/better-reward-models-for-robots.pdf   # save with your browser's "Print to PDF"
     published: '2026-07-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-reinforcement-learning-with-hints
     weeks: [11]
@@ -2223,7 +2223,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/reinforcement-learning-with-hints.pdf   # save with your browser's "Print to PDF"
     published: '2026-06-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view
     weeks: [11]
@@ -2235,7 +2235,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view.pdf   # save with your browser's "Print to PDF"
     published: '2026-04-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs
     weeks: [11]
@@ -2247,7 +2247,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs.pdf   # save with your browser's "Print to PDF"
     published: '2026-04-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-canadian-researchers-find-capping-context-helps-models-better-retrieve-data
     weeks: [11]
@@ -2259,7 +2259,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/canadian-researchers-find-capping-context-helps-models-better-retrieve-data.pdf   # save with your browser's "Print to PDF"
     published: '2026-01-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples
     weeks: [11]
@@ -2271,7 +2271,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples.pdf   # save with your browser's "Print to PDF"
     published: '2025-12-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall
     weeks: [11]
@@ -2283,7 +2283,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall.pdf   # save with your browser's "Print to PDF"
     published: '2025-11-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions
     weeks: [11]
@@ -2295,7 +2295,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions.pdf   # save with your browser's "Print to PDF"
     published: '2025-10-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-new-technique-auto-selects-training-examples-to-speed-up-fine-tuning
     weeks: [11]
@@ -2307,7 +2307,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/new-technique-auto-selects-training-examples-to-speed-up-fine-tuning.pdf   # save with your browser's "Print to PDF"
     published: '2025-09-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets
     weeks: [11]
@@ -2319,7 +2319,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets.pdf   # save with your browser's "Print to PDF"
     published: '2025-08-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models
     weeks: [11]
@@ -2331,7 +2331,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models.pdf   # save with your browser's "Print to PDF"
     published: '2025-05-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning
     weeks: [11]
@@ -2343,7 +2343,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning.pdf   # save with your browser's "Print to PDF"
     published: '2025-05-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples
     weeks: [11]
@@ -2355,7 +2355,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples.pdf   # save with your browser's "Print to PDF"
     published: '2025-05-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-llms-learn-to-caption-images-video-and-audio-without-further-training
     weeks: [11]
@@ -2367,7 +2367,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/llms-learn-to-caption-images-video-and-audio-without-further-training.pdf   # save with your browser's "Print to PDF"
     published: '2025-04-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning
     weeks: [11]
@@ -2379,7 +2379,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning.pdf   # save with your browser's "Print to PDF"
     published: '2025-04-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction
     weeks: [11]
@@ -2391,7 +2391,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction.pdf   # save with your browser's "Print to PDF"
     published: '2025-02-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-active-inheritance-a-smarter-way-to-train-models-with-synthetic-data
     weeks: [11]
@@ -2403,7 +2403,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/active-inheritance-a-smarter-way-to-train-models-with-synthetic-data.pdf   # save with your browser's "Print to PDF"
     published: '2025-01-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning
     weeks: [11]
@@ -2415,7 +2415,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning.pdf   # save with your browser's "Print to PDF"
     published: '2025-01-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models
     weeks: [11]
@@ -2427,7 +2427,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models.pdf   # save with your browser's "Print to PDF"
     published: '2025-01-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-could-training-on-generated-output-doom-ais-future
     weeks: [11]
@@ -2439,7 +2439,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/could-training-on-generated-output-doom-ais-future.pdf   # save with your browser's "Print to PDF"
     published: '2024-10-30'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy
     weeks: [11]
@@ -2451,7 +2451,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy.pdf   # save with your browser's "Print to PDF"
     published: '2024-09-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-automated-method-organizes-large-datasets-for-more-representative-training-data
     weeks: [11]
@@ -2463,7 +2463,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/automated-method-organizes-large-datasets-for-more-representative-training-data.pdf   # save with your browser's "Print to PDF"
     published: '2024-09-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training
     weeks: [11]
@@ -2475,7 +2475,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training.pdf   # save with your browser's "Print to PDF"
     published: '2024-08-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets
     weeks: [11]
@@ -2487,7 +2487,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets.pdf   # save with your browser's "Print to PDF"
     published: '2024-07-31'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms
     weeks: [11]
@@ -2499,7 +2499,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms.pdf   # save with your browser's "Print to PDF"
     published: '2024-07-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-developed-automated-system-for-efficient-model-merging
     weeks: [11]
@@ -2511,7 +2511,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-developed-automated-system-for-efficient-model-merging.pdf   # save with your browser's "Print to PDF"
     published: '2024-07-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-better-teachers-make-better-students
     weeks: [11]
@@ -2523,7 +2523,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/better-teachers-make-better-students.pdf   # save with your browser's "Print to PDF"
     published: '2024-06-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback
     weeks: [11]
@@ -2535,7 +2535,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback.pdf   # save with your browser's "Print to PDF"
     published: '2024-04-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-toward-safer-more-helpful-models
     weeks: [11]
@@ -2547,7 +2547,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/toward-safer-more-helpful-models.pdf   # save with your browser's "Print to PDF"
     published: '2024-03-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-schooling-language-models-in-math
     weeks: [11]
@@ -2559,7 +2559,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/schooling-language-models-in-math.pdf   # save with your browser's "Print to PDF"
     published: '2024-03-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-human-feedback-without-reinforcement-learning
     weeks: [11]
@@ -2571,7 +2571,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/human-feedback-without-reinforcement-learning.pdf   # save with your browser's "Print to PDF"
     published: '2024-02-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems
     weeks: [11]
@@ -2583,7 +2583,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems.pdf   # save with your browser's "Print to PDF"
     published: '2024-01-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-gill-an-innovative-approach-to-multimodal-model-training
     weeks: [11]
@@ -2595,7 +2595,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/gill-an-innovative-approach-to-multimodal-model-training.pdf   # save with your browser's "Print to PDF"
     published: '2024-01-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-study-reveals-serious-defects-in-models-trained-on-their-own-content
     weeks: [11]
@@ -2607,7 +2607,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/study-reveals-serious-defects-in-models-trained-on-their-own-content.pdf   # save with your browser's "Print to PDF"
     published: '2023-10-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-surgical-fine-tuning-modifies-layers-based-on-data-differences
     weeks: [11]
@@ -2619,7 +2619,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/surgical-fine-tuning-modifies-layers-based-on-data-differences.pdf   # save with your browser's "Print to PDF"
     published: '2023-06-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-large-nlp-models-struggle-with-logical-reasoning
     weeks: [11]
@@ -2631,7 +2631,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/large-nlp-models-struggle-with-logical-reasoning.pdf   # save with your browser's "Print to PDF"
     published: '2023-02-01'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-finding-the-best-data-to-parameter-ratio-for-nlp-models
     weeks: [11]
@@ -2643,7 +2643,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/finding-the-best-data-to-parameter-ratio-for-nlp-models.pdf   # save with your browser's "Print to PDF"
     published: '2022-11-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-update-any-language-model
     weeks: [11]
@@ -2655,7 +2655,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/update-any-language-model.pdf   # save with your browser's "Print to PDF"
     published: '2022-09-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-the-limits-of-pretraining
     weeks: [11]
@@ -2667,7 +2667,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/the-limits-of-pretraining.pdf   # save with your browser's "Print to PDF"
     published: '2022-02-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-more-reliable-pretraining
     weeks: [11]
@@ -2679,7 +2679,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/more-reliable-pretraining.pdf   # save with your browser's "Print to PDF"
     published: '2021-08-25'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-rightsizing-neural-nets
     weeks: [11]
@@ -2691,7 +2691,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/rightsizing-neural-nets.pdf   # save with your browser's "Print to PDF"
     published: '2020-03-25'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-what-language-models-know
     weeks: [11]
@@ -2703,7 +2703,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/what-language-models-know.pdf   # save with your browser's "Print to PDF"
     published: '2019-09-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-single-decoder-turns-small-models-into-action
     weeks: [5]
@@ -2715,7 +2715,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-single-decoder-turns-small-models-into-action.pdf   # save with your browser's "Print to PDF"
     published: '2026-10-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-video-models-steer-robots
     weeks: [5]
@@ -2727,7 +2727,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/video-models-steer-robots.pdf   # save with your browser's "Print to PDF"
     published: '2026-10-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-planning-generated-images-in-stages
     weeks: [5]
@@ -2739,7 +2739,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/planning-generated-images-in-stages.pdf   # save with your browser's "Print to PDF"
     published: '2026-05-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting
     weeks: [5]
@@ -2751,7 +2751,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting.pdf   # save with your browser's "Print to PDF"
     published: '2026-05-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem
     weeks: [5]
@@ -2763,7 +2763,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem.pdf   # save with your browser's "Print to PDF"
     published: '2026-04-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects
     weeks: [5]
@@ -2775,7 +2775,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects.pdf   # save with your browser's "Print to PDF"
     published: '2026-03-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed
     weeks: [5]
@@ -2787,7 +2787,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed.pdf   # save with your browser's "Print to PDF"
     published: '2026-03-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze
     weeks: [5]
@@ -2799,7 +2799,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze.pdf   # save with your browser's "Print to PDF"
     published: '2025-12-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots
     weeks: [5]
@@ -2811,7 +2811,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots.pdf   # save with your browser's "Print to PDF"
     published: '2025-12-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions
     weeks: [5]
@@ -2823,7 +2823,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions.pdf   # save with your browser's "Print to PDF"
     published: '2025-10-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance
     weeks: [5]
@@ -2835,7 +2835,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance.pdf   # save with your browser's "Print to PDF"
     published: '2025-08-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs
     weeks: [5]
@@ -2847,7 +2847,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs.pdf   # save with your browser's "Print to PDF"
     published: '2025-08-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture
     weeks: [5]
@@ -2859,7 +2859,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture.pdf   # save with your browser's "Print to PDF"
     published: '2025-04-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-pretrained-embeddings-accelerate-diffusion-transformers-learning
     weeks: [5]
@@ -2871,7 +2871,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/pretrained-embeddings-accelerate-diffusion-transformers-learning.pdf   # save with your browser's "Print to PDF"
     published: '2025-03-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-x-clr-an-approach-to-contrastive-learning-for-better-vision-models
     weeks: [5]
@@ -2883,7 +2883,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/x-clr-an-approach-to-contrastive-learning-for-better-vision-models.pdf   # save with your browser's "Print to PDF"
     published: '2025-01-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-p0-a-machine-learning-system-for-household-robotics
     weeks: [5]
@@ -2895,7 +2895,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/p0-a-machine-learning-system-for-household-robotics.pdf   # save with your browser's "Print to PDF"
     published: '2024-11-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ai-creates-an-interactive-minecraft-like-world-in-real-time
     weeks: [5]
@@ -2907,7 +2907,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ai-creates-an-interactive-minecraft-like-world-in-real-time.pdf   # save with your browser's "Print to PDF"
     published: '2024-11-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators
     weeks: [5]
@@ -2919,7 +2919,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators.pdf   # save with your browser's "Print to PDF"
     published: '2024-10-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-efficient-subject-consistency-for-stable-diffusion
     weeks: [5]
@@ -2931,7 +2931,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/efficient-subject-consistency-for-stable-diffusion.pdf   # save with your browser's "Print to PDF"
     published: '2024-07-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-metas-emu-edit-improves-text-to-image-generation-with-task-classification
     weeks: [5]
@@ -2943,7 +2943,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/metas-emu-edit-improves-text-to-image-generation-with-task-classification.pdf   # save with your browser's "Print to PDF"
     published: '2024-05-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-3d-model-from-one-2d-image
     weeks: [5]
@@ -2955,7 +2955,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-3d-model-from-one-2d-image.pdf   # save with your browser's "Print to PDF"
     published: '2024-04-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-method-to-reduce-memory-needs-when-fine-tuning-ai-models
     weeks: [5]
@@ -2967,7 +2967,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-method-to-reduce-memory-needs-when-fine-tuning-ai-models.pdf   # save with your browser's "Print to PDF"
     published: '2024-02-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-wurstchen-a-speedy-high-quality-image-generation-breakthrough
     weeks: [5]
@@ -2979,7 +2979,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/wurstchen-a-speedy-high-quality-image-generation-breakthrough.pdf   # save with your browser's "Print to PDF"
     published: '2024-02-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole
     weeks: [5]
@@ -2991,7 +2991,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole.pdf   # save with your browser's "Print to PDF"
     published: '2023-12-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-multitask-vision-transformer
     weeks: [5]
@@ -3003,7 +3003,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/multitask-vision-transformer.pdf   # save with your browser's "Print to PDF"
     published: '2023-12-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion
     weeks: [5]
@@ -3015,7 +3015,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion.pdf   # save with your browser's "Print to PDF"
     published: '2023-11-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-openai-researchers-improved-text-to-image-prompt-following-with-generated-captions
     weeks: [5]
@@ -3027,7 +3027,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/openai-researchers-improved-text-to-image-prompt-following-with-generated-captions.pdf   # save with your browser's "Print to PDF"
     published: '2023-11-01'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-new-understanding-whats-happening-inside-transformers
     weeks: [5]
@@ -3039,7 +3039,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/new-understanding-whats-happening-inside-transformers.pdf   # save with your browser's "Print to PDF"
     published: '2023-09-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-convnext-v2-the-new-model-family-that-boosts-convnet-performance
     weeks: [5]
@@ -3051,7 +3051,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/convnext-v2-the-new-model-family-that-boosts-convnet-performance.pdf   # save with your browser's "Print to PDF"
     published: '2023-09-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size
     weeks: [5]
@@ -3063,7 +3063,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size.pdf   # save with your browser's "Print to PDF"
     published: '2023-08-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-new-class-of-diffusion-models-based-on-the-transformer-architecture
     weeks: [5]
@@ -3075,7 +3075,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-new-class-of-diffusion-models-based-on-the-transformer-architecture.pdf   # save with your browser's "Print to PDF"
     published: '2023-08-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters
     weeks: [5]
@@ -3087,7 +3087,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters.pdf   # save with your browser's "Print to PDF"
     published: '2023-07-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-instructpix2pix-for-text-to-image-editing-explained
     weeks: [5]
@@ -3099,7 +3099,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/instructpix2pix-for-text-to-image-editing-explained.pdf   # save with your browser's "Print to PDF"
     published: '2023-05-31'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-dreamfusion-generates-3d-images-from-text
     weeks: [5]
@@ -3111,7 +3111,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-dreamfusion-generates-3d-images-from-text.pdf   # save with your browser's "Print to PDF"
     published: '2023-05-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-training-on-a-single-loss-function-improves-multimodal-ai
     weeks: [5]
@@ -3123,7 +3123,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/training-on-a-single-loss-function-improves-multimodal-ai.pdf   # save with your browser's "Print to PDF"
     published: '2023-03-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-new-method-removes-useless-machine-learning-data
     weeks: [5]
@@ -3135,7 +3135,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/new-method-removes-useless-machine-learning-data.pdf   # save with your browser's "Print to PDF"
     published: '2023-02-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-improved-unsupervised-learning-for-semantic-segmentation
     weeks: [5]
@@ -3147,7 +3147,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/improved-unsupervised-learning-for-semantic-segmentation.pdf   # save with your browser's "Print to PDF"
     published: '2023-01-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformers-predict-future-video-frames
     weeks: [5]
@@ -3159,7 +3159,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformers-predict-future-video-frames.pdf   # save with your browser's "Print to PDF"
     published: '2022-12-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-using-nerf-algorithms-to-quickly-generate-new-3d-views
     weeks: [5]
@@ -3171,7 +3171,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/using-nerf-algorithms-to-quickly-generate-new-3d-views.pdf   # save with your browser's "Print to PDF"
     published: '2022-11-30'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-formula-for-training-vision-transformers
     weeks: [5]
@@ -3183,7 +3183,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-formula-for-training-vision-transformers.pdf   # save with your browser's "Print to PDF"
     published: '2022-09-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-new-ml-method-produces-image-mattes-easier
     weeks: [5]
@@ -3195,7 +3195,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/new-ml-method-produces-image-mattes-easier.pdf   # save with your browser's "Print to PDF"
     published: '2022-09-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformer-object
     weeks: [5]
@@ -3207,7 +3207,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformer-object.pdf   # save with your browser's "Print to PDF"
     published: '2022-08-31'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-learning-from-metadata
     weeks: [5]
@@ -3219,7 +3219,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/learning-from-metadata.pdf   # save with your browser's "Print to PDF"
     published: '2022-07-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-who-was-that-masked-input
     weeks: [5]
@@ -3231,7 +3231,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/who-was-that-masked-input.pdf   # save with your browser's "Print to PDF"
     published: '2022-07-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-transformer-for-graphs
     weeks: [5]
@@ -3243,7 +3243,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-transformer-for-graphs.pdf   # save with your browser's "Print to PDF"
     published: '2022-06-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-tech-imitates-life-life-imitates-art
     weeks: [5]
@@ -3255,7 +3255,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/tech-imitates-life-life-imitates-art.pdf   # save with your browser's "Print to PDF"
     published: '2022-06-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-upgrade-for-vision-transformers
     weeks: [5]
@@ -3267,7 +3267,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/upgrade-for-vision-transformers.pdf   # save with your browser's "Print to PDF"
     published: '2022-05-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-image-generation-probabilities
     weeks: [5]
@@ -3279,7 +3279,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/image-generation-probabilities.pdf   # save with your browser's "Print to PDF"
     published: '2022-05-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-less-data-for-vision-transformers
     weeks: [5]
@@ -3291,7 +3291,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/less-data-for-vision-transformers.pdf   # save with your browser's "Print to PDF"
     published: '2022-05-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-more-realistic-pictures-from-text
     weeks: [5]
@@ -3303,7 +3303,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/more-realistic-pictures-from-text.pdf   # save with your browser's "Print to PDF"
     published: '2022-04-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-who-needs-training
     weeks: [5]
@@ -3315,7 +3315,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/who-needs-training.pdf   # save with your browser's "Print to PDF"
     published: '2022-03-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformers-see-in-3d
     weeks: [5]
@@ -3327,7 +3327,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformers-see-in-3d.pdf   # save with your browser's "Print to PDF"
     published: '2022-01-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-high-accuracy-at-low-power
     weeks: [5]
@@ -3339,7 +3339,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/high-accuracy-at-low-power.pdf   # save with your browser's "Print to PDF"
     published: '2022-01-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-more-learning-with-less-memory
     weeks: [5]
@@ -3351,7 +3351,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/more-learning-with-less-memory.pdf   # save with your browser's "Print to PDF"
     published: '2022-01-12'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-image-transformations-unmasked
     weeks: [5]
@@ -3363,7 +3363,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/image-transformations-unmasked.pdf   # save with your browser's "Print to PDF"
     published: '2021-12-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-reinforcement-learning-transformed
     weeks: [5]
@@ -3375,7 +3375,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/reinforcement-learning-transformed.pdf   # save with your browser's "Print to PDF"
     published: '2021-12-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-graph-neural-networks
     weeks: [6]
@@ -3387,7 +3387,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/graph-neural-networks.pdf   # save with your browser's "Print to PDF"
     published: '2021-12-01'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-richer-video-representations
     weeks: [6]
@@ -3399,7 +3399,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/richer-video-representations.pdf   # save with your browser's "Print to PDF"
     published: '2021-11-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-different-strokes-for-robot-folks
     weeks: [6]
@@ -3411,7 +3411,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/different-strokes-for-robot-folks.pdf   # save with your browser's "Print to PDF"
     published: '2021-10-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-solve-rl-with-this-one-weird-trick
     weeks: [6]
@@ -3423,7 +3423,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/solve-rl-with-this-one-weird-trick.pdf   # save with your browser's "Print to PDF"
     published: '2021-08-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-upgrade-for-relu
     weeks: [6]
@@ -3435,7 +3435,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/upgrade-for-relu.pdf   # save with your browser's "Print to PDF"
     published: '2021-08-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-revenge-of-the-perceptrons
     weeks: [6]
@@ -3447,7 +3447,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/revenge-of-the-perceptrons.pdf   # save with your browser's "Print to PDF"
     published: '2021-08-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-i-know-it-when-i-see-it
     weeks: [6]
@@ -3459,7 +3459,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/i-know-it-when-i-see-it.pdf   # save with your browser's "Print to PDF"
     published: '2021-07-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-synthetic-videos-on-the-double
     weeks: [6]
@@ -3471,7 +3471,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/synthetic-videos-on-the-double.pdf   # save with your browser's "Print to PDF"
     published: '2021-06-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-one-model-for-vision-language
     weeks: [6]
@@ -3483,7 +3483,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/one-model-for-vision-language.pdf   # save with your browser's "Print to PDF"
     published: '2021-06-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-what-machines-want-to-see
     weeks: [6]
@@ -3495,7 +3495,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/what-machines-want-to-see.pdf   # save with your browser's "Print to PDF"
     published: '2021-05-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-image-generation-transformed-3
     weeks: [6]
@@ -3507,7 +3507,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/image-generation-transformed-3.pdf   # save with your browser's "Print to PDF"
     published: '2021-04-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-attention-for-image-generation
     weeks: [6]
@@ -3519,7 +3519,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/attention-for-image-generation.pdf   # save with your browser's "Print to PDF"
     published: '2021-04-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-pretraining-on-uncurated-data
     weeks: [6]
@@ -3531,7 +3531,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/pretraining-on-uncurated-data.pdf   # save with your browser's "Print to PDF"
     published: '2021-04-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-same-patient-different-views
     weeks: [6]
@@ -3543,7 +3543,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/same-patient-different-views.pdf   # save with your browser's "Print to PDF"
     published: '2021-03-31'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-vision-models-get-some-attention
     weeks: [6]
@@ -3555,7 +3555,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/vision-models-get-some-attention.pdf   # save with your browser's "Print to PDF"
     published: '2021-03-31'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-good-labels-for-cropped-images
     weeks: [6]
@@ -3567,7 +3567,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/good-labels-for-cropped-images.pdf   # save with your browser's "Print to PDF"
     published: '2021-03-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-imagenet-performance-no-panacea
     weeks: [6]
@@ -3579,7 +3579,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/imagenet-performance-no-panacea.pdf   # save with your browser's "Print to PDF"
     published: '2021-03-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-images-from-noise
     weeks: [6]
@@ -3591,7 +3591,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/images-from-noise.pdf   # save with your browser's "Print to PDF"
     published: '2021-01-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-adversarial-helper
     weeks: [6]
@@ -3603,7 +3603,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/adversarial-helper.pdf   # save with your browser's "Print to PDF"
     published: '2021-01-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-its-a-small-world-model-after-all
     weeks: [6]
@@ -3615,7 +3615,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/its-a-small-world-model-after-all.pdf   # save with your browser's "Print to PDF"
     published: '2021-01-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-learning-from-words-and-pictures
     weeks: [6]
@@ -3627,7 +3627,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/learning-from-words-and-pictures.pdf   # save with your browser's "Print to PDF"
     published: '2020-12-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-life-is-easier-for-big-networks
     weeks: [6]
@@ -3639,7 +3639,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/life-is-easier-for-big-networks.pdf   # save with your browser's "Print to PDF"
     published: '2020-11-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-what-one-neuron-knows
     weeks: [6]
@@ -3651,7 +3651,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/what-one-neuron-knows.pdf   # save with your browser's "Print to PDF"
     published: '2020-10-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-gans-for-smaller-data
     weeks: [6]
@@ -3663,7 +3663,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/gans-for-smaller-data.pdf   # save with your browser's "Print to PDF"
     published: '2020-10-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-more-efficient-action-recognition
     weeks: [6]
@@ -3675,7 +3675,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/more-efficient-action-recognition.pdf   # save with your browser's "Print to PDF"
     published: '2020-10-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-making-gans-more-inclusive
     weeks: [6]
@@ -3687,7 +3687,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/making-gans-more-inclusive.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-30'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-fewer-labels-more-learning
     weeks: [6]
@@ -3699,7 +3699,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/fewer-labels-more-learning.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-dropout-with-a-difference
     weeks: [6]
@@ -3711,7 +3711,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/dropout-with-a-difference.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-experience-counts
     weeks: [6]
@@ -3723,7 +3723,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/experience-counts.pdf   # save with your browser's "Print to PDF"
     published: '2020-08-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-same-job-different-scenery
     weeks: [6]
@@ -3735,7 +3735,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/same-job-different-scenery.pdf   # save with your browser's "Print to PDF"
     published: '2020-08-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transforming-pixels
     weeks: [6]
@@ -3747,7 +3747,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transforming-pixels.pdf   # save with your browser's "Print to PDF"
     published: '2020-08-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-eyes-on-the-prize
     weeks: [6]
@@ -3759,7 +3759,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/eyes-on-the-prize.pdf   # save with your browser's "Print to PDF"
     published: '2020-07-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-seeing-straight-at-any-rotation
     weeks: [6]
@@ -3771,7 +3771,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/seeing-straight-at-any-rotation.pdf   # save with your browser's "Print to PDF"
     published: '2020-07-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-computer-vision-transformed
     weeks: [6]
@@ -3783,7 +3783,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/computer-vision-transformed.pdf   # save with your browser's "Print to PDF"
     published: '2020-07-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-visual-strategies-for-rl
     weeks: [6]
@@ -3795,7 +3795,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/visual-strategies-for-rl.pdf   # save with your browser's "Print to PDF"
     published: '2020-06-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-when-models-take-shortcuts
     weeks: [6]
@@ -3807,7 +3807,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/when-models-take-shortcuts.pdf   # save with your browser's "Print to PDF"
     published: '2020-06-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-small-data-the-simple-way
     weeks: [6]
@@ -3819,7 +3819,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/small-data-the-simple-way.pdf   # save with your browser's "Print to PDF"
     published: '2020-05-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-flexible-teachers-smarter-students
     weeks: [6]
@@ -3831,7 +3831,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/flexible-teachers-smarter-students.pdf   # save with your browser's "Print to PDF"
     published: '2020-05-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-rl-and-feature-extraction-combined
     weeks: [6]
@@ -3843,7 +3843,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/rl-and-feature-extraction-combined.pdf   # save with your browser's "Print to PDF"
     published: '2020-05-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-fake-detector
     weeks: [6]
@@ -3855,7 +3855,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/fake-detector.pdf   # save with your browser's "Print to PDF"
     published: '2020-05-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-preserving-detail-in-image-inputs
     weeks: [6]
@@ -3867,7 +3867,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/preserving-detail-in-image-inputs.pdf   # save with your browser's "Print to PDF"
     published: '2020-04-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-outside-the-norm
     weeks: [6]
@@ -3879,7 +3879,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/outside-the-norm.pdf   # save with your browser's "Print to PDF"
     published: '2020-04-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-self-supervised-simplicity
     weeks: [6]
@@ -3891,7 +3891,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/self-supervised-simplicity.pdf   # save with your browser's "Print to PDF"
     published: '2020-03-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-old-tools-for-new-synths
     weeks: [6]
@@ -3903,7 +3903,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/old-tools-for-new-synths.pdf   # save with your browser's "Print to PDF"
     published: '2020-02-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-protein-shapes-revealed
     weeks: [6]
@@ -3915,7 +3915,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/protein-shapes-revealed.pdf   # save with your browser's "Print to PDF"
     published: '2020-02-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-better-than-backprop
     weeks: [6]
@@ -3927,7 +3927,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/better-than-backprop.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-two-way-winner
     weeks: [6]
@@ -3939,7 +3939,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/two-way-winner.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-easy-on-the-eyes
     weeks: [6]
@@ -3951,7 +3951,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/easy-on-the-eyes.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-different-skills-from-different-demos
     weeks: [6]
@@ -3963,7 +3963,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/different-skills-from-different-demos.pdf   # save with your browser's "Print to PDF"
     published: '2019-12-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-self-training-for-sharper-vision
     weeks: [6]
@@ -3975,7 +3975,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/self-training-for-sharper-vision.pdf   # save with your browser's "Print to PDF"
     published: '2019-12-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-seeing-the-world-blindfolded
     weeks: [6]
@@ -3987,7 +3987,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/seeing-the-world-blindfolded.pdf   # save with your browser's "Print to PDF"
     published: '2019-12-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-melding-transformers-with-rl
     weeks: [6]
@@ -3999,7 +3999,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/melding-transformers-with-rl.pdf   # save with your browser's "Print to PDF"
     published: '2019-11-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-beyond-the-bounding-box
     weeks: [6]
@@ -4011,7 +4011,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/beyond-the-bounding-box.pdf   # save with your browser's "Print to PDF"
     published: '2019-11-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-convolution-revolution
     weeks: [6]
@@ -4023,7 +4023,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/convolution-revolution.pdf   # save with your browser's "Print to PDF"
     published: '2019-11-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-working-through-uncertainty
     weeks: [6]
@@ -4035,7 +4035,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/working-through-uncertainty.pdf   # save with your browser's "Print to PDF"
     published: '2019-09-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-measuring-real-behavior-in-ai-videos
     weeks: [22]
@@ -4047,7 +4047,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/measuring-real-behavior-in-ai-videos.pdf   # save with your browser's "Print to PDF"
     published: '2026-12-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-deepseeks-flash-leapfrogs-pro-again
     weeks: [22]
@@ -4059,7 +4059,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/deepseeks-flash-leapfrogs-pro-again.pdf   # save with your browser's "Print to PDF"
     published: '2026-10-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-to-secure-agents-for-the-masses
     weeks: [22]
@@ -4071,7 +4071,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-to-secure-agents-for-the-masses.pdf   # save with your browser's "Print to PDF"
     published: '2026-09-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-simpler-method-to-monitor-models
     weeks: [22]
@@ -4083,7 +4083,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-simpler-method-to-monitor-models.pdf   # save with your browser's "Print to PDF"
     published: '2026-09-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-claudes-watermarks-work
     weeks: [22]
@@ -4095,7 +4095,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-claudes-watermarks-work.pdf   # save with your browser's "Print to PDF"
     published: '2026-08-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-full-accounting-of-models-gpu-use
     weeks: [22]
@@ -4107,7 +4107,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-full-accounting-of-models-gpu-use.pdf   # save with your browser's "Print to PDF"
     published: '2026-07-31'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-measuring-models-manipulation
     weeks: [22]
@@ -4119,7 +4119,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/measuring-models-manipulation.pdf   # save with your browser's "Print to PDF"
     published: '2026-07-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-deepseeks-dspark-gains-velocity
     weeks: [22]
@@ -4131,7 +4131,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/deepseeks-dspark-gains-velocity.pdf   # save with your browser's "Print to PDF"
     published: '2026-07-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-large-model-ai-for-apple-devices
     weeks: [22]
@@ -4143,7 +4143,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/large-model-ai-for-apple-devices.pdf   # save with your browser's "Print to PDF"
     published: '2026-06-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-agentic-tests-beyond-the-bug-hunt
     weeks: [22]
@@ -4155,7 +4155,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/agentic-tests-beyond-the-bug-hunt.pdf   # save with your browser's "Print to PDF"
     published: '2026-06-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-fine-tuning-llms-to-expand-on-summaries-unearths-pretraining-texts
     weeks: [22]
@@ -4167,7 +4167,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/fine-tuning-llms-to-expand-on-summaries-unearths-pretraining-texts.pdf   # save with your browser's "Print to PDF"
     published: '2026-06-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-toward-agent-benchmarks-that-reflect-human-work
     weeks: [22]
@@ -4179,7 +4179,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/toward-agent-benchmarks-that-reflect-human-work.pdf   # save with your browser's "Print to PDF"
     published: '2026-05-22'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-large-language-models-can-drift-drift-from-helpful-personas-to-harmful-ones-but-new-research-aims-to-stabilize-them
     weeks: [22]
@@ -4191,7 +4191,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/large-language-models-can-drift-drift-from-helpful-personas-to-harmful-ones-but-new-research-aims-to-stabilize-them.pdf   # save with your browser's "Print to PDF"
     published: '2026-04-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-stanford-and-together-ai-researchers-chart-edge-models-performance-in-intelligence-per-watt
     weeks: [22]
@@ -4203,7 +4203,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/stanford-and-together-ai-researchers-chart-edge-models-performance-in-intelligence-per-watt.pdf   # save with your browser's "Print to PDF"
     published: '2026-02-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-liquid-ais-small-reasoning-model-mixes-attention-with-convolutional-layers-for-efficiency
     weeks: [22]
@@ -4215,7 +4215,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/liquid-ais-small-reasoning-model-mixes-attention-with-convolutional-layers-for-efficiency.pdf   # save with your browser's "Print to PDF"
     published: '2026-02-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-mistral-uses-cascade-distillation-on-mistral-3-to-build-ministral-family
     weeks: [22]
@@ -4227,7 +4227,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/mistral-uses-cascade-distillation-on-mistral-3-to-build-ministral-family.pdf   # save with your browser's "Print to PDF"
     published: '2026-02-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-stanford-researchers-coin-molochs-bargain-show-fine-tuning-can-affect-social-values
     weeks: [22]
@@ -4239,7 +4239,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/stanford-researchers-coin-molochs-bargain-show-fine-tuning-can-affect-social-values.pdf   # save with your browser's "Print to PDF"
     published: '2026-01-30'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-openai-fine-tuned-a-version-of-gpt-5-to-confess-when-it-was-breaking-the-rules
     weeks: [22]
@@ -4251,7 +4251,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/openai-fine-tuned-a-version-of-gpt-5-to-confess-when-it-was-breaking-the-rules.pdf   # save with your browser's "Print to PDF"
     published: '2026-01-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-identifying-persona-vectors-allows-ai-model-builders-to-edit-out-sycophancy-hallucinations-and-more
     weeks: [22]
@@ -4263,7 +4263,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/identifying-persona-vectors-allows-ai-model-builders-to-edit-out-sycophancy-hallucinations-and-more.pdf   # save with your browser's "Print to PDF"
     published: '2025-11-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-google-researchers-released-vaultgemma-an-open-weights-model-redacting-personal-information
     weeks: [22]
@@ -4275,7 +4275,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/google-researchers-released-vaultgemma-an-open-weights-model-redacting-personal-information.pdf   # save with your browser's "Print to PDF"
     published: '2025-11-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-deepseek-v3-2-exp-streamlines-processing-using-a-lightning-indexer-boosting-efficiency
     weeks: [22]
@@ -4287,7 +4287,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/deepseek-v3-2-exp-streamlines-processing-using-a-lightning-indexer-boosting-efficiency.pdf   # save with your browser's "Print to PDF"
     published: '2025-10-15'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-alibabas-new-model-uses-hybrid-attention-layers-and-a-sparse-moe-architecture-for-speed-and-performance
     weeks: [22]
@@ -4299,7 +4299,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/alibabas-new-model-uses-hybrid-attention-layers-and-a-sparse-moe-architecture-for-speed-and-performance.pdf   # save with your browser's "Print to PDF"
     published: '2025-09-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-meta-releases-llamafirewall-an-open-source-defense-against-ai-hijacking
     weeks: [22]
@@ -4311,7 +4311,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/meta-releases-llamafirewall-an-open-source-defense-against-ai-hijacking.pdf   # save with your browser's "Print to PDF"
     published: '2025-09-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-anthropic-made-llms-choose-between-failing-and-misbehaving-and-they-blackmailed-executives
     weeks: [22]
@@ -4323,7 +4323,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/anthropic-made-llms-choose-between-failing-and-misbehaving-and-they-blackmailed-executives.pdf   # save with your browser's "Print to PDF"
     published: '2025-07-09'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-anthropic-finds-chain-of-thought-reasoning-traces-may-omit-key-influences
     weeks: [22]
@@ -4335,7 +4335,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/anthropic-finds-chain-of-thought-reasoning-traces-may-omit-key-influences.pdf   # save with your browser's "Print to PDF"
     published: '2025-07-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-at-microsoft-and-tsinghua-propose-1-58-bit-ai-model-that-rivals-full-precision-competitors
     weeks: [22]
@@ -4347,7 +4347,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-at-microsoft-and-tsinghua-propose-1-58-bit-ai-model-that-rivals-full-precision-competitors.pdf   # save with your browser's "Print to PDF"
     published: '2025-06-25'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-storm-processes-fewer-tokens-and-still-beats-gpt-4o-on-video-understanding-benchmarks
     weeks: [22]
@@ -4359,7 +4359,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/storm-processes-fewer-tokens-and-still-beats-gpt-4o-on-video-understanding-benchmarks.pdf   # save with your browser's "Print to PDF"
     published: '2025-06-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-columbia-university-researchers-show-how-to-trick-trusting-ai-agents-with-poisoned-links
     weeks: [22]
@@ -4371,7 +4371,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/columbia-university-researchers-show-how-to-trick-trusting-ai-agents-with-poisoned-links.pdf   # save with your browser's "Print to PDF"
     published: '2025-06-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-microsoft-researchers-show-that-heavily-quantized-versions-of-llama-can-perform-as-well-as-near-full-precision
     weeks: [22]
@@ -4383,7 +4383,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/microsoft-researchers-show-that-heavily-quantized-versions-of-llama-can-perform-as-well-as-near-full-precision.pdf   # save with your browser's "Print to PDF"
     published: '2025-05-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-introduce-shortcut-models-to-speed-up-diffusion
     weeks: [22]
@@ -4395,7 +4395,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-introduce-shortcut-models-to-speed-up-diffusion.pdf   # save with your browser's "Print to PDF"
     published: '2025-03-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-expose-ai-models-deceptive-behaviors
     weeks: [22]
@@ -4407,7 +4407,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-expose-ai-models-deceptive-behaviors.pdf   # save with your browser's "Print to PDF"
     published: '2025-01-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-compact-ai-models-redefine-efficiency-bringing-advanced-capabilities-to-everyday-devices
     weeks: [22]
@@ -4419,7 +4419,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/compact-ai-models-redefine-efficiency-bringing-advanced-capabilities-to-everyday-devices.pdf   # save with your browser's "Print to PDF"
     published: '2024-12-25'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-memory-method-that-reduces-hallucinations-in-llms
     weeks: [22]
@@ -4431,7 +4431,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-memory-method-that-reduces-hallucinations-in-llms.pdf   # save with your browser's "Print to PDF"
     published: '2024-12-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-new-e-dpo-method-strengthens-defenses-against-jailbreak-prompts
     weeks: [22]
@@ -4443,7 +4443,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/new-e-dpo-method-strengthens-defenses-against-jailbreak-prompts.pdf   # save with your browser's "Print to PDF"
     published: '2024-12-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-reduce-transformer-training-costs-by-20-with-minimal-performance-loss
     weeks: [22]
@@ -4455,7 +4455,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-reduce-transformer-training-costs-by-20-with-minimal-performance-loss.pdf   # save with your browser's "Print to PDF"
     published: '2024-11-20'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-the-problem-with-benchmark-contamination-in-ai
     weeks: [22]
@@ -4467,7 +4467,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/the-problem-with-benchmark-contamination-in-ai.pdf   # save with your browser's "Print to PDF"
     published: '2024-10-30'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-googles-gemma-scope-probes-how-large-language-models-think
     weeks: [22]
@@ -4479,7 +4479,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/googles-gemma-scope-probes-how-large-language-models-think.pdf   # save with your browser's "Print to PDF"
     published: '2024-09-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-artprompt-a-technique-that-exploits-ascii-art-to-bypass-llm-safety-measures
     weeks: [22]
@@ -4491,7 +4491,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/artprompt-a-technique-that-exploits-ascii-art-to-bypass-llm-safety-measures.pdf   # save with your browser's "Print to PDF"
     published: '2024-08-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-oxford-scientists-propose-effective-method-to-detect-ai-hallucinations
     weeks: [22]
@@ -4503,7 +4503,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/oxford-scientists-propose-effective-method-to-detect-ai-hallucinations.pdf   # save with your browser's "Print to PDF"
     published: '2024-07-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-24-hours-on-an-old-consumer-gpu
     weeks: [22]
@@ -4515,7 +4515,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/24-hours-on-an-old-consumer-gpu.pdf   # save with your browser's "Print to PDF"
     published: '2024-07-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-for-faster-diffusion-think-a-gan
     weeks: [23]
@@ -4527,7 +4527,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/for-faster-diffusion-think-a-gan.pdf   # save with your browser's "Print to PDF"
     published: '2024-06-19'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-deja-vu-a-method-that-boosts-llm-speed-by-activating-only-essential-neural-parts
     weeks: [23]
@@ -4539,7 +4539,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/deja-vu-a-method-that-boosts-llm-speed-by-activating-only-essential-neural-parts.pdf   # save with your browser's "Print to PDF"
     published: '2024-05-08'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-frugalgpt-a-method-to-cut-ai-costs-and-maintain-quality
     weeks: [23]
@@ -4551,7 +4551,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/frugalgpt-a-method-to-cut-ai-costs-and-maintain-quality.pdf   # save with your browser's "Print to PDF"
     published: '2024-03-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-devise-pruning-method-that-boosts-ai-speed
     weeks: [23]
@@ -4563,7 +4563,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-devise-pruning-method-that-boosts-ai-speed.pdf   # save with your browser's "Print to PDF"
     published: '2024-02-28'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ai-models-show-promise-in-understanding-human-beliefs-research-reveals
     weeks: [23]
@@ -4575,7 +4575,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ai-models-show-promise-in-understanding-human-beliefs-research-reveals.pdf   # save with your browser's "Print to PDF"
     published: '2024-02-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-researchers-showed-how-gpt-4-can-deceive-users-without-being-prompted-to-do-so-explicitly
     weeks: [23]
@@ -4587,7 +4587,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/researchers-showed-how-gpt-4-can-deceive-users-without-being-prompted-to-do-so-explicitly.pdf   # save with your browser's "Print to PDF"
     published: '2024-01-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-children-and-people-with-darker-skin-face-higher-street-risks-with-object-detectors-research-finds
     weeks: [23]
@@ -4599,7 +4599,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/children-and-people-with-darker-skin-face-higher-street-risks-with-object-detectors-research-finds.pdf   # save with your browser's "Print to PDF"
     published: '2023-12-06'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-research-shows-that-training-on-larger-datasets-can-increase-social-bias
     weeks: [23]
@@ -4611,7 +4611,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/research-shows-that-training-on-larger-datasets-can-increase-social-bias.pdf   # save with your browser's "Print to PDF"
     published: '2023-10-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-the-paella-model-for-fast-image-generation-explained
     weeks: [23]
@@ -4623,7 +4623,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/the-paella-model-for-fast-image-generation-explained.pdf   # save with your browser's "Print to PDF"
     published: '2023-06-14'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-alphatensor-for-faster-matrix-multiplication-explained
     weeks: [23]
@@ -4635,7 +4635,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/alphatensor-for-faster-matrix-multiplication-explained.pdf   # save with your browser's "Print to PDF"
     published: '2023-06-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-how-to-run-pilotnet-on-a-raspberry-pi-pico-microcontroller
     weeks: [23]
@@ -4647,7 +4647,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/how-to-run-pilotnet-on-a-raspberry-pi-pico-microcontroller.pdf   # save with your browser's "Print to PDF"
     published: '2023-05-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-glaze-tool-prevents-ai-from-learning-an-artists-style
     weeks: [23]
@@ -4659,7 +4659,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/glaze-tool-prevents-ai-from-learning-an-artists-style.pdf   # save with your browser's "Print to PDF"
     published: '2023-05-10'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-spotting-similarities-between-generated-images-and-data
     weeks: [23]
@@ -4671,7 +4671,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/spotting-similarities-between-generated-images-and-data.pdf   # save with your browser's "Print to PDF"
     published: '2023-04-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-techniques-to-tell-when-youre-reading-ai-generated-text
     weeks: [23]
@@ -4683,7 +4683,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/techniques-to-tell-when-youre-reading-ai-generated-text.pdf   # save with your browser's "Print to PDF"
     published: '2023-04-12'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-research-helps-ai-chatbots-be-more-truthful-and-less-hateful
     weeks: [23]
@@ -4695,7 +4695,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/research-helps-ai-chatbots-be-more-truthful-and-less-hateful.pdf   # save with your browser's "Print to PDF"
     published: '2023-01-26'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-correct-n-contrast
     weeks: [23]
@@ -4707,7 +4707,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/correct-n-contrast.pdf   # save with your browser's "Print to PDF"
     published: '2022-08-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-choose-the-right-annotators
     weeks: [23]
@@ -4719,7 +4719,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/choose-the-right-annotators.pdf   # save with your browser's "Print to PDF"
     published: '2022-08-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-right-sizing-confidence
     weeks: [23]
@@ -4731,7 +4731,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/right-sizing-confidence.pdf   # save with your browser's "Print to PDF"
     published: '2022-06-01'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-efficiency-experts
     weeks: [23]
@@ -4743,7 +4743,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/efficiency-experts.pdf   # save with your browser's "Print to PDF"
     published: '2022-04-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-transformer-speed-up-sped-up
     weeks: [23]
@@ -4755,7 +4755,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/transformer-speed-up-sped-up.pdf   # save with your browser's "Print to PDF"
     published: '2021-10-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-crawl-the-web-absorb-the-bias
     weeks: [23]
@@ -4767,7 +4767,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/crawl-the-web-absorb-the-bias.pdf   # save with your browser's "Print to PDF"
     published: '2021-10-13'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-sharper-attention
     weeks: [23]
@@ -4779,7 +4779,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/sharper-attention.pdf   # save with your browser's "Print to PDF"
     published: '2021-08-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-smaller-models-bigger-biases
     weeks: [23]
@@ -4791,7 +4791,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/smaller-models-bigger-biases.pdf   # save with your browser's "Print to PDF"
     published: '2021-08-07'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-toward-better-video-search
     weeks: [23]
@@ -4803,7 +4803,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/toward-better-video-search.pdf   # save with your browser's "Print to PDF"
     published: '2021-04-21'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-bigger-faster-transformers
     weeks: [23]
@@ -4815,7 +4815,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/bigger-faster-transformers.pdf   # save with your browser's "Print to PDF"
     published: '2021-02-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-a-privacy-threat-revealed
     weeks: [23]
@@ -4827,7 +4827,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/a-privacy-threat-revealed.pdf   # save with your browser's "Print to PDF"
     published: '2021-02-03'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-selective-attention
     weeks: [23]
@@ -4839,7 +4839,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/selective-attention.pdf   # save with your browser's "Print to PDF"
     published: '2020-11-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-deepfakes-are-heartless
     weeks: [23]
@@ -4851,7 +4851,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/deepfakes-are-heartless.pdf   # save with your browser's "Print to PDF"
     published: '2020-11-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-the-telltale-artifact
     weeks: [23]
@@ -4863,7 +4863,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/the-telltale-artifact.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-30'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-more-efficient-transformers
     weeks: [23]
@@ -4875,7 +4875,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/more-efficient-transformers.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-23'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-the-transformation-continues
     weeks: [23]
@@ -4887,7 +4887,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/the-transformation-continues.pdf   # save with your browser's "Print to PDF"
     published: '2020-09-02'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-untitled-5
     weeks: [23]
@@ -4899,7 +4899,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/untitled-5.pdf   # save with your browser's "Print to PDF"
     published: '2020-08-12'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-cats-cured-of-covid
     weeks: [23]
@@ -4911,7 +4911,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/cats-cured-of-covid.pdf   # save with your browser's "Print to PDF"
     published: '2020-08-05'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-misleading-metrics
     weeks: [23]
@@ -4923,7 +4923,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/misleading-metrics.pdf   # save with your browser's "Print to PDF"
     published: '2020-06-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-build-once-run-anywhere
     weeks: [23]
@@ -4935,7 +4935,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/build-once-run-anywhere.pdf   # save with your browser's "Print to PDF"
     published: '2020-06-24'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-gender-bender
     weeks: [23]
@@ -4947,7 +4947,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/gender-bender.pdf   # save with your browser's "Print to PDF"
     published: '2020-06-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-choosing-words-carefully
     weeks: [23]
@@ -4959,7 +4959,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/choosing-words-carefully.pdf   # save with your browser's "Print to PDF"
     published: '2020-06-17'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-toward-open-domain-chatbots
     weeks: [23]
@@ -4971,7 +4971,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/toward-open-domain-chatbots.pdf   # save with your browser's "Print to PDF"
     published: '2020-05-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-x-marks-the-dataset
     weeks: [23]
@@ -4983,7 +4983,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/x-marks-the-dataset.pdf   # save with your browser's "Print to PDF"
     published: '2020-03-18'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-text-to-speech-in-parallel
     weeks: [23]
@@ -4995,7 +4995,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/text-to-speech-in-parallel.pdf   # save with your browser's "Print to PDF"
     published: '2020-01-29'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-keeping-the-facts-straight
     weeks: [23]
@@ -5007,7 +5007,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/keeping-the-facts-straight.pdf   # save with your browser's "Print to PDF"
     published: '2019-12-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-bias-fighter
     weeks: [23]
@@ -5019,7 +5019,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/bias-fighter.pdf   # save with your browser's "Print to PDF"
     published: '2019-12-04'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-bias-goes-undercover
     weeks: [23]
@@ -5031,7 +5031,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/bias-goes-undercover.pdf   # save with your browser's "Print to PDF"
     published: '2019-11-27'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-high-accuracy-low-compute
     weeks: [23]
@@ -5043,7 +5043,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/high-accuracy-low-compute.pdf   # save with your browser's "Print to PDF"
     published: '2019-10-16'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-ai-knows-who-labeled-the-data
     weeks: [23]
@@ -5055,7 +5055,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/ai-knows-who-labeled-the-data.pdf   # save with your browser's "Print to PDF"
     published: '2019-09-25'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-leveling-the-playing-field
     weeks: [23]
@@ -5067,7 +5067,7 @@ resources:
     local_file: library/deeplearning-ai/the-batch/leveling-the-playing-field.pdf   # save with your browser's "Print to PDF"
     published: '2019-09-11'
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: tb-honey-i-shrunk-the-network
     weeks: [23]
@@ -5079,4 +5079,4 @@ resources:
     local_file: library/deeplearning-ai/the-batch/honey-i-shrunk-the-network.pdf   # save with your browser's "Print to PDF"
     published: '2019-09-04'
     cost: free
-    downloaded: false
+    downloaded: true

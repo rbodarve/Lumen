@@ -4,386 +4,386 @@ Then set `downloaded: true` for that id in content/dlai/resources.yaml (or ask C
 
 
 ## Week 3
-- [ ] https://www.deeplearning.ai/the-batch/linear-regression-straight-narrow -> `library/deeplearning-ai/the-batch/linear-regression-straight-narrow.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/principal-component-analysis-can-negatively-impact-science -> `library/deeplearning-ai/the-batch/principal-component-analysis-can-negatively-impact-science.pdf`
+- [x] https://www.deeplearning.ai/the-batch/linear-regression-straight-narrow -> `library/deeplearning-ai/the-batch/linear-regression-straight-narrow.pdf`
+- [x] https://www.deeplearning.ai/the-batch/principal-component-analysis-can-negatively-impact-science -> `library/deeplearning-ai/the-batch/principal-component-analysis-can-negatively-impact-science.pdf`
 
 ## Week 4
-- [ ] https://www.deeplearning.ai/the-batch/a-new-method-rapidly-trains-robots-in-the-real-world -> `library/deeplearning-ai/the-batch/a-new-method-rapidly-trains-robots-in-the-real-world.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/all-examples-are-not-equal -> `library/deeplearning-ai/the-batch/all-examples-are-not-equal.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/augmentation-for-features -> `library/deeplearning-ai/the-batch/augmentation-for-features.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/behavioral-cloning-shootout -> `library/deeplearning-ai/the-batch/behavioral-cloning-shootout.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/beyond-neural-architecture-search -> `library/deeplearning-ai/the-batch/beyond-neural-architecture-search.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/computers-making-computers -> `library/deeplearning-ai/the-batch/computers-making-computers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/cracking-open-doctors-notes -> `library/deeplearning-ai/the-batch/cracking-open-doctors-notes.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/decision-trees-perform-best-on-most-tabular-data -> `library/deeplearning-ai/the-batch/decision-trees-perform-best-on-most-tabular-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ensemble-models-simplified -> `library/deeplearning-ai/the-batch/ensemble-models-simplified.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/facing-failure-to-generalize -> `library/deeplearning-ai/the-batch/facing-failure-to-generalize.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/fake-faces-are-good-training-data -> `library/deeplearning-ai/the-batch/fake-faces-are-good-training-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/fine-tune-your-fine-tuning -> `library/deeplearning-ai/the-batch/fine-tune-your-fine-tuning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-neural-networks-generalize -> `library/deeplearning-ai/the-batch/how-neural-networks-generalize.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/human-level-x-ray-diagnosis -> `library/deeplearning-ai/the-batch/human-level-x-ray-diagnosis.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/humanized-training-for-robot-arms -> `library/deeplearning-ai/the-batch/humanized-training-for-robot-arms.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/learning-after-overfitting -> `library/deeplearning-ai/the-batch/learning-after-overfitting.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/less-labels-more-learning -> `library/deeplearning-ai/the-batch/less-labels-more-learning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/less-video-is-more-examples -> `library/deeplearning-ai/the-batch/less-video-is-more-examples.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/moderating-the-ml-roller-coaster -> `library/deeplearning-ai/the-batch/moderating-the-ml-roller-coaster.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/more-thinking-solves-harder-problems -> `library/deeplearning-ai/the-batch/more-thinking-solves-harder-problems.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/oddball-recognition -> `library/deeplearning-ai/the-batch/oddball-recognition.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/optimize-your-training-parameters -> `library/deeplearning-ai/the-batch/optimize-your-training-parameters.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/optimizer-shootout -> `library/deeplearning-ai/the-batch/optimizer-shootout.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/pattern-for-efficient-learning -> `library/deeplearning-ai/the-batch/pattern-for-efficient-learning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/performance-guaranteed -> `library/deeplearning-ai/the-batch/performance-guaranteed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/reinforcement-learning-from-human-feedback-to-train-robots -> `library/deeplearning-ai/the-batch/reinforcement-learning-from-human-feedback-to-train-robots.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/reinforcement-learning-plus-transformers-equals-efficiency -> `library/deeplearning-ai/the-batch/reinforcement-learning-plus-transformers-equals-efficiency.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes -> `library/deeplearning-ai/the-batch/researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/robots-trained-in-lo-fi-simulation-perform-better-in-reality -> `library/deeplearning-ai/the-batch/robots-trained-in-lo-fi-simulation-perform-better-in-reality.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/scaling-bayes -> `library/deeplearning-ai/the-batch/scaling-bayes.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/striding-toward-the-minimum -> `library/deeplearning-ai/the-batch/striding-toward-the-minimum.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/tradeoffs-for-higher-accuracy -> `library/deeplearning-ai/the-batch/tradeoffs-for-higher-accuracy.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells -> `library/deeplearning-ai/the-batch/transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/when-optimization-is-suboptimal -> `library/deeplearning-ai/the-batch/when-optimization-is-suboptimal.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/why-active-learning-fails -> `library/deeplearning-ai/the-batch/why-active-learning-fails.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-new-method-rapidly-trains-robots-in-the-real-world -> `library/deeplearning-ai/the-batch/a-new-method-rapidly-trains-robots-in-the-real-world.pdf`
+- [x] https://www.deeplearning.ai/the-batch/all-examples-are-not-equal -> `library/deeplearning-ai/the-batch/all-examples-are-not-equal.pdf`
+- [x] https://www.deeplearning.ai/the-batch/augmentation-for-features -> `library/deeplearning-ai/the-batch/augmentation-for-features.pdf`
+- [x] https://www.deeplearning.ai/the-batch/behavioral-cloning-shootout -> `library/deeplearning-ai/the-batch/behavioral-cloning-shootout.pdf`
+- [x] https://www.deeplearning.ai/the-batch/beyond-neural-architecture-search -> `library/deeplearning-ai/the-batch/beyond-neural-architecture-search.pdf`
+- [x] https://www.deeplearning.ai/the-batch/computers-making-computers -> `library/deeplearning-ai/the-batch/computers-making-computers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/cracking-open-doctors-notes -> `library/deeplearning-ai/the-batch/cracking-open-doctors-notes.pdf`
+- [x] https://www.deeplearning.ai/the-batch/decision-trees-perform-best-on-most-tabular-data -> `library/deeplearning-ai/the-batch/decision-trees-perform-best-on-most-tabular-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ensemble-models-simplified -> `library/deeplearning-ai/the-batch/ensemble-models-simplified.pdf`
+- [x] https://www.deeplearning.ai/the-batch/facing-failure-to-generalize -> `library/deeplearning-ai/the-batch/facing-failure-to-generalize.pdf`
+- [x] https://www.deeplearning.ai/the-batch/fake-faces-are-good-training-data -> `library/deeplearning-ai/the-batch/fake-faces-are-good-training-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/fine-tune-your-fine-tuning -> `library/deeplearning-ai/the-batch/fine-tune-your-fine-tuning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-neural-networks-generalize -> `library/deeplearning-ai/the-batch/how-neural-networks-generalize.pdf`
+- [x] https://www.deeplearning.ai/the-batch/human-level-x-ray-diagnosis -> `library/deeplearning-ai/the-batch/human-level-x-ray-diagnosis.pdf`
+- [x] https://www.deeplearning.ai/the-batch/humanized-training-for-robot-arms -> `library/deeplearning-ai/the-batch/humanized-training-for-robot-arms.pdf`
+- [x] https://www.deeplearning.ai/the-batch/learning-after-overfitting -> `library/deeplearning-ai/the-batch/learning-after-overfitting.pdf`
+- [x] https://www.deeplearning.ai/the-batch/less-labels-more-learning -> `library/deeplearning-ai/the-batch/less-labels-more-learning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/less-video-is-more-examples -> `library/deeplearning-ai/the-batch/less-video-is-more-examples.pdf`
+- [x] https://www.deeplearning.ai/the-batch/moderating-the-ml-roller-coaster -> `library/deeplearning-ai/the-batch/moderating-the-ml-roller-coaster.pdf`
+- [x] https://www.deeplearning.ai/the-batch/more-thinking-solves-harder-problems -> `library/deeplearning-ai/the-batch/more-thinking-solves-harder-problems.pdf`
+- [x] https://www.deeplearning.ai/the-batch/oddball-recognition -> `library/deeplearning-ai/the-batch/oddball-recognition.pdf`
+- [x] https://www.deeplearning.ai/the-batch/optimize-your-training-parameters -> `library/deeplearning-ai/the-batch/optimize-your-training-parameters.pdf`
+- [x] https://www.deeplearning.ai/the-batch/optimizer-shootout -> `library/deeplearning-ai/the-batch/optimizer-shootout.pdf`
+- [x] https://www.deeplearning.ai/the-batch/pattern-for-efficient-learning -> `library/deeplearning-ai/the-batch/pattern-for-efficient-learning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/performance-guaranteed -> `library/deeplearning-ai/the-batch/performance-guaranteed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/reinforcement-learning-from-human-feedback-to-train-robots -> `library/deeplearning-ai/the-batch/reinforcement-learning-from-human-feedback-to-train-robots.pdf`
+- [x] https://www.deeplearning.ai/the-batch/reinforcement-learning-plus-transformers-equals-efficiency -> `library/deeplearning-ai/the-batch/reinforcement-learning-plus-transformers-equals-efficiency.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes -> `library/deeplearning-ai/the-batch/researchers-used-deep-learning-and-an-evolutionary-algorithm-to-design-chips-in-minutes.pdf`
+- [x] https://www.deeplearning.ai/the-batch/robots-trained-in-lo-fi-simulation-perform-better-in-reality -> `library/deeplearning-ai/the-batch/robots-trained-in-lo-fi-simulation-perform-better-in-reality.pdf`
+- [x] https://www.deeplearning.ai/the-batch/scaling-bayes -> `library/deeplearning-ai/the-batch/scaling-bayes.pdf`
+- [x] https://www.deeplearning.ai/the-batch/striding-toward-the-minimum -> `library/deeplearning-ai/the-batch/striding-toward-the-minimum.pdf`
+- [x] https://www.deeplearning.ai/the-batch/tradeoffs-for-higher-accuracy -> `library/deeplearning-ai/the-batch/tradeoffs-for-higher-accuracy.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells -> `library/deeplearning-ai/the-batch/transformers-outperform-decision-trees-at-predicting-unlabeled-spreadsheet-cells.pdf`
+- [x] https://www.deeplearning.ai/the-batch/when-optimization-is-suboptimal -> `library/deeplearning-ai/the-batch/when-optimization-is-suboptimal.pdf`
+- [x] https://www.deeplearning.ai/the-batch/why-active-learning-fails -> `library/deeplearning-ai/the-batch/why-active-learning-fails.pdf`
 
 ## Week 5
-- [ ] https://www.deeplearning.ai/ai-notes/initialization/index.html -> `library/deeplearning-ai/ai-notes-initialization.pdf`
-- [ ] https://www.deeplearning.ai/ai-notes/optimization/index.html -> `library/deeplearning-ai/ai-notes-optimization.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-3d-model-from-one-2d-image -> `library/deeplearning-ai/the-batch/a-3d-model-from-one-2d-image.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem -> `library/deeplearning-ai/the-batch/a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-formula-for-training-vision-transformers -> `library/deeplearning-ai/the-batch/a-formula-for-training-vision-transformers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-method-to-reduce-memory-needs-when-fine-tuning-ai-models -> `library/deeplearning-ai/the-batch/a-method-to-reduce-memory-needs-when-fine-tuning-ai-models.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-new-class-of-diffusion-models-based-on-the-transformer-architecture -> `library/deeplearning-ai/the-batch/a-new-class-of-diffusion-models-based-on-the-transformer-architecture.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-single-decoder-turns-small-models-into-action -> `library/deeplearning-ai/the-batch/a-single-decoder-turns-small-models-into-action.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-transformer-for-graphs -> `library/deeplearning-ai/the-batch/a-transformer-for-graphs.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ai-creates-an-interactive-minecraft-like-world-in-real-time -> `library/deeplearning-ai/the-batch/ai-creates-an-interactive-minecraft-like-world-in-real-time.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs -> `library/deeplearning-ai/the-batch/alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects -> `library/deeplearning-ai/the-batch/apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/convnext-v2-the-new-model-family-that-boosts-convnet-performance -> `library/deeplearning-ai/the-batch/convnext-v2-the-new-model-family-that-boosts-convnet-performance.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/efficient-subject-consistency-for-stable-diffusion -> `library/deeplearning-ai/the-batch/efficient-subject-consistency-for-stable-diffusion.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size -> `library/deeplearning-ai/the-batch/flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots -> `library/deeplearning-ai/the-batch/google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/high-accuracy-at-low-power -> `library/deeplearning-ai/the-batch/high-accuracy-at-low-power.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-dreamfusion-generates-3d-images-from-text -> `library/deeplearning-ai/the-batch/how-dreamfusion-generates-3d-images-from-text.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole -> `library/deeplearning-ai/the-batch/i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/image-generation-probabilities -> `library/deeplearning-ai/the-batch/image-generation-probabilities.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/image-transformations-unmasked -> `library/deeplearning-ai/the-batch/image-transformations-unmasked.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/improved-unsupervised-learning-for-semantic-segmentation -> `library/deeplearning-ai/the-batch/improved-unsupervised-learning-for-semantic-segmentation.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed -> `library/deeplearning-ai/the-batch/inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/instructpix2pix-for-text-to-image-editing-explained -> `library/deeplearning-ai/the-batch/instructpix2pix-for-text-to-image-editing-explained.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/learning-from-metadata -> `library/deeplearning-ai/the-batch/learning-from-metadata.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/less-data-for-vision-transformers -> `library/deeplearning-ai/the-batch/less-data-for-vision-transformers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance -> `library/deeplearning-ai/the-batch/metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/metas-emu-edit-improves-text-to-image-generation-with-task-classification -> `library/deeplearning-ai/the-batch/metas-emu-edit-improves-text-to-image-generation-with-task-classification.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions -> `library/deeplearning-ai/the-batch/molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/more-learning-with-less-memory -> `library/deeplearning-ai/the-batch/more-learning-with-less-memory.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/more-realistic-pictures-from-text -> `library/deeplearning-ai/the-batch/more-realistic-pictures-from-text.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/multitask-vision-transformer -> `library/deeplearning-ai/the-batch/multitask-vision-transformer.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/new-method-removes-useless-machine-learning-data -> `library/deeplearning-ai/the-batch/new-method-removes-useless-machine-learning-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/new-ml-method-produces-image-mattes-easier -> `library/deeplearning-ai/the-batch/new-ml-method-produces-image-mattes-easier.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/new-understanding-whats-happening-inside-transformers -> `library/deeplearning-ai/the-batch/new-understanding-whats-happening-inside-transformers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/openai-researchers-improved-text-to-image-prompt-following-with-generated-captions -> `library/deeplearning-ai/the-batch/openai-researchers-improved-text-to-image-prompt-following-with-generated-captions.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/p0-a-machine-learning-system-for-household-robotics -> `library/deeplearning-ai/the-batch/p0-a-machine-learning-system-for-household-robotics.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/planning-generated-images-in-stages -> `library/deeplearning-ai/the-batch/planning-generated-images-in-stages.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/pretrained-embeddings-accelerate-diffusion-transformers-learning -> `library/deeplearning-ai/the-batch/pretrained-embeddings-accelerate-diffusion-transformers-learning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators -> `library/deeplearning-ai/the-batch/pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/reinforcement-learning-transformed -> `library/deeplearning-ai/the-batch/reinforcement-learning-transformed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting -> `library/deeplearning-ai/the-batch/sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion -> `library/deeplearning-ai/the-batch/stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture -> `library/deeplearning-ai/the-batch/stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/tech-imitates-life-life-imitates-art -> `library/deeplearning-ai/the-batch/tech-imitates-life-life-imitates-art.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze -> `library/deeplearning-ai/the-batch/tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/training-on-a-single-loss-function-improves-multimodal-ai -> `library/deeplearning-ai/the-batch/training-on-a-single-loss-function-improves-multimodal-ai.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformer-object -> `library/deeplearning-ai/the-batch/transformer-object.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformers-predict-future-video-frames -> `library/deeplearning-ai/the-batch/transformers-predict-future-video-frames.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformers-see-in-3d -> `library/deeplearning-ai/the-batch/transformers-see-in-3d.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/upgrade-for-vision-transformers -> `library/deeplearning-ai/the-batch/upgrade-for-vision-transformers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/using-nerf-algorithms-to-quickly-generate-new-3d-views -> `library/deeplearning-ai/the-batch/using-nerf-algorithms-to-quickly-generate-new-3d-views.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters -> `library/deeplearning-ai/the-batch/velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/video-models-steer-robots -> `library/deeplearning-ai/the-batch/video-models-steer-robots.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/who-needs-training -> `library/deeplearning-ai/the-batch/who-needs-training.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/who-was-that-masked-input -> `library/deeplearning-ai/the-batch/who-was-that-masked-input.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/wurstchen-a-speedy-high-quality-image-generation-breakthrough -> `library/deeplearning-ai/the-batch/wurstchen-a-speedy-high-quality-image-generation-breakthrough.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/x-clr-an-approach-to-contrastive-learning-for-better-vision-models -> `library/deeplearning-ai/the-batch/x-clr-an-approach-to-contrastive-learning-for-better-vision-models.pdf`
+- [x] https://www.deeplearning.ai/ai-notes/initialization/index.html -> `library/deeplearning-ai/ai-notes-initialization.pdf`
+- [x] https://www.deeplearning.ai/ai-notes/optimization/index.html -> `library/deeplearning-ai/ai-notes-optimization.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-3d-model-from-one-2d-image -> `library/deeplearning-ai/the-batch/a-3d-model-from-one-2d-image.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem -> `library/deeplearning-ai/the-batch/a-dynamic-fluids-model-appears-to-solve-transformers-pixellation-problem.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-formula-for-training-vision-transformers -> `library/deeplearning-ai/the-batch/a-formula-for-training-vision-transformers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-method-to-reduce-memory-needs-when-fine-tuning-ai-models -> `library/deeplearning-ai/the-batch/a-method-to-reduce-memory-needs-when-fine-tuning-ai-models.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-new-class-of-diffusion-models-based-on-the-transformer-architecture -> `library/deeplearning-ai/the-batch/a-new-class-of-diffusion-models-based-on-the-transformer-architecture.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-single-decoder-turns-small-models-into-action -> `library/deeplearning-ai/the-batch/a-single-decoder-turns-small-models-into-action.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-transformer-for-graphs -> `library/deeplearning-ai/the-batch/a-transformer-for-graphs.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ai-creates-an-interactive-minecraft-like-world-in-real-time -> `library/deeplearning-ai/the-batch/ai-creates-an-interactive-minecraft-like-world-in-real-time.pdf`
+- [x] https://www.deeplearning.ai/the-batch/alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs -> `library/deeplearning-ai/the-batch/alibabas-wan-2-2-video-models-adopt-a-new-architecture-to-sort-noisy-from-less-noisy-inputs.pdf`
+- [x] https://www.deeplearning.ai/the-batch/apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects -> `library/deeplearning-ai/the-batch/apples-atoken-a-multimodal-model-with-a-single-encoder-and-tokenizer-for-images-videos-and-3d-objects.pdf`
+- [x] https://www.deeplearning.ai/the-batch/convnext-v2-the-new-model-family-that-boosts-convnet-performance -> `library/deeplearning-ai/the-batch/convnext-v2-the-new-model-family-that-boosts-convnet-performance.pdf`
+- [x] https://www.deeplearning.ai/the-batch/efficient-subject-consistency-for-stable-diffusion -> `library/deeplearning-ai/the-batch/efficient-subject-consistency-for-stable-diffusion.pdf`
+- [x] https://www.deeplearning.ai/the-batch/flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size -> `library/deeplearning-ai/the-batch/flexivit-the-vision-transformer-that-allows-users-to-specify-the-patch-size.pdf`
+- [x] https://www.deeplearning.ai/the-batch/google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots -> `library/deeplearning-ai/the-batch/google-deepminds-roboballet-research-project-blends-graph-neural-networks-with-reinforcement-learning-to-drive-8-armed-robots.pdf`
+- [x] https://www.deeplearning.ai/the-batch/high-accuracy-at-low-power -> `library/deeplearning-ai/the-batch/high-accuracy-at-low-power.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-dreamfusion-generates-3d-images-from-text -> `library/deeplearning-ai/the-batch/how-dreamfusion-generates-3d-images-from-text.pdf`
+- [x] https://www.deeplearning.ai/the-batch/i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole -> `library/deeplearning-ai/the-batch/i-jepa-or-how-vision-models-understand-the-relationship-between-parts-and-the-whole.pdf`
+- [x] https://www.deeplearning.ai/the-batch/image-generation-probabilities -> `library/deeplearning-ai/the-batch/image-generation-probabilities.pdf`
+- [x] https://www.deeplearning.ai/the-batch/image-transformations-unmasked -> `library/deeplearning-ai/the-batch/image-transformations-unmasked.pdf`
+- [x] https://www.deeplearning.ai/the-batch/improved-unsupervised-learning-for-semantic-segmentation -> `library/deeplearning-ai/the-batch/improved-unsupervised-learning-for-semantic-segmentation.pdf`
+- [x] https://www.deeplearning.ai/the-batch/inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed -> `library/deeplearning-ai/the-batch/inside-feature-auto-encoder-a-diffusion-image-generator-that-shrinks-embeddings-for-more-speed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/instructpix2pix-for-text-to-image-editing-explained -> `library/deeplearning-ai/the-batch/instructpix2pix-for-text-to-image-editing-explained.pdf`
+- [x] https://www.deeplearning.ai/the-batch/learning-from-metadata -> `library/deeplearning-ai/the-batch/learning-from-metadata.pdf`
+- [x] https://www.deeplearning.ai/the-batch/less-data-for-vision-transformers -> `library/deeplearning-ai/the-batch/less-data-for-vision-transformers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance -> `library/deeplearning-ai/the-batch/metas-dinov3-gets-an-updated-loss-term-and-improved-vision-performance.pdf`
+- [x] https://www.deeplearning.ai/the-batch/metas-emu-edit-improves-text-to-image-generation-with-task-classification -> `library/deeplearning-ai/the-batch/metas-emu-edit-improves-text-to-image-generation-with-task-classification.pdf`
+- [x] https://www.deeplearning.ai/the-batch/molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions -> `library/deeplearning-ai/the-batch/molmoact-creates-spatial-maps-for-robots-to-plot-their-actions-before-executing-text-directions.pdf`
+- [x] https://www.deeplearning.ai/the-batch/more-learning-with-less-memory -> `library/deeplearning-ai/the-batch/more-learning-with-less-memory.pdf`
+- [x] https://www.deeplearning.ai/the-batch/more-realistic-pictures-from-text -> `library/deeplearning-ai/the-batch/more-realistic-pictures-from-text.pdf`
+- [x] https://www.deeplearning.ai/the-batch/multitask-vision-transformer -> `library/deeplearning-ai/the-batch/multitask-vision-transformer.pdf`
+- [x] https://www.deeplearning.ai/the-batch/new-method-removes-useless-machine-learning-data -> `library/deeplearning-ai/the-batch/new-method-removes-useless-machine-learning-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/new-ml-method-produces-image-mattes-easier -> `library/deeplearning-ai/the-batch/new-ml-method-produces-image-mattes-easier.pdf`
+- [x] https://www.deeplearning.ai/the-batch/new-understanding-whats-happening-inside-transformers -> `library/deeplearning-ai/the-batch/new-understanding-whats-happening-inside-transformers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/openai-researchers-improved-text-to-image-prompt-following-with-generated-captions -> `library/deeplearning-ai/the-batch/openai-researchers-improved-text-to-image-prompt-following-with-generated-captions.pdf`
+- [x] https://www.deeplearning.ai/the-batch/p0-a-machine-learning-system-for-household-robotics -> `library/deeplearning-ai/the-batch/p0-a-machine-learning-system-for-household-robotics.pdf`
+- [x] https://www.deeplearning.ai/the-batch/planning-generated-images-in-stages -> `library/deeplearning-ai/the-batch/planning-generated-images-in-stages.pdf`
+- [x] https://www.deeplearning.ai/the-batch/pretrained-embeddings-accelerate-diffusion-transformers-learning -> `library/deeplearning-ai/the-batch/pretrained-embeddings-accelerate-diffusion-transformers-learning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators -> `library/deeplearning-ai/the-batch/pyramidal-flow-matching-a-cost-cutting-method-for-training-video-generators.pdf`
+- [x] https://www.deeplearning.ai/the-batch/reinforcement-learning-transformed -> `library/deeplearning-ai/the-batch/reinforcement-learning-transformed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting -> `library/deeplearning-ai/the-batch/sony-and-university-researchers-train-robots-to-learn-without-catastrophic-forgetting.pdf`
+- [x] https://www.deeplearning.ai/the-batch/stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion -> `library/deeplearning-ai/the-batch/stablerep-a-method-that-trains-vision-transformers-on-images-generated-by-stable-diffusion.pdf`
+- [x] https://www.deeplearning.ai/the-batch/stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture -> `library/deeplearning-ai/the-batch/stanford-researchers-use-generated-video-to-animate-3d-interactions-without-motion-capture.pdf`
+- [x] https://www.deeplearning.ai/the-batch/tech-imitates-life-life-imitates-art -> `library/deeplearning-ai/the-batch/tech-imitates-life-life-imitates-art.pdf`
+- [x] https://www.deeplearning.ai/the-batch/tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze -> `library/deeplearning-ai/the-batch/tiny-recursive-model-beats-larger-competitors-at-games-like-sudoku-and-maze.pdf`
+- [x] https://www.deeplearning.ai/the-batch/training-on-a-single-loss-function-improves-multimodal-ai -> `library/deeplearning-ai/the-batch/training-on-a-single-loss-function-improves-multimodal-ai.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformer-object -> `library/deeplearning-ai/the-batch/transformer-object.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformers-predict-future-video-frames -> `library/deeplearning-ai/the-batch/transformers-predict-future-video-frames.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformers-see-in-3d -> `library/deeplearning-ai/the-batch/transformers-see-in-3d.pdf`
+- [x] https://www.deeplearning.ai/the-batch/upgrade-for-vision-transformers -> `library/deeplearning-ai/the-batch/upgrade-for-vision-transformers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/using-nerf-algorithms-to-quickly-generate-new-3d-views -> `library/deeplearning-ai/the-batch/using-nerf-algorithms-to-quickly-generate-new-3d-views.pdf`
+- [x] https://www.deeplearning.ai/the-batch/velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters -> `library/deeplearning-ai/the-batch/velo-the-system-that-eliminates-the-need-for-optimizer-hyperparameters.pdf`
+- [x] https://www.deeplearning.ai/the-batch/video-models-steer-robots -> `library/deeplearning-ai/the-batch/video-models-steer-robots.pdf`
+- [x] https://www.deeplearning.ai/the-batch/who-needs-training -> `library/deeplearning-ai/the-batch/who-needs-training.pdf`
+- [x] https://www.deeplearning.ai/the-batch/who-was-that-masked-input -> `library/deeplearning-ai/the-batch/who-was-that-masked-input.pdf`
+- [x] https://www.deeplearning.ai/the-batch/wurstchen-a-speedy-high-quality-image-generation-breakthrough -> `library/deeplearning-ai/the-batch/wurstchen-a-speedy-high-quality-image-generation-breakthrough.pdf`
+- [x] https://www.deeplearning.ai/the-batch/x-clr-an-approach-to-contrastive-learning-for-better-vision-models -> `library/deeplearning-ai/the-batch/x-clr-an-approach-to-contrastive-learning-for-better-vision-models.pdf`
 
 ## Week 6
-- [ ] https://www.deeplearning.ai/the-batch/adversarial-helper -> `library/deeplearning-ai/the-batch/adversarial-helper.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/attention-for-image-generation -> `library/deeplearning-ai/the-batch/attention-for-image-generation.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/better-than-backprop -> `library/deeplearning-ai/the-batch/better-than-backprop.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/beyond-the-bounding-box -> `library/deeplearning-ai/the-batch/beyond-the-bounding-box.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/computer-vision-transformed -> `library/deeplearning-ai/the-batch/computer-vision-transformed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/convolution-revolution -> `library/deeplearning-ai/the-batch/convolution-revolution.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/different-skills-from-different-demos -> `library/deeplearning-ai/the-batch/different-skills-from-different-demos.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/different-strokes-for-robot-folks -> `library/deeplearning-ai/the-batch/different-strokes-for-robot-folks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/dropout-with-a-difference -> `library/deeplearning-ai/the-batch/dropout-with-a-difference.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/easy-on-the-eyes -> `library/deeplearning-ai/the-batch/easy-on-the-eyes.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/experience-counts -> `library/deeplearning-ai/the-batch/experience-counts.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/eyes-on-the-prize -> `library/deeplearning-ai/the-batch/eyes-on-the-prize.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/fake-detector -> `library/deeplearning-ai/the-batch/fake-detector.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/fewer-labels-more-learning -> `library/deeplearning-ai/the-batch/fewer-labels-more-learning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/flexible-teachers-smarter-students -> `library/deeplearning-ai/the-batch/flexible-teachers-smarter-students.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/gans-for-smaller-data -> `library/deeplearning-ai/the-batch/gans-for-smaller-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/good-labels-for-cropped-images -> `library/deeplearning-ai/the-batch/good-labels-for-cropped-images.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/graph-neural-networks -> `library/deeplearning-ai/the-batch/graph-neural-networks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/i-know-it-when-i-see-it -> `library/deeplearning-ai/the-batch/i-know-it-when-i-see-it.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/image-generation-transformed-3 -> `library/deeplearning-ai/the-batch/image-generation-transformed-3.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/imagenet-performance-no-panacea -> `library/deeplearning-ai/the-batch/imagenet-performance-no-panacea.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/images-from-noise -> `library/deeplearning-ai/the-batch/images-from-noise.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/its-a-small-world-model-after-all -> `library/deeplearning-ai/the-batch/its-a-small-world-model-after-all.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/learning-from-words-and-pictures -> `library/deeplearning-ai/the-batch/learning-from-words-and-pictures.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/life-is-easier-for-big-networks -> `library/deeplearning-ai/the-batch/life-is-easier-for-big-networks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/making-gans-more-inclusive -> `library/deeplearning-ai/the-batch/making-gans-more-inclusive.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/melding-transformers-with-rl -> `library/deeplearning-ai/the-batch/melding-transformers-with-rl.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/more-efficient-action-recognition -> `library/deeplearning-ai/the-batch/more-efficient-action-recognition.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/old-tools-for-new-synths -> `library/deeplearning-ai/the-batch/old-tools-for-new-synths.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/one-model-for-vision-language -> `library/deeplearning-ai/the-batch/one-model-for-vision-language.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/outside-the-norm -> `library/deeplearning-ai/the-batch/outside-the-norm.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/preserving-detail-in-image-inputs -> `library/deeplearning-ai/the-batch/preserving-detail-in-image-inputs.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/pretraining-on-uncurated-data -> `library/deeplearning-ai/the-batch/pretraining-on-uncurated-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/protein-shapes-revealed -> `library/deeplearning-ai/the-batch/protein-shapes-revealed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/revenge-of-the-perceptrons -> `library/deeplearning-ai/the-batch/revenge-of-the-perceptrons.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/richer-video-representations -> `library/deeplearning-ai/the-batch/richer-video-representations.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/rl-and-feature-extraction-combined -> `library/deeplearning-ai/the-batch/rl-and-feature-extraction-combined.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/same-job-different-scenery -> `library/deeplearning-ai/the-batch/same-job-different-scenery.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/same-patient-different-views -> `library/deeplearning-ai/the-batch/same-patient-different-views.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/seeing-straight-at-any-rotation -> `library/deeplearning-ai/the-batch/seeing-straight-at-any-rotation.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/seeing-the-world-blindfolded -> `library/deeplearning-ai/the-batch/seeing-the-world-blindfolded.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/self-supervised-simplicity -> `library/deeplearning-ai/the-batch/self-supervised-simplicity.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/self-training-for-sharper-vision -> `library/deeplearning-ai/the-batch/self-training-for-sharper-vision.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/small-data-the-simple-way -> `library/deeplearning-ai/the-batch/small-data-the-simple-way.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/solve-rl-with-this-one-weird-trick -> `library/deeplearning-ai/the-batch/solve-rl-with-this-one-weird-trick.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/synthetic-videos-on-the-double -> `library/deeplearning-ai/the-batch/synthetic-videos-on-the-double.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transforming-pixels -> `library/deeplearning-ai/the-batch/transforming-pixels.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/two-way-winner -> `library/deeplearning-ai/the-batch/two-way-winner.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/upgrade-for-relu -> `library/deeplearning-ai/the-batch/upgrade-for-relu.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/vision-models-get-some-attention -> `library/deeplearning-ai/the-batch/vision-models-get-some-attention.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/visual-strategies-for-rl -> `library/deeplearning-ai/the-batch/visual-strategies-for-rl.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/what-machines-want-to-see -> `library/deeplearning-ai/the-batch/what-machines-want-to-see.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/what-one-neuron-knows -> `library/deeplearning-ai/the-batch/what-one-neuron-knows.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/when-models-take-shortcuts -> `library/deeplearning-ai/the-batch/when-models-take-shortcuts.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/working-through-uncertainty -> `library/deeplearning-ai/the-batch/working-through-uncertainty.pdf`
+- [x] https://www.deeplearning.ai/the-batch/adversarial-helper -> `library/deeplearning-ai/the-batch/adversarial-helper.pdf`
+- [x] https://www.deeplearning.ai/the-batch/attention-for-image-generation -> `library/deeplearning-ai/the-batch/attention-for-image-generation.pdf`
+- [x] https://www.deeplearning.ai/the-batch/better-than-backprop -> `library/deeplearning-ai/the-batch/better-than-backprop.pdf`
+- [x] https://www.deeplearning.ai/the-batch/beyond-the-bounding-box -> `library/deeplearning-ai/the-batch/beyond-the-bounding-box.pdf`
+- [x] https://www.deeplearning.ai/the-batch/computer-vision-transformed -> `library/deeplearning-ai/the-batch/computer-vision-transformed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/convolution-revolution -> `library/deeplearning-ai/the-batch/convolution-revolution.pdf`
+- [x] https://www.deeplearning.ai/the-batch/different-skills-from-different-demos -> `library/deeplearning-ai/the-batch/different-skills-from-different-demos.pdf`
+- [x] https://www.deeplearning.ai/the-batch/different-strokes-for-robot-folks -> `library/deeplearning-ai/the-batch/different-strokes-for-robot-folks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/dropout-with-a-difference -> `library/deeplearning-ai/the-batch/dropout-with-a-difference.pdf`
+- [x] https://www.deeplearning.ai/the-batch/easy-on-the-eyes -> `library/deeplearning-ai/the-batch/easy-on-the-eyes.pdf`
+- [x] https://www.deeplearning.ai/the-batch/experience-counts -> `library/deeplearning-ai/the-batch/experience-counts.pdf`
+- [x] https://www.deeplearning.ai/the-batch/eyes-on-the-prize -> `library/deeplearning-ai/the-batch/eyes-on-the-prize.pdf`
+- [x] https://www.deeplearning.ai/the-batch/fake-detector -> `library/deeplearning-ai/the-batch/fake-detector.pdf`
+- [x] https://www.deeplearning.ai/the-batch/fewer-labels-more-learning -> `library/deeplearning-ai/the-batch/fewer-labels-more-learning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/flexible-teachers-smarter-students -> `library/deeplearning-ai/the-batch/flexible-teachers-smarter-students.pdf`
+- [x] https://www.deeplearning.ai/the-batch/gans-for-smaller-data -> `library/deeplearning-ai/the-batch/gans-for-smaller-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/good-labels-for-cropped-images -> `library/deeplearning-ai/the-batch/good-labels-for-cropped-images.pdf`
+- [x] https://www.deeplearning.ai/the-batch/graph-neural-networks -> `library/deeplearning-ai/the-batch/graph-neural-networks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/i-know-it-when-i-see-it -> `library/deeplearning-ai/the-batch/i-know-it-when-i-see-it.pdf`
+- [x] https://www.deeplearning.ai/the-batch/image-generation-transformed-3 -> `library/deeplearning-ai/the-batch/image-generation-transformed-3.pdf`
+- [x] https://www.deeplearning.ai/the-batch/imagenet-performance-no-panacea -> `library/deeplearning-ai/the-batch/imagenet-performance-no-panacea.pdf`
+- [x] https://www.deeplearning.ai/the-batch/images-from-noise -> `library/deeplearning-ai/the-batch/images-from-noise.pdf`
+- [x] https://www.deeplearning.ai/the-batch/its-a-small-world-model-after-all -> `library/deeplearning-ai/the-batch/its-a-small-world-model-after-all.pdf`
+- [x] https://www.deeplearning.ai/the-batch/learning-from-words-and-pictures -> `library/deeplearning-ai/the-batch/learning-from-words-and-pictures.pdf`
+- [x] https://www.deeplearning.ai/the-batch/life-is-easier-for-big-networks -> `library/deeplearning-ai/the-batch/life-is-easier-for-big-networks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/making-gans-more-inclusive -> `library/deeplearning-ai/the-batch/making-gans-more-inclusive.pdf`
+- [x] https://www.deeplearning.ai/the-batch/melding-transformers-with-rl -> `library/deeplearning-ai/the-batch/melding-transformers-with-rl.pdf`
+- [x] https://www.deeplearning.ai/the-batch/more-efficient-action-recognition -> `library/deeplearning-ai/the-batch/more-efficient-action-recognition.pdf`
+- [x] https://www.deeplearning.ai/the-batch/old-tools-for-new-synths -> `library/deeplearning-ai/the-batch/old-tools-for-new-synths.pdf`
+- [x] https://www.deeplearning.ai/the-batch/one-model-for-vision-language -> `library/deeplearning-ai/the-batch/one-model-for-vision-language.pdf`
+- [x] https://www.deeplearning.ai/the-batch/outside-the-norm -> `library/deeplearning-ai/the-batch/outside-the-norm.pdf`
+- [x] https://www.deeplearning.ai/the-batch/preserving-detail-in-image-inputs -> `library/deeplearning-ai/the-batch/preserving-detail-in-image-inputs.pdf`
+- [x] https://www.deeplearning.ai/the-batch/pretraining-on-uncurated-data -> `library/deeplearning-ai/the-batch/pretraining-on-uncurated-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/protein-shapes-revealed -> `library/deeplearning-ai/the-batch/protein-shapes-revealed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/revenge-of-the-perceptrons -> `library/deeplearning-ai/the-batch/revenge-of-the-perceptrons.pdf`
+- [x] https://www.deeplearning.ai/the-batch/richer-video-representations -> `library/deeplearning-ai/the-batch/richer-video-representations.pdf`
+- [x] https://www.deeplearning.ai/the-batch/rl-and-feature-extraction-combined -> `library/deeplearning-ai/the-batch/rl-and-feature-extraction-combined.pdf`
+- [x] https://www.deeplearning.ai/the-batch/same-job-different-scenery -> `library/deeplearning-ai/the-batch/same-job-different-scenery.pdf`
+- [x] https://www.deeplearning.ai/the-batch/same-patient-different-views -> `library/deeplearning-ai/the-batch/same-patient-different-views.pdf`
+- [x] https://www.deeplearning.ai/the-batch/seeing-straight-at-any-rotation -> `library/deeplearning-ai/the-batch/seeing-straight-at-any-rotation.pdf`
+- [x] https://www.deeplearning.ai/the-batch/seeing-the-world-blindfolded -> `library/deeplearning-ai/the-batch/seeing-the-world-blindfolded.pdf`
+- [x] https://www.deeplearning.ai/the-batch/self-supervised-simplicity -> `library/deeplearning-ai/the-batch/self-supervised-simplicity.pdf`
+- [x] https://www.deeplearning.ai/the-batch/self-training-for-sharper-vision -> `library/deeplearning-ai/the-batch/self-training-for-sharper-vision.pdf`
+- [x] https://www.deeplearning.ai/the-batch/small-data-the-simple-way -> `library/deeplearning-ai/the-batch/small-data-the-simple-way.pdf`
+- [x] https://www.deeplearning.ai/the-batch/solve-rl-with-this-one-weird-trick -> `library/deeplearning-ai/the-batch/solve-rl-with-this-one-weird-trick.pdf`
+- [x] https://www.deeplearning.ai/the-batch/synthetic-videos-on-the-double -> `library/deeplearning-ai/the-batch/synthetic-videos-on-the-double.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transforming-pixels -> `library/deeplearning-ai/the-batch/transforming-pixels.pdf`
+- [x] https://www.deeplearning.ai/the-batch/two-way-winner -> `library/deeplearning-ai/the-batch/two-way-winner.pdf`
+- [x] https://www.deeplearning.ai/the-batch/upgrade-for-relu -> `library/deeplearning-ai/the-batch/upgrade-for-relu.pdf`
+- [x] https://www.deeplearning.ai/the-batch/vision-models-get-some-attention -> `library/deeplearning-ai/the-batch/vision-models-get-some-attention.pdf`
+- [x] https://www.deeplearning.ai/the-batch/visual-strategies-for-rl -> `library/deeplearning-ai/the-batch/visual-strategies-for-rl.pdf`
+- [x] https://www.deeplearning.ai/the-batch/what-machines-want-to-see -> `library/deeplearning-ai/the-batch/what-machines-want-to-see.pdf`
+- [x] https://www.deeplearning.ai/the-batch/what-one-neuron-knows -> `library/deeplearning-ai/the-batch/what-one-neuron-knows.pdf`
+- [x] https://www.deeplearning.ai/the-batch/when-models-take-shortcuts -> `library/deeplearning-ai/the-batch/when-models-take-shortcuts.pdf`
+- [x] https://www.deeplearning.ai/the-batch/working-through-uncertainty -> `library/deeplearning-ai/the-batch/working-through-uncertainty.pdf`
 
 ## Week 7
-- [ ] https://www.deeplearning.ai/resources/natural-language-processing -> `library/deeplearning-ai/nlp-guide.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/agent-develops-language-skills-through-simulated-exploration-tasks -> `library/deeplearning-ai/the-batch/agent-develops-language-skills-through-simulated-exploration-tasks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/agents-come-to-speech-recognition -> `library/deeplearning-ai/the-batch/agents-come-to-speech-recognition.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ai-learns-to-mimic-conversational-pauses-and-interruptions -> `library/deeplearning-ai/the-batch/ai-learns-to-mimic-conversational-pauses-and-interruptions.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens -> `library/deeplearning-ai/the-batch/atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/bert-is-back -> `library/deeplearning-ai/the-batch/bert-is-back.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/better-language-through-vision -> `library/deeplearning-ai/the-batch/better-language-through-vision.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/better-zero-shot-translations -> `library/deeplearning-ai/the-batch/better-zero-shot-translations.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/do-muppet-have-common-sense -> `library/deeplearning-ai/the-batch/do-muppet-have-common-sense.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token -> `library/deeplearning-ai/the-batch/energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/finer-tuning -> `library/deeplearning-ai/the-batch/finer-tuning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/from-sequences-to-symbols -> `library/deeplearning-ai/the-batch/from-sequences-to-symbols.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/language-modeling-on-one-gpu -> `library/deeplearning-ai/the-batch/language-modeling-on-one-gpu.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/machine-learning-model-trained-to-translate-1-000-languages -> `library/deeplearning-ai/the-batch/machine-learning-model-trained-to-translate-1-000-languages.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/mamba-a-new-approach-that-may-outperform-transformers -> `library/deeplearning-ai/the-batch/mamba-a-new-approach-that-may-outperform-transformers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources -> `library/deeplearning-ai/the-batch/meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/neural-networks-study-math -> `library/deeplearning-ai/the-batch/neural-networks-study-math.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation -> `library/deeplearning-ai/the-batch/new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/nlp-model-translates-200-different-languages -> `library/deeplearning-ai/the-batch/nlp-model-translates-200-different-languages.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/pale-transformer -> `library/deeplearning-ai/the-batch/pale-transformer.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/perceptrons-are-all-you-need -> `library/deeplearning-ai/the-batch/perceptrons-are-all-you-need.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/pile-on-the-layers -> `library/deeplearning-ai/the-batch/pile-on-the-layers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-find-new-strategies-to-accelerate-transformer-architecture -> `library/deeplearning-ai/the-batch/researchers-find-new-strategies-to-accelerate-transformer-architecture.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/sharper-eyes-for-vision-language -> `library/deeplearning-ai/the-batch/sharper-eyes-for-vision-language.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/speech-recognition-with-an-accent -> `library/deeplearning-ai/the-batch/speech-recognition-with-an-accent.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/the-measure-of-a-muppet -> `library/deeplearning-ai/the-batch/the-measure-of-a-muppet.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformer-variants-head-to-head -> `library/deeplearning-ai/the-batch/transformer-variants-head-to-head.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformers-smarter-than-you-think -> `library/deeplearning-ai/the-batch/transformers-smarter-than-you-think.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformers-transformed -> `library/deeplearning-ai/the-batch/transformers-transformed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/two-steps-to-better-summaries -> `library/deeplearning-ai/the-batch/two-steps-to-better-summaries.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/upgrading-softmax -> `library/deeplearning-ai/the-batch/upgrading-softmax.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/what-ai-knows-about-proteins -> `library/deeplearning-ai/the-batch/what-ai-knows-about-proteins.pdf`
+- [x] https://www.deeplearning.ai/resources/natural-language-processing -> `library/deeplearning-ai/nlp-guide.pdf`
+- [x] https://www.deeplearning.ai/the-batch/agent-develops-language-skills-through-simulated-exploration-tasks -> `library/deeplearning-ai/the-batch/agent-develops-language-skills-through-simulated-exploration-tasks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/agents-come-to-speech-recognition -> `library/deeplearning-ai/the-batch/agents-come-to-speech-recognition.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ai-learns-to-mimic-conversational-pauses-and-interruptions -> `library/deeplearning-ai/the-batch/ai-learns-to-mimic-conversational-pauses-and-interruptions.pdf`
+- [x] https://www.deeplearning.ai/the-batch/atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens -> `library/deeplearning-ai/the-batch/atlas-a-transformer-like-architecture-can-process-a-context-window-as-large-as-ten-million-tokens.pdf`
+- [x] https://www.deeplearning.ai/the-batch/bert-is-back -> `library/deeplearning-ai/the-batch/bert-is-back.pdf`
+- [x] https://www.deeplearning.ai/the-batch/better-language-through-vision -> `library/deeplearning-ai/the-batch/better-language-through-vision.pdf`
+- [x] https://www.deeplearning.ai/the-batch/better-zero-shot-translations -> `library/deeplearning-ai/the-batch/better-zero-shot-translations.pdf`
+- [x] https://www.deeplearning.ai/the-batch/do-muppet-have-common-sense -> `library/deeplearning-ai/the-batch/do-muppet-have-common-sense.pdf`
+- [x] https://www.deeplearning.ai/the-batch/energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token -> `library/deeplearning-ai/the-batch/energy-based-transformers-ebts-use-gradient-descent-to-gradually-predict-the-next-token.pdf`
+- [x] https://www.deeplearning.ai/the-batch/finer-tuning -> `library/deeplearning-ai/the-batch/finer-tuning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/from-sequences-to-symbols -> `library/deeplearning-ai/the-batch/from-sequences-to-symbols.pdf`
+- [x] https://www.deeplearning.ai/the-batch/language-modeling-on-one-gpu -> `library/deeplearning-ai/the-batch/language-modeling-on-one-gpu.pdf`
+- [x] https://www.deeplearning.ai/the-batch/machine-learning-model-trained-to-translate-1-000-languages -> `library/deeplearning-ai/the-batch/machine-learning-model-trained-to-translate-1-000-languages.pdf`
+- [x] https://www.deeplearning.ai/the-batch/mamba-a-new-approach-that-may-outperform-transformers -> `library/deeplearning-ai/the-batch/mamba-a-new-approach-that-may-outperform-transformers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources -> `library/deeplearning-ai/the-batch/meta-researchers-build-llama-style-models-that-recall-details-without-needing-more-computing-resources.pdf`
+- [x] https://www.deeplearning.ai/the-batch/neural-networks-study-math -> `library/deeplearning-ai/the-batch/neural-networks-study-math.pdf`
+- [x] https://www.deeplearning.ai/the-batch/new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation -> `library/deeplearning-ai/the-batch/new-byte-based-model-beats-llama-3-on-spelling-noise-and-translation.pdf`
+- [x] https://www.deeplearning.ai/the-batch/nlp-model-translates-200-different-languages -> `library/deeplearning-ai/the-batch/nlp-model-translates-200-different-languages.pdf`
+- [x] https://www.deeplearning.ai/the-batch/pale-transformer -> `library/deeplearning-ai/the-batch/pale-transformer.pdf`
+- [x] https://www.deeplearning.ai/the-batch/perceptrons-are-all-you-need -> `library/deeplearning-ai/the-batch/perceptrons-are-all-you-need.pdf`
+- [x] https://www.deeplearning.ai/the-batch/pile-on-the-layers -> `library/deeplearning-ai/the-batch/pile-on-the-layers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-find-new-strategies-to-accelerate-transformer-architecture -> `library/deeplearning-ai/the-batch/researchers-find-new-strategies-to-accelerate-transformer-architecture.pdf`
+- [x] https://www.deeplearning.ai/the-batch/sharper-eyes-for-vision-language -> `library/deeplearning-ai/the-batch/sharper-eyes-for-vision-language.pdf`
+- [x] https://www.deeplearning.ai/the-batch/speech-recognition-with-an-accent -> `library/deeplearning-ai/the-batch/speech-recognition-with-an-accent.pdf`
+- [x] https://www.deeplearning.ai/the-batch/the-measure-of-a-muppet -> `library/deeplearning-ai/the-batch/the-measure-of-a-muppet.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformer-variants-head-to-head -> `library/deeplearning-ai/the-batch/transformer-variants-head-to-head.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformers-smarter-than-you-think -> `library/deeplearning-ai/the-batch/transformers-smarter-than-you-think.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformers-transformed -> `library/deeplearning-ai/the-batch/transformers-transformed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/two-steps-to-better-summaries -> `library/deeplearning-ai/the-batch/two-steps-to-better-summaries.pdf`
+- [x] https://www.deeplearning.ai/the-batch/upgrading-softmax -> `library/deeplearning-ai/the-batch/upgrading-softmax.pdf`
+- [x] https://www.deeplearning.ai/the-batch/what-ai-knows-about-proteins -> `library/deeplearning-ai/the-batch/what-ai-knows-about-proteins.pdf`
 
 ## Week 10
-- [ ] https://www.deeplearning.ai/the-batch/data-mixing-minus-the-guesswork -> `library/deeplearning-ai/the-batch/data-mixing-minus-the-guesswork.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/llms-can-fine-tune-neural-networks -> `library/deeplearning-ai/the-batch/llms-can-fine-tune-neural-networks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/data-mixing-minus-the-guesswork -> `library/deeplearning-ai/the-batch/data-mixing-minus-the-guesswork.pdf`
+- [x] https://www.deeplearning.ai/the-batch/llms-can-fine-tune-neural-networks -> `library/deeplearning-ai/the-batch/llms-can-fine-tune-neural-networks.pdf`
 
 ## Week 11
-- [ ] https://www.deeplearning.ai/the-batch/a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy -> `library/deeplearning-ai/the-batch/a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/active-inheritance-a-smarter-way-to-train-models-with-synthetic-data -> `library/deeplearning-ai/the-batch/active-inheritance-a-smarter-way-to-train-models-with-synthetic-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems -> `library/deeplearning-ai/the-batch/alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning -> `library/deeplearning-ai/the-batch/anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/automated-method-organizes-large-datasets-for-more-representative-training-data -> `library/deeplearning-ai/the-batch/automated-method-organizes-large-datasets-for-more-representative-training-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/better-reward-models-for-robots -> `library/deeplearning-ai/the-batch/better-reward-models-for-robots.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/better-teachers-make-better-students -> `library/deeplearning-ai/the-batch/better-teachers-make-better-students.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/canadian-researchers-find-capping-context-helps-models-better-retrieve-data -> `library/deeplearning-ai/the-batch/canadian-researchers-find-capping-context-helps-models-better-retrieve-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/could-training-on-generated-output-doom-ais-future -> `library/deeplearning-ai/the-batch/could-training-on-generated-output-doom-ais-future.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback -> `library/deeplearning-ai/the-batch/facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/finding-the-best-data-to-parameter-ratio-for-nlp-models -> `library/deeplearning-ai/the-batch/finding-the-best-data-to-parameter-ratio-for-nlp-models.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms -> `library/deeplearning-ai/the-batch/galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/gill-an-innovative-approach-to-multimodal-model-training -> `library/deeplearning-ai/the-batch/gill-an-innovative-approach-to-multimodal-model-training.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning -> `library/deeplearning-ai/the-batch/how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/human-feedback-without-reinforcement-learning -> `library/deeplearning-ai/the-batch/human-feedback-without-reinforcement-learning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/large-nlp-models-struggle-with-logical-reasoning -> `library/deeplearning-ai/the-batch/large-nlp-models-struggle-with-logical-reasoning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/llms-learn-to-caption-images-video-and-audio-without-further-training -> `library/deeplearning-ai/the-batch/llms-learn-to-caption-images-video-and-audio-without-further-training.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models -> `library/deeplearning-ai/the-batch/localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction -> `library/deeplearning-ai/the-batch/meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning -> `library/deeplearning-ai/the-batch/microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/more-reliable-pretraining -> `library/deeplearning-ai/the-batch/more-reliable-pretraining.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/new-technique-auto-selects-training-examples-to-speed-up-fine-tuning -> `library/deeplearning-ai/the-batch/new-technique-auto-selects-training-examples-to-speed-up-fine-tuning.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view -> `library/deeplearning-ai/the-batch/persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/reinforcement-learning-with-hints -> `library/deeplearning-ai/the-batch/reinforcement-learning-with-hints.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models -> `library/deeplearning-ai/the-batch/researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-developed-automated-system-for-efficient-model-merging -> `library/deeplearning-ai/the-batch/researchers-developed-automated-system-for-efficient-model-merging.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets -> `library/deeplearning-ai/the-batch/researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples -> `library/deeplearning-ai/the-batch/researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall -> `library/deeplearning-ai/the-batch/researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets -> `library/deeplearning-ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/rightsizing-neural-nets -> `library/deeplearning-ai/the-batch/rightsizing-neural-nets.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training -> `library/deeplearning-ai/the-batch/scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/schooling-language-models-in-math -> `library/deeplearning-ai/the-batch/schooling-language-models-in-math.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples -> `library/deeplearning-ai/the-batch/semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/study-reveals-serious-defects-in-models-trained-on-their-own-content -> `library/deeplearning-ai/the-batch/study-reveals-serious-defects-in-models-trained-on-their-own-content.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/surgical-fine-tuning-modifies-layers-based-on-data-differences -> `library/deeplearning-ai/the-batch/surgical-fine-tuning-modifies-layers-based-on-data-differences.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs -> `library/deeplearning-ai/the-batch/test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions -> `library/deeplearning-ai/the-batch/text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/the-limits-of-pretraining -> `library/deeplearning-ai/the-batch/the-limits-of-pretraining.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/toward-safer-more-helpful-models -> `library/deeplearning-ai/the-batch/toward-safer-more-helpful-models.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/update-any-language-model -> `library/deeplearning-ai/the-batch/update-any-language-model.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/what-language-models-know -> `library/deeplearning-ai/the-batch/what-language-models-know.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy -> `library/deeplearning-ai/the-batch/a-technique-that-masks-tokens-in-large-language-models-protecting-data-privacy.pdf`
+- [x] https://www.deeplearning.ai/the-batch/active-inheritance-a-smarter-way-to-train-models-with-synthetic-data -> `library/deeplearning-ai/the-batch/active-inheritance-a-smarter-way-to-train-models-with-synthetic-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems -> `library/deeplearning-ai/the-batch/alphageometry-a-system-that-nears-expert-proficiency-in-proving-complex-geometry-theorems.pdf`
+- [x] https://www.deeplearning.ai/the-batch/anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning -> `library/deeplearning-ai/the-batch/anthropic-experiment-finds-claude-shows-signs-of-unprompted-reasoning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/automated-method-organizes-large-datasets-for-more-representative-training-data -> `library/deeplearning-ai/the-batch/automated-method-organizes-large-datasets-for-more-representative-training-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/better-reward-models-for-robots -> `library/deeplearning-ai/the-batch/better-reward-models-for-robots.pdf`
+- [x] https://www.deeplearning.ai/the-batch/better-teachers-make-better-students -> `library/deeplearning-ai/the-batch/better-teachers-make-better-students.pdf`
+- [x] https://www.deeplearning.ai/the-batch/canadian-researchers-find-capping-context-helps-models-better-retrieve-data -> `library/deeplearning-ai/the-batch/canadian-researchers-find-capping-context-helps-models-better-retrieve-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/could-training-on-generated-output-doom-ais-future -> `library/deeplearning-ai/the-batch/could-training-on-generated-output-doom-ais-future.pdf`
+- [x] https://www.deeplearning.ai/the-batch/facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback -> `library/deeplearning-ai/the-batch/facttune-a-method-to-fine-tune-llms-for-factual-accuracy-without-human-feedback.pdf`
+- [x] https://www.deeplearning.ai/the-batch/finding-the-best-data-to-parameter-ratio-for-nlp-models -> `library/deeplearning-ai/the-batch/finding-the-best-data-to-parameter-ratio-for-nlp-models.pdf`
+- [x] https://www.deeplearning.ai/the-batch/galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms -> `library/deeplearning-ai/the-batch/galore-a-memory-saving-method-for-pretraining-and-fine-tuning-llms.pdf`
+- [x] https://www.deeplearning.ai/the-batch/gill-an-innovative-approach-to-multimodal-model-training -> `library/deeplearning-ai/the-batch/gill-an-innovative-approach-to-multimodal-model-training.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning -> `library/deeplearning-ai/the-batch/how-deepseek-r1-and-kimi-k1-5-use-reinforcement-learning-to-improve-reasoning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/human-feedback-without-reinforcement-learning -> `library/deeplearning-ai/the-batch/human-feedback-without-reinforcement-learning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/large-nlp-models-struggle-with-logical-reasoning -> `library/deeplearning-ai/the-batch/large-nlp-models-struggle-with-logical-reasoning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/llms-learn-to-caption-images-video-and-audio-without-further-training -> `library/deeplearning-ai/the-batch/llms-learn-to-caption-images-video-and-audio-without-further-training.pdf`
+- [x] https://www.deeplearning.ai/the-batch/localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models -> `library/deeplearning-ai/the-batch/localize-and-stitch-improves-methods-for-merging-and-fine-tuning-multiple-models.pdf`
+- [x] https://www.deeplearning.ai/the-batch/meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction -> `library/deeplearning-ai/the-batch/meta-introduces-chain-of-continuous-thought-coconut-to-improve-next-token-prediction.pdf`
+- [x] https://www.deeplearning.ai/the-batch/microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning -> `library/deeplearning-ai/the-batch/microsoft-unveils-training-details-for-phi-4-reasoning-phi-4-reasoning-plus-and-phi-4-mini-reasoning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/more-reliable-pretraining -> `library/deeplearning-ai/the-batch/more-reliable-pretraining.pdf`
+- [x] https://www.deeplearning.ai/the-batch/new-technique-auto-selects-training-examples-to-speed-up-fine-tuning -> `library/deeplearning-ai/the-batch/new-technique-auto-selects-training-examples-to-speed-up-fine-tuning.pdf`
+- [x] https://www.deeplearning.ai/the-batch/persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view -> `library/deeplearning-ai/the-batch/persona-generators-simulate-human-characters-across-a-controllable-range-of-points-of-view.pdf`
+- [x] https://www.deeplearning.ai/the-batch/reinforcement-learning-with-hints -> `library/deeplearning-ai/the-batch/reinforcement-learning-with-hints.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models -> `library/deeplearning-ai/the-batch/researchers-describe-training-methods-and-hardware-choices-for-deepseeks-v3-and-r1-models.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-developed-automated-system-for-efficient-model-merging -> `library/deeplearning-ai/the-batch/researchers-developed-automated-system-for-efficient-model-merging.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets -> `library/deeplearning-ai/the-batch/researchers-find-models-with-more-parameters-copy-more-bits-from-training-sets.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples -> `library/deeplearning-ai/the-batch/researchers-fine-tune-llm-for-reasoning-with-only-1-000-examples.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall -> `library/deeplearning-ai/the-batch/researchers-fine-tune-models-to-search-their-own-parameters-to-boost-recall.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets -> `library/deeplearning-ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets.pdf`
+- [x] https://www.deeplearning.ai/the-batch/rightsizing-neural-nets -> `library/deeplearning-ai/the-batch/rightsizing-neural-nets.pdf`
+- [x] https://www.deeplearning.ai/the-batch/scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training -> `library/deeplearning-ai/the-batch/scaling-laws-reveal-the-impact-of-data-quality-in-vision-language-model-training.pdf`
+- [x] https://www.deeplearning.ai/the-batch/schooling-language-models-in-math -> `library/deeplearning-ai/the-batch/schooling-language-models-in-math.pdf`
+- [x] https://www.deeplearning.ai/the-batch/semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples -> `library/deeplearning-ai/the-batch/semi-sample-efficient-modality-integration-tackles-new-domains-with-few-shot-examples.pdf`
+- [x] https://www.deeplearning.ai/the-batch/study-reveals-serious-defects-in-models-trained-on-their-own-content -> `library/deeplearning-ai/the-batch/study-reveals-serious-defects-in-models-trained-on-their-own-content.pdf`
+- [x] https://www.deeplearning.ai/the-batch/surgical-fine-tuning-modifies-layers-based-on-data-differences -> `library/deeplearning-ai/the-batch/surgical-fine-tuning-modifies-layers-based-on-data-differences.pdf`
+- [x] https://www.deeplearning.ai/the-batch/test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs -> `library/deeplearning-ai/the-batch/test-time-training-end-to-end-ttt-e2e-retrains-model-weights-to-handle-long-inputs.pdf`
+- [x] https://www.deeplearning.ai/the-batch/text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions -> `library/deeplearning-ai/the-batch/text-to-lora-generates-task-specific-lora-adapters-directly-from-natural-language-descriptions.pdf`
+- [x] https://www.deeplearning.ai/the-batch/the-limits-of-pretraining -> `library/deeplearning-ai/the-batch/the-limits-of-pretraining.pdf`
+- [x] https://www.deeplearning.ai/the-batch/toward-safer-more-helpful-models -> `library/deeplearning-ai/the-batch/toward-safer-more-helpful-models.pdf`
+- [x] https://www.deeplearning.ai/the-batch/update-any-language-model -> `library/deeplearning-ai/the-batch/update-any-language-model.pdf`
+- [x] https://www.deeplearning.ai/the-batch/what-language-models-know -> `library/deeplearning-ai/the-batch/what-language-models-know.pdf`
 
 ## Week 18
-- [ ] https://www.deeplearning.ai/resources/ai-engineering-skills -> `library/deeplearning-ai/ai-engineering-skills.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-method-to-process-large-spreadsheets-for-accurate-question-answering -> `library/deeplearning-ai/the-batch/a-method-to-process-large-spreadsheets-for-accurate-question-answering.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ai-generated-reference-text-improves-llm-output -> `library/deeplearning-ai/the-batch/ai-generated-reference-text-improves-llm-output.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ask-me-in-a-different-way -> `library/deeplearning-ai/the-batch/ask-me-in-a-different-way.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance -> `library/deeplearning-ai/the-batch/authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/bigger-corpora-better-answers -> `library/deeplearning-ai/the-batch/bigger-corpora-better-answers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code -> `library/deeplearning-ai/the-batch/custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents -> `library/deeplearning-ai/the-batch/google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/helpful-neighbors -> `library/deeplearning-ai/the-batch/helpful-neighbors.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-small-language-models-can-perform-specialized-tasks -> `library/deeplearning-ai/the-batch/how-small-language-models-can-perform-specialized-tasks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting -> `library/deeplearning-ai/the-batch/iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters -> `library/deeplearning-ai/the-batch/jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/large-language-models-shrink -> `library/deeplearning-ai/the-batch/large-language-models-shrink.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/measuring-language-model-hallucinations-during-information-retrieval -> `library/deeplearning-ai/the-batch/measuring-language-model-hallucinations-during-information-retrieval.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval -> `library/deeplearning-ai/the-batch/meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/putting-text-generators-on-a-leash -> `library/deeplearning-ai/the-batch/putting-text-generators-on-a-leash.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs -> `library/deeplearning-ai/the-batch/raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window -> `library/deeplearning-ai/the-batch/recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/research-summary-automatic-prompt-engineer-ape -> `library/deeplearning-ai/the-batch/research-summary-automatic-prompt-engineer-ape.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/retrieval-for-rag-resistant-docs -> `library/deeplearning-ai/the-batch/retrieval-for-rag-resistant-docs.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/swiss-army-llm -> `library/deeplearning-ai/the-batch/swiss-army-llm.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/this-chatbot-does-its-research -> `library/deeplearning-ai/the-batch/this-chatbot-does-its-research.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/web-retrieval-flusters-llms -> `library/deeplearning-ai/the-batch/web-retrieval-flusters-llms.pdf`
+- [x] https://www.deeplearning.ai/resources/ai-engineering-skills -> `library/deeplearning-ai/ai-engineering-skills.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-method-to-process-large-spreadsheets-for-accurate-question-answering -> `library/deeplearning-ai/the-batch/a-method-to-process-large-spreadsheets-for-accurate-question-answering.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ai-generated-reference-text-improves-llm-output -> `library/deeplearning-ai/the-batch/ai-generated-reference-text-improves-llm-output.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ask-me-in-a-different-way -> `library/deeplearning-ai/the-batch/ask-me-in-a-different-way.pdf`
+- [x] https://www.deeplearning.ai/the-batch/authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance -> `library/deeplearning-ai/the-batch/authors-devised-gepa-an-algorithm-for-better-prompts-to-improve-agentic-systems-performance.pdf`
+- [x] https://www.deeplearning.ai/the-batch/bigger-corpora-better-answers -> `library/deeplearning-ai/the-batch/bigger-corpora-better-answers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code -> `library/deeplearning-ai/the-batch/custom-prompts-for-safer-code-a-stanford-team-built-a-pipeline-to-improve-system-prompts-to-build-more-secure-code.pdf`
+- [x] https://www.deeplearning.ai/the-batch/google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents -> `library/deeplearning-ai/the-batch/google-and-johns-hopkins-researchers-show-embedding-models-cant-search-unlimited-documents.pdf`
+- [x] https://www.deeplearning.ai/the-batch/helpful-neighbors -> `library/deeplearning-ai/the-batch/helpful-neighbors.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-small-language-models-can-perform-specialized-tasks -> `library/deeplearning-ai/the-batch/how-small-language-models-can-perform-specialized-tasks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting -> `library/deeplearning-ai/the-batch/iterative-bootstrapping-a-new-method-to-improve-chain-of-thought-prompting.pdf`
+- [x] https://www.deeplearning.ai/the-batch/jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters -> `library/deeplearning-ai/the-batch/jina-ai-launches-jina-embeddings-v3-a-text-embedding-model-with-task-specific-adapters.pdf`
+- [x] https://www.deeplearning.ai/the-batch/large-language-models-shrink -> `library/deeplearning-ai/the-batch/large-language-models-shrink.pdf`
+- [x] https://www.deeplearning.ai/the-batch/measuring-language-model-hallucinations-during-information-retrieval -> `library/deeplearning-ai/the-batch/measuring-language-model-hallucinations-during-information-retrieval.pdf`
+- [x] https://www.deeplearning.ai/the-batch/meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval -> `library/deeplearning-ai/the-batch/meta-ra-dit-boosts-language-model-output-by-optimizing-content-retrieval.pdf`
+- [x] https://www.deeplearning.ai/the-batch/putting-text-generators-on-a-leash -> `library/deeplearning-ai/the-batch/putting-text-generators-on-a-leash.pdf`
+- [x] https://www.deeplearning.ai/the-batch/raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs -> `library/deeplearning-ai/the-batch/raptor-a-recursive-summarizer-captures-more-relevant-context-for-llm-inputs.pdf`
+- [x] https://www.deeplearning.ai/the-batch/recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window -> `library/deeplearning-ai/the-batch/recursive-language-models-offer-path-to-dramatically-expand-beyond-the-context-window.pdf`
+- [x] https://www.deeplearning.ai/the-batch/research-summary-automatic-prompt-engineer-ape -> `library/deeplearning-ai/the-batch/research-summary-automatic-prompt-engineer-ape.pdf`
+- [x] https://www.deeplearning.ai/the-batch/retrieval-for-rag-resistant-docs -> `library/deeplearning-ai/the-batch/retrieval-for-rag-resistant-docs.pdf`
+- [x] https://www.deeplearning.ai/the-batch/swiss-army-llm -> `library/deeplearning-ai/the-batch/swiss-army-llm.pdf`
+- [x] https://www.deeplearning.ai/the-batch/this-chatbot-does-its-research -> `library/deeplearning-ai/the-batch/this-chatbot-does-its-research.pdf`
+- [x] https://www.deeplearning.ai/the-batch/web-retrieval-flusters-llms -> `library/deeplearning-ai/the-batch/web-retrieval-flusters-llms.pdf`
 
 ## Week 21
-- [ ] https://www.deeplearning.ai/the-batch/a-tool-for-better-context-management -> `library/deeplearning-ai/the-batch/a-tool-for-better-context-management.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/adaptive-memory-management -> `library/deeplearning-ai/the-batch/adaptive-memory-management.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/agentic-workflow-generates-novel-scientific-research-papers -> `library/deeplearning-ai/the-batch/agentic-workflow-generates-novel-scientific-research-papers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/agents-that-can-check-their-own-work-piece-by-piece -> `library/deeplearning-ai/the-batch/agents-that-can-check-their-own-work-piece-by-piece.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/agents-work-better-when-they-can-pass-each-other-notes -> `library/deeplearning-ai/the-batch/agents-work-better-when-they-can-pass-each-other-notes.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery -> `library/deeplearning-ai/the-batch/ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/communicating-agents-thoughts -> `library/deeplearning-ai/the-batch/communicating-agents-thoughts.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/context-engineering-for-images -> `library/deeplearning-ai/the-batch/context-engineering-for-images.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/even-agents-benefit-from-reminders -> `library/deeplearning-ai/the-batch/even-agents-benefit-from-reminders.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data -> `library/deeplearning-ai/the-batch/experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/facebook-chatbot -> `library/deeplearning-ai/the-batch/facebook-chatbot.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions -> `library/deeplearning-ai/the-batch/googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training -> `library/deeplearning-ai/the-batch/googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks -> `library/deeplearning-ai/the-batch/how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/llms-take-out-the-agents-trash -> `library/deeplearning-ai/the-batch/llms-take-out-the-agents-trash.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks -> `library/deeplearning-ai/the-batch/new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/pick-the-right-tools-for-the-right-job -> `library/deeplearning-ai/the-batch/pick-the-right-tools-for-the-right-job.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail -> `library/deeplearning-ai/the-batch/researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-scale-up-production-of-training-data-for-web-agents -> `library/deeplearning-ai/the-batch/researchers-scale-up-production-of-training-data-for-web-agents.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments -> `library/deeplearning-ai/the-batch/sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/the-generative-agents-that-mimic-human-behavior-in-a-simulated-town -> `library/deeplearning-ai/the-batch/the-generative-agents-that-mimic-human-behavior-in-a-simulated-town.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow -> `library/deeplearning-ai/the-batch/transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ui-tars-shows-strong-computer-use-capabilities-in-benchmarks -> `library/deeplearning-ai/the-batch/ui-tars-shows-strong-computer-use-capabilities-in-benchmarks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-tool-for-better-context-management -> `library/deeplearning-ai/the-batch/a-tool-for-better-context-management.pdf`
+- [x] https://www.deeplearning.ai/the-batch/adaptive-memory-management -> `library/deeplearning-ai/the-batch/adaptive-memory-management.pdf`
+- [x] https://www.deeplearning.ai/the-batch/agentic-workflow-generates-novel-scientific-research-papers -> `library/deeplearning-ai/the-batch/agentic-workflow-generates-novel-scientific-research-papers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/agents-that-can-check-their-own-work-piece-by-piece -> `library/deeplearning-ai/the-batch/agents-that-can-check-their-own-work-piece-by-piece.pdf`
+- [x] https://www.deeplearning.ai/the-batch/agents-work-better-when-they-can-pass-each-other-notes -> `library/deeplearning-ai/the-batch/agents-work-better-when-they-can-pass-each-other-notes.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery -> `library/deeplearning-ai/the-batch/ai-co-scientist-an-agent-that-generates-research-hypotheses-aiding-drug-discovery.pdf`
+- [x] https://www.deeplearning.ai/the-batch/communicating-agents-thoughts -> `library/deeplearning-ai/the-batch/communicating-agents-thoughts.pdf`
+- [x] https://www.deeplearning.ai/the-batch/context-engineering-for-images -> `library/deeplearning-ai/the-batch/context-engineering-for-images.pdf`
+- [x] https://www.deeplearning.ai/the-batch/even-agents-benefit-from-reminders -> `library/deeplearning-ai/the-batch/even-agents-benefit-from-reminders.pdf`
+- [x] https://www.deeplearning.ai/the-batch/experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data -> `library/deeplearning-ai/the-batch/experts-identify-holes-in-the-popular-model-context-protocol-for-attackers-to-access-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/facebook-chatbot -> `library/deeplearning-ai/the-batch/facebook-chatbot.pdf`
+- [x] https://www.deeplearning.ai/the-batch/googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions -> `library/deeplearning-ai/the-batch/googles-aletheia-uses-gemini-3-deep-think-to-find-original-mathematics-solutions.pdf`
+- [x] https://www.deeplearning.ai/the-batch/googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training -> `library/deeplearning-ai/the-batch/googles-alphaevolve-uses-llms-and-evolutionary-code-to-solve-complex-math-and-speed-up-gemini-training.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks -> `library/deeplearning-ai/the-batch/how-tree-search-improves-ai-agents-ability-to-browse-the-web-and-complete-tasks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/llms-take-out-the-agents-trash -> `library/deeplearning-ai/the-batch/llms-take-out-the-agents-trash.pdf`
+- [x] https://www.deeplearning.ai/the-batch/new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks -> `library/deeplearning-ai/the-batch/new-llm-benchmarks-for-tool-use-and-planning-in-workplace-tasks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/pick-the-right-tools-for-the-right-job -> `library/deeplearning-ai/the-batch/pick-the-right-tools-for-the-right-job.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail -> `library/deeplearning-ai/the-batch/researchers-improve-multi-agent-systems-by-studying-how-they-tend-to-fail.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-scale-up-production-of-training-data-for-web-agents -> `library/deeplearning-ai/the-batch/researchers-scale-up-production-of-training-data-for-web-agents.pdf`
+- [x] https://www.deeplearning.ai/the-batch/sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments -> `library/deeplearning-ai/the-batch/sails-science-context-protocol-helps-ai-agents-communicate-about-local-and-virtual-experiments.pdf`
+- [x] https://www.deeplearning.ai/the-batch/the-generative-agents-that-mimic-human-behavior-in-a-simulated-town -> `library/deeplearning-ai/the-batch/the-generative-agents-that-mimic-human-behavior-in-a-simulated-town.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow -> `library/deeplearning-ai/the-batch/transagents-a-system-that-boosts-literary-translation-with-a-multi-agent-workflow.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ui-tars-shows-strong-computer-use-capabilities-in-benchmarks -> `library/deeplearning-ai/the-batch/ui-tars-shows-strong-computer-use-capabilities-in-benchmarks.pdf`
 
 ## Week 22
-- [ ] https://www.deeplearning.ai/the-batch/24-hours-on-an-old-consumer-gpu -> `library/deeplearning-ai/the-batch/24-hours-on-an-old-consumer-gpu.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-full-accounting-of-models-gpu-use -> `library/deeplearning-ai/the-batch/a-full-accounting-of-models-gpu-use.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-memory-method-that-reduces-hallucinations-in-llms -> `library/deeplearning-ai/the-batch/a-memory-method-that-reduces-hallucinations-in-llms.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/a-simpler-method-to-monitor-models -> `library/deeplearning-ai/the-batch/a-simpler-method-to-monitor-models.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/agentic-tests-beyond-the-bug-hunt -> `library/deeplearning-ai/the-batch/agentic-tests-beyond-the-bug-hunt.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/alibabas-new-model-uses-hybrid-attention-layers-and-a-sparse-moe-architecture-for-speed-and-performance -> `library/deeplearning-ai/the-batch/alibabas-new-model-uses-hybrid-attention-layers-and-a-sparse-moe-architecture-for-speed-and-performance.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/anthropic-finds-chain-of-thought-reasoning-traces-may-omit-key-influences -> `library/deeplearning-ai/the-batch/anthropic-finds-chain-of-thought-reasoning-traces-may-omit-key-influences.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/anthropic-made-llms-choose-between-failing-and-misbehaving-and-they-blackmailed-executives -> `library/deeplearning-ai/the-batch/anthropic-made-llms-choose-between-failing-and-misbehaving-and-they-blackmailed-executives.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/artprompt-a-technique-that-exploits-ascii-art-to-bypass-llm-safety-measures -> `library/deeplearning-ai/the-batch/artprompt-a-technique-that-exploits-ascii-art-to-bypass-llm-safety-measures.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/columbia-university-researchers-show-how-to-trick-trusting-ai-agents-with-poisoned-links -> `library/deeplearning-ai/the-batch/columbia-university-researchers-show-how-to-trick-trusting-ai-agents-with-poisoned-links.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/compact-ai-models-redefine-efficiency-bringing-advanced-capabilities-to-everyday-devices -> `library/deeplearning-ai/the-batch/compact-ai-models-redefine-efficiency-bringing-advanced-capabilities-to-everyday-devices.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/deepseek-v3-2-exp-streamlines-processing-using-a-lightning-indexer-boosting-efficiency -> `library/deeplearning-ai/the-batch/deepseek-v3-2-exp-streamlines-processing-using-a-lightning-indexer-boosting-efficiency.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/deepseeks-dspark-gains-velocity -> `library/deeplearning-ai/the-batch/deepseeks-dspark-gains-velocity.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/deepseeks-flash-leapfrogs-pro-again -> `library/deeplearning-ai/the-batch/deepseeks-flash-leapfrogs-pro-again.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/fine-tuning-llms-to-expand-on-summaries-unearths-pretraining-texts -> `library/deeplearning-ai/the-batch/fine-tuning-llms-to-expand-on-summaries-unearths-pretraining-texts.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/google-researchers-released-vaultgemma-an-open-weights-model-redacting-personal-information -> `library/deeplearning-ai/the-batch/google-researchers-released-vaultgemma-an-open-weights-model-redacting-personal-information.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/googles-gemma-scope-probes-how-large-language-models-think -> `library/deeplearning-ai/the-batch/googles-gemma-scope-probes-how-large-language-models-think.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-claudes-watermarks-work -> `library/deeplearning-ai/the-batch/how-claudes-watermarks-work.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-to-secure-agents-for-the-masses -> `library/deeplearning-ai/the-batch/how-to-secure-agents-for-the-masses.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/identifying-persona-vectors-allows-ai-model-builders-to-edit-out-sycophancy-hallucinations-and-more -> `library/deeplearning-ai/the-batch/identifying-persona-vectors-allows-ai-model-builders-to-edit-out-sycophancy-hallucinations-and-more.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/large-language-models-can-drift-drift-from-helpful-personas-to-harmful-ones-but-new-research-aims-to-stabilize-them -> `library/deeplearning-ai/the-batch/large-language-models-can-drift-drift-from-helpful-personas-to-harmful-ones-but-new-research-aims-to-stabilize-them.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/large-model-ai-for-apple-devices -> `library/deeplearning-ai/the-batch/large-model-ai-for-apple-devices.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/liquid-ais-small-reasoning-model-mixes-attention-with-convolutional-layers-for-efficiency -> `library/deeplearning-ai/the-batch/liquid-ais-small-reasoning-model-mixes-attention-with-convolutional-layers-for-efficiency.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/measuring-models-manipulation -> `library/deeplearning-ai/the-batch/measuring-models-manipulation.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/measuring-real-behavior-in-ai-videos -> `library/deeplearning-ai/the-batch/measuring-real-behavior-in-ai-videos.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/meta-releases-llamafirewall-an-open-source-defense-against-ai-hijacking -> `library/deeplearning-ai/the-batch/meta-releases-llamafirewall-an-open-source-defense-against-ai-hijacking.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/microsoft-researchers-show-that-heavily-quantized-versions-of-llama-can-perform-as-well-as-near-full-precision -> `library/deeplearning-ai/the-batch/microsoft-researchers-show-that-heavily-quantized-versions-of-llama-can-perform-as-well-as-near-full-precision.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/mistral-uses-cascade-distillation-on-mistral-3-to-build-ministral-family -> `library/deeplearning-ai/the-batch/mistral-uses-cascade-distillation-on-mistral-3-to-build-ministral-family.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/new-e-dpo-method-strengthens-defenses-against-jailbreak-prompts -> `library/deeplearning-ai/the-batch/new-e-dpo-method-strengthens-defenses-against-jailbreak-prompts.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/openai-fine-tuned-a-version-of-gpt-5-to-confess-when-it-was-breaking-the-rules -> `library/deeplearning-ai/the-batch/openai-fine-tuned-a-version-of-gpt-5-to-confess-when-it-was-breaking-the-rules.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/oxford-scientists-propose-effective-method-to-detect-ai-hallucinations -> `library/deeplearning-ai/the-batch/oxford-scientists-propose-effective-method-to-detect-ai-hallucinations.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-at-microsoft-and-tsinghua-propose-1-58-bit-ai-model-that-rivals-full-precision-competitors -> `library/deeplearning-ai/the-batch/researchers-at-microsoft-and-tsinghua-propose-1-58-bit-ai-model-that-rivals-full-precision-competitors.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-expose-ai-models-deceptive-behaviors -> `library/deeplearning-ai/the-batch/researchers-expose-ai-models-deceptive-behaviors.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-introduce-shortcut-models-to-speed-up-diffusion -> `library/deeplearning-ai/the-batch/researchers-introduce-shortcut-models-to-speed-up-diffusion.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-reduce-transformer-training-costs-by-20-with-minimal-performance-loss -> `library/deeplearning-ai/the-batch/researchers-reduce-transformer-training-costs-by-20-with-minimal-performance-loss.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/stanford-and-together-ai-researchers-chart-edge-models-performance-in-intelligence-per-watt -> `library/deeplearning-ai/the-batch/stanford-and-together-ai-researchers-chart-edge-models-performance-in-intelligence-per-watt.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/stanford-researchers-coin-molochs-bargain-show-fine-tuning-can-affect-social-values -> `library/deeplearning-ai/the-batch/stanford-researchers-coin-molochs-bargain-show-fine-tuning-can-affect-social-values.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/storm-processes-fewer-tokens-and-still-beats-gpt-4o-on-video-understanding-benchmarks -> `library/deeplearning-ai/the-batch/storm-processes-fewer-tokens-and-still-beats-gpt-4o-on-video-understanding-benchmarks.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/the-problem-with-benchmark-contamination-in-ai -> `library/deeplearning-ai/the-batch/the-problem-with-benchmark-contamination-in-ai.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/toward-agent-benchmarks-that-reflect-human-work -> `library/deeplearning-ai/the-batch/toward-agent-benchmarks-that-reflect-human-work.pdf`
+- [x] https://www.deeplearning.ai/the-batch/24-hours-on-an-old-consumer-gpu -> `library/deeplearning-ai/the-batch/24-hours-on-an-old-consumer-gpu.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-full-accounting-of-models-gpu-use -> `library/deeplearning-ai/the-batch/a-full-accounting-of-models-gpu-use.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-memory-method-that-reduces-hallucinations-in-llms -> `library/deeplearning-ai/the-batch/a-memory-method-that-reduces-hallucinations-in-llms.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-simpler-method-to-monitor-models -> `library/deeplearning-ai/the-batch/a-simpler-method-to-monitor-models.pdf`
+- [x] https://www.deeplearning.ai/the-batch/agentic-tests-beyond-the-bug-hunt -> `library/deeplearning-ai/the-batch/agentic-tests-beyond-the-bug-hunt.pdf`
+- [x] https://www.deeplearning.ai/the-batch/alibabas-new-model-uses-hybrid-attention-layers-and-a-sparse-moe-architecture-for-speed-and-performance -> `library/deeplearning-ai/the-batch/alibabas-new-model-uses-hybrid-attention-layers-and-a-sparse-moe-architecture-for-speed-and-performance.pdf`
+- [x] https://www.deeplearning.ai/the-batch/anthropic-finds-chain-of-thought-reasoning-traces-may-omit-key-influences -> `library/deeplearning-ai/the-batch/anthropic-finds-chain-of-thought-reasoning-traces-may-omit-key-influences.pdf`
+- [x] https://www.deeplearning.ai/the-batch/anthropic-made-llms-choose-between-failing-and-misbehaving-and-they-blackmailed-executives -> `library/deeplearning-ai/the-batch/anthropic-made-llms-choose-between-failing-and-misbehaving-and-they-blackmailed-executives.pdf`
+- [x] https://www.deeplearning.ai/the-batch/artprompt-a-technique-that-exploits-ascii-art-to-bypass-llm-safety-measures -> `library/deeplearning-ai/the-batch/artprompt-a-technique-that-exploits-ascii-art-to-bypass-llm-safety-measures.pdf`
+- [x] https://www.deeplearning.ai/the-batch/columbia-university-researchers-show-how-to-trick-trusting-ai-agents-with-poisoned-links -> `library/deeplearning-ai/the-batch/columbia-university-researchers-show-how-to-trick-trusting-ai-agents-with-poisoned-links.pdf`
+- [x] https://www.deeplearning.ai/the-batch/compact-ai-models-redefine-efficiency-bringing-advanced-capabilities-to-everyday-devices -> `library/deeplearning-ai/the-batch/compact-ai-models-redefine-efficiency-bringing-advanced-capabilities-to-everyday-devices.pdf`
+- [x] https://www.deeplearning.ai/the-batch/deepseek-v3-2-exp-streamlines-processing-using-a-lightning-indexer-boosting-efficiency -> `library/deeplearning-ai/the-batch/deepseek-v3-2-exp-streamlines-processing-using-a-lightning-indexer-boosting-efficiency.pdf`
+- [x] https://www.deeplearning.ai/the-batch/deepseeks-dspark-gains-velocity -> `library/deeplearning-ai/the-batch/deepseeks-dspark-gains-velocity.pdf`
+- [x] https://www.deeplearning.ai/the-batch/deepseeks-flash-leapfrogs-pro-again -> `library/deeplearning-ai/the-batch/deepseeks-flash-leapfrogs-pro-again.pdf`
+- [x] https://www.deeplearning.ai/the-batch/fine-tuning-llms-to-expand-on-summaries-unearths-pretraining-texts -> `library/deeplearning-ai/the-batch/fine-tuning-llms-to-expand-on-summaries-unearths-pretraining-texts.pdf`
+- [x] https://www.deeplearning.ai/the-batch/google-researchers-released-vaultgemma-an-open-weights-model-redacting-personal-information -> `library/deeplearning-ai/the-batch/google-researchers-released-vaultgemma-an-open-weights-model-redacting-personal-information.pdf`
+- [x] https://www.deeplearning.ai/the-batch/googles-gemma-scope-probes-how-large-language-models-think -> `library/deeplearning-ai/the-batch/googles-gemma-scope-probes-how-large-language-models-think.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-claudes-watermarks-work -> `library/deeplearning-ai/the-batch/how-claudes-watermarks-work.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-to-secure-agents-for-the-masses -> `library/deeplearning-ai/the-batch/how-to-secure-agents-for-the-masses.pdf`
+- [x] https://www.deeplearning.ai/the-batch/identifying-persona-vectors-allows-ai-model-builders-to-edit-out-sycophancy-hallucinations-and-more -> `library/deeplearning-ai/the-batch/identifying-persona-vectors-allows-ai-model-builders-to-edit-out-sycophancy-hallucinations-and-more.pdf`
+- [x] https://www.deeplearning.ai/the-batch/large-language-models-can-drift-drift-from-helpful-personas-to-harmful-ones-but-new-research-aims-to-stabilize-them -> `library/deeplearning-ai/the-batch/large-language-models-can-drift-drift-from-helpful-personas-to-harmful-ones-but-new-research-aims-to-stabilize-them.pdf`
+- [x] https://www.deeplearning.ai/the-batch/large-model-ai-for-apple-devices -> `library/deeplearning-ai/the-batch/large-model-ai-for-apple-devices.pdf`
+- [x] https://www.deeplearning.ai/the-batch/liquid-ais-small-reasoning-model-mixes-attention-with-convolutional-layers-for-efficiency -> `library/deeplearning-ai/the-batch/liquid-ais-small-reasoning-model-mixes-attention-with-convolutional-layers-for-efficiency.pdf`
+- [x] https://www.deeplearning.ai/the-batch/measuring-models-manipulation -> `library/deeplearning-ai/the-batch/measuring-models-manipulation.pdf`
+- [x] https://www.deeplearning.ai/the-batch/measuring-real-behavior-in-ai-videos -> `library/deeplearning-ai/the-batch/measuring-real-behavior-in-ai-videos.pdf`
+- [x] https://www.deeplearning.ai/the-batch/meta-releases-llamafirewall-an-open-source-defense-against-ai-hijacking -> `library/deeplearning-ai/the-batch/meta-releases-llamafirewall-an-open-source-defense-against-ai-hijacking.pdf`
+- [x] https://www.deeplearning.ai/the-batch/microsoft-researchers-show-that-heavily-quantized-versions-of-llama-can-perform-as-well-as-near-full-precision -> `library/deeplearning-ai/the-batch/microsoft-researchers-show-that-heavily-quantized-versions-of-llama-can-perform-as-well-as-near-full-precision.pdf`
+- [x] https://www.deeplearning.ai/the-batch/mistral-uses-cascade-distillation-on-mistral-3-to-build-ministral-family -> `library/deeplearning-ai/the-batch/mistral-uses-cascade-distillation-on-mistral-3-to-build-ministral-family.pdf`
+- [x] https://www.deeplearning.ai/the-batch/new-e-dpo-method-strengthens-defenses-against-jailbreak-prompts -> `library/deeplearning-ai/the-batch/new-e-dpo-method-strengthens-defenses-against-jailbreak-prompts.pdf`
+- [x] https://www.deeplearning.ai/the-batch/openai-fine-tuned-a-version-of-gpt-5-to-confess-when-it-was-breaking-the-rules -> `library/deeplearning-ai/the-batch/openai-fine-tuned-a-version-of-gpt-5-to-confess-when-it-was-breaking-the-rules.pdf`
+- [x] https://www.deeplearning.ai/the-batch/oxford-scientists-propose-effective-method-to-detect-ai-hallucinations -> `library/deeplearning-ai/the-batch/oxford-scientists-propose-effective-method-to-detect-ai-hallucinations.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-at-microsoft-and-tsinghua-propose-1-58-bit-ai-model-that-rivals-full-precision-competitors -> `library/deeplearning-ai/the-batch/researchers-at-microsoft-and-tsinghua-propose-1-58-bit-ai-model-that-rivals-full-precision-competitors.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-expose-ai-models-deceptive-behaviors -> `library/deeplearning-ai/the-batch/researchers-expose-ai-models-deceptive-behaviors.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-introduce-shortcut-models-to-speed-up-diffusion -> `library/deeplearning-ai/the-batch/researchers-introduce-shortcut-models-to-speed-up-diffusion.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-reduce-transformer-training-costs-by-20-with-minimal-performance-loss -> `library/deeplearning-ai/the-batch/researchers-reduce-transformer-training-costs-by-20-with-minimal-performance-loss.pdf`
+- [x] https://www.deeplearning.ai/the-batch/stanford-and-together-ai-researchers-chart-edge-models-performance-in-intelligence-per-watt -> `library/deeplearning-ai/the-batch/stanford-and-together-ai-researchers-chart-edge-models-performance-in-intelligence-per-watt.pdf`
+- [x] https://www.deeplearning.ai/the-batch/stanford-researchers-coin-molochs-bargain-show-fine-tuning-can-affect-social-values -> `library/deeplearning-ai/the-batch/stanford-researchers-coin-molochs-bargain-show-fine-tuning-can-affect-social-values.pdf`
+- [x] https://www.deeplearning.ai/the-batch/storm-processes-fewer-tokens-and-still-beats-gpt-4o-on-video-understanding-benchmarks -> `library/deeplearning-ai/the-batch/storm-processes-fewer-tokens-and-still-beats-gpt-4o-on-video-understanding-benchmarks.pdf`
+- [x] https://www.deeplearning.ai/the-batch/the-problem-with-benchmark-contamination-in-ai -> `library/deeplearning-ai/the-batch/the-problem-with-benchmark-contamination-in-ai.pdf`
+- [x] https://www.deeplearning.ai/the-batch/toward-agent-benchmarks-that-reflect-human-work -> `library/deeplearning-ai/the-batch/toward-agent-benchmarks-that-reflect-human-work.pdf`
 
 ## Week 23
-- [ ] https://www.deeplearning.ai/the-batch/a-privacy-threat-revealed -> `library/deeplearning-ai/the-batch/a-privacy-threat-revealed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ai-knows-who-labeled-the-data -> `library/deeplearning-ai/the-batch/ai-knows-who-labeled-the-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/ai-models-show-promise-in-understanding-human-beliefs-research-reveals -> `library/deeplearning-ai/the-batch/ai-models-show-promise-in-understanding-human-beliefs-research-reveals.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/alphatensor-for-faster-matrix-multiplication-explained -> `library/deeplearning-ai/the-batch/alphatensor-for-faster-matrix-multiplication-explained.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/bias-fighter -> `library/deeplearning-ai/the-batch/bias-fighter.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/bias-goes-undercover -> `library/deeplearning-ai/the-batch/bias-goes-undercover.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/bigger-faster-transformers -> `library/deeplearning-ai/the-batch/bigger-faster-transformers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/build-once-run-anywhere -> `library/deeplearning-ai/the-batch/build-once-run-anywhere.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/cats-cured-of-covid -> `library/deeplearning-ai/the-batch/cats-cured-of-covid.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/children-and-people-with-darker-skin-face-higher-street-risks-with-object-detectors-research-finds -> `library/deeplearning-ai/the-batch/children-and-people-with-darker-skin-face-higher-street-risks-with-object-detectors-research-finds.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/choose-the-right-annotators -> `library/deeplearning-ai/the-batch/choose-the-right-annotators.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/choosing-words-carefully -> `library/deeplearning-ai/the-batch/choosing-words-carefully.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/correct-n-contrast -> `library/deeplearning-ai/the-batch/correct-n-contrast.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/crawl-the-web-absorb-the-bias -> `library/deeplearning-ai/the-batch/crawl-the-web-absorb-the-bias.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/deepfakes-are-heartless -> `library/deeplearning-ai/the-batch/deepfakes-are-heartless.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/deja-vu-a-method-that-boosts-llm-speed-by-activating-only-essential-neural-parts -> `library/deeplearning-ai/the-batch/deja-vu-a-method-that-boosts-llm-speed-by-activating-only-essential-neural-parts.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/efficiency-experts -> `library/deeplearning-ai/the-batch/efficiency-experts.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/for-faster-diffusion-think-a-gan -> `library/deeplearning-ai/the-batch/for-faster-diffusion-think-a-gan.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/frugalgpt-a-method-to-cut-ai-costs-and-maintain-quality -> `library/deeplearning-ai/the-batch/frugalgpt-a-method-to-cut-ai-costs-and-maintain-quality.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/gender-bender -> `library/deeplearning-ai/the-batch/gender-bender.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/glaze-tool-prevents-ai-from-learning-an-artists-style -> `library/deeplearning-ai/the-batch/glaze-tool-prevents-ai-from-learning-an-artists-style.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/high-accuracy-low-compute -> `library/deeplearning-ai/the-batch/high-accuracy-low-compute.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/honey-i-shrunk-the-network -> `library/deeplearning-ai/the-batch/honey-i-shrunk-the-network.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/how-to-run-pilotnet-on-a-raspberry-pi-pico-microcontroller -> `library/deeplearning-ai/the-batch/how-to-run-pilotnet-on-a-raspberry-pi-pico-microcontroller.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/keeping-the-facts-straight -> `library/deeplearning-ai/the-batch/keeping-the-facts-straight.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/leveling-the-playing-field -> `library/deeplearning-ai/the-batch/leveling-the-playing-field.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/misleading-metrics -> `library/deeplearning-ai/the-batch/misleading-metrics.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/more-efficient-transformers -> `library/deeplearning-ai/the-batch/more-efficient-transformers.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/research-helps-ai-chatbots-be-more-truthful-and-less-hateful -> `library/deeplearning-ai/the-batch/research-helps-ai-chatbots-be-more-truthful-and-less-hateful.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/research-shows-that-training-on-larger-datasets-can-increase-social-bias -> `library/deeplearning-ai/the-batch/research-shows-that-training-on-larger-datasets-can-increase-social-bias.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-devise-pruning-method-that-boosts-ai-speed -> `library/deeplearning-ai/the-batch/researchers-devise-pruning-method-that-boosts-ai-speed.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/researchers-showed-how-gpt-4-can-deceive-users-without-being-prompted-to-do-so-explicitly -> `library/deeplearning-ai/the-batch/researchers-showed-how-gpt-4-can-deceive-users-without-being-prompted-to-do-so-explicitly.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/right-sizing-confidence -> `library/deeplearning-ai/the-batch/right-sizing-confidence.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/selective-attention -> `library/deeplearning-ai/the-batch/selective-attention.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/sharper-attention -> `library/deeplearning-ai/the-batch/sharper-attention.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/smaller-models-bigger-biases -> `library/deeplearning-ai/the-batch/smaller-models-bigger-biases.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/spotting-similarities-between-generated-images-and-data -> `library/deeplearning-ai/the-batch/spotting-similarities-between-generated-images-and-data.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/techniques-to-tell-when-youre-reading-ai-generated-text -> `library/deeplearning-ai/the-batch/techniques-to-tell-when-youre-reading-ai-generated-text.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/text-to-speech-in-parallel -> `library/deeplearning-ai/the-batch/text-to-speech-in-parallel.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/the-paella-model-for-fast-image-generation-explained -> `library/deeplearning-ai/the-batch/the-paella-model-for-fast-image-generation-explained.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/the-telltale-artifact -> `library/deeplearning-ai/the-batch/the-telltale-artifact.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/the-transformation-continues -> `library/deeplearning-ai/the-batch/the-transformation-continues.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/toward-better-video-search -> `library/deeplearning-ai/the-batch/toward-better-video-search.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/toward-open-domain-chatbots -> `library/deeplearning-ai/the-batch/toward-open-domain-chatbots.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/transformer-speed-up-sped-up -> `library/deeplearning-ai/the-batch/transformer-speed-up-sped-up.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/untitled-5 -> `library/deeplearning-ai/the-batch/untitled-5.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/x-marks-the-dataset -> `library/deeplearning-ai/the-batch/x-marks-the-dataset.pdf`
+- [x] https://www.deeplearning.ai/the-batch/a-privacy-threat-revealed -> `library/deeplearning-ai/the-batch/a-privacy-threat-revealed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ai-knows-who-labeled-the-data -> `library/deeplearning-ai/the-batch/ai-knows-who-labeled-the-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/ai-models-show-promise-in-understanding-human-beliefs-research-reveals -> `library/deeplearning-ai/the-batch/ai-models-show-promise-in-understanding-human-beliefs-research-reveals.pdf`
+- [x] https://www.deeplearning.ai/the-batch/alphatensor-for-faster-matrix-multiplication-explained -> `library/deeplearning-ai/the-batch/alphatensor-for-faster-matrix-multiplication-explained.pdf`
+- [x] https://www.deeplearning.ai/the-batch/bias-fighter -> `library/deeplearning-ai/the-batch/bias-fighter.pdf`
+- [x] https://www.deeplearning.ai/the-batch/bias-goes-undercover -> `library/deeplearning-ai/the-batch/bias-goes-undercover.pdf`
+- [x] https://www.deeplearning.ai/the-batch/bigger-faster-transformers -> `library/deeplearning-ai/the-batch/bigger-faster-transformers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/build-once-run-anywhere -> `library/deeplearning-ai/the-batch/build-once-run-anywhere.pdf`
+- [x] https://www.deeplearning.ai/the-batch/cats-cured-of-covid -> `library/deeplearning-ai/the-batch/cats-cured-of-covid.pdf`
+- [x] https://www.deeplearning.ai/the-batch/children-and-people-with-darker-skin-face-higher-street-risks-with-object-detectors-research-finds -> `library/deeplearning-ai/the-batch/children-and-people-with-darker-skin-face-higher-street-risks-with-object-detectors-research-finds.pdf`
+- [x] https://www.deeplearning.ai/the-batch/choose-the-right-annotators -> `library/deeplearning-ai/the-batch/choose-the-right-annotators.pdf`
+- [x] https://www.deeplearning.ai/the-batch/choosing-words-carefully -> `library/deeplearning-ai/the-batch/choosing-words-carefully.pdf`
+- [x] https://www.deeplearning.ai/the-batch/correct-n-contrast -> `library/deeplearning-ai/the-batch/correct-n-contrast.pdf`
+- [x] https://www.deeplearning.ai/the-batch/crawl-the-web-absorb-the-bias -> `library/deeplearning-ai/the-batch/crawl-the-web-absorb-the-bias.pdf`
+- [x] https://www.deeplearning.ai/the-batch/deepfakes-are-heartless -> `library/deeplearning-ai/the-batch/deepfakes-are-heartless.pdf`
+- [x] https://www.deeplearning.ai/the-batch/deja-vu-a-method-that-boosts-llm-speed-by-activating-only-essential-neural-parts -> `library/deeplearning-ai/the-batch/deja-vu-a-method-that-boosts-llm-speed-by-activating-only-essential-neural-parts.pdf`
+- [x] https://www.deeplearning.ai/the-batch/efficiency-experts -> `library/deeplearning-ai/the-batch/efficiency-experts.pdf`
+- [x] https://www.deeplearning.ai/the-batch/for-faster-diffusion-think-a-gan -> `library/deeplearning-ai/the-batch/for-faster-diffusion-think-a-gan.pdf`
+- [x] https://www.deeplearning.ai/the-batch/frugalgpt-a-method-to-cut-ai-costs-and-maintain-quality -> `library/deeplearning-ai/the-batch/frugalgpt-a-method-to-cut-ai-costs-and-maintain-quality.pdf`
+- [x] https://www.deeplearning.ai/the-batch/gender-bender -> `library/deeplearning-ai/the-batch/gender-bender.pdf`
+- [x] https://www.deeplearning.ai/the-batch/glaze-tool-prevents-ai-from-learning-an-artists-style -> `library/deeplearning-ai/the-batch/glaze-tool-prevents-ai-from-learning-an-artists-style.pdf`
+- [x] https://www.deeplearning.ai/the-batch/high-accuracy-low-compute -> `library/deeplearning-ai/the-batch/high-accuracy-low-compute.pdf`
+- [x] https://www.deeplearning.ai/the-batch/honey-i-shrunk-the-network -> `library/deeplearning-ai/the-batch/honey-i-shrunk-the-network.pdf`
+- [x] https://www.deeplearning.ai/the-batch/how-to-run-pilotnet-on-a-raspberry-pi-pico-microcontroller -> `library/deeplearning-ai/the-batch/how-to-run-pilotnet-on-a-raspberry-pi-pico-microcontroller.pdf`
+- [x] https://www.deeplearning.ai/the-batch/keeping-the-facts-straight -> `library/deeplearning-ai/the-batch/keeping-the-facts-straight.pdf`
+- [x] https://www.deeplearning.ai/the-batch/leveling-the-playing-field -> `library/deeplearning-ai/the-batch/leveling-the-playing-field.pdf`
+- [x] https://www.deeplearning.ai/the-batch/misleading-metrics -> `library/deeplearning-ai/the-batch/misleading-metrics.pdf`
+- [x] https://www.deeplearning.ai/the-batch/more-efficient-transformers -> `library/deeplearning-ai/the-batch/more-efficient-transformers.pdf`
+- [x] https://www.deeplearning.ai/the-batch/research-helps-ai-chatbots-be-more-truthful-and-less-hateful -> `library/deeplearning-ai/the-batch/research-helps-ai-chatbots-be-more-truthful-and-less-hateful.pdf`
+- [x] https://www.deeplearning.ai/the-batch/research-shows-that-training-on-larger-datasets-can-increase-social-bias -> `library/deeplearning-ai/the-batch/research-shows-that-training-on-larger-datasets-can-increase-social-bias.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-devise-pruning-method-that-boosts-ai-speed -> `library/deeplearning-ai/the-batch/researchers-devise-pruning-method-that-boosts-ai-speed.pdf`
+- [x] https://www.deeplearning.ai/the-batch/researchers-showed-how-gpt-4-can-deceive-users-without-being-prompted-to-do-so-explicitly -> `library/deeplearning-ai/the-batch/researchers-showed-how-gpt-4-can-deceive-users-without-being-prompted-to-do-so-explicitly.pdf`
+- [x] https://www.deeplearning.ai/the-batch/right-sizing-confidence -> `library/deeplearning-ai/the-batch/right-sizing-confidence.pdf`
+- [x] https://www.deeplearning.ai/the-batch/selective-attention -> `library/deeplearning-ai/the-batch/selective-attention.pdf`
+- [x] https://www.deeplearning.ai/the-batch/sharper-attention -> `library/deeplearning-ai/the-batch/sharper-attention.pdf`
+- [x] https://www.deeplearning.ai/the-batch/smaller-models-bigger-biases -> `library/deeplearning-ai/the-batch/smaller-models-bigger-biases.pdf`
+- [x] https://www.deeplearning.ai/the-batch/spotting-similarities-between-generated-images-and-data -> `library/deeplearning-ai/the-batch/spotting-similarities-between-generated-images-and-data.pdf`
+- [x] https://www.deeplearning.ai/the-batch/techniques-to-tell-when-youre-reading-ai-generated-text -> `library/deeplearning-ai/the-batch/techniques-to-tell-when-youre-reading-ai-generated-text.pdf`
+- [x] https://www.deeplearning.ai/the-batch/text-to-speech-in-parallel -> `library/deeplearning-ai/the-batch/text-to-speech-in-parallel.pdf`
+- [x] https://www.deeplearning.ai/the-batch/the-paella-model-for-fast-image-generation-explained -> `library/deeplearning-ai/the-batch/the-paella-model-for-fast-image-generation-explained.pdf`
+- [x] https://www.deeplearning.ai/the-batch/the-telltale-artifact -> `library/deeplearning-ai/the-batch/the-telltale-artifact.pdf`
+- [x] https://www.deeplearning.ai/the-batch/the-transformation-continues -> `library/deeplearning-ai/the-batch/the-transformation-continues.pdf`
+- [x] https://www.deeplearning.ai/the-batch/toward-better-video-search -> `library/deeplearning-ai/the-batch/toward-better-video-search.pdf`
+- [x] https://www.deeplearning.ai/the-batch/toward-open-domain-chatbots -> `library/deeplearning-ai/the-batch/toward-open-domain-chatbots.pdf`
+- [x] https://www.deeplearning.ai/the-batch/transformer-speed-up-sped-up -> `library/deeplearning-ai/the-batch/transformer-speed-up-sped-up.pdf`
+- [x] https://www.deeplearning.ai/the-batch/untitled-5 -> `library/deeplearning-ai/the-batch/untitled-5.pdf`
+- [x] https://www.deeplearning.ai/the-batch/x-marks-the-dataset -> `library/deeplearning-ai/the-batch/x-marks-the-dataset.pdf`
 
 ## Week 24
-- [ ] https://www.deeplearning.ai/the-batch/openais-mle-bench-tests-ai-coding-agents -> `library/deeplearning-ai/the-batch/openais-mle-bench-tests-ai-coding-agents.pdf`
-- [ ] https://www.deeplearning.ai/the-batch/stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai -> `library/deeplearning-ai/the-batch/stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai.pdf`
+- [x] https://www.deeplearning.ai/the-batch/openais-mle-bench-tests-ai-coding-agents -> `library/deeplearning-ai/the-batch/openais-mle-bench-tests-ai-coding-agents.pdf`
+- [x] https://www.deeplearning.ai/the-batch/stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai -> `library/deeplearning-ai/the-batch/stanford-and-alibaba-build-bug-fixing-dataset-and-pipeline-to-train-ai.pdf`
