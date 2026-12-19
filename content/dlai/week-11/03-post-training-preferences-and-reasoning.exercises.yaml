@@ -1,0 +1,88 @@
+exercises:
+  - id: e1
+    title: The DPO loss
+    minutes: 15
+    prompt: |
+      Write `dpo_loss(logp_w, logp_l, ref_w, ref_l, beta)`. The arguments are log-probabilities of the whole preferred response (`_w`)
+      and rejected response (`_l`) under the trained model (`logp_`) and the frozen reference model (`ref_`). Return
+
+      `-log(sigmoid(beta * ((logp_w - ref_w) - (logp_l - ref_l))))`
+
+      as a float. It must not overflow for a large margin of either sign: use `math.log1p` and `math.exp` carefully, or `np.logaddexp`.
+    starter: |
+      import math
+
+      def dpo_loss(logp_w, logp_l, ref_w, ref_l, beta):
+          z = beta * (logp_w - logp_l)
+          return -math.log(1 / (1 + math.exp(-z)))
+    checks:
+      - name: "model equals reference: log 2"
+        code: |
+          import math
+          assert math.isclose(student.dpo_loss(-10, -12, -10, -12, 0.1), math.log(2))
+      - name: "only the change from the reference counts"
+        code: |
+          import math
+          assert math.isclose(student.dpo_loss(-10, -15, -12, -14, 0.1), math.log1p(math.exp(-0.3)), rel_tol=1e-9)
+      - name: "a margin of -2000 does not overflow"
+        code: |
+          import math
+          v = student.dpo_loss(-2000.0, 0.0, 0.0, 0.0, 1.0)
+          assert math.isfinite(v) and math.isclose(v, 2000.0, rel_tol=1e-9)
+      - name: "a margin of +2000 gives almost 0"
+        code: |
+          v = student.dpo_loss(0.0, -2000.0, 0.0, 0.0, 1.0)
+          assert 0 <= v < 1e-12
+    hints:
+      - "-log(sigmoid(z)) = log(1 + exp(-z)) = softplus(-z)."
+      - "`np.logaddexp(0, -z)` computes log(1 + exp(-z)) without overflow."
+    solution: |
+      ```python
+      import numpy as np
+
+      def dpo_loss(logp_w, logp_l, ref_w, ref_l, beta):
+          z = beta * ((logp_w - ref_w) - (logp_l - ref_l))
+          return float(np.logaddexp(0.0, -z))
+      ```
+      The starter ignored the reference model, so it rewarded a winner the reference already preferred. In the second check the model
+      gained 2 on the winner and lost 1 on the loser: margin 0.1 × 3 = 0.3, loss log(1 + e^-0.3) ≈ 0.554.
+
+  - id: e2
+    title: GRPO advantages
+    minutes: 15
+    prompt: |
+      Write `grpo_advantages(rewards, eps=1e-6)`. `rewards` is a list of the rewards of a group of answers to one prompt. Return a NumPy
+      array of advantages `(r - mean) / (std + eps)`, with the population standard deviation (`np.std`).
+    starter: |
+      import numpy as np
+
+      def grpo_advantages(rewards, eps=1e-6):
+          r = np.asarray(rewards, dtype=float)
+          return r - r.mean()
+    checks:
+      - name: "two right, two wrong"
+        code: |
+          import numpy as np
+          assert np.allclose(student.grpo_advantages([1, 0, 1, 0]), [1, -1, 1, -1], atol=1e-5)
+      - name: "one right out of four"
+        code: |
+          import numpy as np
+          a = student.grpo_advantages([0, 0, 1, 0])
+          assert np.allclose(a, [-1 / np.sqrt(3), -1 / np.sqrt(3), np.sqrt(3), -1 / np.sqrt(3)], atol=1e-5)
+      - name: "all wrong: no signal, and no division by zero"
+        code: |
+          import numpy as np
+          a = student.grpo_advantages([0, 0, 0, 0])
+          assert np.all(np.isfinite(a)) and np.allclose(a, 0)
+    hints:
+      - "`np.asarray(rewards, dtype=float)`, then subtract the mean and divide by `r.std() + eps`."
+    solution: |
+      ```python
+      import numpy as np
+
+      def grpo_advantages(rewards, eps=1e-6):
+          r = np.asarray(rewards, dtype=float)
+          return (r - r.mean()) / (r.std() + eps)
+      ```
+      In a group with one correct answer out of four, the correct one gets a large advantage (√3 ≈ 1.73). Rare successes on hard
+      prompts are the most valuable signal. An all-wrong group gives zeros, which is why POPE adds hints to hard prompts.

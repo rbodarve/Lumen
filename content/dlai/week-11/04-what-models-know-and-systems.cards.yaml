@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Cloze probe (LAMA)"
+    back: "Turn a fact into a fill-in sentence; score precision at 1. A miss may be the wording, not missing knowledge."
+  - id: c2
+    front: "Why FOLIO?"
+    back: "Earlier logic tests had few premises and structures. FOLIO: up to 8 premises, 76 structures; true / false / unknown."
+  - id: c3
+    front: "Attribution graph"
+    back: "Sparse features from cross-layer transcoders, traced for one prompt. Checked by intervening on a feature."
+  - id: c4
+    front: "Test-time training (TTT-E2E)"
+    back: "Fixed attention window; older context is compressed into weights trained during inference. Constant cost per token."
+  - id: c5
+    front: "Generate-and-verify loop"
+    back: "Propose candidates, score them, keep the best, propose again. MILS (captions), AlphaGeometry (proofs)."

@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A cloze probe asks 'Mozart was born in ___.' and the model's first answer is 'Vienna'. What can you conclude?"
+    choices:
+      - "The model does not know where Mozart was born"
+      - "The model lacks the fact, or this wording did not bring it out"
+      - "The model was fine-tuned badly"
+      - "Cloze probes cannot measure facts"
+    answer: 1
+    explain: "A miss can come from the template. Try other wordings before you conclude the fact is missing."
+
+  - id: q2
+    type: short
+    prompt: "FOLIO labels each conclusion true, false or unknown. What accuracy (in percent) does random guessing give?"
+    answer: ["33.3", "33.33", "33", "33%", "33.3%"]
+    explain: "Three classes: 1/3 ≈ 33.3%. Fine-tuned RoBERTa-large reached 62.1%."
+
+  - id: q3
+    type: mcq
+    prompt: "What did the attribution graph show for 'the capital of the state containing Dallas is'?"
+    choices:
+      - "The model looked up Austin in a stored table"
+      - "An internal 'Texas' step came before 'Austin'"
+      - "The model copied the answer from its training data"
+      - "No features were active for this prompt"
+    answer: 1
+    explain: "Dallas → Texas, then Texas + 'say a capital' → Austin. Intervening on the Texas feature changed the answer."
+
+  - id: q4
+    type: mcq
+    prompt: "TTT-E2E keeps a fixed attention window. Where does it keep older context?"
+    choices:
+      - "In a vector database"
+      - "In weights updated by training during inference"
+      - "In a longer positional encoding"
+      - "Nowhere: older context is dropped"
+    answer: 1
+    explain: "It trains some weights on the context it reads, compressing it. Exact strings (needle in a haystack) suffer."
+
+  - id: q5
+    type: multi
+    prompt: "Which systems use a 'generate, then verify or score' loop?"
+    choices:
+      - "MILS: an LLM writes captions, an embedding model scores them"
+      - "AlphaGeometry: an LLM proposes constructions, a symbolic engine deduces"
+      - "RL with verifiable rewards: a checker grades the final answers"
+      - "LAMA: a cloze prompt with one forward pass"
+    answer: [0, 1, 2]
+    explain: "LAMA is a single prediction, with no loop. The other three improve by checking attempts."
+
+  - id: q6
+    type: mcq
+    prompt: "How does MILS caption audio clips without training for captioning?"
+    choices:
+      - "It converts the audio to text with speech recognition"
+      - "A scorer steers a text-only LLM to rewrite its captions over several rounds"
+      - "It fine-tunes the LLM on a few audio examples"
+      - "It retrieves captions of similar clips from a database"
+    answer: 1
+    explain: "A multimodal embedding model scores each caption against the clip; the LLM revises until the score is high."

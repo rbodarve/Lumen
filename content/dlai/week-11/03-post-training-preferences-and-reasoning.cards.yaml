@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "RLHF in three steps"
+    back: "People compare responses; a reward model learns their choices; RL trains the LLM on that reward, with a penalty for drifting."
+  - id: c2
+    front: "Constitutional AI (RLAIF)"
+    back: "Self-critique and revision by written principles; an AI labels preference pairs, which train the reward model."
+  - id: c3
+    front: "DPO loss"
+    back: "-log σ(β[(log π(y_w) - log π_ref(y_w)) - (log π(y_l) - log π_ref(y_l))]). Only changes from the reference count; larger β stays closer."
+  - id: c4
+    front: "GRPO advantage"
+    back: "A_i = (r_i - group mean) / group std over G answers to one prompt. Equal rewards in a group: all advantages 0."
+  - id: c5
+    front: "Reasoning-model recipe"
+    back: "Small SFT warm-up on long chains of thought, then RL on verifiable rewards (correct final answer)."
+  - id: c6
+    front: "Budget forcing (s1)"
+    back: "Append 'Wait' when the model tries to stop; more reasoning tokens gave higher accuracy."

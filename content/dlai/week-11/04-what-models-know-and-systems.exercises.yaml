@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: A cloze probe
+    minutes: 15
+    prompt: |
+      A "model" is a function `fill(prompt)` that returns a list of candidate words, best first. A fact is a tuple
+      `(template, subject, answer)`, where the template contains `[X]` for the subject and `[Y]` for the blank, for example
+      `("[X] was born in [Y].", "Dante", "Florence")`.
+
+      Write `precision_at_1(fill, facts)`. Replace `[X]` by the subject, leave `[Y]` in the prompt, call `fill`, and return the share
+      of facts whose first candidate equals the answer. Return 0.0 for an empty list of facts.
+    starter: |
+      def precision_at_1(fill, facts):
+          return sum(answer in fill(t) for t, s, answer in facts) / len(facts)
+    checks:
+      - name: "two of three right"
+        code: |
+          def fill(p):
+              return {"Dante was born in [Y].": ["Florence", "Rome"],
+                      "Paris is the capital of [Y].": ["France"],
+                      "Mozart was born in [Y].": ["Vienna", "Salzburg"]}[p]
+          facts = [("[X] was born in [Y].", "Dante", "Florence"), ("[X] is the capital of [Y].", "Paris", "France"),
+                   ("[X] was born in [Y].", "Mozart", "Salzburg")]
+          assert abs(student.precision_at_1(fill, facts) - 2 / 3) < 1e-9
+      - name: "no facts"
+        code: |
+          assert student.precision_at_1(lambda p: ["x"], []) == 0.0
+    hints:
+      - "`template.replace(\"[X]\", subject)` builds the prompt."
+      - "Only the first candidate counts: `fill(prompt)[0] == answer`."
+    solution: |
+      ```python
+      def precision_at_1(fill, facts):
+          if not facts:
+              return 0.0
+          hits = sum(fill(t.replace("[X]", s))[0] == a for t, s, a in facts)
+          return hits / len(facts)
+      ```
+      The starter counted an answer anywhere in the list, which is precision at k, not at 1. It also never put in the subject.
+
+  - id: e2
+    title: Generate, verify, keep the best
+    minutes: 20
+    prompt: |
+      Write `refine(start, propose, score, rounds, keep)`, the loop behind MILS:
+
+      1. The pool starts as the list `start`.
+      2. In each of `rounds` rounds: add `propose(c)` (a list of new candidates) for every candidate `c` in the pool, then keep the
+         `keep` candidates with the highest `score`, without duplicates.
+      3. Return the candidate with the highest score.
+
+      Candidates are hashable (strings or numbers).
+    starter: |
+      def refine(start, propose, score, rounds, keep):
+          return max(start, key=score)
+    checks:
+      - name: "finds a hidden number"
+        code: |
+          propose = lambda x: [x - 3, x - 1, x + 1, x + 3]
+          score = lambda x: -abs(x - 17)
+          assert student.refine([0], propose, score, rounds=10, keep=2) == 17
+      - name: "builds a word letter by letter"
+        code: |
+          target = "cat"
+          propose = lambda w: [w + ch for ch in "abct"] + [w[:-1]]
+          score = lambda w: sum(a == b for a, b in zip(w, target)) - abs(len(w) - len(target))
+          assert student.refine([""], propose, score, rounds=5, keep=3) == "cat"
+      - name: "zero rounds returns the best start"
+        code: |
+          assert student.refine([4, 9, 2], lambda x: [x + 100], lambda x: x, rounds=0, keep=2) == 9
+    hints:
+      - "Build a set: `pool = set(pool) | {n for c in pool for n in propose(c)}`."
+      - "`sorted(pool, key=score, reverse=True)[:keep]` keeps the best."
+    solution: |
+      ```python
+      def refine(start, propose, score, rounds, keep):
+          pool = list(start)
+          for _ in range(rounds):
+              grown = set(pool) | {n for c in pool for n in propose(c)}
+              pool = sorted(grown, key=score, reverse=True)[:keep]
+          return max(pool, key=score)
+      ```
+      The old pool stays in the running, so the best score never gets worse from one round to the next. In MILS, `propose` is an LLM
+      asked to improve the best captions so far, and `score` is the similarity from a multimodal embedding model.

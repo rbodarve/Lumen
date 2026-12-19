@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does DPO remove from the RLHF pipeline?"
+    choices:
+      - "The human preference pairs"
+      - "The reward model and the reinforcement learning loop"
+      - "The reference model"
+      - "The supervised fine-tuning before it"
+    answer: 1
+    explain: "DPO trains directly on preference pairs with a classification-like loss. It still uses a frozen reference model."
+
+  - id: q2
+    type: mcq
+    prompt: "In Constitutional AI, who labels which of two responses is better in the RL stage?"
+    choices:
+      - "Human raters, guided by a constitution"
+      - "An AI model, guided by written principles"
+      - "A program that checks the final answer"
+      - "The reference model's log-probabilities"
+    answer: 1
+    explain: "AI labels by the principles train the reward model: reinforcement learning from AI feedback (RLAIF)."
+
+  - id: q3
+    type: short
+    prompt: "In DPO, the trained model equals the reference model. What is the loss? (a decimal with 2 or more places)"
+    answer: ["0.69", "0.693", "0.6931", "ln 2", "log 2", "ln2"]
+    explain: "The margin is 0, sigmoid(0) = 0.5, and -log(0.5) = log 2 ≈ 0.693."
+
+  - id: q4
+    type: mcq
+    prompt: "In GRPO, all 8 answers to a hard prompt are wrong. What does this prompt contribute to the update?"
+    choices:
+      - "A strong push away from all 8 answers"
+      - "Nothing: every advantage is 0"
+      - "A push towards the shortest answer"
+      - "It doubles the learning rate"
+    answer: 1
+    explain: "Each reward equals the group mean, so all advantages are 0. Hints (POPE) give such prompts a signal."
+
+  - id: q5
+    type: multi
+    prompt: "Which steps appear in the posts' recipes for reasoning models?"
+    choices:
+      - "Supervised fine-tuning on a small set of long chain-of-thought examples"
+      - "Reinforcement learning with rewards for correct final answers"
+      - "A further RL round that favours shorter responses (Kimi k1.5)"
+      - "Pretraining a new model from scratch on chains of thought only"
+    answer: [0, 1, 2]
+    explain: "SFT warm-up, then RL on verifiable rewards; Kimi added a round for shorter answers. All start from pretrained models."
+
+  - id: q6
+    type: mcq
+    prompt: "What does s1's budget forcing do when the model tries to stop reasoning?"
+    choices:
+      - "It deletes the old reasoning and restarts"
+      - "It appends 'Wait', so the model keeps reasoning"
+      - "It switches to a larger model"
+      - "It samples 1,000 answers and votes"
+    answer: 1
+    explain: "Appending 'Wait' extends the reasoning: AIME 2024 rose from 50.0% to 56.7% with four forced continuations."
