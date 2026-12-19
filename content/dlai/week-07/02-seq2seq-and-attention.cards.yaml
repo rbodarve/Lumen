@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Information bottleneck (seq2seq)"
+    back: "The whole input sentence must pass through one fixed-size hidden state. Quality drops as sentences get longer."
+  - id: c2
+    front: "Query, key, value"
+    back: "Query: what you look for. Key: what you compare it with. Value: what you get back, weighted by the query-key similarity."
+  - id: c3
+    front: "Scaled dot-product attention"
+    back: "softmax(Q K^T / sqrt(d_k)) V: two matrix products and a softmax."
+  - id: c4
+    front: "Why divide by sqrt(d_k)?"
+    back: "q·k has standard deviation sqrt(d_k). Large scores saturate the softmax and kill the gradients."
+  - id: c5
+    front: "Alignment matrix"
+    back: "The attention weights: one row per output word (query), one column per input word (key). Rows sum to 1."

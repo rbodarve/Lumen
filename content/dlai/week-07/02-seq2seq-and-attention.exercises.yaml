@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Scaled dot-product attention
+    minutes: 20
+    prompt: |
+      Write `attention(Q, K, V)` with NumPy. `Q` has shape (n_queries, d_k), `K` has shape (n_keys, d_k) and `V` has shape
+      (n_keys, d_v). Return a tuple `(output, weights)`: `weights` has shape (n_queries, n_keys), `output` has shape (n_queries, d_v).
+
+      Use a numerically stable softmax: subtract the largest score of each row before `np.exp`.
+    starter: |
+      import numpy as np
+
+      def attention(Q, K, V):
+          scores = Q @ K.T
+          weights = np.exp(scores) / np.exp(scores).sum()
+          return weights @ V, weights
+    checks:
+      - name: "the example of the lesson"
+        code: |
+          import numpy as np
+          K = np.array([[1., 0], [0, 2], [0, 0], [-1, 1]])
+          Q = np.array([[0., 2], [-2, 1]])
+          out, w = student.attention(Q, K, np.eye(4))
+          assert np.allclose(w, [[0.0434, 0.7349, 0.0434, 0.1783], [0.0180, 0.2995, 0.0734, 0.6091]], atol=1e-3)
+          assert np.allclose(out, w)
+      - name: "shapes and rows that sum to 1"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          Q, K, V = rng.normal(size=(3, 8)), rng.normal(size=(5, 8)), rng.normal(size=(5, 2))
+          out, w = student.attention(Q, K, V)
+          assert w.shape == (3, 5) and out.shape == (3, 2)
+          assert np.allclose(w.sum(axis=1), 1)
+      - name: "very large scores do not overflow"
+        code: |
+          import numpy as np
+          Q = np.array([[100., 100.]]); K = np.array([[100., 100.], [99., 99.]])
+          out, w = student.attention(Q, K, np.array([[1.], [0.]]))
+          assert np.all(np.isfinite(w)) and np.isclose(out[0, 0], 1.0)
+    hints:
+      - "Divide the scores by `np.sqrt(K.shape[1])`."
+      - "Softmax per row: `axis=1, keepdims=True` in both `max` and `sum`."
+    solution: |
+      ```python
+      import numpy as np
+
+      def attention(Q, K, V):
+          scores = Q @ K.T / np.sqrt(K.shape[1])
+          w = np.exp(scores - scores.max(axis=1, keepdims=True))
+          w /= w.sum(axis=1, keepdims=True)
+          return w @ V, w
+      ```
+      The starter had three faults: no scaling, a sum over the whole matrix instead of each row, and an overflow for large scores.
+
+  - id: e2
+    title: Read the alignment
+    minutes: 10
+    prompt: |
+      Write `aligned_words(Q, K, source_words)`. For each query, return the source word whose key gets the largest attention weight.
+      Return a list of words, one per query. You may copy your `attention` function from exercise 1, or compute only what you need.
+    starter: |
+      import numpy as np
+
+      def aligned_words(Q, K, source_words):
+          return [source_words[i] for i in range(len(Q))]
+    checks:
+      - name: "the example of the lesson"
+        code: |
+          import numpy as np
+          K = np.array([[1., 0], [0, 2], [0, 0], [-1, 1]])
+          Q = np.array([[0., 2], [-2, 1]])
+          assert student.aligned_words(Q, K, ["it's", "time", "for", "tea"]) == ["time", "tea"]
+      - name: "a third query"
+        code: |
+          import numpy as np
+          K = np.array([[1., 0], [0, 2], [0, 0], [-1, 1]])
+          assert student.aligned_words(np.array([[-3., 0]]), K, ["it's", "time", "for", "tea"]) == ["tea"]
+    hints:
+      - "The softmax and the scaling keep the order of the scores. The largest weight belongs to the largest dot product."
+    solution: |
+      ```python
+      import numpy as np
+
+      def aligned_words(Q, K, source_words):
+          return [source_words[i] for i in (Q @ K.T).argmax(axis=1)]
+      ```
+      The softmax and the division by a positive number do not change which score is largest, so `argmax` of the raw scores is enough.

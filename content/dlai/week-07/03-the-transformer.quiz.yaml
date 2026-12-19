@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In self-attention, where do the queries, keys and values come from?"
+    choices:
+      - "Queries from the output, keys and values from the input"
+      - "All three from the same sentence"
+      - "Queries from the input, keys and values from a fixed table"
+      - "Keys from the same sentence, queries and values from the previous layer of another sentence"
+    answer: 1
+    explain: "Self-attention: Q, K and V all come from one sentence. Encoder-decoder attention takes Q from the output and K, V from the input."
+
+  - id: q2
+    type: mcq
+    prompt: "After the causal mask and the softmax, what is the attention weight of position 2 on position 4?"
+    choices:
+      - "0"
+      - "The same as without the mask"
+      - "Minus infinity"
+      - "1 divided by the number of positions"
+    answer: 0
+    explain: "The mask adds minus infinity to the score; e to the minus infinity is 0. The weight is 0, not minus infinity."
+
+  - id: q3
+    type: short
+    prompt: "d_model = 768 and there are 12 heads. With the usual choice, what is d_k for each head?"
+    answer: ["64"]
+    explain: "d_k = d_model / h = 768 / 12 = 64."
+
+  - id: q4
+    type: multi
+    prompt: "Which problems of RNNs does the transformer address?"
+    choices:
+      - "Positions must be processed one after another"
+      - "Information is lost in long sequences"
+      - "Gradients vanish over many time steps"
+      - "The model needs a vocabulary"
+    answer: [0, 1, 2]
+    explain: "These are the three RNN problems on C4_W2.pdf p. 15. Every text model needs a vocabulary."
+
+  - id: q5
+    type: mcq
+    prompt: "Why does a transformer need positional encoding?"
+    choices:
+      - "To make the embeddings smaller"
+      - "Because attention alone ignores the order of the words"
+      - "To stop positions from attending to the future"
+      - "Because the softmax needs positive inputs"
+    answer: 1
+    explain: "Attention treats the input as a set. Shuffling the words only shuffles the output rows. The mask, not the encoding, blocks the future."
+
+  - id: q6
+    type: mcq
+    prompt: "In a decoder block with d_model = 512 and a feed-forward inner size of 2048, which part has the most weights?"
+    choices:
+      - "The layer normalizations"
+      - "The positional encoding"
+      - "The attention projections"
+      - "The feed-forward layer"
+    answer: 3
+    explain: "Feed-forward: 2 × 512 × 2048 ≈ 2.1 million. Attention projections: 4 × 512 × 512 ≈ 1.0 million. The sine-cosine encoding has no weights."

@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the information bottleneck of a seq2seq model without attention?"
+    choices:
+      - "The vocabulary of the decoder is too small"
+      - "The whole input sentence must fit into one fixed-size hidden state"
+      - "The LSTMs forget the first output word"
+      - "The encoder cannot read sentences longer than its window"
+    answer: 1
+    explain: "The decoder starts from the encoder's final hidden state only. Its size is fixed, whatever the sentence length."
+
+  - id: q2
+    type: mcq
+    prompt: "In attention, which part is compared with the query to compute the weights?"
+    choices:
+      - "The values"
+      - "The keys"
+      - "The previous output word"
+      - "The softmax of the values"
+    answer: 1
+    explain: "Query-key similarity gives the weights. The values are what the weighted sum combines."
+
+  - id: q3
+    type: multi
+    prompt: "Which statements about the attention weights of one query are true?"
+    choices:
+      - "They are all positive"
+      - "They add up to 1"
+      - "Exactly one of them is 1"
+      - "There is one weight per key"
+    answer: [0, 1, 3]
+    explain: "A softmax over the scores with all keys: positive, summing to 1. It is soft, so usually no weight is exactly 1."
+
+  - id: q4
+    type: short
+    prompt: "Keys have length d_k = 64. By what number does scaled dot-product attention divide the scores?"
+    answer: ["8", "8.0", "eight"]
+    explain: "The square root of d_k: sqrt(64) = 8."
+
+  - id: q5
+    type: mcq
+    prompt: "Why are the scores divided by the square root of d_k?"
+    choices:
+      - "To make the weights add up to 1"
+      - "To make the output the same size as the values"
+      - "To keep large dot products from saturating the softmax"
+      - "To make attention faster on GPUs"
+    answer: 2
+    explain: "The dot product's standard deviation grows like sqrt(d_k). The softmax normalizes the sum; the scaling stops saturation."
+
+  - id: q6
+    type: mcq
+    prompt: "In French the adjective often follows the noun. What does that do to the alignment matrix of English-to-French attention?"
+    choices:
+      - "Attention cannot translate such sentences"
+      - "Some large weights sit off the diagonal, where words swap places"
+      - "All weights become equal"
+      - "The model needs a second encoder"
+    answer: 1
+    explain: "Each output word can weigh any input word, so swapped word order just shows up as crossing weights."

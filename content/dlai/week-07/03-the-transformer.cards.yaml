@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Three ways of attention in a transformer"
+    back: "Encoder-decoder (Q from output, K and V from input); self-attention (all from one sentence); masked self-attention (no future positions)."
+  - id: c2
+    front: "Causal mask"
+    back: "Add minus infinity to the scores of future positions before the softmax. Their weights become exactly 0."
+  - id: c3
+    front: "Multi-head attention"
+    back: "h attentions in parallel, each with its own W^Q, W^K, W^V; concatenate the heads, then a linear layer W^O."
+  - id: c4
+    front: "Usual head size"
+    back: "d_k = d_v = d_model / h. Example: 512 / 8 = 64."
+  - id: c5
+    front: "Why positional encoding?"
+    back: "Attention treats its input as a set. The encoding added to each embedding tells the model the word order."
+  - id: c6
+    front: "One decoder block"
+    back: "Masked multi-head self-attention, add & norm, feed-forward (Linear, ReLU, Linear), add & norm. Repeat N times; then linear + softmax."

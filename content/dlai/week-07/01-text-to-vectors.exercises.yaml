@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Clean a tweet
+    minutes: 20
+    prompt: |
+      Write `preprocess(text, stop_words)`. It returns a list of tokens:
+
+      1. Remove handles (`@` followed by letters, digits or `_`) and URLs (`http://` or `https://` up to the next space).
+      2. Lowercase the text.
+      3. Keep only the words: runs of letters and digits. Punctuation disappears.
+      4. Drop every word that is in `stop_words` (a set of lowercase words).
+
+      Do not stem.
+    starter: |
+      def preprocess(text, stop_words):
+          return [w for w in text.lower().split() if w not in stop_words]
+    checks:
+      - name: "the tweet of the lesson"
+        code: |
+          stop = {"and", "is", "are", "at", "has", "for", "a"}
+          t = "@YMourri and @AndrewYNg are tuning a GREAT AI model at https://deeplearning.ai!!!"
+          assert student.preprocess(t, stop) == ["tuning", "great", "ai", "model"]
+      - name: "punctuation glued to words"
+        code: |
+          assert student.preprocess("Wow, NLP is fun!", {"is"}) == ["wow", "nlp", "fun"]
+      - name: "an http link and a handle with an underscore"
+        code: |
+          assert student.preprocess("see http://x.org/a?b=1 @my_name ok", set()) == ["see", "ok"]
+      - name: "stop words are matched after lowercasing"
+        code: |
+          assert student.preprocess("The cat AND the dog", {"the", "and"}) == ["cat", "dog"]
+    hints:
+      - "`re.sub(r\"@\\w+|https?://\\S+\", \" \", text)` removes handles and links."
+      - "`re.findall(r\"[a-z0-9]+\", text.lower())` keeps only the words."
+    solution: |
+      ```python
+      import re
+
+      def preprocess(text, stop_words):
+          text = re.sub(r"@\w+|https?://\S+", " ", text)
+          return [w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in stop_words]
+      ```
+      Remove handles and links first: after lowercasing and splitting, `https://deeplearning.ai` would become the words `https`,
+      `deeplearning` and `ai`.
+
+  - id: e2
+    title: CBOW training pairs
+    minutes: 15
+    prompt: |
+      Write `cbow_pairs(tokens, C)`. It returns a list of `(context, center)` tuples, in order. `context` is the list of the `C` tokens
+      before the center word followed by the `C` tokens after it. Use only center words that have `C` tokens on both sides.
+    starter: |
+      def cbow_pairs(tokens, C):
+          return [(tokens[i - C:i], tokens[i]) for i in range(len(tokens))]
+    checks:
+      - name: "the slide example, C = 2"
+        code: |
+          got = student.cbow_pairs("I am happy because I am learning".split(), 2)
+          assert [(tuple(c), w) for c, w in got] == [
+              (("I", "am", "because", "I"), "happy"),
+              (("am", "happy", "I", "am"), "because"),
+              (("happy", "because", "am", "learning"), "I")]
+      - name: "C = 1"
+        code: |
+          got = student.cbow_pairs(["a", "b", "c", "d"], 1)
+          assert [(list(c), w) for c, w in got] == [(["a", "c"], "b"), (["b", "d"], "c")]
+      - name: "too short for any window"
+        code: |
+          assert list(student.cbow_pairs(["a", "b", "c"], 2)) == []
+    hints:
+      - "The first center word is at index C, the last at index len(tokens) - C - 1."
+      - "Context: `tokens[i - C:i] + tokens[i + 1:i + C + 1]`."
+    solution: |
+      ```python
+      def cbow_pairs(tokens, C):
+          return [(tokens[i - C:i] + tokens[i + 1:i + C + 1], tokens[i])
+                  for i in range(C, len(tokens) - C)]
+      ```

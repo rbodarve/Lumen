@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The four classic preprocessing steps"
+    back: "Remove stop words and punctuation; remove handles and URLs; stem; lowercase."
+  - id: c2
+    front: "When to skip classic preprocessing"
+    back: "For transformers. Their subword tokenizer needs no stemming, and stop words, case and punctuation carry meaning."
+  - id: c3
+    front: "Integers vs one-hot vectors vs embeddings"
+    back: "Integers: false order. One-hot: huge, no meaning, all words equally far apart. Embeddings: small, dense, similar words near each other."
+  - id: c4
+    front: "Analogy with embeddings: Paris : France :: Rome : ?"
+    back: "The word nearest to France - Paris + Rome (Italy)."
+  - id: c5
+    front: "CBOW training example"
+    back: "Input: the C context words on each side. Target: the center word. Window size 2C + 1."
+  - id: c6
+    front: "What CBOW cannot do"
+    back: "Give one word different vectors in different sentences. It has one vector per vocabulary word."

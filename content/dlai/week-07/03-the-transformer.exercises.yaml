@@ -1,0 +1,100 @@
+exercises:
+  - id: e1
+    title: Masked self-attention
+    minutes: 20
+    prompt: |
+      Write `masked_attention(Q, K, V)` with NumPy. It is scaled dot-product attention with a causal mask: query `i` may only attend
+      to keys `0..i`. `Q`, `K` and `V` all have `n` rows (self-attention). Return `(output, weights)`.
+    starter: |
+      import numpy as np
+
+      def masked_attention(Q, K, V):
+          scores = Q @ K.T / np.sqrt(K.shape[1])
+          w = np.exp(scores - scores.max(axis=1, keepdims=True))
+          w /= w.sum(axis=1, keepdims=True)
+          return w @ V, w
+    checks:
+      - name: "no weight on future positions"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X = rng.normal(size=(4, 8))
+          out, w = student.masked_attention(X, X, X)
+          assert np.allclose(np.triu(w, k=1), 0)
+          assert np.allclose(w.sum(axis=1), 1)
+      - name: "the first position only sees itself"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          Q, K, V = rng.normal(size=(3, 4)), rng.normal(size=(3, 4)), rng.normal(size=(3, 2))
+          out, w = student.masked_attention(Q, K, V)
+          assert np.allclose(out[0], V[0])
+      - name: "the last row equals unmasked attention"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(2)
+          Q, K, V = rng.normal(size=(5, 4)), rng.normal(size=(5, 4)), rng.normal(size=(5, 3))
+          s = Q[-1] @ K.T / 2.0
+          p = np.exp(s - s.max()); p /= p.sum()
+          out, w = student.masked_attention(Q, K, V)
+          assert np.allclose(out[-1], p @ V)
+    hints:
+      - "`np.triu(np.ones((n, n)), k=1)` is 1 above the diagonal: the future positions."
+      - "Set those scores to `-np.inf` (or -1e9) before the softmax."
+    solution: |
+      ```python
+      import numpy as np
+
+      def masked_attention(Q, K, V):
+          n = Q.shape[0]
+          scores = Q @ K.T / np.sqrt(K.shape[1])
+          scores = np.where(np.triu(np.ones((n, n), dtype=bool), k=1), -np.inf, scores)
+          w = np.exp(scores - scores.max(axis=1, keepdims=True))
+          w /= w.sum(axis=1, keepdims=True)
+          return w @ V, w
+      ```
+      The diagonal is never masked, so each row keeps at least one finite score and the row maximum is finite.
+
+  - id: e2
+    title: Sine-cosine positional encoding
+    minutes: 15
+    prompt: |
+      Write `positional_encoding(n_positions, d)`. It returns an array of shape (n_positions, d) with
+      `PE[pos, 2i] = sin(pos / 10000**(2i/d))` and `PE[pos, 2i+1] = cos(pos / 10000**(2i/d))`. `d` is even.
+    starter: |
+      import numpy as np
+
+      def positional_encoding(n_positions, d):
+          pos = np.arange(n_positions)[:, None]
+          return np.sin(pos / 10000 ** (np.arange(d)[None, :] / d))
+    checks:
+      - name: "position 0 is 0, 1, 0, 1"
+        code: |
+          import numpy as np
+          assert np.allclose(student.positional_encoding(3, 4)[0], [0, 1, 0, 1])
+      - name: "position 1: sin(1), cos(1) = 0.54, sin(0.01), cos(0.01)"
+        code: |
+          import numpy as np
+          assert np.allclose(student.positional_encoding(3, 4)[1], [0.8415, 0.5403, 0.0100, 1.0], atol=1e-4)
+      - name: "shape for a larger model"
+        code: |
+          import numpy as np
+          P = student.positional_encoding(50, 16)
+          assert P.shape == (50, 16)
+          assert np.allclose(P[:, 0::2] ** 2 + P[:, 1::2] ** 2, 1)
+    hints:
+      - "The exponent uses the even index 2i: `np.arange(0, d, 2)`."
+      - "Fill `P[:, 0::2]` with the sines and `P[:, 1::2]` with the cosines."
+    solution: |
+      ```python
+      import numpy as np
+
+      def positional_encoding(n_positions, d):
+          pos = np.arange(n_positions)[:, None]
+          angle = pos / 10000 ** (np.arange(0, d, 2)[None, :] / d)
+          P = np.zeros((n_positions, d))
+          P[:, 0::2] = np.sin(angle)
+          P[:, 1::2] = np.cos(angle)
+          return P
+      ```
+      Each sine-cosine pair shares one frequency, so sin² + cos² = 1 for every pair, as the last check tests.

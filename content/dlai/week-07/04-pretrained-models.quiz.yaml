@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which model is a transformer encoder that sees context on both sides of a word?"
+    choices:
+      - "GPT"
+      - "ELMo"
+      - "BERT"
+      - "CBOW"
+    answer: 2
+    explain: "BERT is an encoder with bidirectional context. GPT is a decoder with left context; ELMo is bidirectional but uses LSTMs."
+
+  - id: q2
+    type: mcq
+    prompt: "GPT predicts the next word. Why can it not use full, unmasked self-attention during training?"
+    choices:
+      - "Full attention is too slow on GPUs"
+      - "The word to predict would be among its inputs, so it could copy it"
+      - "Full attention needs an encoder"
+      - "Full attention cannot handle positional encoding"
+    answer: 1
+    explain: "Each word could 'peek at itself' (C4_W3.pdf p. 33). The causal mask hides every later position."
+
+  - id: q3
+    type: multi
+    prompt: "Which are BERT's two original pretraining tasks?"
+    choices:
+      - "Masked language modeling"
+      - "Next sentence prediction"
+      - "Next word prediction from the left only"
+      - "Text-to-text translation with task prefixes"
+    answer: [0, 1]
+    explain: "Masked words and next sentence prediction. Left-to-right next-word prediction is GPT; task prefixes are T5."
+
+  - id: q4
+    type: mcq
+    prompt: "What did RoBERTa show about BERT?"
+    choices:
+      - "A decoder is better than an encoder for classification"
+      - "Next sentence prediction is essential"
+      - "More data, larger batches and more steps, without NSP, beat the original recipe"
+      - "Bidirectional context does not help"
+    answer: 2
+    explain: "Same architecture, NSP removed, 16 GB to 160 GB of data, bigger batches and more steps: new best results."
+
+  - id: q5
+    type: short
+    prompt: "T5 writes every task as text to text. What kind of text at the start of the input tells it which task to do? (one word)"
+    answer: ["prefix", "a prefix", "task prefix", "prefixes"]
+    explain: "A task prefix such as 'Summarize:' or 'Classify:'."
+
+  - id: q6
+    type: mcq
+    prompt: "You need vectors for 2 million support tickets to search them by meaning. Which kind of model fits best?"
+    choices:
+      - "A large decoder-only chat model, run once per ticket to write a summary"
+      - "An encoder-based embedding model"
+      - "CBOW, averaged over each ticket"
+      - "An encoder-decoder translation model"
+    answer: 1
+    explain: "To represent text as vectors, an encoder is cheap and strong. CBOW ignores context; a chat model per ticket is slow and costly."

@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "After the four preprocessing steps of the lesson, which tokens are left of '@YMourri and @AndrewYNg are tuning a GREAT AI model at https://deeplearning.ai!!!'?"
+    choices:
+      - "[tun, great, ai, model]"
+      - "[tuning, GREAT, AI, model]"
+      - "[ymourri, andrewyng, tun, great, ai, model]"
+      - "[tun, great, ai, model, deeplearning]"
+    answer: 0
+    explain: "Handles and the URL go, stop words and punctuation go, 'tuning' is stemmed and 'GREAT' and 'AI' are lowercased."
+
+  - id: q2
+    type: mcq
+    prompt: "You fine-tune a transformer to classify reviews. Should you remove stop words such as 'not' first?"
+    choices:
+      - "Yes, stop words only add noise"
+      - "Yes, it makes the vocabulary smaller"
+      - "No, the transformer uses them: 'not good' needs the 'not'"
+      - "Only if you also stem the words"
+    answer: 2
+    explain: "A transformer reads raw text with a subword tokenizer. Stop words, case and punctuation carry meaning for it."
+
+  - id: q3
+    type: multi
+    prompt: "Which statements about one-hot vectors are true?"
+    choices:
+      - "Their length is the size of the vocabulary"
+      - "They imply no order between words"
+      - "Similar words get similar one-hot vectors"
+      - "All pairs of different words are equally far apart"
+    answer: [0, 1, 3]
+    explain: "One 1 in a vocabulary-length vector. No order, but also no meaning: every pair of words has the same distance."
+
+  - id: q4
+    type: short
+    prompt: "In CBOW with context half-size C = 3, how many words does one window hold, the center word included?"
+    answer: ["7", "seven"]
+    explain: "C words on each side plus the center word: 2C + 1 = 7."
+
+  - id: q5
+    type: mcq
+    prompt: "What do you keep after training a CBOW model?"
+    choices:
+      - "The softmax layer, to predict missing words"
+      - "The weights of the embedding layer, as word vectors"
+      - "The list of training pairs"
+      - "The whole model, to classify sentences"
+    answer: 1
+    explain: "The prediction task is only a way to learn the embeddings. The embedding weights are the result."
+
+  - id: q6
+    type: mcq
+    prompt: "Why does CBOW give 'bank' the same vector in 'river bank' and 'bank loan'?"
+    choices:
+      - "Because it removes stop words"
+      - "Because its window is too small"
+      - "Because it learns one vector per word, not per sentence"
+      - "Because it uses one-hot vectors"
+    answer: 2
+    explain: "CBOW stores one embedding for each vocabulary word. Contextual models such as ELMo and BERT give a vector per word per sentence."

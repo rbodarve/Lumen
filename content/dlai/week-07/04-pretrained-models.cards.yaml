@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "ELMo"
+    back: "Bidirectional LSTM. Contextual word embeddings from the full sentence."
+  - id: c2
+    front: "GPT"
+    back: "Transformer decoder with a causal mask. Left context only; pretrained to predict the next word."
+  - id: c3
+    front: "BERT"
+    back: "Transformer encoder, context on both sides. Pretrained on masked words and next sentence prediction."
+  - id: c4
+    front: "T5"
+    back: "Transformer encoder-decoder. Every task is text to text, named by a prefix such as 'Summarize:'."
+  - id: c5
+    front: "RoBERTa's lesson"
+    back: "The training recipe (10x data, bigger batches, more steps, no NSP) mattered more than architecture changes."
+  - id: c6
+    front: "Encoder or decoder in 2026?"
+    back: "Generate text: decoder. Represent text as a vector or label (search, classification): an encoder is often enough."
