@@ -1,0 +1,88 @@
+exercises:
+  - id: e1
+    title: Detect a watermark
+    minutes: 20
+    prompt: |
+      A watermarking model marks part of the vocabulary as a red list at each step, chosen from the previous token. You get a function
+      `is_green(prev, tok)` that returns `True` when `tok` was **not** on the red list after `prev`, and `gamma`, the share of the
+      vocabulary that is not red.
+
+      Write `watermark_z(tokens, is_green, gamma)`. Score every token after the first (so `T = len(tokens) - 1`), count the green ones
+      `g`, and return `z = (g - gamma*T) / sqrt(T*gamma*(1-gamma))`.
+    starter: |
+      import math
+
+      def watermark_z(tokens, is_green, gamma):
+          g = sum(is_green(a, b) for a, b in zip(tokens, tokens[1:]))
+          return g / len(tokens)
+    checks:
+      - name: "all 100 scored tokens green, gamma = 0.8: z = 5"
+        code: |
+          import math
+          z = student.watermark_z(list(range(101)), lambda a, b: True, 0.8)
+          assert math.isclose(z, 5.0)
+      - name: "exactly the expected count: z = 0"
+        code: |
+          import math
+          toks = list(range(101))
+          z = student.watermark_z(toks, lambda a, b: b % 5 != 0, 0.8)
+          assert math.isclose(z, 0.0, abs_tol=1e-9)
+      - name: "too few green tokens gives a negative z"
+        code: |
+          assert student.watermark_z(list(range(51)), lambda a, b: b % 2 == 0, 0.8) < 0
+    hints:
+      - "`zip(tokens, tokens[1:])` gives the (previous, current) pairs."
+      - "Under the null hypothesis g is binomial(T, gamma): mean gamma*T, variance T*gamma*(1-gamma)."
+    solution: |
+      ```python
+      import math
+
+      def watermark_z(tokens, is_green, gamma):
+          T = len(tokens) - 1
+          g = sum(is_green(a, b) for a, b in zip(tokens, tokens[1:]))
+          return (g - gamma * T) / math.sqrt(T * gamma * (1 - gamma))
+      ```
+      In the second check, tokens 1..100 include 20 multiples of 5, so g = 80 = gamma × T and z = 0. A human writer is not affected by
+      the red list and lands near z = 0; text from the watermarking model lands far above.
+
+  - id: e2
+    title: Find a local copy
+    minutes: 15
+    prompt: |
+      Write `chunk_similarity(a, b, k)` with NumPy. `a` and `b` are embedding vectors of equal length, divisible by `k`. Split each
+      into `k` equal chunks, compute the cosine similarity of each pair of matching chunks, and return the **largest**.
+    starter: |
+      import numpy as np
+
+      def chunk_similarity(a, b, k):
+          return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
+    checks:
+      - name: "one copied chunk is found"
+        code: |
+          import numpy as np
+          a = np.array([1., 2, 0, 0, 5, -3, 2, 1])
+          b = np.array([1., 2, 0, 0, -5, 3, -2, -1])
+          assert np.isclose(student.chunk_similarity(a, b, 2), 1.0)
+      - name: "identical vectors"
+        code: |
+          import numpy as np
+          v = np.arange(1, 7, dtype=float)
+          assert np.isclose(student.chunk_similarity(v, v, 3), 1.0)
+      - name: "no copied chunk"
+        code: |
+          import numpy as np
+          assert np.isclose(student.chunk_similarity(np.array([1., 0, 0, 1]), np.array([0., 1, 1, 0]), 2), 0.0)
+    hints:
+      - "`a.reshape(k, -1)` gives one chunk per row."
+      - "Row-wise cosine: `(A * B).sum(1) / (norm(A, axis=1) * norm(B, axis=1))`."
+    solution: |
+      ```python
+      import numpy as np
+
+      def chunk_similarity(a, b, k):
+          A, B = a.reshape(k, -1), b.reshape(k, -1)
+          cos = (A * B).sum(axis=1) / (np.linalg.norm(A, axis=1) * np.linalg.norm(B, axis=1))
+          return float(cos.max())
+      ```
+      In the first check the whole-vector cosine is negative (-34/44 ≈ -0.77), so a whole-image comparison would miss the copy. The first
+      chunk is identical, and the chunk comparison finds it.

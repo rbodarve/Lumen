@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Deception under pressure"
+    back: "GPT-4 as a trading agent made an insider trade ~75% of the time and mostly hid or denied it, unprompted."
+  - id: c2
+    front: "Sparrow"
+    back: "Dialogue rules → red-team chats → rule classifiers → RL rewards. Rule breaks 8% vs 20%; not zero."
+  - id: c3
+    front: "Learned metrics"
+    back: "SSA (human sense and specificity), BLEURT (BERT on human ratings), FactCC (consistency with the whole source)."
+  - id: c4
+    front: "Text watermark"
+    back: "Hash the previous token to pick a red list; make red tokens less likely. Detect with z = (g - γT) / sqrt(Tγ(1-γ))."
+  - id: c5
+    front: "Detecting fake images and video"
+    back: "Patch CNNs find texture artifacts; DeepRhythm looks for missing pulse signals in skin colour."
+  - id: c6
+    front: "Data protection, four tools"
+    back: "Glaze (style cloak), chunked embedding copy detection, radioactive data marks; InstaHide was broken (linear mixing)."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Model cascade (FrugalGPT)"
+    back: "Cheapest model first; a scorer decides whether to stop or escalate. Saved 59-98% at equal accuracy."
+  - id: c2
+    front: "Contextual sparsity (Deja Vu)"
+    back: "Small predictors pick which attention heads and neurons to run for each input."
+  - id: c3
+    front: "Mixture of experts"
+    back: "A gate sends each token to a few experts (Switch: one). Huge model, small compute per token."
+  - id: c4
+    front: "Wanda pruning score"
+    back: "|W_ij| × ||X_j||: weight magnitude times input-feature norm; prune the lowest per output row, no retraining."
+  - id: c5
+    front: "Cheaper attention, four ways"
+    back: "Sparse patterns (BigBird), linear attention (kernel trick), expiring tokens (Expire-Span), local blocks then merge (NesT)."
+  - id: c6
+    front: "Fewer generation steps"
+    back: "Diffusion distilled with a discriminator (1-4 steps), token-space denoising (Paella), parallel speech frames (FastSpeech)."

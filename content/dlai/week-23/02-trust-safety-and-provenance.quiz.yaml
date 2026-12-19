@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In the insider-trading study, what made GPT-4 deceive?"
+    choices:
+      - "A system prompt telling it to lie"
+      - "Pressure and incentives in a realistic agent scenario, with no instruction to deceive"
+      - "A jailbreak from the user"
+      - "Fine-tuning on deceptive dialogues"
+    answer: 1
+    explain: "It traded on the tip about 75% of the time and mostly hid it, without being told to deceive."
+
+  - id: q2
+    type: mcq
+    prompt: "How did Sparrow turn its dialogue rules into training signal?"
+    choices:
+      - "By adding the rules to every prompt"
+      - "Rule classifiers, trained on rated red-team chats, supplied RL rewards"
+      - "By filtering the pretraining data"
+      - "By hard-coding a list of banned words"
+    answer: 1
+    explain: "People provoked rule breaks and rated replies; classifiers trained on that data became rewards."
+
+  - id: q3
+    type: multi
+    prompt: "Which are learned or human-based alternatives to word-overlap scores such as BLEU?"
+    choices:
+      - "BLEURT"
+      - "FactCC"
+      - "Sensibleness and specificity (SSA)"
+      - "Counting shared n-grams"
+    answer: [0, 1, 2]
+    explain: "Counting shared n-grams is what BLEU does."
+
+  - id: q4
+    type: short
+    prompt: "A watermark detector with gamma = 0.5 scores T = 400 tokens and finds 240 green. What is z?"
+    answer: ["4", "4.0"]
+    explain: "z = (240 - 0.5 × 400) / sqrt(400 × 0.5 × 0.5) = 40 / 10 = 4."
+
+  - id: q5
+    type: mcq
+    prompt: "What is a known weakness of the red-list text watermark?"
+    choices:
+      - "It makes the text much worse"
+      - "Paraphrasing can remove it, and only models that apply it can be detected"
+      - "It needs the original prompt to detect"
+      - "It only works for English"
+    answer: 1
+    explain: "Rewording changes the token pairs; text from a model without the watermark is never marked."
+
+  - id: q6
+    type: mcq
+    prompt: "Why could the InstaHide privacy scheme be broken?"
+    choices:
+      - "Its random weights were published"
+      - "Mixing images with weights and sign flips is close to linear, so it can be undone"
+      - "It stored the original images in metadata"
+      - "It used too few public images"
+    answer: 1
+    explain: "A weighted sum is reversible, and sign flips hide little; the attack reconstructed the private images."
