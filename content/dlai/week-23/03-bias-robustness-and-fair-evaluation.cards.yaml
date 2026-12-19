@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Group audit"
+    back: "Report error rates per group and per group under hard conditions (low light, children). Averages hide failures."
+  - id: c2
+    front: "Four sources of bias"
+    back: "Uncurated scale, model-based data filters, few annotators, compression (pruning hurts rare groups most)."
+  - id: c3
+    front: "Jury learning"
+    back: "Model each annotator; then choose the jury whose views count for a decision."
+  - id: c4
+    front: "Three debiasing methods"
+    back: "Double-Hard Debias (embeddings), adversarial training against the protected attribute (BR-Net), Correct-n-Contrast."
+  - id: c5
+    front: "Why LIME/SHAP can be fooled"
+    back: "They probe with perturbed inputs; a malicious model detects these and answers them with a harmless model."
+  - id: c6
+    front: "nDCG@k"
+    back: "Sum rel_i / log2(i+1) over the top k, divided by the same sum for the ideal (sorted) order."

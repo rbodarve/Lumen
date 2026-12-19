@@ -21,9 +21,9 @@ questions:
     prompt: "Why does Wanda multiply each weight's magnitude by the norm of its input feature?"
     choices:
       - "To make the pruned model smaller on disk"
-      - "Because a small weight on a feature with huge activations can still matter"
-      - "To avoid computing gradients"
-      - "Because large weights are always unimportant"
+      - "A small weight on a huge activation can still matter"
+      - "To avoid computing any gradients during pruning"
+      - "Because large weights are always the least important ones"
     answer: 1
     explain: "Some LLM features have activations up to 20 times larger than others; magnitude alone misses them."
 
@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "Why does structured pruning often give a larger real speed-up than pruning single weights?"
     choices:
-      - "It removes more parameters"
-      - "Removing whole filters leaves smaller dense matrices that ordinary hardware runs faster"
-      - "It needs no calibration data"
-      - "It improves accuracy"
+      - "It always removes more parameters than other methods"
+      - "Smaller dense matrices run fast on ordinary hardware"
+      - "It needs no calibration data at all to decide what to remove"
+      - "It always improves the accuracy of the model"
     answer: 1
     explain: "Zeroed single weights give sparse matrices that need special kernels; removing whole units shrinks the matrices."
 
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "How does FastSpeech generate speech faster than an autoregressive model?"
     choices:
-      - "It uses a smaller vocabulary"
-      - "It predicts each phoneme's duration, then generates all frames in parallel"
-      - "It skips the vocoder"
-      - "It caches previous sentences"
+      - "It uses a much smaller vocabulary of phonemes"
+      - "It predicts durations, then makes all frames at once"
+      - "It skips the vocoder that turns spectrograms into sound"
+      - "It caches the audio of previous sentences for reuse"
     answer: 1
     explain: "With durations known, no frame has to wait for the previous one: 270 times faster spectrogram generation."

@@ -14,9 +14,9 @@ questions:
     type: mcq
     prompt: "You fine-tune a transformer to classify reviews. Should you remove stop words such as 'not' first?"
     choices:
-      - "Yes, stop words only add noise"
-      - "Yes, it makes the vocabulary smaller"
-      - "No, the transformer uses them: 'not good' needs the 'not'"
+      - "Yes, stop words only add noise to what the model sees"
+      - "Yes, a smaller vocabulary always trains a better model"
+      - "No: 'not good' needs the 'not'"
       - "Only if you also stem the words"
     answer: 2
     explain: "A transformer reads raw text with a subword tokenizer. Stop words, case and punctuation carry meaning for it."
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "Why does CBOW give 'bank' the same vector in 'river bank' and 'bank loan'?"
     choices:
-      - "Because it removes stop words"
-      - "Because its window is too small"
-      - "Because it learns one vector per word, not per sentence"
+      - "Because it removes stop words before it trains"
+      - "Because its context window is too small to see 'river'"
+      - "It stores one vector per word, not per sentence"
       - "Because it uses one-hot vectors"
     answer: 2
     explain: "CBOW stores one embedding for each vocabulary word. Contextual models such as ELMo and BERT give a vector per word per sentence."

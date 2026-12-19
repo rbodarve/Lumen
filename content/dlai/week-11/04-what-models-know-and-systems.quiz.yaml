@@ -4,9 +4,9 @@ questions:
     prompt: "A cloze probe asks 'Mozart was born in ___.' and the model's first answer is 'Vienna'. What can you conclude?"
     choices:
       - "The model does not know where Mozart was born"
-      - "The model lacks the fact, or this wording did not bring it out"
-      - "The model was fine-tuned badly"
-      - "Cloze probes cannot measure facts"
+      - "It lacks the fact, or this wording missed it"
+      - "The model was fine-tuned badly on biographies"
+      - "Cloze probes cannot measure facts of this kind"
     answer: 1
     explain: "A miss can come from the template. Try other wordings before you conclude the fact is missing."
 
@@ -31,9 +31,9 @@ questions:
     type: mcq
     prompt: "TTT-E2E keeps a fixed attention window. Where does it keep older context?"
     choices:
-      - "In a vector database"
-      - "In weights updated by training during inference"
-      - "In a longer positional encoding"
+      - "In a vector database next to the model"
+      - "In weights trained during inference"
+      - "In a longer positional encoding of the input"
       - "Nowhere: older context is dropped"
     answer: 1
     explain: "It trains some weights on the context it reads, compressing it. Exact strings (needle in a haystack) suffer."
@@ -54,8 +54,8 @@ questions:
     prompt: "How does MILS caption audio clips without training for captioning?"
     choices:
       - "It converts the audio to text with speech recognition"
-      - "A scorer steers a text-only LLM to rewrite its captions over several rounds"
-      - "It fine-tunes the LLM on a few audio examples"
+      - "A scorer guides a text LLM to rewrite its captions"
+      - "It fine-tunes the LLM on a few thousand audio examples"
       - "It retrieves captions of similar clips from a database"
     answer: 1
     explain: "A multimodal embedding model scores each caption against the clip; the LLM revises until the score is high."

@@ -1,0 +1,82 @@
+exercises:
+  - id: e1
+    title: Audit detection by group
+    minutes: 15
+    prompt: |
+      Write `group_audit(detected, groups)`. `detected` is a list of booleans (was the pedestrian found?), and `groups` is a list of the
+      same length with each pedestrian's group label. Return `(rates, gap)`: `rates` is a dictionary from each group to its detection
+      rate, and `gap` is the largest rate minus the smallest.
+    starter: |
+      def group_audit(detected, groups):
+          rate = sum(detected) / len(detected)
+          return {g: rate for g in set(groups)}, 0.0
+    checks:
+      - name: "two groups"
+        code: |
+          rates, gap = student.group_audit([True, True, True, False, True, False, False, True],
+                                           ["light", "light", "light", "light", "dark", "dark", "dark", "dark"])
+          assert rates == {"light": 0.75, "dark": 0.5} and abs(gap - 0.25) < 1e-9
+      - name: "three groups, one perfect"
+        code: |
+          rates, gap = student.group_audit([True, True, False, True, False, False],
+                                           ["a", "a", "b", "b", "c", "c"])
+          assert rates == {"a": 1.0, "b": 0.5, "c": 0.0} and gap == 1.0
+    hints:
+      - "Collect, per group, the number of pedestrians and the number detected, for example with two dictionaries."
+    solution: |
+      ```python
+      def group_audit(detected, groups):
+          seen, found = {}, {}
+          for d, g in zip(detected, groups):
+              seen[g] = seen.get(g, 0) + 1
+              found[g] = found.get(g, 0) + d
+          rates = {g: found[g] / seen[g] for g in seen}
+          return rates, max(rates.values()) - min(rates.values())
+      ```
+      In the first check the overall rate is 62.5%, which hides a 25-point gap between the groups.
+
+  - id: e2
+    title: nDCG for graded relevance
+    minutes: 20
+    prompt: |
+      Write `ndcg(relevances, k)`. `relevances` lists the graded relevance of each returned item, **in the order the system ranked them**.
+      Compute DCG@k = sum over the first k items of `rel_i / log2(i + 1)` (positions i start at 1), and divide by the DCG@k of the same
+      relevances sorted from high to low. Return 0.0 if the ideal DCG is 0.
+    starter: |
+      import math
+
+      def ndcg(relevances, k):
+          return sum(relevances[:k]) / max(1, sum(sorted(relevances, reverse=True)[:k]))
+    checks:
+      - name: "perfect order gives 1"
+        code: |
+          import math
+          assert math.isclose(student.ndcg([3, 2, 1, 0], 4), 1.0)
+      - name: "a swapped pair"
+        code: |
+          import math
+          dcg = 2 + 3 / math.log2(3)
+          ideal = 3 + 2 / math.log2(3)
+          assert math.isclose(student.ndcg([2, 3], 2), dcg / ideal)
+      - name: "only the top k count"
+        code: |
+          import math
+          assert math.isclose(student.ndcg([0, 0, 3], 2), 0.0)
+      - name: "nothing relevant"
+        code: |
+          assert student.ndcg([0, 0], 2) == 0.0
+    hints:
+      - "`sum(r / math.log2(i + 2) for i, r in enumerate(rels[:k]))` uses 0-based i, so position i + 1 needs log2(i + 2)."
+    solution: |
+      ```python
+      import math
+
+      def dcg(rels, k):
+          return sum(r / math.log2(i + 2) for i, r in enumerate(rels[:k]))
+
+      def ndcg(relevances, k):
+          ideal = dcg(sorted(relevances, reverse=True), k)
+          return dcg(relevances, k) / ideal if ideal else 0.0
+      ```
+      In the third check the only relevant item is ranked third, outside the top 2, so nDCG@2 is 0 even though the ideal top 2 would
+      contain it.

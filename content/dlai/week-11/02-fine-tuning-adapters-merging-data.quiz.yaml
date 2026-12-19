@@ -10,9 +10,9 @@ questions:
     prompt: "Why does LoRA initialize B to zero?"
     choices:
       - "To make the adapter smaller on disk"
-      - "So the fine-tuned model starts exactly as the pretrained model"
-      - "So that A receives no gradient"
-      - "To keep the rank of BA at r"
+      - "So training starts from the pretrained model's behaviour"
+      - "So that A receives no gradient in the first step"
+      - "To keep the rank of the product BA exactly at r"
     answer: 1
     explain: "B = 0 makes BA = 0, so W' = W at the start. A is random, so B still gets a non-zero gradient."
 
@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "Why can plain weight averaging of two fine-tuned models hurt both tasks?"
     choices:
-      - "Averaging changes the architecture"
-      - "The two models may use the same weights for different jobs"
+      - "Averaging changes the architecture of the merged model"
+      - "Both may use the same weights for different jobs"
       - "Averaging removes the base model's weights"
-      - "Averaged weights are always too large"
+      - "Averaged weights are always too large in magnitude to work"
     answer: 1
     explain: "If one model uses a region for HTML and the other for city names, the average does neither well. Localize-and-Stitch keeps regions apart."
 

@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "In French the adjective often follows the noun. What does that do to the alignment matrix of English-to-French attention?"
     choices:
-      - "Attention cannot translate such sentences"
-      - "Some large weights sit off the diagonal, where words swap places"
-      - "All weights become equal"
+      - "Attention cannot translate sentences with a different word order"
+      - "Large weights sit off the diagonal where words swap"
+      - "All the weights in each row become equal"
       - "The model needs a second encoder"
     answer: 1
     explain: "Each output word can weigh any input word, so swapped word order just shows up as crossing weights."

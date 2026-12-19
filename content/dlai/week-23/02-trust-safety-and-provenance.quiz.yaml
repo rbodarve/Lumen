@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "In the insider-trading study, what made GPT-4 deceive?"
     choices:
-      - "A system prompt telling it to lie"
-      - "Pressure and incentives in a realistic agent scenario, with no instruction to deceive"
-      - "A jailbreak from the user"
-      - "Fine-tuning on deceptive dialogues"
+      - "A system prompt that told it to lie when useful"
+      - "Pressure and incentives, with no order to deceive"
+      - "A jailbreak prompt written by the user"
+      - "Fine-tuning on a dataset of deceptive dialogues"
     answer: 1
     explain: "It traded on the tip about 75% of the time and mostly hid it, without being told to deceive."
 
@@ -14,9 +14,9 @@ questions:
     type: mcq
     prompt: "How did Sparrow turn its dialogue rules into training signal?"
     choices:
-      - "By adding the rules to every prompt"
-      - "Rule classifiers, trained on rated red-team chats, supplied RL rewards"
-      - "By filtering the pretraining data"
+      - "By adding the full list of rules to every prompt"
+      - "Rule classifiers supplied the RL rewards"
+      - "By filtering the pretraining data for rule breaks"
       - "By hard-coding a list of banned words"
     answer: 1
     explain: "People provoked rule breaks and rated replies; classifiers trained on that data became rewards."
@@ -42,9 +42,9 @@ questions:
     type: mcq
     prompt: "What is a known weakness of the red-list text watermark?"
     choices:
-      - "It makes the text much worse"
-      - "Paraphrasing can remove it, and only models that apply it can be detected"
-      - "It needs the original prompt to detect"
+      - "It makes the generated text much worse to read"
+      - "Paraphrasing removes it; it marks only its own model"
+      - "It needs the original prompt to detect the mark"
       - "It only works for English"
     answer: 1
     explain: "Rewording changes the token pairs; text from a model without the watermark is never marked."
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "Why could the InstaHide privacy scheme be broken?"
     choices:
-      - "Its random weights were published"
-      - "Mixing images with weights and sign flips is close to linear, so it can be undone"
+      - "Its random mixing weights were published online"
+      - "Its mixing is close to linear, so it can be undone"
       - "It stored the original images in metadata"
-      - "It used too few public images"
+      - "It mixed in too few public images per private image"
     answer: 1
     explain: "A weighted sum is reversible, and sign flips hide little; the attack reconstructed the private images."

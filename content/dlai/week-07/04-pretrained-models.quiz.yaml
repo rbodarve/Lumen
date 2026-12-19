@@ -14,9 +14,9 @@ questions:
     type: mcq
     prompt: "GPT predicts the next word. Why can it not use full, unmasked self-attention during training?"
     choices:
-      - "Full attention is too slow on GPUs"
-      - "The word to predict would be among its inputs, so it could copy it"
-      - "Full attention needs an encoder"
+      - "Full attention is too slow on GPUs for long training texts"
+      - "It would see the word it must predict"
+      - "Full attention needs a separate encoder stack to work"
       - "Full attention cannot handle positional encoding"
     answer: 1
     explain: "Each word could 'peek at itself' (C4_W3.pdf p. 33). The causal mask hides every later position."
@@ -36,9 +36,9 @@ questions:
     type: mcq
     prompt: "What did RoBERTa show about BERT?"
     choices:
-      - "A decoder is better than an encoder for classification"
-      - "Next sentence prediction is essential"
-      - "More data, larger batches and more steps, without NSP, beat the original recipe"
+      - "A decoder is better than an encoder for every classification task"
+      - "Next sentence prediction is essential for good results"
+      - "More data and training, without NSP, beat BERT"
       - "Bidirectional context does not help"
     answer: 2
     explain: "Same architecture, NSP removed, 16 GB to 160 GB of data, bigger batches and more steps: new best results."

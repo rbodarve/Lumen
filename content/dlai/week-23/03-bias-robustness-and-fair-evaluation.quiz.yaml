@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A pedestrian detector reaches 96% detection overall. What should the audit report next?"
+    choices:
+      - "The overall 96% to more decimal places"
+      - "Rates per group, also in low light"
+      - "The training and validation loss curves"
+      - "The model's parameter count and speed"
+    answer: 1
+    explain: "In the study, darker-skinned pedestrians were missed more by every model in low contrast and brightness: averages hide this."
+
+  - id: q2
+    type: multi
+    prompt: "Which sources of bias appear in the week's posts?"
+    choices:
+      - "Larger, uncurated web datasets"
+      - "Filtering data with a model trained on web data"
+      - "A few annotators writing most examples"
+      - "Pruning that hurts rare groups most"
+    answer: [0, 1, 2, 3]
+    explain: "All four: LAION-2B vs 400M, CLIP filtering, annotator style, and pruning (49.5% vs 6.3% more false positives)."
+
+  - id: q3
+    type: mcq
+    prompt: "How can a malicious model fool LIME or SHAP?"
+    choices:
+      - "By encrypting its weights so the explainer cannot read them"
+      - "By spotting the probe inputs and answering them harmlessly"
+      - "By training on so much data that no feature stands out"
+      - "By using a linear model that is easy to explain"
+    answer: 1
+    explain: "Perturbed inputs look unlike real ones; the system behaves well only for them."
+
+  - id: q4
+    type: mcq
+    prompt: "What does VOS add to an object detector's training?"
+    choices:
+      - "More labelled images of rare objects from new datasets"
+      - "Synthetic outliers at the edges of each class, trained to score low"
+      - "A larger backbone pretrained on more varied images"
+      - "Random label noise"
+    answer: 1
+    explain: "The detector learns that empty regions are not a class, so unfamiliar objects give fewer false positives."
+
+  - id: q5
+    type: short
+    prompt: "A system ranks two items with relevances [0, 1]. What is nDCG@2? (2 decimal places)"
+    answer: ["0.63", "0.631", "0.6309"]
+    explain: "DCG = 0 + 1/log2(3) ≈ 0.631; ideal [1, 0] gives 1. nDCG ≈ 0.63."
+
+  - id: q6
+    type: mcq
+    prompt: "Re-implemented under equal conditions, deep metric learning methods showed little progress since 2006. What does this teach?"
+    choices:
+      - "Metric learning is useless and should be dropped from research"
+      - "Gains can come from backbones and tuning; hold them fixed"
+      - "Older methods are always better than newer methods"
+      - "Benchmarks should not be used"
+    answer: 1
+    explain: "Same backbone, tuning budget and splits for every method, or the comparison measures the wrong thing."

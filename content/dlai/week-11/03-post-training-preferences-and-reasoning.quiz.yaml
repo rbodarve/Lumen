@@ -3,9 +3,9 @@ questions:
     type: mcq
     prompt: "What does DPO remove from the RLHF pipeline?"
     choices:
-      - "The human preference pairs"
-      - "The reward model and the reinforcement learning loop"
-      - "The reference model"
+      - "The human preference pairs that rank the responses"
+      - "The reward model and the RL loop"
+      - "The frozen reference model of the starting policy"
       - "The supervised fine-tuning before it"
     answer: 1
     explain: "DPO trains directly on preference pairs with a classification-like loss. It still uses a frozen reference model."

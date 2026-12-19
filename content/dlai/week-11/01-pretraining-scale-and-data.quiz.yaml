@@ -22,8 +22,8 @@ questions:
     choices:
       - "Keep only the top 10% of the data and repeat it more"
       - "Add some slightly lower-quality data instead of repeating the best"
-      - "Remove the quality filter completely"
-      - "Quality filtering never matters for large models"
+      - "Remove the quality filter completely and use all the data"
+      - "Quality filtering never matters once a model is large enough"
     answer: 1
     explain: "Each repeat of an example is worth less. With more compute, the best subset grew from the top 10% to 30% to 40%."
 
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "In DeepSeek-V3, why does a mixture of experts cost fewer operations per token than a dense model of the same total size?"
     choices:
-      - "It uses 8-bit numbers"
-      - "Each token is processed by only some of the weights"
-      - "It skips the attention layers"
+      - "It stores every weight as an 8-bit number"
+      - "Each token uses only some of the weights"
+      - "It skips the attention layers for most tokens"
       - "It trains on fewer tokens"
     answer: 1
     explain: "A router sends each token to a few experts. FP8 saves memory and time too, but it is a separate trick."
