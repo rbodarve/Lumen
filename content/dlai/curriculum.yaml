@@ -1659,9 +1659,8 @@ weeks:
     dated: true
     online_or_pending: true
   - id: dlai-mlops
-    scope: "Slides of the talk above (needs your download; no extra hours)"
+    scope: "Slides of the talk above (offline; no extra hours)"
     est_hours: 0
-    online_or_pending: true
   - id: dlai-vllm
     scope: "Whole short course (online)"
     est_hours: 1.6

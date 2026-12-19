@@ -115,7 +115,7 @@ resources:
     url: https://www.deeplearning.ai/resources/
     local_file: library/deeplearning-ai/mlops-data-centric-ai.pdf
     cost: free
-    downloaded: false
+    downloaded: true
 
   - id: dlai-nlp-guide
     weeks: [7]

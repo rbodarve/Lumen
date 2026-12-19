@@ -89,6 +89,12 @@ dlai-career-ebook:
   method: pdf
   text: sources/text/dlai-career-ebook.txt
   words: 8320
+dlai-mlops:
+  map: sources/maps/dlai-mlops.map.txt
+  map_entries: 36
+  method: pdf
+  text: sources/text/dlai-mlops.txt
+  words: 1142
 dlai-mly:
   map: sources/maps/dlai-mly.map.txt
   map_entries: 100
