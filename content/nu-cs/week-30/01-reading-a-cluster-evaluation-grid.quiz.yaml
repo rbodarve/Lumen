@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which of the three internal metrics is better when it is lower?"
+    choices:
+      - "Davies-Bouldin index"
+      - "Silhouette score"
+      - "Calinski-Harabasz index"
+      - "All three are better when higher"
+    answer: 0
+    explain: "DBI averages worst-case spread-to-separation ratios, so smaller is better."
+  - id: q2
+    type: mcq
+    prompt: "In the grid, which rows does no other row beat on all three metrics?"
+    choices:
+      - "k-means with 2, 3 and 5 clusters"
+      - "k-means with 2 clusters only"
+      - "the best row of each of the four methods"
+      - "every row with 2 clusters"
+    answer: 0
+    explain: "Every hierarchical, BIRCH and mixture row is dominated by some k-means row."
+  - id: q3
+    type: mcq
+    prompt: "A paper reports 'the largest Davies-Bouldin index (1.5049)' as evidence of compact clusters. What is wrong?"
+    choices:
+      - "A larger DBI means worse clusters, so the direction is backwards"
+      - "DBI cannot be compared across different numbers of clusters"
+      - "DBI is only defined for hierarchical clustering methods"
+      - "Nothing: 1.5 is a typical value for compact clusters"
+    answer: 0
+    explain: "Lower DBI is better."
+  - id: q4
+    type: mcq
+    prompt: "Why do the Gaussian mixture rows look poor on all three metrics?"
+    choices:
+      - "The metrics are distance-based and favour round, separated groups"
+      - "Gaussian mixtures cannot be fitted to more than two components"
+      - "The mixture rows were computed on unscaled data"
+      - "Silhouette is undefined for soft cluster assignments"
+    answer: 0
+    explain: "Judge a mixture also by its own likelihood or BIC."
+  - id: q5
+    type: mcq
+    prompt: "Item categories are label-encoded as 0, 1, 2 and then standardized before k-means. What goes wrong?"
+    choices:
+      - "The codes become distances, inventing an order between categories"
+      - "Standardizing removes the categories from the data entirely"
+      - "k-means cannot run on columns that contain integers"
+      - "Label encoding doubles the number of columns"
+    answer: 0
+    explain: "One-hot encoding keeps all categories equally far apart."

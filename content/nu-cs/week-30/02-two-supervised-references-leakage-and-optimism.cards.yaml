@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Features from the future"
+    back: "Inputs known only after the outcome (ratings counts, renewals); they leak the target into a forecast."
+  - id: c2
+    front: "Error of a model chosen by cross-validated search"
+    back: "Optimistic. Use nested cross-validation or one held-out test."
+  - id: c3
+    front: "Standard error of an accuracy"
+    back: "About √(p(1 - p) / n) for n test rows."
+  - id: c4
+    front: "Target that is a formula of the inputs"
+    back: "High accuracy only shows the formula was rediscovered."
+  - id: c5
+    front: "SMOTE before a random split"
+    back: "Synthetic rows near real ones land on both sides, so test accuracy is optimistic."

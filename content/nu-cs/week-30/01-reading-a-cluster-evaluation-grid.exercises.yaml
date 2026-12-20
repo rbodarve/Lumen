@@ -1,0 +1,74 @@
+exercises:
+  - id: e1
+    title: The Pareto set of a grid
+    minutes: 15
+    prompt: |
+      Write `pareto(rows)`. Each row is a tuple `(method, k, silhouette, dbi, chi)`. Return the list of
+      `(method, k)` pairs, in input order, for rows that no other row dominates. Row a dominates row b if a's
+      silhouette is at least b's, a's DBI is at most b's, a's CHI is at least b's, and a is strictly better on at
+      least one of the three.
+    starter: |
+      # every metric: larger is better
+      def pareto(rows):
+          def dominates(a, b):
+              at_least = a[2] >= b[2] and a[3] >= b[3] and a[4] >= b[4]
+              better = a[2] > b[2] or a[3] > b[3] or a[4] > b[4]
+              return at_least and better
+          return [(r[0], r[1]) for r in rows if not any(dominates(o, r) for o in rows)]
+    checks:
+      - name: "part of the paper's grid"
+        code: |
+          rows = [("K-means", 2, 0.323, 1.152, 18141.053), ("K-means", 3, 0.316, 1.107, 14252.069),
+                  ("K-means", 5, 0.304, 0.996, 14731.446), ("Hierarchical", 2, 0.297, 1.258, 14944.946),
+                  ("K-means", 4, 0.293, 1.093, 14611.945), ("BIRCH", 2, 0.284, 1.216, 12540.573),
+                  ("GMM", 2, 0.186, 2.308, 4092.086)]
+          assert student.pareto(rows) == [("K-means", 2), ("K-means", 3), ("K-means", 5)]
+      - name: "a tie dominates nothing"
+        code: |
+          rows = [("a", 2, 0.5, 1.0, 100.0), ("b", 2, 0.5, 1.0, 100.0)]
+          assert student.pareto(rows) == [("a", 2), ("b", 2)]
+    hints:
+      - "Davies-Bouldin is better when lower: compare a[3] <= b[3] and a[3] < b[3]."
+    solution: |
+      ```python
+      def pareto(rows):
+          def dominates(a, b):
+              at_least = a[2] >= b[2] and a[3] <= b[3] and a[4] >= b[4]
+              better = a[2] > b[2] or a[3] < b[3] or a[4] > b[4]
+              return at_least and better
+          return [(r[0], r[1]) for r in rows if not any(dominates(o, r) for o in rows)]
+      ```
+      The starter treats a larger Davies-Bouldin index as better, the same slip as the market paper's abstract.
+      With that, the Gaussian mixture row (DBI 2.308) survives and k-means with 5 clusters drops out.
+
+  - id: e2
+    title: The best row per metric
+    minutes: 10
+    prompt: |
+      Write `best_by(rows, metric)`. Rows are tuples `(method, k, silhouette, dbi, chi)`, and `metric` is one of
+      "silhouette", "dbi" or "chi". Return the `(method, k)` of the best row for that metric, using the right
+      direction for each.
+    starter: |
+      def best_by(rows, metric):
+          i = {"silhouette": 2, "dbi": 3, "chi": 4}[metric]
+          best = max(rows, key=lambda r: r[i])
+          return (best[0], best[1])
+    checks:
+      - name: "the grid's three winners"
+        code: |
+          rows = [("K-means", 2, 0.323, 1.152, 18141.053), ("K-means", 5, 0.304, 0.996, 14731.446),
+                  ("GMM", 3, 0.093, 3.474, 2907.076)]
+          assert student.best_by(rows, "silhouette") == ("K-means", 2)
+          assert student.best_by(rows, "chi") == ("K-means", 2)
+          assert student.best_by(rows, "dbi") == ("K-means", 5)
+    hints:
+      - "Use min for Davies-Bouldin and max for the other two."
+    solution: |
+      ```python
+      def best_by(rows, metric):
+          i = {"silhouette": 2, "dbi": 3, "chi": 4}[metric]
+          pick = min if metric == "dbi" else max
+          best = pick(rows, key=lambda r: r[i])
+          return (best[0], best[1])
+      ```
+      The starter returns the row with the worst Davies-Bouldin index, the Gaussian mixture with 3 components.

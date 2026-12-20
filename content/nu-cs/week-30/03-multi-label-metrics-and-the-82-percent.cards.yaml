@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Hamming loss"
+    back: "Share of label cells where the prediction differs from the truth; binary accuracy is 1 minus it."
+  - id: c2
+    front: "Subset accuracy"
+    back: "Share of rows whose whole predicted label set is exactly right; 1 minus zero-one loss."
+  - id: c3
+    front: "Empty-guess baseline for multi-label"
+    back: "Predict no labels: binary accuracy 1 - density, micro F1 0."
+  - id: c4
+    front: "Output layer for multi-label"
+    back: "One sigmoid per label with binary cross-entropy; softmax forces a single choice."
+  - id: c5
+    front: "Test score far above training score"
+    back: "Suspect the pipeline: different data, overlap, or a different metric."

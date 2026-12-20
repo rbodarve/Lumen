@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: multi
+    prompt: "A model should predict the rating category of an upcoming TV show. Which features must it not use?"
+    choices:
+      - "Number of user ratings"
+      - "Number of seasons"
+      - "Number of critic reviews"
+      - "Genre"
+    answer: [0, 1, 2]
+    explain: "Counts and renewals accumulate after airing, partly because the show is well rated."
+  - id: q2
+    type: mcq
+    prompt: "Backward search with cross-validation picks a feature set, and the same cross-validation error is reported. Why is it optimistic?"
+    choices:
+      - "The chosen set is partly the one that got lucky on these folds"
+      - "Cross-validation always underestimates error for linear models"
+      - "Interaction features cannot be evaluated by cross-validation"
+      - "Backward search removes the features with the largest errors"
+    answer: 0
+    explain: "Wrap the search in an outer loop (nested cross-validation) or test once on held-out data."
+  - id: q3
+    type: short
+    prompt: "Accuracy 0.85 on 400 test rows. What is the standard error, roughly? (two decimals)"
+    answer: ["0.02", "0.018", ".02"]
+    explain: "√(0.85 × 0.15 / 400) ≈ 0.018."
+  - id: q4
+    type: mcq
+    prompt: "The obesity label is assigned from weight divided by height squared. Height and weight are inputs. What does high accuracy show?"
+    choices:
+      - "That the model rediscovered a formula of two inputs"
+      - "That lifestyle factors strongly predict obesity risk"
+      - "That random forests beat decision trees on health data"
+      - "That the label was assigned without any error"
+    answer: 0
+    explain: "Drop height and weight to study lifestyle factors, or state that the label derives from them."
+  - id: q5
+    type: mcq
+    prompt: "Most rows were made with SMOTE before a random 80/20 split. What happens to the test accuracy?"
+    choices:
+      - "It is optimistic: test rows have near-copies in the training set"
+      - "It is pessimistic: synthetic rows are harder to classify than real ones"
+      - "It is unaffected, because SMOTE rows lie between real rows"
+      - "It cannot be computed on synthetic rows"
+    answer: 0
+    explain: "Interpolated rows sit next to their real neighbours on both sides of the split."

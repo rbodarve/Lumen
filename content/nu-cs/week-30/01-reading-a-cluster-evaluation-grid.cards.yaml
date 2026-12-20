@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Silhouette, DBI, CHI: better when?"
+    back: "Silhouette higher, Davies-Bouldin lower, Calinski-Harabasz higher."
+  - id: c2
+    front: "Pareto set of configurations"
+    back: "Rows that no other row beats on every metric at once."
+  - id: c3
+    front: "Negative mean silhouette"
+    back: "Many points are closer to another cluster than to their own."
+  - id: c4
+    front: "Choosing a 'best model' by one metric"
+    back: "Fix the rule before the run and report the runner-ups."
+  - id: c5
+    front: "Label encoding before k-means"
+    back: "Turns category codes into distances, inventing an order. Use one-hot encoding."

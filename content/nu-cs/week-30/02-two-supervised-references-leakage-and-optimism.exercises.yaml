@@ -1,0 +1,73 @@
+exercises:
+  - id: e1
+    title: An interval for an accuracy
+    minutes: 10
+    prompt: |
+      Write `accuracy_interval(correct, n, z=1.96)`. Return a pair `(low, high)`: the accuracy `correct / n` minus
+      and plus `z` times its standard error, the square root of p times (1 - p) divided by n.
+    starter: |
+      def accuracy_interval(correct, n, z=1.96):
+          p = correct / n
+          se = (p * (1 - p)) ** 0.5
+          return (p - z * se, p + z * se)
+    checks:
+      - name: "340 of 400"
+        code: |
+          lo, hi = student.accuracy_interval(340, 400)
+          assert abs(lo - 0.815) < 0.001 and abs(hi - 0.885) < 0.001
+      - name: "more rows, narrower interval"
+        code: |
+          a = student.accuracy_interval(85, 100)
+          b = student.accuracy_interval(850, 1000)
+          assert (a[1] - a[0]) > 3 * (b[1] - b[0])
+    hints:
+      - "The standard error shrinks with the square root of n: divide p(1 - p) by n before the square root."
+    solution: |
+      ```python
+      def accuracy_interval(correct, n, z=1.96):
+          p = correct / n
+          se = (p * (1 - p) / n) ** 0.5
+          return (p - z * se, p + z * se)
+      ```
+      The starter forgets to divide by n, so its interval is as wide as the whole range from 15% to 155%, whatever the
+      test set size.
+
+  - id: e2
+    title: The label as a formula
+    minutes: 10
+    prompt: |
+      Write `bmi_class(height_m, weight_kg)`. Compute the body mass index, weight divided by height squared, and
+      return "underweight" below 18.5, "normal" below 25, "overweight" below 30, and "obese" otherwise.
+    starter: |
+      def bmi_class(height_m, weight_kg):
+          bmi = weight_kg / height_m
+          if bmi < 18.5:
+              return "underweight"
+          if bmi < 25:
+              return "normal"
+          if bmi < 30:
+              return "overweight"
+          return "obese"
+    checks:
+      - name: "cut-offs"
+        code: |
+          assert student.bmi_class(1.80, 81.0) == "overweight"
+          assert student.bmi_class(1.70, 52.0) == "underweight"
+          assert student.bmi_class(1.65, 60.0) == "normal"
+          assert student.bmi_class(1.60, 90.0) == "obese"
+    hints:
+      - "Square the height: `height_m ** 2`."
+    solution: |
+      ```python
+      def bmi_class(height_m, weight_kg):
+          bmi = weight_kg / height_m ** 2
+          if bmi < 18.5:
+              return "underweight"
+          if bmi < 25:
+              return "normal"
+          if bmi < 30:
+              return "overweight"
+          return "obese"
+      ```
+      Four comparisons on one derived number decide the label. A tree given height and weight only has to learn this
+      shape, which is why its accuracy says little about lifestyle factors.

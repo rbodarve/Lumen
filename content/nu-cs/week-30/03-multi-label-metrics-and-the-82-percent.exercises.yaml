@@ -1,0 +1,95 @@
+exercises:
+  - id: e1
+    title: Three multi-label scores
+    minutes: 15
+    prompt: |
+      Write `multilabel_scores(Y, P)`. `Y` and `P` are 0/1 arrays of shape (posters, genres). Return a dict with
+      "hamming" (share of differing cells), "subset_accuracy" (share of rows matching exactly) and "micro_f1"
+      (2TP / (2TP + FP + FN) over all cells; return 1.0 when TP, FP and FN are all zero).
+    starter: |
+      import numpy as np
+
+
+      def multilabel_scores(Y, P):
+          Y, P = np.asarray(Y, bool), np.asarray(P, bool)
+          tp = (Y & P).sum()
+          fp = (~Y & P).sum()
+          fn = (Y & ~P).sum()
+          return {"hamming": float((Y != P).mean()),
+                  "subset_accuracy": float((Y == P).mean()),
+                  "micro_f1": float(2 * tp / (2 * tp + fp + fn)) if tp + fp + fn else 1.0}
+    checks:
+      - name: "small example"
+        code: |
+          Y = [[1, 0, 0, 1], [0, 1, 0, 0], [1, 1, 0, 0]]
+          P = [[1, 0, 0, 1], [0, 0, 0, 0], [1, 0, 1, 0]]
+          s = student.multilabel_scores(Y, P)
+          assert abs(s["hamming"] - 3 / 12) < 1e-9
+          assert abs(s["subset_accuracy"] - 1 / 3) < 1e-9
+          assert abs(s["micro_f1"] - 6 / 9) < 1e-9
+      - name: "the empty guess"
+        code: |
+          import numpy as np
+          Y = np.zeros((10, 28), int); Y[:, :2] = 1
+          s = student.multilabel_scores(Y, np.zeros_like(Y))
+          assert abs(1 - s["hamming"] - 26 / 28) < 1e-9
+          assert s["subset_accuracy"] == 0 and s["micro_f1"] == 0
+    hints:
+      - "Subset accuracy asks whether a whole row matches: (Y == P).all(axis=1), then the mean."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def multilabel_scores(Y, P):
+          Y, P = np.asarray(Y, bool), np.asarray(P, bool)
+          tp = (Y & P).sum()
+          fp = (~Y & P).sum()
+          fn = (Y & ~P).sum()
+          return {"hamming": float((Y != P).mean()),
+                  "subset_accuracy": float((Y == P).all(axis=1).mean()),
+                  "micro_f1": float(2 * tp / (2 * tp + fp + fn)) if tp + fp + fn else 1.0}
+      ```
+      The starter's "subset accuracy" is cell-wise binary accuracy under another name, the same confusion that makes
+      the cited 91% look strong: the empty guess scores 0.93 on it.
+
+  - id: e2
+    title: Independent genre probabilities
+    minutes: 10
+    prompt: |
+      Write `genre_probs(logits)`. `logits` is an array of shape (posters, genres). Return one independent
+      probability per cell with the sigmoid, 1 / (1 + exp(-x)), so that several genres of one poster can each be
+      above 0.5.
+    starter: |
+      import numpy as np
+
+
+      def genre_probs(logits):
+          z = np.asarray(logits, float)
+          e = np.exp(z - z.max(axis=1, keepdims=True))
+          return e / e.sum(axis=1, keepdims=True)
+    checks:
+      - name: "two genres can both be likely"
+        code: |
+          import numpy as np
+          p = np.asarray(student.genre_probs([[3.0, 2.5, -4.0]]))
+          assert p.shape == (1, 3)
+          assert p[0, 0] > 0.5 and p[0, 1] > 0.5 and p[0, 2] < 0.05
+      - name: "values match the sigmoid"
+        code: |
+          import numpy as np
+          p = np.asarray(student.genre_probs([[0.0, 2.0]]))
+          assert np.allclose(p, [[0.5, 1 / (1 + np.exp(-2.0))]])
+    hints:
+      - "Do not normalise across genres; apply the sigmoid to each cell on its own."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def genre_probs(logits):
+          z = np.asarray(logits, float)
+          return 1 / (1 + np.exp(-z))
+      ```
+      The starter is a softmax. Its outputs for one poster sum to 1, so an action comedy can never be both likely
+      action and likely comedy.
