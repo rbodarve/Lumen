@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Input, hidden, output layer sizes"
+    back: "Input: number of features. Output: what the task needs. Hidden: a design choice."
+  - id: c2
+    front: "Bias"
+    back: "A learned per-unit parameter that shifts the threshold."
+  - id: c3
+    front: "Parameters of a dense layer n → m"
+    back: "(n + 1)·m: n·m weights plus m biases."
+  - id: c4
+    front: "Θ(j) dimension with bias column"
+    back: "s_{j+1} × (s_j + 1)."
+  - id: c5
+    front: "Batched forward pass"
+    back: "Z = X Wᵀ + b, A = g(Z); one row per example."
+  - id: c6
+    front: "Weight size and feature scale"
+    back: "Change the feature's units and the weight rescales; standardise inputs."

@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "How many parameters does a dense layer from 784 inputs to 128 units have?"
+    choices:
+      - "100,480"
+      - "100,352"
+      - "912"
+      - "128"
+    answer: 0
+    explain: "784·128 weights plus 128 biases."
+  - id: q2
+    type: mcq
+    prompt: "What does a unit's bias do?"
+    choices:
+      - "It shifts the threshold, freeing the boundary from the origin"
+      - "It stops the unit from ever producing an output of exactly zero"
+      - "It is a separate unit outside the network that feeds every layer"
+      - "It scales the inputs so that all features have the same range"
+    answer: 0
+    explain: "Without b, z = w·x is 0 whenever x = 0."
+  - id: q3
+    type: mcq
+    prompt: "Layer j has 3 units and layer j+1 has 4. With the bias as an extra input, what is the shape of Θ(j)?"
+    choices:
+      - "4 × 4"
+      - "3 × 4"
+      - "4 × 3"
+      - "3 × 3"
+    answer: 0
+    explain: "s_{j+1} × (s_j + 1) = 4 × (3 + 1)."
+  - id: q4
+    type: mcq
+    prompt: "What decides the number of units in the input layer?"
+    choices:
+      - "The number of features in the data"
+      - "The number of classes in the task"
+      - "The number of hidden layers chosen"
+      - "The batch size used in training"
+    answer: 0
+    explain: "784 for a flattened 28×28 image."
+  - id: q5
+    type: short
+    prompt: "A batch X has shape (32, 784) and a layer has W of shape (128, 784). What is the shape of X Wᵀ + b?"
+    answer: ["(32, 128)", "32x128", "(32,128)", "32 x 128", "32 × 128"]
+    explain: "One row per example, one column per unit."
+  - id: q6
+    type: mcq
+    prompt: "The deck lists GPT-4 at 1 trillion parameters. What is the status of that number?"
+    choices:
+      - "Unconfirmed; OpenAI has not published GPT-4's size"
+      - "Confirmed in the GPT-4 technical report"
+      - "A typo for GPT-3's 175 billion parameters"
+      - "The size of GPT-4's training data, not the model"
+    answer: 0
+    explain: "GPT-1 to GPT-3 sizes come from their papers; GPT-4's does not."

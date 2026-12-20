@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Gradient of (wx − y)²"
+    back: "2(wx − y)·x."
+  - id: c2
+    front: "Gradient descent update"
+    back: "w ← w − η·dC/dw."
+  - id: c3
+    front: "Convergence factor on a quadratic loss"
+    back: "1 − η·C″ per step; here 1 − 4.5η."
+  - id: c4
+    front: "Largest stable learning rate (quadratic)"
+    back: "2 / C″; here 2 / 4.5 ≈ 0.444."
+  - id: c5
+    front: "Loss, backpropagation, optimiser"
+    back: "What wrong means; how the gradient is computed; how it is used."
+  - id: c6
+    front: "The deck's example optimum"
+    back: "w = 1/3, since 1.5w = 0.5."

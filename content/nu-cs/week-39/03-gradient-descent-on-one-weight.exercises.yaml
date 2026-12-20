@@ -1,0 +1,69 @@
+exercises:
+  - id: e1
+    title: Reproduce the deck's table
+    minutes: 8
+    prompt: |
+      Write `gd_steps(x, y, w, lr, n)`. Run n steps of gradient descent on the loss (w·x − y)² and return the list of
+      weights after each step (length n).
+    starter: |
+      def gd_steps(x, y, w, lr, n):
+          out = []
+          for _ in range(n):
+              w = w - lr * (w * x - y)
+              out.append(w)
+          return out
+    checks:
+      - name: "the deck's numbers"
+        code: |
+          ws = student.gd_steps(1.5, 0.5, 0.8, 0.1, 5)
+          want = [0.59, 0.4745, 0.410975, 0.37603625, 0.3568199375]
+          assert all(abs(a - b) < 1e-12 for a, b in zip(ws, want)) and len(ws) == 5
+    hints:
+      - "The gradient has a factor 2 and a factor x from the chain rule."
+    solution: |
+      ```python
+      def gd_steps(x, y, w, lr, n):
+          out = []
+          for _ in range(n):
+              w = w - lr * 2 * (w * x - y) * x
+              out.append(w)
+          return out
+      ```
+
+  - id: e2
+    title: The critical learning rate
+    minutes: 8
+    prompt: |
+      Write `factor(x, lr)`, the factor by which the distance to the optimum shrinks per step for the loss
+      (w·x − y)², and `max_lr(x)`, the learning rate above which training diverges.
+    starter: |
+      def factor(x, lr):
+          return 1 - lr
+
+      def max_lr(x):
+          return 1.0
+    checks:
+      - name: "values for x = 1.5 and x = 3"
+        code: |
+          assert abs(student.factor(1.5, 0.1) - 0.55) < 1e-12
+          assert abs(student.factor(1.5, 0.4) + 0.8) < 1e-12
+          assert abs(student.max_lr(1.5) - 2 / 4.5) < 1e-12
+          assert abs(student.max_lr(3.0) - 2 / 18) < 1e-12
+      - name: "matches simulation"
+        code: |
+          x, y = 3.0, 1.0
+          for lr, diverge in [(0.9 * student.max_lr(x), False), (1.1 * student.max_lr(x), True)]:
+              w = 0.0
+              for _ in range(200):
+                  w -= lr * 2 * (w * x - y) * x
+              assert (abs(w - y / x) > 1) == diverge
+    hints:
+      - "The curvature C″ of (wx − y)² is 2x²; the factor is 1 − lr·C″."
+    solution: |
+      ```python
+      def factor(x, lr):
+          return 1 - lr * 2 * x * x
+
+      def max_lr(x):
+          return 2 / (2 * x * x)
+      ```

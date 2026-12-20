@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A sigmoid unit has b = −10 and w₁ = w₂ = +20, with 0/1 inputs. Which gate is it?"
+    choices:
+      - "OR"
+      - "AND"
+      - "NOR"
+      - "XOR"
+    answer: 0
+    explain: "One active input gives z = +10, enough to output ≈ 1."
+  - id: q2
+    type: mcq
+    prompt: "Why can no single unit compute XOR?"
+    choices:
+      - "No single line splits its 1s from its 0s"
+      - "XOR needs a bias, and gate units have none"
+      - "Sigmoid outputs are never exactly 0 or 1"
+      - "XOR has three inputs, and units take two"
+    answer: 0
+    explain: "Each unit draws one straight boundary across the input square."
+  - id: q3
+    type: mcq
+    prompt: "Hidden units compute AND(x₁, x₂) and NOR(x₁, x₂); the output unit computes OR of them. What is the output?"
+    choices:
+      - "XNOR: 1 when the inputs are equal"
+      - "XOR: 1 when exactly one input is 1"
+      - "AND: 1 only when both inputs are 1"
+      - "OR: 1 when at least one input is 1"
+    answer: 0
+    explain: "It is 1 for (1,1) via AND and for (0,0) via NOR."
+  - id: q4
+    type: mcq
+    prompt: "When does the perceptron learning rule stop making updates?"
+    choices:
+      - "When a separating set of weights exists and is found"
+      - "After exactly one pass through the training data"
+      - "When the learning rate has decayed to zero"
+      - "Never, even for linearly separable data"
+    answer: 0
+    explain: "On XOR it never stops, because no separating weights exist."
+  - id: q5
+    type: mcq
+    prompt: "Target 1, sigmoid output 0.8, cross-entropy loss. Do the weights change?"
+    choices:
+      - "Yes; the gradient is proportional to a − y = −0.2"
+      - "No; the rounded prediction is already correct"
+      - "No; backpropagation only updates on errors"
+      - "Only the bias changes, not the weights"
+    answer: 0
+    explain: "Only an exact match gives zero gradient."
+  - id: q6
+    type: short
+    prompt: "All weights in a layer start at 0. What property, which keeps the units identical, does random initialisation break?"
+    answer: ["symmetry", "Symmetry", "the symmetry"]
+    explain: "Equal units get equal gradients and stay equal."

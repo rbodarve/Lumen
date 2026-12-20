@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: XOR from three units
+    minutes: 10
+    prompt: |
+      Write `xor_net(x1, x2)` for inputs 0 or 1. It must use three sigmoid units, each computing
+      `sigmoid(b + w1*a + w2*c)` on its two inputs: two hidden units on (x1, x2), and one output unit on the two
+      hidden outputs. Return the output unit's value; it must be within 0.01 of XOR(x1, x2) for all four inputs.
+    starter: |
+      import math
+
+      def unit(b, w1, w2, a, c):
+          return 1 / (1 + math.exp(-(b + w1 * a + w2 * c)))
+
+      def xor_net(x1, x2):
+          h1 = unit(-30, 20, 20, x1, x2)   # AND
+          h2 = unit(10, -20, -20, x1, x2)  # NOR
+          return unit(-10, 20, 20, h1, h2)  # OR: this gives XNOR
+    checks:
+      - name: "truth table"
+        code: |
+          for x1, x2, want in [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]:
+              assert abs(student.xor_net(x1, x2) - want) < 0.01, (x1, x2)
+    hints:
+      - "XOR is the negation of XNOR: replace the output OR unit with NOR (b = +10, weights −20)."
+      - "Another route: hidden OR and NAND, output AND."
+    solution: |
+      ```python
+      import math
+
+      def unit(b, w1, w2, a, c):
+          return 1 / (1 + math.exp(-(b + w1 * a + w2 * c)))
+
+      def xor_net(x1, x2):
+          h1 = unit(-30, 20, 20, x1, x2)    # AND
+          h2 = unit(10, -20, -20, x1, x2)   # NOR
+          return unit(10, -20, -20, h1, h2)  # NOR of the two = XOR
+      ```
+
+  - id: e2
+    title: The perceptron rule
+    minutes: 12
+    prompt: |
+      Write `perceptron(X, y, epochs=20)`. `X` is a list of input tuples, `y` a list of 0/1 targets. Prepend a
+      constant 1 to each input for the bias, start with all weights 0, and loop over the examples in order for up to
+      `epochs` passes, applying the rule: predict 1 if w·x > 0 else 0; if the prediction is 0 and the target 1, add x to
+      w; if it is 1 and the target 0, subtract x. Stop early after a pass with no updates. Return
+      `(w, converged)`, where `w` is a list and `converged` says whether a pass had no updates.
+    starter: |
+      def perceptron(X, y, epochs=20):
+          w = [0.0] * (len(X[0]) + 1)
+          return w, True
+    checks:
+      - name: "AND converges, XOR does not"
+        code: |
+          X = [(0, 0), (0, 1), (1, 0), (1, 1)]
+          w, ok = student.perceptron(X, [0, 0, 0, 1])
+          assert ok
+          pred = [1 if w[0] + w[1] * a + w[2] * b > 0 else 0 for a, b in X]
+          assert pred == [0, 0, 0, 1]
+          w, ok = student.perceptron(X, [0, 1, 1, 0])
+          assert not ok
+    hints:
+      - "With the leading 1, the bias is w[0]; an update adds or subtracts the whole extended input."
+    solution: |
+      ```python
+      def perceptron(X, y, epochs=20):
+          w = [0.0] * (len(X[0]) + 1)
+          for _ in range(epochs):
+              updates = 0
+              for x, t in zip(X, y):
+                  xe = (1,) + tuple(x)
+                  p = 1 if sum(wi * xi for wi, xi in zip(w, xe)) > 0 else 0
+                  if p != t:
+                      sign = 1 if t == 1 else -1
+                      w = [wi + sign * xi for wi, xi in zip(w, xe)]
+                      updates += 1
+              if updates == 0:
+                  return w, True
+          return w, False
+      ```

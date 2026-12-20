@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "AND unit weights (deck)"
+    back: "b = −30, w₁ = w₂ = +20."
+  - id: c2
+    front: "OR and NOR unit weights"
+    back: "OR: b = −10, w = +20, +20. NOR: b = +10, w = −20, −20."
+  - id: c3
+    front: "Why XOR needs a hidden layer"
+    back: "Not linearly separable; one unit draws one line."
+  - id: c4
+    front: "XNOR from gates"
+    back: "OR(AND(x₁, x₂), NOR(x₁, x₂))."
+  - id: c5
+    front: "Perceptron convergence theorem"
+    back: "If the data are linearly separable, the rule finds a separator in finitely many updates."
+  - id: c6
+    front: "Gradient on a correct but unsure prediction"
+    back: "Non-zero: proportional to a − y."
+  - id: c7
+    front: "Why not initialise weights to 0"
+    back: "Symmetry: identical units get identical updates forever."

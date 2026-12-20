@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "x = 1.5, y = 0.5, w = 0.8, loss (wx − y)². What is dC/dw at the start?"
+    choices:
+      - "2.1"
+      - "0.49"
+      - "1.4"
+      - "0.7"
+    answer: 0
+    explain: "2 × (1.2 − 0.5) × 1.5."
+  - id: q2
+    type: mcq
+    prompt: "Which learning rate turns w = 0.8 into 0.59 in one step?"
+    choices:
+      - "0.1"
+      - "0.01"
+      - "0.21"
+      - "1.0"
+    answer: 0
+    explain: "0.8 − 0.1 × 2.1 = 0.59."
+  - id: q3
+    type: mcq
+    prompt: "In the deck's example, what value does the weight approach?"
+    choices:
+      - "1/3, where 1.5w equals 0.5"
+      - "0, where the loss is smallest"
+      - "0.5, the target value itself"
+      - "1.2, the first prediction"
+    answer: 0
+    explain: "The loss (1.5w − 0.5)² is zero at w = 1/3."
+  - id: q4
+    type: mcq
+    prompt: "With η = 0.1, by what factor does the distance w − 1/3 shrink each step?"
+    choices:
+      - "0.55"
+      - "0.9"
+      - "0.45"
+      - "0.1"
+    answer: 0
+    explain: "1 − 4.5η = 0.55."
+  - id: q5
+    type: short
+    prompt: "Above what learning rate does this example diverge? Give a decimal to three places."
+    answer: ["0.444", "0.44", "4/9", "0.4444"]
+    explain: "2 / C″ = 2 / 4.5."
+  - id: q6
+    type: mcq
+    prompt: "In this one-weight example, which part is 'backpropagation'?"
+    choices:
+      - "Computing dC/dw with the chain rule"
+      - "Choosing squared error as the loss"
+      - "Subtracting η times the gradient"
+      - "Comparing the prediction with 0.5"
+    answer: 0
+    explain: "Backpropagation computes gradients; the optimiser applies them."
