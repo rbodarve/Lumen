@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why can k-means never separate two concentric rings?"
+    choices:
+      - "Its clusters are Voronoi cells with straight boundaries"
+      - "It needs more than ten restarts to find the rings"
+      - "It cannot work with data that has only two columns"
+      - "Rings always have more noise than k-means can handle"
+    answer: 0
+    explain: "Each centre owns the points closest to it. Straight boundaries cannot cut an inner ring from an outer one."
+
+  - id: q2
+    type: mcq
+    prompt: "Which linkage can follow a spiral arm or a ring?"
+    choices:
+      - "Single linkage"
+      - "Complete linkage"
+      - "Ward linkage"
+      - "Centroid of the whole dataset"
+    answer: 0
+    explain: "Single linkage joins clusters through their closest points, so it follows chains of neighbours."
+
+  - id: q3
+    type: short
+    prompt: "Cluster A has 2 points with mean (0, 0); cluster B has 2 points with mean (3, 4). What is the Ward merge cost?"
+    answer: ["25", "25.0"]
+    explain: "(2 × 2 / 4) × (3² + 4²) = 1 × 25 = 25."
+
+  - id: q4
+    type: mcq
+    prompt: "Why do the midterm's agglomerative results look much like its k-means results?"
+    choices:
+      - "scikit-learn's default linkage is Ward, which minimises the same squared error"
+      - "Agglomerative clustering calls k-means internally to start its merges"
+      - "Both algorithms were given the same random seed in the notebook"
+      - "The datasets have too few points for the two algorithms to differ"
+    answer: 0
+    explain: "Ward merges greedily to keep within-cluster variance low, the k-means objective."
+
+  - id: q5
+    type: mcq
+    prompt: "The DBSCAN search stops at the first eps and min_samples that give the target number of clusters. What is the main flaw?"
+    choices:
+      - "The right count can still mean wrong clusters and much noise"
+      - "DBSCAN cannot be fitted more than once in a notebook"
+      - "The target count should always be twice the true count"
+      - "Stopping early makes the clusters smaller than they should be"
+    answer: 0
+    explain: "Count matching ignores which points are grouped and how many are noise. Score against labels instead (lesson 02)."
+
+  - id: q6
+    type: multi
+    prompt: "A dataset has a dense core inside a sparse disc. Which statements about DBSCAN on it are true?"
+    choices:
+      - "One eps cannot fit both densities well"
+      - "A small eps turns much of the sparse part into noise"
+      - "DBSCAN handles different densities better than any other method"
+      - "A large eps tends to merge the core and the disc"
+    answer: [0, 1, 3]
+    explain: "Different densities are DBSCAN's weak spot."

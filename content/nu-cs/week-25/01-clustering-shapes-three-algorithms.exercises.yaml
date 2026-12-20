@@ -1,0 +1,112 @@
+exercises:
+  - id: e1
+    title: Ward merge cost
+    minutes: 15
+    prompt: |
+      Write `ward_cost(a, b)` for two clusters given as lists of points (tuples of equal length). Return the increase in the
+      total within-cluster sum of squared errors when `a` and `b` are merged, using the formula
+      nA·nB / (nA + nB) × ‖μA − μB‖². Then write `sse(points)`, the sum of squared distances from the points to their mean,
+      so that you can check the formula.
+    starter: |
+      def sse(points):
+          return 0.0
+
+
+      def ward_cost(a, b):
+          return 0.0
+    checks:
+      - name: "the lesson's example"
+        code: |
+          assert abs(student.ward_cost([(0, 0), (0, 0)], [(3, 4), (3, 4)]) - 25) < 1e-9
+      - name: "it equals the rise in SSE"
+        code: |
+          a = [(0, 0), (1, 2), (2, 1)]
+          b = [(5, 5), (6, 7), (8, 5), (7, 6)]
+          rise = student.sse(a + b) - student.sse(a) - student.sse(b)
+          assert abs(student.ward_cost(a, b) - rise) < 1e-9 and rise > 0
+      - name: "works in three dimensions"
+        code: |
+          a, b = [(0, 0, 0)], [(1, 2, 2)]
+          assert abs(student.ward_cost(a, b) - 4.5) < 1e-9
+    hints:
+      - "A helper mean(points) = tuple(sum(c) / len(points) for c in zip(*points))."
+      - "‖μA − μB‖² is the sum of squared coordinate differences of the two means."
+    solution: |
+      ```python
+      def _mean(points):
+          return tuple(sum(c) / len(points) for c in zip(*points))
+
+
+      def sse(points):
+          m = _mean(points)
+          return sum(sum((x - mx) ** 2 for x, mx in zip(p, m)) for p in points)
+
+
+      def ward_cost(a, b):
+          ma, mb = _mean(a), _mean(b)
+          na, nb = len(a), len(b)
+          return na * nb / (na + nb) * sum((x - y) ** 2 for x, y in zip(ma, mb))
+      ```
+      The formula needs only the sizes and the means. That is why Ward's method can update cluster distances quickly
+      without revisiting every point.
+
+  - id: e2
+    title: Single-linkage clustering separates two rings
+    minutes: 25
+    prompt: |
+      Write `single_linkage(points, k)`. Start with each point as its own cluster. Repeatedly merge the two clusters whose
+      **closest pair of points** is nearest (Euclidean distance) until `k` clusters remain. Return a list of labels: number
+      the clusters 0, 1, 2, ... in the order of the first point that belongs to each one. A simple O(n³) version is fine.
+    starter: |
+      def single_linkage(points, k):
+          return [0] * len(points)
+    checks:
+      - name: "three obvious groups"
+        code: |
+          pts = [(0, 0), (0, 1), (10, 0), (10, 1), (5, 9), (5, 10)]
+          assert student.single_linkage(pts, 3) == [0, 0, 1, 1, 2, 2]
+      - name: "two concentric rings"
+        code: |
+          import math
+          inner = [(math.cos(2 * math.pi * i / 16), math.sin(2 * math.pi * i / 16)) for i in range(16)]
+          outer = [(3 * math.cos(2 * math.pi * i / 40), 3 * math.sin(2 * math.pi * i / 40)) for i in range(40)]
+          labels = student.single_linkage(inner + outer, 2)
+          assert labels == [0] * 16 + [1] * 40
+      - name: "agrees with scikit-learn"
+        code: |
+          from sklearn.cluster import AgglomerativeClustering
+          import random
+          rng = random.Random(4)
+          pts = [(rng.random() * 10, rng.random() * 10) for _ in range(25)]
+          ours = student.single_linkage(pts, 4)
+          ref = AgglomerativeClustering(n_clusters=4, linkage="single").fit_predict(pts)
+          pairs = set(zip(ours, ref))
+          assert len(pairs) == 4 and set(ours) == {0, 1, 2, 3}
+    hints:
+      - "Keep a list of clusters, each a list of point indices."
+      - "Distance between clusters A and B: min(math.dist(points[i], points[j]) for i in A for j in B)."
+      - "Label at the end: walk the points in order and give each new cluster the next number."
+    solution: |
+      ```python
+      import math
+
+
+      def single_linkage(points, k):
+          clusters = [[i] for i in range(len(points))]
+          while len(clusters) > k:
+              best = None
+              for x in range(len(clusters)):
+                  for y in range(x + 1, len(clusters)):
+                      d = min(math.dist(points[i], points[j]) for i in clusters[x] for j in clusters[y])
+                      if best is None or d < best[0]:
+                          best = (d, x, y)
+              _, x, y = best
+              clusters[x] += clusters.pop(y)
+          owner = {i: c for c, members in enumerate(clusters) for i in members}
+          names, labels = {}, []
+          for i in range(len(points)):
+              labels.append(names.setdefault(owner[i], len(names)))
+          return labels
+      ```
+      The rings are separated because neighbouring points on each ring are closer (about 0.39 and 0.47 apart) than the gap
+      of 2 between the rings. k-means and Ward cannot do this, whatever their settings.

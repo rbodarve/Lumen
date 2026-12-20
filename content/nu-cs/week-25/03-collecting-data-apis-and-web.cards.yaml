@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Where an API key belongs"
+    back: "An environment variable or a git-ignored .env file; never in a notebook cell."
+  - id: c2
+    front: "A key was committed"
+    back: "Revoke it and make a new one; Git history keeps the old commit."
+  - id: c3
+    front: "HTTP 429"
+    back: "Too many requests: wait and retry with exponential backoff (1 s, 2 s, 4 s ...)."
+  - id: c4
+    front: "Raw response cache"
+    back: "Save each response; skip ids already saved; build tables from the files."
+  - id: c5
+    front: "Reproducible sample of files"
+    back: "random.Random(seed).sample(sorted(files), n)."
+  - id: c6
+    front: "JSON-LD"
+    back: "A `script` block of type `application/ld+json` with structured facts; sturdier than parsing visible HTML."

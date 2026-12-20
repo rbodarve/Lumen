@@ -1,0 +1,108 @@
+exercises:
+  - id: e1
+    title: Contingency table and purity
+    minutes: 15
+    prompt: |
+      Write `contingency(truth, labels)`, which returns a dict mapping `(true_group, cluster)` to a count, with only the
+      non-zero pairs. Then write `purity(truth, labels)`: for each cluster, take the count of its most common true group,
+      add these up and divide by the number of points.
+    starter: |
+      def contingency(truth, labels):
+          return {}
+
+
+      def purity(truth, labels):
+          return 0.0
+    checks:
+      - name: "a small table"
+        code: |
+          t = ["a", "a", "a", "b", "b", "c"]
+          l = [0, 0, 1, 1, 1, 1]
+          assert student.contingency(t, l) == {("a", 0): 2, ("a", 1): 1, ("b", 1): 2, ("c", 1): 1}
+          assert abs(student.purity(t, l) - 4 / 6) < 1e-12
+      - name: "renaming clusters changes nothing"
+        code: |
+          t = [0, 0, 1, 1, 2, 2]
+          assert student.purity(t, [5, 5, 9, 9, 7, 7]) == 1.0
+      - name: "singletons are always pure"
+        code: |
+          t = [0, 1, 0, 1, 0, 1]
+          assert student.purity(t, list(range(6))) == 1.0
+    hints:
+      - "collections.Counter(zip(truth, labels)) is the contingency table."
+      - "For purity, group the counts by cluster and keep the largest count of each cluster."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def contingency(truth, labels):
+          return dict(Counter(zip(truth, labels)))
+
+
+      def purity(truth, labels):
+          best = {}
+          for (_, cluster), count in contingency(truth, labels).items():
+              best[cluster] = max(best.get(cluster, 0), count)
+          return sum(best.values()) / len(truth)
+      ```
+      The third check is purity's flaw: six singleton clusters score a perfect 1.0 while telling you nothing.
+
+  - id: e2
+    title: The adjusted Rand index from the table
+    minutes: 25
+    prompt: |
+      Write `ari(truth, labels)` with the lesson's formula. Build the contingency counts n_ij, the row sums a_i (true group
+      sizes) and the column sums b_j (cluster sizes). Then index = Σ C(n_ij, 2), expected = Σ C(a_i, 2) · Σ C(b_j, 2) / C(n, 2),
+      max = ½ (Σ C(a_i, 2) + Σ C(b_j, 2)), and ARI = (index − expected) / (max − expected). If max equals expected (for
+      example, both partitions put everything in one group), return 1.0. Use `math.comb`.
+    starter: |
+      def ari(truth, labels):
+          return 0.0
+    checks:
+      - name: "perfect, renamed"
+        code: |
+          assert abs(student.ari([0, 0, 1, 1, 2, 2], [7, 7, 3, 3, 9, 9]) - 1) < 1e-12
+      - name: "matches scikit-learn"
+        code: |
+          import random
+          from sklearn.metrics import adjusted_rand_score
+          rng = random.Random(5)
+          for _ in range(5):
+              t = [rng.randrange(3) for _ in range(40)]
+              l = [rng.randrange(4) for _ in range(40)]
+              assert abs(student.ari(t, l) - adjusted_rand_score(t, l)) < 1e-12
+          t = [0] * 10 + [1] * 10
+          l = [0] * 8 + [1] * 4 + [2] * 8
+          assert abs(student.ari(t, l) - adjusted_rand_score(t, l)) < 1e-12
+      - name: "the rings example: k-means is at chance level"
+        code: |
+          import math
+          from sklearn.cluster import KMeans
+          inner = [(math.cos(2 * math.pi * i / 16), math.sin(2 * math.pi * i / 16)) for i in range(16)]
+          outer = [(3 * math.cos(2 * math.pi * i / 40), 3 * math.sin(2 * math.pi * i / 40)) for i in range(40)]
+          truth = [0] * 16 + [1] * 40
+          km = KMeans(2, n_init=10, random_state=0).fit_predict(inner + outer)
+          assert abs(student.ari(truth, list(km))) < 0.05
+    hints:
+      - "Counter(zip(truth, labels)), Counter(truth) and Counter(labels) give n_ij, a_i and b_j."
+      - "math.comb(n, 2) is n(n − 1)/2."
+    solution: |
+      ```python
+      from collections import Counter
+      from math import comb
+
+
+      def ari(truth, labels):
+          n = len(truth)
+          index = sum(comb(c, 2) for c in Counter(zip(truth, labels)).values())
+          sa = sum(comb(c, 2) for c in Counter(truth).values())
+          sb = sum(comb(c, 2) for c in Counter(labels).values())
+          expected = sa * sb / comb(n, 2)
+          top = (sa + sb) / 2
+          if top == expected:
+              return 1.0
+          return (index - expected) / (top - expected)
+      ```
+      Only pair counts enter the formula, so cluster names and the number of clusters do not matter. That makes ARI a fair
+      way to compare k-means, agglomerative clustering and DBSCAN on the midterm's shapes.

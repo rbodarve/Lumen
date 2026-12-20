@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why can't you score a clustering with (labels == truth).mean()?"
+    choices:
+      - "Cluster ids are arbitrary: swapping 0 and 1 changes nothing real"
+      - "Cluster labels are floats and cannot be compared exactly"
+      - "The truth column is always dropped before clustering"
+      - "The mean of a boolean array is not defined in NumPy"
+    answer: 0
+    explain: "Compare partitions, through the contingency table, not the ids."
+
+  - id: q2
+    type: mcq
+    prompt: "Every point is put in its own cluster. What is the purity?"
+    choices:
+      - "1, the maximum, which is why purity alone misleads"
+      - "0, because no cluster contains two true groups"
+      - "It is undefined when clusters have only one point"
+      - "The number of true groups divided by n"
+    answer: 0
+    explain: "Each singleton is 100% pure. Purity rewards too many clusters."
+
+  - id: q3
+    type: mcq
+    prompt: "Random labels are scored against the truth with ARI. What value do you expect?"
+    choices:
+      - "About 0"
+      - "About 0.5"
+      - "About 1"
+      - "About −1"
+    answer: 0
+    explain: "The adjustment subtracts what chance agreement would give."
+
+  - id: q4
+    type: short
+    prompt: "A contingency table has cells 2, 0 / 0, 2 (two groups of two, perfectly found). What is the sum of C(n_ij, 2) over the cells?"
+    answer: ["2"]
+    explain: "C(2,2) + C(2,2) = 1 + 1 = 2. Here index = max, so ARI = 1."
+
+  - id: q5
+    type: mcq
+    prompt: "On two concentric rings, the true labels get a silhouette of 0.009 and k-means gets 0.316. What does this show?"
+    choices:
+      - "The silhouette assumes compact blobs and can prefer a wrong answer"
+      - "k-means found the rings, and the labels in the file were wrong"
+      - "The silhouette is computed incorrectly when there are two clusters"
+      - "Rings cannot be clustered by any algorithm at all"
+    answer: 0
+    explain: "Internal scores carry a shape assumption; ARI against the truth was 1 for the rings and −0.015 for k-means."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good ways to compare the midterm's algorithms?"
+    choices:
+      - "A table of ARI values: datasets as rows, algorithms as columns"
+      - "Tune DBSCAN on the grid by the highest ARI, not the first matching count"
+      - "Report the noise share next to DBSCAN's score"
+      - "Rank them by purity, because purity is easy to explain"
+    answer: [0, 1, 2]
+    explain: "Purity rewards over-splitting, so it cannot rank algorithms alone."

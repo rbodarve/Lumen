@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Contingency table (clustering)"
+    back: "Counts of true group i in cluster j: pd.crosstab(truth, labels)."
+  - id: c2
+    front: "Purity and its flaw"
+    back: "Sum of each cluster's majority count / n; singletons give 1, so it rewards over-splitting."
+  - id: c3
+    front: "Adjusted Rand index"
+    back: "Pair agreement corrected for chance: 1 identical, ≈ 0 random, can be slightly negative."
+  - id: c4
+    front: "External vs internal clustering scores"
+    back: "External: needs true labels (ARI, NMI). Internal: data only (silhouette)."
+  - id: c5
+    front: "Silhouette on two rings"
+    back: "True rings 0.009, k-means 0.316: internal scores assume compact blobs."
+  - id: c6
+    front: "DBSCAN noise in ARI"
+    back: "Label −1 counts as one more cluster; also report the noise share."

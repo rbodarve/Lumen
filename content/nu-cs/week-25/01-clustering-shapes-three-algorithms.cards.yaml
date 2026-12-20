@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "k-means' idea of a cluster"
+    back: "Points nearest one centre (a Voronoi cell); good for round blobs, fails on rings and spirals."
+  - id: c2
+    front: "Single linkage"
+    back: "Cluster distance = closest pair; follows chains and rings; noise points can bridge groups."
+  - id: c3
+    front: "Complete and average linkage"
+    back: "Complete: farthest pair, compact groups. Average: mean over all pairs."
+  - id: c4
+    front: "Ward merge cost"
+    back: "nA·nB / (nA + nB) × ‖μA − μB‖²: the rise in within-cluster squared error."
+  - id: c5
+    front: "scikit-learn AgglomerativeClustering default"
+    back: "linkage='ward', so it behaves much like k-means."
+  - id: c6
+    front: "DBSCAN's weak spot"
+    back: "Clusters of very different density: one eps cannot fit them all."

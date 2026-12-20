@@ -1,0 +1,127 @@
+exercises:
+  - id: e1
+    title: A polite downloader with a cache and backoff
+    minutes: 25
+    prompt: |
+      Write `download(ids, fetch, cache, sleep, max_tries=5)`. `fetch(id)` returns `(status, data)`. `cache` is a dict that
+      keeps the data already downloaded, and `sleep(seconds)` waits. For each id:
+
+      - skip it if it is already in `cache` (no request);
+      - on status 200, store the data in `cache[id]`;
+      - on status 429, call `sleep` with 1, then 2, then 4, ... seconds and retry, at most `max_tries` requests in total for
+        that id; if it never succeeds, leave it out;
+      - on any other status, leave it out without retrying.
+
+      Return the list of ids that are still missing from `cache` at the end. Pass `sleep` in, so that the checks run instantly.
+    starter: |
+      def download(ids, fetch, cache, sleep, max_tries=5):
+          return list(ids)
+    checks:
+      - name: "cache hits make no request"
+        code: |
+          calls = []
+          def fetch(i):
+              calls.append(i)
+              return 200, {"id": i}
+          cache = {1: {"id": 1}}
+          missing = student.download([1, 2, 3], fetch, cache, lambda s: None)
+          assert calls == [2, 3] and missing == [] and set(cache) == {1, 2, 3}
+      - name: "429 backs off 1, 2, 4 seconds"
+        code: |
+          answers = {7: [(429, None), (429, None), (429, None), (200, "ok")]}
+          waits = []
+          def fetch(i):
+              return answers[i].pop(0)
+          cache = {}
+          missing = student.download([7], fetch, cache, waits.append)
+          assert waits == [1, 2, 4] and cache == {7: "ok"} and missing == []
+      - name: "gives up after max_tries; 404 is not retried"
+        code: |
+          tries = {"a": 0, "b": 0}
+          def fetch(i):
+              tries[i] += 1
+              return (429, None) if i == "a" else (404, None)
+          missing = student.download(["a", "b"], fetch, {}, lambda s: None, max_tries=3)
+          assert missing == ["a", "b"] and tries == {"a": 3, "b": 1}
+    hints:
+      - "Loop over the tries with for attempt in range(max_tries): fetch, then decide."
+      - "The wait before retry number k (starting at 0) is `2 ** k` seconds; do not sleep after the last try."
+    solution: |
+      ```python
+      def download(ids, fetch, cache, sleep, max_tries=5):
+          for i in ids:
+              if i in cache:
+                  continue
+              for attempt in range(max_tries):
+                  status, data = fetch(i)
+                  if status == 200:
+                      cache[i] = data
+                      break
+                  if status != 429 or attempt == max_tries - 1:
+                      break
+                  sleep(2 ** attempt)
+          return [i for i in ids if i not in cache]
+      ```
+      In real use, `cache` would be a folder of JSON files (`os.path.exists(path)` as the check), so a crash in hour 20 loses
+      nothing. Returning the missing ids lets you report what was not collected, instead of losing it silently.
+
+  - id: e2
+    title: Read JSON-LD from a page
+    minutes: 15
+    prompt: |
+      Write `json_ld(html)`. Find the first `script` element whose `type` attribute is `application/ld+json`, parse its text
+      with `json.loads` and return the result. Return `None` if there is no such script. Use only the standard library: the
+      `html.parser` module's `HTMLParser` class works well.
+    starter: |
+      def json_ld(html):
+          return None
+    checks:
+      - name: "finds the right script"
+        code: |
+          page = ('<html><head><script>var x = 1;</script>'
+                  '<script type="application/ld+json">{"name": "Some Show", "aggregateRating": {"ratingValue": 8.9}}</script>'
+                  '</head><body><h1>Some Show</h1></body></html>')
+          data = student.json_ld(page)
+          assert data["name"] == "Some Show" and data["aggregateRating"]["ratingValue"] == 8.9
+      - name: "no JSON-LD"
+        code: |
+          assert student.json_ld("<html><body><p>nothing here</p></body></html>") is None
+      - name: "only the first one"
+        code: |
+          page = ('<script type="application/ld+json">{"n": 1}</script>'
+                  '<script type="application/ld+json">{"n": 2}</script>')
+          assert student.json_ld(page) == {"n": 1}
+    hints:
+      - "Subclass HTMLParser: handle_starttag sees the attributes as a list of (name, value) pairs; handle_data gets the text."
+      - "Set a flag when the right script starts, collect text while the flag is set, and clear it in handle_endtag."
+    solution: |
+      ```python
+      import json
+      from html.parser import HTMLParser
+
+
+      class _Finder(HTMLParser):
+          def __init__(self):
+              super().__init__()
+              self.inside, self.parts, self.done = False, [], False
+
+          def handle_starttag(self, tag, attrs):
+              if tag == "script" and not self.done and dict(attrs).get("type") == "application/ld+json":
+                  self.inside = True
+
+          def handle_data(self, data):
+              if self.inside:
+                  self.parts.append(data)
+
+          def handle_endtag(self, tag):
+              if tag == "script" and self.inside:
+                  self.inside, self.done = False, True
+
+
+      def json_ld(html):
+          finder = _Finder()
+          finder.feed(html)
+          return json.loads("".join(finder.parts)) if finder.done else None
+      ```
+      BeautifulSoup's `soup.find("script", {"type": "application/ld+json"})`, as in the notebooks, does the same in one line.
+      Either way, the structured block survives page redesigns far better than the visible layout.

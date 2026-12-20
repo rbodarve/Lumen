@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An API key was committed to a Git repository and deleted in the next commit. What is the real fix?"
+    choices:
+      - "Revoke the key and create a new one"
+      - "Rewrite the commit message of the deleting commit"
+      - "Make the repository folder read-only on your PC"
+      - "Nothing, because the key was deleted in the next commit"
+    answer: 0
+    explain: "History keeps the old commit. Only revoking the key stops its use."
+
+  - id: q2
+    type: short
+    prompt: "100,000 requests with a 2-second sleep after each. At least how many hours is that? (one decimal)"
+    answer: ["55.6"]
+    explain: "200,000 s / 3,600 s per hour ≈ 55.6 h, before counting response times."
+
+  - id: q3
+    type: mcq
+    prompt: "A server answers HTTP 429. What should the downloader do?"
+    choices:
+      - "Wait and retry with growing delays (exponential backoff)"
+      - "Skip the id and move on to the next one at once"
+      - "Retry immediately in a loop until it succeeds"
+      - "Switch to a different User-Agent string and retry"
+    answer: 0
+    explain: "429 means too many requests. Backing off respects the limit; skipping loses data silently."
+
+  - id: q4
+    type: mcq
+    prompt: "Why does saving each raw JSON response help?"
+    choices:
+      - "Filters and features can change without downloading again"
+      - "JSON files are smaller than the CSV made from them"
+      - "The API requires clients to keep a copy of every response"
+      - "Raw files make the model train faster on the GPU"
+    answer: 0
+    explain: "Raw files are a cache: reprocessing is cheap, and a crash does not cost the download."
+
+  - id: q5
+    type: mcq
+    prompt: "What makes random.sample(os.listdir(folder), 1000) irreproducible?"
+    choices:
+      - "No seed, and listdir's order is not guaranteed"
+      - "random.sample cannot draw more than 100 items"
+      - "Image files cannot be sampled with the random module"
+      - "The sample size must divide the number of files"
+    answer: 0
+    explain: "Use random.Random(seed).sample(sorted(files), n)."
+
+  - id: q6
+    type: multi
+    prompt: "Which are good practices before and while scraping a site?"
+    choices:
+      - "Read the terms of use and robots.txt"
+      - "Look for an official dataset or API first"
+      - "Copy a browser's User-Agent so the requests look human"
+      - "Go slowly and cache every page you fetch"
+    answer: [0, 1, 3]
+    explain: "Disguising a scraper as a browser hides it from the site's owners; identify yourself honestly instead."
