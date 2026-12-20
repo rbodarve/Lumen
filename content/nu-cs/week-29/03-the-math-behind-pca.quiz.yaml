@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Houses sit at positions 1, 2, 3, 4 and 5. Which variance does scikit-learn's PCA report for this feature?"
+    choices:
+      - "2.5, the sum of squared distances divided by n - 1"
+      - "2.0, the sum of squared distances divided by n"
+      - "10, the sum of squared distances from the mean"
+      - "3, the mean position of the five houses"
+    answer: 0
+    explain: "explained_variance_ uses n - 1. NumPy's var() and StandardScaler use n."
+  - id: q2
+    type: mcq
+    prompt: "Two clouds have equal variance in x and equal variance in y, but one rises and one falls. Which number tells them apart?"
+    choices:
+      - "The covariance of x and y, positive for one and negative for the other"
+      - "The mean of x, which is larger for the cloud that rises"
+      - "The sum of the two variances, which differs between the clouds"
+      - "The number of points, which must differ for the clouds to differ"
+    answer: 0
+    explain: "The sum of products of centred coordinates has opposite signs for the two clouds."
+  - id: q3
+    type: mcq
+    prompt: "A covariance matrix is [[2.5, 2.5], [2.5, 2.5]]. What are its eigenvalues?"
+    choices:
+      - "5 and 0"
+      - "2.5 and 2.5"
+      - "2.5 and 0"
+      - "5 and 5"
+    answer: 0
+    explain: "(1, 1) is stretched by 5 and (1, -1) is sent to zero; 5 + 0 equals the trace, 5."
+  - id: q4
+    type: mcq
+    prompt: "Why do the PCA eigenvalues of standardized Iris sum to about 4.027 and not to 4?"
+    choices:
+      - "StandardScaler divides by n, but PCA's variances divide by n - 1"
+      - "PCA adds a small regularization term to every eigenvalue it reports"
+      - "Rounding errors in the eigenvalue solver add up over the four columns"
+      - "The eigenvalues include the variance of the target column as well"
+    answer: 0
+    explain: "4 × 150 / 149 ≈ 4.027."
+  - id: q5
+    type: mcq
+    prompt: "You follow the five steps with np.linalg.eigh and project onto vecs[:, 0]. What went wrong?"
+    choices:
+      - "eigh sorts ascending, so column 0 is the direction with the least variance"
+      - "eigh returns the eigenvectors as rows, so column 0 mixes several of them"
+      - "The data must be projected before the covariance matrix is computed"
+      - "Nothing: column 0 of eigh's output is always the first principal axis"
+    answer: 0
+    explain: "Reverse the order first: vals.argsort()[::-1]."

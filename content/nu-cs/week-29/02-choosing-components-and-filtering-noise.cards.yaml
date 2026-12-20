@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "PCA(0.90) in scikit-learn"
+    back: "Keeps the smallest number of components whose cumulative explained variance reaches 90%."
+  - id: c2
+    front: "Digits: components for 90% and 99% of the variance"
+    back: "21 and 41, out of 64 pixels."
+  - id: c3
+    front: "PCA noise filtering"
+    back: "Transform, keep the large components, inverse_transform. Works when noise spreads evenly and signal concentrates."
+  - id: c4
+    front: "Reconstruction error against clean data, as k grows"
+    back: "U-shaped: few components lose signal, many components keep noise."
+  - id: c5
+    front: "PCA and outliers"
+    back: "Variance squares distances, so one extreme row can pull the first axis towards itself."

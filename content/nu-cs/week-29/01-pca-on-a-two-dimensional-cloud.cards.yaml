@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "components_ in scikit-learn PCA"
+    back: "Rows are unit-length, orthogonal principal axes, sorted by variance, largest first."
+  - id: c2
+    front: "explained_variance_"
+    back: "Variance of the data along each principal axis; equals the covariance eigenvalues (n - 1 denominator)."
+  - id: c3
+    front: "PCA transform without whitening"
+    back: "Subtract the mean, then rotate. Distances from the mean do not change."
+  - id: c4
+    front: "Variance lost by keeping k components"
+    back: "One minus the cumulative explained variance ratio at k; equals the scaled reconstruction error."
+  - id: c5
+    front: "np.linalg.eigh order"
+    back: "Ascending eigenvalues. Reverse the order before taking the first principal axis."

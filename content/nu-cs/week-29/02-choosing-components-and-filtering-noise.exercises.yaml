@@ -1,0 +1,93 @@
+exercises:
+  - id: e1
+    title: Smallest k for a target share
+    minutes: 10
+    prompt: |
+      Write `n_for_share(ratios, share)`. `ratios` is an explained variance ratio array, largest first. Return the
+      smallest number of components whose cumulative sum reaches `share` (greater than or equal), as a plain int.
+    starter: |
+      import numpy as np
+
+
+      def n_for_share(ratios, share):
+          cum = np.cumsum(ratios)
+          return int(np.argmax(cum > share))
+    checks:
+      - name: "small example"
+        code: |
+          assert student.n_for_share([0.5, 0.3, 0.15, 0.05], 0.8) == 2
+          assert student.n_for_share([0.5, 0.3, 0.15, 0.05], 0.5) == 1
+      - name: "digits at 90% matches PCA(0.90)"
+        code: |
+          from sklearn.datasets import load_digits
+          from sklearn.decomposition import PCA
+          X = load_digits().data
+          r = PCA().fit(X).explained_variance_ratio_
+          assert student.n_for_share(r, 0.90) == PCA(0.90).fit(X).n_components_
+    hints:
+      - "argmax returns an index; index 0 already means one component."
+      - "Reaching the share includes equality: use >=."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def n_for_share(ratios, share):
+          cum = np.cumsum(ratios)
+          return int(np.argmax(cum >= share)) + 1
+      ```
+      The starter is off by one and also misses the case where the cumulative sum equals the share exactly.
+
+  - id: e2
+    title: The bottom of the U
+    minutes: 15
+    prompt: |
+      Write `best_k(noisy, clean, ks)`. For each k in `ks`, fit `PCA(k)` on `noisy`, rebuild `noisy` with
+      `transform` and `inverse_transform`, and measure the mean squared error against `clean`. Return the k with the
+      smallest error.
+    starter: |
+      import numpy as np
+      from sklearn.decomposition import PCA
+
+
+      def best_k(noisy, clean, ks):
+          errors = []
+          for k in ks:
+              p = PCA(k).fit(noisy)
+              rebuilt = p.inverse_transform(p.transform(noisy))
+              errors.append(((rebuilt - noisy) ** 2).mean())
+          return ks[int(np.argmin(errors))]
+    checks:
+      - name: "digits with noise 4"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_digits
+          clean = load_digits().data
+          noisy = np.random.default_rng(42).normal(clean, 4)
+          k = student.best_k(noisy, clean, [5, 12, 40])
+          assert k == 12
+      - name: "the largest k is not always best"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_digits
+          clean = load_digits().data
+          noisy = np.random.default_rng(1).normal(clean, 6)
+          assert student.best_k(noisy, clean, [8, 60]) == 8
+    hints:
+      - "Error against the noisy images always falls as k grows; the lesson measures against the clean ones."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.decomposition import PCA
+
+
+      def best_k(noisy, clean, ks):
+          errors = []
+          for k in ks:
+              p = PCA(k).fit(noisy)
+              rebuilt = p.inverse_transform(p.transform(noisy))
+              errors.append(((rebuilt - clean) ** 2).mean())
+          return ks[int(np.argmin(errors))]
+      ```
+      The starter compares the rebuilt images with the noisy ones, so it always picks the largest k: more components
+      copy the noise more faithfully.

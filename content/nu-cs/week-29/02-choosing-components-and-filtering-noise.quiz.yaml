@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The first two components of the digits data hold about 28.5% of the variance. What can the 2-D scatter not show?"
+    choices:
+      - "That two digits which overlap in the plot are also inseparable in 64 dimensions"
+      - "That two digits which form separate groups in the plot really do differ"
+      - "How the first two principal component scores vary across the images"
+      - "Which images have unusually large scores on the first component"
+    answer: 0
+    explain: "Overlap may come from the 71.5% the picture drops; separation in the picture is real."
+  - id: q2
+    type: mcq
+    prompt: "cum = np.cumsum(ratios). Which expression gives the smallest number of components reaching 90%?"
+    choices:
+      - "np.argmax(cum >= 0.90) + 1"
+      - "np.argmax(cum >= 0.90)"
+      - "np.argmax(cum > 0.90) - 1"
+      - "np.searchsorted(ratios, 0.90)"
+    answer: 0
+    explain: "argmax gives an index; index 0 means one component, so add one."
+  - id: q3
+    type: mcq
+    prompt: "Why does dropping small components remove noise from the digits?"
+    choices:
+      - "The noise spreads over all directions, while the signal sits in the first few"
+      - "The noise has a larger mean than the signal, so centring removes it"
+      - "PCA estimates the noise level and subtracts it from each pixel value"
+      - "The small components hold the noise only, with no signal at all"
+    answer: 0
+    explain: "Small components hold mostly noise, but some signal too; that is why too few components hurt."
+  - id: q4
+    type: mcq
+    prompt: "In the simulation, error against clean digits is 9.9 at 5 components, 7.3 at 12 and 11.2 at 40. What explains the shape?"
+    choices:
+      - "Too few components lose signal; too many bring the noise back"
+      - "More components always help, and the 40 result is a random error"
+      - "PCA overfits the clean images when k grows past twelve"
+      - "The 50% rule fixes the minimum for every noise level"
+    answer: 0
+    explain: "The error is U-shaped; where the bottom lies depends on the noise level."
+  - id: q5
+    type: short
+    prompt: "What does PCA(0.90) set n_components_ to on the digits data? (a number)"
+    answer: ["21"]
+    explain: "A float between 0 and 1 keeps the smallest k that reaches that share: 21 for 90%."

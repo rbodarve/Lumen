@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does one row of PCA.components_ hold?"
+    choices:
+      - "A unit-length direction in the original feature space"
+      - "The variance of the data along one original feature"
+      - "The transformed coordinates of one data point"
+      - "The mean of one original feature after scaling"
+    answer: 0
+    explain: "Each row is a principal axis: a unit vector with one entry per original feature."
+  - id: q2
+    type: mcq
+    prompt: "The notebook calls the PCA transform a translation, a rotation and a uniform scaling. Which part is wrong without whiten=True?"
+    choices:
+      - "The scaling: transform only shifts and rotates, so distances stay the same"
+      - "The translation: transform does not subtract the mean of each column"
+      - "The rotation: components_ is not an orthonormal matrix in general"
+      - "None: transform always divides each component by its standard deviation"
+    answer: 0
+    explain: "Only whitening divides by the standard deviations. Plain transform keeps distances from the mean."
+  - id: q3
+    type: mcq
+    prompt: "A 2-D fit gives explained_variance_ratio_ = [0.976, 0.024]. You keep one component and reconstruct. What share of the variance is lost?"
+    choices:
+      - "0.024"
+      - "0.976"
+      - "0.5"
+      - "It cannot be known without the data"
+    answer: 0
+    explain: "The lost share equals the discarded ratio: one minus the cumulative ratio at k."
+  - id: q4
+    type: multi
+    prompt: "You build PCA by hand with np.linalg.eigh on the covariance matrix. Which steps are needed to match scikit-learn?"
+    choices:
+      - "Centre the columns first"
+      - "Use n - 1 in the covariance denominator"
+      - "Reverse the eigenvalue order, because eigh returns ascending values"
+      - "Force every eigenvector to have a positive first entry"
+    answer: [0, 1, 2]
+    explain: "Signs are arbitrary, so matching scikit-learn's sign is not needed; compare up to sign."
+  - id: q5
+    type: short
+    prompt: "The notebook draws each axis with length 3 * sqrt(explained_variance_). How many standard deviations long is each arrow? (a number)"
+    answer: ["3", "three"]
+    explain: "The square root of a variance is a standard deviation, multiplied by 3."

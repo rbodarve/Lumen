@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Population vs sample variance"
+    back: "Divide the sum of squared deviations by n or by n - 1. PCA's explained_variance_ uses n - 1."
+  - id: c2
+    front: "Covariance"
+    back: "Sum of products of centred coordinates, divided by n - 1. Its sign says whether the cloud rises or falls."
+  - id: c3
+    front: "Eigenvector of a covariance matrix"
+    back: "A direction the matrix only stretches; the stretch factor (eigenvalue) is the variance along it."
+  - id: c4
+    front: "Sum of PCA eigenvalues"
+    back: "The trace of the covariance matrix: the total variance of all columns."
+  - id: c5
+    front: "The five PCA steps"
+    back: "Centre; covariance matrix; eigenvectors and eigenvalues; keep the largest; project the rows onto them."
