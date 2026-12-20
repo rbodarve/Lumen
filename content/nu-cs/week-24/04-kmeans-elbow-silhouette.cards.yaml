@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Lloyd's k-means loop"
+    back: "Assign each point to the nearest centroid; move each centroid to its points' mean; repeat until stable."
+  - id: c2
+    front: "Inertia (WCSS)"
+    back: "Sum of squared distances from points to their centroids; never rises as k grows."
+  - id: c3
+    front: "Silhouette of one point"
+    back: "s = (b − a) / max(a, b); a = mean distance in own cluster, b = to the nearest other cluster."
+  - id: c4
+    front: "Elbow vs silhouette"
+    back: "Elbow: compactness bought per extra cluster. Silhouette: how well separated the clusters are."
+  - id: c5
+    front: "pd.concat without axis=1"
+    back: "Stacks rows; side-by-side columns need axis=1."
+  - id: c6
+    front: "normalize vs StandardScaler"
+    back: "normalize: each row to length 1. StandardScaler: each column to mean 0, std 1."

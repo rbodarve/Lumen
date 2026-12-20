@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Trajectory augmentation: where to add noise"
+    back: "On raw points, then recompute the features; noise on features can be physically inconsistent."
+  - id: c2
+    front: "In-circle vs on-circle noise"
+    back: "In-circle: a random spot inside a circle around the point. On-circle: a random spot on its border."
+  - id: c3
+    front: "Percentage points vs percent"
+    back: "76.86% → 96.47% is +19.61 points, a 25.5% relative increase."
+  - id: c4
+    front: "Augment which split?"
+    back: "Training only; synthetic copies of test items leak into the evaluation."
+  - id: c5
+    front: "Checking a paper's abstract"
+    back: "List each claim, find its table, recompute a headline number, note test-set sizes and spread."
+  - id: c6
+    front: "The paper's Table 2 in one line"
+    back: "Best gain +19.61 points (Extra Trees, Birds), but 25 of 54 augmented results are below baseline."

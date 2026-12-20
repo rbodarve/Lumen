@@ -1,0 +1,109 @@
+exercises:
+  - id: e1
+    title: Recompute the paper's headline from Table 2
+    minutes: 20
+    prompt: |
+      Write `summarise(table)`. `table` maps `(dataset, model)` to `(baseline, results)`, where `results` is the list of six
+      augmented F-scores in percent. Return a dict with:
+
+      - `"best"`: `(dataset, model, points)` for the largest gain in percentage points (result − baseline);
+      - `"best_relative"`: that gain as a percent of its baseline;
+      - `"below"`: how many results are below their baseline;
+      - `"total"`: how many results there are.
+
+      Round `points` and `best_relative` to two decimals. The check feeds in the paper's Table 2.
+    starter: |
+      def summarise(table):
+          return {"best": None, "best_relative": 0.0, "below": 0, "total": 0}
+    checks:
+      - name: "the paper's Table 2"
+        code: |
+          T = {
+              ("Geolife", "ET"): (63.47, [63.76, 58.73, 63.28, 63.04, 63.36, 61.57]),
+              ("Geolife", "GB"): (61.23, [65.95, 64.91, 63.50, 63.55, 61.04, 59.63]),
+              ("Geolife", "RF"): (66.62, [68.20, 65.13, 67.70, 68.29, 67.95, 66.03]),
+              ("Traffic", "ET"): (83.68, [83.40, 83.40, 83.30, 83.41, 83.29, 83.41]),
+              ("Traffic", "GB"): (69.60, [71.19, 72.46, 71.49, 67.80, 69.42, 68.01]),
+              ("Traffic", "RF"): (79.68, [81.84, 82.26, 80.48, 81.77, 81.20, 80.47]),
+              ("Bird", "ET"): (76.86, [90.59, 84.71, 96.47, 96.47, 95.63, 94.45]),
+              ("Bird", "GB"): (66.47, [59.75, 59.75, 58.63, 58.63, 62.30, 50.53]),
+              ("Bird", "RF"): (59.75, [61.18, 61.18, 61.18, 61.18, 66.47, 58.82]),
+          }
+          s = student.summarise(T)
+          assert s["best"] == ("Bird", "ET", 19.61)
+          assert s["best_relative"] == 25.51
+          assert s["below"] == 25 and s["total"] == 54
+      - name: "a tiny table"
+        code: |
+          s = student.summarise({("A", "m"): (50.0, [55.0, 45.0]), ("B", "m"): (80.0, [80.0, 90.0])})
+          assert s["best"] == ("B", "m", 10.0) and s["best_relative"] == 12.5
+          assert s["below"] == 1 and s["total"] == 4
+    hints:
+      - "Loop over table.items(); for each result compute result − baseline."
+      - "Keep the best (gain, key, baseline) seen so far; count the negative gains."
+    solution: |
+      ```python
+      def summarise(table):
+          best, below, total = None, 0, 0
+          for (dataset, model), (base, results) in table.items():
+              for r in results:
+                  total += 1
+                  gain = r - base
+                  below += gain < 0
+                  if best is None or gain > best[0]:
+                      best = (gain, dataset, model, base)
+          gain, dataset, model, base = best
+          return {"best": (dataset, model, round(gain, 2)), "best_relative": round(100 * gain / base, 2),
+                  "below": below, "total": total}
+      ```
+      The abstract's figure of about 20% is the best of 54 cells, in percentage points. Almost half of the cells are losses.
+
+  - id: e2
+    title: In-circle and on-circle noise
+    minutes: 20
+    prompt: |
+      Write `perturb(point, radius, mode, u1, u2)`. `point` is `(x, y)` in plain plane coordinates, and `u1`, `u2` are
+      uniform random numbers in [0, 1). The angle is 2π·u1. For `mode == "on"`, move the point by exactly `radius` in that
+      direction. For `mode == "in"`, move it by `radius * sqrt(u2)`, which spreads points **uniformly over the disc's area**
+      (a plain `radius * u2` would crowd them near the centre). Return the new `(x, y)`.
+    starter: |
+      def perturb(point, radius, mode, u1, u2):
+          return point
+    checks:
+      - name: "on-circle keeps the full radius"
+        code: |
+          import math
+          for u1 in (0.0, 0.1, 0.37, 0.9):
+              x, y = student.perturb((3.0, 4.0), 2.0, "on", u1, 0.5)
+              assert abs(math.dist((x, y), (3.0, 4.0)) - 2.0) < 1e-9
+          x, y = student.perturb((0.0, 0.0), 1.0, "on", 0.25, 0.0)
+          assert abs(x) < 1e-9 and abs(y - 1.0) < 1e-9
+      - name: "in-circle uses the square root"
+        code: |
+          import math
+          x, y = student.perturb((1.0, 1.0), 2.0, "in", 0.0, 0.25)
+          assert abs(x - 2.0) < 1e-9 and abs(y - 1.0) < 1e-9
+      - name: "in-circle points fill the disc evenly"
+        code: |
+          import math, random
+          rng = random.Random(7)
+          d2 = [math.dist(student.perturb((0.0, 0.0), 1.0, "in", rng.random(), rng.random()), (0.0, 0.0)) ** 2
+                for _ in range(20000)]
+          assert abs(sum(d2) / len(d2) - 0.5) < 0.01
+          assert abs(sum(v < 0.25 for v in d2) / len(d2) - 0.25) < 0.01
+    hints:
+      - "dx = r·cos(θ), dy = r·sin(θ)."
+      - "For a uniform disc, the share of points within distance d is (d / radius)²; inverting that gives d = radius·sqrt(u)."
+    solution: |
+      ```python
+      import math
+
+
+      def perturb(point, radius, mode, u1, u2):
+          theta = 2 * math.pi * u1
+          r = radius if mode == "on" else radius * math.sqrt(u2)
+          return (point[0] + r * math.cos(theta), point[1] + r * math.sin(theta))
+      ```
+      On real GPS data, convert the radius from metres to degrees first: one degree of latitude is about 111 km, and a
+      degree of longitude shrinks by cos(latitude). After moving the points, recompute the trajectory features; that is the
+      paper's central idea.

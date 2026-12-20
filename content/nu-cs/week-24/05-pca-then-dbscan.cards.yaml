@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Choosing the number of PCA components"
+    back: "Smallest k whose cumulative explained variance ratio reaches the target, e.g. 90%."
+  - id: c2
+    front: "PCA loadings on standardised data"
+    back: "components.T × sqrt(explained_variance): feature–component correlations."
+  - id: c3
+    front: "DBSCAN core point"
+    back: "At least min_samples points (itself included) within eps."
+  - id: c4
+    front: "DBSCAN border and noise points"
+    back: "Border: within eps of a core point, not core. Noise (−1): neither."
+  - id: c5
+    front: "k-distance plot for DBSCAN"
+    back: "Sorted distance to the k-th neighbour with k = min_samples; eps at the bend."
+  - id: c6
+    front: "Silhouette with DBSCAN"
+    back: "Leave out noise points (label −1) and report the noise share separately."

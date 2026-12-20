@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What happens to k-means inertia (WCSS) as k grows?"
+    choices:
+      - "It never increases, and it reaches zero when k equals n"
+      - "It falls at first, then rises again after the best k"
+      - "It stays the same, because the data does not change"
+      - "It rises, because more centroids add more distances"
+    answer: 0
+    explain: "More centroids can only bring points closer. That is why the elbow, not the minimum, is used."
+
+  - id: q2
+    type: short
+    prompt: "A point has a = 2 (mean distance within its cluster) and b = 5 (mean distance to the nearest other cluster). What is its silhouette value?"
+    answer: ["0.6"]
+    explain: "(5 − 2) / max(2, 5) = 3 / 5 = 0.6."
+
+  - id: q3
+    type: mcq
+    prompt: "What does a negative silhouette value for one point suggest?"
+    choices:
+      - "The point is probably in the wrong cluster"
+      - "The point is exactly on a cluster centroid"
+      - "The number of clusters is far too small"
+      - "The data was not scaled before clustering"
+    answer: 0
+    explain: "b < a: the point is closer on average to another cluster than to its own."
+
+  - id: q4
+    type: short
+    prompt: "pd.concat([features, target]) with 20,640 rows in each frame and no axis argument. How many rows does the result have?"
+    answer: ["41280", "41,280"]
+    explain: "Without axis=1 the frames are stacked vertically: 2 × 20,640."
+
+  - id: q5
+    type: mcq
+    prompt: "What does sklearn.preprocessing.normalize do to (latitude, longitude) data?"
+    choices:
+      - "It scales each row to length 1, keeping only its direction"
+      - "It scales each column to mean 0 and standard deviation 1"
+      - "It scales each column into the range from 0 to 1"
+      - "It converts degrees into kilometres from the equator"
+    answer: 0
+    explain: "normalize works per sample (row). Column scaling is StandardScaler or MinMaxScaler."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements about choosing k are true?"
+    choices:
+      - "The silhouette score needs at least two clusters"
+      - "The elbow plot often has no clear elbow"
+      - "The k with the lowest inertia is the best choice"
+      - "The silhouette method picks the k with the highest mean score"
+    answer: [0, 1, 3]
+    explain: "The lowest inertia is always at the largest k, so it cannot choose k."

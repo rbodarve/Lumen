@@ -1,0 +1,110 @@
+exercises:
+  - id: e1
+    title: Lloyd's k-means from given starting centroids
+    minutes: 20
+    prompt: |
+      Write `kmeans(points, centroids, iters=100)`. `points` and `centroids` are lists of tuples of equal length (any
+      dimension). Repeat: assign each point to its nearest centroid (squared Euclidean distance; on a tie, the lower index
+      wins), then move each centroid to the mean of its points. A centroid with no points stays where it is. Stop when the
+      assignments do not change or after `iters` rounds. Return `(labels, centroids, inertia)`, where `inertia` is the sum of
+      squared distances from points to their final centroids.
+    starter: |
+      def kmeans(points, centroids, iters=100):
+          return [0] * len(points), centroids, 0.0
+    checks:
+      - name: "two clear groups"
+        code: |
+          pts = [(0, 0), (0, 1), (1, 0), (10, 10), (10, 11), (11, 10)]
+          labels, cents, inertia = student.kmeans(pts, [(0, 0), (1, 0)])
+          assert labels[:3] == [labels[0]] * 3 and labels[3:] == [labels[3]] * 3 and labels[0] != labels[3]
+          got = sorted(tuple(c) for c in cents)
+          assert all(abs(g - w) < 1e-9 for c, e in zip(got, [(1 / 3, 1 / 3), (31 / 3, 31 / 3)]) for g, w in zip(c, e))
+          assert abs(inertia - 8 / 3) < 1e-9
+      - name: "a centroid with no points stays put"
+        code: |
+          labels, cents, inertia = student.kmeans([(0, 0), (2, 0)], [(1, 0), (100, 100)])
+          assert labels == [0, 0] and tuple(cents[1]) == (100, 100) and abs(inertia - 2) < 1e-9
+      - name: "inertia never rises with more clusters (same data)"
+        code: |
+          pts = [(x, (x * 7) % 5) for x in range(12)]
+          i2 = student.kmeans(pts, pts[:2])[2]
+          i4 = student.kmeans(pts, pts[:4])[2]
+          assert i4 <= i2
+    hints:
+      - "Write a helper d2(p, q) = sum((a − b)² for a, b in zip(p, q))."
+      - "min(range(k), key=lambda j: d2(p, cents[j])) gives the lowest index on ties."
+    solution: |
+      ```python
+      def kmeans(points, centroids, iters=100):
+          def d2(p, q):
+              return sum((a - b) ** 2 for a, b in zip(p, q))
+
+          cents = [tuple(c) for c in centroids]
+          labels = None
+          for _ in range(iters):
+              new = [min(range(len(cents)), key=lambda j: d2(p, cents[j])) for p in points]
+              if new == labels:
+                  break
+              labels = new
+              for j in range(len(cents)):
+                  members = [p for p, lab in zip(points, labels) if lab == j]
+                  if members:
+                      cents[j] = tuple(sum(v) / len(members) for v in zip(*members))
+          inertia = sum(d2(p, cents[lab]) for p, lab in zip(points, labels))
+          return labels, cents, inertia
+      ```
+      The third check holds here because the larger run starts from a superset of the smaller run's centroids. In general,
+      a single k-means run is only a local optimum, which is why scikit-learn uses several starts (`n_init`).
+
+  - id: e2
+    title: The silhouette score by hand
+    minutes: 20
+    prompt: |
+      Write `silhouette(points, labels)`, the mean silhouette value over all points, with Euclidean distance. For point i,
+      `a` is its mean distance to the *other* points of its cluster, and `b` is the smallest mean distance to the points of
+      any other cluster. Then s = (b − a) / max(a, b). A point alone in its cluster gets s = 0, as in scikit-learn. Assume at
+      least two clusters.
+    starter: |
+      def silhouette(points, labels):
+          return 0.0
+    checks:
+      - name: "matches scikit-learn on a small set"
+        code: |
+          from sklearn.metrics import silhouette_score
+          pts = [(0, 0), (0, 1), (1, 0), (5, 5), (5, 6), (6, 5), (2, 2)]
+          labs = [0, 0, 0, 1, 1, 1, 0]
+          assert abs(student.silhouette(pts, labs) - silhouette_score(pts, labs)) < 1e-9
+      - name: "a wrong label lowers the score"
+        code: |
+          pts = [(0, 0), (0, 1), (1, 0), (5, 5), (5, 6), (6, 5)]
+          good = student.silhouette(pts, [0, 0, 0, 1, 1, 1])
+          bad = student.silhouette(pts, [0, 0, 1, 1, 1, 1])
+          assert good > 0.8 and bad < good
+      - name: "singleton clusters count as zero"
+        code: |
+          from sklearn.metrics import silhouette_score
+          pts = [(0, 0), (0, 1), (9, 9)]
+          assert abs(student.silhouette(pts, [0, 0, 1]) - silhouette_score(pts, [0, 0, 1])) < 1e-9
+    hints:
+      - "math.dist(p, q) gives the Euclidean distance."
+      - "Group the point indices by label first; then a and b are means over those groups."
+    solution: |
+      ```python
+      import math
+
+
+      def silhouette(points, labels):
+          groups = {}
+          for i, lab in enumerate(labels):
+              groups.setdefault(lab, []).append(i)
+          total = 0.0
+          for i, (p, lab) in enumerate(zip(points, labels)):
+              own = [j for j in groups[lab] if j != i]
+              if not own:
+                  continue  # s = 0 for a singleton
+              a = sum(math.dist(p, points[j]) for j in own) / len(own)
+              b = min(sum(math.dist(p, points[j]) for j in g) / len(g) for other, g in groups.items() if other != lab)
+              total += (b - a) / max(a, b)
+          return total / len(points)
+      ```
+      Each point needs its distance to every other point, so the cost grows with n². On large data, score a random sample.

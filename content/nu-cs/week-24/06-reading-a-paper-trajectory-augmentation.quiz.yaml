@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does the paper add noise to raw trajectory points instead of to the extracted features?"
+    choices:
+      - "Feature noise can make speed and acceleration disagree"
+      - "Raw points are smaller in number, so the augmentation runs much faster"
+      - "Feature extraction removes all noise, so the classifier never sees it"
+      - "PTRAIL cannot compute any features from trajectories that contain noise"
+    answer: 0
+    explain: "Moving raw points and recomputing the features keeps every synthetic trajectory physically consistent."
+
+  - id: q2
+    type: short
+    prompt: "An F-score rises from 76.86% to 96.47%. How many percentage points is the gain? (two decimals)"
+    answer: ["19.61"]
+    explain: "96.47 − 76.86 = 19.61 points. As a relative increase it is 19.61 / 76.86 ≈ 25.5%."
+
+  - id: q3
+    type: mcq
+    prompt: "What is the difference between the in-circle and on-circle strategies?"
+    choices:
+      - "On-circle always moves a point the full radius; in-circle moves it anywhere inside"
+      - "In-circle moves whole trajectories; on-circle moves only single points"
+      - "On-circle adds noise to features; in-circle adds noise to coordinates"
+      - "In-circle is used for training data; on-circle only for test data"
+    answer: 0
+    explain: "Both perturb raw points inside a circle around them; on-circle puts them on the border."
+
+  - id: q4
+    type: short
+    prompt: "Table 2 has 3 datasets × 3 classifiers × 6 augmentation settings. How many augmented results is that?"
+    answer: ["54"]
+    explain: "3 × 3 × 6 = 54, of which 25 are below their baseline."
+
+  - id: q5
+    type: mcq
+    prompt: "The Birds dataset has 58 trajectories and an 80/20 split. Why be careful with its large F-score changes?"
+    choices:
+      - "About 12 test trajectories, so one error moves it about 8 points"
+      - "Bird trajectories cannot be augmented with geographical noise at all"
+      - "The Birds dataset was only used for training, never for testing"
+      - "F-scores are not defined when a dataset has more than two classes"
+    answer: 0
+    explain: "Small test sets make scores jumpy, and Table 2 reports no spread or significance test."
+
+  - id: q6
+    type: multi
+    prompt: "Which inconsistencies does a careful reading find?"
+    choices:
+      - "The abstract says two datasets; the paper uses three"
+      - "The text names XGBoost; the tables show GradientBoostingClassifier"
+      - "The radius is given as 50% without saying 50% of what"
+      - "Test trajectories were augmented together with training ones"
+    answer: [0, 1, 2]
+    explain: "The paper augments only training trajectories, which is correct."

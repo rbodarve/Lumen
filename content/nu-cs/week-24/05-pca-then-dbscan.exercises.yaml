@@ -1,0 +1,131 @@
+exercises:
+  - id: e1
+    title: Explained variance from the covariance matrix
+    minutes: 20
+    prompt: |
+      Write `explained_ratios(X)` with NumPy. `X` is a 2-D array (rows are samples). Centre each column, compute the
+      covariance matrix, take its eigenvalues, sort them from largest to smallest and return them divided by their sum.
+      Then write `components_for(ratios, target)`: the smallest number of components whose cumulative ratio reaches
+      `target` (allow 1e-12 of rounding).
+    starter: |
+      import numpy as np
+
+
+      def explained_ratios(X):
+          return np.ones(np.asarray(X).shape[1])
+
+
+      def components_for(ratios, target):
+          return len(ratios)
+    checks:
+      - name: "matches scikit-learn's PCA"
+        code: |
+          import numpy as np
+          from sklearn.decomposition import PCA
+          rng = np.random.default_rng(0)
+          X = rng.normal(size=(200, 4)) @ np.array([[3, 0, 0, 0], [1, 1, 0, 0], [0, 0, 0.5, 0], [0, 0, 0, 0.1]])
+          assert np.allclose(student.explained_ratios(X), PCA().fit(X).explained_variance_ratio_)
+      - name: "components for a target"
+        code: |
+          assert student.components_for([0.5, 0.25, 0.15, 0.06, 0.04], 0.90) == 3
+          assert student.components_for([0.5, 0.25, 0.15, 0.06, 0.04], 0.5) == 1
+          assert student.components_for([0.5, 0.25, 0.15, 0.06, 0.04], 0.99) == 5
+      - name: "uncorrelated standardised columns give a flat spectrum"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          Z = rng.normal(size=(20000, 5))
+          Z = (Z - Z.mean(0)) / Z.std(0)
+          r = student.explained_ratios(Z)
+          assert np.all(np.abs(r - 0.2) < 0.02)
+    hints:
+      - "np.cov(Xc, rowvar=False) treats columns as variables."
+      - "The covariance matrix is symmetric: np.linalg.eigvalsh returns its eigenvalues in ascending order."
+      - "components_for: walk the cumulative sum and stop at the first value >= target − 1e-12."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def explained_ratios(X):
+          X = np.asarray(X, dtype=float)
+          vals = np.linalg.eigvalsh(np.cov(X - X.mean(axis=0), rowvar=False))[::-1]
+          return vals / vals.sum()
+
+
+      def components_for(ratios, target):
+          total = 0.0
+          for k, r in enumerate(ratios, 1):
+              total += r
+              if total >= target - 1e-12:
+                  return k
+          return len(ratios)
+      ```
+      The third check is the fraud dataset in miniature: when the columns are already uncorrelated and standardised, every
+      direction has the same variance and PCA has nothing to compress.
+
+  - id: e2
+    title: DBSCAN from scratch
+    minutes: 30
+    prompt: |
+      Write `dbscan(points, eps, min_samples)` for a list of tuples, with Euclidean distance. A point's neighbourhood is every
+      point within distance `eps`, the point itself included. A core point has at least `min_samples` points in its
+      neighbourhood. Visit the points in index order. When you reach an unlabelled core point, start a new cluster (0, 1, 2,
+      ...) and expand it: add every point in the neighbourhood, and keep expanding from the points added that are core too.
+      Points that end in no cluster get −1. Return the list of labels.
+    starter: |
+      def dbscan(points, eps, min_samples):
+          return [-1] * len(points)
+    checks:
+      - name: "two groups and an outlier"
+        code: |
+          pts = [(0, 0), (0, 1), (1, 0), (1, 1), (10, 10), (10, 11), (11, 10), (11, 11), (5, 30)]
+          assert student.dbscan(pts, 1.5, 3) == [0, 0, 0, 0, 1, 1, 1, 1, -1]
+      - name: "a chain of core points makes one cluster; a border point joins it"
+        code: |
+          pts = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5.9, 0)]
+          assert student.dbscan(pts, 1.0, 3) == [0, 0, 0, 0, 0, -1]
+          assert student.dbscan(pts, 2.0, 3) == [0, 0, 0, 0, 0, 0]
+      - name: "agrees with scikit-learn"
+        code: |
+          from sklearn.cluster import DBSCAN
+          import numpy as np
+          rng = np.random.default_rng(3)
+          pts = np.vstack([rng.normal(0, 0.3, (30, 2)), rng.normal(4, 0.3, (30, 2)), rng.uniform(-3, 7, (8, 2))])
+          ours = student.dbscan([tuple(p) for p in pts], 0.6, 4)
+          ref = DBSCAN(eps=0.6, min_samples=4).fit(pts).labels_
+          assert [a == -1 for a in ours] == [b == -1 for b in ref]
+          pairs = {(a, b) for a, b in zip(ours, ref) if a != -1}
+          assert len(pairs) == len({a for a, _ in pairs}) == len({b for _, b in pairs})
+    hints:
+      - "Precompute each point's neighbourhood as a list of indices with math.dist(p, q) <= eps."
+      - "Expand with a queue: pop an index; if it is unlabelled, label it; if it is core, push its neighbours."
+    solution: |
+      ```python
+      import math
+      from collections import deque
+
+
+      def dbscan(points, eps, min_samples):
+          n = len(points)
+          nbrs = [[j for j in range(n) if math.dist(points[i], points[j]) <= eps] for i in range(n)]
+          core = [len(nb) >= min_samples for nb in nbrs]
+          labels = [None] * n
+          cluster = 0
+          for i in range(n):
+              if labels[i] is not None or not core[i]:
+                  continue
+              labels[i] = cluster
+              queue = deque(nbrs[i])
+              while queue:
+                  j = queue.popleft()
+                  if labels[j] is None:
+                      labels[j] = cluster
+                      if core[j]:
+                          queue.extend(nbrs[j])
+              cluster += 1
+          return [-1 if lab is None else lab for lab in labels]
+      ```
+      The neighbourhood table costs n² distances; scikit-learn uses a tree or ball index to find neighbours faster. A border
+      point that is near two clusters goes to whichever cluster reaches it first, so DBSCAN's border labels can depend on
+      the order of the data. Core points and noise do not.

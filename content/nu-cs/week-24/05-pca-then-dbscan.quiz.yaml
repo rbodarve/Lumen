@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "Explained variance ratios are 0.5, 0.25, 0.15, 0.06 and 0.04. How many components are needed for at least 90% of the variance?"
+    answer: ["3"]
+    explain: "Cumulative: 0.5, 0.75, 0.90. Three components reach 90%."
+
+  - id: q2
+    type: mcq
+    prompt: "Why should the data be standardised before PCA?"
+    choices:
+      - "Otherwise the column with the largest units dominates the first component"
+      - "PCA cannot run on columns that contain negative numbers"
+      - "Standardising makes every principal component equally large"
+      - "PCA needs every column to follow a Gaussian distribution"
+    answer: 0
+    explain: "PCA maximises variance, and variance depends on units."
+
+  - id: q3
+    type: mcq
+    prompt: "On standardised data, what does a loading of 0.9 for feature F on PC1 mean?"
+    choices:
+      - "F and PC1 have a correlation of about 0.9"
+      - "F explains exactly 90% of the total variance"
+      - "PC1 uses 90% of the rows that contain F"
+      - "F must be removed before running the PCA"
+    answer: 0
+    explain: "With standardised inputs, components × sqrt(explained variance) gives feature–component correlations."
+
+  - id: q4
+    type: mcq
+    prompt: "In DBSCAN, which point gets label −1?"
+    choices:
+      - "A point that is neither core nor within eps of a core point"
+      - "A point within eps of a core point but not core itself"
+      - "A point with at least min_samples neighbours within eps"
+      - "The point that is the farthest from its cluster centre"
+    answer: 0
+    explain: "That is noise. The second choice describes a border point, the third a core point."
+
+  - id: q5
+    type: mcq
+    prompt: "A k-distance plot used k = 100, but DBSCAN runs with min_samples = 205. What happens with the eps read from the plot?"
+    choices:
+      - "It is too small for 205, so more points become noise"
+      - "It is too large for 205, so all clusters merge into one"
+      - "Nothing changes, because eps and min_samples are independent"
+      - "DBSCAN raises an error when the two numbers differ"
+    answer: 0
+    explain: "The 205th neighbour is farther than the 100th; draw the plot with k = min_samples."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements about the fraud notebook are true?"
+    choices:
+      - "V1 to V28 are already principal components, so the scree plot is nearly flat"
+      - "k-means with three clusters will not isolate the rare frauds by itself"
+      - "Sorting loadings by signed value can hide strong negative loadings"
+      - "PCA with 10 components keeps almost all of the variance here"
+    answer: [0, 1, 2]
+    explain: "With about 1/30 of the variance per component, 10 components keep only about a third."
