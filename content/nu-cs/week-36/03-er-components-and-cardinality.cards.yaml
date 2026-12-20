@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Entity instance vs entity type"
+    back: "Instance: one thing, a row. Type: the kind of thing, a table."
+  - id: c2
+    front: "Entity set"
+    back: "All instances of a type stored at one moment."
+  - id: c3
+    front: "Minimum at a line end (modality)"
+    back: "0 = optional participation; 1 = mandatory."
+  - id: c4
+    front: "Relationship type"
+    back: "From the two maxima only: 1-1, 1-many or many-many."
+  - id: c5
+    front: "Multivalued attribute in a relational design"
+    back: "Becomes its own table in a one-to-many relationship."
+  - id: c6
+    front: "The two cardinality questions"
+    back: "Fewest and most at the other end, asked from both ends."
+  - id: c7
+    front: "Chen vs crow's foot"
+    back: "Chen: ovals and diamonds. Crow's foot: attributes in boxes, symbols at line ends."

@@ -1,0 +1,71 @@
+exercises:
+  - id: e1
+    title: Name the relationship type
+    minutes: 8
+    prompt: |
+      Each end of a relationship is a pair `(min, max)`, where `min` is 0 or 1 and `max` is 1 or the string `"many"`.
+      Write `rel_type(end_a, end_b)`. Return `"one-to-one"`, `"one-to-many"` or `"many-to-many"`.
+    starter: |
+      def rel_type(end_a, end_b):
+          if end_a == (1, 1) or end_b == (1, 1):
+              return "one-to-one"
+          return "many-to-many"
+    checks:
+      - name: "types from maxima"
+        code: |
+          assert student.rel_type((1, 1), (0, "many")) == "one-to-many"
+          assert student.rel_type((0, "many"), (1, 1)) == "one-to-many"
+          assert student.rel_type((1, "many"), (0, "many")) == "many-to-many"
+          assert student.rel_type((1, 1), (0, 1)) == "one-to-one"
+          assert student.rel_type((0, 1), (0, 1)) == "one-to-one"
+    hints:
+      - "Ignore the minimums. Count how many ends have max == 'many'."
+    solution: |
+      ```python
+      def rel_type(end_a, end_b):
+          many = [end_a[1], end_b[1]].count("many")
+          return ["one-to-one", "one-to-many", "many-to-many"][many]
+      ```
+
+  - id: e2
+    title: Cardinality from data
+    minutes: 12
+    prompt: |
+      You get the linked pairs of a relationship as a list of `(a, b)` tuples, plus the full lists of `a` values and
+      `b` values (an instance may appear in no pair). Write `observed(pairs, all_a, all_b)`. Return a tuple
+      `(end_at_b, end_at_a)` in the `(min, max)` format of the last exercise:
+
+      - `end_at_b` describes how many `b` one `a` has: the minimum and maximum over all `a` in `all_a`.
+      - `end_at_a` describes how many `a` one `b` has.
+
+      Use the string `"many"` for any maximum above 1. Remember that this only describes the sample; a business rule
+      decides the real cardinality.
+    starter: |
+      def observed(pairs, all_a, all_b):
+          return ((0, "many"), (0, "many"))
+    checks:
+      - name: "customers and orders"
+        code: |
+          pairs = [("c1", "o1"), ("c1", "o2"), ("c2", "o3")]
+          assert student.observed(pairs, ["c1", "c2", "c3"], ["o1", "o2", "o3"]) == ((0, "many"), (1, 1))
+      - name: "one-to-one and mandatory"
+        code: |
+          pairs = [("p1", "x1"), ("p2", "x2")]
+          assert student.observed(pairs, ["p1", "p2"], ["x1", "x2", "x3"]) == ((1, 1), (0, 1))
+    hints:
+      - "Count partners with a dict that starts every instance at 0, so unlinked ones count as 0."
+      - "min(counts) is the minimum; max(counts) gives 1 or 'many'."
+    solution: |
+      ```python
+      def _end(counts):
+          hi = max(counts)
+          return (min(1, min(counts)), "many" if hi > 1 else hi)
+
+      def observed(pairs, all_a, all_b):
+          per_a = {a: 0 for a in all_a}
+          per_b = {b: 0 for b in all_b}
+          for a, b in pairs:
+              per_a[a] += 1
+              per_b[b] += 1
+          return (_end(list(per_a.values())), _end(list(per_b.values())))
+      ```

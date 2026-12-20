@@ -1,0 +1,88 @@
+exercises:
+  - id: e1
+    title: Disproving a key
+    minutes: 8
+    prompt: |
+      Write `clash(rows, cols)`. `rows` is a list of dicts and `cols` a list of column names. Return the first pair
+      `(i, j)` of row indexes, with `i < j`, whose values agree on all of `cols`. Return `None` if there is no such
+      pair. "First" means smallest `j`, then smallest `i`.
+    starter: |
+      def clash(rows, cols):
+          return None
+    checks:
+      - name: "enrolments"
+        code: |
+          rows = [{"s": "A", "subj": "P1", "term": 1}, {"s": "B", "subj": "P1", "term": 1},
+                  {"s": "A", "subj": "D1", "term": 1}, {"s": "A", "subj": "P1", "term": 2}]
+          assert student.clash(rows, ["s"]) == (0, 2)
+          assert student.clash(rows, ["subj"]) == (0, 1)
+          assert student.clash(rows, ["s", "subj"]) == (0, 3)
+          assert student.clash(rows, ["s", "subj", "term"]) is None
+    hints:
+      - "Walk the rows in order and keep a dict from value tuple to the first index that had it."
+    solution: |
+      ```python
+      def clash(rows, cols):
+          first = {}
+          for j, r in enumerate(rows):
+              key = tuple(r[c] for c in cols)
+              if key in first:
+                  return (first[key], j)
+              first[key] = j
+          return None
+      ```
+
+  - id: e2
+    title: Surrogate key plus a unique email
+    minutes: 10
+    prompt: |
+      Write `make_db()`. It returns an in-memory `sqlite3` connection with a table `account` that has an INTEGER
+      primary key `id`, an `email` column that must be present and unique, and a `name` column. Then write
+      `change_email(con, account_id, new_email)`, which updates the email of one account and commits.
+    starter: |
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE TABLE account(email TEXT PRIMARY KEY, name TEXT)")
+          return con
+
+      def change_email(con, account_id, new_email):
+          pass
+    checks:
+      - name: "duplicate and missing emails are rejected"
+        code: |
+          import sqlite3
+          con = student.make_db()
+          con.execute("INSERT INTO account(email, name) VALUES ('a@x.ph', 'A')")
+          for email in ["a@x.ph", None]:
+              try:
+                  con.execute("INSERT INTO account(email, name) VALUES (?, 'B')", (email,))
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError(f"accepted {email!r}")
+      - name: "the id stays when the email changes"
+        code: |
+          con = student.make_db()
+          cur = con.execute("INSERT INTO account(email, name) VALUES ('a@x.ph', 'A')")
+          aid = cur.lastrowid
+          student.change_email(con, aid, "new@x.ph")
+          assert con.execute("SELECT id, email FROM account").fetchall() == [(aid, "new@x.ph")]
+    hints:
+      - "`email TEXT NOT NULL UNIQUE` covers both rules; NOT NULL matters, because UNIQUE allows many NULLs."
+    solution: |
+      ```python
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("""CREATE TABLE account(
+              id INTEGER PRIMARY KEY,
+              email TEXT NOT NULL UNIQUE,
+              name TEXT)""")
+          return con
+
+      def change_email(con, account_id, new_email):
+          con.execute("UPDATE account SET email = ? WHERE id = ?", (new_email, account_id))
+          con.commit()
+      ```

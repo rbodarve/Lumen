@@ -1,0 +1,96 @@
+exercises:
+  - id: e1
+    title: Find domain violations
+    minutes: 10
+    prompt: |
+      Write `violations(row)`. `row` is a dict with keys `zip`, `email` and `status`. Return a sorted list of the
+      names of the fields that break their domain:
+
+      - `zip`: a string of exactly 4 digits
+      - `email`: a string with exactly one `@`, not at the start or the end
+      - `status`: one of single, married, widowed, separated, divorced, annulled
+    starter: |
+      def violations(row):
+          bad = []
+          if len(str(row["zip"])) != 5:
+              bad.append("zip")
+          return bad
+    checks:
+      - name: "clean row"
+        code: |
+          assert student.violations({"zip": "1124", "email": "a@x.ph", "status": "single"}) == []
+      - name: "each field"
+        code: |
+          assert student.violations({"zip": "11245", "email": "a@x.ph", "status": "single"}) == ["zip"]
+          assert student.violations({"zip": 1124, "email": "a@x.ph", "status": "single"}) == ["zip"]
+          assert student.violations({"zip": "1124", "email": "a@x@y.ph", "status": "single"}) == ["email"]
+          assert student.violations({"zip": "1124", "email": "a@@y.ph", "status": "annulled"}) == ["email"]
+          assert student.violations({"zip": "1124", "email": "a@", "status": "widowed"}) == ["email"]
+          assert student.violations({"zip": "12a4", "email": "@y.ph", "status": "complicated"}) == ["email", "status", "zip"]
+    hints:
+      - "Check `isinstance(z, str)` first; an int 1124 is not a 4-character code."
+      - "`str.count('@')` and `startswith` / `endswith` cover the email rule."
+    solution: |
+      ```python
+      STATUSES = {"single", "married", "widowed", "separated", "divorced", "annulled"}
+
+      def violations(row):
+          bad = []
+          z, e = row["zip"], row["email"]
+          if not (isinstance(z, str) and len(z) == 4 and z.isdigit()):
+              bad.append("zip")
+          if not (e.count("@") == 1 and not e.startswith("@") and not e.endswith("@")):
+              bad.append("email")
+          if row["status"] not in STATUSES:
+              bad.append("status")
+          return sorted(bad)
+      ```
+
+  - id: e2
+    title: Domains as CHECK constraints
+    minutes: 10
+    prompt: |
+      Write `make_db()`. It returns an in-memory `sqlite3` connection with a table
+      `customer(id INTEGER PRIMARY KEY, email TEXT, zip TEXT)`. Add CHECK constraints so that an insert fails with
+      `sqlite3.IntegrityError` when `email` does not contain exactly one `@`, or when `zip` is not exactly four digits.
+      A NULL zip is allowed.
+    starter: |
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE TABLE customer(id INTEGER PRIMARY KEY, email TEXT, zip TEXT)")
+          return con
+    checks:
+      - name: "good rows go in"
+        code: |
+          con = student.make_db()
+          con.execute("INSERT INTO customer(email, zip) VALUES ('a@x.ph', '1124')")
+          con.execute("INSERT INTO customer(email, zip) VALUES ('b@x.ph', NULL)")
+          assert con.execute("SELECT count(*) FROM customer").fetchone()[0] == 2
+      - name: "bad rows are rejected"
+        code: |
+          import sqlite3
+          con = student.make_db()
+          for email, z in [("a@x@y.ph", "1124"), ("a@@y.ph", "1124"), ("ax.ph", "1124"),
+                           ("a@x.ph", "11245"), ("a@x.ph", "11a4")]:
+              try:
+                  con.execute("INSERT INTO customer(email, zip) VALUES (?, ?)", (email, z))
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError(f"accepted {email!r}, {z!r}")
+    hints:
+      - "Count the @ signs with `length(email) - length(replace(email, '@', ''))`."
+      - "`zip GLOB '[0-9][0-9][0-9][0-9]'` is true only for four digits. A CHECK on NULL passes."
+    solution: |
+      ```python
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("""CREATE TABLE customer(
+              id INTEGER PRIMARY KEY,
+              email TEXT CHECK (length(email) - length(replace(email, '@', '')) = 1),
+              zip TEXT CHECK (zip GLOB '[0-9][0-9][0-9][0-9]'))""")
+          return con
+      ```

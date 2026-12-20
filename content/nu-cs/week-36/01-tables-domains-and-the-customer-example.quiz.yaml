@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A column `phones` holds values like \"0917-111, 0928-222\". Which requirement of a relation does it break?"
+    choices:
+      - "Each cell holds a single value"
+      - "Every column has a unique name in the table"
+      - "No two rows in the table are identical"
+      - "Rows must be stored in a fixed sorted order"
+    answer: 0
+    explain: "Two numbers in one cell is a repeating group. Row order is not a requirement at all."
+  - id: q2
+    type: mcq
+    prompt: "Why should a zip code be stored as TEXT rather than INTEGER?"
+    choices:
+      - "It is a code, and a number type drops leading zeros"
+      - "TEXT columns use less disk space than INTEGER ones"
+      - "SQLite cannot compare INTEGER values for equality"
+      - "INTEGER columns cannot have a CHECK constraint"
+    answer: 0
+    explain: "No arithmetic is ever done on a zip. SQLite turns '02139' into 2139 in an INTEGER column."
+  - id: q3
+    type: multi
+    prompt: "Which problems does the deck's Customer example have? Select all that apply."
+    choices:
+      - "Its zips have 4 digits but the stated domain says 5"
+      - "Two of its emails contain two @ signs"
+      - "All customers share one phone number"
+      - "Its CustomerID values repeat"
+    answer: [0, 1, 2]
+    explain: "The IDs 001, 002, 003 are unique; the other three are real problems."
+  - id: q4
+    type: mcq
+    prompt: "What is the difference between a data type and a domain?"
+    choices:
+      - "A type is a coarse format; a domain is the set of allowed values"
+      - "A type is a business rule; a domain is the storage format"
+      - "They are two names for exactly the same thing"
+      - "A domain applies to rows; a type applies to tables"
+    answer: 0
+    explain: "TEXT is a type. 'Four digits' is a domain inside that type."
+  - id: q5
+    type: short
+    prompt: "Which SQL keyword attaches a domain rule such as `zip GLOB '[0-9][0-9][0-9][0-9]'` to a column?"
+    answer: ["CHECK", "check"]
+    explain: "A CHECK constraint rejects any insert or update that makes the expression false."
+  - id: q6
+    type: mcq
+    prompt: "A CHECK rule rejects every real row in your sample data. What is the most likely conclusion?"
+    choices:
+      - "The rule is wrong and should be fixed"
+      - "All of the sample data are bad and should go"
+      - "SQLite has a bug in its CHECK handling"
+      - "The table needs a second primary key column"
+    answer: 0
+    explain: "The deck's 5-digit zip rule against 4-digit data is exactly this case."

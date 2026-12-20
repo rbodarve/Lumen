@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Key plus an extra column"
+    back: "Still a key (superkey), never a candidate key."
+  - id: c2
+    front: "What sample data can prove about a key"
+    back: "Only that a column set is not a key (two rows clash)."
+  - id: c3
+    front: "Three primary-key rules (ERD deck)"
+    back: "Unique; never changing; never null."
+  - id: c4
+    front: "Entity integrity"
+    back: "No part of a primary key may be null."
+  - id: c5
+    front: "Surrogate plus natural key"
+    back: "INTEGER surrogate as primary key; UNIQUE on the natural identifier."
+  - id: c6
+    front: "What really stops duplicate IDs"
+    back: "The primary-key constraint, not the auto-increment counter."

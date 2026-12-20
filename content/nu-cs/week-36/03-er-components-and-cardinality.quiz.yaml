@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A customer has 'exactly one' at its end of the line and 'zero or many' at the Order end. What type of relationship is it?"
+    choices:
+      - "One-to-many"
+      - "One-to-one, from the exactly-one end"
+      - "Many-to-many, from the 'many' end"
+      - "Zero-to-many, from the minimums"
+    answer: 0
+    explain: "The type comes from the two maxima: 1 and many."
+  - id: q2
+    type: mcq
+    prompt: "In careful use, what is an entity set?"
+    choices:
+      - "All instances of an entity type stored at one moment"
+      - "The instances of a type that match a time filter"
+      - "The attributes that describe one entity type"
+      - "A group of entity types that share a key"
+    answer: 0
+    explain: "'Customers who came in last week' is a subset picked by a query."
+  - id: q3
+    type: mcq
+    prompt: "An adult may have zero, one or several phone numbers. How should a relational design store them?"
+    choices:
+      - "A PhoneNumber table in a one-to-many relationship with Adult"
+      - "A single comma-separated phones column in Adult"
+      - "Three columns phone1, phone2 and phone3 in Adult"
+      - "A many-to-many relationship between Adult and Adult"
+    answer: 0
+    explain: "A multivalued attribute becomes its own entity."
+  - id: q4
+    type: mcq
+    prompt: "What does the minimum at one end of a relationship line tell you?"
+    choices:
+      - "Whether participation is optional (0) or mandatory (1)"
+      - "Whether the relationship is one-to-one or one-to-many"
+      - "How many attributes the entity at that end has"
+      - "Which of the two entities holds the primary key"
+    answer: 0
+    explain: "Lecture 04 calls the minimum modality."
+  - id: q5
+    type: short
+    prompt: "An order has 1..many products and a product is in 0..many orders. Name the relationship type."
+    answer: ["many-to-many", "Many-to-many", "many to many", "M:N", "M:M"]
+    explain: "Both maxima are many."
+  - id: q6
+    type: mcq
+    prompt: "A telecom database keeps every monthly bill. How many bills per customer should the diagram allow?"
+    choices:
+      - "Many, since the database holds all months"
+      - "One, since a customer pays one bill a month"
+      - "Zero, since bills belong to accounts, not people"
+      - "Exactly twelve, one for each month of the year"
+    answer: 0
+    explain: "Cardinality must hold over all the history the database keeps."
+  - id: q7
+    type: mcq
+    prompt: "Which notation draws attributes as ovals and relationships as diamonds?"
+    choices:
+      - "Chen notation"
+      - "Crow's foot notation"
+      - "UML sequence diagrams"
+      - "Schema notation with PK"
+    answer: 0
+    explain: "Crow's foot lists attributes inside the entity box and draws symbols at line ends."

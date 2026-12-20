@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "(StudentID, SubjectID) is a candidate key. What is (StudentID, SubjectID, Room)?"
+    choices:
+      - "A key, but not a candidate key"
+      - "A candidate key, since it is a key"
+      - "Not a key, since Room repeats"
+      - "A foreign key into the Room table"
+    answer: 0
+    explain: "Room can be dropped and the rest still identifies rows, so the set is not minimal."
+  - id: q2
+    type: mcq
+    prompt: "In a 5-row sample, every SubjectID is different. What does this prove?"
+    choices:
+      - "Nothing about future rows; only a rule can make it a key"
+      - "SubjectID is a candidate key of the table"
+      - "SubjectID is the primary key of the table"
+      - "SubjectID must be declared UNIQUE in the schema"
+    answer: 0
+    explain: "Data can disprove a key with two clashing rows. It cannot prove one."
+  - id: q3
+    type: mcq
+    prompt: "The table keeps enrolments from all terms, and students may retake subjects. Which key fits?"
+    choices:
+      - "(StudentID, SubjectID, Term)"
+      - "(StudentID, SubjectID, Room)"
+      - "(SubjectID, Room, Term)"
+      - "(StudentID, Term, Room)"
+    answer: 0
+    explain: "A retake repeats the student and subject, maybe in the same room; only the term tells the rows apart."
+  - id: q4
+    type: mcq
+    prompt: "Why can a user not register twice with the same email in most systems?"
+    choices:
+      - "The email column has a UNIQUE constraint"
+      - "The email column is the table's primary key"
+      - "The email column is a foreign key"
+      - "The DBMS hashes every email it stores"
+    answer: 0
+    explain: "UNIQUE gives the behaviour; an integer primary key lets the email change later."
+  - id: q5
+    type: short
+    prompt: "What is the name of the rule that no part of a primary key may be null?"
+    answer: ["entity integrity", "Entity integrity", "entity integrity rule"]
+    explain: "Lecture 05 names it. A null cannot identify a row."
+  - id: q6
+    type: multi
+    prompt: "Which are good reasons not to use a customer's phone number as primary key? Select all that apply."
+    choices:
+      - "People change numbers"
+      - "Several people can share a number"
+      - "Some customers have no number"
+      - "Phone numbers are stored as text"
+    answer: [0, 1, 2]
+    explain: "These break stable, unique and not-null. Text primary keys are allowed."

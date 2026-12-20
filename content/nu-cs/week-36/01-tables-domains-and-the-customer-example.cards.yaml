@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Four requirements of a relation"
+    back: "Unique column names; one domain per column; one value per cell; no duplicate rows."
+  - id: c2
+    front: "Domain"
+    back: "The set of values a column may hold, e.g. four digits; stricter than a data type."
+  - id: c3
+    front: "Codes made of digits (zip, phone, ISBN)"
+    back: "Store as TEXT and constrain the characters; no arithmetic is done on them."
+  - id: c4
+    front: "CHECK constraint"
+    back: "A rule on a column or row; inserts and updates that make it false are rejected."
+  - id: c5
+    front: "Row and column order in a relation"
+    back: "Carries no meaning; never depend on it."
+  - id: c6
+    front: "Domain list that may grow"
+    back: "Use a lookup table plus a foreign key instead of a CHECK IN list."
