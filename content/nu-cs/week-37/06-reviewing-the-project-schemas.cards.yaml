@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "FOREIGN KEY (x) on an undeclared column"
+    back: "SQLite: unknown column in foreign key definition. Declare x first."
+  - id: c2
+    front: "Space in a column name in SQLite"
+    back: "Silently accepted: 'Game Name TEXT' makes a column called Game."
+  - id: c3
+    front: "Money in a database"
+    back: "Integer centavos or exact DECIMAL, not FLOAT."
+  - id: c4
+    front: "Derived totals like TotalRevenue"
+    back: "Compute in a query or view; stored copies go stale."
+  - id: c5
+    front: "DEFAULT CURRENT_TIMESTAMP on UpdatedAt"
+    back: "Fills on insert only; updates need a trigger or the application."
+  - id: c6
+    front: "Exactly one typed EAV value"
+    back: "CHECK ((a IS NOT NULL) + (b IS NOT NULL) + ... = 1)."
+  - id: c7
+    front: "Final project rubric weights"
+    back: "Functionality 30, UI 20, database design 30, documentation 20."

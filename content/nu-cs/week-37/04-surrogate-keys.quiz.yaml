@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Does adding a surrogate key to a 3NF table break 3NF?"
+    choices:
+      - "No; it is a candidate key, and nothing else changes"
+      - "Yes; its value has no relation to the rest of the row"
+      - "Yes; every table with two candidate keys breaks 3NF"
+      - "Only if the surrogate key is a random UUID value"
+    answer: 0
+    explain: "Every attribute depends directly on the surrogate, which is what 3NF asks."
+  - id: q2
+    type: mcq
+    prompt: "In the surrogate-plus-natural pattern, what do foreign keys in other tables reference?"
+    choices:
+      - "The surrogate key"
+      - "The natural key"
+      - "Both keys together"
+      - "Neither; they use names"
+    answer: 0
+    explain: "The surrogate is stable; the natural key stays UNIQUE in its own table."
+  - id: q3
+    type: mcq
+    prompt: "What happens in SQLite after CREATE TABLE u(UserID INT PRIMARY KEY, name TEXT) and INSERT INTO u(name) VALUES ('a')?"
+    choices:
+      - "The row is stored with UserID NULL"
+      - "The row is stored with UserID 1"
+      - "The insert fails with a NOT NULL error"
+      - "The insert fails with a syntax error"
+    answer: 0
+    explain: "Only INTEGER PRIMARY KEY is an alias for the generated row ID."
+  - id: q4
+    type: mcq
+    prompt: "Two shops' customer tables both start at ID 1. What must a merge do?"
+    choices:
+      - "Give incoming rows new IDs and rewrite their foreign keys"
+      - "Nothing; surrogate keys are unique across all databases"
+      - "Drop the incoming customers whose IDs already exist"
+      - "Turn the ID columns into a composite key with the name"
+    answer: 0
+    explain: "A sequence is unique only within its own database."
+  - id: q5
+    type: short
+    prompt: "What is the name of the flaw where a user reads others' records by changing an ID in a URL because no ownership check is made?"
+    answer: ["IDOR", "insecure direct object reference", "Insecure direct object reference", "insecure direct object references"]
+    explain: "The fix is an authorization check on every request, not a different key type."
+  - id: q6
+    type: multi
+    prompt: "Which are real advantages of surrogate keys? Select all that apply."
+    choices:
+      - "They never need to change"
+      - "They are compact in indexes"
+      - "They work when no natural key exists"
+      - "They remove the need for joins"
+    answer: [0, 1, 2]
+    explain: "They add joins: an order stores only the customer's surrogate."

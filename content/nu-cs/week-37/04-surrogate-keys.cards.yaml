@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Surrogate vs natural key"
+    back: "Surrogate: generated, meaningless. Natural: business data that identifies."
+  - id: c2
+    front: "Surrogate keys and 3NF"
+    back: "No conflict; a surrogate is a candidate key."
+  - id: c3
+    front: "What foreign keys reference in the surrogate pattern"
+    back: "The surrogate; the natural key is UNIQUE."
+  - id: c4
+    front: "INT PRIMARY KEY in SQLite"
+    back: "An ordinary column; unset values become NULL. Use INTEGER PRIMARY KEY."
+  - id: c5
+    front: "Merging tables with surrogate keys"
+    back: "Assign new IDs to incoming rows and rewrite their foreign keys."
+  - id: c6
+    front: "IDOR"
+    back: "Guessable IDs plus a missing ownership check; fix with authorization."

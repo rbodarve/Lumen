@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Comparison with NULL"
+    back: "Unknown; WHERE drops the row. Use IS NULL / IS NOT NULL."
+  - id: c2
+    front: "NOT IN with a NULL in the list"
+    back: "Returns no rows; prefer NOT EXISTS."
+  - id: c3
+    front: "COUNT(*) vs COUNT(col)"
+    back: "COUNT(*) counts rows; COUNT(col) skips NULLs."
+  - id: c4
+    front: "SUM over no rows"
+    back: "NULL; use COALESCE(SUM(x), 0) or SQLite's total()."
+  - id: c5
+    front: "AND vs OR precedence"
+    back: "AND binds tighter; parenthesise OR next to AND."
+  - id: c6
+    front: "Single vs double quotes"
+    back: "Single: text. Double: identifiers."
+  - id: c7
+    front: "Safe UPDATE or DELETE habit"
+    back: "Run the WHERE clause as a SELECT first."

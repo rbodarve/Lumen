@@ -1,0 +1,83 @@
+exercises:
+  - id: e1
+    title: Queries that survive NULLs
+    minutes: 12
+    prompt: |
+      `con` holds `customers(id INTEGER PRIMARY KEY, name TEXT, country TEXT, credit REAL)`. Some `country` and
+      `credit` values are NULL. Write three functions, each running one SQL query and returning plain Python values:
+
+      - `not_spain(con)`: sorted list of ids whose country is not 'Spain', **including** rows with NULL country.
+      - `avg_credit(con)`: the average credit, counting NULL credit as 0.
+      - `total_credit(con, country)`: the sum of credit for that country, returning 0 (not None) when no row matches.
+    starter: |
+      def not_spain(con):
+          return sorted(r[0] for r in con.execute("SELECT id FROM customers WHERE country <> 'Spain'"))
+
+      def avg_credit(con):
+          return con.execute("SELECT AVG(credit) FROM customers").fetchone()[0]
+
+      def total_credit(con, country):
+          return con.execute("SELECT SUM(credit) FROM customers WHERE country = ?", (country,)).fetchone()[0]
+    checks:
+      - name: "NULL-aware results"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, country TEXT, credit REAL);
+          INSERT INTO customers VALUES (1, 'A', 'Spain', 10), (2, 'B', NULL, 20), (3, 'C', 'Peru', NULL),
+                                       (4, 'D', 'Peru', 30);
+          """)
+          assert student.not_spain(con) == [2, 3, 4]
+          assert student.avg_credit(con) == 15
+          assert student.total_credit(con, "Peru") == 30
+          assert student.total_credit(con, "Chile") == 0
+    hints:
+      - "`country IS NULL OR country <> 'Spain'`, or `country IS NOT 'Spain'` in SQLite."
+      - "`COALESCE(x, 0)` replaces NULL with 0, inside AVG or around SUM."
+    solution: |
+      ```python
+      def not_spain(con):
+          rows = con.execute("SELECT id FROM customers WHERE country IS NULL OR country <> 'Spain'")
+          return sorted(r[0] for r in rows)
+
+      def avg_credit(con):
+          return con.execute("SELECT AVG(COALESCE(credit, 0)) FROM customers").fetchone()[0]
+
+      def total_credit(con, country):
+          sql = "SELECT COALESCE(SUM(credit), 0) FROM customers WHERE country = ?"
+          return con.execute(sql, (country,)).fetchone()[0]
+      ```
+
+  - id: e2
+    title: Customers with no orders
+    minutes: 10
+    prompt: |
+      `con` holds `customers(id INTEGER PRIMARY KEY, name TEXT)` and `orders(id INTEGER PRIMARY KEY, customer_id INTEGER)`.
+      Some orders have a NULL `customer_id` (guest checkouts). Write `no_orders(con)`, returning the sorted list of
+      customer ids that have no orders. It must work even though `orders.customer_id` contains NULLs.
+    starter: |
+      def no_orders(con):
+          rows = con.execute("SELECT id FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)")
+          return sorted(r[0] for r in rows)
+    checks:
+      - name: "guest orders do not hide the answer"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT);
+          CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER);
+          INSERT INTO customers VALUES (1, 'A'), (2, 'B'), (3, 'C');
+          INSERT INTO orders VALUES (10, 1), (11, NULL), (12, 1);
+          """)
+          assert student.no_orders(con) == [2, 3]
+    hints:
+      - "`WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)` is not affected by NULLs."
+    solution: |
+      ```python
+      def no_orders(con):
+          rows = con.execute("""SELECT c.id FROM customers c
+                                WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)""")
+          return sorted(r[0] for r in rows)
+      ```

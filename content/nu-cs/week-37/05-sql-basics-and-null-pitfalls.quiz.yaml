@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does SELECT id FROM t WHERE id NOT IN (1, NULL) return?"
+    choices:
+      - "No rows at all"
+      - "Every row except id 1"
+      - "Every row, NULL is ignored"
+      - "An error about the NULL"
+    answer: 0
+    explain: "x ≠ NULL is unknown for every x, so no row passes."
+  - id: q2
+    type: mcq
+    prompt: "A column holds 10, NULL and 20. What is AVG(col)?"
+    choices:
+      - "15"
+      - "10"
+      - "NULL"
+      - "30"
+    answer: 0
+    explain: "AVG skips the NULL and divides 30 by 2."
+  - id: q3
+    type: mcq
+    prompt: "Which rows does WHERE country = 'Spain' AND name LIKE 'G%' OR name LIKE 'R%' return?"
+    choices:
+      - "Spanish G-names plus all R-names from any country"
+      - "Only Spanish customers whose names start with G or R"
+      - "All customers whose names start with G or with R"
+      - "No rows; mixing AND with OR is a syntax error"
+    answer: 0
+    explain: "AND binds tighter than OR."
+  - id: q4
+    type: mcq
+    prompt: "postal is a TEXT column. In SQLite, does a row with postal '9000' match WHERE postal > 12000?"
+    choices:
+      - "Yes; it compares as text, and '9' sorts after '1'"
+      - "No; SQLite converts '9000' to a number first"
+      - "No; comparing text with a number is an error"
+      - "Only if the column was declared INTEGER instead"
+    answer: 0
+    explain: "Use CAST(postal AS INTEGER) or compare text with text."
+  - id: q5
+    type: short
+    prompt: "Which operator tests whether a column is NULL?"
+    answer: ["IS NULL", "is null"]
+    explain: "= NULL is never true."
+  - id: q6
+    type: multi
+    prompt: "Which of these does SQLite reject or not support? Select all that apply."
+    choices:
+      - "WHERE id !< 2"
+      - "CREATE DATABASE shop"
+      - "WHERE country = 'Spain'"
+      - "SELECT COUNT(DISTINCT country)"
+    answer: [0, 1]
+    explain: "!< is SQL Server; in SQLite a database is a file."
+  - id: q7
+    type: mcq
+    prompt: "What do double quotes mean in standard SQL?"
+    choices:
+      - "An identifier such as a table or column name"
+      - "A text value, the same as single quotes"
+      - "A comment that runs to the end of the line"
+      - "A pattern for use with the LIKE operator"
+    answer: 0
+    explain: "SQLite treats \"Spain\" as text only if no column has that name."

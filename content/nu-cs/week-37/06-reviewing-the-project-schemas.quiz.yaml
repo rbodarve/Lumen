@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does SQLite do with CREATE TABLE g(GameID INT PRIMARY KEY, Game Name VARCHAR(50))?"
+    choices:
+      - "Creates a column named Game, with no error"
+      - "Rejects the statement with a syntax error"
+      - "Creates a column named \"Game Name\""
+      - "Creates two columns, Game and Name"
+    answer: 0
+    explain: "SQLite reads 'Name VARCHAR(50)' as the type name of column Game."
+  - id: q2
+    type: mcq
+    prompt: "Why is TotalRevenue stored in the Playstore table a problem?"
+    choices:
+      - "It is derived and goes stale when sales are added"
+      - "Revenue values cannot be stored in a FLOAT column"
+      - "SQLite does not allow two numeric columns per table"
+      - "It should be part of the Playstore primary key"
+    answer: 0
+    explain: "Compute it with SUM in a query or a view."
+  - id: q3
+    type: mcq
+    prompt: "UserRoles has primary key (UserID, RoleID) and an ExpiresAt column. What breaks?"
+    choices:
+      - "An expired role cannot be granted again"
+      - "A user cannot hold more than one role"
+      - "A role cannot be given to two users"
+      - "Expired roles are deleted automatically"
+    answer: 0
+    explain: "The old row still holds the key; give each grant its own ID."
+  - id: q4
+    type: mcq
+    prompt: "Why is an index on UserRoles(UserID) redundant when the primary key is (UserID, RoleID)?"
+    choices:
+      - "The key index already serves searches by UserID"
+      - "SQLite never uses indexes on integer columns"
+      - "Primary keys are not indexed in SQLite"
+      - "An index cannot cover a foreign key column"
+    answer: 0
+    explain: "EXPLAIN QUERY PLAN shows SQLite using the primary key's index for WHERE UserID = ?."
+  - id: q5
+    type: multi
+    prompt: "Which rules can a CHECK constraint enforce on the typed EAV value table? Select all that apply."
+    choices:
+      - "Exactly one of the value columns is set"
+      - "NumberValue is not negative, when set"
+      - "The filled column matches the attribute's DataType"
+      - "Every required attribute has a row for each user"
+    answer: [0, 1]
+    explain: "The last two need data from other rows or tables, so they need triggers or code."
+  - id: q6
+    type: short
+    prompt: "Store money as what kind of number to avoid errors like 0.1 + 0.2 ≠ 0.3?"
+    answer: ["integer", "integers", "integer centavos", "an integer", "INTEGER"]
+    explain: "Integer centavos, or an exact DECIMAL type where the DBMS has one."
