@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Benefit vs feature in a vision"
+    back: "A benefit is why a customer switches; features go in the backlog."
+  - id: c2
+    front: "A checkable OUR PRODUCT clause"
+    back: "A software difference the team builds and can test with users."
+  - id: c3
+    front: "Measurable success criterion"
+    back: "Names what is measured and the threshold, e.g. found in ≤ 3 clicks by 8 of 10 users."
+  - id: c4
+    front: "Out-of-scope list"
+    back: "Stops the project growing silently between documents."
+  - id: c5
+    front: "Diagrams behind links"
+    back: "Include them as figures; link only to read-only copies."

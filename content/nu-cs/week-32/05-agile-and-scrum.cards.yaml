@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Four agile value pairs"
+    back: "Individuals over processes; working software over documents; collaboration over contracts; change over plans."
+  - id: c2
+    front: "Three PBI states"
+    back: "Ready for consideration, ready for refinement, ready for implementation."
+  - id: c3
+    front: "Story points"
+    back: "Relative effort, set against a baseline task the team agrees on."
+  - id: c4
+    front: "Velocity"
+    back: "Points completed per sprint, measured as a recent average."
+  - id: c5
+    front: "Unfinished sprint items"
+    back: "Return to the product backlog; no extension and no velocity credit."
+  - id: c6
+    front: "ScrumMaster"
+    back: "A coach for the Scrum method, not a conventional project manager."

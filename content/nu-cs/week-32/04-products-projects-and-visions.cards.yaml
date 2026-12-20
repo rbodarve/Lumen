@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Project-based vs product engineering"
+    back: "Who owns the requirements: an external client, or the developing company."
+  - id: c2
+    front: "Three execution models"
+    back: "Stand-alone, hybrid, software service."
+  - id: c3
+    front: "Three vision questions"
+    back: "What is the product? Who are the customers and users? Why should they buy it?"
+  - id: c4
+    front: "Moore's template"
+    back: "FOR … WHO … THE … is a … THAT … UNLIKE … OUR PRODUCT …"
+  - id: c5
+    front: "Sommerville on prototypes"
+    back: "Build one first, show it to users, then throw it away and re-implement."

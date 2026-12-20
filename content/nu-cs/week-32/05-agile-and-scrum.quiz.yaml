@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does 'working software over comprehensive documentation' mean?"
+    choices:
+      - "Documents still have value, but working software has more"
+      - "Agile teams should write no documentation at all"
+      - "Documentation should be written after the product ships"
+      - "Only the customer may write documentation"
+    answer: 0
+    explain: "The manifesto says the items on the right still have value."
+  - id: q2
+    type: mcq
+    prompt: "A PBI is agreed as important, but the team cannot yet estimate it. Which state is it in?"
+    choices:
+      - "Ready for refinement"
+      - "Ready for consideration"
+      - "Ready for implementation"
+      - "Done"
+    answer: 0
+    explain: "Implementation needs enough detail to estimate the effort."
+  - id: q3
+    type: mcq
+    prompt: "A sprint ends with two items unfinished. What does Scrum do?"
+    choices:
+      - "Returns them to the backlog without extending the sprint"
+      - "Extends the sprint until both items are finished"
+      - "Counts them as half done in the velocity"
+      - "Deletes them from the backlog"
+    answer: 0
+    explain: "Sprints are timeboxed."
+  - id: q4
+    type: mcq
+    prompt: "Why is comparing the velocities of two different teams meaningless?"
+    choices:
+      - "Each team sets its own point scale from its own baseline"
+      - "Velocity is measured in calendar days, not in points"
+      - "Only the ScrumMaster may see the velocity"
+      - "Velocity changes every day during a sprint"
+    answer: 0
+    explain: "Story points are relative estimates within one team."
+  - id: q5
+    type: multi
+    prompt: "Which are extreme programming practices described in the deck?"
+    choices:
+      - "Test-driven development"
+      - "Continuous integration"
+      - "Refactoring"
+      - "A grand plan fixed at the start"
+    answer: [0, 1, 2]
+    explain: "XP plans incrementally with user stories."

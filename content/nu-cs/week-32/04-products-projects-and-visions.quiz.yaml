@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What separates product engineering from project-based engineering?"
+    choices:
+      - "The company itself, not a client, decides the features"
+      - "Products are always smaller than custom systems"
+      - "Project-based software is never changed after delivery"
+      - "Products cannot be sold to businesses"
+    answer: 0
+    explain: "In a project, an external client owns the requirements and may change them."
+  - id: q2
+    type: mcq
+    prompt: "An app runs offline on the user's machine, but its photo backup runs on the developer's servers. Which execution model is it?"
+    choices:
+      - "Hybrid"
+      - "Stand-alone"
+      - "Software service"
+      - "Platform"
+    answer: 0
+    explain: "Some features local, some remote: hybrid."
+  - id: q3
+    type: mcq
+    prompt: "In Moore's template, what belongs in the THAT slot?"
+    choices:
+      - "One key benefit, the reason to buy"
+      - "A complete list of the product's features and screens"
+      - "The name of the main competing product"
+      - "The project's budget and delivery date"
+    answer: 0
+    explain: "Competitors go in UNLIKE; features go in the backlog."
+  - id: q4
+    type: multi
+    prompt: "Which are among a product manager's responsibilities in Sommerville's deck?"
+    choices:
+      - "Owning the product vision"
+      - "Ordering the product backlog"
+      - "Taking part in acceptance testing"
+      - "Writing most of the production code"
+    answer: [0, 1, 2]
+    explain: "The PM looks outward at customers, not inward at the code."
+  - id: q5
+    type: mcq
+    prompt: "What share of the Software Engineering 2 grade does the course project carry?"
+    choices:
+      - "60%"
+      - "40%"
+      - "50%"
+      - "80%"
+    answer: 0
+    explain: "Long exam and coursework carry the other 40%."

@@ -1,0 +1,88 @@
+exercises:
+  - id: e1
+    title: Fill Moore's template
+    minutes: 10
+    prompt: |
+      Write `vision(parts)`. `parts` is a dict with the keys `for`, `who`, `name`, `category`, `that`, `unlike` and
+      `ours`. Return one string:
+
+      `FOR {for} WHO {who}, THE {name} is a {category} THAT {that}. UNLIKE {unlike}, OUR PRODUCT {ours}.`
+
+      If any key is missing or its value is empty after stripping spaces, raise `ValueError` and name the missing
+      key in the message.
+    starter: |
+      def vision(parts):
+          p = {k: parts.get(k, "") for k in ["for", "who", "name", "category", "that", "unlike", "ours"]}
+          return (f"FOR {p['for']} WHO {p['who']}, THE {p['name']} is a {p['category']} THAT {p['that']}. "
+                  f"UNLIKE {p['unlike']}, OUR PRODUCT {p['ours']}.")
+    checks:
+      - name: "full template"
+        code: |
+          p = {"for": "students", "who": "study offline", "name": "Lumen", "category": "desktop study app",
+               "that": "works with no network", "unlike": "web courses", "ours": "keeps all data local"}
+          assert student.vision(p) == ("FOR students WHO study offline, THE Lumen is a desktop study app THAT works "
+                                       "with no network. UNLIKE web courses, OUR PRODUCT keeps all data local.")
+      - name: "empty slot raises"
+        code: |
+          p = {"for": "students", "who": "study offline", "name": "Lumen", "category": "app",
+               "that": "works offline", "unlike": "  ", "ours": "keeps data local"}
+          try:
+              student.vision(p)
+          except ValueError as e:
+              assert "unlike" in str(e)
+          else:
+              raise AssertionError("empty UNLIKE accepted")
+    hints:
+      - "Loop over the seven keys and check parts.get(key, '').strip() before building the string."
+    solution: |
+      ```python
+      KEYS = ["for", "who", "name", "category", "that", "unlike", "ours"]
+
+
+      def vision(parts):
+          for k in KEYS:
+              if not str(parts.get(k, "")).strip():
+                  raise ValueError(f"missing slot: {k}")
+          p = parts
+          return (f"FOR {p['for']} WHO {p['who']}, THE {p['name']} is a {p['category']} THAT {p['that']}. "
+                  f"UNLIKE {p['unlike']}, OUR PRODUCT {p['ours']}.")
+      ```
+      A vision without an UNLIKE clause has not named the alternative the customer would choose instead.
+
+  - id: e2
+    title: Which execution model?
+    minutes: 8
+    prompt: |
+      Write `execution_model(local, remote)`. `local` and `remote` are lists of feature names that run on the
+      customer's device and on the developer's servers. Return `"stand-alone"`, `"hybrid"` or `"service"`. Raise
+      `ValueError` if both lists are empty.
+    starter: |
+      def execution_model(local, remote):
+          return "service" if remote else "stand-alone"
+    checks:
+      - name: "three models"
+        code: |
+          assert student.execution_model(["quiz", "cards"], []) == "stand-alone"
+          assert student.execution_model(["editor"], ["sync"]) == "hybrid"
+          assert student.execution_model([], ["shop", "cart"]) == "service"
+      - name: "no features"
+        code: |
+          try:
+              student.execution_model([], [])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("no error for an empty product")
+    hints:
+      - "Hybrid means both lists are non-empty."
+    solution: |
+      ```python
+      def execution_model(local, remote):
+          if local and remote:
+              return "hybrid"
+          if local:
+              return "stand-alone"
+          if remote:
+              return "service"
+          raise ValueError("a product needs at least one feature")
+      ```

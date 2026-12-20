@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A vision's THAT slot lists search, filters, a cart, payment and order tracking. What is the problem?"
+    choices:
+      - "It lists common features, not one reason to buy"
+      - "It is too short to count as a complete vision statement"
+      - "Order tracking belongs in the UNLIKE slot"
+      - "Features may not appear anywhere in a vision"
+    answer: 0
+    explain: "Features belong in the backlog; THAT names the benefit."
+  - id: q2
+    type: mcq
+    prompt: "The OUR PRODUCT slot promises exclusive limited-edition merchandise. Why is that weak for a software vision?"
+    choices:
+      - "Software cannot build it; it comes from supply"
+      - "Limited editions cannot legally be sold through an online shop"
+      - "Moore's template forbids mentioning products"
+      - "It repeats the FOR slot word for word"
+    answer: 0
+    explain: "A software difference should be something the team builds and can test."
+  - id: q3
+    type: mcq
+    prompt: "Which is a measurable success criterion for a navigation redesign?"
+    choices:
+      - "A test user finds a named headset in three clicks or fewer"
+      - "The site becomes easier and more pleasant to use for everyone"
+      - "User satisfaction increases after the redesign is released"
+      - "The design reflects modern gaming culture"
+    answer: 0
+    explain: "A criterion names what is measured and the threshold."
+  - id: q4
+    type: multi
+    prompt: "Which gaps does the lesson find in the proposal?"
+    choices:
+      - "Objectives written as if the work were already done"
+      - "No list of what is out of scope"
+      - "Several diagrams behind the same short link"
+      - "No problem statement at all"
+    answer: [0, 1, 2]
+    explain: "The problem statement is one of the proposal's strengths."
+  - id: q5
+    type: mcq
+    prompt: "A team redesigns a real company's site without that company taking part. In Sommerville's terms, what is the team?"
+    choices:
+      - "Its own client, doing comparable development"
+      - "A contractor in a project-based engagement"
+      - "A platform provider"
+      - "A product line"
+    answer: 0
+    explain: "Its claims about the company's needs are assumptions to test."

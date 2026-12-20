@@ -1,0 +1,49 @@
+exercises:
+  - id: e1
+    title: Rewrite the vision
+    minutes: 15
+    prompt: |
+      Rewrite the shop's vision with Moore's template. Keep the same customers. Give THAT one benefit a customer
+      could notice, give UNLIKE one precise gap in the generic marketplaces, and give OUR PRODUCT one software
+      difference the team could test with five users at the end of the course. Leave out the closing slogan.
+    hints:
+      - "Ask what the shop's software could do that a marketplace's category filter cannot."
+      - "A testable difference names a task and a result: 'shows only accessories that work with your console'."
+    solution: |
+      One possible rewrite:
+
+      FOR gamers and collectors WHO buy consoles, accessories and collectibles online and often cannot tell which
+      accessories work with their setup, THE shop is an online store for gaming products THAT shows only items
+      compatible with the consoles a customer has saved. UNLIKE general marketplaces, whose filters work on
+      category and brand but not on compatibility, OUR PRODUCT checks every accessory against the customer's
+      saved consoles and marks limited editions with their remaining stock.
+
+      Test at the end of the course: five users each save a console and look for a headset. Success is that
+      every headset shown works with their console, and that all five find one in under a minute.
+
+  - id: e2
+    title: Success criteria and scope limits
+    minutes: 15
+    prompt: |
+      For the proposal's three scope items (category expansion, UI redesign, product display layouts), write one
+      measurable success criterion each. Then write an out-of-scope list of at least three items that the vision
+      mentions but the proposal's scope does not cover.
+    hints:
+      - "Each criterion needs a measure, a threshold and who or what is tested."
+      - "Read the vision's THAT clause for features missing from the proposal's scope."
+    solution: |
+      Success criteria:
+
+      1. Categories: in a test with eight users, at least seven find a named controller, game and collectible
+         from the home page in three clicks or fewer each.
+      2. UI redesign: all text and buttons on the home, listing and detail pages meet a 4.5:1 contrast ratio,
+         checked with a contrast tool.
+      3. Display layouts: the quick view shows price, availability and the main image for every product, and
+         opening it does not leave the category page (checked on 20 random products).
+
+      Out of scope for this project:
+
+      - personalised recommendations;
+      - payment processing and multiple payment methods;
+      - order history and order tracking;
+      - customer reviews (the display shows existing reviews only).

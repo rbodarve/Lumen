@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: Velocity from past sprints
+    minutes: 10
+    prompt: |
+      Write `velocity(sprints, last_n=3)`. Each sprint is a list of `(points, done)` pairs. Count only the points of
+      done items. Return the mean of the completed points over the last `last_n` sprints (or all sprints if there are
+      fewer). Raise `ValueError` if there are no sprints.
+    starter: |
+      def velocity(sprints, last_n=3):
+          totals = [sum(p for p, done in s) for s in sprints[-last_n:]]
+          return sum(totals) / len(totals)
+    checks:
+      - name: "unfinished items do not count"
+        code: |
+          s = [[(5, True), (3, False)], [(8, True)], [(3, True), (2, True), (5, False)], [(13, True)]]
+          assert student.velocity(s) == (8 + 5 + 13) / 3
+      - name: "fewer sprints than last_n"
+        code: |
+          assert student.velocity([[(4, True), (4, True)]]) == 8
+      - name: "no sprints"
+        code: |
+          try:
+              student.velocity([])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("no error for an empty history")
+    hints:
+      - "Filter on done inside the sum."
+    solution: |
+      ```python
+      def velocity(sprints, last_n=3):
+          if not sprints:
+              raise ValueError("no sprints yet")
+          totals = [sum(p for p, done in s if done) for s in sprints[-last_n:]]
+          return sum(totals) / len(totals)
+      ```
+      Counting unfinished items would raise the velocity and make the next sprint plan too full.
+
+  - id: e2
+    title: Plan a sprint with strict priority
+    minutes: 10
+    prompt: |
+      Write `plan_sprint(backlog, velocity)`. `backlog` is a list of `(name, points)` pairs in priority order. Take
+      items from the top while they fit in the remaining capacity, and stop at the first item that does not fit.
+      Return the list of chosen names.
+    starter: |
+      def plan_sprint(backlog, velocity):
+          chosen, left = [], velocity
+          for item, points in backlog:
+              if points <= left:
+                  chosen.append(item)
+                  left -= points
+          return chosen
+    checks:
+      - name: "stops at the first misfit"
+        code: |
+          b = [("login", 5), ("search", 8), ("cart", 3), ("theme", 1)]
+          assert student.plan_sprint(b, 12) == ["login"]
+      - name: "exact fit"
+        code: |
+          b = [("login", 5), ("cart", 3), ("theme", 1)]
+          assert student.plan_sprint(b, 9) == ["login", "cart", "theme"]
+    hints:
+      - "Use break instead of skipping the item."
+    solution: |
+      ```python
+      def plan_sprint(backlog, velocity):
+          chosen, left = [], velocity
+          for item, points in backlog:
+              if points > left:
+                  break
+              chosen.append(item)
+              left -= points
+          return chosen
+      ```
+      The starter is the lesson's skipping rule: it would add "cart" and "theme" after skipping "search", so lower
+      items jump ahead of a higher one.
