@@ -1,0 +1,101 @@
+exercises:
+  - id: e1
+    title: Fit an image into a box
+    minutes: 10
+    prompt: |
+      Write `fit_size(img_w, img_h, box_w, box_h)`. Return the largest (width, height), as rounded whole numbers, that
+      keeps the image's aspect ratio and fits inside the box on both axes. Small images must be enlarged.
+    starter: |
+      def fit_size(img_w, img_h, box_w, box_h):
+          if img_w > img_h:
+              r = img_w / box_w if box_w > img_w else box_w / img_w
+          else:
+              r = img_h / box_h if box_h > img_h else box_h / img_h
+          return int(img_w * r), int(img_h * r)
+    checks:
+      - name: "a small image is enlarged"
+        code: |
+          assert student.fit_size(200, 300, 400, 600) == (400, 600)
+      - name: "a wide image in a short box fits both sides"
+        code: |
+          w, h = student.fit_size(1000, 800, 500, 300)
+          assert (w, h) == (375, 300)
+      - name: "always inside the box, touching one side"
+        code: |
+          import random
+          rng = random.Random(3)
+          for _ in range(200):
+              iw, ih, bw, bh = (rng.randint(10, 3000) for _ in range(4))
+              w, h = student.fit_size(iw, ih, bw, bh)
+              assert w <= bw and h <= bh
+              assert w >= bw - 1 or h >= bh - 1
+    hints:
+      - "scale = min(box_w / img_w, box_h / img_h)."
+      - "Rounding can push a side one pixel over the box; take min(round(...), box) for each side."
+    solution: |
+      ```python
+      def fit_size(img_w, img_h, box_w, box_h):
+          s = min(box_w / img_w, box_h / img_h)
+          return min(round(img_w * s), box_w), min(round(img_h * s), box_h)
+      ```
+      The starter is the app's showImage logic: it shrinks the 200 × 300 image to 100 × 150 and lets the wide image
+      overflow the box's height.
+
+  - id: e2
+    title: One instance per class, in any order
+    minutes: 15
+    prompt: |
+      Write a base class `Singleton` with a class method `get_instance()`. Each class in the hierarchy must get its own
+      single instance, created on first request, whatever order the classes are asked in. Calling the class directly,
+      `Singleton()` or a subclass, must still raise `RuntimeError`.
+    starter: |
+      class Singleton:
+          __instance = None
+
+          def __init__(self):
+              raise RuntimeError("use get_instance()")
+
+          @classmethod
+          def get_instance(cls):
+              if cls.__instance is None:
+                  cls.__instance = cls.__new__(cls)
+              return cls.__instance
+    checks:
+      - name: "base first, then subclass"
+        code: |
+          class Service(student.Singleton):
+              pass
+          base = student.Singleton.get_instance()
+          svc = Service.get_instance()
+          assert type(svc) is Service and svc is not base
+          assert Service.get_instance() is svc and student.Singleton.get_instance() is base
+      - name: "direct construction still fails"
+        code: |
+          class Other(student.Singleton):
+              pass
+          for cls in (student.Singleton, Other):
+              try:
+                  cls()
+              except RuntimeError:
+                  pass
+              else:
+                  raise AssertionError(f"{cls.__name__}() did not raise")
+    hints:
+      - "Keep a dictionary on the base class: _instances = {}, keyed by cls."
+      - "Look up with cls in Singleton._instances, so the key is the exact class, never a parent."
+    solution: |
+      ```python
+      class Singleton:
+          _instances = {}
+
+          def __init__(self):
+              raise RuntimeError("use get_instance()")
+
+          @classmethod
+          def get_instance(cls):
+              if cls not in Singleton._instances:
+                  Singleton._instances[cls] = cls.__new__(cls)
+              return Singleton._instances[cls]
+      ```
+      Here a shared dictionary is exactly what we want: one registry, with the class as the key. The bug in section 2 was
+      sharing state that should have been per instance.

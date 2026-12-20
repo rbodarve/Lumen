@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "PCA ran on colour, rating and year. A model predicts rating from PC1 to PC3. What is the problem?"
+    choices:
+      - "Target leakage: rating is mixed into the inputs"
+      - "Three components are too few to predict anything"
+      - "Random forests cannot use principal components"
+      - "PCA removes all information about the rating"
+    answer: 0
+    explain: "PC2 and PC3 were almost pure rating and year, so the model undoes PCA."
+
+  - id: q2
+    type: mcq
+    prompt: "A random forest has training MAE 0.31 and test MAE 0.83; predicting the mean gives 0.79. What is true?"
+    choices:
+      - "The model is no better than the mean on new data"
+      - "The model is good, as its training error is low"
+      - "The test set must contain an error"
+      - "The mean baseline is not a fair comparison"
+    answer: 0
+    explain: "Only the test error counts, and it must beat the baseline."
+
+  - id: q3
+    type: mcq
+    prompt: "Year has mean 2010 and standard deviation 12. After scaling, what does a placeholder year of 0 become?"
+    choices:
+      - "About −167"
+      - "About 0"
+      - "About −1"
+      - "Exactly −2010"
+    answer: 0
+    explain: "(0 − 2010) / 12 ≈ −167.5: far outside anything seen in training."
+
+  - id: q4
+    type: mcq
+    prompt: "How does a random forest regressor behave far outside its training data?"
+    choices:
+      - "It returns the average of the leaf the input lands in"
+      - "It continues the trend of the nearest points linearly"
+      - "It raises an error for any input out of range"
+      - "It returns NaN for every such prediction"
+    answer: 0
+    explain: "Trees cannot extrapolate; an extreme input gets the value of an edge leaf."
+
+  - id: q5
+    type: multi
+    prompt: "Which changes make the app honest?"
+    choices:
+      - "Fit scaler and PCA on colour features only, since rating and year are unknown"
+      - "Report a test error next to a mean baseline"
+      - "Feed the first prediction back in and predict again"
+      - "Save trained models and only load them in the app"
+    answer: [0, 1, 3]
+    explain: "Feeding back a nonsense prediction cannot repair it."
+
+  - id: q6
+    type: mcq
+    prompt: "With two colour clusters and NMI 0.019 against genre, what does the app's 'Predicted genres' line really show?"
+    choices:
+      - "Roughly the overall genre shares, in one of two versions"
+      - "The genres most likely for this exact poster"
+      - "A different genre mix for every single poster"
+      - "The genres that IMDb lists for this one poster"
+    answer: 0
+    explain: "Label it as the genres common among posters with similar colours."

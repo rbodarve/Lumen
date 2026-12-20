@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Controller.getInstance() is called first, then ServiceController.getInstance(). With the class-attribute singleton, what does the second call return?"
+    choices:
+      - "The base Controller object"
+      - "A new ServiceController object"
+      - "None, because the attribute was reset"
+      - "A RuntimeError from __init__"
+    answer: 0
+    explain: "The subclass reads the inherited, non-None attribute and returns it."
+
+  - id: q2
+    type: mcq
+    prompt: "A class body contains widgets = {} and methods do self.widgets[name] = w. What is true?"
+    choices:
+      - "Every instance shares one dictionary"
+      - "Each instance gets its own dictionary"
+      - "The dictionary is copied on first write"
+      - "Python raises an error on the write"
+    answer: 0
+    explain: "Class-body values are created once. Create mutable state in __init__."
+
+  - id: q3
+    type: mcq
+    prompt: "A package's __init__ imports every .py file and raises if a file lacks a class of the same name. An empty helper file is added. What happens?"
+    choices:
+      - "The first import of the package fails"
+      - "The empty file is skipped without a message"
+      - "Python creates an empty class for it"
+      - "Only that one module fails to load"
+    answer: 0
+    explain: "Automatic discovery turns any stray file into a start-up error."
+
+  - id: q4
+    type: mcq
+    prompt: "Which scale fits a w × h image inside a W × H box on both axes?"
+    choices:
+      - "min(W / w, H / h)"
+      - "max(W / w, H / h)"
+      - "W / w, the scale of the longer side"
+      - "w / W when the image is smaller"
+    answer: 0
+    explain: "The smaller ratio keeps both sides inside the box."
+
+  - id: q5
+    type: mcq
+    prompt: "What does Pillow's img.thumbnail((W, H)) do with an image smaller than the box?"
+    choices:
+      - "Leaves it at its size; it never enlarges"
+      - "Enlarges it to fill the box"
+      - "Stretches it to exactly W × H"
+      - "Raises an error for a small image"
+    answer: 0
+    explain: "thumbnail only shrinks, keeping the aspect ratio."
+
+  - id: q6
+    type: mcq
+    prompt: "requirements.txt lists tk==0.1.0. Why is that wrong for a Tkinter app?"
+    choices:
+      - "Tkinter comes with Python; that name is an unrelated pip package"
+      - "Version 0.1.0 of Tkinter is too old for current Python"
+      - "Requirements must never pin exact package versions"
+      - "Tkinter must be listed under its full name, tkinter"
+    answer: 0
+    explain: "Tkinter is part of the standard library, installed with Python itself."

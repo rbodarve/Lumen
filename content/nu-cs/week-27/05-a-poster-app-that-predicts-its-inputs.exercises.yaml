@@ -1,0 +1,98 @@
+exercises:
+  - id: e1
+    title: A test error next to a baseline
+    minutes: 15
+    prompt: |
+      Write `honest_mae(X, y)`. Split with `train_test_split(X, y, test_size=0.25, random_state=0)`. Fit
+      `RandomForestRegressor(n_estimators=50, random_state=0)` on the training part. Return a pair of floats: the MAE on
+      the test part, and the MAE on the test part of always predicting the **training** mean.
+    starter: |
+      import numpy as np
+      from sklearn.ensemble import RandomForestRegressor
+
+
+      def honest_mae(X, y):
+          m = RandomForestRegressor(n_estimators=50, random_state=0).fit(X, y)
+          y = np.asarray(y)
+          return float(np.abs(m.predict(X) - y).mean()), float(np.abs(y - y.mean()).mean())
+    checks:
+      - name: "no signal: the model does not beat the mean"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X = rng.normal(size=(800, 4)); y = rng.normal(7, 1, 800)
+          mae, base = student.honest_mae(X, y)
+          assert mae > 0.95 * base, f"{mae:.3f} vs baseline {base:.3f}"
+      - name: "leaked target: the model looks perfect"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          y = rng.normal(7, 1, 800); X = np.c_[rng.normal(size=(800, 3)), y + 0.01 * rng.normal(size=800)]
+          mae, base = student.honest_mae(X, y)
+          assert mae < base / 5
+    hints:
+      - "X_tr, X_te, y_tr, y_te = train_test_split(...)."
+      - "The baseline predicts y_tr.mean() for every test row."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.ensemble import RandomForestRegressor
+      from sklearn.model_selection import train_test_split
+
+
+      def honest_mae(X, y):
+          X_tr, X_te, y_tr, y_te = train_test_split(X, np.asarray(y), test_size=0.25, random_state=0)
+          m = RandomForestRegressor(n_estimators=50, random_state=0).fit(X_tr, y_tr)
+          return float(np.abs(m.predict(X_te) - y_te).mean()), float(np.abs(y_te - y_tr.mean()).mean())
+      ```
+      The starter scores the training rows, as the app does. On pure noise it reports about half the baseline error, a
+      "result" that does not exist. The second check is a reminder that a test split does not catch leakage: only knowing
+      where the features come from does.
+
+  - id: e2
+    title: A leakage detector for PCA inputs
+    minutes: 15
+    prompt: |
+      Write `max_pc_corr(F, target_col, k)`. Standardise the columns of `F`, run PCA, and keep the first `k` components.
+      Return the largest absolute Pearson correlation between any of those components and column `target_col` of `F`.
+      A value near 1 warns that the target can be rebuilt from the components.
+    starter: |
+      import numpy as np
+      from sklearn.decomposition import PCA
+      from sklearn.preprocessing import StandardScaler
+
+
+      def max_pc_corr(F, target_col, k):
+          Z = PCA(n_components=k).fit_transform(StandardScaler().fit_transform(F))
+          return float(abs(np.corrcoef(Z[:, 0], F[:, target_col])[0, 1]))
+    checks:
+      - name: "rating inside the features is detected"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0); n = 3000
+          b = rng.normal(size=n); col = b[:, None] + 0.3 * rng.normal(size=(n, 4))
+          F = np.c_[col, rng.normal(7, 1, n), rng.normal(2010, 12, n)]
+          assert student.max_pc_corr(F, 4, 3) > 0.6
+      - name: "only the colour component kept: low correlation with rating"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0); n = 3000
+          b = rng.normal(size=n); col = b[:, None] + 0.3 * rng.normal(size=(n, 4))
+          F = np.c_[col, rng.normal(7, 1, n)]
+          assert student.max_pc_corr(F, 4, 1) < 0.1
+    hints:
+      - "Loop over the k columns of the component matrix and keep the largest absolute correlation."
+      - "np.corrcoef(a, b)[0, 1] is the Pearson correlation of two vectors."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.decomposition import PCA
+      from sklearn.preprocessing import StandardScaler
+
+
+      def max_pc_corr(F, target_col, k):
+          Z = PCA(n_components=k).fit_transform(StandardScaler().fit_transform(F))
+          return float(max(abs(np.corrcoef(Z[:, j], F[:, target_col])[0, 1]) for j in range(k)))
+      ```
+      The starter looks only at PC1, which is the colour component, and misses the leak in PC2 and PC3. Checking every
+      kept component is what catches it.

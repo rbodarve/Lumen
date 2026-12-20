@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "best_method is 'K-Means'. The code tests best_method.startswith('K-means') and has an else branch that fits KMeans(2). What runs?"
+    choices:
+      - "The else branch: a new k-means with k = 2"
+      - "The saved best model's predict method"
+      - "An error about the unknown method name"
+      - "Python matches the strings without case"
+    answer: 0
+    explain: "startswith is case-sensitive. A silent fallback hid the mismatch."
+
+  - id: q2
+    type: mcq
+    prompt: "About how much memory does SciPy's Ward linkage need for its pair distances at n = 50 000?"
+    choices:
+      - "About 10 GB"
+      - "About 400 MB"
+      - "About 100 GB"
+      - "About 20 MB"
+    answer: 0
+    explain: "n(n − 1)/2 ≈ 1.25 billion distances × 8 bytes."
+
+  - id: q3
+    type: mcq
+    prompt: "You need Ward clusterings for k = 2 to 6. What is the efficient way?"
+    choices:
+      - "Build the linkage tree once and cut it with fcluster at each k"
+      - "Call linkage once for each value of k"
+      - "Run Ward on each k in parallel threads"
+      - "Use k-means first, then Ward on the centres for each k"
+    answer: 0
+    explain: "The tree does not depend on k; only the cut does."
+
+  - id: q4
+    type: mcq
+    prompt: "NMI and ARI use each show's alphabetically first genre; purity counts any of its genres. What is wrong?"
+    choices:
+      - "The scores are computed on two different definitions of the target"
+      - "Purity cannot be computed together with NMI on one data set"
+      - "NMI and ARI need the genres as text, not as numbers"
+      - "Nothing, since each score has its own idea of a genre"
+    answer: 0
+    explain: "Pick one target and compute every score on it."
+
+  - id: q5
+    type: mcq
+    prompt: "DBSCAN is scored only when no point is labelled -1. What usually happens on real data?"
+    choices:
+      - "DBSCAN never enters the comparison"
+      - "DBSCAN always wins the comparison"
+      - "DBSCAN's noise is scored as its own cluster"
+      - "DBSCAN is scored on a random half of the rows"
+    answer: 0
+    explain: "Real data almost always has some noise points. Score the clustered points and report the noise share."
+
+  - id: q6
+    type: multi
+    prompt: "What should a saved model file give another program?"
+    choices:
+      - "All the fitted steps together, for example one Pipeline"
+      - "The input column names in their order"
+      - "The library version that saved it"
+      - "The full training data set in the same file"
+    answer: [0, 1, 2]
+    explain: "The training data is not needed to predict, and is often too large or private to ship."

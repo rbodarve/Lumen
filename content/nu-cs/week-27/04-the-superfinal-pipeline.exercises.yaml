@@ -1,0 +1,103 @@
+exercises:
+  - id: e1
+    title: Will Ward linkage fit in memory?
+    minutes: 10
+    prompt: |
+      Write `ward_gb(n)`: the memory in GB (1 GB = 1e9 bytes) of the condensed distance matrix for n rows, with 8 bytes
+      per distance. Then write `max_rows(gb)`: the largest whole n whose matrix fits in `gb` GB.
+    starter: |
+      def ward_gb(n):
+          return n * n * 8 / 1e9
+
+
+      def max_rows(gb):
+          return int((gb * 1e9 / 8) ** 0.5)
+    checks:
+      - name: "50 000 rows need about 10 GB"
+        code: |
+          assert abs(student.ward_gb(50_000) - 9.9998) < 1e-3
+      - name: "max_rows is the exact limit"
+        code: |
+          for gb in (1, 4, 16):
+              n = student.max_rows(gb)
+              assert student.ward_gb(n) <= gb < student.ward_gb(n + 1)
+    hints:
+      - "Condensed means each pair once: n(n − 1)/2 distances."
+      - "Solve n(n − 1) ≤ 2·gb·1e9/8 for n, then step down by one while the inequality fails."
+    solution: |
+      ```python
+      import math
+
+
+      def ward_gb(n):
+          return n * (n - 1) / 2 * 8 / 1e9
+
+
+      def max_rows(gb):
+          n = int((1 + math.sqrt(1 + gb * 1e9)) / 2) + 1
+          while ward_gb(n) > gb:
+              n -= 1
+          return n
+      ```
+      The closed form comes from n(n − 1) ≤ gb·1e9/4. With 16 GB of RAM, about 63 000 rows is the ceiling, before
+      Python, the data and the merge steps use any memory at all.
+
+  - id: e2
+    title: Dispatch without a silent fallback
+    minutes: 15
+    prompt: |
+      Write `cluster_labels(method, model, X)`. `method` is one of "kmeans", "gmm", "birch" (each has a fitted model
+      with a `predict` method) or "ward" (then `model` is a dict with keys "linkage" and "k", and the labels come from
+      `scipy.cluster.hierarchy.fcluster(model["linkage"], model["k"], criterion="maxclust")`). For any other method,
+      raise `ValueError` with the method name in the message. Return the labels as a NumPy array.
+    starter: |
+      import numpy as np
+      from sklearn.cluster import KMeans
+
+
+      def cluster_labels(method, model, X):
+          if method.startswith("K-means"):
+              return np.asarray(model.predict(X))
+          return KMeans(n_clusters=2, random_state=42, n_init=10).fit_predict(X)
+    checks:
+      - name: "k-means uses the saved model"
+        code: |
+          import numpy as np
+          from sklearn.cluster import KMeans
+          rng = np.random.default_rng(0); X = np.r_[rng.normal(0, 0.2, (20, 2)), rng.normal(3, 0.2, (20, 2)), rng.normal(6, 0.2, (20, 2))]
+          m = KMeans(3, random_state=0, n_init=10).fit(X)
+          assert len(set(student.cluster_labels("kmeans", m, X))) == 3
+      - name: "ward cuts the saved tree"
+        code: |
+          import numpy as np
+          from scipy.cluster.hierarchy import linkage
+          X = np.r_[np.zeros((5, 2)), np.ones((5, 2)) * 5]
+          lab = student.cluster_labels("ward", {"linkage": linkage(X, "ward"), "k": 2}, X)
+          assert sorted(set(lab.tolist())) == [1, 2]
+      - name: "an unknown name raises ValueError"
+        code: |
+          import numpy as np
+          try:
+              student.cluster_labels("K-Means", None, np.zeros((4, 2)))
+          except ValueError as e:
+              assert "K-Means" in str(e)
+          else:
+              raise AssertionError("an unknown method name was accepted")
+    hints:
+      - "if method in ('kmeans', 'gmm', 'birch'): return model.predict(X)."
+      - "End with raise ValueError(f'unknown clustering method: {method!r}')."
+    solution: |
+      ```python
+      import numpy as np
+      from scipy.cluster.hierarchy import fcluster
+
+
+      def cluster_labels(method, model, X):
+          if method in ("kmeans", "gmm", "birch"):
+              return np.asarray(model.predict(X))
+          if method == "ward":
+              return np.asarray(fcluster(model["linkage"], model["k"], criterion="maxclust"))
+          raise ValueError(f"unknown clustering method: {method!r}")
+      ```
+      Ward and DBSCAN have no predict for new rows. A Ward clustering can only label the rows it was built on, which
+      matters for the desktop app in lesson 05.

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Target leakage"
+    back: "The target (or something computed from it) is among the inputs; PCA mixing does not remove it."
+  - id: c2
+    front: "Training-set error"
+    back: "Says nothing about new data; a random forest can nearly memorise its training rows."
+  - id: c3
+    front: "Baseline for regression"
+    back: "Always predict the training mean; a model's test MAE must beat it to be useful."
+  - id: c4
+    front: "Placeholder 0 after scaling"
+    back: "(0 − mean) / sd: for year about −167 sd, far outside the training data."
+  - id: c5
+    front: "Trees and extrapolation"
+    back: "Outside the training range a forest returns the average of edge leaves; it cannot continue a trend."
+  - id: c6
+    front: "Unknown at prediction time"
+    back: "A value you will not have for new cases must not be a model input."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Dispatch on method names"
+    back: "Use one dict for storing and looking up; no free-text startswith; no silent else fallback."
+  - id: c2
+    front: "Ward linkage memory"
+    back: "n(n − 1)/2 distances × 8 bytes: about 10 GB at n = 50 000."
+  - id: c3
+    front: "Several k with hierarchical clustering"
+    back: "Build the tree once, then fcluster(Z, k, criterion='maxclust') for each k."
+  - id: c4
+    front: "External scores on one target"
+    back: "NMI, ARI and purity must use the same class labels; multi-label data needs its own treatment."
+  - id: c5
+    front: "Model contract"
+    back: "One saved Pipeline plus the column list and library version; three loose pickles can drift apart."
+  - id: c6
+    front: "components_ vs loadings"
+    back: "components_ are unit-length weights; loadings multiply them by √explained_variance_."

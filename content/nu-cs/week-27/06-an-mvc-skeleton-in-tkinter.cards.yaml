@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "MVC"
+    back: "Views draw widgets, controllers handle events, services/models do the work; each part can change alone."
+  - id: c2
+    front: "Class-attribute singleton and subclasses"
+    back: "If the base class is asked first, subclasses inherit and return the base instance."
+  - id: c3
+    front: "Simplest Python singleton"
+    back: "A module-level object: modules are imported once."
+  - id: c4
+    front: "Mutable class attribute"
+    back: "A list or dict in the class body is shared by all instances; create it in __init__."
+  - id: c5
+    front: "Fit an image in a box"
+    back: "scale = min(W / w, H / h); Pillow's thumbnail does this but never enlarges."
+  - id: c6
+    front: "Tk widget size before drawing"
+    back: "winfo_width() is 1 until the widget is drawn; call update_idletasks() first."
