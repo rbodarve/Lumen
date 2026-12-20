@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "The two MNIST notebooks"
+    back: "Dense 128 + Dropout 0.2 + Dense 10, Adam, 5 epochs; the second adds EarlyStopping."
+  - id: c2
+    front: "Comment–code mismatches"
+    back: "Text says SGD and validation data; code uses Adam and no validation data."
+  - id: c3
+    front: "EarlyStopping without validation data"
+    back: "Warns that val_loss is not available and never stops."
+  - id: c4
+    front: "Fix for the early-stopping notebook"
+    back: "validation_split from training data; many epochs; let patience decide."
+  - id: c5
+    front: "Showing dropout's effect"
+    back: "Same network with and without dropout; compare train–validation gaps."
+  - id: c6
+    front: "Early stopping in PyTorch"
+    back: "Track best validation loss, deepcopy state_dict, count patience, restore best."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Overfitting in the curves"
+    back: "Training loss falls; validation loss stops falling and rises."
+  - id: c2
+    front: "Underfitting"
+    back: "High error on both training and test data."
+  - id: c3
+    front: "Four causes of overfitting"
+    back: "Little data, noisy labels, many epochs on the same data, too much capacity."
+  - id: c4
+    front: "Dropout"
+    back: "Zero a random fraction of units per training step; scale the rest by 1/(1 − rate); off at evaluation."
+  - id: c5
+    front: "Early stopping settings"
+    back: "Monitor validation loss, patience, restore best weights."
+  - id: c6
+    front: "Which split for early stopping"
+    back: "Validation, never test."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "logs.get('acc') in current Keras"
+    back: "Always None; the key is 'accuracy'."
+  - id: c2
+    front: "MSE between integer label and softmax"
+    back: "Minimised by uniform probabilities; the label gives no signal."
+  - id: c3
+    front: "Loss for integer labels and softmax"
+    back: "sparse_categorical_crossentropy (one-hot labels: categorical_crossentropy)."
+  - id: c4
+    front: "Dense(..., input_shape=...)"
+    back: "The first hidden layer; the input layer has no weights."
+  - id: c5
+    front: "Probabilities to classes"
+    back: "argmax along the class axis, not rounding."
+  - id: c6
+    front: "Iris test set size in the notebook"
+    back: "38 flowers: each one is 2.6 percentage points of accuracy."

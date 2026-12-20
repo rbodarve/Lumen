@@ -1,0 +1,65 @@
+exercises:
+  - id: e1
+    title: Simulate early stopping
+    minutes: 10
+    prompt: |
+      Write `early_stop(val_losses, patience)`. Epochs are numbered from 0. Walk through the list; track the best loss
+      so far. Stop at the first epoch where `patience` consecutive epochs have passed without a new best. Return
+      `(stop_epoch, best_epoch)`. If training never stops, return `(len(val_losses) - 1, best_epoch)`.
+    starter: |
+      def early_stop(val_losses, patience):
+          for e in range(1, len(val_losses)):
+              if val_losses[e] > val_losses[e - 1]:
+                  return e, e - 1
+          return len(val_losses) - 1, len(val_losses) - 1
+    checks:
+      - name: "patience and best epoch"
+        code: |
+          v = [1.0, 0.8, 0.7, 0.72, 0.69, 0.71, 0.73, 0.75, 0.6]
+          assert student.early_stop(v, 3) == (7, 4)
+          assert student.early_stop(v, 1) == (3, 2)
+          assert student.early_stop([1.0, 0.9, 0.8], 2) == (2, 2)
+    hints:
+      - "Keep a counter of epochs since the last new best; reset it on a new best."
+    solution: |
+      ```python
+      def early_stop(val_losses, patience):
+          best, best_epoch, wait = float("inf"), 0, 0
+          for e, v in enumerate(val_losses):
+              if v < best:
+                  best, best_epoch, wait = v, e, 0
+              else:
+                  wait += 1
+                  if wait >= patience:
+                      return e, best_epoch
+          return len(val_losses) - 1, best_epoch
+      ```
+
+  - id: e2
+    title: Diagnose the fit
+    minutes: 6
+    prompt: |
+      Write `diagnose(train_loss, val_loss, high=0.5, gap=0.2)` for final losses: return `"underfit"` if the training
+      loss is above `high`, else `"overfit"` if val − train is above `gap`, else `"good"`.
+    starter: |
+      def diagnose(train_loss, val_loss, high=0.5, gap=0.2):
+          if val_loss > train_loss:
+              return "overfit"
+          return "good"
+    checks:
+      - name: "three cases"
+        code: |
+          assert student.diagnose(0.9, 1.0) == "underfit"
+          assert student.diagnose(0.05, 0.6) == "overfit"
+          assert student.diagnose(0.2, 0.3) == "good"
+    hints:
+      - "Check underfitting first: a model that fits nothing has no meaningful gap."
+    solution: |
+      ```python
+      def diagnose(train_loss, val_loss, high=0.5, gap=0.2):
+          if train_loss > high:
+              return "underfit"
+          if val_loss - train_loss > gap:
+              return "overfit"
+          return "good"
+      ```

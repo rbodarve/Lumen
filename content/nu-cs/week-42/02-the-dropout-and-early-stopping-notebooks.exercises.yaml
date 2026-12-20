@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: A validation split from the training data
+    minutes: 8
+    prompt: |
+      Write `train_val_split(n, val_fraction, seed)`: return `(train_idx, val_idx)`, two index arrays from a shuffled
+      permutation of 0..n−1 made with `np.random.default_rng(seed).permutation(n)`. The validation part is the first
+      `round(n * val_fraction)` shuffled indexes; the training part is the rest. No index may appear in both.
+    starter: |
+      import numpy as np
+
+      def train_val_split(n, val_fraction, seed):
+          k = int(n * val_fraction)
+          idx = np.arange(n)
+          return idx[k:], idx[:k]
+    checks:
+      - name: "shuffled and disjoint"
+        code: |
+          import numpy as np
+          tr, va = student.train_val_split(60000, 0.1, 0)
+          assert len(va) == 6000 and len(tr) == 54000
+          assert len(set(tr) & set(va)) == 0
+          assert va.tolist() == np.random.default_rng(0).permutation(60000)[:6000].tolist()
+    hints:
+      - "Permute first, then slice."
+    solution: |
+      ```python
+      import numpy as np
+
+      def train_val_split(n, val_fraction, seed):
+          idx = np.random.default_rng(seed).permutation(n)
+          k = round(n * val_fraction)
+          return idx[k:], idx[:k]
+      ```
+
+  - id: e2
+    title: Early stopping with restored weights
+    minutes: 12
+    prompt: |
+      Write `fit_with_early_stopping(step, evaluate, get_state, set_state, max_epochs, patience)`. Each epoch, call
+      `step()` to train, then `evaluate()` for the validation loss. Keep a copy of the state (`get_state()`) at each new
+      best. Stop when `patience` epochs pass without a new best. At the end, call `set_state` with the best copy and
+      return the number of epochs run.
+    starter: |
+      def fit_with_early_stopping(step, evaluate, get_state, set_state, max_epochs, patience):
+          for epoch in range(max_epochs):
+              step()
+              evaluate()
+          return max_epochs
+    checks:
+      - name: "stops and restores"
+        code: |
+          losses = iter([0.9, 0.7, 0.75, 0.8, 0.85, 0.6])
+          model = {"w": 0}
+          def step(): model["w"] += 1
+          def evaluate(): return next(losses)
+          n = student.fit_with_early_stopping(step, evaluate, lambda: dict(model), lambda s: model.update(s), 10, 3)
+          assert n == 5, n
+          assert model["w"] == 2, model
+    hints:
+      - "`dict(model)` already returns a copy here; in PyTorch use `copy.deepcopy(model.state_dict())`."
+    solution: |
+      ```python
+      def fit_with_early_stopping(step, evaluate, get_state, set_state, max_epochs, patience):
+          best, best_state, wait = float("inf"), None, 0
+          epochs = 0
+          for epoch in range(max_epochs):
+              step()
+              epochs += 1
+              loss = evaluate()
+              if loss < best:
+                  best, best_state, wait = loss, get_state(), 0
+              else:
+                  wait += 1
+                  if wait >= patience:
+                      break
+          set_state(best_state)
+          return epochs
+      ```

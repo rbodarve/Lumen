@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Training loss keeps falling, but validation loss has been rising for 10 epochs. What is happening?"
+    choices:
+      - "The model is overfitting"
+      - "The model is underfitting"
+      - "The learning rate is too small"
+      - "The validation set is too large"
+    answer: 0
+    explain: "The gap between the curves is opening."
+  - id: q2
+    type: mcq
+    prompt: "Why should early stopping watch a validation set and not the test set?"
+    choices:
+      - "The test set would help pick the model, so its score is biased"
+      - "The test set is usually too small to compute any loss on"
+      - "Keras cannot compute any losses on test data during training"
+      - "The test loss always rises much earlier than the validation loss"
+    answer: 0
+    explain: "The test set must stay untouched until the final evaluation."
+  - id: q3
+    type: mcq
+    prompt: "With dropout rate 0.2, how are the kept activations scaled during training?"
+    choices:
+      - "Multiplied by 1.25"
+      - "Multiplied by 0.80"
+      - "Multiplied by 0.20"
+      - "Not scaled at all"
+    answer: 0
+    explain: "Inverted dropout keeps the expected sum unchanged."
+  - id: q4
+    type: mcq
+    prompt: "What does restore_best_weights=True do?"
+    choices:
+      - "Returns the weights from the best epoch, not the last"
+      - "Restarts training from the best epoch with a lower rate"
+      - "Saves the best weights to disk after every epoch"
+      - "Keeps the last weights but reports the best score"
+    answer: 0
+    explain: "Without it, you keep the weights from patience epochs after the best."
+  - id: q5
+    type: short
+    prompt: "What early-stopping setting sets how many epochs without improvement are tolerated?"
+    answer: ["patience"]
+    explain: "Validation loss is noisy, so stopping at the first bad epoch is too eager."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The notebook calls fit(x_train, y_train, epochs=5, callbacks=[EarlyStopping(monitor='val_loss')]). What happens?"
+    choices:
+      - "Keras warns val_loss is missing; training runs all 5 epochs"
+      - "Keras stops after epoch 3 because patience is 3"
+      - "Keras uses the training loss instead of val_loss"
+      - "Keras raises an error and refuses to train"
+    answer: 0
+    explain: "No validation data means no val_loss."
+  - id: q2
+    type: mcq
+    prompt: "Which validation data should the fit call use?"
+    choices:
+      - "A split of the training data (validation_split)"
+      - "The MNIST test set, passed as validation_data"
+      - "The same training data, passed in a second time"
+      - "None at all; early stopping falls back to loss"
+    answer: 0
+    explain: "The test set must stay untouched."
+  - id: q3
+    type: mcq
+    prompt: "What experiment would actually show the effect of dropout?"
+    choices:
+      - "Train the same network with and without dropout and compare gaps"
+      - "Train with dropout for more epochs and report test accuracy"
+      - "Train with dropout and print model.summary()"
+      - "Save and reload the model with dropout"
+    answer: 0
+    explain: "An effect needs a comparison."
+  - id: q4
+    type: mcq
+    prompt: "With patience 3 and 5 epochs, what is the earliest epoch at which early stopping can stop?"
+    choices:
+      - "After epoch 4"
+      - "After epoch 1"
+      - "After epoch 3"
+      - "It can never stop"
+    answer: 0
+    explain: "Epoch 1 sets the best; epochs 2, 3 and 4 would need to be worse."
+  - id: q5
+    type: short
+    prompt: "In PyTorch, which method call turns dropout off for evaluation?"
+    answer: ["model.eval()", "eval()", ".eval()", "model.eval"]
+    explain: "model.train() turns it back on."

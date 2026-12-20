@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does the callback's logs.get('acc') never pass 0.6?"
+    choices:
+      - "Current Keras logs accuracy as 'accuracy'"
+      - "Accuracy is only logged after the last epoch"
+      - "The callback runs before accuracy is computed"
+      - "The threshold of 0.6 is above any accuracy"
+    answer: 0
+    explain: "The value is always None."
+  - id: q2
+    type: mcq
+    prompt: "Softmax outputs with MSE against an integer label y. Which prediction minimises the loss?"
+    choices:
+      - "Uniform, whatever the label"
+      - "Probability 1 on the class y"
+      - "Probability 1 on the class 0"
+      - "Probability 1 on the class 9"
+    answer: 0
+    explain: "Only Σ pₖ² depends on the network, and it is smallest when all pₖ are equal."
+  - id: q3
+    type: mcq
+    prompt: "Which loss fits integer labels 0–9 with a 10-unit softmax output?"
+    choices:
+      - "sparse categorical cross entropy"
+      - "categorical cross entropy (one-hot)"
+      - "mean squared error (regression)"
+      - "binary cross entropy (two-class)"
+    answer: 0
+    explain: "categorical_crossentropy needs one-hot labels."
+  - id: q4
+    type: mcq
+    prompt: "A prediction is (0.45, 0.40, 0.15). What does np.round give, and what should you use?"
+    choices:
+      - "All zeros; use argmax"
+      - "(1, 0, 0); rounding is fine"
+      - "(0, 0, 0); use a lower threshold"
+      - "An error; use softmax again"
+    answer: 0
+    explain: "argmax always picks exactly one class."
+  - id: q5
+    type: short
+    prompt: "Dense(3, input_shape=(4,)) creates which layer: input, hidden or output?"
+    answer: ["hidden", "the hidden layer", "hidden layer", "first hidden layer"]
+    explain: "input_shape only declares the input size; the input layer has no weights."
