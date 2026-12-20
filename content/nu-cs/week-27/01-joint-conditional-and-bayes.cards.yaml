@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Product rule"
+    back: "p(x, y) = p(x) · p(y | x): a joint needs the marginal, not just the conditional."
+  - id: c2
+    front: "Marginal of y"
+    back: "p(y) = sum over x of p(x) · p(y | x)."
+  - id: c3
+    front: "Bayes' rule"
+    back: "p(x | y) = p(x) · p(y | x) / p(y): turns the given conditional into the reverse one."
+  - id: c4
+    front: "Confusion of the inverse"
+    back: "Reporting p(B | A) when p(A | B) was asked; they are equal only by coincidence."
+  - id: c5
+    front: "Unanswerable question"
+    back: "If a needed marginal is missing, say so and name it; do not borrow another group's number."
+  - id: c6
+    front: "pd.crosstab normalize"
+    back: "'all' = joint; 'index' = rows sum to 1, p(y | x); 'columns' = columns sum to 1, p(x | y)."

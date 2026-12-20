@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "chi2 (feature selection)"
+    back: "For non-negative counts and a class target; on measurements the score scales with the units."
+  - id: c2
+    front: "f_classif"
+    back: "ANOVA F of a continuous feature across classes: between-class over within-class variance."
+  - id: c3
+    front: "mutual_info_classif"
+    back: "Any dependence, also non-linear; an estimate, so set random_state."
+  - id: c4
+    front: "Pearson correlation with a class label"
+    back: "Only for binary or numeric targets; with 3+ classes the result depends on how classes are numbered."
+  - id: c5
+    front: "Jaccard index of two feature sets"
+    back: "|A ∩ B| / |A ∪ B|: a quick check that selection is stable."
+  - id: c6
+    front: "Selection inside cross-validation"
+    back: "make_pipeline(scaler, SelectKBest(...), model) and cross-validate the pipeline."

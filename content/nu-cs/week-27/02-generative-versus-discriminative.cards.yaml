@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Generative classifier"
+    back: "Learns p(y) and p(x | y), i.e. the joint; classifies with Bayes' rule. Examples: naive Bayes, HMMs, GANs."
+  - id: c2
+    front: "Discriminative classifier"
+    back: "Learns p(y | x) (logistic regression) or only a boundary (SVM); no model of p(x)."
+  - id: c3
+    front: "What p(x) gives you"
+    back: "Sampling, summing out missing features, outlier scores."
+  - id: c4
+    front: "Ng and Jordan (2001)"
+    back: "Naive Bayes nears its best error with fewer examples; logistic regression ends lower with more data."
+  - id: c5
+    front: "Log loss"
+    back: "−(1/n) Σ [y log p̂ + (1 − y) log(1 − p̂)]: the negative log-likelihood per example."
+  - id: c6
+    front: "MSE and likelihood"
+    back: "Squared error = Gaussian negative log-likelihood plus a constant."

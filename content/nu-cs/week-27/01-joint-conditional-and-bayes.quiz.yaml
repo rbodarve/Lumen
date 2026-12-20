@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which numbers do you need to compute the joint probability p(x, y)?"
+    choices:
+      - "The marginal p(x) and the conditional p(y | x)"
+      - "The two conditionals p(y | x) and p(x | y)"
+      - "The conditional p(y | x) and its complement"
+      - "Only the conditional p(y | x)"
+    answer: 0
+    explain: "Product rule: p(x, y) = p(x) · p(y | x)."
+
+  - id: q2
+    type: mcq
+    prompt: "A story gives p(lake) = 0.6 and p(gold | mountain) = 0.3 and asks for p(mountain, gold). What is the right reply?"
+    choices:
+      - "It cannot be computed: p(mountain) is missing"
+      - "0.18, the product of 0.3 and the lake share 0.6"
+      - "0.12, the product of 0.3 and the rest share 0.4"
+      - "0.3, which is the given conditional itself"
+    answer: 0
+    explain: "Only p(mountain) + p(cave) = 0.4 is known, so the joint lies anywhere from 0 to 0.12."
+
+  - id: q3
+    type: mcq
+    prompt: "p(Math | Grade 8) = 0.8 and p(Science | Grade 8) = 0.2. What is 0.8 × 0.2 = 0.16?"
+    choices:
+      - "A number with no meaning: the two conditionals add up to 1"
+      - "The joint probability of Grade 8 and Science"
+      - "The probability of a Grade 8 student choosing both subjects"
+      - "The marginal probability of Science"
+    answer: 0
+    explain: "A joint needs p(Grade 8), which the story does not give."
+
+  - id: q4
+    type: mcq
+    prompt: "p(clothing | teen) = 0.5, p(clothing | adult) = 0.3, p(teen) = 0.4. What is p(teen | clothing)?"
+    choices:
+      - "About 0.53"
+      - "0.50"
+      - "0.20"
+      - "About 0.38"
+    answer: 0
+    explain: "0.4 × 0.5 / (0.6 × 0.3 + 0.4 × 0.5) = 0.20 / 0.38."
+
+  - id: q5
+    type: mcq
+    prompt: "An answer reports p(carnivore | night) = 0.70 by repeating p(night | carnivore) = 0.70, and Bayes also gives 0.70. What do you conclude?"
+    choices:
+      - "The number is right, but the method is not shown to be"
+      - "The method is right, because the number is right"
+      - "p(A | B) always equals p(B | A)"
+      - "The story contains an error"
+    answer: 0
+    explain: "Change p(carnivore) to 0.3 and Bayes gives 0.60, while the repeated number stays 0.70."
+
+  - id: q6
+    type: short
+    prompt: "Which normalize value of pd.crosstab makes each row sum to 1, giving p(y | x) with x as the rows?"
+    answer: ["index", "'index'", "\"index\""]
+    explain: "normalize='all' gives the joint, 'index' the row conditionals, 'columns' the column conditionals."

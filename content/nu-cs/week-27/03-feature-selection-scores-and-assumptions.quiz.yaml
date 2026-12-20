@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "You multiply a continuous feature by 10 (a change of unit). What happens to its chi2 score?"
+    choices:
+      - "It becomes 10 times larger"
+      - "It stays the same"
+      - "It becomes 10 times smaller"
+      - "It becomes 100 times larger"
+    answer: 0
+    explain: "chi2 treats values as counts, so the score scales with the numbers. Use it for count data."
+
+  - id: q2
+    type: mcq
+    prompt: "Which filter score suits a continuous feature and a target with three classes?"
+    choices:
+      - "f_classif, the ANOVA F score"
+      - "Pearson correlation with the class code"
+      - "chi2 on the raw measurements"
+      - "VarianceThreshold on the raw feature"
+    answer: 0
+    explain: "F asks whether the class means differ, whatever the classes are called."
+
+  - id: q3
+    type: mcq
+    prompt: "Swapping the names of classes 0 and 1 changes which features have the highest Pearson correlation with the label. Why?"
+    choices:
+      - "Class codes are names, so their order has no meaning"
+      - "Pearson correlation is undefined for whole numbers"
+      - "Swapping the names changes the wines themselves"
+      - "Correlation only works with exactly two classes"
+    answer: 0
+    explain: "Correlation treats 0, 1, 2 as amounts. For three or more classes use f_classif or mutual information."
+
+  - id: q4
+    type: mcq
+    prompt: "Two selectors pick {a, b, c, d, e} and {a, b, c, d, f}. What is the Jaccard index of the two sets?"
+    choices:
+      - "4/6, about 0.67"
+      - "4/5, which is 0.8"
+      - "5/6, about 0.83"
+      - "1/6, about 0.17"
+    answer: 0
+    explain: "Intersection 4, union 6."
+
+  - id: q5
+    type: multi
+    prompt: "Which practices give an honest score for a model that uses feature selection?"
+    choices:
+      - "Put the selector in a pipeline and cross-validate the pipeline"
+      - "Judge a wrapper's subsets on held-out data, as RFECV does"
+      - "Select on all rows, then cross-validate only the model"
+      - "Keep the subset with the best training-set score"
+    answer: [0, 1]
+    explain: "Selecting with all labels leaks them into every fold."
+
+  - id: q6
+    type: mcq
+    prompt: "Why does SelectFromModel keep 6 wine features when RFE keeps 5?"
+    choices:
+      - "It keeps features above the mean importance, not a fixed count"
+      - "It uses a different random forest that has many more trees"
+      - "It always keeps one extra feature as a reserve"
+      - "It removes features one at a time, starting from the bottom"
+    answer: 0
+    explain: "Pass max_features to cap the count, or change threshold."

@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does a generative classifier such as naive Bayes learn?"
+    choices:
+      - "The joint distribution, as p(y) and p(x | y)"
+      - "Only the conditional p(y | x)"
+      - "Only a decision boundary, with no probabilities"
+      - "Only the marginal p(x) of the features"
+    answer: 0
+    explain: "It classifies by Bayes' rule: the class with the largest p(y) · p(x | y)."
+
+  - id: q2
+    type: multi
+    prompt: "Which tasks does knowing p(x) make possible for a generative model?"
+    choices:
+      - "Sampling new examples of a class"
+      - "Summing out a missing feature"
+      - "Flagging rows with very low p(x) as outliers"
+      - "Reaching a lower error than any other model with plenty of data"
+    answer: [0, 1, 2]
+    explain: "With plenty of data, discriminative models usually reach the lower error."
+
+  - id: q3
+    type: mcq
+    prompt: "What is the accurate version of 'discriminative models make no assumptions'?"
+    choices:
+      - "They make no assumption about the distribution p(x)"
+      - "They make no assumption of any kind"
+      - "They assume all features are independent"
+      - "They assume the classes are equally common"
+    answer: 0
+    explain: "Logistic regression still assumes linear log-odds; k-NN assumes nearby points share labels."
+
+  - id: q4
+    type: mcq
+    prompt: "Minimising the log loss of a classifier is the same as what?"
+    choices:
+      - "Maximising the likelihood of the observed labels"
+      - "Maximising the accuracy on the training set"
+      - "Minimising the number of features"
+      - "Minimising the variance of the predictions"
+    answer: 0
+    explain: "Log loss is the negative log-likelihood divided by n."
+
+  - id: q5
+    type: mcq
+    prompt: "Squared error is the negative log-likelihood (up to a constant) under which noise assumption?"
+    choices:
+      - "Gaussian noise around the prediction"
+      - "Uniform noise between two limits"
+      - "Noise that follows a Bernoulli distribution"
+      - "No noise at all in the targets"
+    answer: 0
+    explain: "The Gaussian density has the squared difference in its exponent."
+
+  - id: q6
+    type: mcq
+    prompt: "Why does the deck's four-row example give the same p(y | x) for both families?"
+    choices:
+      - "With one discrete feature, both just memorise the count table"
+      - "Generative and discriminative models always agree"
+      - "The table has no examples of class 1"
+      - "Bayes' rule does not apply to discrete features"
+    answer: 0
+    explain: "They differ once a generative model simplifies, for example naive Bayes' independence assumption."

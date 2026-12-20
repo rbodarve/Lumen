@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Bayes' rule for any number of groups
+    minutes: 15
+    prompt: |
+      Write `posterior(prior, likelihood)`. `prior` maps each group x to p(x) and `likelihood` maps each group x to
+      p(y | x) for one observed outcome y. Return a dict mapping each group x to p(x | y). If a group in `prior` has no
+      entry in `likelihood`, raise `KeyError`: the question cannot be answered.
+    starter: |
+      def posterior(prior, likelihood):
+          return dict(likelihood)
+    checks:
+      - name: "story 7: teens given clothing"
+        code: |
+          post = student.posterior({"adult": 0.6, "teen": 0.4}, {"adult": 0.3, "teen": 0.5})
+          assert abs(post["teen"] - 0.2 / 0.38) < 1e-12
+          assert abs(sum(post.values()) - 1) < 1e-12
+      - name: "story 10 with 30% carnivores"
+        code: |
+          post = student.posterior({"herb": 0.7, "carn": 0.3}, {"herb": 0.2, "carn": 0.7})
+          assert abs(post["carn"] - 0.6) < 1e-12
+      - name: "a missing likelihood raises KeyError"
+        code: |
+          try:
+              student.posterior({"lake": 0.6, "mountain": 0.25, "cave": 0.15}, {"lake": 0.5, "mountain": 0.3})
+          except KeyError:
+              pass
+          else:
+              raise AssertionError("no error for a missing p(y | cave)")
+    hints:
+      - "First the evidence: p_y = sum(prior[x] * likelihood[x] for x in prior)."
+      - "Indexing likelihood[x] raises KeyError by itself when x is missing."
+    solution: |
+      ```python
+      def posterior(prior, likelihood):
+          p_y = sum(prior[x] * likelihood[x] for x in prior)
+          return {x: prior[x] * likelihood[x] / p_y for x in prior}
+      ```
+      The starter repeats the given conditionals, which is the mistake in story 7. In story 10 with 30% carnivores it
+      gives 0.7 instead of 0.6.
+
+  - id: e2
+    title: Joint and conditional tables from observations
+    minutes: 15
+    prompt: |
+      Write `tables(pairs)`. `pairs` is a list of observed (x, y) tuples. Return two dicts keyed by (x, y): the joint
+      p(x, y), and the conditional p(y | x). Include only pairs that were observed at least once. Use only the standard
+      library.
+    starter: |
+      from collections import Counter
+
+
+      def tables(pairs):
+          c = Counter(pairs)
+          joint = {k: v / len(pairs) for k, v in c.items()}
+          return joint, dict(joint)
+    checks:
+      - name: "the lecture example"
+        code: |
+          joint, cond = student.tables([(1, 0), (1, 0), (2, 0), (2, 1)])
+          assert joint == {(1, 0): 0.5, (2, 0): 0.25, (2, 1): 0.25}
+          assert cond == {(1, 0): 1.0, (2, 0): 0.5, (2, 1): 0.5}
+      - name: "conditionals sum to 1 for each x"
+        code: |
+          pairs = [("a", 1), ("a", 2), ("a", 2), ("b", 1), ("c", 3), ("c", 3), ("c", 1)]
+          joint, cond = student.tables(pairs)
+          for x in "abc":
+              assert abs(sum(v for (xx, _), v in cond.items() if xx == x) - 1) < 1e-12
+          assert abs(sum(joint.values()) - 1) < 1e-12
+    hints:
+      - "Count the pairs, and separately count each x: Counter(x for x, _ in pairs)."
+      - "p(y | x) = count(x, y) / count(x)."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def tables(pairs):
+          c = Counter(pairs)
+          cx = Counter(x for x, _ in pairs)
+          n = len(pairs)
+          joint = {k: v / n for k, v in c.items()}
+          cond = {(x, y): v / cx[x] for (x, y), v in c.items()}
+          return joint, cond
+      ```
+      The conditional divides by the count of its own x, not by the total. That is the whole difference between the
+      two tables.
