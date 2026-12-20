@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An untrained 10-class classifier gives nearly equal probabilities. What cross-entropy loss should it show?"
+    choices:
+      - "About 2.3, which is ln 10"
+      - "About 0.1, which is 1/10"
+      - "About 10, the class count"
+      - "Exactly 0, before training"
+    answer: 0
+    explain: "−ln(1/10) = ln 10 ≈ 2.30."
+  - id: q2
+    type: mcq
+    prompt: "What does from_logits=True tell SparseCategoricalCrossentropy?"
+    choices:
+      - "The model outputs raw scores; the loss applies softmax"
+      - "The labels are one-hot vectors, not integers"
+      - "The model already ends with a softmax layer"
+      - "The loss should ignore the bias terms"
+    answer: 0
+    explain: "This is the numerically stable arrangement."
+  - id: q3
+    type: mcq
+    prompt: "What does Dropout(0.2) do?"
+    choices:
+      - "Zeroes a random 20% of the outputs, in training only"
+      - "Deletes 20% of the training images each epoch"
+      - "Removes the 20% smallest weights after training"
+      - "Lowers the learning rate by 20% each epoch"
+    answer: 0
+    explain: "It is a regulariser; it is off during evaluation."
+  - id: q4
+    type: mcq
+    prompt: "Why should model choices be made on a validation set rather than the test set?"
+    choices:
+      - "Repeated test-set looks make it part of model selection"
+      - "The test set is too small to compute accuracy on"
+      - "Keras cannot evaluate a model on the test set"
+      - "Validation sets always give higher accuracy"
+    answer: 0
+    explain: "Then test accuracy no longer estimates performance on new data."
+  - id: q5
+    type: short
+    prompt: "In PyTorch, which method call switches dropout off before testing?"
+    answer: ["model.eval()", "eval()", ".eval()", "model.eval"]
+    explain: "model.train() switches it back on."
+  - id: q6
+    type: mcq
+    prompt: "Which statement about TensorFlow 2 is correct?"
+    choices:
+      - "It runs eagerly by default; graphs come from tf.function"
+      - "It is written entirely in Python, end to end"
+      - "It always builds a static graph before running"
+      - "It was first released by Google Brain in 2019"
+    answer: 0
+    explain: "Its core is C++; it was first released in 2015."

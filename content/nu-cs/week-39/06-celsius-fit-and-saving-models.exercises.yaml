@@ -1,0 +1,100 @@
+exercises:
+  - id: e1
+    title: Least squares and scaled gradient descent
+    minutes: 12
+    prompt: |
+      Write `lstsq_line(x, y)`, returning `(w, b)` for the least-squares line y ≈ w·x + b. Then write
+      `gd_scaled(x, y, lr=0.1, epochs=200)`: standardise x to mean 0 and standard deviation 1, run plain gradient
+      descent on mean squared error from w = b = 0, and return `(w, b)` converted back to the original x scale.
+    starter: |
+      import numpy as np
+
+      def lstsq_line(x, y):
+          return 1.8, 32.0
+
+      def gd_scaled(x, y, lr=0.1, epochs=200):
+          w = b = 0.0
+          for _ in range(epochs):
+              e = w * x + b - y
+              w -= lr * 2 * (e * x).mean()
+              b -= lr * 2 * e.mean()
+          return w, b
+    checks:
+      - name: "the notebook's data"
+        code: |
+          import numpy as np
+          c = np.array([-40, -10, 0, 8, 15, 22, 38], dtype=float)
+          f = np.array([-40, 14, 32, 46, 59, 72, 100], dtype=float)
+          w, b = student.lstsq_line(c, f)
+          assert abs(w - 1.7979491) < 1e-6 and abs(b - 31.9525256) < 1e-6
+          w2, b2 = student.gd_scaled(c, f)
+          assert abs(w2 - w) < 1e-6 and abs(b2 - b) < 1e-4
+    hints:
+      - "`np.linalg.lstsq(np.c_[x, np.ones_like(x)], y, rcond=None)[0]` gives (w, b)."
+      - "If xs = (x − μ)/σ and y ≈ ws·xs + bs, then w = ws/σ and b = bs − ws·μ/σ."
+    solution: |
+      ```python
+      import numpy as np
+
+      def lstsq_line(x, y):
+          w, b = np.linalg.lstsq(np.c_[x, np.ones_like(x)], y, rcond=None)[0]
+          return float(w), float(b)
+
+      def gd_scaled(x, y, lr=0.1, epochs=200):
+          mu, sd = x.mean(), x.std()
+          xs = (x - mu) / sd
+          w = b = 0.0
+          for _ in range(epochs):
+              e = w * xs + b - y
+              w -= lr * 2 * (e * xs).mean()
+              b -= lr * 2 * e.mean()
+          return w / sd, b - w * mu / sd
+      ```
+
+  - id: e2
+    title: Save and restore a checkpoint
+    minutes: 10
+    prompt: |
+      Write `save_checkpoint(path, params, opt_state, epoch)` and `load_checkpoint(path)`. `params` and `opt_state` are
+      dicts from names to NumPy arrays. Store everything in one `.npz` file with `np.savez` (prefix the keys, for
+      example `p_` and `o_`, so the two dicts can be told apart). `load_checkpoint` returns `(params, opt_state, epoch)`
+      with the same keys, arrays and an int epoch. Load with `allow_pickle=False`.
+    starter: |
+      import numpy as np
+
+      def save_checkpoint(path, params, opt_state, epoch):
+          np.savez(path, **params)
+
+      def load_checkpoint(path):
+          d = np.load(path)
+          return dict(d), {}, 0
+    checks:
+      - name: "round trip"
+        code: |
+          import numpy as np, os, tempfile
+          params = {"W1": np.arange(6.0).reshape(2, 3), "b1": np.array([0.5, -0.5])}
+          opt = {"m_W1": np.ones((2, 3)), "v_W1": np.full((2, 3), 2.0)}
+          path = os.path.join(tempfile.mkdtemp(), "ckpt.npz")
+          student.save_checkpoint(path, params, opt, 7)
+          p, o, e = student.load_checkpoint(path)
+          assert e == 7 and isinstance(e, int)
+          assert set(p) == set(params) and set(o) == set(opt)
+          assert all(np.array_equal(p[k], params[k]) for k in params)
+          assert all(np.array_equal(o[k], opt[k]) for k in opt)
+    hints:
+      - "Store the epoch as an array too: `epoch=np.array(epoch)`, and read it back with `int(...)`."
+    solution: |
+      ```python
+      import numpy as np
+
+      def save_checkpoint(path, params, opt_state, epoch):
+          data = {"p_" + k: v for k, v in params.items()}
+          data.update({"o_" + k: v for k, v in opt_state.items()})
+          np.savez(path, epoch=np.array(epoch), **data)
+
+      def load_checkpoint(path):
+          with np.load(path, allow_pickle=False) as d:
+              params = {k[2:]: d[k] for k in d.files if k.startswith("p_")}
+              opt = {k[2:]: d[k] for k in d.files if k.startswith("o_")}
+              return params, opt, int(d["epoch"])
+      ```

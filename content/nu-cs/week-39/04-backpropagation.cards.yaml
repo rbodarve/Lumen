@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Error δ of a unit"
+    back: "∂L/∂z, the loss derivative with respect to its pre-activation."
+  - id: c2
+    front: "Output δ, sigmoid + cross-entropy"
+    back: "a − y."
+  - id: c3
+    front: "Backward step"
+    back: "δ(l) = (W(l+1)ᵀ δ(l+1)) ⊙ g′(z(l))."
+  - id: c4
+    front: "Weight gradient"
+    back: "∂L/∂W = δ (receiving) × aᵀ (sending); ∂L/∂b = δ."
+  - id: c5
+    front: "Cost of backpropagation"
+    back: "One forward plus one backward pass for all gradients."
+  - id: c6
+    front: "Backprop in PyTorch"
+    back: "Reverse-mode autodiff: loss.backward()."

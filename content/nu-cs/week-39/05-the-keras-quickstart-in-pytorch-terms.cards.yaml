@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Initial loss of a K-class classifier"
+    back: "About ln K (2.30 for 10 classes)."
+  - id: c2
+    front: "from_logits=True / nn.CrossEntropyLoss"
+    back: "The model outputs logits; the loss applies softmax."
+  - id: c3
+    front: "Sparse categorical cross-entropy"
+    back: "Labels are integers, not one-hot vectors."
+  - id: c4
+    front: "Dropout(p)"
+    back: "Zeroes a random fraction p of outputs during training only."
+  - id: c5
+    front: "Validation vs test set"
+    back: "Validation for decisions; test once at the end."
+  - id: c6
+    front: "PyTorch training step"
+    back: "zero_grad, forward, loss, backward, step."
+  - id: c7
+    front: "model.train() / model.eval()"
+    back: "Switch dropout (and batch norm) between training and evaluation."

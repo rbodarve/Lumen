@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Dense(units=1, input_shape=[1]) trained with squared error is equivalent to what?"
+    choices:
+      - "Linear regression with one weight and one bias"
+      - "Logistic regression with a sigmoid output"
+      - "A two-layer network with a hidden layer"
+      - "A lookup table of the training examples"
+    answer: 0
+    explain: "ŷ = w·C + b, fitted by least squares."
+  - id: q2
+    type: mcq
+    prompt: "Why can no line fit the notebook's seven Celsius/Fahrenheit pairs exactly?"
+    choices:
+      - "Some targets are rounded, such as 46 for 46.4"
+      - "The rule between them is not linear at all"
+      - "There are too few examples for a line"
+      - "The −40 point is an outlier in the data"
+    answer: 0
+    explain: "8, 22 and 38 °C have rounded Fahrenheit values."
+  - id: q3
+    type: mcq
+    prompt: "With unscaled Celsius inputs, plain gradient descent gets w close quickly but b slowly. Why?"
+    choices:
+      - "The loss is steep in w and flat in b, and one rate must suit both"
+      - "The bias has no gradient until the weight has converged"
+      - "Gradient descent updates only one parameter per step"
+      - "The bias is initialised far from zero by default"
+    answer: 0
+    explain: "Scale the input or use an adaptive optimiser such as Adam."
+  - id: q4
+    type: mcq
+    prompt: "You saved weights only (.weights.h5). What must you do before load_weights?"
+    choices:
+      - "Rebuild the same architecture in code"
+      - "Recompile the model with a new optimiser"
+      - "Convert the file to the .keras format"
+      - "Retrain the model for one epoch"
+    answer: 0
+    explain: "The file contains numbers, not the model's structure."
+  - id: q5
+    type: short
+    prompt: "Which torch.load argument refuses arbitrary pickled objects, so a model file cannot run code?"
+    answer: ["weights_only=True", "weights_only", "weights_only = True"]
+    explain: "Prefer tensor-only formats such as safetensors for shared files."
+  - id: q6
+    type: mcq
+    prompt: "What must a checkpoint contain to resume training exactly where it stopped?"
+    choices:
+      - "The model weights and the optimiser state"
+      - "The model weights and the test accuracy"
+      - "The architecture code and the dataset"
+      - "Only the weights of the last layer"
+    answer: 0
+    explain: "Adam keeps running averages per parameter; without them training restarts differently."

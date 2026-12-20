@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Celsius model, least squares"
+    back: "w ≈ 1.798, b ≈ 31.95 on the notebook's rounded data."
+  - id: c2
+    front: "Why unscaled inputs slow gradient descent"
+    back: "Very different curvature per parameter; one learning rate fits none well."
+  - id: c3
+    front: "Two fixes for badly scaled inputs"
+    back: "Standardise the inputs, or use an adaptive optimiser (Adam)."
+  - id: c4
+    front: "Weights-only vs whole-model save"
+    back: "Weights only: rebuild architecture first. Whole model: architecture, weights, optimiser."
+  - id: c5
+    front: "Resuming training"
+    back: "Needs model weights, optimiser state and the epoch."
+  - id: c6
+    front: "Loading untrusted model files"
+    back: "Pickle can run code; use weights_only=True or safetensors."

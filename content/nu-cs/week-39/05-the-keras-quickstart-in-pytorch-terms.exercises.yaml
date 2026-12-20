@@ -1,0 +1,83 @@
+exercises:
+  - id: e1
+    title: Sanity checks before training
+    minutes: 8
+    prompt: |
+      Write `expected_initial_loss(k)`, the cross-entropy of a k-class model that gives every class equal
+      probability. Then write `sparse_ce(logits, labels)`: the mean cross-entropy over a batch, where `logits` has
+      shape (N, k) and `labels` is an integer array of length N. Compute it stably.
+    starter: |
+      import numpy as np
+
+      def expected_initial_loss(k):
+          return 1 / k
+
+      def sparse_ce(logits, labels):
+          p = np.exp(logits) / np.exp(logits).sum(axis=1, keepdims=True)
+          return float(-np.log(p[:, labels]).mean())
+    checks:
+      - name: "values"
+        code: |
+          import numpy as np
+          assert abs(student.expected_initial_loss(10) - np.log(10)) < 1e-12
+          z = np.zeros((4, 10))
+          assert abs(student.sparse_ce(z, np.array([0, 3, 7, 9])) - np.log(10)) < 1e-12
+          z = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, -1.0]])
+          want = np.mean([-np.log(np.exp(2.0) / np.exp([2.0, 1.0, 0.1]).sum()),
+                          -np.log(np.exp(2.5) / np.exp([0.5, 2.5, -1.0]).sum())])
+          assert abs(student.sparse_ce(z, np.array([0, 1])) - want) < 1e-12
+      - name: "stable"
+        code: |
+          import numpy as np
+          assert abs(student.sparse_ce(np.array([[1000.0, 0.0]]), np.array([1])) - 1000.0) < 1e-9
+    hints:
+      - "Pick each row's own label with `logits[np.arange(N), labels]`; `p[:, labels]` picks a whole N×N block."
+      - "loss = logsumexp(row) − row[label]; subtract the row max inside logsumexp."
+    solution: |
+      ```python
+      import numpy as np
+
+      def expected_initial_loss(k):
+          return float(np.log(k))
+
+      def sparse_ce(logits, labels):
+          m = logits.max(axis=1, keepdims=True)
+          lse = (m + np.log(np.exp(logits - m).sum(axis=1, keepdims=True)))[:, 0]
+          return float((lse - logits[np.arange(len(labels)), labels]).mean())
+      ```
+
+  - id: e2
+    title: Inverted dropout
+    minutes: 10
+    prompt: |
+      Keras and PyTorch implement **inverted dropout**: in training, each value is zeroed with probability p and the
+      survivors are divided by (1 − p), so the expected value is unchanged; in evaluation, the input passes through
+      untouched. Write `dropout(a, p, training, rng)`, where `rng` is a `np.random.Generator`; draw the keep mask with
+      `rng.random(a.shape) >= p`.
+    starter: |
+      import numpy as np
+
+      def dropout(a, p, training, rng):
+          return a * (rng.random(a.shape) >= p)
+    checks:
+      - name: "training and evaluation"
+        code: |
+          import numpy as np
+          a = np.ones((1000, 100))
+          out = student.dropout(a, 0.2, True, np.random.default_rng(0))
+          assert abs((out == 0).mean() - 0.2) < 0.01
+          assert np.allclose(out[out != 0], 1 / 0.8)
+          assert abs(out.mean() - 1.0) < 0.01
+          assert np.array_equal(student.dropout(a, 0.2, False, np.random.default_rng(0)), a)
+    hints:
+      - "Multiply by the mask, divide by (1 − p), and return `a` unchanged when not training."
+    solution: |
+      ```python
+      import numpy as np
+
+      def dropout(a, p, training, rng):
+          if not training:
+              return a
+          keep = rng.random(a.shape) >= p
+          return a * keep / (1 - p)
+      ```

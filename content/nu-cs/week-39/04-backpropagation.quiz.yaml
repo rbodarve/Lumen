@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "For a sigmoid output a with cross-entropy loss and target y, what is δ = ∂L/∂z?"
+    choices:
+      - "a − y"
+      - "(a − y) · a(1 − a)"
+      - "y · log a"
+      - "(a − y)²"
+    answer: 0
+    explain: "The σ′ factor cancels against the log loss."
+  - id: q2
+    type: mcq
+    prompt: "How is the hidden error δ1 computed from the output error δ2?"
+    choices:
+      - "(W2ᵀ δ2) ⊙ g′(z1)"
+      - "(W2 δ2) + g′(z2)"
+      - "(W1ᵀ δ2) ⊙ g(a1)"
+      - "g′(W1ᵀ δ2 + b1)"
+    answer: 0
+    explain: "Send the error back along the weights, then scale by each unit's sensitivity."
+  - id: q3
+    type: mcq
+    prompt: "What is the gradient of the loss with respect to the weight from hidden unit j to output unit i?"
+    choices:
+      - "δ2[i] · a1[j]"
+      - "δ1[j] · a2[i]"
+      - "a1[j] · a2[i]"
+      - "δ2[i] / a1[j]"
+    answer: 0
+    explain: "Error of the receiving unit times activation of the sending unit."
+  - id: q4
+    type: mcq
+    prompt: "Why is backpropagation far cheaper than nudging each weight and rerunning the network?"
+    choices:
+      - "One backward pass reuses each δ for every weight"
+      - "It skips the forward pass and only goes backward"
+      - "It updates only the weights of the output layer"
+      - "It uses integer arithmetic instead of floating point"
+    answer: 0
+    explain: "Two passes instead of one pass per weight."
+  - id: q5
+    type: short
+    prompt: "A hidden sigmoid unit is saturated, so g′(z) ≈ 0. How much blame (δ) does it receive, roughly?"
+    answer: ["none", "almost none", "0", "zero", "nearly zero", "about zero"]
+    explain: "The ⊙ g′(z) factor removes it; this is the vanishing gradient at work."
+  - id: q6
+    type: mcq
+    prompt: "What is a gradient check?"
+    choices:
+      - "Comparing backprop gradients with finite-difference estimates"
+      - "Checking that all gradients are positive before an update"
+      - "Clipping gradients that exceed a fixed size"
+      - "Plotting the training loss after each epoch"
+    answer: 0
+    explain: "A mismatch reveals a bug in the backward pass."
