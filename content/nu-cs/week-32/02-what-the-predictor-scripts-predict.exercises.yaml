@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: Genre strings to a 0/1 matrix
+    minutes: 10
+    prompt: |
+      Write `genre_matrix(strings)`. Each string lists genres separated by commas, with optional spaces. Return a
+      pair `(classes, Y)`: the sorted list of distinct genre names, and a 0/1 NumPy array with one row per string and
+      one column per genre.
+    starter: |
+      import numpy as np
+
+
+      def genre_matrix(strings):
+          classes = sorted(set(strings))
+          Y = np.array([[int(s == c) for c in classes] for s in strings])
+          return classes, Y
+    checks:
+      - name: "order and spaces do not matter"
+        code: |
+          import numpy as np
+          classes, Y = student.genre_matrix(["Drama, Crime", "Comedy,Drama", "Crime, Drama"])
+          assert list(classes) == ["Comedy", "Crime", "Drama"]
+          assert np.array_equal(np.asarray(Y), [[0, 1, 1], [1, 0, 1], [0, 1, 1]])
+    hints:
+      - "Split each string on commas and strip the spaces before collecting the names."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def genre_matrix(strings):
+          sets = [{g.strip() for g in s.split(",") if g.strip()} for s in strings]
+          classes = sorted(set().union(*sets))
+          Y = np.array([[int(c in s) for c in classes] for s in sets])
+          return classes, Y
+      ```
+      The starter treats each whole string as one class, exactly as `model-training.py` does: "Drama, Crime" and
+      "Crime, Drama" become two different classes.
+
+  - id: e2
+    title: Is the score calibrated?
+    minutes: 15
+    prompt: |
+      Write `hit_rate_by_bin(scores, correct, edges)`. `scores` are confidence values, `correct` says whether each
+      prediction was right, and `edges` are bin boundaries such as [0, 0.5, 1.0]. Return a list with, for each bin
+      [edges[i], edges[i+1]), the share of correct predictions among scores in that bin, or None if the bin is empty.
+      Put a score equal to the last edge in the last bin.
+    starter: |
+      import numpy as np
+
+
+      def hit_rate_by_bin(scores, correct, edges):
+          s = np.asarray(scores, float)
+          return [float(s[(s >= lo) & (s < hi)].mean()) if ((s >= lo) & (s < hi)).any() else None
+                  for lo, hi in zip(edges[:-1], edges[1:])]
+    checks:
+      - name: "two bins"
+        code: |
+          scores = [0.2, 0.3, 0.6, 0.7, 0.9, 1.0]
+          correct = [False, True, True, True, False, True]
+          assert student.hit_rate_by_bin(scores, correct, [0, 0.5, 1.0]) == [0.5, 0.75]
+      - name: "empty bin"
+        code: |
+          assert student.hit_rate_by_bin([0.9], [True], [0, 0.5, 1.0]) == [None, 1.0]
+    hints:
+      - "Average the correct flags inside the bin, not the scores."
+      - "For the last bin, use <= for the upper edge."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def hit_rate_by_bin(scores, correct, edges):
+          s = np.asarray(scores, float)
+          c = np.asarray(correct, bool)
+          out = []
+          for i, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
+              last = i == len(edges) - 2
+              m = (s >= lo) & ((s <= hi) if last else (s < hi))
+              out.append(float(c[m].mean()) if m.any() else None)
+          return out
+      ```
+      The starter averages the scores themselves, which only restates the scores. Calibration compares them with
+      outcomes: in a calibrated model, the hit rate in each bin is close to the scores in it.

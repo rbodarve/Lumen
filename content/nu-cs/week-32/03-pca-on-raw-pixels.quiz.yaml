@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "PCA runs on 50 posters flattened to 12,288 numbers each. How many components can have non-zero variance?"
+    choices:
+      - "At most 49"
+      - "At most 50"
+      - "At most 12,288"
+      - "Exactly 2, because n_components=2"
+    answer: 0
+    explain: "After centring, n rows span at most n − 1 directions."
+  - id: q2
+    type: mcq
+    prompt: "Why can standardizing every pixel weaken the real structure in a set of images?"
+    choices:
+      - "It gives near-constant noisy pixels as much weight as varied ones"
+      - "It converts colour images to greyscale before PCA"
+      - "It removes the mean, which holds most of the image information"
+      - "It changes the number of images in the data set"
+    answer: 0
+    explain: "In the simulation, PC1's share fell from 0.952 to 0.338 with the same structure."
+  - id: q3
+    type: mcq
+    prompt: "labels_dict.get(f\"train_data/{x}\", np.nan) returns NaN for every image. What happened?"
+    choices:
+      - "The CSV stores names in another form; the lookup fails quietly"
+      - "The images could not be read by OpenCV"
+      - "PCA dropped the label column before the plot was drawn"
+      - "np.nan is the stored label for posters with no genre"
+    answer: 0
+    explain: "Count the misses and raise an error when there are any."
+  - id: q4
+    type: multi
+    prompt: "Which statements about W = mean(R, G, B) are true?"
+    choices:
+      - "W is an exact linear combination of R, G and B"
+      - "PCA on R, G, B, W has at most three non-zero components"
+      - "W measures white paint in the poster"
+      - "Adding W makes the clustering more accurate"
+    answer: [0, 1]
+    explain: "A redundant column adds a zero eigenvalue and nothing else."
+  - id: q5
+    type: short
+    prompt: "What is a principal component of flattened images called when it is reshaped and shown as an image? (one word, 'eigen-' plus the object)"
+    answer: ["eigenposter", "eigenimage", "eigenface"]
+    explain: "Showing it tells the reader what each axis responds to."

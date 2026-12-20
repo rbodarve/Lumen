@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Two scripts write combined_data.csv with different columns. What is the main risk?"
+    choices:
+      - "A reader gets whichever layout the last script wrote"
+      - "The file becomes too large to load into pandas"
+      - "CSV files cannot store more than seven columns"
+      - "The second writer appends its rows to the first"
+    answer: 0
+    explain: "Readers assume one layout; the run order decides which they get."
+  - id: q2
+    type: mcq
+    prompt: "Version 2 of the predictor takes reference_data.iloc[:, :3] as 'the first 3 PCA components'. What does it get from super.py's file?"
+    choices:
+      - "imdb_id, r_mean and g_mean"
+      - "PC1, PC2 and PC3"
+      - "rating, year and cluster"
+      - "An empty frame, because the file has no PCA columns"
+    answer: 0
+    explain: "The raw columns come first; the PCs follow them."
+  - id: q3
+    type: mcq
+    prompt: "Why does saving StandardScaler, PCA and the model as one Pipeline help?"
+    choices:
+      - "They can never come from different runs or be loaded in the wrong order"
+      - "A Pipeline trains faster than the three steps on their own"
+      - "A Pipeline removes the need to scale the features"
+      - "Pickle files cannot store more than one object each"
+    answer: 0
+    explain: "One file, one fit: the parts always match."
+  - id: q4
+    type: mcq
+    prompt: "What does fitting a scikit-learn estimator on a DataFrame record?"
+    choices:
+      - "The column names, in feature_names_in_"
+      - "The file path of the CSV it came from"
+      - "The random seed used to sample the rows"
+      - "The git commit of the code that fitted it"
+    answer: 0
+    explain: "Later frames with other columns trigger a warning or an error."
+  - id: q5
+    type: multi
+    prompt: "Which habits prevent the file-contract bugs in the scratch scripts?"
+    choices:
+      - "Check the expected columns when a file is read, and stop with a clear message"
+      - "Give files specific, versioned names"
+      - "Save preprocessing and model as one object"
+      - "Catch every exception and return None"
+    answer: [0, 1, 2]
+    explain: "Silent fallbacks hide exactly these bugs."

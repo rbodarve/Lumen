@@ -1,0 +1,96 @@
+exercises:
+  - id: e1
+    title: Check the layout at the boundary
+    minutes: 10
+    prompt: |
+      Write `require_columns(df, expected)`. If any name in `expected` is not a column of `df`, raise a
+      `ValueError` whose message lists the missing names. Otherwise return `df[expected]`, so the columns come back
+      in the expected order and extra columns are dropped.
+    starter: |
+      def require_columns(df, expected):
+          return df.iloc[:, :len(expected)]
+    checks:
+      - name: "reorders and drops extras"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"imdb_id": ["tt1"], "g_mean": [2.0], "r_mean": [1.0], "PC1": [0.3]})
+          out = student.require_columns(df, ["r_mean", "g_mean"])
+          assert list(out.columns) == ["r_mean", "g_mean"]
+      - name: "missing column raises"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"r_mean": [1.0]})
+          try:
+              student.require_columns(df, ["r_mean", "cluster"])
+          except ValueError as e:
+              assert "cluster" in str(e)
+          else:
+              raise AssertionError("no error for a missing column")
+    hints:
+      - "Build the list of missing names with a comprehension over expected."
+    solution: |
+      ```python
+      def require_columns(df, expected):
+          missing = [c for c in expected if c not in df.columns]
+          if missing:
+              raise ValueError(f"missing columns: {missing}")
+          return df[expected]
+      ```
+      The starter is version 2's habit: take the first few columns by position and hope they are the right ones.
+
+  - id: e2
+    title: One pipeline, one file
+    minutes: 15
+    prompt: |
+      Write `fit_and_save(df, features, path)`. Fit a pipeline of `StandardScaler`, `PCA(n_components=0.8)` and
+      `KMeans(n_clusters=2, n_init=10, random_state=42)` on `df[features]`, save it with `joblib.dump` to `path`, and
+      return the fitted pipeline.
+    starter: |
+      import joblib
+      from sklearn.preprocessing import StandardScaler
+      from sklearn.decomposition import PCA
+      from sklearn.cluster import KMeans
+
+
+      def fit_and_save(df, features, path):
+          X = df[features]
+          scaler = StandardScaler().fit(X)
+          pca = PCA(n_components=0.8).fit(scaler.transform(X))
+          km = KMeans(n_clusters=2, n_init=10, random_state=42).fit(pca.transform(scaler.transform(X)))
+          joblib.dump(scaler, path)
+          joblib.dump(pca, path)
+          joblib.dump(km, path)
+          return km
+    checks:
+      - name: "the saved file predicts from raw features"
+        code: |
+          import joblib, os, tempfile
+          import numpy as np, pandas as pd
+          rng = np.random.default_rng(0)
+          df = pd.DataFrame(rng.normal(size=(100, 4)) * [10, 20, 30, 40] + 100, columns=list("rgbw"))
+          path = os.path.join(tempfile.mkdtemp(), "m.joblib")
+          model = student.fit_and_save(df, list("rgbw"), path)
+          loaded = joblib.load(path)
+          assert (loaded.predict(df[list("rgbw")]) == model.predict(df[list("rgbw")])).all()
+          assert list(loaded.feature_names_in_) == list("rgbw")
+    hints:
+      - "make_pipeline(StandardScaler(), PCA(...), KMeans(...)) gives one object with fit and predict."
+    solution: |
+      ```python
+      import joblib
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+      from sklearn.decomposition import PCA
+      from sklearn.cluster import KMeans
+
+
+      def fit_and_save(df, features, path):
+          model = make_pipeline(StandardScaler(), PCA(n_components=0.8),
+                                KMeans(n_clusters=2, n_init=10, random_state=42))
+          model.fit(df[features])
+          joblib.dump(model, path)
+          return model
+      ```
+      The starter saves three objects to the same path, so each dump overwrites the last and only k-means survives.
+      The loaded model then expects principal components, not raw features: the scratch scripts' problem in
+      miniature.

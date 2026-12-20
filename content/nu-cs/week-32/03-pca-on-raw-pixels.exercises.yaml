@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: Labels that must all match
+    minutes: 10
+    prompt: |
+      Write `map_labels(filenames, labels_dict, prefix="train_data/")`. Look up each file name with the prefix in
+      front. Return the list of labels. If any file has no label, raise `ValueError`, and put the number of missing
+      files in the message.
+    starter: |
+      import numpy as np
+
+
+      def map_labels(filenames, labels_dict, prefix="train_data/"):
+          return [labels_dict.get(prefix + name, np.nan) for name in filenames]
+    checks:
+      - name: "all present"
+        code: |
+          d = {"train_data/a.jpg": "x", "train_data/b.jpg": "y"}
+          assert student.map_labels(["a.jpg", "b.jpg"], d) == ["x", "y"]
+      - name: "missing raises with the count"
+        code: |
+          d = {"a.jpg": "x", "b.jpg": "y"}
+          try:
+              student.map_labels(["a.jpg", "b.jpg"], d)
+          except ValueError as e:
+              assert "2" in str(e)
+          else:
+              raise AssertionError("no error for missing labels")
+    hints:
+      - "Use .get without a default, so a missing key gives None."
+    solution: |
+      ```python
+      def map_labels(filenames, labels_dict, prefix="train_data/"):
+          labels = [labels_dict.get(prefix + name) for name in filenames]
+          missing = [n for n, lab in zip(filenames, labels) if lab is None]
+          if missing:
+              raise ValueError(f"{len(missing)} files have no label, e.g. {missing[:3]}")
+          return labels
+      ```
+      The starter is the notebook's lookup: a mismatch fills the column with NaN and nothing stops.
+
+  - id: e2
+    title: How many components are real?
+    minutes: 10
+    prompt: |
+      Write `n_nonzero_components(X, tol=1e-9)`. `X` has one row per image and one column per pixel. Centre the
+      columns and return how many singular values of the centred matrix are larger than `tol` times the largest one.
+    starter: |
+      import numpy as np
+
+
+      def n_nonzero_components(X, tol=1e-9):
+          # one component per pixel or per image, whichever is smaller
+          return min(np.asarray(X).shape)
+    checks:
+      - name: "20 images of 500 pixels"
+        code: |
+          import numpy as np
+          X = np.random.default_rng(0).normal(size=(20, 500))
+          assert student.n_nonzero_components(X) == 19
+      - name: "a redundant column"
+        code: |
+          import numpy as np
+          rgb = np.random.default_rng(1).normal(size=(100, 3))
+          rgbw = np.column_stack([rgb, rgb.mean(axis=1)])
+          assert student.n_nonzero_components(rgbw) == 3
+    hints:
+      - "np.linalg.svd(Xc, compute_uv=False) returns the singular values, largest first."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def n_nonzero_components(X, tol=1e-9):
+          Xc = np.asarray(X, float)
+          Xc = Xc - Xc.mean(axis=0)
+          s = np.linalg.svd(Xc, compute_uv=False)
+          return int((s > tol * s[0]).sum())
+      ```
+      Centring removes one direction, so 20 images give 19 components. The W column is a combination of R, G and B,
+      so it adds no fourth one.

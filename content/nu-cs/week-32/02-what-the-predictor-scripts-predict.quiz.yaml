@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The first predictor maps cluster 1 to Comedy, Family and Animation in a hand-written table. What is wrong?"
+    choices:
+      - "No data produced it; it is a guess shown as a prediction"
+      - "Python dictionaries cannot hold lists of strings as values"
+      - "Three genres per cluster is too many for k-means"
+      - "The table should be sorted alphabetically"
+    answer: 0
+    explain: "The saved model has two clusters, and genre alignment was weak (purity 0.337)."
+  - id: q2
+    type: mcq
+    prompt: "A classifier is trained on genre strings such as 'Drama, Crime'. What does each distinct string become?"
+    choices:
+      - "Its own class: one per genre combination"
+      - "Two separate labels, one per genre"
+      - "A numeric code ordered by popularity"
+      - "A missing value that the forest ignores"
+    answer: 0
+    explain: "Use one 0/1 column per genre (MultiLabelBinarizer) and a multi-label model."
+  - id: q3
+    type: mcq
+    prompt: "model-training.py fits three random forests on all rows and saves them. What is missing?"
+    choices:
+      - "Any held-out test of their errors on new posters"
+      - "Feature scaling, which random forests require"
+      - "A random seed, so the forests differ on every run"
+      - "A call to pickle the training data with the models"
+    answer: 0
+    explain: "Split before fitting, and report a baseline next to each score."
+  - id: q4
+    type: mcq
+    prompt: "Why is 1 / (1 + mean neighbour distance) not a confidence in the usual sense?"
+    choices:
+      - "Its scale is arbitrary and it was never checked against outcomes"
+      - "It can be larger than one for posters far from the data"
+      - "It uses five neighbours, and confidence needs at least ten"
+      - "Distances in PCA space are always zero"
+    answer: 0
+    explain: "Call it similarity, or calibrate it on held-out labelled posters."
+  - id: q5
+    type: mcq
+    prompt: "Which scikit-learn class finds nearest neighbours without inventing labels?"
+    choices:
+      - "NearestNeighbors"
+      - "KNeighborsClassifier"
+      - "KMeans"
+      - "LabelEncoder"
+    answer: 0
+    explain: "Fit it once at start-up and call kneighbors for each poster."

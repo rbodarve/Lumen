@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Rank limit of PCA"
+    back: "n centred rows give at most n − 1 non-zero components."
+  - id: c2
+    front: "Standardize pixels?"
+    back: "Usually no: pixels share one unit. Scale when units differ, not by habit."
+  - id: c3
+    front: "dict.get(key, np.nan) for labels"
+    back: "Fails silently. Count the misses and raise an error."
+  - id: c4
+    front: "Redundant feature in PCA"
+    back: "Adds one zero eigenvalue and no information."
+  - id: c5
+    front: "Eigenposter"
+    back: "A component reshaped to image size; shows what the axis responds to."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Hand-written cluster-to-label table"
+    back: "Not a model: derive each cluster's labels from the data and report their shares."
+  - id: c2
+    front: "Genre string as a class label"
+    back: "Each combination becomes a class. Use MultiLabelBinarizer and a multi-label model."
+  - id: c3
+    front: "Model with no held-out test"
+    back: "Its training-set fit says nothing about new data."
+  - id: c4
+    front: "Calibrated confidence"
+    back: "A score of 0.6 means about 60% of such predictions are right; check by binning held-out cases."
+  - id: c5
+    front: "NearestNeighbors vs KNeighborsClassifier"
+    back: "NearestNeighbors finds neighbours; the classifier needs real labels."

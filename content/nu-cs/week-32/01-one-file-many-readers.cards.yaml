@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "File contract"
+    back: "The layout a writer promises and a reader expects; check it where the file is read."
+  - id: c2
+    front: "Several scripts saving scaler.pkl"
+    back: "The last writer wins; the reader cannot tell which scaler it loaded."
+  - id: c3
+    front: "sklearn Pipeline saved with joblib"
+    back: "Scaler, PCA and model in one object, always fitted together."
+  - id: c4
+    front: "feature_names_in_"
+    back: "Column names recorded when an estimator is fitted on a DataFrame."
+  - id: c5
+    front: "Versioned file names"
+    back: "Name what is inside (version, seed, size) or keep a small JSON description next to the file."
