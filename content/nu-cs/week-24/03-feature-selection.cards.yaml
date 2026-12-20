@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Filter method"
+    back: "Ranks features by a statistic, no model: variance, correlation, F statistic, mutual information."
+  - id: c2
+    front: "Wrapper method"
+    back: "Searches feature subsets scored by a model: RFE, sequential forward/backward selection."
+  - id: c3
+    front: "Embedded method"
+    back: "Selection during training: Lasso (L1), tree importances with SelectFromModel."
+  - id: c4
+    front: "What VarianceThreshold is good for"
+    back: "Removing constant or near-constant columns; variance depends on units, not usefulness."
+  - id: c5
+    front: "Selection leakage"
+    back: "Choosing features with test rows included; fix with a Pipeline and cross-validation on training data."
+  - id: c6
+    front: "Test R² of a trained model"
+    back: "r2_score(y_test, model.predict(X_test)); not a new OLS fitted on the test set."

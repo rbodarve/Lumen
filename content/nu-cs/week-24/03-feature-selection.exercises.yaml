@@ -1,0 +1,96 @@
+exercises:
+  - id: e1
+    title: A correlation filter
+    minutes: 15
+    prompt: |
+      Write `top_k_by_correlation(columns, y, k)`. `columns` is a dict from feature name to a list of numbers, and `y` is the
+      target list. Compute the Pearson correlation of each feature with `y`. Rank the features by the **absolute** correlation,
+      largest first, and return the first `k` names. A constant column has no defined correlation: treat it as 0. Use only the
+      standard library.
+    starter: |
+      def top_k_by_correlation(columns, y, k):
+          return list(columns)[:k]
+    checks:
+      - name: "negative correlations count by size"
+        code: |
+          y = [1, 2, 3, 4, 5]
+          cols = {"noise": [3, 1, 4, 1, 5], "down": [10, 8, 6, 4, 2], "up": [1, 2, 3, 5, 4]}
+          assert student.top_k_by_correlation(cols, y, 2) == ["down", "up"]
+      - name: "constant column and units"
+        code: |
+          y = [2, 4, 5, 4, 5]
+          cols = {"const": [7, 7, 7, 7, 7], "metres": [1000, 2000, 2500, 2000, 2600], "km": [1, 2, 2.5, 2, 2.6]}
+          top = student.top_k_by_correlation(cols, y, 3)
+          assert top[-1] == "const" and set(top[:2]) == {"metres", "km"}
+    hints:
+      - "r = sum((x − mx)(y − my)) / sqrt(sum((x − mx)²) × sum((y − my)²))."
+      - "sorted(names, key=lambda n: -abs(r[n])) keeps the original order for ties."
+    solution: |
+      ```python
+      import math
+
+
+      def _pearson(x, y):
+          mx, my = sum(x) / len(x), sum(y) / len(y)
+          sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+          sxx = sum((a - mx) ** 2 for a in x)
+          syy = sum((b - my) ** 2 for b in y)
+          return 0.0 if sxx == 0 or syy == 0 else sxy / math.sqrt(sxx * syy)
+
+
+      def top_k_by_correlation(columns, y, k):
+          r = {name: _pearson(x, y) for name, x in columns.items()}
+          return sorted(columns, key=lambda n: -abs(r[n]))[:k]
+      ```
+      Unlike variance, correlation does not change when you change units: metres and kilometres get the same score. Run the
+      filter on the training split only.
+
+  - id: e2
+    title: Greedy forward selection (a wrapper)
+    minutes: 20
+    prompt: |
+      Write `forward_select(names, k, score)`. `score(subset)` takes a list of feature names and returns a validation score
+      (higher is better). Start with no features. In each step, try adding every remaining feature, keep the one that gives the
+      highest score, and continue until `k` features are chosen. Return the chosen names in the order they were added. If two
+      candidates tie, keep the one that comes first in `names`.
+    starter: |
+      def forward_select(names, k, score):
+          return names[:k]
+    checks:
+      - name: "picks by score, step by step"
+        code: |
+          worth = {"a": 5, "b": 3, "c": 4, "d": 1}
+          got = student.forward_select(["a", "b", "c", "d"], 3, lambda s: sum(worth[n] for n in s))
+          assert got == ["a", "c", "b"]
+      - name: "greedy misses a pair that only works together"
+        code: |
+          def score(s):
+              s = set(s)
+              return 10 if {"b", "c"} <= s else (6 if "a" in s else 0) + (1 if "b" in s else 0) + (1 if "c" in s else 0)
+          got = student.forward_select(["a", "b", "c"], 2, score)
+          assert got == ["a", "b"]
+      - name: "only subsets that grow the current choice are scored"
+        code: |
+          seen = []
+          def score(s):
+              seen.append(tuple(s))
+              return len(s) - 0.1 * ["x", "y", "z"].index(s[-1])
+          student.forward_select(["x", "y", "z"], 2, score)
+          assert len(seen) == 5 and all(t[0] == "x" for t in seen[3:])
+    hints:
+      - "Keep a list `chosen`. Each step, score chosen + [n] for every n not in chosen."
+      - "max(candidates, key=...) returns the first of tied candidates."
+    solution: |
+      ```python
+      def forward_select(names, k, score):
+          chosen = []
+          for _ in range(k):
+              rest = [n for n in names if n not in chosen]
+              best = max(rest, key=lambda n: score(chosen + [n]))
+              chosen.append(best)
+          return chosen
+      ```
+      Each step costs one model fit per remaining feature: about k × p fits in total, which is why wrappers are slow. The
+      second check shows their blind spot: b and c are worth 10 together, but neither looks good alone, so greedy forward
+      selection never pairs them. scikit-learn's `SequentialFeatureSelector` works the same way, with cross-validation as
+      the score.

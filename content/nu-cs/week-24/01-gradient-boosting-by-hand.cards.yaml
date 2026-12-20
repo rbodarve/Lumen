@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Gradient boosting for squared error, one round"
+    back: "Residuals r = y − F; fit a small tree to r; F ← F + η × leaf(x)."
+  - id: c2
+    front: "Value of a boosting leaf (squared error)"
+    back: "The mean residual of the samples in the leaf."
+  - id: c3
+    front: "Starting prediction F0 (squared error)"
+    back: "The mean of the training targets."
+  - id: c4
+    front: "Same tree every round"
+    back: "Leaf mean residual shrinks by (1 − η) per round; predictions tend to the leaf mean targets and stop there."
+  - id: c5
+    front: "Shrinkage"
+    back: "Multiply each tree's output by η < 1: more trees, steadier fit, usually better test error."
+  - id: c6
+    front: "Boosting vs random forest"
+    back: "Boosting: small trees in sequence, each fixing the last one's errors. Forest: deep trees in parallel, averaged."

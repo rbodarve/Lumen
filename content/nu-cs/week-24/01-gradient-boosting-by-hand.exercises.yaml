@@ -1,0 +1,139 @@
+exercises:
+  - id: e1
+    title: Boosting with a fixed tree
+    minutes: 20
+    prompt: |
+      Write `boost_fixed_tree(y, leaves, lr, rounds)`. `y` is a list of targets and `leaves[i]` is the leaf index that the
+      activity's tree gives sample `i`. Start from the mean of `y`. In each round, compute every residual, set each leaf's value
+      to the mean residual of its samples, and add `lr` times the leaf value to the predictions of that leaf. Return the list of
+      predictions after `rounds` rounds. Keep full precision: do not round.
+    starter: |
+      def boost_fixed_tree(y, leaves, lr, rounds):
+          return [0.0] * len(y)
+    checks:
+      - name: "one round on the activity's data"
+        code: |
+          y = [78, 82, 64, 92, 55, 88, 70, 76, 58, 94]
+          leaves = [2, 1, 2, 0, 3, 0, 2, 1, 3, 0]
+          p = student.boost_fixed_tree(y, leaves, 0.1, 1)
+          assert abs(p[3] - (75.7 + 0.1 * 46.9 / 3)) < 1e-9
+          assert abs(p[4] - (75.7 - 0.1 * 19.2)) < 1e-9
+      - name: "matches the closed form after three rounds"
+        code: |
+          y = [78, 82, 64, 92, 55, 88, 70, 76, 58, 94]
+          leaves = [2, 1, 2, 0, 3, 0, 2, 1, 3, 0]
+          p = student.boost_fixed_tree(y, leaves, 0.1, 3)
+          leaf0 = 46.9 / 3
+          assert abs(p[5] - (75.7 + leaf0 * (1 - 0.9 ** 3))) < 1e-9
+      - name: "many rounds reach the leaf means, not the targets"
+        code: |
+          y = [78, 82, 64, 92, 55, 88, 70, 76, 58, 94]
+          leaves = [2, 1, 2, 0, 3, 0, 2, 1, 3, 0]
+          p = student.boost_fixed_tree(y, leaves, 0.5, 60)
+          assert abs(p[3] - 274 / 3) < 1e-6 and abs(p[0] - 212 / 3) < 1e-6
+    hints:
+      - "Group the residuals by leaf with a dict from leaf index to a list."
+      - "Compute all leaf means first, then update every prediction."
+    solution: |
+      ```python
+      def boost_fixed_tree(y, leaves, lr, rounds):
+          pred = [sum(y) / len(y)] * len(y)
+          for _ in range(rounds):
+              groups = {}
+              for target, p, leaf in zip(y, pred, leaves):
+                  groups.setdefault(leaf, []).append(target - p)
+              value = {leaf: sum(r) / len(r) for leaf, r in groups.items()}
+              pred = [p + lr * value[leaf] for p, leaf in zip(pred, leaves)]
+          return pred
+      ```
+      The leaf values shrink by (1 − lr) every round, so the predictions approach each leaf's mean target: 91.33 for leaf 0
+      and 70.67 for leaf 2, whatever the individual grades.
+
+  - id: e2
+    title: Real boosting with stumps that are refitted every round
+    minutes: 30
+    prompt: |
+      Use one feature `x`. Write `best_stump(x, r)`, which returns `(threshold, left, right)`. Try every midpoint between
+      consecutive distinct values of `x`. Samples with `x <= threshold` go left. `left` and `right` are the mean residuals on
+      each side. Pick the split with the smallest sum of squared errors.
+
+      Then write `boost_stumps(x, y, lr, rounds)`, which returns `(f0, stumps)`: the mean of `y` and the list of stumps fitted
+      round by round on the current residuals. Finally, write `predict(model, lr, value)` for one new `x` value.
+    starter: |
+      def best_stump(x, r):
+          return (0.0, 0.0, 0.0)
+
+
+      def boost_stumps(x, y, lr, rounds):
+          return (0.0, [])
+
+
+      def predict(model, lr, value):
+          return 0.0
+    checks:
+      - name: "the stump has the smallest squared error"
+        code: |
+          x = [70, 80, 60, 90, 50, 85, 65, 75, 55, 95]
+          r = [v - 75.7 for v in [78, 82, 64, 92, 55, 88, 70, 76, 58, 94]]
+          def sse(t):
+              L = [ri for xi, ri in zip(x, r) if xi <= t]; R = [ri for xi, ri in zip(x, r) if xi > t]
+              return sum((v - sum(L) / len(L)) ** 2 for v in L) + sum((v - sum(R) / len(R)) ** 2 for v in R)
+          t, left, right = student.best_stump(x, r)
+          xs = sorted(set(x))
+          assert t in [(a + b) / 2 for a, b in zip(xs, xs[1:])]
+          assert all(sse(t) <= sse((a + b) / 2) + 1e-9 for a, b in zip(xs, xs[1:]))
+          assert abs(left - sum(ri for xi, ri in zip(x, r) if xi <= t) / sum(1 for xi in x if xi <= t)) < 1e-9
+      - name: "training error falls every round"
+        code: |
+          x = [70, 80, 60, 90, 50, 85, 65, 75, 55, 95]
+          y = [78, 82, 64, 92, 55, 88, 70, 76, 58, 94]
+          errs = []
+          for k in (1, 5, 20, 80):
+              model = student.boost_stumps(x, y, 0.3, k)
+              assert len(model[1]) == k
+              errs.append(sum((yi - student.predict(model, 0.3, xi)) ** 2 for xi, yi in zip(x, y)))
+          assert all(a > b for a, b in zip(errs, errs[1:])), errs
+      - name: "it goes beyond one tree's leaf means"
+        code: |
+          x = [1, 2, 3, 4, 5, 6]
+          y = [1, 2, 3, 10, 11, 12]
+          one = student.boost_stumps(x, y, 1.0, 1)
+          many = student.boost_stumps(x, y, 0.5, 200)
+          assert abs(student.predict(one, 1.0, 1) - 2) < 1e-9
+          assert abs(student.predict(many, 0.5, 1) - 1) < 1e-3 and abs(student.predict(many, 0.5, 6) - 12) < 1e-3
+    hints:
+      - "best_stump: loop over sorted distinct values; for each midpoint, split the residuals and add the two squared-error sums."
+      - "boost_stumps: keep a list of current predictions; each round, compute residuals, fit best_stump, append it and update."
+      - "predict: start at f0 and add lr × (left if value <= t else right) for every stump."
+    solution: |
+      ```python
+      def best_stump(x, r):
+          xs = sorted(set(x))
+          best = None
+          for a, b in zip(xs, xs[1:]):
+              t = (a + b) / 2
+              left = [ri for xi, ri in zip(x, r) if xi <= t]
+              right = [ri for xi, ri in zip(x, r) if xi > t]
+              ml, mr = sum(left) / len(left), sum(right) / len(right)
+              sse = sum((v - ml) ** 2 for v in left) + sum((v - mr) ** 2 for v in right)
+              if best is None or sse < best[0]:
+                  best = (sse, t, ml, mr)
+          return best[1:]
+
+
+      def boost_stumps(x, y, lr, rounds):
+          f0 = sum(y) / len(y)
+          pred, stumps = [f0] * len(y), []
+          for _ in range(rounds):
+              t, left, right = best_stump(x, [yi - p for yi, p in zip(y, pred)])
+              stumps.append((t, left, right))
+              pred = [p + lr * (left if xi <= t else right) for p, xi in zip(pred, x)]
+          return f0, stumps
+
+
+      def predict(model, lr, value):
+          f0, stumps = model
+          return f0 + sum(lr * (left if value <= t else right) for t, left, right in stumps)
+      ```
+      Because each round picks a new split for the new residuals, the model can carve the data more finely than any single
+      stump. That is the difference from e1, where the fixed tree stopped at its own leaf means.

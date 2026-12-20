@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "With squared-error loss, what does a boosting tree's leaf predict?"
+    choices:
+      - "The mean target of the samples in the leaf"
+      - "The mean residual of the samples in the leaf"
+      - "The largest residual in the leaf"
+      - "The learning rate times the mean target"
+    answer: 1
+    explain: "Each tree is fitted to the residuals, and the mean minimises squared error inside a leaf."
+
+  - id: q2
+    type: short
+    prompt: "In the activity, F0 = 75.7 and leaf 0's value is 15.63. With learning rate 0.1, what is the new prediction for a student in leaf 0? (two decimals)"
+    answer: ["77.26", "77.27"]
+    explain: "75.7 + 0.1 × 15.63 = 77.26."
+
+  - id: q3
+    type: mcq
+    prompt: "The same tree is used in every round. What happens to the predictions?"
+    choices:
+      - "They tend to each leaf's mean target and stop improving there"
+      - "They reach every student's exact grade after enough rounds"
+      - "They oscillate around the overall mean grade forever"
+      - "They diverge when the learning rate is below one half"
+    answer: 0
+    explain: "The leaf mean residual shrinks by (1 − η) each round, so the prediction tends to F0 plus the first leaf value, which is the leaf's mean target."
+
+  - id: q4
+    type: mcq
+    prompt: "Why is P2 = P1 + η × r1[i] (each student's own residual) not a usable model?"
+    choices:
+      - "It makes the training error go up instead of down"
+      - "A new student has no residual, so nothing can be predicted"
+      - "It needs a learning rate above one to converge at all"
+      - "It only works for classification targets, not grades"
+    answer: 1
+    explain: "Predictions must come from features through tree leaves. A per-sample residual exists only for training data."
+
+  - id: q5
+    type: multi
+    prompt: "Which statements about the learning rate are true?"
+    choices:
+      - "A smaller learning rate usually needs more trees"
+      - "Each tree's correction is multiplied by it"
+      - "A rate of 1.0 always gives the best test error"
+      - "Small steps let later trees share the work of correcting errors"
+    answer: [0, 1, 3]
+    explain: "Shrinkage trades more trees for steadier, usually better generalising fits."
+
+  - id: q6
+    type: short
+    prompt: "Keep the activity's tree for a second round (η = 0.1). What is leaf 0's new value? (two decimals)"
+    answer: ["14.07"]
+    explain: "Every residual in the leaf fell by 0.1 × 15.63, so the mean residual is 15.63 × 0.9 = 14.07."

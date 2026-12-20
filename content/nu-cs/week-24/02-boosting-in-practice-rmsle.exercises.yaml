@@ -1,0 +1,104 @@
+exercises:
+  - id: e1
+    title: RMSLE and the best constant prediction
+    minutes: 15
+    prompt: |
+      Write `rmsle(y, p)` for two equal-length lists of non-negative numbers. Then write `best_constant(y)`: the single number
+      `c` that gives the smallest RMSLE when it is predicted for every sample. (Hint from the lesson: RMSLE is squared error on
+      log(1 + y).) Use only the `math` module.
+    starter: |
+      import math
+
+
+      def rmsle(y, p):
+          return 0.0
+
+
+      def best_constant(y):
+          return sum(y) / len(y)
+    checks:
+      - name: "rmsle on small cases"
+        code: |
+          import math
+          assert abs(student.rmsle([0, math.e - 1], [0, 0]) - math.sqrt(0.5)) < 1e-9
+          assert student.rmsle([5, 7], [5, 7]) == 0
+      - name: "relative errors cost about the same"
+        code: |
+          a = student.rmsle([100], [110])
+          b = student.rmsle([1000], [1100])
+          assert abs(a - b) < 0.001
+      - name: "the best constant beats the mean"
+        code: |
+          y = [20, 30, 50, 80, 4000]
+          c = student.best_constant(y)
+          mean = sum(y) / len(y)
+          assert student.rmsle(y, [c] * 5) < student.rmsle(y, [mean] * 5)
+          assert all(student.rmsle(y, [c] * 5) <= student.rmsle(y, [c * f] * 5) + 1e-12 for f in (0.9, 0.99, 1.01, 1.1))
+    hints:
+      - "rmsle: average (log1p(p) − log1p(y))², then take the square root."
+      - "For squared error, the best constant is the mean. Here the error is in log(1 + y) space, so take the mean there and map it back."
+    solution: |
+      ```python
+      import math
+
+
+      def rmsle(y, p):
+          return math.sqrt(sum((math.log1p(b) - math.log1p(a)) ** 2 for a, b in zip(y, p)) / len(y))
+
+
+      def best_constant(y):
+          return math.expm1(sum(math.log1p(v) for v in y) / len(y))
+      ```
+      For y = [20, 30, 50, 80, 4000] the mean is 836, pulled up by one large value. The RMSLE-optimal constant is about
+      100, much closer to the typical premium. Training a model on log1p(y) applies the same idea to every leaf.
+
+  - id: e2
+    title: Impute and scale with training statistics only
+    minutes: 20
+    prompt: |
+      Write `prepare(train, test)`. Both are lists of numbers where `None` marks a missing value. Learn the **median** of the
+      non-missing training values and fill every `None` in both lists with it. Then learn the mean and the population standard
+      deviation of the *filled* training list and standardise both lists with those two numbers. Return `(train_out, test_out)`.
+      Never compute a statistic from `test`.
+    starter: |
+      def prepare(train, test):
+          return train, test
+    checks:
+      - name: "training side"
+        code: |
+          tr, te = student.prepare([1.0, None, 3.0, 5.0], [None])
+          assert abs(sum(tr)) < 1e-9
+          assert abs(sum(v * v for v in tr) / len(tr) - 1) < 1e-9
+      - name: "test side uses the training numbers"
+        code: |
+          import statistics
+          train = [1.0, None, 3.0, 5.0]
+          filled = [1.0, 3.0, 3.0, 5.0]
+          mu, sd = statistics.mean(filled), statistics.pstdev(filled)
+          tr, te = student.prepare(train, [None, 100.0, 3.0])
+          assert abs(te[0] - (3.0 - mu) / sd) < 1e-9 and abs(te[1] - (100.0 - mu) / sd) < 1e-9
+      - name: "a different test set changes nothing on the training side"
+        code: |
+          a, _ = student.prepare([2.0, 4.0, None, 10.0], [1000.0, None])
+          b, _ = student.prepare([2.0, 4.0, None, 10.0], [-5.0])
+          assert a == b
+    hints:
+      - "statistics.median, statistics.mean and statistics.pstdev do the arithmetic."
+      - "Compute all three numbers from train first; then write one helper that fills and scales any list."
+    solution: |
+      ```python
+      import statistics
+
+
+      def prepare(train, test):
+          med = statistics.median(v for v in train if v is not None)
+          filled = [med if v is None else v for v in train]
+          mu, sd = statistics.mean(filled), statistics.pstdev(filled)
+
+          def apply(values):
+              return [((med if v is None else v) - mu) / sd for v in values]
+
+          return apply(train), apply(test)
+      ```
+      This is what `Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())])` does when you
+      call `fit` on the training split and `transform` on the test split.

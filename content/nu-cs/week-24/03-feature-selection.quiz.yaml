@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "RFE repeatedly fits a model and removes the weakest feature. Which family is it?"
+    choices:
+      - "Filter method"
+      - "Wrapper method"
+      - "Embedded method"
+      - "Dimensionality reduction"
+    answer: 1
+    explain: "It searches subsets and scores them with a model, so it is a wrapper."
+
+  - id: q2
+    type: mcq
+    prompt: "Lasso regression sets some coefficients to exactly zero while it trains. Which family is that?"
+    choices:
+      - "Filter method"
+      - "Wrapper method"
+      - "Embedded method"
+      - "Data augmentation"
+    answer: 2
+    explain: "The selection happens inside one training run: embedded."
+
+  - id: q3
+    type: mcq
+    prompt: "Why did VarianceThreshold(0.5) keep Population but drop AveBedrms?"
+    choices:
+      - "Population is measured in large units, so its variance is huge"
+      - "Population is strongly correlated with the house value"
+      - "AveBedrms has many missing values in the dataset"
+      - "AveBedrms is a categorical column and cannot vary"
+    answer: 0
+    explain: "Variance depends on the unit squared. Usefulness needs a statistic that involves the target."
+
+  - id: q4
+    type: mcq
+    prompt: "A selector is fitted on all rows, then the data is split. What is wrong?"
+    choices:
+      - "The test rows helped choose the features they later score"
+      - "The selector cannot handle more than ten thousand rows"
+      - "The split must always happen after the model is trained"
+      - "Nothing, because selection never looks at the target"
+    answer: 0
+    explain: "Selection leakage. Put the selector in a Pipeline and validate with cross-validation on training data."
+
+  - id: q5
+    type: mcq
+    prompt: "What does sm.OLS(yTest, xTestScaled).fit().rsquared report?"
+    choices:
+      - "The uncentered R² of a new model fitted on the test set"
+      - "The test R² of the model trained on the training set"
+      - "The adjusted R² of the training model on all the data"
+      - "The cross-validated R² averaged over five folds"
+    answer: 0
+    explain: "It refits on the test data, and without sm.add_constant it has no intercept. Use r2_score(yTest, yTestPred)."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements about filter methods are true?"
+    choices:
+      - "They are cheap: one statistic per feature"
+      - "They can miss features that help only together"
+      - "They need many model fits to rank features"
+      - "A variance threshold is good for removing constant columns"
+    answer: [0, 1, 3]
+    explain: "Many model fits describe wrappers."

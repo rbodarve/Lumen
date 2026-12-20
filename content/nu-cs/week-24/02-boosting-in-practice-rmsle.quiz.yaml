@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A notebook calls fit_transform on the test file with its own imputer. What is the main problem?"
+    choices:
+      - "Test inputs get different statistics than training inputs"
+      - "Imputers cannot be applied to a test file at all"
+      - "It makes training slower but changes no results at all"
+      - "The model will refuse to predict on any imputed values"
+    answer: 0
+    explain: "Train/test skew: the same raw value can map to a different model input. Fit on training data, transform everything else."
+
+  - id: q2
+    type: mcq
+    prompt: "The task is scored with RMSLE. What is the most direct training change?"
+    choices:
+      - "Train on log1p(y) with squared error and predict with expm1"
+      - "Train on raw y and clip negative predictions to zero"
+      - "Multiply the learning rate by the log of the mean target"
+      - "Drop every training row whose target is above the median"
+    answer: 0
+    explain: "Squared error on log(1 + y) is the inside of RMSLE, so the model minimises the score itself."
+
+  - id: q3
+    type: short
+    prompt: "A model predicts 0 for a true value of e − 1 ≈ 1.718. What is the squared log error for that one sample?"
+    answer: ["1", "1.0"]
+    explain: "(log(1 + 0) − log(1 + 1.718))² = (0 − 1)² = 1."
+
+  - id: q4
+    type: multi
+    prompt: "Which are problems in the notebooks? Select all."
+    choices:
+      - "dropna on the training set although the pipeline already imputes"
+      - "Nominal categories mapped to made-up integers with gaps"
+      - "Using OneHotEncoder with handle_unknown='ignore'"
+      - "Hour, minute and second columns taken from a date with no time"
+    answer: [0, 1, 3]
+    explain: "handle_unknown='ignore' is the right choice for categories that appear only in the test file."
+
+  - id: q5
+    type: mcq
+    prompt: "What does early stopping decide?"
+    choices:
+      - "The number of trees, from the validation score"
+      - "The maximum depth of every single tree"
+      - "Which columns the encoder should drop"
+      - "The learning rate for the final round"
+    answer: 0
+    explain: "Set n_estimators high; training stops once the validation score stops improving for a set number of rounds."
+
+  - id: q6
+    type: mcq
+    prompt: "Why does RMSLE suit premiums that range from tens to thousands?"
+    choices:
+      - "It scores relative error, so large premiums do not dominate"
+      - "It ignores every prediction below the median premium"
+      - "It is always smaller than RMSE on the same predictions"
+      - "It turns the regression task into a classification task"
+    answer: 0
+    explain: "Being 10% off costs about the same at 100 as at 1,000."

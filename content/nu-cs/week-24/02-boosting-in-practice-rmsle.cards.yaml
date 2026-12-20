@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Where preprocessing statistics come from"
+    back: "Training split only; validation and test are transformed with the same numbers."
+  - id: c2
+    front: "Train/test skew"
+    back: "Test inputs prepared differently from training inputs, e.g. an imputer refitted on the test file."
+  - id: c3
+    front: "RMSLE"
+    back: "sqrt(mean((log(1 + ŷ) − log(1 + y))²)); scores relative error."
+  - id: c4
+    front: "Training for RMSLE"
+    back: "Fit on log1p(y) with squared error; predict expm1(model output)."
+  - id: c5
+    front: "Early stopping"
+    back: "Many trees plus a validation set; stop when the score has not improved for N rounds."
+  - id: c6
+    front: "Nominal vs ordinal categories"
+    back: "Nominal: one-hot. Ordinal (Poor < Fair < Good): integer codes in that order."
