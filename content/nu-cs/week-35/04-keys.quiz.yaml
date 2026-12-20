@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "{id} and {id, name, dob} both identify every student. Which is a candidate key?"
+    choices:
+      - "{id}, because it is minimal"
+      - "{id, name, dob}, because it has more columns"
+      - "Both, because both are superkeys"
+      - "Neither; only foreign keys can be candidates"
+    answer: 0
+    explain: "A candidate key is a superkey with no unnecessary column."
+  - id: q2
+    type: mcq
+    prompt: "Employee ID and SSN are both candidate keys, and ID is chosen as primary. What is SSN?"
+    choices:
+      - "An alternate key"
+      - "A foreign key"
+      - "A superkey but not a candidate key"
+      - "Another primary key"
+    answer: 0
+    explain: "Only the candidates not chosen are alternates."
+  - id: q3
+    type: mcq
+    prompt: "In SQLite, two rows have NULL in a UNIQUE email column. What happens?"
+    choices:
+      - "Both are stored; NULLs are not equal to each other"
+      - "The second insert fails with a uniqueness error"
+      - "SQLite replaces the second NULL with an empty string"
+      - "The UNIQUE constraint is dropped automatically"
+    answer: 0
+    explain: "Only SQL Server limits a UNIQUE column to one NULL."
+  - id: q4
+    type: mcq
+    prompt: "Why is email a weak primary key?"
+    choices:
+      - "It changes, and every foreign key copy must change too"
+      - "Emails cannot be stored as text in a database"
+      - "Primary keys must be numbers in every DBMS"
+      - "Emails are always longer than 255 characters"
+    answer: 0
+    explain: "Good primary keys are unique, non-NULL, short and stable."
+  - id: q5
+    type: mcq
+    prompt: "No two of 10,000 customers share a name. What does that prove about name?"
+    choices:
+      - "Nothing; data can only refute a key"
+      - "Name is a candidate key for the table"
+      - "Name must become the primary key"
+      - "Name is a foreign key"
+    answer: 0
+    explain: "Keys come from business rules."

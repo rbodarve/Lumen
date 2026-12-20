@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A = {1, 2, 2, 3} and B = {2, 4}. What does A EXCEPT B return?"
+    choices:
+      - "1, 3"
+      - "4"
+      - "2"
+      - "1, 2, 3, 4"
+    answer: 0
+    explain: "Rows in A that are not in B; B EXCEPT A gives 4."
+  - id: q2
+    type: mcq
+    prompt: "When is UNION ALL the better choice over UNION?"
+    choices:
+      - "When duplicates are impossible or wanted"
+      - "When the two queries have different numbers of columns"
+      - "When you need the rows common to both queries"
+      - "When the result must be sorted"
+    answer: 0
+    explain: "Removing duplicates costs time."
+  - id: q3
+    type: mcq
+    prompt: "An order stores the delivery address; the customer later moves. Should the order's address change?"
+    choices:
+      - "No; it records where that order was actually sent"
+      - "Yes; otherwise the database is redundant"
+      - "Yes, and the old order should be deleted"
+      - "No, because addresses cannot be updated in SQL"
+    answer: 0
+    explain: "It is a snapshot fact about the order, not a copy of the customer's address."
+  - id: q4
+    type: mcq
+    prompt: "Which test separates harmful duplication from a legitimate snapshot?"
+    choices:
+      - "If one copy changes, must the other change too?"
+      - "Do both copies have the same data type?"
+      - "Are both copies in the same table?"
+      - "Is the value longer than ten characters?"
+    answer: 0
+    explain: "Yes means one fact stored twice; no means two facts."
+  - id: q5
+    type: multi
+    prompt: "Which can you read from SQLite's catalog?"
+    choices:
+      - "A table's column names and types"
+      - "A table's foreign keys"
+      - "A table's indexes"
+      - "The business meaning of each status value"
+    answer: [0, 1, 2]
+    explain: "Meanings belong in a data dictionary written by people."

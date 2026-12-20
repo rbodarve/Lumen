@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "A EXCEPT B"
+    back: "Rows in A that are not in B (MINUS in Oracle)."
+  - id: c2
+    front: "UNION vs UNION ALL"
+    back: "UNION removes duplicates; UNION ALL keeps them and is faster."
+  - id: c3
+    front: "System catalog in SQLite"
+    back: "sqlite_schema plus PRAGMA table_info, foreign_key_list, index_list."
+  - id: c4
+    front: "Design redundancy vs replication"
+    back: "Duplicated facts (a flaw) vs deliberate copies for safety (backups, RAID)."
+  - id: c5
+    front: "Snapshot fact"
+    back: "Recorded at a moment and must not follow later changes, e.g. delivery address, price paid."

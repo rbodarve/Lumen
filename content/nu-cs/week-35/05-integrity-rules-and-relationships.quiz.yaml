@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which integrity rule says a primary key value is never NULL and never repeated?"
+    choices:
+      - "Entity integrity"
+      - "Referential integrity"
+      - "Default integrity"
+      - "Domain integrity"
+    answer: 0
+    explain: "It is enforced by declaring a PRIMARY KEY."
+  - id: q2
+    type: mcq
+    prompt: "In the relational model, what does the word 'relation' mean?"
+    choices:
+      - "A table of rows over fixed columns"
+      - "A link stored between two tables"
+      - "A foreign key constraint on a column"
+      - "A join between two queries"
+    answer: 0
+    explain: "Links between tables are relationships."
+  - id: q3
+    type: mcq
+    prompt: "passport.person_id refers to person.id. What makes this one-to-one instead of one-to-many?"
+    choices:
+      - "A UNIQUE constraint on passport.person_id"
+      - "A CHECK constraint on person.id"
+      - "Putting the foreign key in both tables"
+      - "Declaring person.id as an integer"
+    answer: 0
+    explain: "Without UNIQUE, one person could have many passports."
+  - id: q4
+    type: mcq
+    prompt: "A customer is deleted. Their past orders should stay, unlinked. Which foreign-key action fits?"
+    choices:
+      - "ON DELETE SET NULL"
+      - "ON DELETE CASCADE"
+      - "No foreign key at all"
+      - "ON DELETE DEFAULT"
+    answer: 0
+    explain: "CASCADE would delete the order history."
+  - id: q5
+    type: multi
+    prompt: "Which are true of a junction table for Student and Course?"
+    choices:
+      - "It has a foreign key to each table"
+      - "The pair of foreign keys can be its primary key"
+      - "It can hold attributes of the enrollment, such as a grade"
+      - "It replaces the Student table"
+    answer: [0, 1, 2]
+    explain: "Student and Course stay; the junction links them."

@@ -1,0 +1,67 @@
+exercises:
+  - id: e1
+    title: Who left, who joined, who stayed
+    minutes: 12
+    prompt: |
+      Write `cohort_changes(con)`. The connection has tables `enrolled_2024(student_id)` and
+      `enrolled_2025(student_id)`. Return a dict with sorted lists: `left` (in 2024, not 2025), `joined` (in 2025, not
+      2024) and `stayed` (in both). Use set operators in SQL.
+    starter: |
+      def cohort_changes(con):
+          a = [r[0] for r in con.execute("SELECT student_id FROM enrolled_2024")]
+          b = [r[0] for r in con.execute("SELECT student_id FROM enrolled_2025")]
+          return {"left": sorted(b), "joined": sorted(a), "stayed": []}
+    checks:
+      - name: "three groups"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE enrolled_2024 (student_id INTEGER);
+          CREATE TABLE enrolled_2025 (student_id INTEGER);
+          INSERT INTO enrolled_2024 VALUES (1), (2), (3), (3);
+          INSERT INTO enrolled_2025 VALUES (2), (4);
+          """)
+          assert student.cohort_changes(con) == {"left": [1, 3], "joined": [4], "stayed": [2]}
+    hints:
+      - "EXCEPT in both directions, and INTERSECT; each removes duplicates."
+    solution: |
+      ```python
+      def cohort_changes(con):
+          def q(sql):
+              return [r[0] for r in con.execute(sql + " ORDER BY 1")]
+          a, b = "SELECT student_id FROM enrolled_2024", "SELECT student_id FROM enrolled_2025"
+          return {"left": q(f"{a} EXCEPT {b}"), "joined": q(f"{b} EXCEPT {a}"), "stayed": q(f"{a} INTERSECT {b}")}
+      ```
+      The starter swaps the two directions, the same slip as the lecture's "subtracts the first from the second".
+
+  - id: e2
+    title: Describe a table from the catalog
+    minutes: 10
+    prompt: |
+      Write `describe(con, table)`. Return a list of `(name, type, not_null, is_pk)` tuples, one per column in
+      table order, where `not_null` and `is_pk` are booleans. Read them from SQLite's catalog with
+      `PRAGMA table_info`.
+    starter: |
+      def describe(con, table):
+          cur = con.execute(f"SELECT * FROM {table} LIMIT 0")
+          return [(d[0], "", False, False) for d in cur.description]
+    checks:
+      - name: "types and flags"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE TABLE book (isbn TEXT PRIMARY KEY, title TEXT NOT NULL, pub_year INTEGER)")
+          assert student.describe(con, "book") == [("isbn", "TEXT", False, True), ("title", "TEXT", True, False),
+                                                   ("pub_year", "INTEGER", False, False)]
+    hints:
+      - "Each PRAGMA table_info row is (cid, name, type, notnull, dflt_value, pk)."
+    solution: |
+      ```python
+      def describe(con, table):
+          rows = con.execute(f"PRAGMA table_info({table})")
+          return [(name, typ, bool(notnull), pk > 0) for _, name, typ, notnull, _, pk in rows]
+      ```
+      `pk` is the column's position in the primary key (1, 2, ...), or 0, so `pk > 0` also works for composite
+      keys. Note that SQLite reports `notnull` as 0 for this TEXT primary key: unlike other DBMSs, SQLite allows
+      NULL in a non-integer primary key unless NOT NULL is declared, a long-standing quirk.

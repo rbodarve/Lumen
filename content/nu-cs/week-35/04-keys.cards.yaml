@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Superkey vs candidate key"
+    back: "Superkey: identifies rows. Candidate: a minimal superkey."
+  - id: c2
+    front: "Alternate key"
+    back: "A candidate key not chosen as primary; usually declared UNIQUE."
+  - id: c3
+    front: "Composite key"
+    back: "A key of two or more columns; it can play any key role."
+  - id: c4
+    front: "Good primary key"
+    back: "Unique, never NULL, short, stable; often a surrogate integer."
+  - id: c5
+    front: "NULLs in a UNIQUE column"
+    back: "Many allowed in SQLite, PostgreSQL, MySQL, Oracle; one in SQL Server."
+  - id: c6
+    front: "Testing a key against data"
+    back: "Can refute it (duplicates found), never prove it."

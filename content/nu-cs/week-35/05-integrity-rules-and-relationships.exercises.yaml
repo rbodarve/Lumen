@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: Find the orphans
+    minutes: 10
+    prompt: |
+      Write `orphans(con, child, fk, parent, pk)`. Return a sorted list of the distinct values in `child.fk` that are
+      not NULL and do not appear in `parent.pk`. The table and column names are trusted identifiers.
+    starter: |
+      def orphans(con, child, fk, parent, pk):
+          return sorted(v for (v,) in con.execute(f"SELECT DISTINCT {fk} FROM {child}"))
+    checks:
+      - name: "two orphan ids, one NULL ignored"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE student (id INTEGER PRIMARY KEY);
+          CREATE TABLE enrollment (student_id INTEGER, course TEXT);
+          INSERT INTO student VALUES (1), (2);
+          INSERT INTO enrollment VALUES (1, 'IM'), (3, 'IM'), (3, 'SE'), (7, 'DL'), (NULL, 'HCI');
+          """)
+          assert student.orphans(con, "enrollment", "student_id", "student", "id") == [3, 7]
+    hints:
+      - "LEFT JOIN the parent and keep rows where the parent key IS NULL and the child key IS NOT NULL."
+    solution: |
+      ```python
+      def orphans(con, child, fk, parent, pk):
+          sql = (f"SELECT DISTINCT c.{fk} FROM {child} c LEFT JOIN {parent} p ON p.{pk} = c.{fk} "
+                 f"WHERE p.{pk} IS NULL AND c.{fk} IS NOT NULL ORDER BY 1")
+          return [v for (v,) in con.execute(sql)]
+      ```
+      A NULL foreign key is not an orphan: referential integrity allows it, meaning "no parent". Names are
+      formatted into the SQL here because identifiers cannot be passed as `?` parameters; never do this with
+      user input.
+
+  - id: e2
+    title: One passport per person per country
+    minutes: 12
+    prompt: |
+      Write `create_tables(con)`. Create `person(id INTEGER PRIMARY KEY, name TEXT NOT NULL)` and
+      `passport(number TEXT PRIMARY KEY, person_id INTEGER, country TEXT)` with foreign keys enforced, so that every
+      passport belongs to an existing person, a person may hold passports from several countries, but at most one
+      per country.
+    starter: |
+      def create_tables(con):
+          con.execute("CREATE TABLE person (id INTEGER PRIMARY KEY, name TEXT NOT NULL)")
+          con.execute("CREATE TABLE passport (number TEXT PRIMARY KEY, person_id INTEGER UNIQUE, country TEXT)")
+    checks:
+      - name: "dual citizen allowed, duplicate country rejected"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          student.create_tables(con)
+          con.execute("INSERT INTO person VALUES (1, 'A')")
+          con.execute("INSERT INTO passport VALUES ('P1', 1, 'PH')")
+          con.execute("INSERT INTO passport VALUES ('X9', 1, 'JP')")
+          for sql in ["INSERT INTO passport VALUES ('P2', 1, 'PH')", "INSERT INTO passport VALUES ('P3', 5, 'PH')",
+                      "INSERT INTO passport VALUES ('P4', NULL, 'PH')"]:
+              try:
+                  con.execute(sql)
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError("accepted: " + sql)
+    hints:
+      - "Use UNIQUE (person_id, country) instead of UNIQUE on person_id alone."
+      - "Remember the pragma, and NOT NULL on person_id."
+    solution: |
+      ```python
+      def create_tables(con):
+          con.execute("PRAGMA foreign_keys = ON")
+          con.execute("CREATE TABLE person (id INTEGER PRIMARY KEY, name TEXT NOT NULL)")
+          con.execute("""CREATE TABLE passport (
+              number TEXT PRIMARY KEY,
+              person_id INTEGER NOT NULL REFERENCES person(id),
+              country TEXT NOT NULL,
+              UNIQUE (person_id, country))""")
+      ```
+      The starter's `UNIQUE` on `person_id` encodes the lecture's "exactly one passport" and rejects the dual
+      citizen. It also has no foreign key, so it accepts a passport for person 5.

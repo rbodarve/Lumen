@@ -1,0 +1,72 @@
+exercises:
+  - id: e1
+    title: Is it a superkey?
+    minutes: 8
+    prompt: |
+      Write `is_superkey(rows, cols)`. `rows` is a list of dicts and `cols` a list of column names. Return True if
+      no two rows have the same values in all of `cols`.
+    starter: |
+      def is_superkey(rows, cols):
+          return all(r[cols[0]] is not None for r in rows)
+    checks:
+      - name: "single and composite"
+        code: |
+          rows = [{"isbn": "A", "copy": 1, "shelf": "S1"}, {"isbn": "A", "copy": 2, "shelf": "S1"},
+                  {"isbn": "B", "copy": 1, "shelf": "S2"}]
+          assert not student.is_superkey(rows, ["isbn"])
+          assert student.is_superkey(rows, ["isbn", "copy"])
+          assert not student.is_superkey(rows, ["shelf"])
+          assert student.is_superkey(rows, ["isbn", "copy", "shelf"])
+    hints:
+      - "Build a set of value tuples and compare its size with the number of rows."
+    solution: |
+      ```python
+      def is_superkey(rows, cols):
+          seen = {tuple(r[c] for c in cols) for r in rows}
+          return len(seen) == len(rows)
+      ```
+
+  - id: e2
+    title: Candidate keys in a sample
+    minutes: 15
+    prompt: |
+      Write `candidate_keys(rows, attrs)`. Return every minimal set of columns (as tuples, in the order of `attrs`)
+      that is unique across `rows`. A set is minimal if no smaller set inside it is unique. Return them in order of
+      size, then in the order `itertools.combinations` produces.
+    starter: |
+      from itertools import combinations
+
+
+      def candidate_keys(rows, attrs):
+          out = []
+          for k in range(1, len(attrs) + 1):
+              for cols in combinations(attrs, k):
+                  if len({tuple(r[c] for c in cols) for r in rows}) == len(rows):
+                      out.append(cols)
+          return out
+    checks:
+      - name: "copies of books"
+        code: |
+          rows = [{"isbn": "A", "copy": 1, "barcode": 101, "shelf": "S1"},
+                  {"isbn": "A", "copy": 2, "barcode": 102, "shelf": "S1"},
+                  {"isbn": "B", "copy": 1, "barcode": 103, "shelf": "S2"}]
+          assert student.candidate_keys(rows, ["isbn", "copy", "barcode", "shelf"]) == [
+              ("barcode",), ("isbn", "copy"), ("copy", "shelf")]
+    hints:
+      - "Skip a unique set if it contains a set you have already found."
+    solution: |
+      ```python
+      from itertools import combinations
+
+
+      def candidate_keys(rows, attrs):
+          found = []
+          for k in range(1, len(attrs) + 1):
+              for cols in combinations(attrs, k):
+                  unique = len({tuple(r[c] for c in cols) for r in rows}) == len(rows)
+                  if unique and not any(set(f) <= set(cols) for f in found):
+                      found.append(cols)
+          return found
+      ```
+      The starter returns every superkey, not just the minimal ones. Notice ("copy", "shelf"): it is unique in
+      these three rows only by chance, which is the lesson's point about refuting versus proving.

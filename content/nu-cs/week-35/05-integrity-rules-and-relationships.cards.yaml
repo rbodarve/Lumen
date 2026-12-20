@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Referential integrity"
+    back: "Every foreign key value matches an existing key or is NULL."
+  - id: c2
+    front: "Relation (Codd)"
+    back: "A table: a set of tuples over fixed attributes. Not a relationship."
+  - id: c3
+    front: "One-to-one in tables"
+    back: "Foreign key on one side, declared UNIQUE."
+  - id: c4
+    front: "ON DELETE options"
+    back: "RESTRICT/NO ACTION, CASCADE, SET NULL; chosen by business rule."
+  - id: c5
+    front: "Orphan row"
+    back: "Child whose foreign key matches no parent; find with LEFT JOIN ... WHERE parent IS NULL."
