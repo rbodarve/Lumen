@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Computation graph"
+    back: "A forward pass as nodes of simple operations, each with a local derivative."
+  - id: c2
+    front: "Reverse mode, in one line"
+    back: "Start with 1 at the loss; multiply by local derivatives backwards; add where paths join."
+  - id: c3
+    front: "Cost of reverse mode"
+    back: "A small multiple of the forward pass, independent of the number of parameters."
+  - id: c4
+    front: "requires_grad=True"
+    back: "Tells PyTorch to record operations on this tensor for backward()."
+  - id: c5
+    front: "optimizer.zero_grad()"
+    back: "Clears .grad each step; otherwise gradients accumulate."
+  - id: c6
+    front: "torch.no_grad()"
+    back: "Turns off graph recording, for evaluation and inference."

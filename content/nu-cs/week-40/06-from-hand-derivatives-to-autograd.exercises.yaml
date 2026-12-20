@@ -1,0 +1,147 @@
+exercises:
+  - id: e1
+    title: A tiny scalar autograd
+    minutes: 20
+    prompt: |
+      Complete the `Value` class. Each operation (`+`, `*`, `sigmoid`) must set `out._backward` so that it adds
+      `out.grad` times the local derivative to each input's `.grad`. `backward()` must set `self.grad = 1`, order the
+      graph so every node comes after its inputs, and call `_backward` on the nodes in reverse order. A value used twice
+      must collect both gradients.
+    starter: |
+      import math
+
+      class Value:
+          def __init__(self, data, parents=()):
+              self.data = data
+              self.grad = 0.0
+              self._parents = parents
+              self._backward = lambda: None
+
+          def __add__(self, other):
+              out = Value(self.data + other.data, (self, other))
+              def _backward():
+                  self.grad = out.grad
+                  other.grad = out.grad
+              out._backward = _backward
+              return out
+
+          def __mul__(self, other):
+              out = Value(self.data * other.data, (self, other))
+              return out
+
+          def sigmoid(self):
+              s = 1 / (1 + math.exp(-self.data))
+              return Value(s, (self,))
+
+          def backward(self):
+              self.grad = 1.0
+              self._backward()
+    checks:
+      - name: "a sigmoid neuron"
+        code: |
+          import math
+          V = student.Value
+          w, x, b = V(0.8), V(1.5), V(-0.3)
+          a = (w * x + b).sigmoid()
+          a.backward()
+          s = 1 / (1 + math.exp(-(0.8 * 1.5 - 0.3)))
+          assert abs(w.grad - s * (1 - s) * 1.5) < 1e-12
+          assert abs(x.grad - s * (1 - s) * 0.8) < 1e-12
+          assert abs(b.grad - s * (1 - s)) < 1e-12
+      - name: "a value used twice"
+        code: |
+          V = student.Value
+          a = V(3.0)
+          c = a * a + a
+          c.backward()
+          assert abs(a.grad - 7.0) < 1e-12, a.grad
+    hints:
+      - "Use `+=`, not `=`, in every `_backward`, so shared values add up."
+      - "Build the order with a depth-first search: visit parents first, then append the node; skip nodes already seen."
+    solution: |
+      ```python
+      import math
+
+      class Value:
+          def __init__(self, data, parents=()):
+              self.data = data
+              self.grad = 0.0
+              self._parents = parents
+              self._backward = lambda: None
+
+          def __add__(self, other):
+              out = Value(self.data + other.data, (self, other))
+              def _backward():
+                  self.grad += out.grad
+                  other.grad += out.grad
+              out._backward = _backward
+              return out
+
+          def __mul__(self, other):
+              out = Value(self.data * other.data, (self, other))
+              def _backward():
+                  self.grad += other.data * out.grad
+                  other.grad += self.data * out.grad
+              out._backward = _backward
+              return out
+
+          def sigmoid(self):
+              s = 1 / (1 + math.exp(-self.data))
+              out = Value(s, (self,))
+              def _backward():
+                  self.grad += s * (1 - s) * out.grad
+              out._backward = _backward
+              return out
+
+          def backward(self):
+              order, seen = [], set()
+              def visit(v):
+                  if id(v) not in seen:
+                      seen.add(id(v))
+                      for p in v._parents:
+                          visit(p)
+                      order.append(v)
+              visit(self)
+              self.grad = 1.0
+              for v in reversed(order):
+                  v._backward()
+      ```
+
+  - id: e2
+    title: Order the graph
+    minutes: 8
+    prompt: |
+      Write `topo_order(node, parents)`: `parents` is a dict mapping each node name to a list of its input names.
+      Return a list of all nodes reachable from `node` (including it) such that every node appears after all its
+      inputs, and each node appears once.
+    starter: |
+      def topo_order(node, parents):
+          order = []
+          for p in parents.get(node, []):
+              order.append(p)
+          order.append(node)
+          return order
+    checks:
+      - name: "a diamond graph"
+        code: |
+          parents = {"loss": ["c"], "c": ["a", "b"], "a": ["x"], "b": ["x"], "x": []}
+          order = student.topo_order("loss", parents)
+          assert sorted(order) == ["a", "b", "c", "loss", "x"], order
+          pos = {n: i for i, n in enumerate(order)}
+          assert all(pos[p] < pos[n] for n in parents for p in parents[n])
+    hints:
+      - "Depth-first: visit all inputs of a node first, then append the node, and keep a set of visited nodes."
+    solution: |
+      ```python
+      def topo_order(node, parents):
+          order, seen = [], set()
+          def visit(n):
+              if n in seen:
+                  return
+              seen.add(n)
+              for p in parents.get(n, []):
+                  visit(p)
+              order.append(n)
+          visit(node)
+          return order
+      ```

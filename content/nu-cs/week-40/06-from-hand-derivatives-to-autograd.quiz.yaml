@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "For c = a·b, what are the local derivatives ∂c/∂a and ∂c/∂b?"
+    choices:
+      - "b and a"
+      - "a and b"
+      - "1 and 1"
+      - "a·b and a·b"
+    answer: 0
+    explain: "Each input's derivative is the other input."
+  - id: q2
+    type: mcq
+    prompt: "A value feeds two later nodes. What happens to the gradients flowing back to it?"
+    choices:
+      - "They are added together"
+      - "They are multiplied together"
+      - "Only the larger one is kept"
+      - "Only the first one is kept"
+    answer: 0
+    explain: "The multivariable chain rule sums over paths."
+  - id: q3
+    type: mcq
+    prompt: "Why does deep learning use reverse mode instead of forward mode?"
+    choices:
+      - "One backward pass gives every gradient; forward needs one per parameter"
+      - "Forward mode cannot handle nonlinear activation functions"
+      - "Reverse mode avoids storing any of the forward pass values"
+      - "Forward mode gives only approximate, rounded gradients"
+    answer: 0
+    explain: "Many parameters, one scalar loss: reverse mode fits that shape."
+  - id: q4
+    type: mcq
+    prompt: "You forget optimizer.zero_grad() in a PyTorch training loop. What happens?"
+    choices:
+      - "Gradients from earlier steps keep adding up in .grad"
+      - "backward() raises an error on the second step"
+      - "The forward pass stops recording the graph"
+      - "Nothing; PyTorch clears gradients automatically"
+    answer: 0
+    explain: "Accumulation is deliberate, for gradient accumulation over mini-batches."
+  - id: q5
+    type: short
+    prompt: "Which PyTorch context manager turns off graph recording for evaluation?"
+    answer: ["torch.no_grad()", "torch.no_grad", "no_grad", "torch.inference_mode()", "torch.inference_mode", "inference_mode"]
+    explain: "It saves memory and time when no gradients are needed."

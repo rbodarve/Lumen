@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "For a = σ(z), z = w·a_prev + b, C₀ = (a − y)², what is ∂C₀/∂w?"
+    choices:
+      - "a_prev · σ′(z) · 2(a − y)"
+      - "w · σ′(z) · 2(a − y)"
+      - "a_prev · σ(z) · (a − y)"
+      - "σ′(z) · 2(a − y)"
+    answer: 0
+    explain: "∂z/∂w = a_prev, ∂a/∂z = σ′(z), ∂C₀/∂a = 2(a − y)."
+  - id: q2
+    type: mcq
+    prompt: "Which derivative carries the blame from this neuron to the previous layer?"
+    choices:
+      - "∂z/∂a_prev = w"
+      - "∂z/∂w = a_prev"
+      - "∂z/∂b = 1"
+      - "∂a/∂z = σ′(z)"
+    answer: 0
+    explain: "The previous layer's activations affect z through the weights."
+  - id: q3
+    type: mcq
+    prompt: "The cost is the mean over n examples. How do you get its gradient?"
+    choices:
+      - "Average the per-example gradients"
+      - "Take the gradient of the first example only"
+      - "Sum the per-example costs, then use the largest gradient"
+      - "Multiply one example's gradient by n"
+    answer: 0
+    explain: "The derivative of a mean is the mean of the derivatives."
+  - id: q4
+    type: mcq
+    prompt: "You replace gradient descent with Adam. What changes?"
+    choices:
+      - "How the weights are updated; backpropagation stays the same"
+      - "How the gradients are computed by backpropagation"
+      - "Both the gradients and the forward pass"
+      - "Nothing; Adam is another name for backpropagation"
+    answer: 0
+    explain: "Backpropagation computes gradients; the optimiser uses them."
+  - id: q5
+    type: short
+    prompt: "What is the largest value of σ′(z) for the sigmoid? (a number)"
+    answer: ["0.25", "1/4", ".25"]
+    explain: "At z = 0, σ′ = σ(1 − σ) = 0.5 · 0.5."

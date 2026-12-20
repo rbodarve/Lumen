@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Hidden 1 has weights 0.2, −0.1, 0.4 on inputs 10, 30, 20. What is its weighted sum?"
+    choices:
+      - "7"
+      - "−5"
+      - "13"
+      - "1"
+    answer: 0
+    explain: "2 − 3 + 8 = 7."
+  - id: q2
+    type: mcq
+    prompt: "The deck prints 3.1047 for output 2's sum instead of 3.1086. What went wrong?"
+    choices:
+      - "The weight 1.1 was used where 1.7 belongs"
+      - "The sigmoid was applied twice to hidden 1"
+      - "Input 30 was used instead of the hidden output"
+      - "A bias of −0.004 was added by mistake"
+    answer: 0
+    explain: "3.1·0.999 + 1.1·0.0067 = 3.1045."
+  - id: q3
+    type: mcq
+    prompt: "What is the delta of a sigmoid output unit with cost (a − t)²?"
+    choices:
+      - "2(a − t) · a(1 − a)"
+      - "2(a − t) · (1 − a)"
+      - "(a − t) · a · t"
+      - "2a(1 − a) · t"
+    answer: 0
+    explain: "∂E/∂a times ∂a/∂z."
+  - id: q4
+    type: mcq
+    prompt: "Why are the input-to-hidden gradients about a hundred times smaller than the output ones?"
+    choices:
+      - "Both hidden units are saturated, so σ′ is tiny there"
+      - "The hidden layer has fewer units than the output layer"
+      - "Inputs of 10 to 30 make the gradients smaller"
+      - "The output targets are exactly 0 and 1"
+    answer: 0
+    explain: "σ′(7) ≈ 0.0009 and σ′(−5) ≈ 0.0066."
+  - id: q5
+    type: short
+    prompt: "What simple preprocessing step would keep the hidden sums near the sigmoid's steep middle? (two words)"
+    answer: ["scale inputs", "scaling inputs", "input scaling", "standardise inputs", "standardize inputs", "normalise inputs", "normalize inputs", "feature scaling"]
+    explain: "Scale to 0–1 or to mean 0 and standard deviation 1."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "∂C₀/∂w for one sigmoid neuron"
+    back: "a_prev · σ′(z) · 2(a − y)."
+  - id: c2
+    front: "Meaning of the three factors"
+    back: "Input activity × neuron sensitivity × output error."
+  - id: c3
+    front: "∂z/∂a_prev"
+    back: "w: the path that carries blame one layer back."
+  - id: c4
+    front: "Gradient of a mean cost"
+    back: "The mean of the per-example gradients."
+  - id: c5
+    front: "Backpropagation vs optimiser"
+    back: "Backpropagation computes gradients; the optimiser (GD, Adam) changes weights."
+  - id: c6
+    front: "Why not differentiate the error rate"
+    back: "It is a count of wrong answers; its gradient is zero almost everywhere."

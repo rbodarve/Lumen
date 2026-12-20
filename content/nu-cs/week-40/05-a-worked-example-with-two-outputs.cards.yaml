@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "3-2-2 example: hidden sums"
+    back: "7 and −5; outputs 0.999 and 0.0067."
+  - id: c2
+    front: "The deck's 3.1047"
+    back: "Reuses weight 1.1 for 1.7; correct sum 3.1086. Negligible effect here."
+  - id: c3
+    front: "Output delta (sigmoid, squared error)"
+    back: "2(a − t) · a(1 − a)."
+  - id: c4
+    front: "Weight gradient from deltas"
+    back: "δ of the receiving unit × activation of the sending unit."
+  - id: c5
+    front: "Hidden delta"
+    back: "(Wᵀ δ_out) ⊙ σ′(z_hidden)."
+  - id: c6
+    front: "Saturated hidden units"
+    back: "σ′ ≈ 0, so almost no gradient reaches the first layer; scale inputs."
