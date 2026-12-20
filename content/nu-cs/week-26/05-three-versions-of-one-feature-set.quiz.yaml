@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A genre column is 1 for 1% of shows. After StandardScaler, about what value does a 1 become?"
+    choices:
+      - "About 10"
+      - "About 1"
+      - "About 0.1"
+      - "About 100"
+    answer: 0
+    explain: "sqrt((1 − p) / p) = sqrt(99) ≈ 9.95."
+
+  - id: q2
+    type: mcq
+    prompt: "Why do rare one-hot columns dominate a clustering after standardisation?"
+    choices:
+      - "Their ones sit far from the mean, so they add large distances"
+      - "StandardScaler gives rare columns a larger weight on purpose"
+      - "PCA always keeps binary columns first"
+      - "Rare columns have the largest variance before scaling"
+    answer: 0
+    explain: "Before scaling their variance is tiny; scaling stretches them until each one is far from 0."
+
+  - id: q3
+    type: mcq
+    prompt: "Raw 0/1 genre columns are appended to principal components with variance about 3. What happens to the genres?"
+    choices:
+      - "They get little weight, because their variance is at most 0.25"
+      - "They dominate, because binary columns are always far apart"
+      - "They are ignored by k-means completely"
+      - "They get exactly the same weight as each component"
+    answer: 0
+    explain: "A 0/1 column has variance p(1 − p) ≤ 0.25. Choose the block weight on purpose instead."
+
+  - id: q4
+    type: multi
+    prompt: "Why is 'keep the method with the highest silhouette' a weak rule?"
+    choices:
+      - "Silhouette favours compact round groups and can pick k = 2 on data with no clusters"
+      - "Euclidean silhouette suits k-means more than density methods"
+      - "DBSCAN's noise points are scored as one cluster unless removed"
+      - "Silhouette cannot be computed for more than two clusters"
+    answer: [0, 1, 2]
+    explain: "Silhouette works for any k ≥ 2. The other three are real biases."
+
+  - id: q5
+    type: mcq
+    prompt: "What value does x get from: x = 'TV-14' if ok else '',   (note the final comma)?"
+    choices:
+      - "A one-item tuple such as ('TV-14',)"
+      - "The string 'TV-14'"
+      - "A SyntaxError at run time"
+      - "An empty string in every case"
+    answer: 0
+    explain: "A trailing comma makes a tuple. Python raises no error."
+
+  - id: q6
+    type: mcq
+    prompt: "Three notebook versions use 5000, 2000 and 1000 random images with no seed. What follows?"
+    choices:
+      - "Their results cannot be compared, since data and code both changed"
+      - "The largest sample is always the most accurate one"
+      - "The results are identical because the code is similar"
+      - "Only the smallest sample is reproducible"
+    answer: 0
+    explain: "Fix the seed and sample size in one config cell, and keep versions in git."

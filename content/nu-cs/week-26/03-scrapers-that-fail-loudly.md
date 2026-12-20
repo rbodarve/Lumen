@@ -26,7 +26,7 @@ Week 25 covered the rules for collecting data: terms of use, rate limits, raw re
 Slug, Title, Rating, Rating Count, Date, Genres, Poster
 ```
 
-Each row then writes six values: slug, name, rating, date, genres and the poster path. There is no rating count. CSV has no idea which value belongs to which name, so every value after `Rating` moves one column to the left. When pandas reads a toy file built this way, `Rating Count` holds the date, `Date` holds the genre list, `Genres` holds the poster path, and `Poster` is NaN [ran].
+Each row then writes six values: slug, name, rating, date, genres and the poster path. There is no rating count. CSV has no idea which value belongs to which name, so every value after `Rating` moves one column to the left. When pandas reads a toy file built this way, `Rating Count` holds the date, `Date` holds the genre list, `Genres` holds the poster path, and `Poster` is NaN.
 
 Later notebooks read `row["Date"]` and `row["Genres"]`. If they read a file written by this exact version, they get the wrong fields. A data check would have found it at once: `df["Poster"].isna().mean()` would be 1.0.
 
@@ -52,7 +52,7 @@ episodeSlugs = imdbItems["parentTconst"]
 np.append(episodeSlugs, imdbItems["tconst"])
 ```
 
-`np.append` does not change its input. It returns a new array, and here that array is discarded [ran]. NumPy arrays have a fixed size, so most NumPy functions work this way. So only the parent (series) ids are scraped.
+`np.append` does not change its input. It returns a new array, and here that array is discarded. NumPy arrays have a fixed size, so most NumPy functions work this way. So only the parent (series) ids are scraped.
 
 By luck, that is what the project needed: the `tconst` column holds episode ids, and `save_episode` skips anything that is not a `TVSeries`. Adding them would have meant millions of extra page requests, all of them skipped. Still, write the intent in code: `slugs = imdbItems["parentTconst"].unique()`.
 

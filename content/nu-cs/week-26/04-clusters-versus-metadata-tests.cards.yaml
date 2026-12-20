@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Eta squared"
+    back: "Between-cluster sum of squares / total sum of squares: the share of variance the groups explain. Rough guide 0.01 / 0.06 / 0.14."
+  - id: c2
+    front: "Cramér's V"
+    back: "Square root of chi-square / (n · (min(rows, cols) − 1)); 0 = independent, 1 = perfect association."
+  - id: c3
+    front: "Large n and p-values"
+    back: "With thousands of rows almost any difference is significant; always report an effect size too."
+  - id: c4
+    front: "SciPy fcluster labels"
+    back: "Start at 1. Never loop over range(k); loop over np.unique(labels)."
+  - id: c5
+    front: "DBSCAN label −1"
+    back: "Noise, not a cluster: drop it before per-cluster statistics."
+  - id: c6
+    front: "idxmax on one-hot rows"
+    back: "Returns the first column with the maximum: the alphabetically first genre, and column 0 for an all-zero row."
+  - id: c7
+    front: "np.append(floats, 'id')"
+    back: "Converts the whole array to strings; keep ids in their own column."

@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Kaiser criterion"
+    back: "On standardised data keep components with eigenvalue > 1 (eigenvalue = ratio × number of features)."
+  - id: c2
+    front: "Cumulative variance rule"
+    back: "Keep components until the ratios add up to a target such as 80%; a different rule from Kaiser."
+  - id: c3
+    front: "Weights or loadings?"
+    back: "Column lengths of 1 mean weights (components_); loadings have length √eigenvalue."
+  - id: c4
+    front: "Two standardised features in PCA"
+    back: "Directions are always (1, 1) and (1, −1); eigenvalues 1 + r and 1 − r carry the correlation r."
+  - id: c5
+    front: "Purity baseline"
+    back: "Share of the most common class: one cluster already reaches it, and purity can never be lower."
+  - id: c6
+    front: "Calinski-Harabasz index"
+    back: "Grows with the number of points; compare it only on the same data."
+  - id: c7
+    front: "A negative result"
+    back: "State it plainly; do not add a positive claim the tables do not support."

@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Six standardised features; ratios 0.5443, 0.1747, 0.1580. How many components does the Kaiser criterion keep?"
+    choices:
+      - "2"
+      - "3"
+      - "1"
+      - "6"
+    answer: 0
+    explain: "Eigenvalues are ratio × 6: 3.27, 1.05, 0.95. Only two are above 1."
+
+  - id: q2
+    type: mcq
+    prompt: "Each column of a PCA table has squared entries that add up to exactly 1. What does the table show?"
+    choices:
+      - "Unit-length weights (pca.components_), not loadings"
+      - "Loadings scaled by the square root of the eigenvalue"
+      - "Correlations between each pair of original features"
+      - "The explained variance ratio of each component"
+    answer: 0
+    explain: "Loadings have column length √eigenvalue, which is 1 only by chance."
+
+  - id: q3
+    type: mcq
+    prompt: "Two standardised features give components (1, −1) with eigenvalue 1.05 and (1, 1) with 0.95. What is their correlation?"
+    choices:
+      - "About −0.05"
+      - "About −0.70"
+      - "About +0.70"
+      - "It cannot be found from eigenvalues"
+    answer: 0
+    explain: "The (1, −1) direction has eigenvalue 1 − r, so 1 − r = 1.05 and r ≈ −0.05."
+
+  - id: q4
+    type: mcq
+    prompt: "Clusters reach purity 0.337 against genre. What else must you know to judge it?"
+    choices:
+      - "The share of the most common genre"
+      - "The number of features used to cluster"
+      - "The silhouette score of the clusters"
+      - "The random seed of k-means"
+    answer: 0
+    explain: "One single cluster already reaches that share, and purity can never be lower."
+
+  - id: q5
+    type: multi
+    prompt: "NMI 0.019 and ARI 0.008 against genre. Which conclusions are supported?"
+    choices:
+      - "Colour clusters and genres are almost independent"
+      - "Colour clusters are not a useful way to tell genre"
+      - "The clusters form significant categories for marketing"
+      - "Colour features can predict a show's genre"
+    answer: [0, 1]
+    explain: "Both scores are near 0. A clean negative result is a valid finding."
+
+  - id: q6
+    type: mcq
+    prompt: "DBSCAN returns one cluster on standardised data. What is the best reading?"
+    choices:
+      - "eps is too large for this data and needs tuning"
+      - "Density methods always find exactly one cluster"
+      - "The data have no structure of any kind"
+      - "min_samples must be set to 1"
+    answer: 0
+    explain: "One cluster is a tuning result. Use a k-distance plot to choose eps (week 24)."

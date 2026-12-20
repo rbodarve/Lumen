@@ -1,0 +1,130 @@
+exercises:
+  - id: e1
+    title: Kaiser or 80%? Count the components both ways
+    minutes: 10
+    prompt: |
+      Write two functions. `kaiser_count(ratios, n_features)` returns how many components of standardised data have an
+      eigenvalue above 1, where eigenvalue = ratio × n_features. `cumulative_count(ratios, target)` returns the smallest
+      number of leading components whose ratios add up to at least `target`. `ratios` is sorted from largest to
+      smallest.
+    starter: |
+      def kaiser_count(ratios, n_features):
+          return cumulative_count(ratios, 0.8)
+
+
+      def cumulative_count(ratios, target):
+          total = 0.0
+          for i, r in enumerate(ratios, start=1):
+              total += r
+              if total >= target:
+                  return i
+          return len(ratios)
+    checks:
+      - name: "the paper's Table I"
+        code: |
+          ratios = [0.5443, 0.1747, 0.1580, 0.06, 0.04, 0.023]
+          assert student.cumulative_count(ratios, 0.8) == 3
+          assert student.kaiser_count(ratios, 6) == 2
+      - name: "equal ratios"
+        code: |
+          ratios = [0.25, 0.25, 0.25, 0.25]
+          assert student.kaiser_count(ratios, 4) == 0
+          assert student.cumulative_count(ratios, 0.5) == 2
+    hints:
+      - "An eigenvalue of exactly 1 holds as much variance as one feature; the rule asks for more than that."
+      - "sum(1 for r in ratios if r * n_features > 1)."
+    solution: |
+      ```python
+      def kaiser_count(ratios, n_features):
+          return sum(1 for r in ratios if r * n_features > 1)
+
+
+      def cumulative_count(ratios, target):
+          total = 0.0
+          for i, r in enumerate(ratios, start=1):
+              total += r
+              if total >= target - 1e-12:
+                  return i
+          return len(ratios)
+      ```
+      The starter treats the two rules as one, as the paper's text does. The small tolerance in cumulative_count stops
+      rounding errors from turning 0.5 into 0.4999999.
+
+  - id: e2
+    title: Purity and its baseline
+    minutes: 15
+    prompt: |
+      Write `purity(clusters, classes)`: for each cluster take the count of its most common class, add these counts, and
+      divide by the number of points. Write `majority_share(classes)`: the share of the most common class. Both take
+      lists of equal length and return floats.
+    starter: |
+      from collections import Counter
+
+
+      def purity(clusters, classes):
+          total = 0
+          for c in set(clusters):
+              members = [k for cl, k in zip(clusters, classes) if cl == c]
+              total += Counter(members).most_common(1)[0][1]
+          return total / len(classes)
+
+
+      def majority_share(classes):
+          return 1 / len(set(classes))
+    checks:
+      - name: "one cluster gives the majority share"
+        code: |
+          classes = ["Drama"] * 5 + ["Comedy"] * 3 + ["Crime"] * 2
+          assert abs(student.majority_share(classes) - 0.5) < 1e-12
+          assert abs(student.purity([0] * 10, classes) - 0.5) < 1e-12
+      - name: "purity is never below the majority share"
+        code: |
+          import random
+          rng = random.Random(4)
+          classes = [rng.choice("ABC") for _ in range(200)]
+          for k in (2, 3, 5):
+              clusters = [rng.randrange(k) for _ in range(200)]
+              assert student.purity(clusters, classes) >= student.majority_share(classes) - 1e-12
+    hints:
+      - "Counter(classes).most_common(1)[0][1] is the count of the most common class."
+      - "The starter's majority_share is the chance level for equal classes, not the share of the largest class."
+    solution: |
+      ```python
+      from collections import Counter
+
+
+      def purity(clusters, classes):
+          total = 0
+          for c in set(clusters):
+              members = [k for cl, k in zip(clusters, classes) if cl == c]
+              total += Counter(members).most_common(1)[0][1]
+          return total / len(classes)
+
+
+      def majority_share(classes):
+          return Counter(classes).most_common(1)[0][1] / len(classes)
+      ```
+      Each cluster's majority count is at least that cluster's count of the overall majority class. Adding over the
+      clusters gives purity ≥ majority share. So random clusters already reach the baseline, and the second check passes
+      with random labels.
+
+  - id: e3
+    title: Rewrite the abstract
+    minutes: 20
+    prompt: |
+      Rewrite the paper's abstract in at most 120 words. Use only the numbers in Tables I to III and Figure 2 as given in
+      the lesson. State the question, the data, the method, the main numbers and one plain conclusion. Do not claim more
+      than the numbers show.
+    hints:
+      - "Five sentences are enough: question, data, method, results, conclusion."
+      - "Say what k = 2 found (dark versus bright posters) and that NMI and ARI are near 0."
+    solution: |
+      One possible answer (under 120 words):
+
+      We ask whether colour features of TV show posters form clusters that match genre. From about 50 000 IMDb shows
+      we extracted mean red, green, blue and overall brightness per poster, added release year and rating, standardised
+      the six features and kept three principal components (87.7% of the variance). Genre was left out of the
+      clustering. We compared k-means, Ward, DBSCAN, Gaussian mixtures and BIRCH. K-means with k = 2 scored best
+      (silhouette 0.32) and split dark from bright posters. Against genre, the clusters reach NMI 0.019 and ARI 0.008,
+      and purity 0.337. Poster colour clusters are almost independent of genre. Colour means alone are not useful for
+      telling genre; richer image features would be the next step.

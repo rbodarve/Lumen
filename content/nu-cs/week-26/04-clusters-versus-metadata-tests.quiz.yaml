@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "ANOVA across 3 clusters of 10 000 posters gives p = 0.000001 for rating. What should you report next?"
+    choices:
+      - "An effect size such as eta squared"
+      - "That colour strongly predicts rating"
+      - "A smaller sample, to make p larger"
+      - "Nothing more, the p-value settles it"
+    answer: 0
+    explain: "At large n, tiny differences are significant. Eta squared shows how much variance the clusters explain."
+
+  - id: q2
+    type: mcq
+    prompt: "Eta squared is 0.0007. What does that mean?"
+    choices:
+      - "The clusters explain 0.07% of the rating variance"
+      - "The clusters explain 70% of the rating variance"
+      - "The chance of no difference is 0.07%"
+      - "The ratings differ by 0.0007 points"
+    answer: 0
+    explain: "Eta squared is a share of variance, not a probability or a difference in points."
+
+  - id: q3
+    type: mcq
+    prompt: "SciPy fcluster with criterion='maxclust' and 3 clusters returns which label values?"
+    choices:
+      - "1, 2 and 3"
+      - "0, 1 and 2"
+      - "-1, 0 and 1"
+      - "Any three random integers"
+    answer: 0
+    explain: "SciPy labels start at 1. Loop over np.unique(labels), not range(k)."
+
+  - id: q4
+    type: mcq
+    prompt: "A row of one-hot genre columns is all zeros. What does idxmax(axis=1) return for it?"
+    choices:
+      - "The name of the first column"
+      - "NaN, because there is no maximum"
+      - "An error about an all-zero row"
+      - "The name of the last column"
+    answer: 0
+    explain: "Every value ties at the maximum 0, and idxmax returns the first one."
+
+  - id: q5
+    type: multi
+    prompt: "Which changes make a chi-square test of clusters against genre meaningful?"
+    choices:
+      - "Use one clearly defined genre per show, with 'Unknown' for none"
+      - "Merge rare genres so most expected counts are at least 5"
+      - "Report Cramér's V next to the p-value"
+      - "Treat DBSCAN noise points as their own genre"
+    answer: [0, 1, 2]
+    explain: "Noise is not a cluster and has nothing to do with genre."
+
+  - id: q6
+    type: mcq
+    prompt: "Why is ast.literal_eval safer than eval for a scraped genre list?"
+    choices:
+      - "It accepts only literals and cannot run code"
+      - "It is faster on long strings"
+      - "It removes duplicate genres"
+      - "It also accepts JSON with double quotes"
+    answer: 0
+    explain: "eval runs any expression, so crafted text in a scraped file could run code."

@@ -23,14 +23,14 @@ The COM221 exercise folder adds three small notebooks to what you saw in weeks 2
 
 PCA finds the directions of largest variance. If one feature has a much larger variance than the others, the first direction points almost along that feature. That is a property of the units, not of the data's structure.
 
-The four Iris features are in centimetres. Their sample variances are about 0.69 (sepal length), 0.19 (sepal width), 3.12 (petal length) and 0.58 (petal width) [ran]. Petal length dominates:
+The four Iris features are in centimetres. Their sample variances are about 0.69 (sepal length), 0.19 (sepal width), 3.12 (petal length) and 0.58 (petal width). Petal length dominates:
 
 | PCA input | PC1 share | PC2 share | PC1 + PC2 |
 |---|---|---|---|
 | raw centimetres (the notebook) | 92.5% | 5.3% | 97.8% |
 | standardised features | 73.0% | 22.9% | 95.8% |
 
-On raw data, the PC1 weights are about 0.36, −0.08, 0.86 and 0.36 [ran]. PC1 is mostly petal length.
+On raw data, the PC1 weights are about 0.36, −0.08, 0.86 and 0.36. PC1 is mostly petal length.
 
 Which version is right? Both are defensible here:
 
@@ -59,7 +59,7 @@ The fix for this class of bug is a habit, not a code change: before you hand in 
 
 ## Does PCA help k-means here?
 
-Step 6 clusters the two components with k-means (k = 3). Against the true species, the adjusted Rand index (week 25) is 0.716 on the two raw components and 0.730 on all four raw features [ran]. Dropping two components cost almost nothing, and it did not help either. On Iris, PCA is useful for drawing the data, not for improving the clusters.
+Step 6 clusters the two components with k-means (k = 3). Against the true species, the adjusted Rand index (week 25) is 0.716 on the two raw components and 0.730 on all four raw features. Dropping two components cost almost nothing, and it did not help either. On Iris, PCA is useful for drawing the data, not for improving the clusters.
 
 ## Two small bugs in the other notebooks
 

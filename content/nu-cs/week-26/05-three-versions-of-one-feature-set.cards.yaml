@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Standardised binary column, share p"
+    back: "A 1 becomes sqrt((1 − p) / p): 1.0 at 50%, 3.0 at 10%, 9.95 at 1%."
+  - id: c2
+    front: "Feature block weights"
+    back: "Scaling choices set how much each block (colour, metadata, genres) counts; choose the weight on purpose and report it."
+  - id: c3
+    front: "Variance of a 0/1 column"
+    back: "p(1 − p), at most 0.25; small next to a first principal component."
+  - id: c4
+    front: "Silhouette as a model chooser"
+    back: "Favours compact round groups, tilts toward k-means, and can pick k = 2 on structureless data."
+  - id: c5
+    front: "Silhouette with DBSCAN"
+    back: "Score only points with label ≠ −1 and report the noise share next to it."
+  - id: c6
+    front: "Trailing comma after an assignment"
+    back: "Makes a one-item tuple, silently."
+  - id: c7
+    front: "Notebook versions"
+    back: "One notebook in git, with seed and sample size in a config cell; not _v1, _v2, _Revised copies."

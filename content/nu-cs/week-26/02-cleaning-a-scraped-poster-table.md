@@ -29,7 +29,7 @@ The checker counts poster duplicates correctly: it calls `dropna` first. But the
 df.drop_duplicates(subset=["Poster"], inplace=True)
 ```
 
-That keeps **one** row without a poster and deletes all the others. On a toy column `["a.jpg", NaN, NaN, "A.JPG", NaN]`, `duplicated().sum()` is 2 and only 3 rows survive [ran].
+That keeps **one** row without a poster and deletes all the others. On a toy column `["a.jpg", NaN, NaN, "A.JPG", NaN]`, `duplicated().sum()` is 2 and only 3 rows survive.
 
 ## 2. Check and act on the same key
 
