@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Storing a game title instead of GameID"
+    back: "Breaks on rename; equal titles collide. Use a foreign key."
+  - id: c2
+    front: "E-Games version 1 tables"
+    back: "Customer, Seller, Game, Transaction (matches the ERD)."
+  - id: c3
+    front: "E-Games version 2 tables"
+    back: "users, gamesinfo, playstoretransaction, sellerinfo (the built schema)."
+  - id: c4
+    front: "Final document's main flaw"
+    back: "Old ERD, new schema and CRUD matching neither."
+  - id: c5
+    front: "Single source of truth for a schema"
+    back: "One SQL file creates the database; docs are generated from its catalog."
+  - id: c6
+    front: "A claim of 3NF"
+    back: "Must name the tables it is about."

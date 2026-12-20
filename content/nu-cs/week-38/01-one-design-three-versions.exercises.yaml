@@ -1,0 +1,75 @@
+exercises:
+  - id: e1
+    title: Diff two versions of a schema
+    minutes: 10
+    prompt: |
+      A schema version is a dict from table name to a list of column names. Write `schema_diff(old, new)`. Return a
+      dict with three keys:
+
+      - `"tables_added"`, `"tables_removed"`: sorted lists of table names;
+      - `"columns"`: a dict, for each table present in both versions whose columns differ, mapping the table name to
+        `{"added": [...], "removed": [...]}` with sorted lists. Compare names case-insensitively, as MySQL does, and
+        report them in lower case.
+    starter: |
+      def schema_diff(old, new):
+          return {"tables_added": sorted(set(new) - set(old)),
+                  "tables_removed": sorted(set(old) - set(new)), "columns": {}}
+    checks:
+      - name: "E-Games versions"
+        code: |
+          old = {"Game": ["GameID", "GameName", "SellerID", "Category", "Price"],
+                 "Seller": ["SellerID", "SellerName", "ContactNum"]}
+          new = {"game": ["gameID", "GameTitle", "sellerID", "Price"],
+                 "seller": ["SellerID", "SellerName", "ContactNum"],
+                 "users": ["userID", "username"]}
+          assert student.schema_diff(old, new) == {
+              "tables_added": ["users"], "tables_removed": [],
+              "columns": {"game": {"added": ["gametitle"], "removed": ["category", "gamename"]}}}
+    hints:
+      - "Lower-case every table and column name first, then use set differences."
+    solution: |
+      ```python
+      def schema_diff(old, new):
+          o = {t.lower(): {c.lower() for c in cols} for t, cols in old.items()}
+          n = {t.lower(): {c.lower() for c in cols} for t, cols in new.items()}
+          columns = {}
+          for t in sorted(o.keys() & n.keys()):
+              added, removed = sorted(n[t] - o[t]), sorted(o[t] - n[t])
+              if added or removed:
+                  columns[t] = {"added": added, "removed": removed}
+          return {"tables_added": sorted(n.keys() - o.keys()),
+                  "tables_removed": sorted(o.keys() - n.keys()),
+                  "columns": columns}
+      ```
+
+  - id: e2
+    title: Schema from the catalog
+    minutes: 10
+    prompt: |
+      Write `schema_of(con)`. `con` is a `sqlite3` connection. Return a dict from each user table's name to the list of
+      its column names, in table order, read from SQLite's catalog. Skip SQLite's internal tables, whose names start
+      with `sqlite_`. This is the "generate the documentation from the database" step.
+    starter: |
+      def schema_of(con):
+          return {}
+    checks:
+      - name: "reads tables and columns"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE users(user_id INTEGER PRIMARY KEY, username TEXT UNIQUE);
+          CREATE TABLE games(game_id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, price INTEGER);
+          """)
+          assert student.schema_of(con) == {"users": ["user_id", "username"],
+                                            "games": ["game_id", "title", "price"]}
+    hints:
+      - "`SELECT name FROM sqlite_master WHERE type = 'table'` lists tables; AUTOINCREMENT adds `sqlite_sequence`."
+      - "`PRAGMA table_info(name)` returns one row per column; the column name is at index 1."
+    solution: |
+      ```python
+      def schema_of(con):
+          tables = [r[0] for r in con.execute(
+              "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid")]
+          return {t: [r[1] for r in con.execute(f'PRAGMA table_info("{t}")')] for t in tables}
+      ```

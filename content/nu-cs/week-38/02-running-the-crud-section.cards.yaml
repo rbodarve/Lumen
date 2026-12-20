@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Check before submitting a database document"
+    back: "Run every SQL statement in it against a fresh copy of its schema."
+  - id: c2
+    front: "MySQL KEY name (col) in SQLite"
+    back: "A separate CREATE INDEX statement."
+  - id: c3
+    front: "passwordHash column"
+    back: "Protects only if the application hashes (bcrypt/Argon2, salted) before inserting."
+  - id: c4
+    front: "Customers and sellers who log in"
+    back: "One users table with a role; seller facts in a subtype table."
+  - id: c5
+    front: "Why E-Games CRUD statements fail"
+    back: "Six of them use column names from an earlier design."
+  - id: c6
+    front: "WHERE x = (SELECT MAX(x) ...)"
+    back: "Returns every row tied at the maximum."

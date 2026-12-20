@@ -1,0 +1,131 @@
+exercises:
+  - id: e1
+    title: Run the documented statements
+    minutes: 12
+    prompt: |
+      Write `failing(schema_sql, statements)`. `schema_sql` is a script of CREATE TABLE statements; `statements` is a
+      list of single SQL statements. Create a fresh in-memory SQLite database from the schema, then run each statement
+      in order. Return the list of indexes of the statements that raised a `sqlite3.Error`. A failing statement must
+      not stop the later ones from running.
+    starter: |
+      import sqlite3
+
+      def failing(schema_sql, statements):
+          con = sqlite3.connect(":memory:")
+          con.executescript(schema_sql)
+          for s in statements:
+              con.execute(s)
+          return []
+    checks:
+      - name: "the E-Games CRUD section"
+        code: |
+          schema = """
+          CREATE TABLE users(userID INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE,
+                             passwordHash TEXT NOT NULL, email TEXT NOT NULL UNIQUE);
+          CREATE TABLE gamesinfo(GameID INTEGER PRIMARY KEY, GameTitle TEXT NOT NULL, GameDescription TEXT,
+                                 Price NUMERIC NOT NULL, SellerID INTEGER NOT NULL);
+          """
+          stmts = [
+              "INSERT INTO users (UserType, Username, Email, Password) VALUES ('Guest', 'c1', 'c1@x.ph', 'pw')",
+              "INSERT INTO users (username, passwordHash, email) VALUES ('c1', 'h', 'c1@x.ph')",
+              "INSERT INTO gamesinfo (GameName, Genre, Price, SellerID) VALUES ('G', 'Action', 49.99, 1)",
+              "INSERT INTO gamesinfo (GameTitle, Price, SellerID) VALUES ('G', 49.99, 1)",
+              "SELECT * FROM users WHERE UserType = 'Admin'",
+              "UPDATE gamesinfo SET Price = 39.99 WHERE GameID = 1",
+              "INSERT INTO users (username, passwordHash, email) VALUES ('c1', 'h2', 'c2@x.ph')",
+          ]
+          assert student.failing(schema, stmts) == [0, 2, 4, 6]
+    hints:
+      - "Wrap each `con.execute` in `try` / `except sqlite3.Error`."
+    solution: |
+      ```python
+      import sqlite3
+
+      def failing(schema_sql, statements):
+          con = sqlite3.connect(":memory:")
+          con.executescript(schema_sql)
+          bad = []
+          for i, s in enumerate(statements):
+              try:
+                  con.execute(s)
+              except sqlite3.Error:
+                  bad.append(i)
+          return bad
+      ```
+
+  - id: e2
+    title: One users table with roles
+    minutes: 12
+    prompt: |
+      Write `make_db()`. It returns an in-memory `sqlite3` connection with foreign keys on and two tables:
+
+      - `users(user_id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT NOT NULL)`,
+        with role one of 'customer', 'seller', 'admin';
+      - `sellers(user_id INTEGER PRIMARY KEY REFERENCES users(user_id), shop_name TEXT NOT NULL, contact_no TEXT UNIQUE)`.
+
+      Then write `sellers_list(con)`, returning `(username, shop_name)` pairs for all sellers, sorted by username.
+    starter: |
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE users(user_id INTEGER PRIMARY KEY, username TEXT, password_hash TEXT, role TEXT);
+          CREATE TABLE sellers(seller_id INTEGER PRIMARY KEY, username TEXT, password_hash TEXT,
+                               shop_name TEXT, contact_no TEXT);
+          """)
+          return con
+
+      def sellers_list(con):
+          return con.execute("SELECT username, shop_name FROM sellers ORDER BY username").fetchall()
+    checks:
+      - name: "sellers are users with a subtype row"
+        code: |
+          con = student.make_db()
+          con.execute("INSERT INTO users VALUES (1, 'zed', 'h1', 'seller')")
+          con.execute("INSERT INTO users VALUES (2, 'amy', 'h2', 'seller')")
+          con.execute("INSERT INTO users VALUES (3, 'cat', 'h3', 'customer')")
+          con.execute("INSERT INTO sellers VALUES (1, 'Zed Games', '0917')")
+          con.execute("INSERT INTO sellers VALUES (2, 'Amy Shop', NULL)")
+          assert student.sellers_list(con) == [("amy", "Amy Shop"), ("zed", "Zed Games")]
+      - name: "rules are enforced"
+        code: |
+          import sqlite3
+          con = student.make_db()
+          con.execute("INSERT INTO users VALUES (1, 'zed', 'h1', 'seller')")
+          for sql in ["INSERT INTO users VALUES (2, 'zed', 'h2', 'customer')",
+                      "INSERT INTO users VALUES (3, 'bo', 'h3', 'guest')",
+                      "INSERT INTO sellers VALUES (9, 'Ghost', NULL)"]:
+              try:
+                  con.execute(sql)
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError("accepted: " + sql)
+    hints:
+      - "The sellers key is also the foreign key, so one user has at most one seller row."
+      - "`sellers_list` joins sellers to users on user_id."
+    solution: |
+      ```python
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("PRAGMA foreign_keys = ON")
+          con.executescript("""
+          CREATE TABLE users(
+              user_id INTEGER PRIMARY KEY,
+              username TEXT NOT NULL UNIQUE,
+              password_hash TEXT NOT NULL,
+              role TEXT NOT NULL CHECK (role IN ('customer', 'seller', 'admin')));
+          CREATE TABLE sellers(
+              user_id INTEGER PRIMARY KEY REFERENCES users(user_id),
+              shop_name TEXT NOT NULL,
+              contact_no TEXT UNIQUE);
+          """)
+          return con
+
+      def sellers_list(con):
+          return con.execute("""SELECT u.username, s.shop_name FROM sellers s
+                                JOIN users u ON u.user_id = s.user_id
+                                ORDER BY u.username""").fetchall()
+      ```

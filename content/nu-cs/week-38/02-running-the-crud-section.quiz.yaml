@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does INSERT INTO users (UserType, Username, Email, Password) fail against the final schema?"
+    choices:
+      - "users has no UserType and no Password column"
+      - "Usernames must be inserted after emails"
+      - "INSERT cannot name more than three columns"
+      - "users is a reserved word in MySQL"
+    answer: 0
+    explain: "The statement was written for an earlier design."
+  - id: q2
+    type: mcq
+    prompt: "The application writes 'securepassword' into the passwordHash column. What is wrong?"
+    choices:
+      - "The column holds a plain password despite its name"
+      - "The value is too short for a VARCHAR(255) column"
+      - "Hash columns may only hold numbers"
+      - "Nothing; the DBMS hashes values in that column"
+    answer: 0
+    explain: "The application must hash with bcrypt or Argon2 before the INSERT."
+  - id: q3
+    type: multi
+    prompt: "What are costs of separate login tables for customers (users) and sellers (sellerinfo)? Select all that apply."
+    choices:
+      - "The same username can exist in both tables"
+      - "Login code must search two tables"
+      - "A person who buys and sells needs two accounts"
+      - "Foreign keys cannot reference either table"
+    answer: [0, 1, 2]
+    explain: "Foreign keys work fine; the costs are duplication and complexity."
+  - id: q4
+    type: mcq
+    prompt: "What does SELECT * FROM gamesinfo WHERE price = (SELECT MAX(price) FROM gamesinfo) return when two games share the top price?"
+    choices:
+      - "Both games"
+      - "Only the first one inserted"
+      - "An error about multiple rows"
+      - "Neither, because of the tie"
+    answer: 0
+    explain: "Each row is compared with the single maximum value."
+  - id: q5
+    type: short
+    prompt: "In SQLite, what replaces MySQL's `int NOT NULL AUTO_INCREMENT` primary key?"
+    answer: ["INTEGER PRIMARY KEY", "integer primary key"]
+    explain: "Week 37 showed that INT PRIMARY KEY does not generate keys in SQLite."
+  - id: q6
+    type: mcq
+    prompt: "sellerinfo declares UNIQUE KEY contactNumber (contactNumber), but its column is ContactInfo. What happens?"
+    choices:
+      - "The CREATE TABLE fails with an unknown column"
+      - "MySQL creates a contactNumber column for you"
+      - "The constraint is ignored and the table is created"
+      - "The constraint applies to ContactInfo instead"
+    answer: 0
+    explain: "A constraint can only name declared columns."

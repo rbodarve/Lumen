@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "ON DELETE CASCADE"
+    back: "Deleting the parent deletes every row that references it."
+  - id: c2
+    front: "ON DELETE RESTRICT / NO ACTION"
+    back: "A parent with children cannot be deleted."
+  - id: c3
+    front: "ON DELETE SET NULL"
+    back: "Children stay, with the foreign key cleared; only for optional links."
+  - id: c4
+    front: "Part of the parent vs record about it"
+    back: "Part: cascade. Record that mentions it: restrict and soft delete."
+  - id: c5
+    front: "Soft delete"
+    back: "Mark the row (deleted_at); filter it from live queries, keep it for history."
+  - id: c6
+    front: "Erasure request with sales history"
+    back: "Anonymise the person's row; keep the ID so sales still add up."
+  - id: c7
+    front: "Correcting a sale"
+    back: "Add a reversal row with a negative amount; never delete."

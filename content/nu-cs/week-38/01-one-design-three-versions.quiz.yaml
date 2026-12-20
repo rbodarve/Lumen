@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In the early drafts, Transaction stores the game as a VARCHAR title. What is the main problem?"
+    choices:
+      - "Renaming a game breaks the link, and equal titles collide"
+      - "VARCHAR columns cannot be used in a WHERE clause"
+      - "Titles are too long to fit in a transaction row"
+      - "SQL does not allow text columns in a transaction table"
+    answer: 0
+    explain: "A reference should be a foreign key to GameID."
+  - id: q2
+    type: mcq
+    prompt: "Each game has one seller. Why is SellerID on every transaction a concern?"
+    choices:
+      - "It repeats Game.SellerID, and the two copies can disagree"
+      - "Foreign keys may not point at the Seller table twice"
+      - "A transaction table can hold only one foreign key"
+      - "Seller IDs must be stored as text, not integers"
+    answer: 0
+    explain: "Unless it is meant as a snapshot of who sold it then, it is redundant."
+  - id: q3
+    type: multi
+    prompt: "Which improvements does the built schema (version 2) make over version 1? Select all that apply."
+    choices:
+      - "Transactions reference games by GameID"
+      - "Passwords are stored as hashes"
+      - "The redundant SellerID on transactions is gone"
+      - "Category and Developer are kept on games"
+    answer: [0, 1, 2]
+    explain: "Category, Developer and YearPublished were dropped in version 2."
+  - id: q4
+    type: mcq
+    prompt: "In section 3.2.1, Password is described as 'the username for the account'. What is the likely cause?"
+    choices:
+      - "Descriptions shifted by one row during edits"
+      - "The password column really stores the usernames"
+      - "MySQL renames columns when it creates a table"
+      - "The description refers to a password hint"
+    answer: 0
+    explain: "Several descriptions belong to the row above."
+  - id: q5
+    type: short
+    prompt: "What is the name for keeping the schema in one place and generating documentation from it?"
+    answer: ["single source of truth", "a single source of truth", "source of truth"]
+    explain: "Documentation is regenerated when the schema changes, not edited by hand."
+  - id: q6
+    type: mcq
+    prompt: "What is the cheapest check that would have caught the final document's mismatches?"
+    choices:
+      - "Run every SQL statement in it against a fresh copy of the schema"
+      - "Read the document aloud to a teammate before submitting"
+      - "Convert the document to PDF with a different tool"
+      - "Add a 3NF claim to the data model justification"
+    answer: 0
+    explain: "Lesson 02 runs the CRUD section and finds the failures."

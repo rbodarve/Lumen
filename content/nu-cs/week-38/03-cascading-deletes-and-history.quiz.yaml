@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In the E-Games schema, what does DELETE FROM gamesinfo WHERE GameID = 1 remove?"
+    choices:
+      - "The game and every sale of it"
+      - "Only the game's row in gamesinfo"
+      - "Nothing; the delete is refused"
+      - "The game and its seller's account"
+    answer: 0
+    explain: "playstoretransaction.GameID is ON DELETE CASCADE."
+  - id: q2
+    type: mcq
+    prompt: "Which rule fits a foreign key from a sale to the user who made it?"
+    choices:
+      - "RESTRICT, with soft deletion of users"
+      - "CASCADE, so no orphan sales remain"
+      - "SET NULL, so the sale has no owner"
+      - "No foreign key, to allow any value"
+    answer: 0
+    explain: "A sale is a record that mentions the user; it must outlive the account."
+  - id: q3
+    type: mcq
+    prompt: "Which child should usually be deleted with its parent (CASCADE)?"
+    choices:
+      - "The lines of an order, when the order is deleted"
+      - "The sales of a game, when the game is withdrawn"
+      - "The purchases of a user, when the account closes"
+      - "The games of a seller, when the seller leaves"
+    answer: 0
+    explain: "Order lines are parts of the order; the others are history or have history."
+  - id: q4
+    type: mcq
+    prompt: "A user asks to be erased. How can the shop comply and keep its sales records?"
+    choices:
+      - "Anonymise the user row and keep its ID"
+      - "Delete the user and all of their sales"
+      - "Set every sale's user_id to NULL"
+      - "Copy the sales to a spreadsheet, then delete"
+    answer: 0
+    explain: "The person is no longer identifiable, and the sales still add up."
+  - id: q5
+    type: short
+    prompt: "How is a wrong sale corrected without deleting it, in accounting terms?"
+    answer: ["reversal", "a reversal", "reversing entry", "a reversing entry", "reversal row"]
+    explain: "A new row with a negative amount keeps both events visible."
+  - id: q6
+    type: mcq
+    prompt: "In SQLite, foreign keys declared ON DELETE RESTRICT, but no PRAGMA foreign_keys = ON. What happens on delete?"
+    choices:
+      - "The parent is deleted and no rule runs"
+      - "The delete is refused as RESTRICT says"
+      - "The children are deleted as with CASCADE"
+      - "SQLite raises a warning but deletes"
+    answer: 0
+    explain: "Without the pragma, SQLite enforces no foreign key rule at all."

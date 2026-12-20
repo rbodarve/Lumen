@@ -1,0 +1,119 @@
+exercises:
+  - id: e1
+    title: Sales that outlive their game
+    minutes: 12
+    prompt: |
+      Write `make_db()`. It returns an in-memory `sqlite3` connection with foreign keys on and two tables:
+
+      - `games(game_id INTEGER PRIMARY KEY, title TEXT NOT NULL, deleted_at TEXT)`
+      - `sales(sale_id INTEGER PRIMARY KEY, game_id INTEGER NOT NULL, amount INTEGER NOT NULL)`, whose `game_id`
+        references `games` and refuses the deletion of a game that has sales.
+
+      Then write `remove_game(con, game_id, when)`, which soft-deletes the game by setting `deleted_at`, and
+      `store_titles(con)`, returning the sorted titles of games that are not deleted.
+    starter: |
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("PRAGMA foreign_keys = ON")
+          con.executescript("""
+          CREATE TABLE games(game_id INTEGER PRIMARY KEY, title TEXT NOT NULL, deleted_at TEXT);
+          CREATE TABLE sales(sale_id INTEGER PRIMARY KEY,
+              game_id INTEGER NOT NULL REFERENCES games(game_id) ON DELETE CASCADE, amount INTEGER NOT NULL);
+          """)
+          return con
+
+      def remove_game(con, game_id, when):
+          con.execute("DELETE FROM games WHERE game_id = ?", (game_id,))
+
+      def store_titles(con):
+          return sorted(r[0] for r in con.execute("SELECT title FROM games"))
+    checks:
+      - name: "history survives a removed game"
+        code: |
+          con = student.make_db()
+          con.executescript("""
+          INSERT INTO games(game_id, title) VALUES (1, 'Puzzle'), (2, 'Racer');
+          INSERT INTO sales VALUES (10, 1, 500), (11, 1, 500), (12, 2, 900);
+          """)
+          student.remove_game(con, 1, "2026-03-01")
+          assert student.store_titles(con) == ["Racer"]
+          assert con.execute("SELECT SUM(amount) FROM sales").fetchone()[0] == 1900
+      - name: "a hard delete is refused"
+        code: |
+          import sqlite3
+          con = student.make_db()
+          con.executescript("INSERT INTO games(game_id, title) VALUES (1, 'Puzzle'); INSERT INTO sales VALUES (10, 1, 500);")
+          try:
+              con.execute("DELETE FROM games WHERE game_id = 1")
+          except sqlite3.IntegrityError:
+              pass
+          else:
+              raise AssertionError("game with sales was deleted")
+    hints:
+      - "Use `ON DELETE RESTRICT` on sales.game_id."
+      - "`WHERE deleted_at IS NULL` keeps only live games."
+    solution: |
+      ```python
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("PRAGMA foreign_keys = ON")
+          con.executescript("""
+          CREATE TABLE games(game_id INTEGER PRIMARY KEY, title TEXT NOT NULL, deleted_at TEXT);
+          CREATE TABLE sales(sale_id INTEGER PRIMARY KEY,
+              game_id INTEGER NOT NULL REFERENCES games(game_id) ON DELETE RESTRICT,
+              amount INTEGER NOT NULL);
+          """)
+          return con
+
+      def remove_game(con, game_id, when):
+          con.execute("UPDATE games SET deleted_at = ? WHERE game_id = ?", (when, game_id))
+
+      def store_titles(con):
+          return sorted(r[0] for r in con.execute("SELECT title FROM games WHERE deleted_at IS NULL"))
+      ```
+
+  - id: e2
+    title: What would a cascade remove?
+    minutes: 12
+    prompt: |
+      Write `cascade_count(fks, start)`. `fks` describes foreign keys as a list of `(child_rows, parent_table, rule)`,
+      where `child_rows` is a dict `{"table": name, "rows": [(child_id, parent_id), ...]}` and `rule` is `"CASCADE"` or
+      `"RESTRICT"`. `start` is `(table, id)`, a row about to be deleted. Follow CASCADE rules transitively and return a
+      dict from table name to the number of rows that would be deleted, including the starting row. Ignore RESTRICT
+      rules (assume no restricted children exist).
+    starter: |
+      def cascade_count(fks, start):
+          return {start[0]: 1}
+    checks:
+      - name: "deleting a seller in E-Games"
+        code: |
+          fks = [
+              ({"table": "gamesinfo", "rows": [(1, 7), (2, 7), (3, 8)]}, "sellerinfo", "CASCADE"),
+              ({"table": "playstoretransaction", "rows": [(10, 1), (11, 1), (12, 2), (13, 3)]}, "gamesinfo", "CASCADE"),
+          ]
+          assert student.cascade_count(fks, ("sellerinfo", 7)) == {
+              "sellerinfo": 1, "gamesinfo": 2, "playstoretransaction": 3}
+          assert student.cascade_count(fks, ("gamesinfo", 3)) == {"gamesinfo": 1, "playstoretransaction": 1}
+      - name: "restrict stops the chain"
+        code: |
+          fks = [({"table": "sales", "rows": [(1, 5)]}, "users", "RESTRICT")]
+          assert student.cascade_count(fks, ("users", 5)) == {"users": 1}
+    hints:
+      - "Keep a work list of (table, id) pairs; for each, find CASCADE children whose parent matches."
+    solution: |
+      ```python
+      def cascade_count(fks, start):
+          counts = {}
+          todo = [start]
+          while todo:
+              table, rid = todo.pop()
+              counts[table] = counts.get(table, 0) + 1
+              for child, parent, rule in fks:
+                  if parent == table and rule == "CASCADE":
+                      todo += [(child["table"], cid) for cid, pid in child["rows"] if pid == rid]
+          return counts
+      ```
