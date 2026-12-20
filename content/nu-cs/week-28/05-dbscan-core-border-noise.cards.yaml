@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "DBSCAN core point"
+    back: "Has at least min_samples points within eps, counting itself in scikit-learn."
+  - id: c2
+    front: "DBSCAN border point"
+    back: "Not core, but within eps of a core point; joins the cluster and does not extend it."
+  - id: c3
+    front: "DBSCAN noise"
+    back: "Neither core nor within eps of a core point; label −1."
+  - id: c4
+    front: "Order dependence in DBSCAN"
+    back: "Only border points between clusters can change with the data order."
+  - id: c5
+    front: "Scaling before DBSCAN"
+    back: "One radius in all directions, so put features on a common scale first."
+  - id: c6
+    front: "HDBSCAN"
+    back: "Varies the density threshold; handles clusters of different density (sklearn.cluster.HDBSCAN)."

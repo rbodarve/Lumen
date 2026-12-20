@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "plt.style.use('seaborn-whitegrid') fails on matplotlib 3.10. What is the fix?"
+    choices:
+      - "Use 'seaborn-v0_8-whitegrid', or drop the line"
+      - "Install the seaborn package and try again"
+      - "Downgrade scikit-learn to an older version"
+      - "Call plt.style.reload_library() first"
+    answer: 0
+    explain: "matplotlib renamed the old seaborn styles in 3.6."
+
+  - id: q2
+    type: mcq
+    prompt: "The x axis plots income but is labelled 'Spending Score'. What is the safest habit?"
+    choices:
+      - "Take the labels from the names of the columns you plot"
+      - "Always swap the labels at the end of the plotting cell"
+      - "Leave the axes without labels so that they cannot be wrong"
+      - "Check the plot only after the model has been trained"
+    answer: 0
+    explain: "One source of truth for both the data and the labels."
+
+  - id: q3
+    type: mcq
+    prompt: "Why select columns with df[['AnnualIncome', 'SpendingScore']] instead of df.iloc[:, [3, 4]]?"
+    choices:
+      - "Names keep working if the CSV gains or loses a column"
+      - "iloc is slower than selecting columns by name"
+      - "iloc cannot select two columns at once"
+      - "Names convert the values to floats automatically"
+    answer: 0
+    explain: "Positions change silently; a wrong name raises an error."
+
+  - id: q4
+    type: mcq
+    prompt: "The notebook uses min_samples=4. In the deck's words, how many other points must a core point have?"
+    choices:
+      - "At least 3 others"
+      - "At least 4 others"
+      - "At least 5 others"
+      - "Exactly 4 others"
+    answer: 0
+    explain: "scikit-learn counts the point itself."
+
+  - id: q5
+    type: multi
+    prompt: "What does a fair DBSCAN versus k-means comparison need?"
+    choices:
+      - "The same scaled data for both methods"
+      - "Settings chosen by a stated rule for each method"
+      - "Silhouette on clustered points and the noise share"
+      - "K = 4 because the notebook used it"
+    answer: [0, 1, 2]
+    explain: "A setting needs a reason, not a habit."

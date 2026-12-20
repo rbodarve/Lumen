@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: k-means with the loop
+    minutes: 15
+    prompt: |
+      Write `kmeans(X, centres)` with NumPy. Start from the given array of centres. Repeat: assign each row to its nearest
+      centre (Euclidean distance; ties go to the lower index), then move each centre to the mean of its rows (a centre
+      with no rows stays where it is). Stop when no row changes cluster. Return `(labels, centres)`.
+    starter: |
+      import numpy as np
+
+
+      def kmeans(X, centres):
+          X, c = np.asarray(X, float), np.asarray(centres, float)
+          labels = np.argmin(((X[:, None, :] - c[None]) ** 2).sum(axis=2), axis=1)
+          c = np.array([X[labels == k].mean(axis=0) for k in range(len(c))])
+          return labels, c
+    checks:
+      - name: "needs more than one round"
+        code: |
+          import numpy as np
+          X = np.array([[0.0], [1.0], [2.0], [9.0], [10.0], [11.0]])
+          labels, c = student.kmeans(X, [[0.0], [1.0]])
+          assert list(labels) == [0, 0, 0, 1, 1, 1]
+          assert np.allclose(sorted(c.ravel()), [1.0, 10.0])
+      - name: "an empty cluster keeps its centre"
+        code: |
+          import numpy as np
+          X = np.array([[0.0], [0.5], [1.0]])
+          labels, c = student.kmeans(X, [[0.5], [100.0]])
+          assert list(labels) == [0, 0, 0] and np.allclose(c, [[0.5], [100.0]])
+    hints:
+      - "Loop with while True; compute new labels; if they equal the old labels, stop."
+      - "For the update: if (labels == k).any(), set c[k] to the mean of those rows."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def kmeans(X, centres):
+          X, c = np.asarray(X, float), np.array(centres, float)
+          labels = None
+          while True:
+              new = np.argmin(((X[:, None, :] - c[None]) ** 2).sum(axis=2), axis=1)
+              if labels is not None and np.array_equal(new, labels):
+                  return labels, c
+              labels = new
+              for k in range(len(c)):
+                  if (labels == k).any():
+                      c[k] = X[labels == k].mean(axis=0)
+      ```
+      In the first check, one round leaves the centres at 0 and 6.6, which is not yet the answer. It takes three rounds
+      to settle at 1 and 10.
+
+  - id: e2
+    title: Numbers for a table of categories
+    minutes: 10
+    prompt: |
+      Write `encode(rows)`. Each row is a dict with keys "height" (one of "short", "average", "tall") and "eye" (one of
+      "blue", "brown", "green"). Return a list of lists: the height as an ordinal code (short 0, average 1, tall 2),
+      followed by three one-hot values for eye colour in the order blue, brown, green.
+    starter: |
+      def encode(rows):
+          eyes = {"blue": 0, "brown": 1, "green": 2}
+          heights = {"short": 0, "average": 1, "tall": 2}
+          return [[heights[r["height"]], eyes[r["eye"]]] for r in rows]
+    checks:
+      - name: "ordinal height, one-hot eyes"
+        code: |
+          rows = [{"height": "tall", "eye": "blue"}, {"height": "short", "eye": "green"}]
+          assert student.encode(rows) == [[2, 1, 0, 0], [0, 0, 0, 1]]
+      - name: "all eye colours are equally far apart"
+        code: |
+          import itertools
+          rows = [{"height": "average", "eye": e} for e in ("blue", "brown", "green")]
+          v = student.encode(rows)
+          d = {sum((a - b) ** 2 for a, b in zip(v[i], v[j])) for i, j in itertools.combinations(range(3), 2)}
+          assert d == {2}
+    hints:
+      - "One-hot: [1 if r['eye'] == e else 0 for e in ('blue', 'brown', 'green')]."
+    solution: |
+      ```python
+      HEIGHT = {"short": 0, "average": 1, "tall": 2}
+      EYES = ("blue", "brown", "green")
+
+
+      def encode(rows):
+          return [[HEIGHT[r["height"]]] + [1 if r["eye"] == e else 0 for e in EYES] for r in rows]
+      ```
+      The second check states the reason for one-hot coding: every pair of different colours is the same distance apart,
+      so no colour is "between" two others.

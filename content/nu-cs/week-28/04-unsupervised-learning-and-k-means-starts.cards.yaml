@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "What a clustering finds"
+    back: "Groups that are similar under the features and distance you chose; other choices give other groups."
+  - id: c2
+    front: "Categories for k-means"
+    back: "Ordinal codes for ordered categories, one-hot for unordered ones, or k-modes for all-categorical data."
+  - id: c3
+    front: "k-means step 6"
+    back: "Repeat assign and update until no point changes cluster; stops at a local minimum."
+  - id: c4
+    front: "k-means++"
+    back: "Picks each new start with probability ∝ squared distance to the chosen centres, so starts spread out."
+  - id: c5
+    front: "n_init"
+    back: "Number of restarts; keeps the lowest WCSS. Default 'auto' = 1 run with k-means++."
+  - id: c6
+    front: "FeatureAgglomeration"
+    back: "Clusters columns (features), merging similar ones: the real 'clustering for dimensionality reduction'."

@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Clustering is said to 'help dimensionality reduction'. What is the accurate statement?"
+    choices:
+      - "Clustering groups rows; reducing dimensions shrinks columns"
+      - "Clustering removes the columns of irrelevant clusters"
+      - "Clustering and PCA are the same operation"
+      - "Clustering always lowers the number of features"
+    answer: 0
+    explain: "FeatureAgglomeration clusters columns; ordinary clustering groups rows."
+
+  - id: q2
+    type: mcq
+    prompt: "Eye colour is coded blue = 0, brown = 1, green = 2 for k-means. What is wrong?"
+    choices:
+      - "It claims blue is closer to brown than to green"
+      - "k-means cannot use whole numbers as input"
+      - "Three categories are too few for k-means"
+      - "Nothing; any numeric code works for k-means"
+    answer: 0
+    explain: "Use one-hot columns for unordered categories, or a method such as k-modes."
+
+  - id: q3
+    type: mcq
+    prompt: "What step is missing from the deck's five k-means steps?"
+    choices:
+      - "Repeat assign and update until no point changes cluster"
+      - "Standardise the centres again after each of the steps"
+      - "Remove the points that are farthest from any centre"
+      - "Choose K again after every assignment"
+    answer: 0
+    explain: "One round rarely gives the final clusters; the loop lowers the WCSS until it stops changing."
+
+  - id: q4
+    type: mcq
+    prompt: "Why can random starting centres give a poor k-means result?"
+    choices:
+      - "Two centres can start in one group and stay there"
+      - "Random centres make the loop run forever"
+      - "Random centres change the value of K"
+      - "Random centres make the WCSS increase each round"
+    answer: 0
+    explain: "k-means stops at a local minimum that depends on the start."
+
+  - id: q5
+    type: multi
+    prompt: "Which settings protect against bad starts in scikit-learn's KMeans?"
+    choices:
+      - "init='k-means++'"
+      - "n_init=10 or more"
+      - "n_init='auto' with k-means++, which means one run"
+      - "max_iter=1"
+    answer: [0, 1]
+    explain: "'auto' gives a single run with k-means++; max_iter=1 stops after one round."

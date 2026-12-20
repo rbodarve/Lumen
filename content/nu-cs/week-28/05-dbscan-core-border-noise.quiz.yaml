@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The deck calls a point core if it is close to at least 4 other points. Which scikit-learn setting matches?"
+    choices:
+      - "min_samples=5"
+      - "min_samples=4"
+      - "min_samples=3"
+      - "eps=4"
+    answer: 0
+    explain: "scikit-learn's min_samples counts the point itself."
+
+  - id: q2
+    type: mcq
+    prompt: "What is the difference between a core point and a border point in a cluster?"
+    choices:
+      - "Both join the cluster, but only core points extend it"
+      - "Only border points can belong to a cluster"
+      - "Border points always lie farther from the centre than core points"
+      - "Core points are always the first rows of the data"
+    answer: 0
+    explain: "Border points join but cannot reach further, which stops thin chains from merging groups."
+
+  - id: q3
+    type: mcq
+    prompt: "A border point is within the radius of core points from two clusters. Which cluster does it join?"
+    choices:
+      - "The one that reaches it first, so it depends on order"
+      - "Always the cluster that has more points in it"
+      - "It becomes noise because its cluster is ambiguous"
+      - "It joins both of the clusters at the same time"
+    answer: 0
+    explain: "Core points and noise never depend on order; border points can."
+
+  - id: q4
+    type: mcq
+    prompt: "Why scale height and weight before DBSCAN?"
+    choices:
+      - "One radius treats an inch and a pound as the same distance"
+      - "DBSCAN cannot handle any values above 100"
+      - "Scaling always increases the number of core points"
+      - "Unscaled data always produce a single cluster"
+    answer: 0
+    explain: "After standardising, the radius means the same number of standard deviations on both axes."
+
+  - id: q5
+    type: multi
+    prompt: "What are DBSCAN's strengths, according to the deck and the lesson?"
+    choices:
+      - "Clusters of any shape, including nested ones"
+      - "No need to set the number of clusters"
+      - "Outliers are marked as noise"
+      - "Clusters of very different densities with one radius"
+    answer: [0, 1, 2]
+    explain: "Different densities are its weak spot; HDBSCAN handles that case."

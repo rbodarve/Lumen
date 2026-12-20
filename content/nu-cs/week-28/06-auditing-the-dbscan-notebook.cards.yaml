@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Old seaborn styles in matplotlib"
+    back: "Renamed to 'seaborn-v0_8-...' in 3.6; the old names fail on current versions."
+  - id: c2
+    front: "Plot labels"
+    back: "Take them from the plotted column names; df.plot.scatter(x=..., y=...) does it for you."
+  - id: c3
+    front: "iloc vs column names"
+    back: "Positions change silently when a CSV changes; names fail loudly."
+  - id: c4
+    front: "Stale comments"
+    back: "A copied comment that no longer fits the code tells the reader something false; fix it or delete it."
+  - id: c5
+    front: "eps scan"
+    back: "On scaled data, list clusters and noise share for several eps; pick a value inside the stable range."

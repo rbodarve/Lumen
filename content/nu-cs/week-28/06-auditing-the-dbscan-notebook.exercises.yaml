@@ -1,0 +1,85 @@
+exercises:
+  - id: e1
+    title: Scan eps on scaled data
+    minutes: 15
+    prompt: |
+      Write `eps_scan(X, eps_values, min_samples)`. Standardise the columns of `X` with `StandardScaler`, then for each
+      eps fit `DBSCAN(eps=eps, min_samples=min_samples)`. Return a list of tuples `(eps, n_clusters, noise_share)`, where
+      n_clusters does not count noise and noise_share is the fraction of points labelled -1.
+    starter: |
+      from sklearn.cluster import DBSCAN
+
+
+      def eps_scan(X, eps_values, min_samples):
+          out = []
+          for eps in eps_values:
+              lab = DBSCAN(eps=eps, min_samples=min_samples).fit_predict(X)
+              out.append((eps, len(set(lab)), 0.0))
+          return out
+    checks:
+      - name: "three groups in mixed units"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          centres = np.array([[30, 20], [70, 80], [110, 20]])
+          X = np.vstack([c + rng.normal(0, [4, 6], (60, 2)) for c in centres])
+          res = student.eps_scan(X, [0.05, 0.3, 3.0], 5)
+          assert [r[0] for r in res] == [0.05, 0.3, 3.0]
+          assert res[0][2] > 0.5
+          assert res[1][1] == 3 and res[1][2] < 0.1
+          assert res[2][1] == 1 and res[2][2] == 0.0
+    hints:
+      - "Xs = StandardScaler().fit_transform(X) once, before the loop."
+      - "n_clusters = len(set(lab) - {-1}); noise_share = (lab == -1).mean()."
+    solution: |
+      ```python
+      from sklearn.cluster import DBSCAN
+      from sklearn.preprocessing import StandardScaler
+
+
+      def eps_scan(X, eps_values, min_samples):
+          Xs = StandardScaler().fit_transform(X)
+          out = []
+          for eps in eps_values:
+              lab = DBSCAN(eps=eps, min_samples=min_samples).fit_predict(Xs)
+              out.append((eps, len(set(lab) - {-1}), float((lab == -1).mean())))
+          return out
+      ```
+      Too small an eps makes most points noise; too large merges everything into one cluster. The useful values lie
+      between, and the scan shows where.
+
+  - id: e2
+    title: A style name that works on any matplotlib
+    minutes: 10
+    prompt: |
+      Write `usable_style(name, available)`. `available` is a list of style names (as in `plt.style.available`). Return
+      `name` if it is available. Otherwise, if it starts with "seaborn-", return "seaborn-v0_8-" plus the rest of the name
+      when that is available. Otherwise return "default".
+    starter: |
+      def usable_style(name, available):
+          return name
+    checks:
+      - name: "old seaborn name on a new matplotlib"
+        code: |
+          av = ["default", "ggplot", "seaborn-v0_8-whitegrid", "seaborn-v0_8-dark"]
+          assert student.usable_style("seaborn-whitegrid", av) == "seaborn-v0_8-whitegrid"
+          assert student.usable_style("ggplot", av) == "ggplot"
+          assert student.usable_style("seaborn-pastel", av) == "default"
+      - name: "old matplotlib keeps the old name"
+        code: |
+          assert student.usable_style("seaborn-whitegrid", ["seaborn-whitegrid"]) == "seaborn-whitegrid"
+    hints:
+      - "name.removeprefix('seaborn-') gives the part after the prefix (Python 3.9+)."
+    solution: |
+      ```python
+      def usable_style(name, available):
+          if name in available:
+              return name
+          if name.startswith("seaborn-"):
+              new = "seaborn-v0_8-" + name.removeprefix("seaborn-")
+              if new in available:
+                  return new
+          return "default"
+      ```
+      Use it as `plt.style.use(usable_style("seaborn-whitegrid", plt.style.available))`. A cosmetic setting should never
+      stop a notebook from running.
