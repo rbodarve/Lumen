@@ -1,0 +1,117 @@
+exercises:
+  - id: e1
+    title: CSV text that keeps its columns
+    minutes: 15
+    prompt: |
+      Write `to_csv_text(rows, fields)`. `rows` is a list of dicts and `fields` is the list of column names. Return the CSV
+      text as one string: a header line, then one line per row, in order. Titles may contain commas and double quotes,
+      and they must survive a round trip through `csv.DictReader`. A row with a key that is not in `fields` must raise
+      `ValueError`.
+    starter: |
+      def to_csv_text(rows, fields):
+          lines = [",".join(fields)]
+          for r in rows:
+              lines.append(",".join(str(r.get(f, "")) for f in fields))
+          return "\n".join(lines) + "\n"
+    checks:
+      - name: "commas and quotes survive a round trip"
+        code: |
+          import csv, io
+          rows = [{"Slug": "tt1", "Title": 'Love, Death & "Robots"', "Rating": "8.4"},
+                  {"Slug": "tt2", "Title": "Plain", "Rating": "7.0"}]
+          text = student.to_csv_text(rows, ["Slug", "Title", "Rating"])
+          back = list(csv.DictReader(io.StringIO(text)))
+          assert back == rows
+      - name: "an unknown key raises ValueError"
+        code: |
+          try:
+              student.to_csv_text([{"Slug": "tt1", "Rating Count": 5}], ["Slug", "Title"])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("no error for a key that is not a column")
+    hints:
+      - "Write into buf = io.StringIO() and return buf.getvalue() at the end."
+      - "w = csv.DictWriter(buf, fieldnames=fields); w.writeheader(); w.writerows(rows)."
+    solution: |
+      ```python
+      import csv
+      import io
+
+
+      def to_csv_text(rows, fields):
+          buf = io.StringIO()
+          w = csv.DictWriter(buf, fieldnames=fields)
+          w.writeheader()
+          w.writerows(rows)
+          return buf.getvalue()
+      ```
+      The csv module ends lines with a carriage return and a line feed by default. Readers accept both line endings.
+
+  - id: e2
+    title: A thread pool that reports every failure
+    minutes: 20
+    prompt: |
+      Write `fetch_all(slugs, fetch, workers=4)`. `fetch(slug)` returns a dict or raises any exception. Run the calls in a
+      `ThreadPoolExecutor` with `workers` threads. Return a pair `(rows, errors)`: `rows` is a list of the successful
+      results in the order of `slugs`, and `errors` is a dict from each failed slug to a short message that includes
+      the exception type name. No exception may escape `fetch_all`.
+    starter: |
+      from concurrent.futures import ThreadPoolExecutor
+
+
+      def fetch_all(slugs, fetch, workers=4):
+          rows = []
+          with ThreadPoolExecutor(max_workers=workers) as pool:
+              for s in slugs:
+                  pool.submit(lambda s=s: rows.append(fetch(s)))
+          return rows, {}
+    checks:
+      - name: "results keep the input order"
+        code: |
+          import time
+          def fetch(s):
+              time.sleep(0.01 * (5 - int(s[2:])))
+              return {"Slug": s}
+          rows, errors = student.fetch_all(["tt1", "tt2", "tt3", "tt4"], fetch)
+          assert [r["Slug"] for r in rows] == ["tt1", "tt2", "tt3", "tt4"]
+          assert errors == {}
+      - name: "failures are reported, not lost"
+        code: |
+          def fetch(s):
+              if s == "tt2":
+                  raise ConnectionError("refused")
+              if s == "tt3":
+                  raise KeyError("image")
+              return {"Slug": s}
+          rows, errors = student.fetch_all(["tt1", "tt2", "tt3", "tt4"], fetch)
+          assert [r["Slug"] for r in rows] == ["tt1", "tt4"]
+          assert set(errors) == {"tt2", "tt3"}
+          assert "ConnectionError" in errors["tt2"] and "KeyError" in errors["tt3"]
+    hints:
+      - "Wrap fetch: def safe(s) returns (s, result, None) on success and (s, None, message) on failure."
+      - "pool.map(safe, slugs) yields results in input order, even when the calls finish in another order."
+      - "Build the message with type(e).__name__ and str(e)."
+    solution: |
+      ```python
+      from concurrent.futures import ThreadPoolExecutor
+
+
+      def fetch_all(slugs, fetch, workers=4):
+          def safe(s):
+              try:
+                  return s, fetch(s), None
+              except Exception as e:
+                  return s, None, f"{type(e).__name__}: {e}"
+
+          rows, errors = [], {}
+          with ThreadPoolExecutor(max_workers=workers) as pool:
+              for s, row, err in pool.map(safe, slugs):
+                  if err is None:
+                      rows.append(row)
+                  else:
+                      errors[s] = err
+          return rows, errors
+      ```
+      All appending happens in the calling thread, so no lock is needed. In a real scraper this loop is also the one place
+      that writes rows to the CSV.

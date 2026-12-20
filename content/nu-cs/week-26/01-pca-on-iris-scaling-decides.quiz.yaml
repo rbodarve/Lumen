@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Unscaled PCA on Iris puts 92.5% of the variance on PC1. What is the main reason?"
+    choices:
+      - "Petal length has by far the largest variance in centimetres"
+      - "The three species form exactly one long cluster"
+      - "PCA always puts more than 90% of the variance on PC1"
+      - "Sepal width is negatively correlated with every feature"
+    answer: 0
+    explain: "Unscaled PCA follows raw variance. Petal length's variance (about 3.12) dwarfs the others."
+
+  - id: q2
+    type: mcq
+    prompt: "When is it reasonable NOT to standardise features before PCA?"
+    choices:
+      - "All features share one unit and their spread is meaningful"
+      - "The data set has many more rows than it has columns"
+      - "You plan to keep only the first two components afterwards"
+      - "The features have very different ranges and units"
+    answer: 0
+    explain: "Different units or ranges are the reason to scale. Same unit and meaningful spread is the case for not scaling."
+
+  - id: q3
+    type: mcq
+    prompt: "The notebook fits PCA(n_components=2) and plots the two ratios. What can that chart NOT tell you?"
+    choices:
+      - "Whether keeping 2 components was a good choice"
+      - "Which of the two components is larger"
+      - "The share of variance on PC1"
+      - "That the ratios are between 0 and 1"
+    answer: 0
+    explain: "To judge the cut you need every component's ratio, so fit PCA() with all components first."
+
+  - id: q4
+    type: mcq
+    prompt: "A cell uses a variable that no cell in the notebook defines. Which habit catches this before you share it?"
+    choices:
+      - "Restart the kernel and run all cells from the top"
+      - "Run the failing cell a second time right after the first"
+      - "Add a try/except around the cell"
+      - "Save the notebook with its outputs"
+    answer: 0
+    explain: "A fresh process has only what the notebook itself creates."
+
+  - id: q5
+    type: multi
+    prompt: "A label join by file name returns NaN for some images. Which steps make that failure visible or less likely?"
+    choices:
+      - "Count the rows with a missing label after the join and assert it is 0"
+      - "Compare keys as bare file names in one case form"
+      - "Fill missing labels with the most common label"
+      - "Drop the NaN rows without counting them"
+    answer: [0, 1]
+    explain: "Filling or dropping silently hides the bug. Counting and normalising the key expose or remove it."
+
+  - id: q6
+    type: short
+    prompt: "Which read_csv argument sets the field separator, so that it can read a tab-separated file directly? Give its name."
+    answer: ["sep", "delimiter"]
+    explain: "pd.read_csv(path, sep='\\t'). No conversion to CSV is needed."

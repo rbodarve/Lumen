@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "csv.DictWriter"
+    back: "Writes rows by name; raises ValueError for an unknown key and writes an empty cell for a missing one."
+  - id: c2
+    front: "np.append"
+    back: "Returns a new array and leaves its input unchanged; assign the result or the call does nothing."
+  - id: c3
+    front: "Threads and one output file"
+    back: "Do the slow requests in threads; write rows and count errors in the main thread."
+  - id: c4
+    front: "pool.submit futures"
+    back: "Errors raised in a task are stored in its future; call result() or use pool.map, or they are never seen."
+  - id: c5
+    front: "CSV quoting rule"
+    back: "Quote a field with a comma, quote or line break; double each inner quote. Let csv.writer do it."
+  - id: c6
+    front: "Reused quotes in f-strings"
+    back: "Valid only from Python 3.12 (PEP 701); a syntax error on older versions."

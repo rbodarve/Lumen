@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A Poster column has 500 missing values. What does drop_duplicates(subset=['Poster']) do with those 500 rows?"
+    choices:
+      - "Keeps one of them and drops the other 499"
+      - "Keeps all 500, because NaN is never equal to NaN"
+      - "Drops all 500, because NaN is treated as empty"
+      - "Raises an error until you call dropna first"
+    answer: 0
+    explain: "In duplicate checks pandas treats all NaN values as one value."
+
+  - id: q2
+    type: mcq
+    prompt: "Duplicates are counted on an upper-case copy of a column and dropped on the original column. What happens to a.jpg and A.JPG?"
+    choices:
+      - "They are reported as duplicates and both kept"
+      - "They are dropped together as one duplicate pair"
+      - "They are never reported and never dropped"
+      - "Only the upper-case row is dropped"
+    answer: 0
+    explain: "The check and the action used different keys. Use one normalised key for both."
+
+  - id: q3
+    type: mcq
+    prompt: "What is ~df['Poster'].isin(files) for a row whose Poster is NaN?"
+    choices:
+      - "True, so the row is reported as a missing file"
+      - "False, so the row is ignored"
+      - "NaN, so the row is skipped by the filter"
+      - "It raises a TypeError"
+    answer: 0
+    explain: "NaN is never in the list, so isin is False and the negation is True."
+
+  - id: q4
+    type: multi
+    prompt: "Which habits keep a cleaning notebook safe to re-run?"
+    choices:
+      - "Keep the scraped file read-only and write results to a new file"
+      - "Print the row count before and after each step"
+      - "Overwrite the input CSV at the end of each cell"
+      - "Use flags that delete rows when they are left at their default value"
+    answer: [0, 1]
+    explain: "A re-run must start from the same input, and every lost row should be counted."
+
+  - id: q5
+    type: mcq
+    prompt: "An except block prints a variable that the try block assigns halfway through. What can go wrong?"
+    choices:
+      - "It raises UnboundLocalError and hides the real error"
+      - "It prints the value from the previous loop iteration"
+      - "Python refuses to compile the function"
+      - "Nothing, except blocks see all names in the try"
+    answer: 0
+    explain: "Assign the name (for example to None) before the try."
+
+  - id: q6
+    type: mcq
+    prompt: "Why can a case-insensitive duplicate check of file names in one folder only report 0 on Windows?"
+    choices:
+      - "Windows file systems cannot hold two names that differ only by case"
+      - "os.listdir returns only lower-case names on Windows"
+      - "Windows sorts file names before listing them"
+      - "Image files on Windows always use upper-case extensions"
+    answer: 0
+    explain: "NTFS ignores case by default, so A.jpg and a.jpg are the same file."

@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A CSV header has 7 names but each row writes 6 values, with the 4th name skipped. What does pandas read?"
+    choices:
+      - "Values from the 4th onward sit one column left; the last column is NaN"
+      - "pandas raises a ParserError that reports the short row length"
+      - "pandas drops the column that has no value"
+      - "pandas matches each value to its name by type"
+    answer: 0
+    explain: "CSV is positional. Short rows are padded with NaN at the end."
+
+  - id: q2
+    type: mcq
+    prompt: "What does csv.DictWriter do when a row dict has a key that is not in fieldnames?"
+    choices:
+      - "It raises ValueError"
+      - "It appends a new column to the header"
+      - "It ignores the key in silence"
+      - "It writes the value in the last column"
+    answer: 0
+    explain: "The default extrasaction='raise' turns a column mistake into an error."
+
+  - id: q3
+    type: mcq
+    prompt: "Why did np.append(slugs, more) leave slugs unchanged?"
+    choices:
+      - "np.append returns a new array; the result was not assigned"
+      - "np.append only works on lists, not pandas Series"
+      - "The two arrays had different dtypes"
+      - "np.append adds items only when axis is given"
+    answer: 0
+    explain: "NumPy arrays have a fixed size, so the function builds a new one."
+
+  - id: q4
+    type: multi
+    prompt: "Seven threads append rows to one CSV and the futures from pool.submit are ignored. Which problems can occur?"
+    choices:
+      - "Two threads can both write the header"
+      - "An error that escapes a thread is never seen"
+      - "The threads run one at a time, so there is no speed-up"
+      - "Python refuses to open one file from two threads"
+    answer: [0, 1]
+    explain: "Network waits release the GIL, so threads do speed up requests. The races and lost errors are the real problems."
+
+  - id: q5
+    type: mcq
+    prompt: "A field contains a comma and a double quote. How does correct CSV write it?"
+    choices:
+      - "Inside double quotes, with the inner quote doubled"
+      - "With the comma replaced by a semicolon"
+      - "With the quote written as the HTML entity &quot;"
+      - "With a backslash before the comma and the quote"
+    answer: 0
+    explain: "csv.writer does this for you, so do not build lines by hand."
+
+  - id: q6
+    type: mcq
+    prompt: "An f-string reuses its own quote character inside the braces. From which Python version is that valid?"
+    choices:
+      - "3.12"
+      - "3.6"
+      - "3.10"
+      - "3.8"
+    answer: 0
+    explain: "PEP 701 (Python 3.12) made f-strings part of the grammar."

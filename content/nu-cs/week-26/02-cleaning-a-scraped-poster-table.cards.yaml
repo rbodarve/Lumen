@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "NaN in duplicated() and drop_duplicates()"
+    back: "All NaN values count as one value: the first is kept, every other NaN row is a duplicate."
+  - id: c2
+    front: "NaN in isin()"
+    back: "Always False, so ~isin() marks every missing value as 'not found'."
+  - id: c3
+    front: "Check and act on one key"
+    back: "Normalise once (for example the casefolded bare file name) and use that key for both counting and dropping."
+  - id: c4
+    front: "Safe cleaning output"
+    back: "Read-only raw file, new file per result, row counts logged before and after each step."
+  - id: c5
+    front: "Name used in an except block"
+    back: "Assign it before the try; otherwise UnboundLocalError replaces the real error."
+  - id: c6
+    front: "itertuples() positions"
+    back: "Position 0 is the index; read fields by name with itertuples(index=False) instead of by number."

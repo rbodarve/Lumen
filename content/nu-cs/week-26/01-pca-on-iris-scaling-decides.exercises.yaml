@@ -1,0 +1,98 @@
+exercises:
+  - id: e1
+    title: Explained variance of every component, scaled or not
+    minutes: 15
+    prompt: |
+      Write `pca_shares(X, scale)` with NumPy. `X` is a 2-D array (rows are samples). If `scale` is true, standardise each
+      column first (subtract the mean, divide by the standard deviation). Return a list with the explained variance ratio
+      of **every** component, largest first. The ratios must sum to 1.
+    starter: |
+      from sklearn.decomposition import PCA
+
+
+      def pca_shares(X, scale):
+          return list(PCA(n_components=2).fit(X).explained_variance_ratio_)
+    checks:
+      - name: "four ratios that sum to 1"
+        code: |
+          from sklearn.datasets import load_iris
+          X = load_iris().data
+          r = student.pca_shares(X, False)
+          assert len(r) == 4
+          assert abs(sum(r) - 1) < 1e-9
+          assert all(r[i] >= r[i + 1] for i in range(3))
+      - name: "raw Iris: PC1 holds about 92.5%"
+        code: |
+          from sklearn.datasets import load_iris
+          r = student.pca_shares(load_iris().data, False)
+          assert abs(r[0] - 0.9246) < 1e-3
+      - name: "standardised Iris: PC1 holds about 73.0%"
+        code: |
+          from sklearn.datasets import load_iris
+          r = student.pca_shares(load_iris().data, True)
+          assert abs(r[0] - 0.7296) < 1e-3
+          assert abs(r[1] - 0.2285) < 1e-3
+    hints:
+      - "Centre the columns: Xc = X - X.mean(axis=0). For scaling, also divide by X.std(axis=0)."
+      - "The eigenvalues of np.cov(Xc, rowvar=False) are the component variances. np.linalg.eigvalsh returns them in rising order."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def pca_shares(X, scale):
+          X = np.asarray(X, dtype=float)
+          Xc = X - X.mean(axis=0)
+          if scale:
+              Xc = Xc / X.std(axis=0)
+          eig = np.linalg.eigvalsh(np.cov(Xc, rowvar=False))[::-1]
+          return list(eig / eig.sum())
+      ```
+      The ratios do not depend on whether you use the population or the sample standard deviation, because a common
+      factor cancels in the division by the sum.
+
+  - id: e2
+    title: Attach labels by a normalised file name
+    minutes: 15
+    prompt: |
+      Write `attach_labels(filenames, labels)`. `filenames` is a list of image file names. `labels` is a dict from a stored
+      path (for example `train_data/A.jpg` or `train_data\a.jpg`) to a label. Match on the bare file name, ignoring
+      folder prefixes, slash style and case. Return a list with one label per file name, in order. If any file name has no
+      label, raise `ValueError` with the number of unmatched files in the message.
+    starter: |
+      def attach_labels(filenames, labels):
+          return [labels.get(f"train_data/{name}") for name in filenames]
+    checks:
+      - name: "prefixes, slashes and case are ignored"
+        code: |
+          labels = {"train_data/A.jpg": 1, "train_data\\b.JPG": 0, "other/c.jpg": 1}
+          assert student.attach_labels(["a.jpg", "B.jpg", "c.jpg"], labels) == [1, 0, 1]
+      - name: "a missing label raises ValueError"
+        code: |
+          try:
+              student.attach_labels(["a.jpg", "zzz.jpg"], {"train_data/a.jpg": 1})
+          except ValueError as e:
+              assert "1" in str(e)
+          else:
+              raise AssertionError("no error for an unmatched file")
+    hints:
+      - "from pathlib import PureWindowsPath; PureWindowsPath(p).name splits on both kinds of slash."
+      - "Build one dict first: {key(p): label for p, label in labels.items()}, then look each file name up in it."
+    solution: |
+      ```python
+      from pathlib import PureWindowsPath
+
+
+      def key(p):
+          return PureWindowsPath(p).name.casefold()
+
+
+      def attach_labels(filenames, labels):
+          by_name = {key(p): lab for p, lab in labels.items()}
+          out = [by_name.get(key(f)) for f in filenames]
+          missing = sum(lab is None for lab in out)
+          if missing:
+              raise ValueError(f"{missing} files have no label")
+          return out
+      ```
+      The starter is the notebook's lookup. It returns None in silence, which pandas would later show as NaN.

@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: Drop duplicate posters, keep rows without a poster
+    minutes: 15
+    prompt: |
+      Write `dedupe_posters(df)`. `df` is a pandas DataFrame with a `Poster` column of file paths, some missing (NaN).
+      Return a new DataFrame where:
+
+      - two posters that differ only in case are duplicates, and only the first is kept;
+      - every row with a missing poster is kept;
+      - the remaining rows keep their original order and index.
+
+      Do not change `df` itself.
+    starter: |
+      def dedupe_posters(df):
+          return df.drop_duplicates(subset=["Poster"])
+    checks:
+      - name: "case duplicates dropped, NaN rows kept"
+        code: |
+          import numpy as np, pandas as pd
+          df = pd.DataFrame({"Slug": list("abcde"), "Poster": ["x.jpg", np.nan, np.nan, "X.JPG", np.nan]})
+          out = student.dedupe_posters(df)
+          assert list(out["Slug"]) == ["a", "b", "c", "e"]
+          assert list(out.index) == [0, 1, 2, 4]
+      - name: "the input is not changed"
+        code: |
+          import numpy as np, pandas as pd
+          df = pd.DataFrame({"Slug": list("ab"), "Poster": ["x.jpg", "X.jpg"]})
+          student.dedupe_posters(df)
+          assert len(df) == 2
+    hints:
+      - "Build the key: k = df['Poster'].str.casefold(). Missing values stay NaN."
+      - "A row is a duplicate if k.duplicated() is True and the poster is not missing: dup = k.duplicated() & k.notna()."
+    solution: |
+      ```python
+      def dedupe_posters(df):
+          k = df["Poster"].str.casefold()
+          dup = k.duplicated() & k.notna()
+          return df[~dup]
+      ```
+      The starter is the notebook's call. It keeps only one of the three rows without a poster and keeps both case variants.
+
+  - id: e2
+    title: Which posters have no file on disk?
+    minutes: 15
+    prompt: |
+      Write `missing_files(posters, files)`. `posters` is a list of stored poster paths; some entries are None (no poster).
+      `files` is a list of file names found in the image folder. Compare by bare file name, ignoring folder prefixes,
+      slash style and case. Return a list of the poster paths (as stored) whose file is not in `files`, in their original
+      order. Do not report the None entries: a row with no poster is not a missing file.
+    starter: |
+      def missing_files(posters, files):
+          paths = [f"imdb_episode_images\\{f}" for f in files]
+          return [p for p in posters if p not in paths]
+    checks:
+      - name: "slashes and case do not matter"
+        code: |
+          posters = ["imdb_episode_images/tt1.jpg", "imdb_episode_images\\TT2.jpg", "imdb_episode_images/tt3.jpg"]
+          assert student.missing_files(posters, ["tt1.jpg", "tt2.jpg"]) == ["imdb_episode_images/tt3.jpg"]
+      - name: "rows without a poster are not reported"
+        code: |
+          assert student.missing_files([None, "a/x.jpg", None], ["x.jpg"]) == []
+    hints:
+      - "Use PureWindowsPath(p).name.casefold() as the key on both sides."
+      - "Put the folder's keys in a set, then keep each poster that is not None and whose key is not in the set."
+    solution: |
+      ```python
+      from pathlib import PureWindowsPath
+
+
+      def key(p):
+          return PureWindowsPath(p).name.casefold()
+
+
+      def missing_files(posters, files):
+          on_disk = {key(f) for f in files}
+          return [p for p in posters if p is not None and key(p) not in on_disk]
+      ```
+      The starter rebuilds the notebook's backslash paths. It reports forward-slash rows as missing and reports every None.

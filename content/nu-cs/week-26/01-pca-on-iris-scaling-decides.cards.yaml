@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Unscaled PCA"
+    back: "Follows raw variance, so the feature with the largest numbers dominates PC1 (Iris: petal length, 92.5%)."
+  - id: c2
+    front: "When to standardise before PCA"
+    back: "Different units or ranges that carry no meaning. Same unit with meaningful spread: scaling is optional."
+  - id: c3
+    front: "Scree plot rule"
+    back: "Fit PCA with all components, plot every ratio and the cumulative sum, then choose how many to keep."
+  - id: c4
+    front: "Restart and run all"
+    back: "Run the notebook in a new kernel before sharing it; catches names created only in your session."
+  - id: c5
+    front: "After any join"
+    back: "Count the rows that found no match (isna().sum()) and fail loudly if it is not 0."
+  - id: c6
+    front: "Safe file-name key"
+    back: "PureWindowsPath(name).name.casefold(): drops folder prefixes of either slash style, and ignores case."
