@@ -200,26 +200,34 @@ def test_empty_search_says_so(win):
     assert "Type a word" in win.statusBar().currentMessage()
 
 
-def test_leaving_a_quiz_asks_first(win, monkeypatch):
+def test_left_quiz_resumes_without_asking(win, monkeypatch):
     from PySide6.QtWidgets import QMessageBox
-    asked = []
-    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: asked.append(1) or QMessageBox.StandardButton.No)
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: pytest.fail("asked on leaving a quiz"))
     answer_first_question(win)
-    win.show_home()
-    win.quiz.btn_back.click()
-    assert len(asked) == 2 and win.stack.currentWidget() is win.quiz  # "No" keeps the quiz
-    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: asked.append(1) or QMessageBox.StandardButton.Yes)
-    win.show_home()
-    assert len(asked) == 3 and win.stack.currentWidget() is win.view
-
-
-def test_unstarted_quiz_leaves_without_asking(win, monkeypatch):
-    from PySide6.QtWidgets import QMessageBox
-    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: pytest.fail("asked without answers"))
-    win._select_lesson(win.course.lessons[0].id)
-    win.act_quiz.trigger()
+    lesson_id, title = win.current_lesson, win.quiz.title
+    win.quiz._next()
     win.show_home()
     assert win.stack.currentWidget() is win.view
+    win._select_lesson(lesson_id)
+    win.act_quiz.trigger()
+    assert win.stack.currentWidget() is win.quiz and win.quiz.title == title and win.quiz.i == 1  # same place
+    other = next(l for l in win.course.lessons if l.questions and l.id != lesson_id)
+    win.quiz.btn_back.click()
+    win._select_lesson(other.id)
+    win.act_quiz.trigger()
+    assert win.quiz.title == other.title and win.quiz.i == 0  # a different quiz starts fresh
+
+
+def test_quiz_resumes_by_lesson_not_title(win, monkeypatch):
+    """Two lessons with the same title keep separate quizzes."""
+    answer_first_question(win)
+    first = win.current_lesson
+    win.quiz._next()
+    other = next(l for l in win.course.lessons if l.questions and l.id != first)
+    monkeypatch.setattr(other, "title", win.quiz.title)
+    win._select_lesson(other.id)
+    win.act_quiz.trigger()
+    assert win.quiz.i == 0 and win.quiz.questions[0].lesson_id == other.id
 
 
 def test_uncompleted_lesson_hides_its_cards(win):

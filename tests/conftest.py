@@ -55,7 +55,7 @@ def make_win(app, course, _search_db, tmp_path, monkeypatch):
     from lumen.db import Database
     from lumen.search import SearchIndex
     from lumen.ui.main_window import MainWindow
-    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: QMessageBox.StandardButton.Yes)  # never block on "Leave the quiz?"
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: QMessageBox.StandardButton.Yes)  # never block on a question dialog
     made = []
 
     def make(on_switch=None):

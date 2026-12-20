@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from lumen import checker, library, paths
-from lumen.content import Course, Lesson, Week
+from lumen.content import Course, Lesson, Week, exercise_key
 from lumen.db import local_date
 from lumen.render import markdown_to_html, page
 
@@ -66,10 +66,6 @@ def lesson_page(course: Course, lesson: Lesson, completed: bool, verified: bool,
                                                    for s in lesson.sources) + "</ul>"
     header += "</div>"
     return page(markdown_to_html(lesson.body) + exercises_html(lesson, ex_state), title=lesson.title, header_html=header)
-
-
-def exercise_key(lesson: Lesson, x) -> str:
-    return f"{lesson.id}:{x.id}"
 
 
 def _run_html(run: dict) -> str:

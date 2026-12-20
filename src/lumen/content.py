@@ -53,6 +53,10 @@ class Exercise:
         return bool(self.checks)
 
 
+def exercise_key(lesson: Lesson, x: Exercise) -> str:
+    return f"{lesson.id}:{x.id}"
+
+
 @dataclass
 class CoreItem:
     id: str
@@ -88,6 +92,16 @@ class Course:
     def _by_id(self) -> dict[str, Lesson]:
         return {l.id: l for w in self.weeks for l in w.lessons}
 
+    @cached_property
+    def questions(self) -> dict[tuple[str, str], Question]:
+        """(lesson_id, question_id) -> question, for the current content (stored rows may name removed ones)."""
+        return {(q.lesson_id, q.id): q for l in self.lessons for q in l.questions}
+
+    @cached_property
+    def exercise_keys(self) -> set[str]:
+        """Keys of the exercises in the current content (stored rows may name removed ones)."""
+        return {exercise_key(l, x) for l in self.lessons for x in l.exercises}
+
     def lesson(self, lesson_id: str) -> Lesson | None:
         return self._by_id.get(lesson_id)
 
@@ -95,8 +109,8 @@ class Course:
         """The lesson's title, or its id if the lesson no longer exists (e.g. old notes)."""
         return getattr(self.lesson(lesson_id), "title", lesson_id)
 
-    def week(self, number: int) -> Week:
-        return next(w for w in self.weeks if w.number == number)
+    def week(self, number: int) -> Week | None:
+        return next((w for w in self.weeks if w.number == number), None)
 
     @property
     def lessons(self) -> list[Lesson]:

@@ -90,6 +90,7 @@ class MainWindow(QMainWindow):
         self._scroll_to: str | None = None  # element id to scroll to after the next page load (keeps your place)
         self.view.loadFinished.connect(self._after_load)
         self.quiz = QuizWidget(db, course)
+        self._quiz_key = None  # lesson id or ("week", n) of the quiz in self.quiz
         self.quiz.view.page().internalLink.connect(self._on_link)  # "See: <source>" links in quiz explanations
         self.quiz.finished.connect(self._back_to_page)
         self.cards = CardsWidget(db)
@@ -155,7 +156,7 @@ class MainWindow(QMainWindow):
         menu.addAction(QAction("Rebuild search index", self, triggered=lambda: self._ensure_source_index(force=True)))
         if on_switch:
             menu.addSeparator()
-            menu.addAction(QAction("Switch curriculum…", self, triggered=lambda: self._leave_quiz_ok() and on_switch()))
+            menu.addAction(QAction("Switch curriculum…", self, triggered=on_switch))
         self.status = QLabel()
         self.statusBar().addPermanentWidget(self.status)
 
@@ -168,25 +169,11 @@ class MainWindow(QMainWindow):
         self.timer.start()
 
     # ---------- pages ----------
-    def _leave_quiz_ok(self) -> bool:
-        """Ask before leaving a quiz that has answers. Yes ends the quiz (its answers are already saved)."""
-        if self.stack.currentWidget() is not self.quiz or not self.quiz.in_progress():
-            return True
-        if QMessageBox.question(self, "Leave the quiz?", "Your answers so far are saved, but this quiz ends "
-                                "and you won't see its score.") != QMessageBox.StandardButton.Yes:
-            return False
-        self.quiz.done = True
-        return True
-
     def _page(self, html: str) -> None:
         self.stack.setCurrentWidget(self.view)
         show_html(self.view, html)
         self._home_shown = False  # show_home sets it back after its own _page call
         self._lesson_shown: str | None = None  # open_lesson sets it after its own _page call
-
-    def _exercise_keys(self) -> set[str]:
-        """Keys of the exercises in the current content (stored rows may name removed ones)."""
-        return {views.exercise_key(l, x) for l in self.course.lessons for x in l.exercises}
 
     def stats(self) -> dict:
         today = date.today()
@@ -198,7 +185,7 @@ class MainWindow(QMainWindow):
         days_per_course_week = per_week * total_weeks / course_weeks if course_weeks else per_week
         days = {date.fromisoformat(d) for d in self.db.study_days()}
         monday = today - timedelta(days=today.weekday())
-        ex_keys = self._exercise_keys()
+        ex_keys = self.course.exercise_keys
         ex_status = {k: s for k, s in self.db.exercise_statuses().items() if k in ex_keys}
         return {"expected_week": exp, "actual_week": act, "pace": pace_message(exp, act, days_per_course_week),
                 "streak": streak(days, today), "minutes_today": self.db.seconds_on(today.isoformat()) // 60,
@@ -208,37 +195,31 @@ class MainWindow(QMainWindow):
                 "cards_due": len(self._due_cards()), "start": start.isoformat(),
                 "total_weeks": total_weeks, "days_per_week": per_week, "open_reports": len(self.db.open_error_reports())}
 
-    def _leave_lesson_ok(self) -> bool:
-        """Before a page that isn't a lesson: confirm leaving a quiz, then clear the lesson context."""
-        if not self._leave_quiz_ok():
-            return False
+    def _leave_lesson(self) -> None:
+        """Before a page that isn't a lesson: clear the lesson context."""
         self.tree.clearSelection()
         self._set_context(None, None)
-        return True
 
     def show_home(self) -> None:
-        if not self._leave_lesson_ok():
-            return
-        known = {(q.lesson_id, q.id) for l in self.course.lessons for q in l.questions}
+        self._leave_lesson()
+        known = self.course.questions.keys()
         weak = weak_lessons(self.db.quiz_accuracy_by_lesson(known), self.db.card_lapses_by_lesson(),
-                            self.db.exercise_stats_by_lesson(self._exercise_keys()))
+                            self.db.exercise_stats_by_lesson(self.course.exercise_keys))
         n_wrong = sum(1 for k in self.db.wrong_questions() if k in known)
         extra = views.weak_topics_html(self.course, weak, n_wrong) + views.bookmarks_html(self.course, self.db.bookmarked_ids())
         self._page(views.welcome_page(self.course, self.db.completed_ids(), self.stats(), extra))
         self._home_shown = True
 
     def show_library(self) -> None:
-        if self._leave_lesson_ok():
-            self._page(views.library_page(self.course))
+        self._leave_lesson()
+        self._page(views.library_page(self.course))
 
     def show_reports(self) -> None:
-        if self._leave_lesson_ok():
-            self._page(views.reports_page(self.course, self.db.open_error_reports()))
+        self._leave_lesson()
+        self._page(views.reports_page(self.course, self.db.open_error_reports()))
 
     # ---------- internal links (lumen:...) ----------
     def _on_link(self, url: QUrl) -> None:
-        if not self._leave_quiz_ok():  # e.g. a "See: <source>" link in a quiz explanation
-            return
         action, q = url.path(), {k: v[0] for k, v in parse_qs(url.query()).items()}
         rid = q.get("id", "")
         if action == "resource":
@@ -346,11 +327,10 @@ class MainWindow(QMainWindow):
 
     def _start_practice(self) -> None:
         """A quiz made of every question whose latest answer was wrong."""
-        by_key = {(q.lesson_id, q.id): q for l in self.course.lessons for q in l.questions}
+        by_key = self.course.questions
         qs = [by_key[k] for k in self.db.wrong_questions() if k in by_key]
         if qs:
-            self.quiz.start(qs, "Practise my mistakes")
-            self.stack.setCurrentWidget(self.quiz)
+            self._show_quiz(qs, "Practise my mistakes")
 
     def _open_path(self, p, rid: str, page: str | None = None) -> None:
         kind = library.open_kind(p)
@@ -388,8 +368,7 @@ class MainWindow(QMainWindow):
         if not text:
             self.statusBar().showMessage("Type a word to search for.", 5000)
             return
-        if not self._leave_lesson_ok():
-            return
+        self._leave_lesson()
         self._ensure_source_index()
         words = re.findall(r"\w+", text)
         self._page(views.search_page(self.course, text, self.search.search(text), self.db.search_notes(words)))
@@ -427,19 +406,15 @@ class MainWindow(QMainWindow):
 
     def _show_week(self, number: int) -> None:
         week = self.course.week(number)
+        if not week:
+            self.show_home()
+            return
         self._page(views.week_page(self.course, week, self.db.completed_ids(), self.db.exercise_statuses(),
                                    self.db.seconds_by_lesson()))
 
     def _on_select(self) -> None:
         items = self.tree.selectedItems()
         if not items:
-            return
-        if not self._leave_quiz_ok():  # stay in the quiz; put the selection back so the clicked row can be clicked again
-            self.tree.blockSignals(True)
-            self.tree.clearSelection()
-            if self.current_lesson:
-                self._select_lesson(self.current_lesson, reload=False)
-            self.tree.blockSignals(False)
             return
         kind, ident = items[0].data(0, ROLE_KIND), items[0].data(0, ROLE_ID)
         if kind == "lesson":
@@ -526,6 +501,8 @@ class MainWindow(QMainWindow):
         """Re-label one week's lessons and its progress bar after a completion change (the rest of the tree stays)."""
         done = self.db.completed_ids()
         week = self.course.week(number)
+        if not week:
+            return
         for i in range(self.tree.topLevelItemCount()):
             wi = self.tree.topLevelItem(i)
             if wi.data(0, ROLE_ID) != number:
@@ -537,22 +514,19 @@ class MainWindow(QMainWindow):
             self.tree.itemWidget(wi, 1).setValue(n_done)
         self._update_status(done)
 
-    def _select_lesson(self, lesson_id: str, reload: bool = True) -> None:
+    def _select_lesson(self, lesson_id: str) -> None:
         for i in range(self.tree.topLevelItemCount()):
             wi = self.tree.topLevelItem(i)
             for j in range(wi.childCount()):
                 if wi.child(j).data(0, ROLE_ID) == lesson_id:
                     wi.setExpanded(True)
                     if self.tree.currentItem() is wi.child(j) and wi.child(j).isSelected():  # else re-select: Home clears it
-                        if reload:
-                            self.open_lesson(lesson_id)
+                        self.open_lesson(lesson_id)
                     else:
                         self.tree.setCurrentItem(wi.child(j))
                     return
 
     def _back_to_page(self) -> None:
-        if not self._leave_quiz_ok():  # the quiz's Back button
-            return
         self.stack.setCurrentWidget(self.view)
         if self.current_lesson:
             self.open_lesson(self.current_lesson)
@@ -568,15 +542,22 @@ class MainWindow(QMainWindow):
             return lesson.questions if lesson else []
         if self.current_week:
             week = self.course.week(self.current_week)
-            return week_quiz([q for l in week.lessons for q in l.questions])
+            return week_quiz([q for l in week.lessons for q in l.questions]) if week else []
         return []
 
     def _start_quiz(self) -> None:
         qs = self._quiz_questions()
-        if not qs or not self._leave_quiz_ok():
-            return
-        title = self.course.lesson(self.current_lesson).title if self.current_lesson else f"Week {self.current_week} quiz"
-        self.quiz.start(qs, title)
+        if qs and self.current_lesson:
+            self._show_quiz(qs, self.course.lesson(self.current_lesson).title, self.current_lesson)
+        elif qs:
+            self._show_quiz(qs, f"Week {self.current_week} quiz", ("week", self.current_week))
+
+    def _show_quiz(self, qs, title: str, key=None) -> None:
+        """Resume the unfinished quiz with this key, else start a new one (a replaced quiz's answers stay saved).
+        No key: always start fresh (the practice questions change between runs)."""
+        if key is None or not (self.quiz.in_progress() and self._quiz_key == key):
+            self.quiz.start(qs, title)
+        self._quiz_key = key
         self.stack.setCurrentWidget(self.quiz)
 
     # ---------- flashcards ----------
@@ -597,8 +578,6 @@ class MainWindow(QMainWindow):
         self.act_cards.setText(f"Review cards ({len(self._due_cards())})")
 
     def _start_cards(self) -> None:
-        if not self._leave_quiz_ok():
-            return
         self.cards.start(self._due_cards())
         self.stack.setCurrentWidget(self.cards)
 
@@ -622,9 +601,6 @@ class MainWindow(QMainWindow):
                                 "\n".join(f"  {k}: {p.name}" for k, p in files.items()))
 
     def closeEvent(self, event) -> None:  # noqa: N802
-        if not self._leave_quiz_ok():
-            event.ignore()
-            return
         self._closed = True  # nor may a check run that ends later
         self._note_timer.stop()  # no timer may write after a curriculum switch closes the databases
         self.timer.stop()

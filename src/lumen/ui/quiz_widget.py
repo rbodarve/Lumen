@@ -92,7 +92,7 @@ class QuizWidget(QWidget):
         self._show_question()
 
     def in_progress(self) -> bool:
-        """True when the quiz has answers but isn't finished: leaving would lose the run and its score."""
+        """True when the quiz has answers but isn't finished: starting the same quiz again resumes it."""
         return not self.done and (self.i > 0 or self.checked)
 
     def _show_question(self) -> None:

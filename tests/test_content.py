@@ -35,6 +35,11 @@ def test_lesson_missing_fields_raises(tmp_path: Path):
         load_lesson(f)
 
 
+def test_unknown_week_is_none(course):
+    assert course.week(course.weeks[0].number) is course.weeks[0]
+    assert course.week(999) is None
+
+
 def test_sample_exercises_load_and_render(course):
     lesson = course.lesson("w01-00-welcome")
     exs = lesson.exercises
