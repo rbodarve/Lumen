@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why is scrapping a legacy system and rebuilding it with modern technology risky?"
+    choices:
+      - "It may hold business rules documented nowhere else"
+      - "Modern languages cannot read old data files at all"
+      - "Legacy systems are protected by law from replacement"
+      - "New systems are always slower than old ones"
+    answer: 0
+    explain: "The deck also lists business dependence and the risk that new development fails."
+  - id: q2
+    type: mcq
+    prompt: "A system is essential to the business but costly and hard to maintain. What does the deck recommend?"
+    choices:
+      - "Re-engineer it, or replace it if a suitable system exists"
+      - "Scrap it and change the business process"
+      - "Keep it running with normal maintenance only"
+      - "Replace its hardware and leave the software alone"
+    answer: 0
+    explain: "Low quality, high business value."
+  - id: q3
+    type: mcq
+    prompt: "Why can one layer of a legacy system rarely be replaced on its own?"
+    choices:
+      - "A change in one layer forces changes in the layers that use it"
+      - "Each layer is written in the same programming language"
+      - "The layers are stored in a single file"
+      - "Only the top layer is allowed to change"
+    answer: 0
+    explain: "New software may even force new hardware."
+  - id: q4
+    type: mcq
+    prompt: "Why should a business-value assessment interview several groups?"
+    choices:
+      - "Different stakeholders see different value in the same system"
+      - "One interview is not allowed by data-privacy law"
+      - "Each group must approve the final software design"
+      - "Senior managers always overrate legacy systems"
+    answer: 0
+    explain: "Collate end users, customers and managers at several levels."
+  - id: q5
+    type: multi
+    prompt: "Which measurements does the deck suggest for application quality?"
+    choices:
+      - "Number of change requests"
+      - "Number of different user interfaces"
+      - "Volume of data used"
+      - "Number of lines in the user manual"
+    answer: [0, 1, 2]
+    explain: "These are quantitative signs of quality."

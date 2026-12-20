@@ -1,0 +1,58 @@
+exercises:
+  - id: e1
+    title: When does change cost more than building?
+    minutes: 10
+    prompt: |
+      Write `break_even_year(dev_cost, yearly_change_cost, years)`. Return the first year (counting from 1) in which
+      the total change cost so far is greater than `dev_cost`, or `None` if that does not happen within `years`.
+    starter: |
+      def break_even_year(dev_cost, yearly_change_cost, years):
+          return int(dev_cost / yearly_change_cost)
+    checks:
+      - name: "15% a year"
+        code: |
+          assert student.break_even_year(100, 15, 10) == 7
+      - name: "exactly equal is not greater"
+        code: |
+          assert student.break_even_year(100, 25, 10) == 5
+      - name: "never within the lifetime"
+        code: |
+          assert student.break_even_year(100, 5, 10) is None
+    hints:
+      - "Add the yearly cost in a loop and compare after each year."
+    solution: |
+      ```python
+      def break_even_year(dev_cost, yearly_change_cost, years):
+          total = 0
+          for year in range(1, years + 1):
+              total += yearly_change_cost
+              if total > dev_cost:
+                  return year
+          return None
+      ```
+      At 15% of the development cost a year, change has cost more than development by year 7, well inside the
+      ten-year life the deck gives for custom software.
+
+  - id: e2
+    title: An ethics dilemma
+    minutes: 15
+    prompt: |
+      Your team's client asks you to add a feature that sends every user's contact list to the client's marketing
+      service. The client says users agree to this in the terms of service. Name the principles of the code that
+      apply, say which takes priority, and write what you would do and say to the client.
+    hints:
+      - "Principles 1, 2 and 4 are the main ones."
+      - "Ask whether a buried clause in the terms of service is real consent, and what the law requires."
+    solution: |
+      Principles: public (1), because the contacts belong to people who never agreed to anything; client and
+      employer (2), because the client wants the feature; judgment (4), because the team must not let the client's
+      wish replace its own assessment; and product (3), because collecting data without a clear purpose is poor
+      engineering.
+
+      Public takes priority, and principle 2 is limited by it. The users' contacts did not accept the terms at all,
+      and a clause in long terms is weak consent for the users themselves.
+
+      What to do: explain the problem to the client in writing, check the data-privacy law that applies (in the
+      Philippines, the Data Privacy Act of 2012), and offer an alternative such as an explicit, opt-in "invite your
+      friends" feature that sends nothing without the user's choice. If the client insists on the original feature,
+      decline that part of the work.

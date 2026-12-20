@@ -1,0 +1,55 @@
+exercises:
+  - id: e1
+    title: Downtime per year
+    minutes: 8
+    prompt: |
+      Write `downtime_hours(availability)`. `availability` is a fraction such as 0.999. Return the expected downtime
+      in hours over a 365-day year.
+    starter: |
+      def downtime_hours(availability):
+          return availability * 365 * 24
+    checks:
+      - name: "three nines"
+        code: |
+          assert abs(student.downtime_hours(0.999) - 8.76) < 1e-9
+      - name: "four nines in minutes"
+        code: |
+          assert abs(student.downtime_hours(0.9999) * 60 - 52.56) < 1e-6
+    hints:
+      - "Downtime is the unavailable share of the year."
+    solution: |
+      ```python
+      def downtime_hours(availability):
+          return (1 - availability) * 365 * 24
+      ```
+      Each extra nine divides the downtime by ten, and each usually needs more redundancy to reach.
+
+  - id: e2
+    title: Layer violations
+    minutes: 12
+    prompt: |
+      Write `violations(calls, layer)`. `layer` maps each component to its layer number, with 1 at the top (user
+      interface). `calls` is a list of `(caller, callee)` pairs. Return, in the original order, the pairs that do
+      not go from a layer to the layer directly below it.
+    starter: |
+      def violations(calls, layer):
+          return [(a, b) for a, b in calls if layer[b] < layer[a]]
+    checks:
+      - name: "skip and upward call"
+        code: |
+          layer = {"ui": 1, "auth": 2, "app": 3, "shared": 4, "db": 5}
+          calls = [("ui", "auth"), ("auth", "app"), ("app", "db"), ("shared", "app"), ("app", "shared")]
+          assert student.violations(calls, layer) == [("app", "db"), ("shared", "app")]
+      - name: "same layer is a violation too"
+        code: |
+          layer = {"a": 3, "b": 3}
+          assert student.violations([("a", "b")], layer) == [("a", "b")]
+    hints:
+      - "A good call has layer[callee] == layer[caller] + 1."
+    solution: |
+      ```python
+      def violations(calls, layer):
+          return [(a, b) for a, b in calls if layer[b] != layer[a] + 1]
+      ```
+      The starter flags only upward calls. It misses `app -> db`, which skips the shared-services layer, and calls
+      inside one layer. Under the strict rule both count, although many real designs allow calls within a layer.

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Legacy system"
+    back: "An old system still vital to the organisation."
+  - id: c2
+    front: "Legacy dilemma"
+    back: "Replacing is risky; maintaining is expensive."
+  - id: c3
+    front: "Six legacy layers"
+    back: "Policies and rules, processes, application software, data, support software, hardware."
+  - id: c4
+    front: "Low quality, high value"
+    back: "Re-engineer, or replace if a suitable system exists."
+  - id: c5
+    front: "Three parts of quality assessment"
+    back: "Business process, environment, application."

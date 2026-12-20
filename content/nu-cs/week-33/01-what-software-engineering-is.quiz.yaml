@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does Sommerville list maintainability first among the attributes of good software?"
+    choices:
+      - "Change usually costs more than the first build"
+      - "Maintainable code always runs faster than other code"
+      - "It is the only attribute that customers can measure"
+      - "Maintainability removes the need for testing"
+    answer: 0
+    explain: "Maintenance can cost several times the development cost."
+  - id: q2
+    type: mcq
+    prompt: "Which of these is NOT one of the four software process activities?"
+    choices:
+      - "Marketing"
+      - "Specification"
+      - "Validation"
+      - "Evolution"
+    answer: 0
+    explain: "The four are specification, development, validation and evolution."
+  - id: q3
+    type: mcq
+    prompt: "Why does the deck say that no software method is best for all systems?"
+    choices:
+      - "Games suit prototypes; safety systems need specs first"
+      - "Methods change every year, so no two can be compared fairly"
+      - "All methods produce the same software in the end"
+      - "Only agile methods are used in industry today"
+    answer: 0
+    explain: "The application type decides the method."
+  - id: q4
+    type: mcq
+    prompt: "Your employer wants to release a medical device before testing is finished. Which principle takes priority?"
+    choices:
+      - "Public: act consistently with the public interest"
+      - "Client and employer: act in the employer's best interest"
+      - "Colleagues: support your colleagues"
+      - "Self: keep learning about your profession"
+    answer: 0
+    explain: "Principle 2 is itself limited by the public interest."
+  - id: q5
+    type: multi
+    prompt: "Which are issues of professional responsibility in the deck?"
+    choices:
+      - "Confidentiality"
+      - "Competence"
+      - "Intellectual property rights"
+      - "Choosing the fastest programming language"
+    answer: [0, 1, 2]
+    explain: "Computer misuse is the fourth."

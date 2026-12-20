@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Splitting a system into many small single-purpose components improves maintainability. What does it usually cost?"
+    choices:
+      - "Performance, because components spend time talking to each other"
+      - "Security, because small components cannot be authenticated"
+      - "Usability, because users must log in to each component"
+      - "Nothing; smaller components are always faster"
+    answer: 0
+    explain: "Maintainability vs performance."
+  - id: q2
+    type: mcq
+    prompt: "A feature needs three components, each available 99.9% of the time. What is the feature's availability?"
+    choices:
+      - "About 99.7%"
+      - "99.9%"
+      - "About 99.97%"
+      - "About 97%"
+    answer: 0
+    explain: "Components in series multiply: 0.999³ ≈ 0.997."
+  - id: q3
+    type: mcq
+    prompt: "Why can security not be handled by one layer of a layered architecture?"
+    choices:
+      - "Attackers can target every layer, so each needs protection"
+      - "Security code is too large to fit in one layer"
+      - "Layered architectures cannot contain security code"
+      - "Only the database layer stores data worth protecting"
+    answer: 0
+    explain: "Security is a cross-cutting concern."
+  - id: q4
+    type: mcq
+    prompt: "In the deck's layered model, which calls should components ideally make?"
+    choices:
+      - "Calls to the API of the layer directly below"
+      - "Calls to any layer, as long as it is lower"
+      - "Calls to the layer directly above"
+      - "Calls only within their own layer"
+    answer: 0
+    explain: "Skipping or going up a layer ties distant parts together."
+  - id: q5
+    type: multi
+    prompt: "Which are quality attributes in the deck's table?"
+    choices:
+      - "Resilience"
+      - "Availability"
+      - "Maintainability"
+      - "Profitability"
+    answer: [0, 1, 2]
+    explain: "The seven are responsiveness, reliability, availability, security, usability, maintainability, resilience."

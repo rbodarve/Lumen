@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "IEEE definition of architecture"
+    back: "Fundamental organization: components, their relationships, and the principles guiding design and evolution."
+  - id: c2
+    front: "Availability in series"
+    back: "Multiply: 3 × 99.9% ≈ 99.7%."
+  - id: c3
+    front: "Availability with a spare"
+    back: "1 − (1 − a)²: two at 99% give 99.99%."
+  - id: c4
+    front: "Cross-cutting concern"
+    back: "Affects every layer, e.g. security, performance, reliability."
+  - id: c5
+    front: "Two complexity guidelines"
+    back: "Localise relationships; reduce shared dependencies."
+  - id: c6
+    front: "Security vs usability"
+    back: "Each protection layer burdens users, who then find work-arounds."

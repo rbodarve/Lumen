@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Four attributes of good software"
+    back: "Maintainability, dependability and security, efficiency, acceptability."
+  - id: c2
+    front: "Four process activities"
+    back: "Specification, development, validation, evolution."
+  - id: c3
+    front: "Cost of long-lived software"
+    back: "Change after delivery often costs several times the development."
+  - id: c4
+    front: "Method choice"
+    back: "Depends on the application type; no method is best for all systems."
+  - id: c5
+    front: "First principle of the SE code of ethics"
+    back: "Public: act consistently with the public interest. It limits all the others."

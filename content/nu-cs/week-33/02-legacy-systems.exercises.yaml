@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: Collate stakeholder scores
+    minutes: 12
+    prompt: |
+      Write `business_value(scores)`. `scores` maps each viewpoint (such as "end users") to a list of 1–10 scores
+      from interviews. Return `(overall, spread)`: `overall` is the mean of the viewpoint means, so every viewpoint
+      counts equally however many people were interviewed, and `spread` is the highest viewpoint mean minus the
+      lowest. Skip viewpoints with no scores; raise `ValueError` if none are left.
+    starter: |
+      def business_value(scores):
+          allv = [s for v in scores.values() for s in v]
+          return sum(allv) / len(allv), max(allv) - min(allv)
+    checks:
+      - name: "viewpoints count equally"
+        code: |
+          r = student.business_value({"end users": [9, 9, 9, 9, 9, 9], "senior managers": [3]})
+          assert r == (6.0, 6)
+      - name: "empty viewpoints skipped"
+        code: |
+          r = student.business_value({"end users": [8, 6], "IT managers": [], "line managers": [4]})
+          assert r == (5.5, 3)
+      - name: "nothing to score"
+        code: |
+          try:
+              student.business_value({"end users": []})
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("no error for empty scores")
+    hints:
+      - "First compute one mean per non-empty viewpoint."
+    solution: |
+      ```python
+      def business_value(scores):
+          means = [sum(v) / len(v) for v in scores.values() if v]
+          if not means:
+              raise ValueError("no scores")
+          return sum(means) / len(means), max(means) - min(means)
+      ```
+      Pooling all scores lets the largest group decide; six end users would outvote one senior manager 6 to 1.
+      A large spread is itself a finding: the stakeholders disagree about what the system is worth.
+
+  - id: e2
+    title: Strategies for a portfolio
+    minutes: 8
+    prompt: |
+      Write `strategies(systems, threshold=5)`. `systems` maps a system name to a `(quality, value)` pair. Return a
+      dict from each name to one of `"maintain"`, `"re-engineer or replace"`, `"replace with COTS, scrap or
+      maintain"` or `"scrap"`, using the quadrants in the lesson. A score equal to the threshold counts as high.
+    starter: |
+      def strategies(systems, threshold=5):
+          return {n: ("maintain" if q > threshold and v > threshold else "scrap")
+                  for n, (q, v) in systems.items()}
+    checks:
+      - name: "four quadrants"
+        code: |
+          r = student.strategies({"payroll": (8, 9), "billing": (2, 9), "wiki": (7, 2), "fax": (1, 1)})
+          assert r == {"payroll": "maintain", "billing": "re-engineer or replace",
+                       "wiki": "replace with COTS, scrap or maintain", "fax": "scrap"}
+      - name: "threshold counts as high"
+        code: |
+          assert student.strategies({"x": (5, 5)}) == {"x": "maintain"}
+    hints:
+      - "Reuse the strategy function from the lesson for each pair."
+    solution: |
+      ```python
+      def strategy(quality, value, threshold=5):
+          high_q, high_v = quality >= threshold, value >= threshold
+          if high_q and high_v:
+              return "maintain"
+          if high_v:
+              return "re-engineer or replace"
+          if high_q:
+              return "replace with COTS, scrap or maintain"
+          return "scrap"
+
+
+      def strategies(systems, threshold=5):
+          return {n: strategy(q, v, threshold) for n, (q, v) in systems.items()}
+      ```
