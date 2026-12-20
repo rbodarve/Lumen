@@ -13,7 +13,7 @@ cards:
     back: "Negative input for every example: zero output, zero gradient, no learning."
   - id: c5
     front: "Notebook's losses over two epochs"
-    back: "2.90 then 2.77, all from the output layer."
+    back: "2.90 then 2.77; only the output layer and one second-layer bias change."
   - id: c6
     front: "retain_graph=True"
     back: "Only needed to call backward twice on one graph; not in a normal loop."

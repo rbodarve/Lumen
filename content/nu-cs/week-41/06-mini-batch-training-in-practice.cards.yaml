@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Experiment: MSE after 5 epochs (lr 0.05)"
+    back: "Batch 1.89, mini-batch 0.0913, SGD 0.101; best possible 0.0911."
+  - id: c2
+    front: "Making SGD settle"
+    back: "Lower the learning rate over the epochs."
+  - id: c3
+    front: "Two rules of the mini-batch loop"
+    back: "Shuffle every epoch; average the gradient over the batch."
+  - id: c4
+    front: "len(DataLoader)"
+    back: "Iterations per epoch: ceil(n / batch_size), or floor with drop_last=True."
+  - id: c5
+    front: "Choosing a batch size on a small GPU"
+    back: "Start at 32–64, double until memory runs out, step back, retune the learning rate."
+  - id: c6
+    front: "Why bigger batches are not always better"
+    back: "Noise falls only as 1/√B, and very large batches can generalise worse."

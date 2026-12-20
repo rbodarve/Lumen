@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Cross entropy for one example"
+    back: "−log(p_true), natural log."
+  - id: c2
+    front: "General cross entropy"
+    back: "−Σ_c y_c log p_c; with one-hot y only the true class remains."
+  - id: c3
+    front: "Deck's total cross entropy"
+    back: "Printed 1.75 (rounded terms); exact 1.76."
+  - id: c4
+    front: "Cross entropy vs squared error"
+    back: "CE grows without limit for confident mistakes; squared error saturates below 1."
+  - id: c5
+    front: "Gradient of softmax + CE"
+    back: "p − y with respect to the logits."
+  - id: c6
+    front: "Stable cross entropy"
+    back: "logsumexp(z) − z_true; PyTorch's CrossEntropyLoss takes logits."

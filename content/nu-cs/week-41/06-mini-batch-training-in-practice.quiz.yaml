@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "After 5 epochs at learning rate 0.05, SGD stalls at MSE 0.101 while the best is 0.0911. Why?"
+    choices:
+      - "Noisy single-example gradients keep the weights jittering"
+      - "SGD computes fewer gradients per epoch than mini-batch"
+      - "The learning rate is too small for SGD to move"
+      - "SGD cannot reach the least-squares solution at all"
+    answer: 0
+    explain: "A decreasing learning rate lets it settle."
+  - id: q2
+    type: mcq
+    prompt: "Why average the gradient over the batch instead of summing it?"
+    choices:
+      - "So the learning rate need not change when B changes"
+      - "Summing gives a gradient that points the wrong way"
+      - "Averaging removes all noise from the gradient"
+      - "PyTorch cannot backpropagate through a sum"
+    answer: 0
+    explain: "A sum grows with B, and so would the effective step size."
+  - id: q3
+    type: mcq
+    prompt: "A DataLoader has 1,000 examples, batch_size=32 and drop_last=False. What is len(loader)?"
+    choices:
+      - "32"
+      - "31"
+      - "1,000"
+      - "8"
+    answer: 0
+    explain: "31 full batches plus one batch of 8."
+  - id: q4
+    type: mcq
+    prompt: "Why shuffle the examples every epoch?"
+    choices:
+      - "So batches differ and no fixed order biases updates"
+      - "So the loss on the training set is lower"
+      - "So the model sees fewer examples each epoch"
+      - "So the learning rate can be set higher"
+    answer: 0
+    explain: "A fixed order repeats the same sequence of updates."
+  - id: q5
+    type: short
+    prompt: "Which DataLoader argument discards a final batch smaller than batch_size?"
+    answer: ["drop_last", "drop_last=True", "drop_last = True"]
+    explain: "Useful when layers such as batch normalisation need full batches."

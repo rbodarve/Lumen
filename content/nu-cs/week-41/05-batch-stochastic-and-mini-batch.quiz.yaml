@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A dataset has 10,000 examples and the batch size is 50. How many updates are in one epoch?"
+    choices:
+      - "200"
+      - "50"
+      - "10,000"
+      - "1"
+    answer: 0
+    explain: "n / B = 10,000 / 50."
+  - id: q2
+    type: mcq
+    prompt: "The deck says SGD picks one random sample for each epoch. What is correct?"
+    choices:
+      - "One sample per iteration; an epoch visits all"
+      - "One sample per epoch, exactly as the deck says"
+      - "One random batch of 32 samples per epoch"
+      - "All samples per iteration, in a random order"
+    answer: 0
+    explain: "One sample per epoch would mean n times fewer updates."
+  - id: q3
+    type: mcq
+    prompt: "What does the batch size mainly limit on a GPU?"
+    choices:
+      - "Working memory for one step's activations"
+      - "The disk space needed to store the dataset"
+      - "The number of parameters the model can have"
+      - "The number of epochs that can be run"
+    answer: 0
+    explain: "Datasets can be streamed for any variant."
+  - id: q4
+    type: mcq
+    prompt: "You increase the batch size from 16 to 64. How does the gradient noise change?"
+    choices:
+      - "It roughly halves"
+      - "It falls to a quarter"
+      - "It stays the same"
+      - "It doubles"
+    answer: 0
+    explain: "Noise scales as 1/√B; √4 = 2."
+  - id: q5
+    type: short
+    prompt: "What is one full pass through all training examples called? (one word)"
+    answer: ["epoch", "an epoch"]
+    explain: "An iteration is one update; an epoch is one pass."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Iteration vs epoch"
+    back: "Iteration: one update. Epoch: one pass over all examples (n/B iterations)."
+  - id: c2
+    front: "Batch, stochastic, mini-batch"
+    back: "All n, 1, or B examples per update."
+  - id: c3
+    front: "Cost per epoch of the three variants"
+    back: "About the same; they differ in updates per epoch and noise."
+  - id: c4
+    front: "SGD with a fixed learning rate"
+    back: "Never settles exactly; noise keeps it moving near the minimum."
+  - id: c5
+    front: "What batch size limits"
+    back: "Working memory for one step's activations, not dataset storage."
+  - id: c6
+    front: "Gradient noise vs batch size"
+    back: "Standard deviation ∝ 1/√B."

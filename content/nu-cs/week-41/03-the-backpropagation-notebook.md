@@ -49,7 +49,7 @@ Run the network with the notebook's seed (PyTorch 2.14, CPU). Both units of the 
 - The first layer's units are in ReLU's flat part, so their gradients are zero too.
 - Only the output layer's weights get a nonzero gradient.
 
-Over the two epochs the loss drops from 2.90 to 2.77, entirely from the last layer. With only one input value, the first-layer units stay off for good. These are **dead ReLUs** (week 38, lesson 05), and here they occur at initialisation. A careful reader would see the zero gradients in the printout; the notebook does not comment on them. Remedies include a different seed, more varied inputs, leaky ReLU, or nonzero bias initialisation.
+Over the two epochs the loss drops from 2.90 to 2.77. All of that comes from the output layer and from the bias of the one live second-layer unit; no weight before the output layer changes. With only one input value, the first-layer units stay off for good. These are **dead ReLUs** (week 38, lesson 05), and here they occur at initialisation. A careful reader would see the zero gradients in the printout; the notebook does not comment on them. Remedies include a different seed, more varied inputs, leaky ReLU, or nonzero bias initialisation.
 
 ## The notebook in current PyTorch
 
@@ -77,5 +77,5 @@ It prints a loss of 2.8952 and then 2.7745, and the first-layer gradients are [0
 
 - Drop `Variable`, `set_default_tensor_type` and the tensor copy; tensors track gradients directly.
 - Old `size_average`/`reduce` arguments override `reduction`; here the loss is unreduced.
-- With seed 0 and input 1.0, both first-layer ReLUs are dead, so only the output layer learns.
+- With seed 0 and input 1.0, both first-layer ReLUs are dead, so no weight before the output layer learns.
 - Read the gradients you print: a row of zeros is a finding.

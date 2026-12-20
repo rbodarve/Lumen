@@ -1,0 +1,65 @@
+exercises:
+  - id: e1
+    title: Total cross entropy from probabilities
+    minutes: 6
+    prompt: |
+      Write `total_ce(probs, labels)`: `probs` has shape (examples, classes) with rows summing to 1, `labels` holds the
+      true class index of each example. Return the summed cross entropy (natural log) as a float.
+    starter: |
+      import numpy as np
+
+      def total_ce(probs, labels):
+          return float(-np.log(probs).sum())
+    checks:
+      - name: "the deck's three examples"
+        code: |
+          import numpy as np
+          probs = np.array([[0.57, 0.20, 0.23], [0.30, 0.52, 0.18], [0.12, 0.30, 0.58]])
+          assert abs(student.total_ce(probs, np.array([0, 1, 2])) - 1.7608) < 1e-3
+    hints:
+      - "`probs[np.arange(len(labels)), labels]` picks each row's true-class probability."
+    solution: |
+      ```python
+      import numpy as np
+
+      def total_ce(probs, labels):
+          p_true = probs[np.arange(len(labels)), labels]
+          return float(-np.log(p_true).sum())
+      ```
+
+  - id: e2
+    title: Stable cross entropy and its gradient
+    minutes: 10
+    prompt: |
+      Write `ce_from_logits(z, label)` for one example: return `(loss, grad)`, where loss = logsumexp(z) − z[label]
+      computed without overflow, and grad = softmax(z) − onehot(label).
+    starter: |
+      import numpy as np
+
+      def ce_from_logits(z, label):
+          p = np.exp(z) / np.exp(z).sum()
+          return float(-np.log(p[label])), p
+    checks:
+      - name: "large logits and the gradient"
+        code: |
+          import numpy as np
+          loss, g = student.ce_from_logits(np.array([1000.0, 0.0, -1000.0]), 1)
+          assert abs(loss - 1000.0) < 1e-9 and np.isfinite(g).all()
+          z = np.array([2.0, 1.0, 0.1])
+          loss, g = student.ce_from_logits(z, 0)
+          p = np.exp(z) / np.exp(z).sum()
+          assert abs(loss + np.log(p[0])) < 1e-12
+          assert np.allclose(g, p - np.array([1, 0, 0]))
+    hints:
+      - "Subtract the largest logit first: logsumexp(z) = m + log Σ exp(z − m)."
+    solution: |
+      ```python
+      import numpy as np
+
+      def ce_from_logits(z, label):
+          m = z.max()
+          lse = m + np.log(np.exp(z - m).sum())
+          p = np.exp(z - lse)
+          grad = p.copy(); grad[label] -= 1
+          return float(lse - z[label]), grad
+      ```

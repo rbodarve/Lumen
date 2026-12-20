@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An example's true class gets probability 0.52. What is its cross entropy?"
+    choices:
+      - "About 0.65"
+      - "About 0.48"
+      - "About 0.23"
+      - "About 0.27"
+    answer: 0
+    explain: "−ln 0.52 ≈ 0.654."
+  - id: q2
+    type: mcq
+    prompt: "Why does cross entropy for one example use only the true class's probability?"
+    choices:
+      - "The one-hot target is 0 for every other class"
+      - "The other probabilities are always equal"
+      - "Softmax sets the other probabilities to 0"
+      - "The other classes are dropped during training"
+    answer: 0
+    explain: "−Σ y_c log p_c keeps only the term with y_c = 1."
+  - id: q3
+    type: mcq
+    prompt: "p_true = 0.01. Which statement is correct?"
+    choices:
+      - "Cross entropy is about 4.6; squared error is under 1"
+      - "Both losses are about 0.98"
+      - "Squared error is larger than cross entropy"
+      - "Cross entropy is about 0.01"
+    answer: 0
+    explain: "−ln 0.01 ≈ 4.6; (1 − 0.01)² ≈ 0.98."
+  - id: q4
+    type: mcq
+    prompt: "What is the gradient of softmax plus cross entropy with respect to the logits?"
+    choices:
+      - "p − y"
+      - "−log p"
+      - "y / p"
+      - "p(1 − p)"
+    answer: 0
+    explain: "Probabilities minus the one-hot target."
+  - id: q5
+    type: short
+    prompt: "−log p_true can be computed stably as logsumexp(z) minus what?"
+    answer: ["z_true", "the true logit", "z true", "true logit", "the logit of the true class"]
+    explain: "This avoids log(0) when a probability underflows."
