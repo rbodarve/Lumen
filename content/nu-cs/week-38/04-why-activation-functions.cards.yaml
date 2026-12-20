@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "A neuron's two steps"
+    back: "z = w·x + b (weighted sum), then a = g(z) (activation)."
+  - id: c2
+    front: "Linear layers without activations"
+    back: "Collapse into one: W = W2 W1, b = W2 b1 + b2."
+  - id: c3
+    front: "tanh vs sigmoid"
+    back: "tanh(z) = 2σ(2z) − 1; tanh is zero-centred, range (−1, 1)."
+  - id: c4
+    front: "Default hidden activation"
+    back: "ReLU = max(0, z); GELU/SiLU in many modern models."
+  - id: c5
+    front: "Output activation by task"
+    back: "Sigmoid: one probability. Softmax: one class distribution. None: regression."
+  - id: c6
+    front: "'Activation decides whether a neuron fires'"
+    back: "A metaphor; sigmoid and tanh are graded curves."

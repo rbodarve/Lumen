@@ -1,0 +1,85 @@
+exercises:
+  - id: e1
+    title: Collapse two linear layers
+    minutes: 10
+    prompt: |
+      Write `collapse(W1, b1, W2, b2)`. The arrays describe two linear layers, h = W1 x + b1 and y = W2 h + b2, with
+      NumPy shapes W1 (m, n), b1 (m,), W2 (k, m), b2 (k,). Return `(W, b)` for the single layer y = W x + b that
+      computes the same function.
+    starter: |
+      import numpy as np
+
+      def collapse(W1, b1, W2, b2):
+          return W1 @ W2, b1 + b2
+    checks:
+      - name: "same outputs as the two layers"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          W1, b1 = rng.normal(size=(4, 3)), rng.normal(size=4)
+          W2, b2 = rng.normal(size=(2, 4)), rng.normal(size=2)
+          W, b = student.collapse(W1, b1, W2, b2)
+          assert W.shape == (2, 3) and b.shape == (2,)
+          X = rng.normal(size=(6, 3))
+          assert np.allclose((X @ W1.T + b1) @ W2.T + b2, X @ W.T + b)
+    hints:
+      - "Substitute h into y and collect the terms that multiply x."
+    solution: |
+      ```python
+      import numpy as np
+
+      def collapse(W1, b1, W2, b2):
+          return W2 @ W1, W2 @ b1 + b2
+      ```
+
+  - id: e2
+    title: Three activations and an identity
+    minutes: 10
+    prompt: |
+      Write `relu(z)`, `sigmoid(z)` and `tanh_via_sigmoid(z)` for NumPy arrays. `tanh_via_sigmoid` must use only your
+      `sigmoid`, not `np.tanh`. Make `sigmoid` safe for large negative inputs such as -1000 (no overflow warning, result
+      0.0); `np.exp` of a large positive number overflows.
+    starter: |
+      import numpy as np
+
+      def relu(z):
+          return np.abs(z)
+
+      def sigmoid(z):
+          return 1 / (1 + np.exp(-z))
+
+      def tanh_via_sigmoid(z):
+          return sigmoid(z) - 0.5
+    checks:
+      - name: "values"
+        code: |
+          import numpy as np
+          z = np.linspace(-5, 5, 11)
+          assert np.allclose(student.relu(z), np.maximum(0, z))
+          assert np.allclose(student.sigmoid(z), 1 / (1 + np.exp(-z)))
+          assert np.allclose(student.tanh_via_sigmoid(z), np.tanh(z))
+      - name: "no overflow"
+        code: |
+          import numpy as np, warnings
+          with warnings.catch_warnings():
+              warnings.simplefilter("error")
+              out = student.sigmoid(np.array([-1000.0, 0.0, 1000.0]))
+          assert np.allclose(out, [0.0, 0.5, 1.0])
+    hints:
+      - "tanh(z) = 2·σ(2z) − 1."
+      - "For z < 0 use σ(z) = e^z / (1 + e^z), which only takes exp of negative numbers; `np.where` picks per element."
+    solution: |
+      ```python
+      import numpy as np
+
+      def relu(z):
+          return np.maximum(0, z)
+
+      def sigmoid(z):
+          z = np.asarray(z, dtype=float)
+          e = np.exp(-np.abs(z))          # never overflows
+          return np.where(z >= 0, 1 / (1 + e), e / (1 + e))
+
+      def tanh_via_sigmoid(z):
+          return 2 * sigmoid(2 * np.asarray(z, dtype=float)) - 1
+      ```

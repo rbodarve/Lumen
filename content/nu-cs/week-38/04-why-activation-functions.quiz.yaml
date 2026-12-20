@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does a neuron's activation function receive as input?"
+    choices:
+      - "The single pre-activation z = w·x + b"
+      - "The raw inputs x1 to xn, one at a time"
+      - "The weights w1 to wn of the neuron"
+      - "The loss value of the whole network"
+    answer: 0
+    explain: "The weights act in the weighted sum; g sees only z."
+  - id: q2
+    type: mcq
+    prompt: "A network has ten layers and no activation functions. What can it compute?"
+    choices:
+      - "Exactly what one linear layer can compute"
+      - "Ten times more than one linear layer can"
+      - "Any continuous function of its inputs"
+      - "Only constant functions of its inputs"
+    answer: 0
+    explain: "Products of matrices are matrices; the layers collapse into one."
+  - id: q3
+    type: mcq
+    prompt: "Which identity relates tanh to the sigmoid σ?"
+    choices:
+      - "tanh(z) = 2σ(2z) − 1"
+      - "tanh(z) = σ(z) − 0.5"
+      - "tanh(z) = 2σ(z)"
+      - "tanh(z) = σ(−z)"
+    answer: 0
+    explain: "Scale the input by 2, the output by 2, then shift down by 1."
+  - id: q4
+    type: mcq
+    prompt: "What activation should the output layer of a house-price regression network use?"
+    choices:
+      - "None; the output can be any real number"
+      - "Sigmoid, to give a probability of the price"
+      - "Softmax, to spread the price over classes"
+      - "ReLU, as the deck recommends for all layers"
+    answer: 0
+    explain: "Output activations match the target's range; regression needs no squashing."
+  - id: q5
+    type: short
+    prompt: "What is ReLU(z), written as a formula?"
+    answer: ["max(0, z)", "max(0,z)", "max(z, 0)", "max(z,0)"]
+    explain: "Negative inputs give 0; positive inputs pass unchanged."
+  - id: q6
+    type: mcq
+    prompt: "Why is 'the activation decides whether the neuron fires' misleading for sigmoid?"
+    choices:
+      - "Sigmoid gives a graded value, never exactly 0 or 1"
+      - "Sigmoid can output values greater than 1"
+      - "Sigmoid outputs only the values 0 and 1"
+      - "Sigmoid ignores the bias term of the neuron"
+    answer: 0
+    explain: "Nothing is decided; every input maps to a value in (0, 1)."

@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: Derivatives with a numerical check
+    minutes: 12
+    prompt: |
+      Write `d_sigmoid(z)`, `d_tanh(z)` and `d_relu(z)` for NumPy arrays, using the closed forms (use 0 for ReLU at
+      exactly z = 0). Then write `central_diff(f, z, h=1e-5)`, the central-difference estimate of f'(z) for an array z.
+    starter: |
+      import numpy as np
+
+      def d_sigmoid(z):
+          s = 1 / (1 + np.exp(-z))
+          return s
+
+      def d_tanh(z):
+          return 1 - np.tanh(z)
+
+      def d_relu(z):
+          return (z >= 0).astype(float)
+
+      def central_diff(f, z, h=1e-5):
+          return (f(z + h) - f(z)) / h
+    checks:
+      - name: "closed forms match the numerical estimate"
+        code: |
+          import numpy as np
+          z = np.array([-3.0, -0.7, 0.4, 2.5])
+          sig = lambda v: 1 / (1 + np.exp(-v))
+          assert np.allclose(student.d_sigmoid(z), student.central_diff(sig, z), atol=1e-8)
+          assert np.allclose(student.d_tanh(z), student.central_diff(np.tanh, z), atol=1e-8)
+          assert np.allclose(student.d_relu(z), [0, 0, 1, 1])
+          assert student.d_relu(np.array([0.0]))[0] == 0
+          assert abs(student.d_sigmoid(np.array([0.0]))[0] - 0.25) < 1e-12
+      - name: "central, not forward, difference"
+        code: |
+          import numpy as np
+          est = student.central_diff(lambda v: v ** 3, np.array([1.0]), h=1e-2)
+          assert abs(est[0] - (3 + 1e-4)) < 1e-9
+    hints:
+      - "σ' = σ(1 − σ); tanh' = 1 − tanh²; ReLU' is `(z > 0)`."
+      - "The central difference of z³ at 1 with step h is exactly 3 + h²."
+    solution: |
+      ```python
+      import numpy as np
+
+      def d_sigmoid(z):
+          s = 1 / (1 + np.exp(-z))
+          return s * (1 - s)
+
+      def d_tanh(z):
+          return 1 - np.tanh(z) ** 2
+
+      def d_relu(z):
+          return (z > 0).astype(float)
+
+      def central_diff(f, z, h=1e-5):
+          return (f(z + h) - f(z - h)) / (2 * h)
+      ```
+
+  - id: e2
+    title: Count dead units
+    minutes: 10
+    prompt: |
+      Write `dead_fraction(X, W, b)`. `X` has shape (n, d): n training inputs. `W` (m, d) and `b` (m,) describe a
+      layer of m ReLU units with pre-activations z = X Wᵀ + b. Return the fraction of the m units that are dead: their
+      pre-activation is ≤ 0 for every one of the n inputs.
+    starter: |
+      import numpy as np
+
+      def dead_fraction(X, W, b):
+          Z = X @ W.T + b
+          return float((Z <= 0).mean())
+    checks:
+      - name: "per unit, over all inputs"
+        code: |
+          import numpy as np
+          X = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
+          W = np.array([[1.0, 1.0], [1.0, -1.0], [-1.0, -1.0], [0.0, 0.0]])
+          b = np.array([0.0, 0.0, 0.0, -1.0])
+          assert student.dead_fraction(X, W, b) == 0.5
+          assert student.dead_fraction(X, W, b + 5) == 0.0
+    hints:
+      - "A unit is dead when `(Z[:, j] <= 0).all()`; use `.all(axis=0)` for all units at once."
+    solution: |
+      ```python
+      import numpy as np
+
+      def dead_fraction(X, W, b):
+          Z = X @ W.T + b
+          return float((Z <= 0).all(axis=0).mean())
+      ```

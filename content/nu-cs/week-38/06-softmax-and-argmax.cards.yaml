@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "Logits"
+    back: "Raw scores of the last linear layer; only differences matter."
+  - id: c2
+    front: "Argmax in training"
+    back: "Unusable: zero gradient almost everywhere. Use it only to predict."
+  - id: c3
+    front: "Softmax properties"
+    back: "Outputs in (0, 1) summing to 1; shift-invariant; scaling sharpens."
+  - id: c4
+    front: "Stable softmax"
+    back: "Subtract max(z) before exp."
+  - id: c5
+    front: "Softmax cross-entropy gradient"
+    back: "p − y with respect to the logits."
+  - id: c6
+    front: "nn.CrossEntropyLoss input"
+    back: "Logits; it applies log-softmax itself."
+  - id: c7
+    front: "Softmax vs sigmoids"
+    back: "Exclusive classes: softmax. Independent labels: one sigmoid each."

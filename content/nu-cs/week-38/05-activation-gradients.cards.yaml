@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "σ'(z)"
+    back: "σ(z)(1 − σ(z)); at most 0.25."
+  - id: c2
+    front: "tanh'(z)"
+    back: "1 − tanh(z)²; at most 1."
+  - id: c3
+    front: "Vanishing gradient"
+    back: "Many small derivative factors make early layers' gradients tiny."
+  - id: c4
+    front: "Dead ReLU"
+    back: "z < 0 for all inputs: output and gradient 0, weights never change."
+  - id: c5
+    front: "Leaky ReLU"
+    back: "z if z > 0, else 0.01·z; gradient never zero."
+  - id: c6
+    front: "Central difference"
+    back: "(f(z + h) − f(z − h)) / 2h; error shrinks with h²."
+  - id: c7
+    front: "Initialisation by activation"
+    back: "He for ReLU, Xavier/Glorot for tanh."

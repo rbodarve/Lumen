@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the largest value of the sigmoid's derivative σ'(z)?"
+    choices:
+      - "0.25, at z = 0"
+      - "1, at z = 0"
+      - "0.5, at z = 0"
+      - "It grows without bound"
+    answer: 0
+    explain: "σ' = σ(1 − σ), and σ = 0.5 at z = 0."
+  - id: q2
+    type: mcq
+    prompt: "Why do sigmoid hidden layers make deep networks hard to train?"
+    choices:
+      - "Products of derivatives ≤ 0.25 shrink the early gradients"
+      - "Sigmoid outputs are too large for the next layer"
+      - "Sigmoid has no derivative at z = 0"
+      - "Sigmoid layers cannot be initialised randomly"
+    answer: 0
+    explain: "Ten layers give at most 0.25^10, about 1e-6."
+  - id: q3
+    type: mcq
+    prompt: "A ReLU unit has z < 0 for every training input. What happens to its weights?"
+    choices:
+      - "They stop changing; the unit is dead"
+      - "They grow until z becomes positive"
+      - "They are reset to their initial values"
+      - "They change only through the bias"
+    answer: 0
+    explain: "Output and derivative are 0 for all inputs, so no gradient arrives."
+  - id: q4
+    type: mcq
+    prompt: "What does leaky ReLU change compared with ReLU?"
+    choices:
+      - "A small slope for negative inputs"
+      - "An upper limit for positive inputs"
+      - "A smooth curve near z = 0 only"
+      - "A random output for negative inputs"
+    answer: 0
+    explain: "The derivative is never zero, so units can recover."
+  - id: q5
+    type: short
+    prompt: "Write tanh'(z) in terms of tanh(z)."
+    answer: ["1 - tanh(z)^2", "1 - tanh(z)**2", "1 − tanh(z)²", "1-tanh(z)^2", "1 - tanh^2(z)"]
+    explain: "Its maximum is 1, at z = 0."
+  - id: q6
+    type: mcq
+    prompt: "Where is tanh still the standard choice?"
+    choices:
+      - "Inside recurrent networks such as LSTMs"
+      - "In every hidden layer of a CNN"
+      - "In the output layer for regression"
+      - "As the output for multi-class labels"
+    answer: 0
+    explain: "A bounded, zero-centred hidden state suits recurrent cells."

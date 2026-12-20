@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why can argmax not be used as a layer during training?"
+    choices:
+      - "Its derivative is zero almost everywhere"
+      - "It can only handle two output classes"
+      - "It produces values larger than one"
+      - "It changes the order of the logits"
+    answer: 0
+    explain: "Small changes to the logits do not change argmax, so no gradient flows."
+  - id: q2
+    type: mcq
+    prompt: "What happens to softmax(z) when 100 is added to every logit?"
+    choices:
+      - "Nothing; softmax is shift-invariant"
+      - "The largest probability grows towards 1"
+      - "All probabilities become equal"
+      - "The probabilities no longer sum to 1"
+    answer: 0
+    explain: "e^100 cancels from numerator and denominator."
+  - id: q3
+    type: mcq
+    prompt: "With logits z and one-hot target y, what is the gradient of softmax cross-entropy with respect to z?"
+    choices:
+      - "softmax(z) − y"
+      - "y − log softmax(z)"
+      - "softmax(z) · (1 − softmax(z))"
+      - "−y / softmax(z)"
+    answer: 0
+    explain: "Each logit is pushed in proportion to how wrong its probability is."
+  - id: q4
+    type: mcq
+    prompt: "An image can be tagged 'cat', 'indoor' and 'night' at once. Which output layer fits?"
+    choices:
+      - "One sigmoid per tag, with binary cross-entropy"
+      - "One softmax spread over the three tags"
+      - "Argmax taken over the three tag logits"
+      - "No activation, trained with squared error"
+    answer: 0
+    explain: "Softmax would force the tags to compete for one unit of probability."
+  - id: q5
+    type: short
+    prompt: "What should be subtracted from every logit before exponentiating, to avoid overflow?"
+    answer: ["the max", "the maximum", "max", "the largest logit", "the maximum logit", "max(z)"]
+    explain: "Shift-invariance means the result does not change."
+  - id: q6
+    type: mcq
+    prompt: "A model ends with nn.Softmax and is trained with nn.CrossEntropyLoss. What goes wrong?"
+    choices:
+      - "Softmax is applied twice and gradients shrink"
+      - "The loss raises an error about probabilities"
+      - "Nothing; this is the recommended setup"
+      - "The model can only predict the first class"
+    answer: 0
+    explain: "CrossEntropyLoss expects logits and applies log-softmax itself."
+  - id: q7
+    type: mcq
+    prompt: "Logits [z, 0] go through a two-way softmax. What is the first output?"
+    choices:
+      - "σ(z), the sigmoid of z"
+      - "z divided by (z + 1)"
+      - "Always exactly 0.5"
+      - "tanh(z), the hyperbolic tangent"
+    answer: 0
+    explain: "e^z / (e^z + 1) = σ(z)."
