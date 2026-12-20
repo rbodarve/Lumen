@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Rewrite a critical-analysis answer to exemplary
+    minutes: 20
+    prompt: |
+      Here is a typical answer to question 2 about the trajectory augmentation paper:
+
+      > The proposed algorithm improved on existing methods by up to 20 percent. It is easy to implement and is applied
+      > before feature extraction, which keeps the data consistent. A limitation is that it was tried on only three datasets.
+
+      Rewrite it in at most 150 words so that it would earn 4 points. Correct what is wrong, keep what is right, cite the
+      table that supports each number, and add at least two limitations that the original misses.
+    hints:
+      - "What is Table 2's baseline: other augmentation methods, or no augmentation?"
+      - "Count the cells below the baseline, and check whether 19.61 is points or percent."
+      - "Think about test-set sizes, missing standard deviations and the undefined radius unit."
+    solution: |
+      A model answer: The method perturbs raw GPS points inside a circle or on its border before feature extraction, so
+      recomputed features stay physically consistent; that design choice is its main strength. Table 2, however, compares
+      training with and without augmentation, not against other augmentation methods, so it cannot show superiority over
+      them. The often-quoted 20% is the single best of 54 results (Extra Trees on Birds, +19.61 percentage points); 25 of
+      the 54 fall below their baseline. The test sets are small (about 12 trajectories for Birds), and no standard
+      deviations are reported, so many differences may be noise. The radius is given as "50%" without a reference length,
+      which blocks exact replication. A fair evaluation would add time-series augmentations as competitors and report the
+      spread over the 20 repetitions.
+
+  - id: e2
+    title: Plan a ten-minute defence against the rubric
+    minutes: 25
+    prompt: |
+      Take a project from this course, such as the poster clustering, the Dota player analysis or the midterm comparison.
+      Write a plan with one line per rubric criterion (ten lines) saying what you will show for it. Then write the five
+      questions a panel is most likely to ask, each with a two-sentence answer.
+    hints:
+      - "The four content criteria each need a visible part: problem and objectives, related work, method, results."
+      - "Likely questions come from this week's audits: choice of k, how clusters were scored, features that contain the outcome, how the data was collected."
+    solution: |
+      An example for the poster clustering. Problem: do colour and texture group posters into styles, and do the styles
+      differ in rating? Related work: two papers on poster or cover-art features. Method: a seeded sample of 1,000 posters,
+      image features only (rating kept out), signed log on Hu moments, PCA to 90%, k chosen by silhouette and inspection.
+      Results: ARI is not available (no labels), so show cluster examples and rating differences with confidence intervals.
+      Clarity: one message per slide. Delivery: rehearse to 9 minutes. Visuals: a grid of example posters per cluster.
+      Knowledge and defence: the questions below. Impact: what a designer or a streaming service could do with the result.
+      Likely questions: Why this k? Is rating in your features? Was scraping IMDb allowed (official datasets exist)? Why
+      not a pretrained CNN? What would change with 10,000 posters? Each answer should name the evidence or admit the limit
+      and give the fix.
+
+  - id: e3
+    title: Score bands in code
+    minutes: 10
+    prompt: |
+      Write `reading_band(scores)`. `scores` is a list of five whole numbers from 0 to 4, one per criterion. Return
+      `(total, band)`, where band is "Exemplary" (20), "Proficient" (16–19), "Developing" (12–15), "Beginning" (8–11) or
+      "Not Attempted" (0–7).
+    starter: |
+      def reading_band(scores):
+          return sum(scores), "Exemplary"
+    checks:
+      - name: "each band"
+        code: |
+          assert student.reading_band([4, 4, 4, 4, 4]) == (20, "Exemplary")
+          assert student.reading_band([3, 4, 3, 3, 4]) == (17, "Proficient")
+          assert student.reading_band([3, 3, 3, 3, 3]) == (15, "Developing")
+          assert student.reading_band([2, 2, 2, 1, 1]) == (8, "Beginning")
+          assert student.reading_band([1, 1, 1, 2, 2]) == (7, "Not Attempted")
+    hints:
+      - "Check the thresholds from the top: 20, then at least 16, then at least 12, then at least 8."
+    solution: |
+      ```python
+      def reading_band(scores):
+          total = sum(scores)
+          for low, band in ((20, "Exemplary"), (16, "Proficient"), (12, "Developing"), (8, "Beginning")):
+              if total >= low:
+                  return total, band
+          return total, "Not Attempted"
+      ```
+      A single 3 in place of a 4 already drops an answer from exemplary to proficient, so the top band needs every
+      criterion at its best.

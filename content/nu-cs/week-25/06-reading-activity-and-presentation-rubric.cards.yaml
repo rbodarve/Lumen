@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Reading activity: five criteria"
+    back: "Key concepts; critical analysis; real-world application; ethics reflection; clarity and organisation. 4 points each, 20 total."
+  - id: c2
+    front: "Reading activity score bands"
+    back: "20 exemplary; 16–19 proficient; 12–15 developing; 8–11 beginning; 0–7 not attempted."
+  - id: c3
+    front: "Proficient vs exemplary"
+    back: "Proficient restates the paper well; exemplary adds insight, comparison and concrete examples beyond it."
+  - id: c4
+    front: "Augmentation vs anonymisation"
+    back: "Perturbed copies of a trajectory still trace the same places; augmentation does not protect privacy."
+  - id: c5
+    front: "Presentation rubric split"
+    back: "Content 40, presentation and defence 30, Q&A 20, overall impact 10."
+  - id: c6
+    front: "Presentation grade levels"
+    back: "Excellent 10, good 8, satisfactory 6, needs improvement 4, poor 2 per criterion."

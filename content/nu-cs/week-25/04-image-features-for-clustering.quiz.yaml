@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: short
+    prompt: "r, g and b are uint8 values of 200 each. What does NumPy give for (r + g + b) / 3? (two decimals)"
+    answer: ["29.33"]
+    explain: "600 wraps to 600 − 512 = 88 in uint8, and 88 / 3 = 29.33. Convert to float first."
+
+  - id: q2
+    type: mcq
+    prompt: "Why is the mean of w = (r + g + b) / 3 a useless extra feature next to the three colour means?"
+    choices:
+      - "It is exactly their average, so it adds no information"
+      - "It is always zero for posters with a white background"
+      - "Its values lie outside the range from 0 to 255"
+      - "PCA cannot read features that were computed with division"
+    answer: 0
+    explain: "An exact linear combination of other columns gives PCA a zero-variance component and adds weight in distances."
+
+  - id: q3
+    type: short
+    prompt: "Uniform LBP with P = 8 neighbours. How many distinct codes are there?"
+    answer: ["10"]
+    explain: "P + 1 uniform codes (0 to 8) plus one code for all non-uniform patterns: 10."
+
+  - id: q4
+    type: mcq
+    prompt: "np.histogram(codes, bins=np.arange(0, 10)) is used for codes 0 to 9. What goes wrong?"
+    choices:
+      - "There are only 9 bins, so codes 8 and 9 share the last one"
+      - "Code 0 is left out because the first bin starts at one"
+      - "The histogram has 11 bins, one of which is always empty"
+      - "Nothing, because the range argument fixes the bins"
+    answer: 0
+    explain: "10 edges make 9 bins, and the last bin includes its right edge. Use bins=np.arange(0, P + 3)."
+
+  - id: q5
+    type: mcq
+    prompt: "Hu moments range from about 10⁻³ to 10⁻²⁰. What should you do before clustering?"
+    choices:
+      - "Apply a signed log, −sign(h)·log10|h|"
+      - "Multiply each one by the image's pixel count"
+      - "Round every moment to three decimal places"
+      - "Drop every moment smaller than one tenth"
+    answer: 0
+    explain: "The log puts the values on a comparable scale; rounding would turn most moments into 0."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements about the poster notebooks are true?"
+    choices:
+      - "cv2.imread returns channels in BGR order"
+      - "Many genre columns can outweigh four colour means after standardising"
+      - "Grey-image brightness is almost a fixed weighted sum of the colour means"
+      - "A uint8 sum above 255 raises an OverflowError in NumPy"
+    answer: [0, 1, 2]
+    explain: "Array arithmetic in uint8 wraps around silently; no error is raised."

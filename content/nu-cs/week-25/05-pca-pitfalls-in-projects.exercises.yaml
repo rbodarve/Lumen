@@ -1,0 +1,98 @@
+exercises:
+  - id: e1
+    title: PCA scores, and why keeping all of them changes no distance
+    minutes: 20
+    prompt: |
+      Write `pca_scores(X, k)` with NumPy. Centre the columns of `X`, take the singular value decomposition of the centred
+      matrix, and return the scores on the first `k` components: an array of shape (n, k). (With Xc = U S Vᵀ, the component
+      directions are the rows of Vᵀ, and the scores are Xc times the first k of them.)
+    starter: |
+      import numpy as np
+
+
+      def pca_scores(X, k):
+          return np.asarray(X, dtype=float)[:, :k]
+    checks:
+      - name: "matches scikit-learn up to sign"
+        code: |
+          import numpy as np
+          from sklearn.decomposition import PCA
+          rng = np.random.default_rng(6)
+          X = rng.normal(size=(60, 4)) @ rng.normal(size=(4, 4))
+          ours = student.pca_scores(X, 2)
+          ref = PCA(2).fit_transform(X)
+          assert ours.shape == (60, 2)
+          assert np.allclose(np.abs(ours), np.abs(ref))
+      - name: "all components keep every distance"
+        code: |
+          import numpy as np
+          from scipy.spatial.distance import pdist
+          rng = np.random.default_rng(7)
+          X = rng.normal(size=(40, 5)) * [5, 1, 1, 0.5, 0.1]
+          assert np.allclose(pdist(student.pca_scores(X, 5)), pdist(X - X.mean(0)))
+          assert np.all(pdist(student.pca_scores(X, 2)) <= pdist(X) + 1e-9)
+    hints:
+      - "U, S, Vt = np.linalg.svd(Xc, full_matrices=False)."
+      - "The scores are Xc @ Vt[:k].T."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def pca_scores(X, k):
+          X = np.asarray(X, dtype=float)
+          Xc = X - X.mean(axis=0)
+          _, _, Vt = np.linalg.svd(Xc, full_matrices=False)
+          return Xc @ Vt[:k].T
+      ```
+      Vt's rows are orthonormal, so projecting onto all of them is a rotation, and every distance survives. That is why
+      k-means on the full PCA result gives the same clusters as on the scaled data. Dropping components can only shrink
+      distances, as the second assertion shows.
+
+  - id: e2
+    title: Why eps = 0.5 fails in many dimensions
+    minutes: 15
+    prompt: |
+      Write `mean_nn_distance(X)` with NumPy: for each row of `X`, the Euclidean distance to its nearest *other* row, averaged
+      over all rows. The check standardises random data in 2, 10 and 50 dimensions and compares the result with DBSCAN's
+      default eps of 0.5.
+    starter: |
+      import numpy as np
+
+
+      def mean_nn_distance(X):
+          return 0.5
+    checks:
+      - name: "a tiny example"
+        code: |
+          import numpy as np
+          X = np.array([[0.0, 0.0], [0.0, 1.0], [3.0, 0.0]])
+          assert abs(student.mean_nn_distance(X) - (1 + 1 + 3) / 3) < 1e-12
+      - name: "nearest neighbours drift away as dimensions grow"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(8)
+          out = []
+          for d in (2, 10, 50):
+              Z = rng.normal(size=(300, d))
+              Z = (Z - Z.mean(0)) / Z.std(0)
+              out.append(student.mean_nn_distance(Z))
+          assert out[0] < out[1] < out[2]
+          assert out[0] < 0.5 < out[1]
+    hints:
+      - "`D = np.sqrt(((X[:, None, :] - X[None, :, :]) ** 2).sum(-1))` is the full distance matrix."
+      - "Set the diagonal to infinity with `np.fill_diagonal(D, np.inf)`, then take `D.min(axis=1).mean()`."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def mean_nn_distance(X):
+          X = np.asarray(X, dtype=float)
+          D = np.sqrt(((X[:, None, :] - X[None, :, :]) ** 2).sum(axis=-1))
+          np.fill_diagonal(D, np.inf)
+          return float(D.min(axis=1).mean())
+      ```
+      With 300 points, the typical nearest neighbour is closer than 0.5 in 2 dimensions but farther in 10, and far beyond it
+      in 50. With the poster notebooks' tens of standardised columns, `DBSCAN(eps=0.5)` finds almost no core points. Pick eps
+      from a k-distance plot of the data you actually cluster.

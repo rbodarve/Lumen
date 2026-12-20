@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In the reading activity rubric, what separates an exemplary answer (4) from a proficient one (3)?"
+    choices:
+      - "It adds insights and comparisons beyond the paper"
+      - "It is at least twice as long as a proficient one"
+      - "It quotes the abstract word for word with a citation"
+      - "It agrees with every claim the authors make"
+    answer: 0
+    explain: "Proficient restates the paper well; exemplary goes beyond it with insight, comparison and concrete examples."
+
+  - id: q2
+    type: short
+    prompt: "A reading activity scores 3, 4, 3, 3 and 4 on the five criteria. What is the total out of 20?"
+    answer: ["17"]
+    explain: "3 + 4 + 3 + 3 + 4 = 17, in the proficient band (16–19)."
+
+  - id: q3
+    type: mcq
+    prompt: "An answer says the method beat existing methods by up to 20%. What is wrong with it?"
+    choices:
+      - "The paper compares with no augmentation, and 20 points is its single best cell"
+      - "The paper reports a 40% improvement over existing augmentation methods"
+      - "The paper does not report any classification results at all"
+      - "Nothing, because this is exactly what the abstract and tables show"
+    answer: 0
+    explain: "Table 2's baseline is training without augmentation; 25 of 54 results fall below it."
+
+  - id: q4
+    type: mcq
+    prompt: "Why is trajectory augmentation not a privacy safeguard?"
+    choices:
+      - "Copies with some points moved slightly still trace the same places"
+      - "Augmented data is always deleted after training finishes"
+      - "Synthetic trajectories contain no locations at all"
+      - "Privacy rules do not apply to any GPS data"
+    answer: 0
+    explain: "Home, work and routine stay recognisable when only some points move within a small circle."
+
+  - id: q5
+    type: short
+    prompt: "How many of the presentation rubric's 100 points are for content and research quality?"
+    answer: ["40"]
+    explain: "Problem statement, related literature, methodology, and results and analysis: 10 points each."
+
+  - id: q6
+    type: multi
+    prompt: "Which preparations target the presentation rubric directly?"
+    choices:
+      - "One clearly labelled part for each content criterion, including related literature"
+      - "Prepared answers on how k was chosen and how clusters were scored"
+      - "Admitting a found weakness and saying how you would fix it"
+      - "Avoiding questions by filling all the time with slides"
+    answer: [0, 1, 2]
+    explain: "Q&A is 20 points; avoiding it forfeits knowledge and critical-thinking marks."

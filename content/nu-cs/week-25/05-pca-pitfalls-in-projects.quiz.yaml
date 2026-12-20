@@ -1,0 +1,61 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why should hero_id not go into StandardScaler and PCA as a number?"
+    choices:
+      - "It is a category: hero 1 is not closer to hero 2 than to hero 100"
+      - "Standardising a whole-number column always raises an error"
+      - "PCA can only use columns that contain negative values"
+      - "Ids have too little variance to change any component"
+    answer: 0
+    explain: "Drop it, one-hot encode it, or join real hero attributes on it."
+
+  - id: q2
+    type: mcq
+    prompt: "The table mixes totals (total_gold, gold_spent) with rates (gold_per_min) and has no duration. What will the first component tend to measure?"
+    choices:
+      - "How long the game lasted"
+      - "Which team won the match"
+      - "The hero id of each player"
+      - "How many players were on each team"
+    answer: 0
+    explain: "Totals are roughly rate × duration, so they all rise together in long games."
+
+  - id: q3
+    type: mcq
+    prompt: "k-means is run on all principal components instead of the scaled data. What changes?"
+    choices:
+      - "Nothing, apart from random initialisation: distances are unchanged"
+      - "The clusters become rounder because PCA whitens the data"
+      - "The first component gets more weight in every distance"
+      - "k-means runs faster and finds more clusters than before"
+    answer: 0
+    explain: "Full PCA is a shift and a rotation. Only dropping components changes the distances."
+
+  - id: q4
+    type: mcq
+    prompt: "Rating is part of the PCA input, and clusters are then compared by mean rating. What is the problem?"
+    choices:
+      - "Circular analysis: rating helped form the clusters it is said to differ across"
+      - "Ratings cannot be standardised because they lie between 1 and 10"
+      - "PCA removes the rating column before it computes components"
+      - "Mean ratings can only be compared across exactly two clusters"
+    answer: 0
+    explain: "Keep the outcome out of the features, then compare it across clusters."
+
+  - id: q5
+    type: short
+    prompt: "In d standardised dimensions, typical distances between points grow roughly like what function of d? (write it as sqrt(d))"
+    answer: ["sqrt(d)", "√d", "sqrt d", "the square root of d"]
+    explain: "Each dimension adds variance to the squared distance, so the distance grows like √d; eps = 0.5 becomes far too small."
+
+  - id: q6
+    type: multi
+    prompt: "Which statements are true?"
+    choices:
+      - "components_ are unit-length weights; loadings are weights × sqrt(explained variance)"
+      - "A biplot shows the points and the feature directions together"
+      - "A 99% variance rule on strongly correlated columns keeps few components"
+      - "fcluster numbers clusters from 1, k-means from 0"
+    answer: [0, 1, 3]
+    explain: "With correlated columns, 99% still keeps nearly all components."

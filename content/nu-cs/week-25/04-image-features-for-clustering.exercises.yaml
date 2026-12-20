@@ -1,0 +1,95 @@
+exercises:
+  - id: e1
+    title: Channel means without overflow
+    minutes: 15
+    prompt: |
+      Write `rgbw_means(img)` with NumPy. `img` is a uint8 array of shape (height, width, 3) in RGB order. Return a tuple of
+      four floats: the mean of R, of G, of B, and of w = (R + G + B) / 3 computed per pixel **without** uint8 overflow.
+    starter: |
+      import numpy as np
+
+
+      def rgbw_means(img):
+          r, g, b = img[..., 0], img[..., 1], img[..., 2]
+          w = (r + g + b) / 3
+          return float(r.mean()), float(g.mean()), float(b.mean()), float(w.mean())
+    checks:
+      - name: "a light grey image"
+        code: |
+          import numpy as np
+          img = np.full((4, 6, 3), 200, dtype=np.uint8)
+          assert student.rgbw_means(img) == (200.0, 200.0, 200.0, 200.0)
+      - name: "w is the average of the three means"
+        code: |
+          import numpy as np
+          img = np.random.default_rng(2).integers(0, 256, (30, 20, 3)).astype(np.uint8)
+          r, g, b, w = student.rgbw_means(img)
+          assert abs(w - (r + g + b) / 3) < 1e-9
+          assert abs(r - img[..., 0].astype(float).mean()) < 1e-9
+    hints:
+      - "Convert once: x = img.astype(np.float64)."
+      - "x.mean(axis=(0, 1)) gives the three channel means; x.mean(axis=2) is the per-pixel average."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def rgbw_means(img):
+          x = img.astype(np.float64)
+          r, g, b = x.mean(axis=(0, 1))
+          w = x.mean(axis=2).mean()
+          return float(r), float(g), float(b), float(w)
+      ```
+      The starter is the notebook's code: it passes for dark images and fails for light ones, which is why such bugs survive.
+      The second check also shows the deeper point: w always equals the average of the other three, so it is not a new
+      feature.
+
+  - id: e2
+    title: A correct uniform-LBP histogram and a signed log
+    minutes: 20
+    prompt: |
+      Write `lbp_hist(codes, P)`. `codes` is a flat list of uniform-LBP codes, whole numbers from 0 to P + 1. Return a list of
+      P + 2 shares (counts divided by the number of codes), one per code, so that codes P and P + 1 are counted separately.
+      Then write `signed_log(values)`, which maps each h to −sign(h)·log10|h| and maps 0 to 0. Use only the standard library.
+    starter: |
+      def lbp_hist(codes, P):
+          return [0.0] * (P + 1)
+
+
+      def signed_log(values):
+          return list(values)
+    checks:
+      - name: "codes P and P + 1 stay apart"
+        code: |
+          codes = [0, 1, 1, 8, 9, 9, 9, 2]
+          h = student.lbp_hist(codes, 8)
+          assert len(h) == 10
+          assert h[8] == 1 / 8 and h[9] == 3 / 8 and abs(sum(h) - 1) < 1e-12
+      - name: "a different P"
+        code: |
+          h = student.lbp_hist([0, 5, 5, 4], 4)
+          assert h == [0.25, 0.0, 0.0, 0.0, 0.25, 0.5]
+      - name: "signed log"
+        code: |
+          out = student.signed_log([1e-3, -1e-12, 0.0])
+          assert abs(out[0] - 3) < 1e-12 and abs(out[1] + 12) < 1e-12 and out[2] == 0
+    hints:
+      - "Start from counts = [0] * (P + 2) and add 1 at each code."
+      - "math.copysign(1, h) gives the sign; math.log10(abs(h)) the size."
+    solution: |
+      ```python
+      import math
+
+
+      def lbp_hist(codes, P):
+          counts = [0] * (P + 2)
+          for c in codes:
+              counts[int(c)] += 1
+          return [k / len(codes) for k in counts]
+
+
+      def signed_log(values):
+          return [0.0 if h == 0 else -math.copysign(1, h) * math.log10(abs(h)) for h in values]
+      ```
+      With NumPy, `np.bincount(codes, minlength=P + 2) / len(codes)` gives the same histogram and cannot merge bins by accident.
+      After the signed log, Hu moments of about 10⁻³ and 10⁻²⁰ become 3 and 20: values that standardising can handle.

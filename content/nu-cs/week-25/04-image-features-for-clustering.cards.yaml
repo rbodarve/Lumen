@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "uint8 image arithmetic"
+    back: "Wraps modulo 256 without a warning; convert with astype(np.float32) before adding channels."
+  - id: c2
+    front: "cv2.imread channel order"
+    back: "BGR; convert with cv2.cvtColor(img, cv2.COLOR_BGR2RGB)."
+  - id: c3
+    front: "Uniform LBP codes for P neighbours"
+    back: "P + 2 codes: 0..P for uniform patterns, P + 1 for all others."
+  - id: c4
+    front: "Hu moments before clustering"
+    back: "Signed log: −sign(h)·log10|h|, because they span many orders of magnitude."
+  - id: c5
+    front: "Redundant feature"
+    back: "An exact combination of other columns, e.g. mean of (r+g+b)/3 next to the r, g, b means."
+  - id: c6
+    front: "Brightness, contrast, edge density"
+    back: "Mean of grey; standard deviation of grey; share of Canny edge pixels."

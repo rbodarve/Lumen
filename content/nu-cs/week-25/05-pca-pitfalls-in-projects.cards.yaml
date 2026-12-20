@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "ID column in PCA"
+    back: "A category written as a number; drop it, one-hot it, or join real attributes on it."
+  - id: c2
+    front: "Totals vs per-minute rates"
+    back: "Totals ≈ rate × duration; without the duration, PC1 tends to measure game length."
+  - id: c3
+    front: "Circular analysis"
+    back: "The outcome is in the features, then 'found' to differ across the clusters it formed."
+  - id: c4
+    front: "k-means on all principal components"
+    back: "Same clusters as on the scaled data: full PCA preserves distances."
+  - id: c5
+    front: "DBSCAN eps in many dimensions"
+    back: "Distances grow like √d; default eps 0.5 makes nearly everything noise."
+  - id: c6
+    front: "Weights, loadings, biplot"
+    back: "components_ = weights; × √(explained variance) = loadings; biplot = points plus feature arrows."
