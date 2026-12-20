@@ -34,6 +34,7 @@ class QuizWidget(QWidget):
         self.line: QLineEdit | None = None      # answer box of a short question
         self.questions: list[Question] = []
         self.title = ""
+        self.key = None  # lesson id or ("week", n): what a resume must match
         self.i = self.score = 0
         self.checked = False
         self.feedback = False
@@ -85,8 +86,12 @@ class QuizWidget(QWidget):
         self._fit_view()
 
     # ---------- flow ----------
-    def start(self, questions: list[Question], title: str) -> None:
-        self.questions, self.title = list(questions), title
+    def start(self, questions: list[Question], title: str, key=None) -> None:
+        """Start a quiz. A key equal to the unfinished quiz's key resumes that quiz (a replaced quiz's answers stay saved);
+        no key always starts fresh."""
+        if key is not None and key == self.key and self.in_progress():
+            return
+        self.questions, self.title, self.key = list(questions), title, key
         self.i = self.score = 0
         self.done = False
         self._show_question()

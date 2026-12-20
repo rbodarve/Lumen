@@ -5,7 +5,7 @@ import pytest
 from PySide6.QtCore import QUrl
 
 from lumen import checker, paths, views
-from lumen.content import load_exercises
+from lumen.content import exercise_key, load_exercises
 from lumen.db import Database
 from lumen.study import weak_lessons
 from qt_helpers import wait_for
@@ -77,7 +77,7 @@ def test_checks_with_syntax_errors_are_rejected_at_load(tmp_path):
 def test_passing_run_keeps_needed_solution(course, win, tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "ROOT", tmp_path)  # learner work files go under tmp_path
     lesson, ex = next((l, x) for l in course.lessons for x in l.exercises if x.auto_checked)
-    key = views.exercise_key(lesson, ex)
+    key = exercise_key(lesson, ex)
     win._on_link(QUrl(f"lumen:exercise?lesson={lesson.id}&id={ex.id}&status=needed_solution"))
     path = checker.work_file(lesson.id, lesson.week, ex.id)
     path.parent.mkdir(parents=True, exist_ok=True)

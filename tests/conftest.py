@@ -46,16 +46,13 @@ def _search_db(course, tmp_path_factory):
 
 
 @pytest.fixture
-def make_win(app, course, _search_db, tmp_path, monkeypatch):
+def make_win(app, course, _search_db, tmp_path):
     """Build real main windows on a temporary database and a copy of the search index."""
     import shutil
-
-    from PySide6.QtWidgets import QMessageBox
 
     from lumen.db import Database
     from lumen.search import SearchIndex
     from lumen.ui.main_window import MainWindow
-    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: QMessageBox.StandardButton.Yes)  # never block on a question dialog
     made = []
 
     def make(on_switch=None):

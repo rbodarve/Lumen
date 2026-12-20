@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (QApplication, QDockWidget, QHeaderView, QInputDia
                                QTreeWidgetItem)
 
 from lumen import __version__, backup, checker, emblem, library, paths, settings, themes, views
-from lumen.content import Course, load_course, load_course_cached
+from lumen.content import Course, exercise_key, load_course, load_course_cached
 from lumen.db import Database
 from lumen.search import SearchIndex
 from lumen.study import actual_week, expected_week, pace_message, streak, weak_lessons, week_quiz
@@ -90,7 +90,6 @@ class MainWindow(QMainWindow):
         self._scroll_to: str | None = None  # element id to scroll to after the next page load (keeps your place)
         self.view.loadFinished.connect(self._after_load)
         self.quiz = QuizWidget(db, course)
-        self._quiz_key = None  # lesson id or ("week", n) of the quiz in self.quiz
         self.quiz.view.page().internalLink.connect(self._on_link)  # "See: <source>" links in quiz explanations
         self.quiz.finished.connect(self._back_to_page)
         self.cards = CardsWidget(db)
@@ -259,7 +258,7 @@ class MainWindow(QMainWindow):
         lesson, ex = self._find_exercise(lesson_id, ex_id)
         if not ex:
             return
-        key = views.exercise_key(lesson, ex)
+        key = exercise_key(lesson, ex)
         path = checker.work_file(lesson.id, lesson.week, ex.id)
         if action == "exercise":
             if status not in ("done", "needed_solution", "clear"):
@@ -303,7 +302,7 @@ class MainWindow(QMainWindow):
             return
         result = run["error"] or f"{run['passed']}/{run['total']} passed"
         self.statusBar().showMessage(f"Checks for “{ex.title}”: {result}", 8000)
-        key = views.exercise_key(lesson, ex)
+        key = exercise_key(lesson, ex)
         self.db.record_run(key, lesson.id, run["passed"], run["total"], json.dumps(run))
         if checker.all_passed(run) and self.db.exercise_statuses().get(key) != "needed_solution":  # passing after the solution is still "needed"
             self.db.set_exercise_status(key, lesson.id, "done")
@@ -316,7 +315,7 @@ class MainWindow(QMainWindow):
         files = {}
         for x in lesson.exercises:
             p = checker.work_file(lesson.id, lesson.week, x.id)
-            files[views.exercise_key(lesson, x)] = str(p) if p.exists() else ""
+            files[exercise_key(lesson, x)] = str(p) if p.exists() else ""
         return {"statuses": self.db.exercise_statuses(), "runs": runs, "files": files}
 
     def _after_load(self, ok: bool) -> None:
@@ -330,7 +329,8 @@ class MainWindow(QMainWindow):
         by_key = self.course.questions
         qs = [by_key[k] for k in self.db.wrong_questions() if k in by_key]
         if qs:
-            self._show_quiz(qs, "Practise my mistakes")
+            self.quiz.start(qs, "Practise my mistakes")  # no key: the mistakes change between runs, so never resume
+            self.stack.setCurrentWidget(self.quiz)
 
     def _open_path(self, p, rid: str, page: str | None = None) -> None:
         kind = library.open_kind(p)
@@ -458,7 +458,7 @@ class MainWindow(QMainWindow):
         self.notes.setReadOnly(lesson_id is None)
         self.notes.setPlaceholderText("Your notes for this lesson (saved automatically)." if lesson_id else "Open a lesson to take notes.")
         self.notes.blockSignals(False)
-        self.act_quiz.setEnabled(bool(self._quiz_questions()))
+        self.act_quiz.setEnabled(bool(self._current_quiz()[0]))
         self.act_quiz.setText("Take week quiz" if lesson_id is None and week else "Take quiz")
 
     def _save_note(self) -> None:
@@ -536,29 +536,22 @@ class MainWindow(QMainWindow):
             self.show_home()
 
     # ---------- quizzes ----------
-    def _quiz_questions(self):
+    def _current_quiz(self):
+        """(questions, title, key) of the current lesson's or week's quiz; no questions: nothing to quiz."""
         if self.current_lesson:
             lesson = self.course.lesson(self.current_lesson)
-            return lesson.questions if lesson else []
+            return (lesson.questions, lesson.title, lesson.id) if lesson else ([], "", None)
         if self.current_week:
             week = self.course.week(self.current_week)
-            return week_quiz([q for l in week.lessons for q in l.questions]) if week else []
-        return []
+            if week:
+                return week_quiz([q for l in week.lessons for q in l.questions]), f"Week {week.number} quiz", ("week", week.number)
+        return [], "", None
 
     def _start_quiz(self) -> None:
-        qs = self._quiz_questions()
-        if qs and self.current_lesson:
-            self._show_quiz(qs, self.course.lesson(self.current_lesson).title, self.current_lesson)
-        elif qs:
-            self._show_quiz(qs, f"Week {self.current_week} quiz", ("week", self.current_week))
-
-    def _show_quiz(self, qs, title: str, key=None) -> None:
-        """Resume the unfinished quiz with this key, else start a new one (a replaced quiz's answers stay saved).
-        No key: always start fresh (the practice questions change between runs)."""
-        if key is None or not (self.quiz.in_progress() and self._quiz_key == key):
-            self.quiz.start(qs, title)
-        self._quiz_key = key
-        self.stack.setCurrentWidget(self.quiz)
+        qs, title, key = self._current_quiz()
+        if qs:
+            self.quiz.start(qs, title, key)
+            self.stack.setCurrentWidget(self.quiz)
 
     # ---------- flashcards ----------
     def _activate_cards(self) -> None:

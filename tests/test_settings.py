@@ -142,7 +142,8 @@ def test_exercise_check_uses_time_limit(win, monkeypatch):
 def test_running_checks_does_not_freeze_the_window(win, monkeypatch):
     """A slow check runs in the background: the click returns at once, and the run is saved when it ends."""
     import time
-    from lumen import checker, views
+    from lumen import checker
+    from lumen.content import exercise_key
 
     def slow_run(path, checks, timeout=checker.TIMEOUT_S):
         time.sleep(1.0)
@@ -150,7 +151,7 @@ def test_running_checks_does_not_freeze_the_window(win, monkeypatch):
 
     monkeypatch.setattr(checker, "run_checks", slow_run)
     lesson = next(l for l in win.course.lessons if l.exercises)
-    key = views.exercise_key(lesson, lesson.exercises[0])
+    key = exercise_key(lesson, lesson.exercises[0])
     win.open_lesson(lesson.id)
     t0 = time.monotonic()
     win._exercise_action("excheck", lesson.id, lesson.exercises[0].id, None)
@@ -162,14 +163,15 @@ def test_running_checks_does_not_freeze_the_window(win, monkeypatch):
 
 
 def test_a_checker_that_raises_does_not_lock_the_check_button(win, monkeypatch):
-    from lumen import checker, views
+    from lumen import checker
+    from lumen.content import exercise_key
 
     def broken_run(path, checks, timeout=checker.TIMEOUT_S):
         raise OSError("no python")
 
     monkeypatch.setattr(checker, "run_checks", broken_run)
     lesson = next(l for l in win.course.lessons if l.exercises)
-    key = views.exercise_key(lesson, lesson.exercises[0])
+    key = exercise_key(lesson, lesson.exercises[0])
     win._exercise_action("excheck", lesson.id, lesson.exercises[0].id, None)
     assert wait_for(lambda: not win._checking, 5000), "the window still thinks checks are running"
     assert "no python" in win.db.latest_runs()[key]["details"]
