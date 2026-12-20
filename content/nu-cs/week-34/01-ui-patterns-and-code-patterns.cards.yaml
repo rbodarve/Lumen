@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "UI pattern vs software design pattern"
+    back: "UI: layout and navigation the user sees. Software: structure of classes and objects."
+  - id: c2
+    front: "Strategy pattern"
+    back: "Interchangeable objects with one interface; adding a variant adds a class, not a branch."
+  - id: c3
+    front: "Observer pattern"
+    back: "Subject notifies subscribers on change, so views never compute state themselves."
+  - id: c4
+    front: "Observer's costs (Sommerville)"
+    back: "Subject cannot optimise for displays and does not learn when an update fails."
+  - id: c5
+    front: "Evidence for CO1"
+    back: "Pattern name, project problem, classes, before/after code, trade-off."

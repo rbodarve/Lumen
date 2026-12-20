@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Hashing vs encryption"
+    back: "Encryption reverses with a key; hashing is one-way. Passwords are hashed."
+  - id: c2
+    front: "Checking a bcrypt password"
+    back: "Hash the entered password with the stored salt and compare hashes."
+  - id: c3
+    front: "SSG vs SSR"
+    back: "SSG builds pages at build time; per-user pages need SSR or client rendering."
+  - id: c4
+    front: ".env file"
+    back: "Safe only if kept out of version control and out of documents."
+  - id: c5
+    front: "Claims in a conclusion"
+    back: "Each should point to a section, figure, test or measurement."

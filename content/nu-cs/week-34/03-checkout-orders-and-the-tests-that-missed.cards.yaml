@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Safe checkout order"
+    back: "Create the order, then remove exactly the ordered items, in one server operation."
+  - id: c2
+    front: "Client-sent prices"
+    back: "Never trusted; the server recomputes the total from its own prices."
+  - id: c3
+    front: "Last unit, two buyers"
+    back: "Check and decrement stock at order time in one atomic update."
+  - id: c4
+    front: "Order status state machine"
+    back: "A table of allowed transitions; reject every other pair."
+  - id: c5
+    front: "Bug table as tests"
+    back: "Each fixed bug leaves a regression test behind."

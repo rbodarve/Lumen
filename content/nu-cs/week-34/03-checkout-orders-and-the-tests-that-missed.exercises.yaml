@@ -1,0 +1,107 @@
+exercises:
+  - id: e1
+    title: Allowed status changes
+    minutes: 10
+    prompt: |
+      Write `can_change(old, new)` for the statuses "To Approve", "To Ship", "To Receive", "Completed" and
+      "Cancelled", using the transition table in the lesson. Return True only for an allowed change. Raise
+      `ValueError` if either status is unknown.
+    starter: |
+      ORDER = ["To Approve", "To Ship", "To Receive", "Completed", "Cancelled"]
+
+
+      def can_change(old, new):
+          return ORDER.index(new) > ORDER.index(old)
+    checks:
+      - name: "the five allowed changes"
+        code: |
+          ok = [("To Approve", "To Ship"), ("To Approve", "Cancelled"), ("To Ship", "To Receive"),
+                ("To Ship", "Cancelled"), ("To Receive", "Completed")]
+          s = ["To Approve", "To Ship", "To Receive", "Completed", "Cancelled"]
+          for a in s:
+              for b in s:
+                  assert student.can_change(a, b) == ((a, b) in ok), (a, b)
+      - name: "unknown status"
+        code: |
+          try:
+              student.can_change("Shipped", "Completed")
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("unknown status accepted")
+    hints:
+      - "Store the table as a dict from each status to a set of allowed next statuses."
+    solution: |
+      ```python
+      ALLOWED = {
+          "To Approve": {"To Ship", "Cancelled"},
+          "To Ship": {"To Receive", "Cancelled"},
+          "To Receive": {"Completed"},
+          "Completed": set(),
+          "Cancelled": set(),
+      }
+
+
+      def can_change(old, new):
+          if old not in ALLOWED or new not in ALLOWED:
+              raise ValueError(f"unknown status: {old!r} or {new!r}")
+          return new in ALLOWED[old]
+      ```
+      The starter allows any move forward in the list, so To Receive could jump to Cancelled and To Approve to
+      Completed.
+
+  - id: e2
+    title: A checkout that loses nothing
+    minutes: 15
+    prompt: |
+      Write `place_order(cart, selected, stock, prices)`. `cart` maps product to quantity, `selected` is a list of
+      products to buy, `stock` maps product to units left and `prices` maps product to price. If any selected
+      product is not in the cart or has less stock than its cart quantity, raise `ValueError` and change nothing.
+      Otherwise reduce the stock, remove only the selected products from the cart, and return the order total
+      computed from `prices`.
+    starter: |
+      def place_order(cart, selected, stock, prices):
+          total = 0
+          for p in selected:
+              cart.pop(p)
+              stock[p] -= 1
+              total += prices[p]
+          return total
+    checks:
+      - name: "partial checkout keeps the rest"
+        code: |
+          cart = {"mouse": 1, "amiibo": 2, "pad": 1}
+          stock = {"mouse": 5, "amiibo": 2, "pad": 9}
+          prices = {"mouse": 900, "amiibo": 750, "pad": 300}
+          assert student.place_order(cart, ["mouse", "amiibo"], stock, prices) == 2400
+          assert cart == {"pad": 1}
+          assert stock == {"mouse": 4, "amiibo": 0, "pad": 9}
+      - name: "not enough stock changes nothing"
+        code: |
+          cart = {"mouse": 1, "amiibo": 3}
+          stock = {"mouse": 5, "amiibo": 2}
+          try:
+              student.place_order(cart, ["mouse", "amiibo"], stock, {"mouse": 900, "amiibo": 750})
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("order placed without stock")
+          assert cart == {"mouse": 1, "amiibo": 3} and stock == {"mouse": 5, "amiibo": 2}
+    hints:
+      - "Check every selected product first; change the dictionaries only after all checks pass."
+      - "Multiply the price by the cart quantity."
+    solution: |
+      ```python
+      def place_order(cart, selected, stock, prices):
+          for p in selected:
+              if p not in cart or stock.get(p, 0) < cart[p]:
+                  raise ValueError(f"cannot order {p}")
+          total = 0
+          for p in selected:
+              qty = cart.pop(p)
+              stock[p] -= qty
+              total += prices[p] * qty
+          return total
+      ```
+      Checking everything before changing anything is the in-memory version of a database transaction. In MongoDB
+      the same idea needs a transaction or a conditional update such as "decrement only if stock >= qty".

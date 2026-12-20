@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The team lists a grid layout, a sticky header and a big menu as design patterns. What kind are they?"
+    choices:
+      - "User-interface patterns"
+      - "Creational software patterns"
+      - "Behavioural software patterns"
+      - "Architectural layers"
+    answer: 0
+    explain: "They describe what the user sees, not how the code is structured."
+  - id: q2
+    type: mcq
+    prompt: "Why does course outcome 1 call for software design patterns?"
+    choices:
+      - "It asks to improve existing code with a pattern"
+      - "It asks for a new colour palette and layout for each page"
+      - "It is about presenting the project to the class"
+      - "It requires the team to write test cases"
+    answer: 0
+    explain: "Syllabus week 3 also cites Pressman's design patterns chapter."
+  - id: q3
+    type: mcq
+    prompt: "The shop will add GCash and PayMaya later. Which pattern keeps checkout unchanged when they arrive?"
+    choices:
+      - "Strategy"
+      - "Observer"
+      - "Singleton"
+      - "Sticky header"
+    answer: 0
+    explain: "Each payment method becomes one class with the same interface."
+  - id: q4
+    type: mcq
+    prompt: "How does Observer prevent a cart total that disagrees with the cart?"
+    choices:
+      - "Views get state from the cart, not their own sums"
+      - "It stores the total in a second database table as a backup"
+      - "It recalculates the total once a day"
+      - "It forbids changing the cart after checkout"
+    answer: 0
+    explain: "One source of state, many subscribers."
+  - id: q5
+    type: multi
+    prompt: "What should each entry in 'Design Patterns Applied' include?"
+    choices:
+      - "The problem in this project that the pattern solves"
+      - "A short before-and-after code excerpt"
+      - "The trade-off accepted"
+      - "A screenshot of the home page"
+    answer: [0, 1, 2]
+    explain: "Screens belong with the UI mockups."

@@ -1,0 +1,113 @@
+exercises:
+  - id: e1
+    title: Strategy for payment methods
+    minutes: 12
+    prompt: |
+      Write two classes and one function. `CashOnDelivery().fee(subtotal)` returns 50 if the subtotal is below 1000,
+      otherwise 0. `Card().fee(subtotal)` returns 2% of the subtotal, rounded to 2 decimals. `total(subtotal, method)`
+      returns the subtotal plus `method.fee(subtotal)`. `total` must work with any object that has a `fee` method,
+      including ones it has never seen.
+    starter: |
+      class CashOnDelivery:
+          pass
+
+
+      class Card:
+          pass
+
+
+      def total(subtotal, method):
+          if isinstance(method, CashOnDelivery):
+              return subtotal + (50 if subtotal < 1000 else 0)
+          return subtotal
+    checks:
+      - name: "known methods"
+        code: |
+          assert student.total(800, student.CashOnDelivery()) == 850
+          assert student.total(1000, student.CashOnDelivery()) == 1000
+          assert student.total(1000, student.Card()) == 1020
+      - name: "a new method needs no change to total"
+        code: |
+          class GCash:
+              def fee(self, subtotal):
+                  return 15
+          assert student.total(500, GCash()) == 515
+    hints:
+      - "total should call method.fee and never check the method's type."
+    solution: |
+      ```python
+      class CashOnDelivery:
+          def fee(self, subtotal):
+              return 50 if subtotal < 1000 else 0
+
+
+      class Card:
+          def fee(self, subtotal):
+              return round(subtotal * 0.02, 2)
+
+
+      def total(subtotal, method):
+          return subtotal + method.fee(subtotal)
+      ```
+      The starter's `isinstance` branch is the code smell the pattern removes: every new method would edit `total`.
+
+  - id: e2
+    title: Observer for a cart
+    minutes: 15
+    prompt: |
+      Write a class `Cart` with `subscribe(fn)` and `set_qty(name, price, qty)`. `set_qty` sets an item's price and
+      quantity, and removes the item when `qty` is 0 or less. After every change, call each subscribed function with
+      the new total (sum of price times quantity), in the order they subscribed.
+    starter: |
+      class Cart:
+          def __init__(self):
+              self.items = {}
+              self.total = 0
+
+          def subscribe(self, fn):
+              pass
+
+          def set_qty(self, name, price, qty):
+              self.items[name] = (price, qty)
+              self.total += price * qty
+    checks:
+      - name: "observers see every change"
+        code: |
+          seen = []
+          c = student.Cart()
+          c.subscribe(seen.append)
+          c.set_qty("mouse", 900, 1)
+          c.set_qty("amiibo", 750, 2)
+          c.set_qty("mouse", 900, 2)
+          c.set_qty("amiibo", 750, 0)
+          assert seen == [900, 2400, 3300, 1800]
+      - name: "two observers, same totals"
+        code: |
+          a, b = [], []
+          c = student.Cart()
+          c.subscribe(a.append)
+          c.subscribe(b.append)
+          c.set_qty("pad", 300, 3)
+          assert a == b == [900]
+    hints:
+      - "Recompute the total from the items after each change instead of adding to a running total."
+    solution: |
+      ```python
+      class Cart:
+          def __init__(self):
+              self.items, self._observers = {}, []
+
+          def subscribe(self, fn):
+              self._observers.append(fn)
+
+          def set_qty(self, name, price, qty):
+              if qty <= 0:
+                  self.items.pop(name, None)
+              else:
+                  self.items[name] = (price, qty)
+              total = sum(p * q for p, q in self.items.values())
+              for fn in self._observers:
+                  fn(total)
+      ```
+      The starter keeps a running total. Changing a quantity adds instead of replacing, which is the same kind of
+      error as the team's bug 010 (wrong sum for checked items).

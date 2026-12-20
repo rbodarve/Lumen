@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Checkout removes the selected items from the cart before the payment page places the order. What can go wrong?"
+    choices:
+      - "Leaving payment loses the items; no order exists"
+      - "The order is placed twice for every single checkout"
+      - "The payment page cannot display any of the items"
+      - "Stock levels go up instead of down"
+    answer: 0
+    explain: "Create the order first, then remove the ordered items, in one server operation."
+  - id: q2
+    type: mcq
+    prompt: "Why must the server recompute the total instead of using the prices in the URL?"
+    choices:
+      - "Anyone can edit a URL or call the API directly"
+      - "URLs cannot hold decimal numbers"
+      - "The browser rounds every price to whole pesos"
+      - "Query parameters are deleted after one second"
+    answer: 0
+    explain: "Never trust numbers that come from the client."
+  - id: q3
+    type: mcq
+    prompt: "Two shoppers both have the last unit in their carts. What stops both orders from succeeding?"
+    choices:
+      - "A stock check at order time, done in a single database update"
+      - "Disabling the quantity button on the product page"
+      - "Checking stock when items are added to the cart"
+      - "Refreshing the cart page every minute"
+    answer: 0
+    explain: "Earlier checks can both pass before either order is placed."
+  - id: q4
+    type: mcq
+    prompt: "With five order statuses and the lesson's transition table, how many of the 25 status pairs are allowed?"
+    choices:
+      - "5"
+      - "4"
+      - "10"
+      - "25"
+    answer: 0
+    explain: "Approve→Ship, Approve→Cancelled, Ship→Receive, Ship→Cancelled, Receive→Completed."
+  - id: q5
+    type: multi
+    prompt: "Which partitions does the team's test table leave out?"
+    choices:
+      - "Checkout with an empty cart"
+      - "Accessing another user's order"
+      - "An invalid status change"
+      - "Login with valid credentials"
+    answer: [0, 1, 2]
+    explain: "Valid login is TC003."

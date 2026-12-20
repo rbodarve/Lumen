@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The vision promises multiple payment methods; the limitations say cash on delivery only. What is the fix?"
+    choices:
+      - "Rewrite the vision for what was built; move the rest to the roadmap"
+      - "Delete the limitations section"
+      - "Add a footnote saying the vision is out of date"
+      - "Keep both, because visions are allowed to be aspirational"
+    answer: 0
+    explain: "A reader should not be promised features the scope rules out."
+  - id: q2
+    type: mcq
+    prompt: "What really happens at login with a bcrypt password hash?"
+    choices:
+      - "The entered password is hashed with the stored salt and compared"
+      - "The stored hash is decrypted and compared with the password"
+      - "The password is sent to bcrypt's server for checking"
+      - "The hash is decrypted with the JWT secret"
+    answer: 0
+    explain: "Hashes are one-way; they cannot be decrypted."
+  - id: q3
+    type: mcq
+    prompt: "Why can static site generation not show a user's own cart?"
+    choices:
+      - "Pages are built before any user logs in"
+      - "It cannot load any images or stylesheets at all"
+      - "It works only with SQL databases, not MongoDB"
+      - "It is limited to ten pages per site"
+    answer: 0
+    explain: "User-specific pages need server-side or client-side rendering."
+  - id: q4
+    type: mcq
+    prompt: "The conclusion says all non-functional requirements were met. What would support that claim?"
+    choices:
+      - "Measured load and response-time results"
+      - "A longer list of the technologies used"
+      - "More screenshots of the finished pages"
+      - "A statement from the team that it is fast"
+    answer: 0
+    explain: "None of the 17 test cases measures concurrency or speed."
+  - id: q5
+    type: multi
+    prompt: "Which problems does the lesson find in the reference list?"
+    choices:
+      - "The course textbooks are not cited"
+      - "Framework and library documentation is not cited"
+      - "One video is about a different tool chain"
+      - "The entries are not in APA format"
+    answer: [0, 1, 2]
+    explain: "The two entries themselves follow APA's video format."

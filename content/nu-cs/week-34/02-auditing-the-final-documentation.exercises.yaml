@@ -1,0 +1,52 @@
+exercises:
+  - id: e1
+    title: Rewrite four sentences
+    minutes: 15
+    prompt: |
+      Rewrite these four sentences so that each is technically correct and points to evidence where it makes a
+      claim. (1) "The hashed password is decrypted during login and compared." (2) "Static site generation was used
+      for any dynamic content (e.g. user-specific cart, orders)." (3) "Passwords are encrypted for security."
+      (4) "Loop successfully met both functional and non-functional requirements."
+    hints:
+      - "For (4), split the functional claim (backed by Table 8) from the non-functional one (not yet measured)."
+    solution: |
+      1. At login, the entered password is hashed with the salt stored in the user's bcrypt hash, and the result is
+         compared with the stored hash (Figure 15).
+      2. Static generation was used for pages that are the same for every visitor, such as category landing pages.
+         User-specific pages, such as the cart and orders, are rendered on request after the user's token is
+         checked.
+      3. Passwords are never stored. Only a bcrypt hash of each password is kept, and it cannot be turned back into
+         the password.
+      4. All 17 functional test cases passed (Table 8). The non-functional requirements for concurrency and response
+         time were not measured; load testing is listed under future work.
+
+  - id: e2
+    title: Promises the scope rules out
+    minutes: 10
+    prompt: |
+      Write `contradictions(promised, excluded)`. Both are lists of feature names. Return the promised features that
+      also appear in `excluded`, comparing case-insensitively and ignoring spaces at the ends, in the order of
+      `promised` and as written there.
+    starter: |
+      def contradictions(promised, excluded):
+          return [p for p in promised if p in excluded]
+    checks:
+      - name: "case and spaces ignored"
+        code: |
+          promised = ["Recommendations", "Multiple payment methods", "Order tracking", "Search"]
+          excluded = ["order tracking ", "multiple PAYMENT methods", "social logins", "recommendations"]
+          assert student.contradictions(promised, excluded) == ["Recommendations", "Multiple payment methods",
+                                                                "Order tracking"]
+      - name: "none"
+        code: |
+          assert student.contradictions(["Search"], ["Analytics"]) == []
+    hints:
+      - "Normalise the excluded list into a set once."
+    solution: |
+      ```python
+      def contradictions(promised, excluded):
+          out = {e.strip().lower() for e in excluded}
+          return [p for p in promised if p.strip().lower() in out]
+      ```
+      Running a check like this between the vision and the limitations before submitting would have caught all
+      three contradictions.
