@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Pseudo-residual"
+    back: "−∂L/∂F at the current predictions; equals y − F only for squared error."
+  - id: c2
+    front: "Pseudo-residuals for absolute error"
+    back: "sign(y − F): every row pushes with force 1, so outliers lose their pull."
+  - id: c3
+    front: "Pseudo-residuals for log loss"
+    back: "y − p: label minus predicted probability."
+  - id: c4
+    front: "Early stopping in GradientBoostingRegressor"
+    back: "validation_fraction + n_iter_no_change; n_estimators_ shows the trees actually built."
+  - id: c5
+    front: "staged_predict"
+    back: "Predictions after 1, 2, ... trees; one pass gives the whole validation error curve."
+  - id: c6
+    front: "Learning rate vs trees"
+    back: "Small rate (0.01–0.1) + early stopping; smaller rate needs more trees, usually lower validation error."

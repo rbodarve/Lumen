@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "−log10(p) score plot"
+    back: "Makes tiny p-values comparable: 10⁻⁵⁰ → 50, 10⁻³ → 3."
+  - id: c2
+    front: "MinMaxScaler and small noise"
+    back: "Stretches every column to [0, 1], so tiny noise becomes as large as real features."
+  - id: c3
+    front: "Preprocessing as a modelling choice"
+    back: "Each transform changes what the model sees; check whether it caused the problem you are fixing."
+  - id: c4
+    front: "Fair comparison"
+    back: "Same split, one change at a time; with n test rows one row is 1/n of accuracy."
+  - id: c5
+    front: "Noisy Iris results"
+    back: "Scaled, 24 columns 0.789; with SelectKBest(4) 0.868; raw, 24 columns 0.974."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "RFECV"
+    back: "Recursive feature elimination that picks the feature count with the best mean cross-validation score."
+  - id: c2
+    front: "Coefficient ranking and scale"
+    back: "Standardise first: coefficient size depends on units."
+  - id: c3
+    front: "One-standard-error rule"
+    back: "Pick the smallest model whose mean score is within one SE (fold sd / √folds) of the best."
+  - id: c4
+    front: "Selection score vs test score"
+    back: "The best of many CV scores is biased upward; it is not an estimate for new data."
+  - id: c5
+    front: "Nested cross-validation"
+    back: "Inner CV chooses (features, hyperparameters); outer CV scores the whole procedure."

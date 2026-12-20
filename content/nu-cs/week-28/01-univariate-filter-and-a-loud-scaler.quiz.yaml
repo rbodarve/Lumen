@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why plot −log10(p-value) instead of the p-value itself?"
+    choices:
+      - "Tiny p-values of very different size become clearly different numbers"
+      - "It turns the p-values into probabilities between 0 and 1"
+      - "It removes the effect of the sample size on the test"
+      - "scikit-learn cannot plot raw p-values on a bar chart"
+    answer: 0
+    explain: "10⁻⁵⁰ and 10⁻³ become 50 and 3."
+
+  - id: q2
+    type: mcq
+    prompt: "Noise columns drawn from [0, 0.1] pass through MinMaxScaler. What happens to them?"
+    choices:
+      - "They now span [0, 1], as large as the real features"
+      - "They are removed because their variance is small"
+      - "They stay in [0, 0.1] since they are already small"
+      - "They become constant columns of zeros"
+    answer: 0
+    explain: "Min-max scaling stretches every column to the same range."
+
+  - id: q3
+    type: mcq
+    prompt: "On the same split, LinearSVC on all 24 raw columns scores 0.974. What does that show?"
+    choices:
+      - "The scaler created the problem that selection then fixed"
+      - "Feature selection is never useful on noisy data"
+      - "The raw model must be overfitting the test set"
+      - "Scaling always lowers a linear model's accuracy"
+    answer: 0
+    explain: "In raw units the noise was too small to matter."
+
+  - id: q4
+    type: mcq
+    prompt: "The test split has 38 rows. How many rows separate 0.789 and 0.974 accuracy?"
+    choices:
+      - "About 7"
+      - "About 2"
+      - "About 18"
+      - "About 38"
+    answer: 0
+    explain: "0.185 × 38 ≈ 7 rows; one row is 2.6 percentage points."
+
+  - id: q5
+    type: multi
+    prompt: "Which are good habits from this notebook and its review?"
+    choices:
+      - "Fit the selector inside the pipeline, on training rows only"
+      - "Change one thing at a time and compare on the same split"
+      - "Ask whether a preprocessing step created the problem"
+      - "Scale every column to [0, 1] before any model"
+    answer: [0, 1, 2]
+    explain: "Scaling is a modelling choice, not a default."

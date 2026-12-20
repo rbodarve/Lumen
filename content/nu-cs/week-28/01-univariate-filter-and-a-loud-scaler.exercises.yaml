@@ -1,0 +1,104 @@
+exercises:
+  - id: e1
+    title: Three pipelines on one split
+    minutes: 15
+    prompt: |
+      Write `compare(X, y)`. Split with `train_test_split(X, y, stratify=y, random_state=0)`. Return a dict with the test
+      accuracy of three pipelines, each fitted on the training part:
+
+      - "scaled": `MinMaxScaler()` then `LinearSVC()`;
+      - "selected": `SelectKBest(f_classif, k=4)`, `MinMaxScaler()`, `LinearSVC()`;
+      - "raw": `LinearSVC()` alone.
+    starter: |
+      from sklearn.model_selection import train_test_split
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import MinMaxScaler
+      from sklearn.svm import LinearSVC
+
+
+      def compare(X, y):
+          X_tr, X_te, y_tr, y_te = train_test_split(X, y, stratify=y, random_state=0)
+          s = make_pipeline(MinMaxScaler(), LinearSVC()).fit(X_tr, y_tr).score(X_te, y_te)
+          return {"scaled": s, "selected": s, "raw": s}
+    checks:
+      - name: "the notebook's noisy Iris"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_iris
+          X, y = load_iris(return_X_y=True)
+          X = np.hstack((X, np.random.RandomState(42).uniform(0, 0.1, size=(150, 20))))
+          r = student.compare(X, y)
+          assert abs(r["scaled"] - 0.789) < 0.01
+          assert abs(r["selected"] - 0.868) < 0.01
+          assert r["raw"] > 0.95
+    hints:
+      - "from sklearn.feature_selection import SelectKBest, f_classif."
+      - "pipe.fit(X_tr, y_tr).score(X_te, y_te) gives test accuracy."
+    solution: |
+      ```python
+      from sklearn.feature_selection import SelectKBest, f_classif
+      from sklearn.model_selection import train_test_split
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import MinMaxScaler
+      from sklearn.svm import LinearSVC
+
+
+      def compare(X, y):
+          X_tr, X_te, y_tr, y_te = train_test_split(X, y, stratify=y, random_state=0)
+          pipes = {
+              "scaled": make_pipeline(MinMaxScaler(), LinearSVC()),
+              "selected": make_pipeline(SelectKBest(f_classif, k=4), MinMaxScaler(), LinearSVC()),
+              "raw": make_pipeline(LinearSVC()),
+          }
+          return {k: p.fit(X_tr, y_tr).score(X_te, y_te) for k, p in pipes.items()}
+      ```
+      A dict of pipelines keeps every variant on the same split, which is what makes the comparison fair.
+
+  - id: e2
+    title: How loud does scaling make a column?
+    minutes: 10
+    prompt: |
+      Write `range_ratio(X, noise_cols)` with NumPy. Return the median range (max minus min) of the noise columns divided
+      by the median range of the other columns, computed on the raw data. Then write `range_ratio_scaled(X, noise_cols)`,
+      the same ratio after min-max scaling every column to [0, 1].
+    starter: |
+      import numpy as np
+
+
+      def range_ratio(X, noise_cols):
+          return 1.0
+
+
+      def range_ratio_scaled(X, noise_cols):
+          return 1.0
+    checks:
+      - name: "raw noise is small, scaled noise is not"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_iris
+          X = np.hstack((load_iris().data, np.random.RandomState(42).uniform(0, 0.1, size=(150, 20))))
+          noise = list(range(4, 24))
+          assert student.range_ratio(X, noise) < 0.05
+          assert abs(student.range_ratio_scaled(X, noise) - 1.0) < 1e-12
+    hints:
+      - "np.ptp(X, axis=0) gives every column's range."
+      - "After min-max scaling every non-constant column has range exactly 1."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def range_ratio(X, noise_cols):
+          r = np.ptp(np.asarray(X, float), axis=0)
+          mask = np.zeros(len(r), bool)
+          mask[noise_cols] = True
+          return float(np.median(r[mask]) / np.median(r[~mask]))
+
+
+      def range_ratio_scaled(X, noise_cols):
+          X = np.asarray(X, float)
+          Xs = (X - X.min(axis=0)) / np.ptp(X, axis=0)
+          return range_ratio(Xs, noise_cols)
+      ```
+      The raw ratio is about 0.03: the noise is tiny. After scaling it is exactly 1: the scaler made noise and signal
+      the same size.

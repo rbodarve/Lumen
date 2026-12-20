@@ -1,0 +1,85 @@
+exercises:
+  - id: e1
+    title: Pseudo-residuals for three losses
+    minutes: 10
+    prompt: |
+      Write `pseudo_residuals(y, F, loss)` with NumPy. Return the negative gradient of the loss with respect to F for each
+      row, as an array. `loss` is "squared" (L = ½(y − F)²), "absolute" (L = |y − F|; use 0 where y equals F) or "log"
+      (binary y in {0, 1}, F is the log-odds, p = 1 / (1 + e^−F)).
+    starter: |
+      import numpy as np
+
+
+      def pseudo_residuals(y, F, loss):
+          return np.asarray(y, float) - np.asarray(F, float)
+    checks:
+      - name: "squared error gives ordinary residuals"
+        code: |
+          import numpy as np
+          y = np.array([88, 76, 56, 73, 77, 57.]); F = np.full(6, y.mean())
+          assert np.allclose(student.pseudo_residuals(y, F, "squared"), y - y.mean())
+      - name: "absolute error gives signs"
+        code: |
+          import numpy as np
+          r = student.pseudo_residuals([1, 5, 3], [3, 3, 3], "absolute")
+          assert list(r) == [-1, 1, 0]
+      - name: "log loss gives label minus probability"
+        code: |
+          import numpy as np
+          r = student.pseudo_residuals([1, 0], [0.0, np.log(3)], "log")
+          assert np.allclose(r, [0.5, -0.75])
+    hints:
+      - "np.sign(y − F) handles the absolute loss, including the 0 case."
+      - "For log loss: p = 1 / (1 + np.exp(−F)); return y − p."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def pseudo_residuals(y, F, loss):
+          y, F = np.asarray(y, float), np.asarray(F, float)
+          if loss == "squared":
+              return y - F
+          if loss == "absolute":
+              return np.sign(y - F)
+          if loss == "log":
+              return y - 1 / (1 + np.exp(-F))
+          raise ValueError(f"unknown loss: {loss!r}")
+      ```
+      In the third check, log-odds log 3 means p = 0.75, so a label of 0 gives −0.75.
+
+  - id: e2
+    title: The best number of trees from staged predictions
+    minutes: 15
+    prompt: |
+      Write `best_n_trees(model, X_val, y_val)`. `model` is a fitted `GradientBoostingRegressor`. Use
+      `model.staged_predict(X_val)` to compute the validation mean squared error after each number of trees, and return
+      the number of trees (counting from 1) with the lowest error.
+    starter: |
+      def best_n_trees(model, X_val, y_val):
+          return model.n_estimators
+    checks:
+      - name: "overfitting noisy data: stop early"
+        code: |
+          import numpy as np
+          from sklearn.ensemble import GradientBoostingRegressor
+          rng = np.random.default_rng(0)
+          X = rng.uniform(-3, 3, (400, 1)); y = np.sin(X[:, 0]) + rng.normal(0, 0.5, 400)
+          m = GradientBoostingRegressor(n_estimators=300, learning_rate=0.3, max_depth=3, random_state=0).fit(X[:300], y[:300])
+          n = student.best_n_trees(m, X[300:], y[300:])
+          errs = [np.mean((p - y[300:]) ** 2) for p in m.staged_predict(X[300:])]
+          assert n == int(np.argmin(errs)) + 1 and n < 300
+    hints:
+      - "staged_predict yields one prediction array per number of trees."
+      - "Collect the errors in a list and use np.argmin; add 1 because counting starts at 1."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def best_n_trees(model, X_val, y_val):
+          errs = [np.mean((p - np.asarray(y_val)) ** 2) for p in model.staged_predict(X_val)]
+          return int(np.argmin(errs)) + 1
+      ```
+      With a learning rate of 0.3 on noisy data, the validation error bottoms out early and then rises while the training
+      error keeps falling.

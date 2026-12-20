@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does RFECV add to plain RFE?"
+    choices:
+      - "It chooses the number of features by cross-validation"
+      - "It ranks features with mutual information scores"
+      - "It removes several features at once in each round"
+      - "It replaces the model with a random forest"
+    answer: 0
+    explain: "It scores every count with CV and keeps the best one."
+
+  - id: q2
+    type: mcq
+    prompt: "Why should features be scaled before RFE ranks them by coefficient size?"
+    choices:
+      - "A coefficient's size depends on the feature's units"
+      - "RFE cannot run on features that are not scaled"
+      - "Scaling removes correlated features from the data"
+      - "Scaling makes all coefficients positive"
+    answer: 0
+    explain: "A feature in large units gets a small coefficient for the same effect."
+
+  - id: q3
+    type: mcq
+    prompt: "Best mean score 0.954 at 28 features; within one standard error, the smallest count is 22. What does the one-standard-error rule keep?"
+    choices:
+      - "22 features"
+      - "28 features"
+      - "30 features"
+      - "5 features"
+    answer: 0
+    explain: "The smallest model whose score is within one standard error of the best."
+
+  - id: q4
+    type: mcq
+    prompt: "Why is RFECV's best mean CV score optimistic?"
+    choices:
+      - "It is the maximum over many candidates scored on the same folds"
+      - "It is computed on the training rows of each of the folds"
+      - "It always ignores the last fold of the five"
+      - "Cross-validation always overestimates the accuracy"
+    answer: 0
+    explain: "Taking the maximum of noisy estimates biases the result upward."
+
+  - id: q5
+    type: mcq
+    prompt: "How do you estimate the accuracy of the procedure 'RFECV, then predict' on new data?"
+    choices:
+      - "Nested CV: run RFECV inside each outer training fold"
+      - "Report RFECV's best mean score as it is"
+      - "Run RFECV twice and average the two scores"
+      - "Score the final model on all the training rows"
+    answer: 0
+    explain: "The outer folds score on rows the selection never saw."

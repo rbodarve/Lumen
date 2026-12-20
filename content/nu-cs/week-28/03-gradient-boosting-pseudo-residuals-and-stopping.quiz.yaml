@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Weights 88, 76, 56, 73, 77, 57; first prediction 71.2; learning rate 0.1. A leaf holds only the first person. What is their new prediction?"
+    choices:
+      - "72.9"
+      - "88.0"
+      - "87.9"
+      - "71.4"
+    answer: 0
+    explain: "71.2 + 0.1 × (88 − 71.2) = 71.2 + 1.68."
+
+  - id: q2
+    type: mcq
+    prompt: "What is a pseudo-residual in gradient boosting?"
+    choices:
+      - "The negative gradient of the loss with respect to the prediction"
+      - "A residual computed on a random subsample of rows"
+      - "A residual that has been multiplied by the learning rate"
+      - "The residual of a linear regression fitted first"
+    answer: 0
+    explain: "For squared error it equals y − F, the ordinary residual."
+
+  - id: q3
+    type: mcq
+    prompt: "With absolute error loss, what are the pseudo-residuals?"
+    choices:
+      - "The signs of y − F: +1 or −1"
+      - "The squares of y − F"
+      - "y − F, as for squared error"
+      - "The absolute values of y − F"
+    answer: 0
+    explain: "The derivative of |y − F| is ± 1, so outliers lose their pull."
+
+  - id: q4
+    type: mcq
+    prompt: "Why must 'stop when adding trees no longer improves the fit' be measured on held-out data?"
+    choices:
+      - "On training data more trees nearly always help: overfitting"
+      - "Training data cannot be scored by a boosting model at all"
+      - "Held-out data make each new tree much faster to train"
+      - "The learning rate only applies to held-out data"
+    answer: 0
+    explain: "Boosting keeps shrinking training residuals toward zero."
+
+  - id: q5
+    type: multi
+    prompt: "Which tools choose the number of trees from held-out data?"
+    choices:
+      - "n_iter_no_change with validation_fraction"
+      - "staged_predict on a validation set"
+      - "Raising the learning rate to 0.5"
+      - "Training error after the last tree"
+    answer: [0, 1]
+    explain: "A larger learning rate changes the speed, not the stopping decision."

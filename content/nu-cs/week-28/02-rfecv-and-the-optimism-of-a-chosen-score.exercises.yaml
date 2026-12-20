@@ -1,0 +1,76 @@
+exercises:
+  - id: e1
+    title: The one-standard-error rule
+    minutes: 10
+    prompt: |
+      Write `one_se_count(n_features, mean, std, folds)`. The three lists describe RFECV results: candidate feature counts,
+      mean CV scores and their standard deviations across `folds` folds. Return the smallest count whose mean is at least
+      the best mean minus one standard error of the best (its std divided by the square root of `folds`).
+    starter: |
+      def one_se_count(n_features, mean, std, folds):
+          return n_features[mean.index(max(mean))]
+    checks:
+      - name: "a plateau gives a smaller model"
+        code: |
+          n = [5, 10, 15, 20, 25, 30]
+          m = [0.90, 0.93, 0.950, 0.952, 0.955, 0.953]
+          s = [0.02, 0.02, 0.020, 0.020, 0.020, 0.020]
+          assert student.one_se_count(n, m, s, 5) == 15
+      - name: "a clear peak keeps the peak"
+        code: |
+          assert student.one_se_count([5, 10, 15], [0.80, 0.95, 0.90], [0.01, 0.01, 0.01], 4) == 10
+    hints:
+      - "Find i, the index of the best mean; the limit is mean[i] minus std[i] divided by the square root of folds."
+      - "min(n for n, m in zip(n_features, mean) if m >= limit)."
+    solution: |
+      ```python
+      def one_se_count(n_features, mean, std, folds):
+          i = max(range(len(mean)), key=mean.__getitem__)
+          limit = mean[i] - std[i] / folds ** 0.5
+          return min(n for n, m in zip(n_features, mean) if m >= limit)
+      ```
+      In the first check the limit is 0.955 − 0.02/√5 ≈ 0.946, so 15 features already qualify.
+
+  - id: e2
+    title: Nested cross-validation of RFECV
+    minutes: 15
+    prompt: |
+      Write `nested_score(X, y)`. Build `make_pipeline(StandardScaler(), RFECV(RidgeClassifier(), cv=StratifiedKFold(5),
+      min_features_to_select=5))` and return its mean accuracy under an outer `StratifiedKFold(5, shuffle=True,
+      random_state=1)`, as a float.
+    starter: |
+      from sklearn.feature_selection import RFECV
+      from sklearn.linear_model import RidgeClassifier
+      from sklearn.model_selection import StratifiedKFold
+      from sklearn.preprocessing import StandardScaler
+
+
+      def nested_score(X, y):
+          r = RFECV(RidgeClassifier(), cv=StratifiedKFold(5), min_features_to_select=5)
+          r.fit(StandardScaler().fit_transform(X), y)
+          return float(r.cv_results_["mean_test_score"].max())
+    checks:
+      - name: "breast cancer: the nested estimate"
+        code: |
+          from sklearn.datasets import load_breast_cancer
+          X, y = load_breast_cancer(return_X_y=True)
+          assert abs(student.nested_score(X, y) - 0.9561) < 0.002
+    hints:
+      - "from sklearn.pipeline import make_pipeline; from sklearn.model_selection import cross_val_score."
+      - "cross_val_score(pipe, X, y, cv=outer).mean()."
+    solution: |
+      ```python
+      from sklearn.feature_selection import RFECV
+      from sklearn.linear_model import RidgeClassifier
+      from sklearn.model_selection import StratifiedKFold, cross_val_score
+      from sklearn.pipeline import make_pipeline
+      from sklearn.preprocessing import StandardScaler
+
+
+      def nested_score(X, y):
+          pipe = make_pipeline(StandardScaler(),
+                               RFECV(RidgeClassifier(), cv=StratifiedKFold(5), min_features_to_select=5))
+          outer = StratifiedKFold(5, shuffle=True, random_state=1)
+          return float(cross_val_score(pipe, X, y, cv=outer).mean())
+      ```
+      The starter returns the inner best, 0.961, which is the selection score. The nested estimate is 0.956.
