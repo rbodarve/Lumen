@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "One-tier architecture"
+    back: "Interface, logic and database on one machine; e.g. an app with embedded SQLite."
+  - id: c2
+    front: "Two-tier architecture"
+    back: "Clients with UI and logic talk directly to a database server."
+  - id: c3
+    front: "Three-tier architecture"
+    back: "Presentation, application server, database; only the middle tier talks to the DBMS."
+  - id: c4
+    front: "Program-data independence"
+    back: "Storage can change without changing the client programs."
+  - id: c5
+    front: "Five components of a database system"
+    back: "Hardware, software, data, procedures, access language."

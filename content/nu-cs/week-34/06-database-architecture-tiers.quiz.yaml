@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A desktop app stores its data in an SQLite file inside the same program. Which architecture is it?"
+    choices:
+      - "One tier"
+      - "Two tier"
+      - "Three tier"
+      - "Distributed"
+    answer: 0
+    explain: "Interface, logic and database run in one place."
+  - id: q2
+    type: mcq
+    prompt: "What is the main security weakness of a two-tier architecture?"
+    choices:
+      - "Every client holds database credentials and business rules"
+      - "The database cannot store passwords at all"
+      - "Clients cannot connect to the server over a network"
+      - "Only one client can be used at a time"
+    answer: 0
+    explain: "Three tiers keep credentials on the application server."
+  - id: q3
+    type: mcq
+    prompt: "A shop uses browser pages, Next.js API routes and MongoDB Atlas. Where must stock and price checks run?"
+    choices:
+      - "In the API routes, the application tier"
+      - "In the browser, the presentation tier"
+      - "In the user's email client"
+      - "In the content delivery network"
+    answer: 0
+    explain: "Anyone can edit the browser tier."
+  - id: q4
+    type: mcq
+    prompt: "What is program-data independence?"
+    choices:
+      - "Storage can change without changing the client programs"
+      - "Programs and data are stored on separate disks"
+      - "Each program keeps its own copy of the data"
+      - "Data can be edited without any program"
+    answer: 0
+    explain: "One of the lecture's goals for three tiers."
+  - id: q5
+    type: multi
+    prompt: "Which are among the lecture's five components of a database system?"
+    choices:
+      - "Procedures"
+      - "A database access language"
+      - "Hardware"
+      - "A marketing plan"
+    answer: [0, 1, 2]
+    explain: "Software and data are the other two."

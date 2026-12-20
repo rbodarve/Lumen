@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "DBMS"
+    back: "Software that stores, retrieves and controls shared data for many programs and users."
+  - id: c2
+    front: "ACID"
+    back: "Atomicity, consistency, isolation, durability."
+  - id: c3
+    front: "Transaction"
+    back: "A group of changes that happen together or not at all."
+  - id: c4
+    front: "Axes for classifying databases"
+    back: "Data model, location, workload, scale of use, licence."
+  - id: c5
+    front: "Problems of file-based systems"
+    back: "Redundancy and inconsistency, program-data dependence, no shared control, no recovery."

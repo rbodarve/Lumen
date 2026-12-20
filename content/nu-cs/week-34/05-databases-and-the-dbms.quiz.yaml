@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A customer's address is stored in the billing file and the delivery file. One is updated. What is this problem called?"
+    choices:
+      - "Inconsistency from redundancy"
+      - "Program-data independence"
+      - "Atomicity of transactions"
+      - "Durability"
+    answer: 0
+    explain: "A DBMS keeps one copy of each fact."
+  - id: q2
+    type: mcq
+    prompt: "A transfer credits one account and then fails to debit the other. Which ACID property makes sure the credit is undone?"
+    choices:
+      - "Atomicity"
+      - "Isolation"
+      - "Durability"
+      - "Redundancy"
+    answer: 0
+    explain: "All changes in a transaction happen, or none do."
+  - id: q3
+    type: mcq
+    prompt: "Why is 'open-source' not a database type alongside 'relational'?"
+    choices:
+      - "Licence and data model are separate axes"
+      - "Open-source databases cannot store tables"
+      - "Relational databases are never open-source"
+      - "Open-source databases have no data model"
+    answer: 0
+    explain: "PostgreSQL is both relational and open-source."
+  - id: q4
+    type: mcq
+    prompt: "The lecture says a DBMS makes 'automatic data backups'. What is the more accurate statement?"
+    choices:
+      - "It provides backup tools; someone must schedule and test them"
+      - "It backs up every change to a second continent by default"
+      - "Backups are unnecessary because a DBMS never fails"
+      - "Only cloud databases can be backed up"
+    answer: 0
+    explain: "Untested backups are a common cause of permanent data loss."
+  - id: q5
+    type: multi
+    prompt: "Which are problems of separate application files that a DBMS addresses?"
+    choices:
+      - "Program-data dependence"
+      - "No control of concurrent writes"
+      - "No recovery after a crash mid-update"
+      - "Programs that are too short"
+    answer: [0, 1, 2]
+    explain: "Redundancy and inconsistency are the fourth."

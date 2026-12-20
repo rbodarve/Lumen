@@ -1,0 +1,108 @@
+exercises:
+  - id: e1
+    title: A transfer that is all or nothing
+    minutes: 15
+    prompt: |
+      Write `transfer(con, src, dst, amount)`. `con` is an `sqlite3` connection with a table
+      `acct(id TEXT PRIMARY KEY, bal INTEGER)` that has no CHECK constraint. Move `amount` from `src` to `dst` in one
+      transaction. If `src` has less than `amount`, or either account does not exist, raise `ValueError` and leave
+      both balances unchanged.
+    starter: |
+      def transfer(con, src, dst, amount):
+          con.execute("UPDATE acct SET bal = bal - ? WHERE id = ?", (amount, src))
+          con.execute("UPDATE acct SET bal = bal + ? WHERE id = ?", (amount, dst))
+          con.commit()
+    checks:
+      - name: "normal transfer"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE TABLE acct (id TEXT PRIMARY KEY, bal INTEGER)")
+          con.executemany("INSERT INTO acct VALUES (?, ?)", [("a", 100), ("b", 5)])
+          con.commit()
+          student.transfer(con, "a", "b", 60)
+          assert con.execute("SELECT id, bal FROM acct ORDER BY id").fetchall() == [("a", 40), ("b", 65)]
+      - name: "not enough money"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE TABLE acct (id TEXT PRIMARY KEY, bal INTEGER)")
+          con.executemany("INSERT INTO acct VALUES (?, ?)", [("a", 100), ("b", 5)])
+          con.commit()
+          try:
+              student.transfer(con, "a", "b", 150)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("overdraft allowed")
+          assert con.execute("SELECT id, bal FROM acct ORDER BY id").fetchall() == [("a", 100), ("b", 5)]
+      - name: "unknown account"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE TABLE acct (id TEXT PRIMARY KEY, bal INTEGER)")
+          con.executemany("INSERT INTO acct VALUES (?, ?)", [("a", 100)])
+          con.commit()
+          try:
+              student.transfer(con, "a", "zz", 10)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("money sent to a missing account")
+          assert con.execute("SELECT bal FROM acct WHERE id = 'a'").fetchone() == (100,)
+    hints:
+      - "Inside `with con:`, an exception rolls back everything done in the block."
+      - "cursor.rowcount tells you how many rows an UPDATE changed."
+    solution: |
+      ```python
+      def transfer(con, src, dst, amount):
+          with con:
+              cur = con.execute("UPDATE acct SET bal = bal - ? WHERE id = ? AND bal >= ?", (amount, src, amount))
+              if cur.rowcount != 1:
+                  raise ValueError("unknown source account or not enough money")
+              cur = con.execute("UPDATE acct SET bal = bal + ? WHERE id = ?", (amount, dst))
+              if cur.rowcount != 1:
+                  raise ValueError("unknown destination account")
+      ```
+      The conditional update (`AND bal >= ?`) checks and debits in one statement, which is also the safe pattern
+      for stock in lesson 03. The `with` block makes the debit and the credit one transaction.
+
+  - id: e2
+    title: Find the inconsistent copies
+    minutes: 10
+    prompt: |
+      Two programs keep their own customer files. Write `inconsistent(*files)`. Each file is a list of dicts with
+      keys `id` and `address`. Return a sorted list of customer ids whose address is not the same in every record
+      across all files. Ignore case and spaces at the ends when comparing addresses.
+    starter: |
+      def inconsistent(*files):
+          seen = {}
+          for f in files:
+              for r in f:
+                  seen[r["id"]] = r["address"]
+          return []
+    checks:
+      - name: "one customer moved in one file only"
+        code: |
+          billing = [{"id": "c1", "address": "12 Rizal St"}, {"id": "c2", "address": "5 Mabini Ave"}]
+          delivery = [{"id": "c1", "address": "88 Luna Rd"}, {"id": "c2", "address": "5 mabini ave "}]
+          assert student.inconsistent(billing, delivery) == ["c1"]
+      - name: "three files"
+        code: |
+          a = [{"id": "x", "address": "A"}]
+          b = [{"id": "x", "address": "A"}, {"id": "y", "address": "B"}]
+          c = [{"id": "y", "address": "C"}]
+          assert student.inconsistent(a, b, c) == ["y"]
+    hints:
+      - "Collect a set of normalised addresses per id."
+    solution: |
+      ```python
+      def inconsistent(*files):
+          seen = {}
+          for f in files:
+              for r in f:
+                  seen.setdefault(r["id"], set()).add(r["address"].strip().lower())
+          return sorted(i for i, addrs in seen.items() if len(addrs) > 1)
+      ```
+      Every id this returns is a decision someone must make by hand: which address is right? A single customer
+      table makes the question impossible to ask.

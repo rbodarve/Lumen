@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Data"
+    back: "Raw facts with no context; on their own they support no decision."
+  - id: c2
+    front: "Information"
+    back: "Processed data in context, useful for a decision."
+  - id: c3
+    front: "Structured vs unstructured"
+    back: "Fixed fields (tables) vs none (text bodies, audio, images)."
+  - id: c4
+    front: "Test for a reported number"
+    back: "Can it be computed from the cited data, with period and units stated?"
+  - id: c5
+    front: "Data → ? → ? → ?"
+    back: "Information → knowledge → action."

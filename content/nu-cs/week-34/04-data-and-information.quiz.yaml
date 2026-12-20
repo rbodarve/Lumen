@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which of these is information rather than data?"
+    choices:
+      - "The average temperature for the day"
+      - "A temperature reading taken at 09:00"
+      - "A list of humidity values"
+      - "A photo of the sky at noon"
+    answer: 0
+    explain: "It is processed and answers a question."
+  - id: q2
+    type: mcq
+    prompt: "Which is unstructured data?"
+    choices:
+      - "The body of an email"
+      - "A table of bank transactions"
+      - "A spreadsheet of student grades"
+      - "A list of dates and prices"
+    answer: 0
+    explain: "Its headers are structured; its body is not."
+  - id: q3
+    type: mcq
+    prompt: "Food spending on three days was 15, 20 and 18 pesos. Why is 'you spend 100 pesos on food on average' not supported?"
+    choices:
+      - "The data average about 17.7 a day, and no period is stated"
+      - "Averages can never be computed from three values"
+      - "Food spending is unstructured data"
+      - "Pesos must first be converted to dollars"
+    answer: 0
+    explain: "Information must follow from the data it cites."
+  - id: q4
+    type: mcq
+    prompt: "What does the course manual say a DBMS should help transform?"
+    choices:
+      - "Data to information to knowledge to action"
+      - "Tables into spreadsheets and charts"
+      - "Information back into the raw data it came from"
+      - "Unstructured data into images"
+    answer: 0
+    explain: "The weather example walks through the whole chain."
+  - id: q5
+    type: multi
+    prompt: "What does a well-formed piece of information state?"
+    choices:
+      - "The quantity computed"
+      - "The period it covers"
+      - "The units"
+      - "The name of the analyst's computer"
+    answer: [0, 1, 2]
+    explain: "Without period and units, a number cannot be checked."

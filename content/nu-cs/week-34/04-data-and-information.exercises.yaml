@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Information from expense records
+    minutes: 10
+    prompt: |
+      Write `summarise(rows)`. Each row is `(date, food, transport)`. Return a dict with `food_per_day` (mean food
+      spending, rounded to 1 decimal), `transport_per_day` (the same for transport) and `food_share` (food as a
+      fraction of food plus transport, rounded to 2 decimals). Raise `ValueError` for an empty list.
+    starter: |
+      def summarise(rows):
+          food = sum(r[1] for r in rows)
+          transport = sum(r[2] for r in rows)
+          return {"food_per_day": food, "transport_per_day": transport, "food_share": food / transport}
+    checks:
+      - name: "the deck's three days"
+        code: |
+          rows = [("2024-11-19", 15, 10), ("2024-11-20", 20, 12), ("2024-11-21", 18, 8)]
+          assert student.summarise(rows) == {"food_per_day": 17.7, "transport_per_day": 10.0, "food_share": 0.64}
+      - name: "empty"
+        code: |
+          try:
+              student.summarise([])
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("no error for no data")
+    hints:
+      - "A share is a part divided by the whole, not by the other part."
+    solution: |
+      ```python
+      def summarise(rows):
+          if not rows:
+              raise ValueError("no rows")
+          food = sum(r[1] for r in rows)
+          transport = sum(r[2] for r in rows)
+          n = len(rows)
+          return {"food_per_day": round(food / n, 1),
+                  "transport_per_day": round(transport / n, 1),
+                  "food_share": round(food / (food + transport), 2)}
+      ```
+      The starter returns totals labelled as daily values and divides food by transport (1.77), which is a ratio,
+      not a share. Both are the kind of label error the lesson warns about.
+
+  - id: e2
+    title: Monthly totals
+    minutes: 10
+    prompt: |
+      Write `monthly_totals(rows)`. Each row is `(date, food, transport)` with dates as "YYYY-MM-DD". Return a dict
+      from "YYYY-MM" to the month's total spending (food plus transport), with the months in calendar order.
+    starter: |
+      def monthly_totals(rows):
+          out = {}
+          for day, food, transport in rows:
+              out[day[5:7]] = food + transport
+          return out
+    checks:
+      - name: "two months, unsorted input"
+        code: |
+          rows = [("2024-12-01", 10, 5), ("2024-11-19", 15, 10), ("2024-11-20", 20, 12), ("2024-12-02", 30, 0)]
+          r = student.monthly_totals(rows)
+          assert r == {"2024-11": 57, "2024-12": 45}
+          assert list(r) == ["2024-11", "2024-12"]
+      - name: "year matters"
+        code: |
+          r = student.monthly_totals([("2025-01-05", 1, 1), ("2024-01-05", 2, 2)])
+          assert list(r.items()) == [("2024-01", 4), ("2025-01", 2)]
+    hints:
+      - "Use the first seven characters of the date, and add to the month's running total."
+    solution: |
+      ```python
+      def monthly_totals(rows):
+          out = {}
+          for day, food, transport in rows:
+              out[day[:7]] = out.get(day[:7], 0) + food + transport
+          return dict(sorted(out.items()))
+      ```
+      The starter keys on the month alone, so January 2024 and January 2025 merge, and it overwrites instead of
+      adding.

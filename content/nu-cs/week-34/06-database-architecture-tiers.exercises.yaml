@@ -1,0 +1,75 @@
+exercises:
+  - id: e1
+    title: Which tier model?
+    minutes: 8
+    prompt: |
+      Write `tiers(system)`. `system` is a dict with boolean keys `db_on_client` (the database runs on the user's
+      machine) and `app_server` (a separate application server sits between clients and the database). Return 1, 2
+      or 3. Raise `ValueError` for the impossible combination of both being True.
+    starter: |
+      def tiers(system):
+          return 3 if system["app_server"] else 1
+    checks:
+      - name: "three models"
+        code: |
+          assert student.tiers({"db_on_client": True, "app_server": False}) == 1
+          assert student.tiers({"db_on_client": False, "app_server": False}) == 2
+          assert student.tiers({"db_on_client": False, "app_server": True}) == 3
+      - name: "impossible"
+        code: |
+          try:
+              student.tiers({"db_on_client": True, "app_server": True})
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("contradiction accepted")
+    hints:
+      - "No app server and no local database means clients talk straight to a database server."
+    solution: |
+      ```python
+      def tiers(system):
+          local, server = system["db_on_client"], system["app_server"]
+          if local and server:
+              raise ValueError("a local database with an app server in front is contradictory")
+          if local:
+              return 1
+          return 3 if server else 2
+      ```
+
+  - id: e2
+    title: Views for different users
+    minutes: 12
+    prompt: |
+      Write `make_views(con)`. `con` is an `sqlite3` connection with a table
+      `orders(id INTEGER, user TEXT, product TEXT, qty INTEGER, address TEXT)`. Create two views: `order_lines`, with
+      `id`, `product` and `qty` only (for the warehouse, without personal data), and `user_totals`, with `user` and
+      `n_orders` (the number of orders per user, for a manager). Running it twice must not fail.
+    starter: |
+      def make_views(con):
+          con.execute("CREATE VIEW order_lines AS SELECT * FROM orders")
+    checks:
+      - name: "warehouse view hides personal data"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE TABLE orders (id INTEGER, user TEXT, product TEXT, qty INTEGER, address TEXT)")
+          con.executemany("INSERT INTO orders VALUES (?, ?, ?, ?, ?)",
+                          [(1, "u1", "mouse", 1, "12 Rizal St"), (2, "u1", "pad", 2, "12 Rizal St"),
+                           (3, "u2", "amiibo", 1, "5 Mabini Ave")])
+          student.make_views(con)
+          student.make_views(con)
+          cols = [d[0] for d in con.execute("SELECT * FROM order_lines").description]
+          assert cols == ["id", "product", "qty"]
+          assert con.execute("SELECT user, n_orders FROM user_totals ORDER BY user").fetchall() == [("u1", 2), ("u2", 1)]
+    hints:
+      - "CREATE VIEW IF NOT EXISTS makes a second run harmless."
+      - "user_totals needs GROUP BY user and COUNT(*)."
+    solution: |
+      ```python
+      def make_views(con):
+          con.execute("CREATE VIEW IF NOT EXISTS order_lines AS SELECT id, product, qty FROM orders")
+          con.execute("CREATE VIEW IF NOT EXISTS user_totals AS "
+                      "SELECT user, COUNT(*) AS n_orders FROM orders GROUP BY user")
+      ```
+      Views are how one database supports the "multiple views of the data" that the lecture lists as a goal of
+      three tiers. Each user group sees what its job needs, and nothing else.
