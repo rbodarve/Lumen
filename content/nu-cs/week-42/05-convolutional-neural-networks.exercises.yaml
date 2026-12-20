@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: A feature map by hand
+    minutes: 12
+    prompt: |
+      Write `conv2d(image, kernel, bias=0, stride=1)` for 2-D NumPy arrays with no padding: slide the kernel, take the
+      sum of elementwise products, add the bias. Then write `relu(a)`. The output size per direction is
+      (input − kernel)//stride + 1.
+    starter: |
+      import numpy as np
+
+      def conv2d(image, kernel, bias=0, stride=1):
+          k = kernel.shape[0]
+          n = image.shape[0] - k + 1
+          return np.array([[(image[i:i + k, j:j + k] * kernel).sum() for j in range(n)] for i in range(n)])
+
+      def relu(a):
+          return a
+    checks:
+      - name: "the X with a diagonal filter"
+        code: |
+          import numpy as np
+          X = np.eye(6) + np.fliplr(np.eye(6))
+          K = np.eye(3)
+          F = student.conv2d(X, K, bias=-2)
+          assert F.shape == (4, 4)
+          assert np.array_equal(student.relu(F), np.eye(4))
+          assert student.conv2d(np.arange(25.0).reshape(5, 5), np.ones((3, 3)), stride=2).shape == (2, 2)
+    hints:
+      - "Start each window at i*stride and j*stride."
+    solution: |
+      ```python
+      import numpy as np
+
+      def conv2d(image, kernel, bias=0, stride=1):
+          kh, kw = kernel.shape
+          oh = (image.shape[0] - kh) // stride + 1
+          ow = (image.shape[1] - kw) // stride + 1
+          out = np.empty((oh, ow))
+          for i in range(oh):
+              for j in range(ow):
+                  patch = image[i * stride:i * stride + kh, j * stride:j * stride + kw]
+                  out[i, j] = (patch * kernel).sum() + bias
+          return out
+
+      def relu(a):
+          return np.maximum(a, 0)
+      ```
+
+  - id: e2
+    title: Max pooling and the O–X features
+    minutes: 8
+    prompt: |
+      Write `max_pool(a, size=2)`: split a 2-D array into non-overlapping size×size blocks and return the array of block
+      maxima. Assume the sides are multiples of `size`.
+    starter: |
+      import numpy as np
+
+      def max_pool(a, size=2):
+          return a[::size, ::size]
+    checks:
+      - name: "O and X pool differently"
+        code: |
+          import numpy as np
+          F_X = np.eye(4)
+          F_O = np.array([[0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 0]])
+          assert student.max_pool(F_X).ravel().tolist() == [1, 0, 0, 1]
+          assert student.max_pool(F_O).ravel().tolist() == [0, 1, 1, 0]
+    hints:
+      - "Reshape to (h/size, size, w/size, size) and take the max over axes 1 and 3."
+    solution: |
+      ```python
+      import numpy as np
+
+      def max_pool(a, size=2):
+          h, w = a.shape
+          return a.reshape(h // size, size, w // size, size).max(axis=(1, 3))
+      ```

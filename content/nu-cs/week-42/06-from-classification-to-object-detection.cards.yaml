@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Bounding box (corner format)"
+    back: "(x_min, y_min) top left, (x_max, y_max) bottom right; y grows downwards."
+  - id: c2
+    front: "Normalised coordinates"
+    back: "x / width, y / height; multiply back to draw."
+  - id: c3
+    front: "Localisation head and loss"
+    back: "4 sigmoid units; total loss = cross entropy + λ·L2."
+  - id: c4
+    front: "IoU"
+    back: "Overlap area / union area; ≥ 0.5 often counts as correct."
+  - id: c5
+    front: "Localisation vs detection"
+    back: "One box per image vs many boxes with classes and confidences."
+  - id: c6
+    front: "Non-maximum suppression"
+    back: "Keep the most confident box; drop boxes overlapping it above an IoU threshold."

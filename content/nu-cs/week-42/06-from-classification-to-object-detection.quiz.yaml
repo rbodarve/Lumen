@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An image is 640×480. A box corner is at pixel (320, 120). What are its normalised coordinates?"
+    choices:
+      - "(0.5, 0.25)"
+      - "(0.25, 0.5)"
+      - "(0.5, 0.1875)"
+      - "(0.667, 0.25)"
+    answer: 0
+    explain: "320/640 and 120/480."
+  - id: q2
+    type: mcq
+    prompt: "Why does the box head use sigmoid outputs?"
+    choices:
+      - "Each coordinate stays in [0, 1], like the targets"
+      - "The four coordinates are made to add up to one"
+      - "The box is turned into a set of class probabilities"
+      - "The box then needs no loss of its own in training"
+    answer: 0
+    explain: "Softmax would force a sum of one, which coordinates do not have."
+  - id: q3
+    type: mcq
+    prompt: "Box A and box B overlap in 20 px²; A is 60 px² and B is 40 px². What is the IoU?"
+    choices:
+      - "0.25"
+      - "0.20"
+      - "0.33"
+      - "0.50"
+    answer: 0
+    explain: "Union = 60 + 40 − 20 = 80; 20/80 = 0.25."
+  - id: q4
+    type: mcq
+    prompt: "The deck's network has one class head and one box output. What task does it solve?"
+    choices:
+      - "Single-object localisation"
+      - "Multi-object detection"
+      - "Image segmentation"
+      - "Instance tracking"
+    answer: 0
+    explain: "Detection of all objects needs many candidate boxes."
+  - id: q5
+    type: short
+    prompt: "What step removes duplicate overlapping boxes, keeping the most confident one? (three words)"
+    answer: ["non-maximum suppression", "non maximum suppression", "NMS"]
+    explain: "Boxes overlapping a kept box above an IoU threshold are dropped."

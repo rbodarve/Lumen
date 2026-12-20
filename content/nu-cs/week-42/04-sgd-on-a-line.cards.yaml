@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Deck's start for the two-parameter fit"
+    back: "Intercept 0, slope 1; derivatives −1.6 and −0.8."
+  - id: c2
+    front: "Least-squares line for the three people"
+    back: "Height = 0.949 + 0.641·weight."
+  - id: c3
+    front: "SGD update"
+    back: "Use one example's gradient; new random order each epoch."
+  - id: c4
+    front: "SGD with a fixed learning rate"
+    back: "Ends near the minimum and keeps jittering; jitter grows with the rate."
+  - id: c5
+    front: "Where SGD's advantage comes from"
+    back: "More updates for the same work per epoch."
+  - id: c6
+    front: "What the SGD decks repeat"
+    back: "The week 41 line, cost argument and comparison table, with its per-epoch slip."

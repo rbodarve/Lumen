@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A 100×100 grey image is flattened into a fully connected layer. How many weights does each hidden unit need?"
+    choices:
+      - "10,000"
+      - "1,000"
+      - "9 (3×3)"
+      - "20,000"
+    answer: 0
+    explain: "One weight per pixel."
+  - id: q2
+    type: mcq
+    prompt: "A 6×6 image, a 3×3 filter, stride 1, no padding. What size is the feature map?"
+    choices:
+      - "4×4"
+      - "6×6"
+      - "3×3"
+      - "2×2"
+    answer: 0
+    explain: "(6 − 3)/1 + 1 = 4."
+  - id: q3
+    type: mcq
+    prompt: "How many learned parameters does 2×2 max pooling have?"
+    choices:
+      - "None"
+      - "4"
+      - "5, with a bias"
+      - "One per output value"
+    answer: 0
+    explain: "It only takes the maximum of each block."
+  - id: q4
+    type: mcq
+    prompt: "Why does a 3×3 filter scale to large images?"
+    choices:
+      - "The same 10 parameters are used at every position"
+      - "It ignores most of the image's pixels"
+      - "It reduces the image to 3×3 before classifying"
+      - "It is not trained, so it costs nothing"
+    answer: 0
+    explain: "Weight sharing: 9 weights and 1 bias, whatever the image size."
+  - id: q5
+    type: short
+    prompt: "What is the strict mathematical name for sliding a filter without flipping it?"
+    answer: ["cross-correlation", "cross correlation", "correlation"]
+    explain: "Convolution flips the filter first; with learned filters it does not matter."

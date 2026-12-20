@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "At intercept 0 and slope 1, dSSE/d(intercept) = −1.6. With learning rate 0.01, what is the new intercept?"
+    choices:
+      - "0.016"
+      - "−0.016"
+      - "1.6"
+      - "0.16"
+    answer: 0
+    explain: "0 − 0.01 × (−1.6)."
+  - id: q2
+    type: mcq
+    prompt: "SGD with a fixed learning rate has run for 3,000 epochs on three points. What do you expect?"
+    choices:
+      - "Parameters near the minimum, still jittering"
+      - "Parameters exactly at the least-squares values"
+      - "Parameters diverging to infinity"
+      - "Parameters stuck at their starting values"
+    answer: 0
+    explain: "Each single-example gradient points slightly differently."
+  - id: q3
+    type: mcq
+    prompt: "What happens to SGD's jitter when the learning rate goes from 0.01 to 0.05?"
+    choices:
+      - "It grows"
+      - "It shrinks"
+      - "It stays the same"
+      - "It disappears"
+    answer: 0
+    explain: "The slope's spread rose from 0.005 to 0.09 in the lesson's run."
+  - id: q4
+    type: mcq
+    prompt: "Where does SGD's advantage over batch GD come from on large data?"
+    choices:
+      - "More updates for the same work"
+      - "Less arithmetic in each epoch"
+      - "An exact gradient at every single step"
+      - "No need to choose a learning rate"
+    answer: 0
+    explain: "An SGD epoch computes every example's gradient once, like batch GD."
+  - id: q5
+    type: short
+    prompt: "How many SGD updates happen in one epoch on the three-person dataset?"
+    answer: ["3", "three"]
+    explain: "One update per example."

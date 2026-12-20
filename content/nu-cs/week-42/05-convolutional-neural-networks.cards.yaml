@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Problem with fully connected layers on images"
+    back: "One weight per pixel per unit; no tolerance to shifts."
+  - id: c2
+    front: "Filter (kernel)"
+    back: "Small learned weight grid, usually 3×3, slid over the image."
+  - id: c3
+    front: "Feature map size"
+    back: "(input − filter)/stride + 1 per direction, without padding."
+  - id: c4
+    front: "Max pooling"
+    back: "Keep the maximum of each non-overlapping block; no weights."
+  - id: c5
+    front: "Weight sharing"
+    back: "The same filter parameters at every position: few parameters, shift-tolerant detection."
+  - id: c6
+    front: "Convolution vs cross-correlation"
+    back: "Libraries slide without flipping (cross-correlation); the name convolution is borrowed."
