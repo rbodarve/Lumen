@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Section 8 asks for test results and bug tracking. What does that mean for the team's work?"
+    choices:
+      - "Records are kept while testing, not written at the end"
+      - "Testing can start after the documentation is finished"
+      - "Only failed tests need to be documented anywhere"
+      - "Bug tracking replaces the need for test cases"
+    answer: 0
+    explain: "Results and bug histories are made during testing."
+  - id: q2
+    type: mcq
+    prompt: "Where does APA place a table's number and title?"
+    choices:
+      - "Above the table, with the title in italics"
+      - "Below the table, with the title in bold"
+      - "In the page margin next to the table"
+      - "Only in the list of tables at the front"
+    answer: 0
+    explain: "Figure captions go below the figure."
+  - id: q3
+    type: mcq
+    prompt: "A source has three authors: Pressman, Maxim and Lowe (2015). How is it cited in APA 7?"
+    choices:
+      - "(Pressman et al., 2015)"
+      - "(Pressman, Maxim, & Lowe, 2015)"
+      - "(Pressman & others, 2015)"
+      - "(Pressman 2015)"
+    answer: 0
+    explain: "Three or more authors use et al. from the first citation."
+  - id: q4
+    type: mcq
+    prompt: "The instruction's level 3 heading style differs from APA 7. What should a team do?"
+    choices:
+      - "Follow the instruction and ask the instructor"
+      - "Ignore the instruction and follow the manual silently"
+      - "Avoid using any level 3 headings at all"
+      - "Mix both styles in different sections"
+    answer: 0
+    explain: "The instruction is what is graded; asking settles the conflict."
+  - id: q5
+    type: multi
+    prompt: "Which changes turn the task checklist into a management tool?"
+    choices:
+      - "A due date next to the completion date"
+      - "A blocked status with a 'blocked by' column"
+      - "One owner per task"
+      - "Removing the status column"
+    answer: [0, 1, 2]
+    explain: "Linking tasks to backlog items also helps."

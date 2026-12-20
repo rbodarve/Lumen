@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A unit passes all its tests. What does that show?"
+    choices:
+      - "It works for those inputs and similar ones"
+      - "It has no faults left in any of its code"
+      - "Its users will find it useful and easy to use"
+      - "It will pass system testing too"
+    answer: 0
+    explain: "Testing can show faults but not prove their absence."
+  - id: q2
+    type: mcq
+    prompt: "Why did the deck's 14 namecheck tests miss accented letters and a trailing newline?"
+    choices:
+      - "The partitions came from the code, not the rules"
+      - "unittest cannot test strings that contain a newline"
+      - "Accented letters are outside the 40-character limit"
+      - "The tests were not run in verbosity 2"
+    answer: 0
+    explain: "List partitions from the rules, including invalid inputs."
+  - id: q3
+    type: mcq
+    prompt: "Sign-in with Google signs users up for emails unless they opt out. Which kind of test should catch this?"
+    choices:
+      - "A usefulness test"
+      - "A unit test"
+      - "An interaction test"
+      - "A performance test"
+    answer: 0
+    explain: "It works as coded, but it is not what users want."
+  - id: q4
+    type: mcq
+    prompt: "A pathway reads 'User reviews cart selections and checks out.' What does it lack as a test?"
+    choices:
+      - "An expected result that decides pass or fail"
+      - "A user name and password for the test account"
+      - "A list of the developers who built checkout"
+      - "A Gantt chart entry for the checkout task"
+    answer: 0
+    explain: "Add what the confirmation and order status must show."
+  - id: q5
+    type: multi
+    prompt: "Which are failure paths missing from the team's pathways?"
+    choices:
+      - "A declined payment"
+      - "An item that goes out of stock"
+      - "A wrong password at login"
+      - "Cancelling an order before shipping"
+    answer: [0, 1, 2]
+    explain: "Cancelling is pathway 8."

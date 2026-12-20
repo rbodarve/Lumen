@@ -1,0 +1,61 @@
+exercises:
+  - id: e1
+    title: Expected results and failure paths
+    minutes: 20
+    prompt: |
+      Take the team's pathways 6 (review cart and check out) and 8 (cancel an order before shipping). Write an
+      expected result for each that a tester could check on screen. Then write three failure pathways with their
+      expected results: a declined payment, an item that goes out of stock while it is in the cart, and a lost
+      connection after the user presses "Place order".
+    hints:
+      - "An expected result names what is shown, what is stored and what is not allowed to happen."
+      - "For the lost connection, ask whether the order exists afterwards, and how the user finds out."
+    solution: |
+      Pathway 6: the confirmation page shows every cart item with its quantity, the correct total including the
+      delivery fee, and an order number. The cart is empty afterwards. The order appears in Order Tracking with the
+      status Processing.
+
+      Pathway 8: before shipping, the order has a Cancel button. After confirming the cancel, the status shows
+      Cancelled, the payment is marked for refund, and the stock of each item goes back up. After shipping, the
+      Cancel button is not shown.
+
+      Declined payment: the user sees a clear message and stays on the payment step with the cart unchanged. No
+      order is created and no stock is reserved.
+
+      Out of stock: at checkout, the item is marked unavailable and removed from the total, and the user must
+      confirm the changed order before paying. An order is never placed for an item with zero stock.
+
+      Lost connection: when the user reopens the shop, Order Tracking shows exactly one order or none, never two.
+      If an order exists, the confirmation can be viewed again. Pressing "Place order" twice must not charge twice.
+
+  - id: e2
+    title: Which pathways trace to the scenario?
+    minutes: 10
+    prompt: |
+      Write `untraced(scenario_steps, pathways)`. `scenario_steps` is a set of step names from the scenario.
+      `pathways` maps a pathway number to its list of step names. Return a sorted list of `(number, step)` pairs
+      for every step that is not in the scenario. Ignore the step "quit", which every pathway may use.
+    starter: |
+      def untraced(scenario_steps, pathways):
+          return sorted(n for n, steps in pathways.items() if not set(steps) <= set(scenario_steps))
+    checks:
+      - name: "reviews and cancel are untraced"
+        code: |
+          scenario = {"login", "search", "compare", "add to cart", "filter", "checkout", "confirm", "track"}
+          paths = {1: ["login", "search", "quit"], 4: ["search", "view reviews", "quit"],
+                   8: ["checkout", "confirm", "cancel order"], 3: ["search", "add to cart", "remove item", "quit"]}
+          assert student.untraced(scenario, paths) == [(3, "remove item"), (4, "view reviews"), (8, "cancel order")]
+      - name: "all traced"
+        code: |
+          assert student.untraced({"login"}, {1: ["login", "quit"]}) == []
+    hints:
+      - "Loop over each pathway's steps and keep the ones outside the scenario and not 'quit'."
+    solution: |
+      ```python
+      def untraced(scenario_steps, pathways):
+          return sorted((n, s) for n, steps in pathways.items() for s in steps
+                        if s != "quit" and s not in scenario_steps)
+      ```
+      The starter returns only pathway numbers, so a reviewer cannot see which step lacks a user need. Removing
+      an item from the cart is also missing from the scenario. It is a reasonable step, but it should be written
+      into the scenario so that every pathway traces back to a user need.

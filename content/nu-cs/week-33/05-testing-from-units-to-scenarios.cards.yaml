@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Equivalence partition"
+    back: "A set of inputs the code should treat the same way; include invalid ones."
+  - id: c2
+    front: "Two causes of bugs"
+    back: "Programming errors and understanding errors."
+  - id: c3
+    front: "Interaction vs usefulness tests"
+    back: "Interaction: units fit together. Usefulness: the feature does what users want."
+  - id: c4
+    front: "End-to-end pathway"
+    back: "A sequence of actions from starting a task to finishing it, with an expected result."
+  - id: c5
+    front: "Arrange, action, assert"
+    back: "Set up, call the unit, check the result."
+  - id: c6
+    front: "Release testing"
+    back: "In the real environment; decides whether the system is good enough to ship."

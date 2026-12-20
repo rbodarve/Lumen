@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: A name check that follows its own rules
+    minutes: 15
+    prompt: |
+      Write `namecheck(s)`. Return True only if: the name has 2 to 40 characters; it starts and ends with a letter
+      (accented letters count); and its other characters are letters, hyphens or apostrophes, with every hyphen or
+      apostrophe followed by a letter. A trailing newline must be rejected.
+    starter: |
+      import re
+
+
+      def namecheck(s):
+          if re.match(r"^[a-zA-Z][a-zA-Z-']{1,39}$", s):
+              return not (re.search("'.*'", s) or re.search("--", s))
+          return False
+    checks:
+      - name: "accepted names"
+        code: |
+          for s in ["Ana", "Peña", "José", "O'Brien", "Smith-Jones", "Al"]:
+              assert student.namecheck(s), s
+      - name: "rejected names"
+        code: |
+          for s in ["Ana\n", "A-", "-Ana", "Ab--c", "A'-b", "A", "x" * 41, "Dela Cruz", "R2D2"]:
+              assert not student.namecheck(s), repr(s)
+      - name: "40 letters is fine"
+        code: |
+          assert student.namecheck("x" * 40)
+    hints:
+      - "[^\\W\\d_] matches one Unicode letter."
+      - "A lookahead (?=...) can require a letter after each separator."
+    solution: |
+      ```python
+      import re
+
+      NAME = re.compile(r"[^\W\d_](?:[^\W\d_]|[-'](?=[^\W\d_]))*")
+
+
+      def namecheck(s):
+          return 2 <= len(s) <= 40 and NAME.fullmatch(s) is not None
+      ```
+      The starter is the deck's Program 8.3. It rejects "Peña" and accepts "Ana" followed by a newline. It also
+      accepts "A-". Deciding whether spaces are allowed ("Dela Cruz") is a rule change, so the team should make it
+      on purpose.
+
+  - id: e2
+    title: A sensible meter reading
+    minutes: 10
+    prompt: |
+      Write `reading_ok(previous, new, recent_usage, factor=3)`. Return False if `new` is less than `previous`.
+      Otherwise compute the usage `new - previous`. If `recent_usage` (a list of past usages) is empty, return True.
+      Otherwise return whether the usage is at most `factor` times the mean of `recent_usage`.
+    starter: |
+      def reading_ok(previous, new, recent_usage, factor=3):
+          return new >= 0
+    checks:
+      - name: "goes backwards"
+        code: |
+          assert not student.reading_ok(1000, 990, [50, 60])
+      - name: "normal and abnormal usage"
+        code: |
+          assert student.reading_ok(1000, 1150, [50, 50, 50])
+          assert not student.reading_ok(1000, 1151, [50, 50, 50])
+      - name: "no history"
+        code: |
+          assert student.reading_ok(1000, 5000, [])
+    hints:
+      - "Check the order first, then the size of the step."
+    solution: |
+      ```python
+      def reading_ok(previous, new, recent_usage, factor=3):
+          if new < previous:
+              return False
+          if not recent_usage:
+              return True
+          return new - previous <= factor * sum(recent_usage) / len(recent_usage)
+      ```
+      A range check alone (`new >= 0`) would accept a typo that multiplies the bill by ten. A rejected reading
+      should go to a person to review, not simply disappear.

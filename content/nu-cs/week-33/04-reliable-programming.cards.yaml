@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Four kinds of complexity"
+    back: "Reading, structural, data, decision."
+  - id: c2
+    front: "Coupling"
+    back: "The number of relationships between program elements; more means more complex."
+  - id: c3
+    front: "Guard clauses"
+    back: "Test each case at the top level and return at once, instead of nesting ifs."
+  - id: c4
+    front: "$ in Python's re"
+    back: "Also matches before a final newline. Use re.fullmatch for whole-string checks."
+  - id: c5
+    front: "Any Unicode letter in a Python regex"
+    back: "[^\\W\\d_]"
+  - id: c6
+    front: "Three failure-management techniques"
+    back: "Exceptions, auto-save with activity logs, checking external service results."

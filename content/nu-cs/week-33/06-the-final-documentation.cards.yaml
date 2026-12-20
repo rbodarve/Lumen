@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "APA table vs figure labels"
+    back: "Table: number and italic title above. Figure: number and caption below."
+  - id: c2
+    front: "APA 7 citation, three or more authors"
+    back: "(First author et al., Year) from the first citation."
+  - id: c3
+    front: "APA appendices"
+    back: "Each on a new page, lettered A, B, C, and mentioned in the text."
+  - id: c4
+    front: "Missing section in the outline"
+    back: "Ethics and legal issues: personal data and licences."
+  - id: c5
+    front: "Checklist columns worth adding"
+    back: "Due date, backlog link, blocked by; one owner per task."

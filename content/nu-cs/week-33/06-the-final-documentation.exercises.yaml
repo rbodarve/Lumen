@@ -1,0 +1,64 @@
+exercises:
+  - id: e1
+    title: APA in-text citations
+    minutes: 10
+    prompt: |
+      Write `cite(authors, year, page=None)`. `authors` is a list of surnames. Return the APA 7 parenthetical
+      citation: one author `(A, 2020)`, two authors `(A & B, 2020)`, three or more `(A et al., 2020)`. If `page` is
+      given, add `, p. 45` before the closing parenthesis.
+    starter: |
+      def cite(authors, year, page=None):
+          return f"({', '.join(authors)}, {year})"
+    checks:
+      - name: "one, two and three authors"
+        code: |
+          assert student.cite(["Sommerville"], 2020) == "(Sommerville, 2020)"
+          assert student.cite(["Farley", "Sommerville"], 2022) == "(Farley & Sommerville, 2022)"
+          assert student.cite(["Pressman", "Maxim", "Lowe"], 2015) == "(Pressman et al., 2015)"
+      - name: "direct quote with page"
+        code: |
+          assert student.cite(["Sommerville"], 2020, 45) == "(Sommerville, 2020, p. 45)"
+    hints:
+      - "Build the author part first, then add the year and the optional page."
+    solution: |
+      ```python
+      def cite(authors, year, page=None):
+          if len(authors) == 1:
+              who = authors[0]
+          elif len(authors) == 2:
+              who = f"{authors[0]} & {authors[1]}"
+          else:
+              who = f"{authors[0]} et al."
+          end = f", p. {page}" if page is not None else ""
+          return f"({who}, {year}{end})"
+      ```
+
+  - id: e2
+    title: Which sections are missing?
+    minutes: 10
+    prompt: |
+      Write `missing_sections(headings, required)`. Both are lists of section titles. Compare them ignoring case and
+      spaces at the ends. Return the required titles (as written in `required`, in its order) that do not appear
+      among the headings.
+    starter: |
+      def missing_sections(headings, required):
+          return [r for r in required if r not in headings]
+    checks:
+      - name: "case and spaces ignored"
+        code: |
+          req = ["Executive Summary", "Introduction", "Testing", "References"]
+          heads = ["executive summary ", "INTRODUCTION", "System Design"]
+          assert student.missing_sections(heads, req) == ["Testing", "References"]
+      - name: "nothing missing"
+        code: |
+          assert student.missing_sections(["Testing"], ["testing"]) == []
+    hints:
+      - "Normalise both sides with .strip().lower() and use a set for the headings."
+    solution: |
+      ```python
+      def missing_sections(headings, required):
+          have = {h.strip().lower() for h in headings}
+          return [r for r in required if r.strip().lower() not in have]
+      ```
+      Run it against the eleven-section outline before submitting. A missing executive summary costs more than a
+      wrong font.

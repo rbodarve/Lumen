@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which three reliability techniques does the deck say any company can apply?"
+    choices:
+      - "Fault avoidance, input validation, failure management"
+      - "Code review, pair programming, formal proof"
+      - "Logging, monitoring, alerting"
+      - "Refactoring, inheritance, threading"
+    answer: 0
+    explain: "These three techniques give the deck its structure."
+  - id: q2
+    type: mcq
+    prompt: "What does Bob Martin's version of the single responsibility principle say?"
+    choices:
+      - "Group what changes for the same reasons; split the rest"
+      - "Every class must have exactly one method"
+      - "One developer must own each class"
+      - "Each responsibility must be documented in a comment"
+    answer: 0
+    explain: "A print method gives an inventory class a second reason to change."
+  - id: q3
+    type: mcq
+    prompt: "The deck's namecheck uses re.match with a pattern ending in $. Which input slips through?"
+    choices:
+      - "A valid name followed by a newline"
+      - "A name with a double hyphen"
+      - "A name of 41 letters"
+      - "A name that starts with a hyphen"
+    answer: 0
+    explain: "In Python, $ also matches before a final newline; use re.fullmatch."
+  - id: q4
+    type: mcq
+    prompt: "Why does the pattern [a-zA-Z] break the deck's own name rule?"
+    choices:
+      - "The rule allows accents, but it rejects ñ and é"
+      - "It allows digits that the rule forbids"
+      - "It accepts names longer than 40 characters"
+      - "It is case-sensitive, so lowercase names fail"
+    answer: 0
+    explain: "[^\\W\\d_] matches any Unicode letter."
+  - id: q5
+    type: multi
+    prompt: "Which does the deck list as code smells?"
+    choices:
+      - "Duplicated code"
+      - "Meaningless names"
+      - "Unused code"
+      - "Short functions"
+    answer: [0, 1, 2]
+    explain: "Large classes and long functions are the other two."
