@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "IEEE title and abstract rules"
+    back: "No subtitle; no symbols, special characters, footnotes or math in title or abstract."
+  - id: c2
+    front: "Referring to equations (IEEE)"
+    back: "'(1)' in a sentence, 'Equation (1)' at the start; use \\eqref for soft references."
+  - id: c3
+    front: "Captions in IEEE papers"
+    back: "Figure captions below figures, table heads above tables; \\label after \\caption."
+  - id: c4
+    front: "Principal vs principle"
+    back: "Principal component: the main one. A principle is a rule."
+  - id: c5
+    front: "Double-blind submission"
+    back: "Remove names, affiliations, acknowledgements and self-citations that reveal the authors."

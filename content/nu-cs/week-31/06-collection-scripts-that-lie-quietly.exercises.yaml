@@ -1,0 +1,104 @@
+exercises:
+  - id: e1
+    title: A deduplication that works
+    minutes: 10
+    prompt: |
+      Write `dedupe_matches(rows)`. `rows` is a list of lists whose first item is a match id. Return a pandas
+      DataFrame with one row per match id, keeping the last occurrence, and a fresh index 0, 1, 2 …
+    starter: |
+      import pandas as pd
+
+
+      def dedupe_matches(rows):
+          pd.DataFrame(rows).drop_duplicates(subset=[0], inplace=True, keep="last")
+          df = pd.DataFrame(rows)
+          return df
+    checks:
+      - name: "duplicates removed, last kept"
+        code: |
+          rows = [[101, "old"], [102, "b"], [101, "new"]]
+          df = student.dedupe_matches(rows)
+          assert len(df) == 2
+          assert df[df[0] == 101][1].tolist() == ["new"]
+          assert list(df.index) == [0, 1]
+    hints:
+      - "Assign the result of drop_duplicates, then reset_index(drop=True)."
+    solution: |
+      ```python
+      import pandas as pd
+
+
+      def dedupe_matches(rows):
+          return pd.DataFrame(rows).drop_duplicates(subset=[0], keep="last").reset_index(drop=True)
+      ```
+      The starter is the notebook's line: it deduplicates a temporary frame and returns a new one built from the
+      untouched list.
+
+  - id: e2
+    title: Page backwards and stop on stale data
+    minutes: 20
+    prompt: |
+      Write `collect(fetch, rounds)`. `fetch(cursor)` returns a list of dicts with a "match_id" key: the newest
+      matches when `cursor` is None, otherwise matches with ids below `cursor`. Start with `fetch(None)`. Then call
+      `fetch` with the smallest id seen so far, up to `rounds` more times. Stop early if a page is empty or if the
+      smallest id did not decrease. Return the list of unique match ids collected, in the order first seen.
+    starter: |
+      def collect(fetch, rounds):
+          page = fetch(None)
+          ids = [m["match_id"] for m in page]
+          for _ in range(rounds):
+              page = fetch(min(ids))
+              ids += [m["match_id"] for m in page]
+          return ids
+    checks:
+      - name: "normal paging"
+        code: |
+          def fetch(cursor):
+              top = 100 if cursor is None else cursor
+              return [{"match_id": i} for i in range(top - 1, max(top - 4, 0) - 1, -1)]
+          ids = student.collect(fetch, 3)
+          assert ids == list(range(99, 83, -1))
+      - name: "a stale page stops the loop without duplicates"
+        code: |
+          calls = []
+          def fetch(cursor):
+              calls.append(cursor)
+              if cursor is None:
+                  return [{"match_id": 50}, {"match_id": 49}]
+              return [{"match_id": 50}, {"match_id": 49}]
+          ids = student.collect(fetch, 10)
+          assert ids == [50, 49]
+          assert len(calls) <= 2
+      - name: "an empty page stops the loop"
+        code: |
+          def fetch(cursor):
+              return [{"match_id": 5}] if cursor is None else []
+          assert student.collect(fetch, 5) == [5]
+    hints:
+      - "Keep a set of seen ids for de-duplication and remember the previous cursor."
+      - "If min of the new page is not below the old cursor, the page is stale: stop."
+    solution: |
+      ```python
+      def collect(fetch, rounds):
+          ids, seen = [], set()
+
+          def add(page):
+              for m in page:
+                  if m["match_id"] not in seen:
+                      seen.add(m["match_id"])
+                      ids.append(m["match_id"])
+
+          page = fetch(None)
+          add(page)
+          for _ in range(rounds):
+              if not ids:
+                  break
+              cursor = min(ids)
+              page = fetch(cursor)
+              if not page or min(m["match_id"] for m in page) >= cursor:
+                  break
+              add(page)
+          return ids
+      ```
+      The starter keeps calling and appending whatever comes back. When a request fails and the old page is read
+      again, it adds the same matches every round.

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "inplace=True on a temporary DataFrame"
+    back: "Changes the temporary object, which is then discarded; assign the result instead."
+  - id: c2
+    front: "Safe paging loop"
+    back: "Check status and response type, sleep between calls, stop on an empty page or a cursor that does not move."
+  - id: c3
+    front: "os.system('curl ... > file')"
+    back: "Ignores failures unless you check the return code; a stale file is read again."
+  - id: c4
+    front: "Greedy regex on HTML"
+    back: "(.*) runs to the last match; use (.*?) or an HTML parser."
+  - id: c5
+    front: "Scraping social media for research"
+    back: "Check terms, collect only needed fields, avoid personal data or get approval, rate-limit."

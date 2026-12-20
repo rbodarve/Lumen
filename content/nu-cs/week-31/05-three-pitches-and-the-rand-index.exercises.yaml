@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: The Rand index by counting pairs
+    minutes: 15
+    prompt: |
+      Write `rand_index(a, b)`. `a` and `b` are label lists of equal length. Over all pairs of items, count the
+      pairs on which the two labelings agree: the pair is in the same cluster in both, or in different clusters in
+      both. Return that count divided by the number of pairs.
+    starter: |
+      from itertools import combinations
+
+
+      def rand_index(a, b):
+          agree = total = 0
+          for i, j in combinations(range(len(a)), 2):
+              agree += a[i] == a[j] and b[i] == b[j]
+              total += 1
+          return agree / total
+    checks:
+      - name: "matches scikit-learn"
+        code: |
+          import numpy as np
+          from sklearn.metrics import rand_score
+          rng = np.random.default_rng(0)
+          a = rng.integers(0, 4, 60).tolist(); b = rng.integers(0, 3, 60).tolist()
+          assert abs(student.rand_index(a, b) - rand_score(a, b)) < 1e-12
+      - name: "label names do not matter"
+        code: |
+          assert student.rand_index([0, 0, 1, 1], [5, 5, 9, 9]) == 1.0
+    hints:
+      - "Pairs that are apart in both labelings also agree."
+    solution: |
+      ```python
+      from itertools import combinations
+
+
+      def rand_index(a, b):
+          agree = total = 0
+          for i, j in combinations(range(len(a)), 2):
+              agree += (a[i] == a[j]) == (b[i] == b[j])
+              total += 1
+          return agree / total
+      ```
+      The starter counts only pairs that are together in both labelings and forgets pairs that are apart in both,
+      which are most of the pairs.
+
+  - id: e2
+    title: The Rand index of chance
+    minutes: 10
+    prompt: |
+      Write `random_rand_index(k)`. Two independent labelings each put items into k equally likely clusters. Return
+      the probability that a random pair of items gets the same verdict from both labelings (together in both, or
+      apart in both). This is the Rand index they score on average for large data.
+    starter: |
+      def random_rand_index(k):
+          return 1 / k
+    checks:
+      - name: "k = 2, 5 and 10"
+        code: |
+          assert abs(student.random_rand_index(2) - 0.5) < 1e-12
+          assert abs(student.random_rand_index(5) - 0.68) < 1e-12
+          assert abs(student.random_rand_index(10) - 0.82) < 1e-12
+      - name: "close to a simulation"
+        code: |
+          import numpy as np
+          from sklearn.metrics import rand_score
+          rng = np.random.default_rng(3)
+          a = rng.integers(0, 6, 2000); b = rng.integers(0, 6, 2000)
+          assert abs(student.random_rand_index(6) - rand_score(a, b)) < 0.01
+    hints:
+      - "A pair is together in one labeling with probability 1/k. Agreement: together in both, or apart in both."
+    solution: |
+      ```python
+      def random_rand_index(k):
+          p = 1 / k
+          return p * p + (1 - p) * (1 - p)
+      ```
+      The starter gives the chance that one pair lands together in one labeling. Agreement also counts the far more
+      common case of a pair apart in both, which is why random labelings score 0.68 or more for five clusters.

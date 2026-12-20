@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A clustering pitch lists the adjusted Rand index as its metric. What must it also state?"
+    choices:
+      - "Which known labels it compares with"
+      - "How many principal components it will keep"
+      - "Which distance the clustering uses"
+      - "How long the data collection takes"
+    answer: 0
+    explain: "RI and ARI compare two labelings; one must be ground truth."
+  - id: q2
+    type: mcq
+    prompt: "Two independent random labelings with 5 equal clusters each. What Rand index do they score, roughly?"
+    choices:
+      - "0.68"
+      - "0.00"
+      - "0.20"
+      - "1.00"
+    answer: 0
+    explain: "(1/5)² + (4/5)² = 0.68; most pairs are apart in both by chance."
+  - id: q3
+    type: mcq
+    prompt: "Why report the adjusted Rand index rather than the Rand index?"
+    choices:
+      - "It subtracts chance, so random labelings score about 0"
+      - "It is faster to compute on large datasets"
+      - "It works without ground-truth labels"
+      - "It always gives higher values than the Rand index"
+    answer: 0
+    explain: "Identical labelings score 1 on both; only ARI is near 0 for random ones."
+  - id: q4
+    type: mcq
+    prompt: "Pitch B's title says sentiment analysis, but its method is LDA. What is wrong?"
+    choices:
+      - "LDA models topics; its metrics judge topics, not sentiment"
+      - "LDA cannot run on fewer than 1,000 documents"
+      - "NLTK does not include any text-processing tools"
+      - "Sentiment cannot be measured on TV show descriptions"
+    answer: 0
+    explain: "Choose one question: sentiment (lexicon or classifier) or topics (LDA, coherence)."
+  - id: q5
+    type: mcq
+    prompt: "The hero-role clusters reach a high ARI against the game's official role tags. What does that show?"
+    choices:
+      - "The clusters rediscovered the official roles, which is not new"
+      - "Facets have created new roles beyond the official ones"
+      - "The number of clusters was chosen correctly"
+      - "The data contain no noise"
+    answer: 0
+    explain: "Decide before running which result would answer the question."

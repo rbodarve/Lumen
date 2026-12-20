@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "pd.DataFrame(rows).drop_duplicates(subset=[0], inplace=True) runs. Then df = pd.DataFrame(rows). Does df contain duplicates?"
+    choices:
+      - "Yes: it changed a temporary DataFrame that was discarded"
+      - "No: inplace=True removes the duplicates from rows as well"
+      - "No: pandas caches the deduplicated frame for the next call"
+      - "It depends on the keep argument of drop_duplicates"
+    answer: 0
+    explain: "Assign the result: df = pd.DataFrame(rows).drop_duplicates(...)."
+  - id: q2
+    type: mcq
+    prompt: "A curl call inside the paging loop fails. What does the notebook then do?"
+    choices:
+      - "Re-reads the old file and adds the same matches again"
+      - "Raises an error and stops the loop at once"
+      - "Skips the round and moves the cursor forward"
+      - "Retries the request after a short delay"
+    answer: 0
+    explain: "os.system's return code is never checked, and the cursor does not move."
+  - id: q3
+    type: mcq
+    prompt: "Why does the pattern '\">(.*)</a>' risk capturing too much?"
+    choices:
+      - "(.*) is greedy and runs to the last </a> in the snippet"
+      - "Regular expressions cannot match HTML tags at all"
+      - "The pattern ignores letters with accents"
+      - "re.search only returns the first character of a match"
+    answer: 0
+    explain: "Use (.*?) or, better, an HTML parser's text extraction."
+  - id: q4
+    type: mcq
+    prompt: "convert2df numbers episodes by their position in the list of ratings. What goes wrong?"
+    choices:
+      - "After an unrated episode, later episodes get wrong numbers"
+      - "Seasons are numbered from zero instead of from one"
+      - "Ratings are rounded to whole numbers before saving"
+      - "The last episode of each season is dropped silently"
+    answer: 0
+    explain: "Read the real episode number from the page instead of counting."
+  - id: q5
+    type: multi
+    prompt: "Before running a social media scraper for a university project, what should you check?"
+    choices:
+      - "Whether the platform's terms allow automated collection"
+      - "Whether the fields include personal data that needs approval"
+      - "Whether the research question needs this data at all"
+      - "Whether the library downloads posts faster than the delay"
+    answer: [0, 1, 2]
+    explain: "Data you do not need is data you should not collect."

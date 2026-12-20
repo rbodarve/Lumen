@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does the IEEE template advise against a subtitle after a colon in the title?"
+    choices:
+      - "Subtitles are not captured in IEEE Xplore"
+      - "Colons are not allowed anywhere in IEEE papers"
+      - "Long titles exceed the two-column page width"
+      - "Reviewers read only the part before the colon"
+    answer: 0
+    explain: "The indexed record would lose the part after the colon."
+  - id: q2
+    type: mcq
+    prompt: "How should the text refer to the first equation in the middle of a sentence?"
+    choices:
+      - "(1)"
+      - "Eq. (1)"
+      - "equation 1"
+      - "Fig. 1"
+    answer: 0
+    explain: "Use 'Equation (1)' only at the start of a sentence."
+  - id: q3
+    type: mcq
+    prompt: "In a LaTeX table, a \\label is placed before the \\caption. What happens?"
+    choices:
+      - "\\ref prints the wrong number, from another counter"
+      - "The table is moved to the end of the paper"
+      - "LaTeX refuses to compile the document"
+      - "Nothing: the order of label and caption does not matter"
+    answer: 0
+    explain: "Put \\label after \\caption so it picks up the table counter."
+  - id: q4
+    type: multi
+    prompt: "Which follow the IEEE template's rules?"
+    choices:
+      - "Figure captions below figures, table heads above tables"
+      - "Define PCA in the text even if the abstract defined it"
+      - "Write 0.25, not .25"
+      - "Paste complex equations as images numbered as figures"
+    answer: [0, 1, 2]
+    explain: "Equations are typeset and numbered as equations."
+  - id: q5
+    type: mcq
+    prompt: "The review is double-blind. What must the submitted ACM manuscript leave out?"
+    choices:
+      - "Author names, affiliations, acknowledgements and revealing self-citations"
+      - "The abstract and keywords, which are added after acceptance"
+      - "All citations of earlier work by anyone"
+      - "Figures and tables, which reviewers see separately"
+    answer: 0
+    explain: "Identifying submissions can be rejected without review."

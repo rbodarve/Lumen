@@ -1,0 +1,49 @@
+exercises:
+  - id: e1
+    title: Fix a title and two sentences
+    minutes: 15
+    prompt: |
+      Rewrite these to follow the IEEE template.
+
+      (a) Title: "Genre Prediction of Television Show Posters: An Unsupervised Learning Approach using Principal
+      Component Analysis, Clustering and Mapping".
+
+      (b) "As shown in Eq. (2), the DBI has no range but lower is better (.996 here)."
+
+      (c) "The principle components were computed with PCA (see abstract)."
+    hints:
+      - "Check: subtitle, what the study really does, abbreviations at first use, the zero before the decimal point, how to cite an equation."
+    solution: |
+
+      (a) One title without a subtitle that names what the study did, for example "Clustering TV Show Posters by
+      Colour and Comparing the Clusters with IMDb Genres".
+
+      (b) "As shown in (2), the Davies-Bouldin index (DBI) has no upper bound, and lower values are better; here it
+      is 0.996." Use "(2)", define DBI at first use in the text, and write the leading zero.
+
+      (c) "The principal components were computed with principal component analysis (PCA)." Use "principal", and
+      define PCA in the text even though the abstract defined it.
+
+  - id: e2
+    title: Typeset the Davies-Bouldin index
+    minutes: 15
+    prompt: |
+      Write the LaTeX for the Davies-Bouldin index as a numbered equation with a label, followed by a sentence that
+      defines every symbol and refers to the equation with a soft reference. Use k clusters, the mean distance of a
+      cluster's points to its centre, and the distance between two centres.
+    hints:
+      - "The index averages, over clusters, the largest ratio (s_i + s_j) / d_ij over the other clusters j."
+    solution: |
+      ```latex
+      \begin{equation}
+      \mathrm{DBI} = \frac{1}{k} \sum_{i=1}^{k} \max_{j \neq i}
+                     \frac{s_i + s_j}{d_{ij}}
+      \label{eq:dbi}
+      \end{equation}
+      where $k$ is the number of clusters, $s_i$ is the mean distance from the
+      points of cluster $i$ to its centre, and $d_{ij}$ is the distance between
+      the centres of clusters $i$ and $j$. Lower values of \eqref{eq:dbi} mean
+      compact, well-separated clusters.
+      ```
+      The label follows the equation body inside the environment, the symbols are defined right after it, and the
+      text refers to it with \eqref, so the number updates if equations move.

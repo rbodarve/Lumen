@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Rand index"
+    back: "Share of item pairs on which two labelings agree (together in both, or apart in both)."
+  - id: c2
+    front: "Rand index of random labelings with k equal clusters"
+    back: "About (1/k)² + (1 - 1/k)²: 0.5 for k = 2, 0.68 for k = 5, 0.82 for k = 10."
+  - id: c3
+    front: "Adjusted Rand index"
+    back: "Chance-corrected: about 0 for random labelings, 1 for identical ones."
+  - id: c4
+    front: "External cluster metrics"
+    back: "Need ground-truth labels; without them, use internal metrics or inspect the clusters."
+  - id: c5
+    front: "LDA"
+    back: "Topic modelling: documents as topic mixes, topics as word mixes. Not sentiment analysis."

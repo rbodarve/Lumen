@@ -4,19 +4,27 @@ exercises:
     minutes: 15
     prompt: |
       For each matched passage, say whether to cite, quote and cite, rewrite, or leave it, and why.
+
       (a) "Silhouette Score measures how well separated clusters are" matched a student paper.
+
       (b) A sentence summarizing a cited CNN study's accuracy matched that study's abstract word for word.
+
       (c) The formula for the Davies-Bouldin index matched a web page.
+
       (d) A quoted sentence from a design thesis about colour in posters has no citation.
     hints:
       - "Ask two questions: whose idea is it, and whose words are they?"
     solution: |
+
       (a) Generic definition, common knowledge: rewrite it in your own words, or cite a standard reference for
       the metric. No copying concern beyond phrasing.
+
       (b) The idea and the words are the study's: either quote it with a citation, or paraphrase genuinely
       (different structure, your words) and cite. Citing alone is not enough for word-for-word text.
+
       (c) A standard formula: keep it, and cite the original paper or a textbook for the definition. Matches in
       formula notation are expected.
+
       (d) Add the citation to the thesis. The quotation marks already flag the words as borrowed; the missing
       source is the error.
 
