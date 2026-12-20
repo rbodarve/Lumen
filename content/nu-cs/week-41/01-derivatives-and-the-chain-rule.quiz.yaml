@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does the derivative of f at a point measure?"
+    choices:
+      - "The slope of the tangent line there"
+      - "The area under the curve up to there"
+      - "The average value of f near there"
+      - "The distance from the curve to the x-axis"
+    answer: 0
+    explain: "How fast the output changes per unit input, at that point."
+  - id: q2
+    type: mcq
+    prompt: "What is the derivative of √x?"
+    choices:
+      - "½·x^(−½)"
+      - "2·x^(−½)"
+      - "x^(−½)/4"
+      - "½·x^(+½)"
+    answer: 0
+    explain: "√x = x^½; the power rule gives ½·x^(½−1)."
+  - id: q3
+    type: mcq
+    prompt: "Height rises 2 units per unit weight; shoe size rises 0.25 per unit height. How fast does shoe size change with weight?"
+    choices:
+      - "0.5 per unit weight"
+      - "2.25 per unit weight"
+      - "8 per unit weight"
+      - "0.125 per unit weight"
+    answer: 0
+    explain: "dS/dW = dS/dH · dH/dW = 0.25 · 2."
+  - id: q4
+    type: mcq
+    prompt: "Which rule gives the derivative of f(x)·g(x)?"
+    choices:
+      - "f′·g + f·g′"
+      - "f′·g′"
+      - "f′·g − f·g′"
+      - "(f′·g − f·g′) / g²"
+    answer: 0
+    explain: "The product rule; the last option is the quotient rule."
+  - id: q5
+    type: short
+    prompt: "For y = weight², what is dy/dweight at weight = 3?"
+    answer: ["6", "6.0"]
+    explain: "Power rule: 2·weight = 6."

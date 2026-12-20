@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the effective reduction of MSELoss(size_average=False, reduce=False, reduction='sum')?"
+    choices:
+      - "'none': the old arguments override reduction"
+      - "'sum': the newest argument always wins"
+      - "'mean': conflicting arguments fall back to default"
+      - "It raises an error for conflicting arguments"
+    answer: 0
+    explain: "PyTorch warns and derives the reduction from size_average and reduce."
+  - id: q2
+    type: mcq
+    prompt: "Why did the unreduced loss go unnoticed in the notebook?"
+    choices:
+      - "With one example, the unreduced loss has one element"
+      - "PyTorch reduces the loss inside backward()"
+      - "SGD sums the loss before each step"
+      - "MSELoss ignores reduction on the CPU"
+    answer: 0
+    explain: "With two examples, backward() would fail on a non-scalar loss."
+  - id: q3
+    type: mcq
+    prompt: "With seed 0 and input 1.0, both first-layer ReLUs output 0. Which weights get nonzero gradients?"
+    choices:
+      - "Only the output layer's weights"
+      - "Only the first layer's weights"
+      - "All three layers' weights"
+      - "None of the weights"
+    answer: 0
+    explain: "The second layer sees zeros, and the first layer sits on ReLU's flat part."
+  - id: q4
+    type: mcq
+    prompt: "What replaced torch.autograd.Variable?"
+    choices:
+      - "Plain tensors with requires_grad=True"
+      - "torch.nn.Parameter for every input tensor"
+      - "torch.Variable2 with the same interface"
+      - "NumPy arrays wrapped by torch.from_numpy"
+    answer: 0
+    explain: "Since PyTorch 0.4, tensors track gradients themselves."
+  - id: q5
+    type: short
+    prompt: "What name is given to ReLU units whose input is negative for every example, so they never update? (two words)"
+    answer: ["dead ReLUs", "dead relu", "dead ReLU", "dead units", "dying ReLU", "dead neurons"]
+    explain: "Remedies: other seeds, varied inputs, leaky ReLU, nonzero biases."

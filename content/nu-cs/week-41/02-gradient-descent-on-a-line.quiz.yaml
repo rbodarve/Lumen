@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The slope of the SSE at intercept 0 is −5.70 and the learning rate is 0.1. What is the new intercept?"
+    choices:
+      - "0.570"
+      - "−0.570"
+      - "5.70"
+      - "0.057"
+    answer: 0
+    explain: "New = old − learning rate × slope = 0 − (−0.570)."
+  - id: q2
+    type: mcq
+    prompt: "Why do the steps get smaller as gradient descent approaches the minimum?"
+    choices:
+      - "The slope of the loss shrinks, and step = rate × slope"
+      - "The algorithm does more calculations near the minimum"
+      - "The learning rate is lowered automatically each step"
+      - "Fewer data points are used near the minimum"
+    answer: 0
+    explain: "Each step costs the same; only its size changes."
+  - id: q3
+    type: mcq
+    prompt: "What is dSSE/d(slope) for the line intercept + slope·weight?"
+    choices:
+      - "Σ −2(observed − predicted)·weight"
+      - "Σ −2(observed − predicted)"
+      - "Σ 2(observed − predicted)·slope"
+      - "Σ (observed − predicted)²·weight"
+    answer: 0
+    explain: "The inner derivative of the prediction with respect to the slope is the weight."
+  - id: q4
+    type: mcq
+    prompt: "Why is 'minimum step size 0.001' not a universal rule?"
+    choices:
+      - "Whether 0.001 is small depends on the scale of the parameter"
+      - "Gradient descent never reaches step sizes below 0.01"
+      - "The minimum step size must equal the learning rate"
+      - "Modern libraries forbid tolerances below 0.01"
+    answer: 0
+    explain: "Tiny for a parameter near 1,000, large for one near 0.0001."
+  - id: q5
+    type: short
+    prompt: "Fitting both parameters, what slope does the least-squares line reach on the deck's data? (two decimals)"
+    answer: ["0.64"]
+    explain: "0.641, almost the 0.64 the deck fixed."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "dSSE/d(intercept)"
+    back: "Σ −2(observed − predicted)."
+  - id: c2
+    front: "dSSE/d(slope)"
+    back: "Σ −2(observed − predicted)·x."
+  - id: c3
+    front: "Why steps shrink"
+    back: "Step = learning rate × slope, and the slope goes to 0 near a smooth minimum."
+  - id: c4
+    front: "Cost of one gradient descent step"
+    back: "The same every step: one pass over the data."
+  - id: c5
+    front: "Stop rules"
+    back: "Step size below a tolerance, or a maximum number of steps; scale both to the problem."
+  - id: c6
+    front: "Deck's line after fitting both parameters"
+    back: "Intercept 0.949, slope 0.641."

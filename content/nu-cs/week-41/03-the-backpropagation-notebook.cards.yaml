@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Notebook network"
+    back: "Linear(1,2) → ReLU → Linear(2,2) → ReLU → Linear(2,1); one example, input 1, target 1."
+  - id: c2
+    front: "Old size_average/reduce arguments"
+    back: "Override reduction; reduce=False means no reduction."
+  - id: c3
+    front: "Variable in modern PyTorch"
+    back: "Not needed since 0.4; use tensors with requires_grad=True."
+  - id: c4
+    front: "Dead ReLUs at initialisation"
+    back: "Negative input for every example: zero output, zero gradient, no learning."
+  - id: c5
+    front: "Notebook's losses over two epochs"
+    back: "2.90 then 2.77, all from the output layer."
+  - id: c6
+    front: "retain_graph=True"
+    back: "Only needed to call backward twice on one graph; not in a normal loop."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Derivative"
+    back: "Slope of the tangent line: rate of change of output per unit input at a point."
+  - id: c2
+    front: "Central difference"
+    back: "f′(x) ≈ (f(x+h) − f(x−h)) / 2h."
+  - id: c3
+    front: "Power rule"
+    back: "(xⁿ)′ = n·xⁿ⁻¹; also for roots, e.g. √x = x^½."
+  - id: c4
+    front: "Product and quotient rules"
+    back: "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²."
+  - id: c5
+    front: "Chain rule"
+    back: "(f(g(x)))′ = f′(g(x))·g′(x): multiply the local slopes."
+  - id: c6
+    front: "Chain rule and backpropagation"
+    back: "The slope of the loss for a weight is the product of local slopes from that weight to the loss."
