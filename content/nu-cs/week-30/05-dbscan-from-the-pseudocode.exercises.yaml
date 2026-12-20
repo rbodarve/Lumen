@@ -1,0 +1,141 @@
+exercises:
+  - id: e1
+    title: DBSCAN from the pseudocode
+    minutes: 20
+    prompt: |
+      Write `dbscan(X, eps, min_pts)` with NumPy, following the lecture's pseudocode. Return an integer label per
+      row: clusters numbered 0, 1, 2 … in the order they are started, and -1 for noise. A point is core if at
+      least `min_pts` points, itself included, lie within `eps`. A point first marked noise must still join a
+      cluster later if a core point reaches it.
+    starter: |
+      import numpy as np
+
+
+      def dbscan(X, eps, min_pts):
+          X = np.asarray(X, float)
+          d = np.sqrt(((X[:, None] - X[None]) ** 2).sum(axis=2))
+          nbrs = [np.flatnonzero(row <= eps) for row in d]
+          labels = np.full(len(X), -1)
+          c = -1
+          for p in range(len(X)):
+              if labels[p] != -1 or len(nbrs[p]) < min_pts:
+                  continue
+              c += 1
+              for q in nbrs[p]:
+                  labels[q] = c
+          return labels
+    checks:
+      - name: "matches scikit-learn on blobs"
+        code: |
+          import numpy as np
+          from sklearn.cluster import DBSCAN
+          from sklearn.metrics import adjusted_rand_score
+          rng = np.random.default_rng(0)
+          X = np.r_[rng.normal(0, 0.3, (60, 2)), rng.normal([3, 0], 0.3, (60, 2)), rng.uniform(-2, 5, (15, 2))]
+          mine = np.asarray(student.dbscan(X, 0.4, 5))
+          ref = DBSCAN(eps=0.4, min_samples=5).fit_predict(X)
+          assert set((mine == -1).nonzero()[0]) == set((ref == -1).nonzero()[0])
+          assert adjusted_rand_score(ref, mine) > 0.99
+      - name: "a chain is one cluster"
+        code: |
+          import numpy as np
+          X = [[i * 0.5, 0] for i in range(10)]
+          lab = np.asarray(student.dbscan(X, 0.6, 3))
+          assert len(set(lab.tolist())) == 1 and lab[0] == 0
+      - name: "early noise becomes border"
+        code: |
+          import numpy as np
+          X = [[0, 0], [0.5, 0], [1.0, 0], [1.1, 0], [1.2, 0]]
+          lab = np.asarray(student.dbscan(X, 0.55, 3))
+          assert lab.tolist() == [0, 0, 0, 0, 0]
+    hints:
+      - "Expand from each core point with a queue: when a neighbour is core, append its neighbours too."
+      - "Track visited points separately from labels, so a point marked noise can still be labelled later."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def dbscan(X, eps, min_pts):
+          X = np.asarray(X, float)
+          d = np.sqrt(((X[:, None] - X[None]) ** 2).sum(axis=2))
+          nbrs = [np.flatnonzero(row <= eps) for row in d]
+          labels = np.full(len(X), -1)
+          visited = np.zeros(len(X), bool)
+          c = -1
+          for p in range(len(X)):
+              if visited[p]:
+                  continue
+              visited[p] = True
+              if len(nbrs[p]) < min_pts:
+                  continue
+              c += 1
+              labels[p] = c
+              queue = list(nbrs[p])
+              i = 0
+              while i < len(queue):
+                  q = queue[i]
+                  i += 1
+                  if not visited[q]:
+                      visited[q] = True
+                      if len(nbrs[q]) >= min_pts:
+                          queue.extend(nbrs[q])
+                  if labels[q] == -1:
+                      labels[q] = c
+          return labels
+      ```
+      The starter labels only the direct neighbours of each core point and never follows chains, so one long chain
+      becomes several clusters.
+
+  - id: e2
+    title: Is q reachable from p?
+    minutes: 15
+    prompt: |
+      Write `reachable(X, eps, min_pts, p, q)`. Return True if row q is density-reachable from row p: a chain of
+      direct steps exists from p to q, where every step starts at a core point (at least `min_pts` points, itself
+      included, within `eps`). A point is reachable from itself only if it is core.
+    starter: |
+      import numpy as np
+
+
+      def reachable(X, eps, min_pts, p, q):
+          X = np.asarray(X, float)
+          return bool(np.linalg.norm(X[p] - X[q]) <= eps)
+    checks:
+      - name: "one-way from core to border"
+        code: |
+          X = [[0, 0], [0.1, 0], [0.2, 0], [0.7, 0]]
+          assert student.reachable(X, 0.55, 3, 0, 3) is True
+          assert student.reachable(X, 0.55, 3, 3, 0) is False
+      - name: "along a chain"
+        code: |
+          X = [[i * 0.5, 0] for i in range(8)]
+          assert student.reachable(X, 0.6, 3, 1, 7) is True
+          assert student.reachable(X, 0.6, 3, 0, 1) is False
+    hints:
+      - "Do a breadth-first search from p, but only expand from points that are core."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def reachable(X, eps, min_pts, p, q):
+          X = np.asarray(X, float)
+          d = np.sqrt(((X[:, None] - X[None]) ** 2).sum(axis=2))
+          core = (d <= eps).sum(axis=1) >= min_pts
+          if not core[p]:
+              return False
+          seen, queue = {p}, [p]
+          while queue:
+              a = queue.pop()
+              for b in np.flatnonzero(d[a] <= eps):
+                  b = int(b)
+                  if b == q:
+                      return True
+                  if b not in seen and core[b]:
+                      seen.add(b)
+                      queue.append(b)
+          return False
+      ```
+      The starter tests only distance, which is symmetric. Reachability is one-way: a border point lies within eps of
+      a core point but cannot start a step back.

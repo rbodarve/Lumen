@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Two careful annotators often disagree on a film's genre. What does that mean for cluster-genre scores?"
+    choices:
+      - "Even a perfect clustering cannot reach a purity or NMI of 1"
+      - "Purity and NMI become unreliable only for small datasets"
+      - "The clustering should use the genre labels as an input feature"
+      - "Disagreement cancels out, so the scores are unaffected"
+    answer: 0
+    explain: "Label noise caps how well any clustering can agree with the labels."
+  - id: q2
+    type: mcq
+    prompt: "The colour thesis studies 20 hand-picked posters in four genres. How should a machine learning paper use it?"
+    choices:
+      - "As a source of testable hypotheses about genre colours"
+      - "As evidence that each genre has a fixed colour scheme"
+      - "As a labelled dataset for training a poster classifier"
+      - "As a reason to drop colour features from the study"
+    answer: 0
+    explain: "Twenty chosen posters suggest patterns; thousands of measured posters can test them."
+  - id: q3
+    type: mcq
+    prompt: "Which thesis claim can a poster's mean red, green and blue values test?"
+    choices:
+      - "Romantic comedy posters are lighter than science fiction posters"
+      - "Science fiction posters use warm accents on their text"
+      - "Action posters have strong contrast between figure and background"
+      - "Animation posters place characters in nature scenes"
+    answer: 0
+    explain: "Means capture overall lightness and tint, not accents, contrast or content."
+  - id: q4
+    type: mcq
+    prompt: "In a permutation test of lightness between two genres, what do you shuffle?"
+    choices:
+      - "The genre labels of the posters"
+      - "The pixels inside each poster"
+      - "The order of the colour channels"
+      - "The posters within each genre"
+    answer: 0
+    explain: "Shuffled labels show the differences that arise when genre has no effect."
+  - id: q5
+    type: mcq
+    prompt: "A paper describes a proposed system and reports no results. What can you cite it for?"
+    choices:
+      - "As an example of a planned approach"
+      - "As evidence that its method reaches high accuracy"
+      - "As a baseline score for your own experiments"
+      - "As proof that the IMDb dataset is suitable"
+    answer: 0
+    explain: "Without results, it supports only that the approach was proposed."

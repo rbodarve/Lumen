@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Genre classification (genre guide)"
+    back: "Grouping by shared subject, format, style or purpose; depends on purpose; labels are inconsistent."
+  - id: c2
+    front: "Label noise and cluster scores"
+    back: "If annotators disagree, even a perfect clustering scores below 1 on purity or NMI."
+  - id: c3
+    front: "Qualitative design study in an ML review"
+    back: "A source of hypotheses to test on many posters, not evidence that a pattern holds."
+  - id: c4
+    front: "Permutation test"
+    back: "Shuffle the group labels, recompute the statistic, and count shuffles at least as extreme as the real one."
+  - id: c5
+    front: "What mean colours miss"
+    back: "Accents, contrast and layout; a dark poster with a bright figure can match a mid-grey one."

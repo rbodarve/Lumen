@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Label separation (one row per genre)"
+    back: "Turns multi-label into contradicting single labels; a random row split leaks images."
+  - id: c2
+    front: "Split by group"
+    back: "Keep all rows of one poster on one side: GroupShuffleSplit or GroupKFold."
+  - id: c3
+    front: "SMOTE on images"
+    back: "Interpolates pixels into blended ghost images. Prefer class weights or augmentation."
+  - id: c4
+    front: "Chance level for k balanced classes"
+    back: "About 1/k for macro recall; report it next to every macro score."
+  - id: c5
+    front: "Time-and-platform test set"
+    back: "Newer posters from another source test generalization beyond a random split."

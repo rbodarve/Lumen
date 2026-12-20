@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Each poster is copied once per genre, then rows are split at random 70/30. What is the main problem?"
+    choices:
+      - "The same image appears in training and validation"
+      - "The validation set becomes too small for six classes"
+      - "Rare genres disappear from the training set"
+      - "Each image is resized twice and loses detail"
+    answer: 0
+    explain: "Split by poster with a group splitter such as GroupShuffleSplit."
+  - id: q2
+    type: mcq
+    prompt: "One image appears twice, labelled action and comedy. A model outputs one class per image. Its best accuracy on these two rows?"
+    choices:
+      - "50%"
+      - "100%"
+      - "0%"
+      - "It depends on the learning rate"
+    answer: 0
+    explain: "One prediction can match only one of the two contradicting labels."
+  - id: q3
+    type: mcq
+    prompt: "What does SMOTE produce when applied to raw poster pixels?"
+    choices:
+      - "Cross-faded blends of two posters that no designer made"
+      - "Flipped and cropped copies of existing posters"
+      - "New posters drawn from a generative model of the genre"
+      - "Exact duplicates of posters from the smallest class"
+    answer: 0
+    explain: "It interpolates between neighbours; use class weights or real augmentation instead."
+  - id: q4
+    type: short
+    prompt: "Six classes. What macro recall does uniform random guessing score, roughly? (a percentage, number only)"
+    answer: ["17", "16.7", "17%"]
+    explain: "1/6 ≈ 17%, so models at 17% to 18% are at chance."
+  - id: q5
+    type: mcq
+    prompt: "Which part of the paper's design is worth keeping?"
+    choices:
+      - "Testing on 2022-2023 streaming posters from a different source"
+      - "Oversampling with SMOTE after reducing the data"
+      - "Splitting rows at random after label separation"
+      - "Reporting the best model under two different names"
+    answer: 0
+    explain: "A time-and-platform test checks generalization beyond a random split."

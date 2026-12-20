@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Directly density-reachable"
+    back: "q is in the eps-neighbourhood of a core point p. One-way: border points cannot start a step."
+  - id: c2
+    front: "Density-connected"
+    back: "p and q are both density-reachable from some point o. Symmetric; defines DBSCAN clusters."
+  - id: c3
+    front: "Noise in the DBSCAN pseudocode"
+    back: "Provisional: a noise point can later join a cluster as a border point."
+  - id: c4
+    front: "Coding expandCluster"
+    back: "Walk a list by index and append to it; the neighbourhood queue grows during the loop."
+  - id: c5
+    front: "DBSCAN with clusters of different density"
+    back: "No single eps works. HDBSCAN (scikit-learn 1.3+) uses all density levels and a minimum cluster size."

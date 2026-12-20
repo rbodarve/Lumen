@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "q is a border point in the neighbourhood of core point p. Which statement holds?"
+    choices:
+      - "q is directly density-reachable from p, but p is not reachable from q"
+      - "p and q are each directly density-reachable from the other"
+      - "Neither point is density-reachable from the other"
+      - "p is reachable from q because q lies within eps of p"
+    answer: 0
+    explain: "Only a core point can start a reachability step, so the relation is one-way."
+  - id: q2
+    type: mcq
+    prompt: "Why does DBSCAN define clusters by density-connectedness instead of density-reachability?"
+    choices:
+      - "Connectedness is symmetric, which a cluster relation needs"
+      - "Connectedness is faster to compute on large data"
+      - "Reachability is only defined for border points"
+      - "Connectedness ignores the eps radius entirely"
+    answer: 0
+    explain: "Two points are connected if both are reachable from some common point."
+  - id: q3
+    type: mcq
+    prompt: "In the pseudocode, a point is marked noise early. Later a core point's neighbourhood contains it. What happens?"
+    choices:
+      - "It joins that cluster as a border point"
+      - "It stays noise, because noise labels are final"
+      - "It is queried again and may become a core point"
+      - "It starts a new cluster of its own"
+    answer: 0
+    explain: "It was already visited, but the 'not yet in a cluster' test adds it."
+  - id: q4
+    type: mcq
+    prompt: "Two dense blobs sit close together and a sparse blob lies far away. What does a single eps do?"
+    choices:
+      - "Small eps fragments the sparse blob; large eps merges the dense pair"
+      - "Any eps between the two densities finds all three blobs"
+      - "Large eps marks the dense blobs as noise"
+      - "Small eps merges all three blobs into one cluster"
+    answer: 0
+    explain: "No eps gives three clusters; HDBSCAN handles varying density."
+  - id: q5
+    type: mcq
+    prompt: "One slide says a core point has more than MinPts points within eps; the pseudocode marks noise below MinPts. Which rule ran?"
+    choices:
+      - "At least MinPts, as in the pseudocode"
+      - "More than MinPts, as on the slide"
+      - "Exactly MinPts, the boundary case"
+      - "Neither: the count excludes the point itself"
+    answer: 0
+    explain: "regionQuery includes the point itself, and fewer than MinPts means noise."
