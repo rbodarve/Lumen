@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A book can have several authors and an author several books. How is this stored relationally?"
+    choices:
+      - "A junction table with a foreign key to each side"
+      - "An Author column in Book holding a comma-separated list"
+      - "A BookID column in Author"
+      - "Two Author columns in Book"
+    answer: 0
+    explain: "Many-to-many needs its own table, e.g. BookAuthor(isbn, author_id)."
+  - id: q2
+    type: mcq
+    prompt: "The model says a book is published by a publisher, but Book has no publisher column. What is missing?"
+    choices:
+      - "A publisher_id foreign key in Book"
+      - "A book_isbn foreign key in Publisher"
+      - "An index on Publisher.name"
+      - "A junction table between Book and Publisher"
+    answer: 0
+    explain: "One publisher, many books: the foreign key goes on the many side."
+  - id: q3
+    type: mcq
+    prompt: "Why is an extra index on Book.ISBN pointless when ISBN is the primary key?"
+    choices:
+      - "The primary key is already indexed automatically"
+      - "Text columns can never be indexed in any DBMS"
+      - "Indexes only work on foreign keys"
+      - "ISBNs are always too short to index"
+    answer: 0
+    explain: "A duplicate index costs space and slows inserts."
+  - id: q4
+    type: mcq
+    prompt: "In Python's sqlite3, PRAGMA foreign_keys = ON is run after an INSERT on the same connection. What happens?"
+    choices:
+      - "It is silently ignored because a transaction is open"
+      - "It raises an error saying a transaction is open"
+      - "It checks all existing rows and deletes orphans"
+      - "It turns on enforcement for all other connections"
+    answer: 0
+    explain: "Run it right after connecting."
+  - id: q5
+    type: multi
+    prompt: "Which changes does the lesson make to the library model?"
+    choices:
+      - "Add a BookAuthor junction table"
+      - "Add publisher_id to Book"
+      - "Remove the Author column from Book"
+      - "Store the loan date inside Book"
+    answer: [0, 1, 2]
+    explain: "It also suggests a Copy table if the library owns several copies."

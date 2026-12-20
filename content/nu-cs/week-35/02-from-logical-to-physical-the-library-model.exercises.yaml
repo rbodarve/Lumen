@@ -1,0 +1,95 @@
+exercises:
+  - id: e1
+    title: Books with more than one author
+    minutes: 12
+    prompt: |
+      Write `multi_author_titles(con)`. The connection has the lesson's tables `book(isbn, title, ...)`,
+      `author(id, name)` and `book_author(isbn, author_id)`. Return a sorted list of the titles of books with two or
+      more authors.
+    starter: |
+      def multi_author_titles(con):
+          return sorted(t for (t,) in con.execute("SELECT title FROM book"))
+    checks:
+      - name: "one book with two authors"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE author (id INTEGER PRIMARY KEY, name TEXT);
+          CREATE TABLE book (isbn TEXT PRIMARY KEY, title TEXT);
+          CREATE TABLE book_author (isbn TEXT, author_id INTEGER, PRIMARY KEY (isbn, author_id));
+          INSERT INTO author VALUES (1, 'Coronel'), (2, 'Morris'), (3, 'Codd');
+          INSERT INTO book VALUES ('9781337627900', 'Database Systems'), ('0201141922', 'The Relational Model');
+          INSERT INTO book_author VALUES ('9781337627900', 1), ('9781337627900', 2), ('0201141922', 3);
+          """)
+          assert student.multi_author_titles(con) == ["Database Systems"]
+    hints:
+      - "JOIN book with book_author, GROUP BY the book, and keep groups with HAVING COUNT(*) >= 2."
+    solution: |
+      ```python
+      def multi_author_titles(con):
+          rows = con.execute("""
+              SELECT b.title FROM book b JOIN book_author ba ON ba.isbn = b.isbn
+              GROUP BY b.isbn HAVING COUNT(*) >= 2 ORDER BY b.title""")
+          return [t for (t,) in rows]
+      ```
+      With a single Author column in Book, this question could only be answered by parsing text.
+
+  - id: e2
+    title: Turn foreign keys on at the right time
+    minutes: 10
+    prompt: |
+      Write `connect(path)`. Return an `sqlite3` connection to `path` with foreign-key enforcement on. Then write
+      `add_link(con, isbn, author_id)` that inserts a row into `book_author` and commits. An insert that refers to a
+      missing book or author must raise `sqlite3.IntegrityError`.
+    starter: |
+      import sqlite3
+
+
+      def connect(path):
+          return sqlite3.connect(path)
+
+
+      def add_link(con, isbn, author_id):
+          con.execute("INSERT INTO book_author VALUES (?, ?)", (isbn, author_id))
+          con.execute("PRAGMA foreign_keys = ON")
+          con.commit()
+    checks:
+      - name: "orphan link rejected"
+        code: |
+          import sqlite3
+          con = student.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE author (id INTEGER PRIMARY KEY, name TEXT);
+          CREATE TABLE book (isbn TEXT PRIMARY KEY, title TEXT);
+          CREATE TABLE book_author (isbn TEXT REFERENCES book(isbn), author_id INTEGER REFERENCES author(id),
+                                    PRIMARY KEY (isbn, author_id));
+          INSERT INTO author VALUES (1, 'Codd');
+          INSERT INTO book VALUES ('0201141922', 'The Relational Model');
+          """)
+          student.add_link(con, "0201141922", 1)
+          try:
+              student.add_link(con, "0201141922", 99)
+          except sqlite3.IntegrityError:
+              pass
+          else:
+              raise AssertionError("link to a missing author accepted")
+    hints:
+      - "The pragma belongs in connect, before any statement opens a transaction."
+    solution: |
+      ```python
+      import sqlite3
+
+
+      def connect(path):
+          con = sqlite3.connect(path)
+          con.execute("PRAGMA foreign_keys = ON")
+          return con
+
+
+      def add_link(con, isbn, author_id):
+          con.execute("INSERT INTO book_author VALUES (?, ?)", (isbn, author_id))
+          con.commit()
+      ```
+      In the starter, the pragma runs after the INSERT has opened a transaction, so SQLite ignores it without any
+      error, and the orphan row is accepted.

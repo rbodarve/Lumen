@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which level of data model is written for one specific DBMS, with exact data types and indexes?"
+    choices:
+      - "Physical"
+      - "Logical"
+      - "Conceptual"
+      - "Representational"
+    answer: 0
+    explain: "Logical is DBMS-independent; conceptual is for business readers."
+  - id: q2
+    type: mcq
+    prompt: "A student takes many courses, and each course has many students. What is the cardinality?"
+    choices:
+      - "Many-to-many"
+      - "One-to-many"
+      - "One-to-one"
+      - "Many-to-one"
+    answer: 0
+    explain: "Ask the question in both directions."
+  - id: q3
+    type: mcq
+    prompt: "A customer can have several addresses. Where does the foreign key go?"
+    choices:
+      - "In Address, referring to Customer"
+      - "In Customer, referring to Address"
+      - "In both tables, referring to each other"
+      - "In neither; addresses need no key"
+    answer: 0
+    explain: "In a one-to-many relationship the foreign key is on the many side."
+  - id: q4
+    type: mcq
+    prompt: "Why should a table store date of birth but not age?"
+    choices:
+      - "Age is derived and goes stale; both can disagree"
+      - "Age cannot be stored as an integer"
+      - "Dates of birth are not allowed in relational tables"
+      - "Age takes more storage space than a date"
+    answer: 0
+    explain: "The deck's own example lists people born a month apart as 22, 23 and 24."
+  - id: q5
+    type: multi
+    prompt: "Which business rules can a database constraint enforce directly?"
+    choices:
+      - "Price is never negative"
+      - "No two customers share an email"
+      - "Every order belongs to an existing customer"
+      - "Cancel only before shipping, unless a manager approves"
+    answer: [0, 1, 2]
+    explain: "The last rule depends on workflow state and a role, so it goes in the application."

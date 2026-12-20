@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Three levels of a data model"
+    back: "Conceptual (business), logical (DBMS-independent detail), physical (one DBMS)."
+  - id: c2
+    front: "Foreign key in a one-to-many relationship"
+    back: "Goes on the many side."
+  - id: c3
+    front: "Derived attribute"
+    back: "Computable from other data, e.g. age from date of birth; usually not stored."
+  - id: c4
+    front: "Business rule"
+    back: "A precise statement of policy about the data, enforced by a constraint where possible."
+  - id: c5
+    front: "What a key identifies"
+    back: "A row (record), not a field."

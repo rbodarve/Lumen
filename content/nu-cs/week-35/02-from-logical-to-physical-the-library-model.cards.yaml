@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Junction table"
+    back: "Resolves a many-to-many: one row per pair, a foreign key to each side, the pair as key."
+  - id: c2
+    front: "Automatic indexes"
+    back: "Primary keys (and UNIQUE columns) are indexed already; index foreign keys yourself."
+  - id: c3
+    front: "SQLite foreign keys"
+    back: "Enforced only after PRAGMA foreign_keys = ON, run outside any transaction."
+  - id: c4
+    front: "Checking a logical model"
+    back: "Every stated relationship must have a foreign key or junction table to store it."
+  - id: c5
+    front: "Copy vs title"
+    back: "A loan is of one copy; several copies share an ISBN."

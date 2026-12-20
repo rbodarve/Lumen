@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Hierarchical model"
+    back: "Tree, one parent per child (IMS); many-to-many needs copies."
+  - id: c2
+    front: "Network model"
+    back: "Records with several parents linked by pointers (CODASYL); navigational queries."
+  - id: c3
+    front: "Relational model"
+    back: "Codd 1970: tables linked by key values; declarative queries; data independence."
+  - id: c4
+    front: "Star schema"
+    back: "Fact table of measures with a foreign key to each dimension table."
+  - id: c5
+    front: "ER modelling"
+    back: "Chen 1976: a conceptual design notation, translated into a storage model."

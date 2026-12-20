@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Flatten a hierarchy into rows
+    minutes: 12
+    prompt: |
+      Write `to_tables(tree)`. `tree` maps customer id to a dict that maps order id to a list of lines, each
+      `{"sku": ..., "price": ...}`. Return `(product, order_line)`: `product` maps each sku to its price, and
+      `order_line` is a sorted list of `(customer, order, sku)` tuples. If the same sku appears with two different
+      prices, raise `ValueError`, because the copies disagree.
+    starter: |
+      def to_tables(tree):
+          product, order_line = {}, []
+          for c, orders in tree.items():
+              for o, lines in orders.items():
+                  for line in lines:
+                      product[line["sku"]] = line["price"]
+                      order_line.append((c, o, line["sku"]))
+          return product, order_line
+    checks:
+      - name: "consistent copies"
+        code: |
+          tree = {"c2": {"o3": [{"sku": "P9", "price": 300}]},
+                  "c1": {"o1": [{"sku": "M1", "price": 900}], "o2": [{"sku": "M1", "price": 900}]}}
+          product, lines = student.to_tables(tree)
+          assert product == {"M1": 900, "P9": 300}
+          assert lines == [("c1", "o1", "M1"), ("c1", "o2", "M1"), ("c2", "o3", "P9")]
+      - name: "copies that disagree"
+        code: |
+          tree = {"c1": {"o1": [{"sku": "M1", "price": 900}], "o2": [{"sku": "M1", "price": 850}]}}
+          try:
+              student.to_tables(tree)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("inconsistent copies accepted")
+    hints:
+      - "Before storing a price, check whether the sku is already known with a different one."
+    solution: |
+      ```python
+      def to_tables(tree):
+          product, order_line = {}, []
+          for c, orders in tree.items():
+              for o, lines in orders.items():
+                  for line in lines:
+                      sku, price = line["sku"], line["price"]
+                      if product.get(sku, price) != price:
+                          raise ValueError(f"{sku} has two prices")
+                      product[sku] = price
+                      order_line.append((c, o, sku))
+          return product, sorted(order_line)
+      ```
+      The starter keeps whichever price it saw last, so the disagreement between copies disappears silently.
+
+  - id: e2
+    title: A small star schema
+    minutes: 12
+    prompt: |
+      Write `revenue_by(facts, dim, attr)`. `facts` is a list of dicts with `product_id`, `qty` and `unit_price`.
+      `dim` maps product_id to a dict of attributes, for example `{"category": "Games"}`. Return a dict from each
+      value of `dim[...][attr]` to the total revenue (qty times unit_price) of its facts, sorted by key.
+    starter: |
+      def revenue_by(facts, dim, attr):
+          out = {}
+          for f in facts:
+              out[f["product_id"]] = out.get(f["product_id"], 0) + f["qty"]
+          return out
+    checks:
+      - name: "revenue per category"
+        code: |
+          dim = {1: {"category": "Peripherals"}, 2: {"category": "Games"}, 3: {"category": "Peripherals"}}
+          facts = [{"product_id": 1, "qty": 2, "unit_price": 900}, {"product_id": 2, "qty": 1, "unit_price": 2500},
+                   {"product_id": 3, "qty": 3, "unit_price": 300}]
+          assert student.revenue_by(facts, dim, "category") == {"Games": 2500, "Peripherals": 2700}
+          assert list(student.revenue_by(facts, dim, "category")) == ["Games", "Peripherals"]
+    hints:
+      - "Look up each fact's dimension row, read the attribute, and add qty * unit_price."
+    solution: |
+      ```python
+      def revenue_by(facts, dim, attr):
+          out = {}
+          for f in facts:
+              key = dim[f["product_id"]][attr]
+              out[key] = out.get(key, 0) + f["qty"] * f["unit_price"]
+          return dict(sorted(out.items()))
+      ```
+      The lookup `dim[f["product_id"]]` is the fact table's foreign key at work: dimensional models are full of
+      relationship links.

@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does a many-to-many relationship fit badly in the hierarchical model?"
+    choices:
+      - "Each child has one parent, so shared records must be copied"
+      - "Trees cannot store any numeric values"
+      - "Hierarchies allow only one record in the whole database"
+      - "Pointers are forbidden in hierarchical systems"
+    answer: 0
+    explain: "A product in many orders is copied into each order's subtree."
+  - id: q2
+    type: mcq
+    prompt: "What did the relational model change compared with the network model?"
+    choices:
+      - "Rows are linked by matching values, not stored pointers"
+      - "It removed keys from the database entirely"
+      - "It stored all data as one large tree"
+      - "It required programs to walk records one by one"
+    answer: 0
+    explain: "Queries say what, and the DBMS chooses how."
+  - id: q3
+    type: mcq
+    prompt: "Why is ER not a DBMS data model in the same sense as relational?"
+    choices:
+      - "It is a design notation, later mapped to storage"
+      - "It was never published in any journal or paper"
+      - "It is only ever used for graph databases"
+      - "It cannot show relationships between entities"
+    answer: 0
+    explain: "No DBMS stores data in ER form."
+  - id: q4
+    type: mcq
+    prompt: "Which statement about object-oriented and object-relational databases is correct?"
+    choices:
+      - "Object-relational extends relational; OODBMSs are rivals"
+      - "OODBMSs extend the relational model with methods"
+      - "Both are types of graph database with methods"
+      - "Object-relational systems cannot store any tables"
+    answer: 0
+    explain: "PostgreSQL is the usual object-relational example."
+  - id: q5
+    type: multi
+    prompt: "Which belong to the NoSQL family?"
+    choices:
+      - "Document stores"
+      - "Key-value stores"
+      - "Graph databases"
+      - "Hierarchical IMS"
+    answer: [0, 1, 2]
+    explain: "IMS predates NoSQL by decades."

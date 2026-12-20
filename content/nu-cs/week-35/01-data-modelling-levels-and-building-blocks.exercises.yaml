@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Business rules as constraints
+    minutes: 15
+    prompt: |
+      Write `create_schema(con)` for an `sqlite3` connection. Create `customer(id INTEGER PRIMARY KEY, email TEXT)`
+      and `orders(id INTEGER PRIMARY KEY, customer_id INTEGER, total REAL, status TEXT)` so that these rules hold:
+      every customer's email is present and unique; every order has a customer that exists; totals are never
+      negative; a new order's status is 'To Approve' when none is given. Turn on foreign-key enforcement in the
+      function.
+    starter: |
+      def create_schema(con):
+          con.execute("CREATE TABLE customer (id INTEGER PRIMARY KEY, email TEXT)")
+          con.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total REAL, status TEXT)")
+    checks:
+      - name: "valid rows and the default"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          student.create_schema(con)
+          con.execute("INSERT INTO customer (id, email) VALUES (1, 'a@x.ph')")
+          con.execute("INSERT INTO orders (id, customer_id, total) VALUES (1, 1, 850)")
+          assert con.execute("SELECT status FROM orders").fetchone() == ("To Approve",)
+      - name: "each rule rejects a bad row"
+        code: |
+          import sqlite3
+          bad = ["INSERT INTO customer (id, email) VALUES (2, NULL)",
+                 "INSERT INTO customer (id, email) VALUES (3, 'a@x.ph')",
+                 "INSERT INTO orders (customer_id, total) VALUES (99, 10)",
+                 "INSERT INTO orders (customer_id, total) VALUES (NULL, 10)",
+                 "INSERT INTO orders (customer_id, total) VALUES (1, -5)"]
+          for sql in bad:
+              con = sqlite3.connect(":memory:")
+              student.create_schema(con)
+              con.execute("INSERT INTO customer (id, email) VALUES (1, 'a@x.ph')")
+              try:
+                  con.execute(sql)
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError("accepted: " + sql)
+    hints:
+      - "Run PRAGMA foreign_keys = ON before creating anything, outside any transaction."
+      - "NOT NULL UNIQUE, NOT NULL REFERENCES, CHECK and DEFAULT cover the four rules."
+    solution: |
+      ```python
+      def create_schema(con):
+          con.execute("PRAGMA foreign_keys = ON")
+          con.execute("CREATE TABLE customer (id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE)")
+          con.execute("""CREATE TABLE orders (
+              id INTEGER PRIMARY KEY,
+              customer_id INTEGER NOT NULL REFERENCES customer(id),
+              total REAL CHECK (total >= 0),
+              status TEXT DEFAULT 'To Approve')""")
+      ```
+      SQLite enforces foreign keys only when the pragma is on for that connection. A `REFERENCES` clause alone is
+      silently ignored, which is why the check tries an order for customer 99.
+
+  - id: e2
+    title: Age, computed instead of stored
+    minutes: 10
+    prompt: |
+      Write `age(dob, on)`. Both are ISO date strings ("YYYY-MM-DD"). Return the age in whole years on the date
+      `on`. A person is one year older on their birthday, not before.
+    starter: |
+      def age(dob, on):
+          return int(on[:4]) - int(dob[:4])
+    checks:
+      - name: "before and on the birthday"
+        code: |
+          assert student.age("2000-03-01", "2022-02-28") == 21
+          assert student.age("2000-03-01", "2022-03-01") == 22
+      - name: "the deck's three users on one day"
+        code: |
+          assert [student.age(d, "2022-06-01") for d in ["2000-01-01", "2000-02-01", "2000-03-01"]] == [22, 22, 22]
+    hints:
+      - "datetime.date.fromisoformat parses the strings; compare (month, day) pairs."
+    solution: |
+      ```python
+      from datetime import date
+
+
+      def age(dob, on):
+          d, o = date.fromisoformat(dob), date.fromisoformat(on)
+          return o.year - d.year - ((o.month, o.day) < (d.month, d.day))
+      ```
+      The second check is the deck's table recomputed: the three users are the same age on any day after 1 March,
+      not 22, 23 and 24.
