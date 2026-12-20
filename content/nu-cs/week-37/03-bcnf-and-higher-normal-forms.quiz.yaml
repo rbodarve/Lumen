@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Table (StudentID, CourseID, Instructor) with {StudentID, CourseID} → Instructor and CourseID → Instructor. Is it in BCNF?"
+    choices:
+      - "No; CourseID determines Instructor but is not a superkey"
+      - "Yes; {StudentID, CourseID} is a superkey of the table"
+      - "Yes; any table with one candidate key is in BCNF"
+      - "No; BCNF needs at least two candidate keys"
+    answer: 0
+    explain: "Every determinant must be a superkey. It even fails 2NF."
+  - id: q2
+    type: mcq
+    prompt: "Teaching(Student, Course, Instructor) with Instructor → Course and keys (Student, Course) and (Student, Instructor). Which is true?"
+    choices:
+      - "It is in 3NF but not in BCNF"
+      - "It is in BCNF but not in 3NF"
+      - "It is in both 3NF and BCNF"
+      - "It is in neither 2NF nor 3NF"
+    answer: 0
+    explain: "Course is prime, so 3NF allows it; BCNF does not, as Instructor is no superkey."
+  - id: q3
+    type: mcq
+    prompt: "What does BCNF add beyond 3NF?"
+    choices:
+      - "It also forbids non-superkey determinants of prime attributes"
+      - "It also forbids dependencies among non-prime attributes"
+      - "It also forbids composite primary keys in any table"
+      - "It also forbids storing NULLs in foreign key columns"
+    answer: 0
+    explain: "3NF already handles non-prime attributes; the lecture has this reversed."
+  - id: q4
+    type: mcq
+    prompt: "An employee's skills and languages are independent, stored in (Employee, Skill, Language). What is the 4NF fix?"
+    choices:
+      - "Split into (Employee, Skill) and (Employee, Language)"
+      - "Add a surrogate key column to the three-column table"
+      - "Split into (Skill, Language) and (Employee, Skill)"
+      - "Nothing; the table is in BCNF, so it is fine"
+    answer: 0
+    explain: "Each independent multivalued fact gets its own table."
+  - id: q5
+    type: mcq
+    prompt: "A table is split into R1 and R2. When is the split certainly lossless?"
+    choices:
+      - "When the shared columns are a superkey of R1 or of R2"
+      - "When R1 and R2 have the same number of columns"
+      - "When R1 and R2 have no columns in common at all"
+      - "When both R1 and R2 have a surrogate primary key"
+    answer: 0
+    explain: "Then each row of one part matches at most one row of the other."
+  - id: q6
+    type: short
+    prompt: "A table with a key and at most one other column is in which normal form?"
+    answer: ["6NF", "sixth normal form", "6nf", "Sixth normal form"]
+    explain: "Defined in work on temporal data; used where each attribute changes on its own timeline."

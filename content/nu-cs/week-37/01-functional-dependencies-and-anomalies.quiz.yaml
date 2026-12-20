@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does the functional dependency CourseID → Instructor say?"
+    choices:
+      - "Rows with the same CourseID have the same Instructor"
+      - "Rows with the same Instructor have the same CourseID"
+      - "Every course has at least one instructor assigned"
+      - "CourseID is a foreign key into an Instructor table"
+    answer: 0
+    explain: "X → Y: rows that agree on X agree on Y. The reverse need not hold."
+  - id: q2
+    type: mcq
+    prompt: "A new course with no students cannot be stored in Enrolment(StudentID, CourseID, CourseTitle, ...). Which anomaly is this?"
+    choices:
+      - "Insertion anomaly"
+      - "Update anomaly"
+      - "Deletion anomaly"
+      - "Referential anomaly"
+    answer: 0
+    explain: "The row would need a StudentID, which is part of the key and cannot be null."
+  - id: q3
+    type: mcq
+    prompt: "With A → B and B → C, what is the closure {A}⁺?"
+    choices:
+      - "{A, B, C}"
+      - "{A, B}, stopping at B"
+      - "{A}"
+      - "{B, C}, without A itself"
+    answer: 0
+    explain: "A gives B; then B gives C. The closure always contains A itself."
+  - id: q4
+    type: mcq
+    prompt: "When is a set of attributes X a superkey of table R?"
+    choices:
+      - "When X⁺ contains every attribute of R"
+      - "When X appears on the left of some dependency"
+      - "When no two sample rows share the values of X"
+      - "When X contains exactly one attribute of R"
+    answer: 0
+    explain: "Samples can only disprove a key; the closure works from the rules."
+  - id: q5
+    type: short
+    prompt: "What is the name for deliberately storing derived or repeated data for read speed, after normalizing?"
+    answer: ["denormalization", "denormalisation", "Denormalization"]
+    explain: "It is a conscious trade-off, taken after the normalized design is known."
+  - id: q6
+    type: mcq
+    prompt: "Why can sample rows never prove that a dependency X → Y holds?"
+    choices:
+      - "Future rows may break it; only a business rule makes it hold"
+      - "Sample rows never contain the attributes of X and Y together"
+      - "SQLite does not store dependencies in its catalog tables"
+      - "Dependencies only apply to tables already in 3NF"
+    answer: 0
+    explain: "Two rows with equal X and different Y disprove it; agreement proves nothing."

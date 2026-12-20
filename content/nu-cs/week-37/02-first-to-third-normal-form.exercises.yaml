@@ -1,0 +1,93 @@
+exercises:
+  - id: e1
+    title: Classify each dependency
+    minutes: 12
+    prompt: |
+      Write `classify(keys, fds)`. `keys` is a list of candidate keys, each a set of attribute names. `fds` is a list of
+      `(left, right)` pairs, each a set, where `right` has exactly one attribute. Return a list of strings, one per
+      dependency, in order:
+
+      - `"ok"` if the right attribute is in some candidate key, or if `left` contains a whole candidate key;
+      - `"partial"` if `left` is a proper subset of some candidate key;
+      - `"transitive"` otherwise.
+    starter: |
+      def classify(keys, fds):
+          return ["partial" if len(left) == 1 else "ok" for left, right in fds]
+    checks:
+      - name: "enrolment and offices"
+        code: |
+          keys = [{"sid", "cid"}]
+          fds = [({"sid"}, {"sname"}), ({"cid"}, {"instructor"}), ({"instructor"}, {"office"}),
+                 ({"sid", "cid"}, {"grade"})]
+          assert student.classify(keys, fds) == ["partial", "partial", "transitive", "ok"]
+      - name: "single-column key"
+        code: |
+          keys = [{"member"}]
+          fds = [({"member"}, {"salutation"}), ({"dept"}, {"manager"}), ({"member"}, {"dept"})]
+          assert student.classify(keys, fds) == ["ok", "transitive", "ok"]
+      - name: "prime right side"
+        code: |
+          keys = [{"a", "b"}, {"c", "b"}]
+          assert student.classify(keys, [({"c"}, {"a"})]) == ["ok"]
+    hints:
+      - "Prime attributes are the union of all keys. Check them first, then superkeys, then proper subsets."
+    solution: |
+      ```python
+      def classify(keys, fds):
+          prime = set().union(*keys)
+          out = []
+          for left, right in fds:
+              if right <= prime or any(k <= left for k in keys):
+                  out.append("ok")
+              elif any(left < k for k in keys):
+                  out.append("partial")
+              else:
+                  out.append("transitive")
+          return out
+      ```
+
+  - id: e2
+    title: Decompose without losing rows
+    minutes: 12
+    prompt: |
+      Write `decompose(con)`. `con` is a `sqlite3` connection with a table
+      `enrolment(sid, sname, cid, title, grade)`, where sid → sname and cid → title. Create three tables
+      `student(sid PRIMARY KEY, sname)`, `course(cid PRIMARY KEY, title)` and
+      `enrol(sid, cid, grade, PRIMARY KEY (sid, cid))`, fill them from `enrolment`, and commit.
+      Joining the three must give back exactly the original rows.
+    starter: |
+      def decompose(con):
+          con.execute("CREATE TABLE student(sid PRIMARY KEY, sname)")
+          con.execute("INSERT INTO student SELECT sid, sname FROM enrolment")
+          con.commit()
+    checks:
+      - name: "the join gives back the table"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE enrolment(sid, sname, cid, title, grade);
+          INSERT INTO enrolment VALUES (1, 'Ana', 'DB', 'Databases', 1.5), (1, 'Ana', 'OS', 'Systems', 2.0),
+                                       (2, 'Ben', 'DB', 'Databases', 1.0);
+          """)
+          student.decompose(con)
+          q = """SELECT s.sid, s.sname, c.cid, c.title, e.grade FROM enrol e
+                 JOIN student s ON s.sid = e.sid JOIN course c ON c.cid = e.cid ORDER BY 1, 3"""
+          assert con.execute(q).fetchall() == con.execute("SELECT * FROM enrolment ORDER BY 1, 3").fetchall()
+          assert con.execute("SELECT count(*) FROM course").fetchone()[0] == 2
+          assert con.execute("SELECT count(*) FROM student").fetchone()[0] == 2
+    hints:
+      - "Use `SELECT DISTINCT` when filling student and course, or the primary key rejects the repeats."
+    solution: |
+      ```python
+      def decompose(con):
+          con.executescript("""
+          CREATE TABLE student(sid PRIMARY KEY, sname);
+          CREATE TABLE course(cid PRIMARY KEY, title);
+          CREATE TABLE enrol(sid, cid, grade, PRIMARY KEY (sid, cid));
+          INSERT INTO student SELECT DISTINCT sid, sname FROM enrolment;
+          INSERT INTO course SELECT DISTINCT cid, title FROM enrolment;
+          INSERT INTO enrol SELECT sid, cid, grade FROM enrolment;
+          """)
+          con.commit()
+      ```

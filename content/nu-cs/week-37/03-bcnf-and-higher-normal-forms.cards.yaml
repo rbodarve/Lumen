@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "BCNF"
+    back: "For every non-trivial X → Y, X is a superkey."
+  - id: c2
+    front: "3NF but not BCNF"
+    back: "A non-superkey determines a prime attribute, e.g. Instructor → Course."
+  - id: c3
+    front: "Cost of BCNF decomposition"
+    back: "It may lose a dependency; 3NF decomposition never has to."
+  - id: c4
+    front: "Multivalued dependency X ↠ Y"
+    back: "For one X, the set of Y values is independent of the rest of the row."
+  - id: c5
+    front: "4NF fix for independent skills and languages"
+    back: "(Employee, Skill) and (Employee, Language)."
+  - id: c6
+    front: "Lossless two-part split test"
+    back: "The shared columns are a superkey of one of the parts."
+  - id: c7
+    front: "Trivial multivalued dependency"
+    back: "X ↠ Y where X and Y together cover the table; always holds."

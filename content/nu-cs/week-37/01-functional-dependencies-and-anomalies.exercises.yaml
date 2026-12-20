@@ -1,0 +1,93 @@
+exercises:
+  - id: e1
+    title: Attribute closure
+    minutes: 10
+    prompt: |
+      Write `closure(attrs, fds)`. `attrs` is a set of attribute names. `fds` is a list of `(left, right)` pairs, each a
+      set of names, meaning left → right. Return the set of all attributes that `attrs` determines.
+    starter: |
+      def closure(attrs, fds):
+          result = set(attrs)
+          for left, right in fds:
+              if left <= result:
+                  result |= right
+          return result
+    checks:
+      - name: "chains need repeated passes"
+        code: |
+          fds = [({"B"}, {"C"}), ({"A"}, {"B"}), ({"C", "D"}, {"E"})]
+          assert student.closure({"A"}, fds) == {"A", "B", "C"}
+          assert student.closure({"A", "D"}, fds) == {"A", "B", "C", "D", "E"}
+          assert student.closure({"E"}, fds) == {"E"}
+      - name: "enrolment"
+        code: |
+          fds = [({"sid"}, {"sname"}), ({"cid"}, {"title", "instructor"}), ({"sid", "cid"}, {"grade"})]
+          assert student.closure({"sid", "cid"}, fds) == {"sid", "cid", "sname", "title", "instructor", "grade"}
+          assert student.closure({"cid"}, fds) == {"cid", "title", "instructor"}
+    hints:
+      - "One pass is not enough: B → C may come before A → B in the list. Loop until a pass adds nothing."
+    solution: |
+      ```python
+      def closure(attrs, fds):
+          result = set(attrs)
+          changed = True
+          while changed:
+              changed = False
+              for left, right in fds:
+                  if left <= result and not right <= result:
+                      result |= right
+                      changed = True
+          return result
+      ```
+
+  - id: e2
+    title: Candidate keys from dependencies
+    minutes: 12
+    prompt: |
+      Write `candidate_keys(attrs, fds)`. `attrs` is the set of all attributes of a table; `fds` is as in the last
+      exercise. Return a list of all candidate keys, each a `frozenset`, sorted by `(len(key), sorted(key))`.
+      A candidate key is a set whose closure is all of `attrs` and that has no smaller subset with that property.
+      Include your own closure function in the file.
+    starter: |
+      def candidate_keys(attrs, fds):
+          return [frozenset(attrs)]
+    checks:
+      - name: "enrolment has one key"
+        code: |
+          attrs = {"sid", "sname", "cid", "title", "grade"}
+          fds = [({"sid"}, {"sname"}), ({"cid"}, {"title"}), ({"sid", "cid"}, {"grade"})]
+          assert student.candidate_keys(attrs, fds) == [frozenset({"sid", "cid"})]
+      - name: "two candidate keys"
+        code: |
+          attrs = {"A", "B", "C"}
+          fds = [({"A"}, {"B"}), ({"B"}, {"A"}), ({"A"}, {"C"})]
+          assert student.candidate_keys(attrs, fds) == [frozenset({"A"}), frozenset({"B"})]
+    hints:
+      - "Try subsets in order of size with `itertools.combinations`; skip any that contain a key already found."
+    solution: |
+      ```python
+      from itertools import combinations
+
+      def closure(attrs, fds):
+          result = set(attrs)
+          changed = True
+          while changed:
+              changed = False
+              for left, right in fds:
+                  if left <= result and not right <= result:
+                      result |= right
+                      changed = True
+          return result
+
+      def candidate_keys(attrs, fds):
+          keys = []
+          names = sorted(attrs)
+          for size in range(1, len(names) + 1):
+              for combo in combinations(names, size):
+                  s = frozenset(combo)
+                  if any(k <= s for k in keys):
+                      continue
+                  if closure(s, fds) >= set(attrs):
+                      keys.append(s)
+          return sorted(keys, key=lambda k: (len(k), sorted(k)))
+      ```

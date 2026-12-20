@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Functional dependency X → Y"
+    back: "Any two rows that agree on X agree on Y; a business rule."
+  - id: c2
+    front: "Update, insertion, deletion anomaly"
+    back: "Many copies to change; cannot store a fact alone; deleting loses a fact."
+  - id: c3
+    front: "Cause of anomalies"
+    back: "A fact stored under a key it does not depend on."
+  - id: c4
+    front: "Closure X⁺"
+    back: "Everything X determines; add B whenever all of A → B's left side is in."
+  - id: c5
+    front: "Superkey via closure"
+    back: "X is a superkey when X⁺ is the whole table."
+  - id: c6
+    front: "Denormalization"
+    back: "Storing derived or repeated data on purpose for speed, after normalizing."

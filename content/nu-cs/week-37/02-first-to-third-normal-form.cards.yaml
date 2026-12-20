@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "2NF"
+    back: "1NF, and no non-key attribute depends on part of a candidate key."
+  - id: c2
+    front: "3NF"
+    back: "2NF, and no non-key attribute depends on another non-key attribute."
+  - id: c3
+    front: "Partial dependency"
+    back: "A non-key attribute determined by part of a composite key."
+  - id: c4
+    front: "Single-column keys and 2NF"
+    back: "A 1NF table with only single-column candidate keys is in 2NF."
+  - id: c5
+    front: "Lookup table with no dependent attribute"
+    back: "Domain control, not a normalization step."
+  - id: c6
+    front: "Key of a table split out by normalization"
+    back: "The left side of the dependency it holds."

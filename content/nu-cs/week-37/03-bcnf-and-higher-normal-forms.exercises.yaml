@@ -1,0 +1,86 @@
+exercises:
+  - id: e1
+    title: Find BCNF violations
+    minutes: 12
+    prompt: |
+      Write `bcnf_violations(attrs, fds)`. `attrs` is the set of all attributes of a table; `fds` is a list of
+      `(left, right)` pairs of sets. Return the list of dependencies, in their original order, that break BCNF: those
+      that are non-trivial (`right` is not a subset of `left`) and whose `left` is not a superkey. Include your own
+      closure function in the file.
+    starter: |
+      def bcnf_violations(attrs, fds):
+          return [(l, r) for l, r in fds if len(l) == 1]
+    checks:
+      - name: "the lecture's example"
+        code: |
+          attrs = {"sid", "cid", "instr"}
+          fds = [({"sid", "cid"}, {"instr"}), ({"cid"}, {"instr"})]
+          assert student.bcnf_violations(attrs, fds) == [({"cid"}, {"instr"})]
+      - name: "teaching: 3NF but not BCNF"
+        code: |
+          attrs = {"s", "c", "i"}
+          fds = [({"i"}, {"c"}), ({"s", "c"}, {"i"})]
+          assert student.bcnf_violations(attrs, fds) == [({"i"}, {"c"})]
+      - name: "trivial and key dependencies pass"
+        code: |
+          attrs = {"a", "b", "c"}
+          fds = [({"a"}, {"b", "c"}), ({"a", "b"}, {"b"}), ({"b"}, {"a"})]
+          assert student.bcnf_violations(attrs, fds) == []
+    hints:
+      - "left is a superkey when closure(left, fds) contains every attribute in attrs."
+    solution: |
+      ```python
+      def closure(attrs, fds):
+          result = set(attrs)
+          changed = True
+          while changed:
+              changed = False
+              for left, right in fds:
+                  if left <= result and not right <= result:
+                      result |= right
+                      changed = True
+          return result
+
+      def bcnf_violations(attrs, fds):
+          return [(l, r) for l, r in fds
+                  if not r <= l and not closure(l, fds) >= set(attrs)]
+      ```
+
+  - id: e2
+    title: Lossless or lossy on data
+    minutes: 10
+    prompt: |
+      Write `rejoins(rows, a, b)`. `rows` is a list of dicts with the same keys. `a` and `b` are lists of column names
+      that together cover all columns and share at least one. Project the rows onto `a` and onto `b` (removing
+      duplicates), join the two projections on their shared columns, and return True if the result is exactly the set
+      of original rows.
+    starter: |
+      def rejoins(rows, a, b):
+          return True
+    checks:
+      - name: "split along a key"
+        code: |
+          rows = [{"s": 1, "i": "X", "c": "DB"}, {"s": 2, "i": "X", "c": "DB"}, {"s": 1, "i": "Y", "c": "OS"}]
+          assert student.rejoins(rows, ["i", "c"], ["s", "i"]) is True
+      - name: "split on a non-key"
+        code: |
+          rows = [{"s": 1, "i": "X", "c": "DB"}, {"s": 2, "i": "Y", "c": "DB"}]
+          assert student.rejoins(rows, ["s", "c"], ["i", "c"]) is False
+    hints:
+      - "Represent rows as frozensets of (column, value) pairs, so sets of rows can be compared."
+      - "Two projected rows join when they agree on every shared column."
+    solution: |
+      ```python
+      def rejoins(rows, a, b):
+          shared = [c for c in a if c in b]
+          pa = {tuple((c, r[c]) for c in a) for r in rows}
+          pb = {tuple((c, r[c]) for c in b) for r in rows}
+          joined = set()
+          for x in pa:
+              dx = dict(x)
+              for y in pb:
+                  dy = dict(y)
+                  if all(dx[c] == dy[c] for c in shared):
+                      joined.add(frozenset({**dx, **dy}.items()))
+          return joined == {frozenset(r.items()) for r in rows}
+      ```

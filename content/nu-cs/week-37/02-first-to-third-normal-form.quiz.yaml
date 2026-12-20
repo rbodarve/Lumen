@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Key (StudentID, CourseID); StudentID → StudentName. Which normal form does this break?"
+    choices:
+      - "2NF, as a partial dependency"
+      - "3NF, as a transitive dependency"
+      - "1NF, as a repeating group"
+      - "None; StudentName is part of the key"
+    answer: 0
+    explain: "StudentName depends on part of the composite key."
+  - id: q2
+    type: mcq
+    prompt: "A table in 1NF has only single-column candidate keys. What can you say about 2NF?"
+    choices:
+      - "It is in 2NF automatically"
+      - "It cannot reach 2NF without a split"
+      - "It is in 2NF only if it is in BCNF"
+      - "2NF does not apply to such tables"
+    answer: 0
+    explain: "A single column has no proper part, so no partial dependency is possible."
+  - id: q3
+    type: mcq
+    prompt: "Member(MemberID, Name, Salutation). Moving Salutation into a lookup table is which kind of step?"
+    choices:
+      - "Domain control, not a 3NF step"
+      - "A 3NF step removing a transitive dependency"
+      - "A 2NF step removing a partial dependency"
+      - "A 1NF step removing a repeating group"
+    answer: 0
+    explain: "Salutation depends on MemberID directly; no non-key attribute sits in between."
+  - id: q4
+    type: mcq
+    prompt: "Courses(CourseID, Instructor, Office), with each instructor having one office. What should happen?"
+    choices:
+      - "Move Office to Instructors(Instructor, Office)"
+      - "Move Instructor to a table of its own with no Office"
+      - "Add Office to the primary key of Courses"
+      - "Nothing; the table is already in 3NF"
+    answer: 0
+    explain: "CourseID → Instructor → Office is a transitive dependency."
+  - id: q5
+    type: multi
+    prompt: "Which changes to the game-store exercise fix real problems? Select all that apply."
+    choices:
+      - "Adding a GamesSeller junction table"
+      - "Storing a hash instead of each password"
+      - "Keeping IDs like 097 as text or as plain numbers"
+      - "Splitting each customer's address into a 1:1 table"
+    answer: [0, 1, 2]
+    explain: "The 1:1 address split removes no dependency."
+  - id: q6
+    type: short
+    prompt: "What is the name of a dependency of the form key → A → B, where A and B are non-key attributes?"
+    answer: ["transitive dependency", "transitive", "Transitive dependency"]
+    explain: "3NF forbids it."
