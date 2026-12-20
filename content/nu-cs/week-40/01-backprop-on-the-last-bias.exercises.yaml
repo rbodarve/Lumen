@@ -1,0 +1,90 @@
+exercises:
+  - id: e1
+    title: Forward pass and SSR
+    minutes: 8
+    prompt: |
+      Write `predict(x, b3)` for the dosage network with w1 = 3.34, b1 = −1.43, w2 = −3.53, b2 = 0.57,
+      w3 = −1.22, w4 = −2.30 and softplus hidden units, and `ssr(x, y, b3)`. `x` and `y` are NumPy arrays.
+    starter: |
+      import numpy as np
+
+      def predict(x, b3):
+          return -1.22 * x - 2.30 * x + b3
+
+      def ssr(x, y, b3):
+          return ((y - predict(x, b3)) ** 2).mean()
+    checks:
+      - name: "deck values"
+        code: |
+          import numpy as np
+          x = np.array([0, 0.5, 1.0]); y = np.array([0, 1, 0.0])
+          assert np.allclose(student.predict(x, 0.0), [-2.604, -1.609, -2.615], atol=2e-3)
+          assert abs(student.ssr(x, y, 0.0) - 20.424) < 0.01
+    hints:
+      - "Softplus is `np.log1p(np.exp(z))`."
+      - "SSR is a sum, not a mean."
+    solution: |
+      ```python
+      import numpy as np
+
+      def softplus(z):
+          return np.log1p(np.exp(z))
+
+      def predict(x, b3):
+          h1 = softplus(3.34 * x - 1.43)
+          h2 = softplus(-3.53 * x + 0.57)
+          return -1.22 * h1 - 2.30 * h2 + b3
+
+      def ssr(x, y, b3):
+          return float(((y - predict(x, b3)) ** 2).sum())
+      ```
+
+  - id: e2
+    title: Fit b3 by gradient descent
+    minutes: 10
+    prompt: |
+      Using `predict` from the starter, write `fit_b3(x, y, lr=0.1, tol=1e-4, max_steps=1000)`. Start at b3 = 0. Each
+      step, compute slope = Σ −2(y − ŷ), step = slope · lr, and b3 −= step. Stop when |step| < tol or after max_steps.
+      Return `(b3, steps_taken)`.
+    starter: |
+      import numpy as np
+
+      def predict(x, b3):
+          h1 = np.log1p(np.exp(3.34 * x - 1.43))
+          h2 = np.log1p(np.exp(-3.53 * x + 0.57))
+          return -1.22 * h1 - 2.30 * h2 + b3
+
+      def fit_b3(x, y, lr=0.1, tol=1e-4, max_steps=1000):
+          b3 = 0.0
+          return b3, 0
+    checks:
+      - name: "converges to the mean residual"
+        code: |
+          import numpy as np
+          x = np.array([0, 0.5, 1.0]); y = np.array([0, 1, 0.0])
+          b3, n = student.fit_b3(x, y)
+          assert abs(b3 - 2.6092) < 1e-3, b3
+          assert abs(b3 - (y - student.predict(x, 0.0)).mean()) < 1e-3
+          assert 5 < n < 100, n
+          b3s, n2 = student.fit_b3(x, y, max_steps=3)
+          assert n2 == 3 and abs(b3s - 2.4422) < 0.01
+    hints:
+      - "With three examples and lr 0.1, each step multiplies the remaining distance by 1 − 0.6 = 0.4."
+    solution: |
+      ```python
+      import numpy as np
+
+      def predict(x, b3):
+          h1 = np.log1p(np.exp(3.34 * x - 1.43))
+          h2 = np.log1p(np.exp(-3.53 * x + 0.57))
+          return -1.22 * h1 - 2.30 * h2 + b3
+
+      def fit_b3(x, y, lr=0.1, tol=1e-4, max_steps=1000):
+          b3 = 0.0
+          for n in range(1, max_steps + 1):
+              step = (-2 * (y - predict(x, b3))).sum() * lr
+              b3 -= step
+              if abs(step) < tol:
+                  break
+          return b3, n
+      ```

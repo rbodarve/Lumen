@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In full-batch gradient descent, at which values are the seven slopes computed?"
+    choices:
+      - "All at the old values, before any parameter changes"
+      - "Each at the values after the previous parameter changed"
+      - "At the average of the old and new values"
+      - "At the values from the very first step"
+    answer: 0
+    explain: "Updating one parameter at a time with fresh slopes is coordinate descent."
+  - id: q2
+    type: mcq
+    prompt: "Why must the weights start random, while the biases may start at zero?"
+    choices:
+      - "Identical units get identical slopes and stay identical"
+      - "Zero weights make the loss impossible to compute"
+      - "Random biases would make the network nonlinear"
+      - "Softplus is undefined at exactly zero"
+    answer: 0
+    explain: "Random weights already make the units differ."
+  - id: q3
+    type: mcq
+    prompt: "Four of eight random starts stall at a poor fit. What is the best explanation?"
+    choices:
+      - "The loss is not convex, so some starts end at poor stationary points"
+      - "The backpropagation formulas are wrong for those starts"
+      - "The data contain an error at the middle dose"
+      - "Five thousand steps are never enough for any start"
+    answer: 0
+    explain: "The other four starts reach SSR ≈ 0 with the same code."
+  - id: q4
+    type: mcq
+    prompt: "A 7-parameter network reaches SSR ≈ 0 on 3 examples. What does that show?"
+    choices:
+      - "The optimiser works, but little about other doses"
+      - "The network has learned the true dose-response curve"
+      - "The network will generalise well to new patients"
+      - "The learning rate chosen was the best possible"
+    answer: 0
+    explain: "Seven parameters can fit three points in many different ways."
+  - id: q5
+    type: short
+    prompt: "Name the initialisation schemes, after two researchers, that scale random weights to the layer size. (one name)"
+    answer: ["Xavier", "He", "Glorot", "Kaiming"]
+    explain: "Xavier (Glorot) for tanh/sigmoid, He (Kaiming) for ReLU."

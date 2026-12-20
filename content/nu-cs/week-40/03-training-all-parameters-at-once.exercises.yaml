@@ -1,0 +1,143 @@
+exercises:
+  - id: e1
+    title: Train the dosage network
+    minutes: 15
+    prompt: |
+      Write `train(seed=0, epochs=5000, lr=0.05)`. Draw the 7 parameters [w1, b1, w2, b2, w3, w4, b3] with
+      `np.random.default_rng(seed).standard_normal(7)`, then set the three biases (indexes 1, 3, 6) to 0. Run full-batch
+      gradient descent on the dosage data with the `grads` function given. Return `(p, ssr)` at the end.
+    starter: |
+      import numpy as np
+
+      X = np.array([0, 0.5, 1.0]); Y = np.array([0, 1, 0.0])
+
+      def forward(p, x):
+          h1 = np.log1p(np.exp(p[0] * x + p[1])); h2 = np.log1p(np.exp(p[2] * x + p[3]))
+          return p[4] * h1 + p[5] * h2 + p[6]
+
+      def grads(p, x, y):
+          s = lambda z: 1 / (1 + np.exp(-z))
+          z1, z2 = p[0] * x + p[1], p[2] * x + p[3]
+          r = -2 * (y - forward(p, x))
+          g1, g2 = r * p[4] * s(z1), r * p[5] * s(z2)
+          return np.array([(g1 * x).sum(), g1.sum(), (g2 * x).sum(), g2.sum(),
+                           (r * np.log1p(np.exp(z1))).sum(), (r * np.log1p(np.exp(z2))).sum(), r.sum()])
+
+      def train(seed=0, epochs=5000, lr=0.05):
+          p = np.random.default_rng(seed).standard_normal(7)
+          return p, float(((Y - forward(p, X)) ** 2).sum())
+    checks:
+      - name: "seed 4 fits the three points"
+        code: |
+          import numpy as np
+          p, ssr = student.train(4)
+          assert ssr < 1e-3, ssr
+          assert abs(ssr - ((student.Y - student.forward(p, student.X)) ** 2).sum()) < 1e-9
+      - name: "seed 0 stalls"
+        code: |
+          p, ssr = student.train(0)
+          assert 0.1 < ssr < 0.2, ssr
+    hints:
+      - "`p[[1, 3, 6]] = 0` after drawing."
+      - "Loop `epochs` times: `p -= lr * grads(p, X, Y)`."
+    solution: |
+      ```python
+      import numpy as np
+
+      X = np.array([0, 0.5, 1.0]); Y = np.array([0, 1, 0.0])
+
+      def forward(p, x):
+          h1 = np.log1p(np.exp(p[0] * x + p[1])); h2 = np.log1p(np.exp(p[2] * x + p[3]))
+          return p[4] * h1 + p[5] * h2 + p[6]
+
+      def grads(p, x, y):
+          s = lambda z: 1 / (1 + np.exp(-z))
+          z1, z2 = p[0] * x + p[1], p[2] * x + p[3]
+          r = -2 * (y - forward(p, x))
+          g1, g2 = r * p[4] * s(z1), r * p[5] * s(z2)
+          return np.array([(g1 * x).sum(), g1.sum(), (g2 * x).sum(), g2.sum(),
+                           (r * np.log1p(np.exp(z1))).sum(), (r * np.log1p(np.exp(z2))).sum(), r.sum()])
+
+      def train(seed=0, epochs=5000, lr=0.05):
+          p = np.random.default_rng(seed).standard_normal(7)
+          p[[1, 3, 6]] = 0
+          for _ in range(epochs):
+              p -= lr * grads(p, X, Y)
+          return p, float(((Y - forward(p, X)) ** 2).sum())
+      ```
+
+  - id: e2
+    title: Best of several starts
+    minutes: 8
+    prompt: |
+      Using `train` from the starter, write `best_of(seeds, epochs=5000, lr=0.05)`, returning `(best_seed, best_ssr)`
+      for the seed with the lowest final SSR. Then write `count_stalled(seeds, threshold=0.01)`, the number of seeds
+      whose final SSR is above the threshold.
+    starter: |
+      import numpy as np
+
+      X = np.array([0, 0.5, 1.0]); Y = np.array([0, 1, 0.0])
+
+      def forward(p, x):
+          h1 = np.log1p(np.exp(p[0] * x + p[1])); h2 = np.log1p(np.exp(p[2] * x + p[3]))
+          return p[4] * h1 + p[5] * h2 + p[6]
+
+      def grads(p, x, y):
+          s = lambda z: 1 / (1 + np.exp(-z))
+          z1, z2 = p[0] * x + p[1], p[2] * x + p[3]
+          r = -2 * (y - forward(p, x))
+          g1, g2 = r * p[4] * s(z1), r * p[5] * s(z2)
+          return np.array([(g1 * x).sum(), g1.sum(), (g2 * x).sum(), g2.sum(),
+                           (r * np.log1p(np.exp(z1))).sum(), (r * np.log1p(np.exp(z2))).sum(), r.sum()])
+
+      def train(seed=0, epochs=5000, lr=0.05):
+          p = np.random.default_rng(seed).standard_normal(7); p[[1, 3, 6]] = 0
+          for _ in range(epochs):
+              p -= lr * grads(p, X, Y)
+          return p, float(((Y - forward(p, X)) ** 2).sum())
+
+      def best_of(seeds, epochs=5000, lr=0.05):
+          return seeds[0], train(seeds[0], epochs, lr)[1]
+
+      def count_stalled(seeds, threshold=0.01):
+          return 0
+    checks:
+      - name: "seeds 0 to 4"
+        code: |
+          seed, ssr = student.best_of([0, 1, 4])
+          assert seed == 4 and ssr < 1e-3, (seed, ssr)
+          assert student.count_stalled([0, 1, 2, 3, 4]) == 4
+    hints:
+      - "`min(seeds, key=...)` picks the seed; call `train` once per seed and keep the results."
+    solution: |
+      ```python
+      import numpy as np
+
+      X = np.array([0, 0.5, 1.0]); Y = np.array([0, 1, 0.0])
+
+      def forward(p, x):
+          h1 = np.log1p(np.exp(p[0] * x + p[1])); h2 = np.log1p(np.exp(p[2] * x + p[3]))
+          return p[4] * h1 + p[5] * h2 + p[6]
+
+      def grads(p, x, y):
+          s = lambda z: 1 / (1 + np.exp(-z))
+          z1, z2 = p[0] * x + p[1], p[2] * x + p[3]
+          r = -2 * (y - forward(p, x))
+          g1, g2 = r * p[4] * s(z1), r * p[5] * s(z2)
+          return np.array([(g1 * x).sum(), g1.sum(), (g2 * x).sum(), g2.sum(),
+                           (r * np.log1p(np.exp(z1))).sum(), (r * np.log1p(np.exp(z2))).sum(), r.sum()])
+
+      def train(seed=0, epochs=5000, lr=0.05):
+          p = np.random.default_rng(seed).standard_normal(7); p[[1, 3, 6]] = 0
+          for _ in range(epochs):
+              p -= lr * grads(p, X, Y)
+          return p, float(((Y - forward(p, X)) ** 2).sum())
+
+      def best_of(seeds, epochs=5000, lr=0.05):
+          results = {s: train(s, epochs, lr)[1] for s in seeds}
+          best = min(results, key=results.get)
+          return best, results[best]
+
+      def count_stalled(seeds, threshold=0.01):
+          return sum(train(s)[1] > threshold for s in seeds)
+      ```

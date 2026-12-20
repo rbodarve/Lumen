@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does the dosage data (0→0, 0.5→1, 1→0) need a hidden layer?"
+    choices:
+      - "The response rises then falls; no line fits it"
+      - "Three examples are too many for one single neuron"
+      - "The inputs are not scaled to a mean of zero"
+      - "Softplus can only be used inside hidden layers"
+    answer: 0
+    explain: "A single linear output can only draw a line; the bump needs bent pieces."
+  - id: q2
+    type: mcq
+    prompt: "What is dŷ/db3 for ŷ = w3·h1 + w4·h2 + b3?"
+    choices:
+      - "1"
+      - "h1 + h2"
+      - "w3 + w4"
+      - "ŷ"
+    answer: 0
+    explain: "b3 is added straight to the output."
+  - id: q3
+    type: mcq
+    prompt: "The slope dSSR/db3 is −15.7 and the learning rate is 0.1. What is the new b3, starting from 0?"
+    choices:
+      - "1.57"
+      - "−1.57"
+      - "15.7"
+      - "0.157"
+    answer: 0
+    explain: "New value = old − step size = 0 − (−1.57)."
+  - id: q4
+    type: mcq
+    prompt: "The deck prints SSR = 20.33; the exact value is about 20.4. Why the gap?"
+    choices:
+      - "The deck summed squares of rounded predictions"
+      - "The deck used mean instead of sum of squares"
+      - "The deck used a different learning rate"
+      - "The deck dropped the middle patient"
+    answer: 0
+    explain: "(−2.6)² + (2.6)² + (2.61)² = 20.33."
+  - id: q5
+    type: short
+    prompt: "With the six other parameters fixed, the best b3 equals the mean of what? (one word)"
+    answer: ["residuals", "residual", "the residuals"]
+    explain: "Setting Σ −2(y − ŷ) to zero gives b3 = mean(y − (w3·h1 + w4·h2))."

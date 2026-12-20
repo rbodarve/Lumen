@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the derivative of softplus(z) = log(1 + eᶻ)?"
+    choices:
+      - "The sigmoid, eᶻ/(1 + eᶻ)"
+      - "1/(1 + eᶻ), the reverse sigmoid"
+      - "eᶻ, the exponential itself"
+      - "log(1 + eᶻ), the function itself"
+    answer: 0
+    explain: "Derivative of log(u) is u′/u with u = 1 + eᶻ."
+  - id: q2
+    type: mcq
+    prompt: "Which expression is dSSR/dw1 for the dosage network?"
+    choices:
+      - "Σ −2(y − ŷ) · w3 · σ(z1) · x"
+      - "Σ −2(y − ŷ) · h1 · x"
+      - "Σ −2(y − ŷ) · w1 · σ(z1)"
+      - "Σ −2(y − ŷ) · w3 · softplus(z1)"
+    answer: 0
+    explain: "Loss → ŷ (w3) → h1 (σ(z1)) → z1 (x)."
+  - id: q3
+    type: mcq
+    prompt: "A hidden unit's activation h1 is almost 0 for every example. What happens to dSSR/dw3?"
+    choices:
+      - "It is almost 0, so w3 barely changes"
+      - "It becomes very large and unstable"
+      - "It equals dSSR/db3"
+      - "It is unaffected by h1"
+    answer: 0
+    explain: "dSSR/dw3 = Σ −2(y − ŷ)·h1."
+  - id: q4
+    type: multi
+    prompt: "Which factors are shared between dSSR/dw1 and dSSR/db1? (select all)"
+    choices:
+      - "−2(y − ŷ)"
+      - "w3"
+      - "σ(z1)"
+      - "x"
+    answer: [0, 1, 2]
+    explain: "Only the last factor differs: x for w1, 1 for b1."
+  - id: q5
+    type: short
+    prompt: "In a central finite-difference check, you divide the change in loss by what? (in terms of ε)"
+    answer: ["2ε", "2e", "2*ε", "2 ε", "2eps", "2*eps"]
+    explain: "(L(θ+ε) − L(θ−ε)) / 2ε."

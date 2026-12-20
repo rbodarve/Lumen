@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Dosage network shape"
+    back: "1 input, 2 softplus hidden units, 1 linear output: 7 parameters."
+  - id: c2
+    front: "Softplus"
+    back: "log(1 + eᶻ); a smooth ReLU. Its derivative is the sigmoid."
+  - id: c3
+    front: "dSSR/db3"
+    back: "Σ −2(yᵢ − ŷᵢ), because dŷ/db3 = 1."
+  - id: c4
+    front: "Step size (deck's term)"
+    back: "slope × learning rate; new value = old value − step size."
+  - id: c5
+    front: "Stop rules for gradient descent"
+    back: "Step size near zero, or a maximum number of steps."
+  - id: c6
+    front: "Best b3 in closed form"
+    back: "Mean residual of the network without b3: 2.61 here."

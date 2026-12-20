@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "One full-batch training step"
+    back: "Forward pass, all slopes at current values, p ← p − lr·g for all parameters."
+  - id: c2
+    front: "Simultaneous vs one-at-a-time updates"
+    back: "Gradient descent updates all together; one at a time is coordinate descent."
+  - id: c3
+    front: "Initialising weights and biases"
+    back: "Weights random (break symmetry); biases may be zero."
+  - id: c4
+    front: "Why some starts stall"
+    back: "Non-convex loss: flat regions and local minima."
+  - id: c5
+    front: "Fixes for stalled runs"
+    back: "Several starts, better init scale, momentum or Adam, more data."
+  - id: c6
+    front: "Perfect fit on 3 points with 7 parameters"
+    back: "Shows the optimiser works; not that the curve is learned."

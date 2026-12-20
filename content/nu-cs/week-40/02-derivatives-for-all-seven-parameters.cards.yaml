@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "First factor of every slope (SSR loss)"
+    back: "dSSR/dŷ = −2(y − ŷ), one value per example."
+  - id: c2
+    front: "dSSR/dw3"
+    back: "Σ −2(y − ŷ) · h1: error times the activation feeding the weight."
+  - id: c3
+    front: "dSSR/dw1"
+    back: "Σ −2(y − ŷ) · w3 · σ(z1) · x."
+  - id: c4
+    front: "Derivative of softplus"
+    back: "The sigmoid σ(z) = eᶻ/(1 + eᶻ)."
+  - id: c5
+    front: "Why backpropagation is cheap"
+    back: "Shared factors are computed once, from the output backwards, and reused."
+  - id: c6
+    front: "Central finite difference"
+    back: "(L(θ+ε) − L(θ−ε)) / 2ε; compare with the analytic slope."
