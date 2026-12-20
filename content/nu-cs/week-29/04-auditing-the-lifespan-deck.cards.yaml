@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "What PCA's explained variance refers to"
+    back: "The variance of the input features only. PCA never sees the target."
+  - id: c2
+    front: "Column test for PCA weights"
+    back: "Each column's squared entries sum to 1, and different columns have dot product 0."
+  - id: c3
+    front: "Column test for PCA loadings (weights × root eigenvalue)"
+    back: "Each column's squared entries sum to that component's eigenvalue."
+  - id: c4
+    front: "Two all-positive columns"
+    back: "Cannot be orthogonal: every product in their dot product is positive."
+  - id: c5
+    front: "Ranking features on a component"
+    back: "Use absolute weights. The sign only says which end of the axis the feature pushes towards."

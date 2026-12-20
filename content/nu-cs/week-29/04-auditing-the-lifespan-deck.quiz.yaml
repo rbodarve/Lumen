@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "PC1 of the eight factors explains 50% of the variance. What does that tell you about lifespan?"
+    choices:
+      - "Nothing directly: the 50% is of the eight inputs; lifespan needs its own regression"
+      - "Half of the variation in lifespan is explained by the first component"
+      - "Lifespan is correlated with PC1 at about 0.5 in this dataset"
+      - "Lifespan must be added as a ninth column to read the 50% correctly"
+    answer: 0
+    explain: "PCA never sees the target. Adding lifespan as an input would make later results circular."
+  - id: q2
+    type: mcq
+    prompt: "Eight standardized factors, and five components whose shares sum to 100%. What would that require?"
+    choices:
+      - "Three exact linear relationships, so three zero-variance components"
+      - "Nothing unusual: PCA always gives five components for eight factors"
+      - "A dataset with exactly five people in it, one per component"
+      - "That the scree plot was cut at the elbow before the shares were computed"
+    answer: 0
+    explain: "Eight factors give eight components whose shares sum to 100%; five can reach 100% only if three are zero."
+  - id: q3
+    type: multi
+    prompt: "Which facts show that the deck's loading table could not come from a real PCA?"
+    choices:
+      - "The PC1 column's squared entries sum to 0.143, not 1 and not the eigenvalue"
+      - "PC1 and PC2 are both all positive, so they cannot be orthogonal"
+      - "Every entry is below 0.2, which is impossible for any real weight"
+      - "Height and weight have small values on PC1"
+    answer: [0, 1]
+    explain: "Small entries are possible with many features; small height and weight values are possible too."
+  - id: q4
+    type: mcq
+    prompt: "On a real component, one feature has weight -0.62 and another +0.31. Which matters more for that component?"
+    choices:
+      - "The feature with -0.62: rank by absolute value; the sign gives only the direction"
+      - "The feature with +0.31, because negative weights reduce the component"
+      - "Neither: weights cannot be compared between features of one component"
+      - "Both equally, because the two weights have opposite signs"
+    answer: 0
+    explain: "Signs of whole components are arbitrary, so only the size of a weight shows its influence."
+  - id: q5
+    type: multi
+    prompt: "Which cleaning steps does the deck's raw table need before PCA?"
+    choices:
+      - "Split blood pressure such as 140/90 into two numeric columns"
+      - "Fix the impossible value 12/75 before scaling"
+      - "Standardize the columns, which have different units"
+      - "Add lifespan as a column so PCA can find what drives it"
+    answer: [0, 1, 2]
+    explain: "Lifespan is the target and must stay out of the PCA."

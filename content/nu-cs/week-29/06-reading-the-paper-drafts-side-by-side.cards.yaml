@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Why compare drafts of one study"
+    back: "Every difference between drafts needs a reason; differences without one reveal gaps in the process."
+  - id: c2
+    front: "Unseeded sampling in a pipeline"
+    back: "Each run uses different rows, so every number drifts and changes cannot be traced."
+  - id: c3
+    front: "DBSCAN returns one cluster"
+    back: "Says eps and min_samples chain everything together; not that the data are homogeneous."
+  - id: c4
+    front: "Gaussian mixture model: what kind of clustering?"
+    back: "Distribution-based (model-based): fits a sum of Gaussian shapes. DBSCAN is density-based."
+  - id: c5
+    front: "Results log entry"
+    back: "Data file and hash, seeds, code commit, date, and the table."

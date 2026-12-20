@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Rating and year are standardized and unrelated to the other columns. What are their weights on the pair's components?"
+    choices:
+      - "About ±0.707 whatever their correlation is"
+      - "Equal to their correlation and one minus it"
+      - "Close to zero unless their correlation is strong"
+      - "About 0.5, like the weights of the colour means"
+    answer: 0
+    explain: "The eigenvectors of [[1, r], [r, 1]] are (1, 1)/√2 and (1, -1)/√2 for every r."
+  - id: q2
+    type: mcq
+    prompt: "In the simulation, r = -0.05 and r = -0.90 both give weights (0.707, -0.707). Where does the difference show?"
+    choices:
+      - "In the eigenvalue: about 1.07 against 1.90"
+      - "In the sign of the second weight of the pair"
+      - "In the weights of the four colour columns on that component"
+      - "Nowhere: PCA cannot tell the two cases apart"
+    answer: 0
+    explain: "The eigenvalues are 1 + |r| and 1 - |r|."
+  - id: q3
+    type: short
+    prompt: "An isolated standardized pair has eigenvalues 1.6 and 0.4. What is |r|? (a decimal)"
+    answer: ["0.6", ".6", "0.60"]
+    explain: "(1.6 - 0.4) / (1.6 + 0.4) = 0.6."
+  - id: q4
+    type: mcq
+    prompt: "How do you turn scikit-learn's PCA weights into loadings?"
+    choices:
+      - "Multiply each component's weights by the square root of its explained variance"
+      - "Divide each component's weights by its explained variance ratio"
+      - "Square the weights so that each column sums to one"
+      - "Take the absolute value of each weight in components_"
+    answer: 0
+    explain: "loadings = components_.T * sqrt(explained_variance_); for standardized data they approximate correlations."
+  - id: q5
+    type: mcq
+    prompt: "Red has weight -0.0066 on PC3 in one draft and +0.0060 in another. What changed?"
+    choices:
+      - "Nothing meaningful: the weight is zero within noise, so its sign is noise too"
+      - "Red changed from lowering PC3 to raising it between the drafts"
+      - "The later draft must have used unscaled colour values"
+      - "The colour columns became correlated with rating and year"
+    answer: 0
+    explain: "Component signs are arbitrary, and tiny weights should be read as zero."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Eigenvectors of [[1, r], [r, 1]]"
+    back: "(1, 1)/√2 with eigenvalue 1 + r, and (1, -1)/√2 with eigenvalue 1 - r. They do not depend on r."
+  - id: c2
+    front: "|r| from an isolated pair's eigenvalues"
+    back: "(larger - smaller) / (larger + smaller)."
+  - id: c3
+    front: "PCA loading"
+    back: "Weight times the square root of the eigenvalue; for standardized data, about the feature's correlation with the component."
+  - id: c4
+    front: "Sign of a whole principal component"
+    back: "Arbitrary. Read signs only relative to each other inside one component."
+  - id: c5
+    front: "A weight of 0.006"
+    back: "Zero within noise; its sign can flip between samples."

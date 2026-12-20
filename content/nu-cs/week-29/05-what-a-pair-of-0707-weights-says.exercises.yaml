@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: Correlation from two eigenvalues
+    minutes: 10
+    prompt: |
+      Write `pair_r(big, small)`. `big` and `small` are the two eigenvalues of an isolated standardized pair,
+      possibly scaled by a common factor such as n / (n - 1). Return the absolute correlation |r|.
+    starter: |
+      def pair_r(big, small):
+          return big / (big + small)
+    checks:
+      - name: "exact eigenvalues"
+        code: |
+          assert abs(student.pair_r(1.9, 0.1) - 0.9) < 1e-9
+          assert abs(student.pair_r(1.05, 0.95) - 0.05) < 1e-9
+      - name: "a common factor cancels"
+        code: |
+          f = 150 / 149
+          assert abs(student.pair_r(1.6 * f, 0.4 * f) - 0.6) < 1e-9
+    hints:
+      - "The eigenvalues are 1 + |r| and 1 - |r|; their difference is 2|r| and their sum is 2."
+    solution: |
+      ```python
+      def pair_r(big, small):
+          return (big - small) / (big + small)
+      ```
+      The starter returns the first eigenvalue's share of the pair, which is (1 + |r|) / 2: 0.95 for r = 0.9 and
+      0.525 for r = 0.05.
+
+  - id: e2
+    title: Loadings from a fitted PCA
+    minutes: 15
+    prompt: |
+      Write `loadings(X)`. Standardize `X` with `StandardScaler`, fit `PCA()` on the result, and return a NumPy array
+      with one row per feature and one column per component, holding each weight times the square root of that
+      component's explained variance.
+    starter: |
+      import numpy as np
+      from sklearn.decomposition import PCA
+      from sklearn.preprocessing import StandardScaler
+
+
+      def loadings(X):
+          p = PCA().fit(StandardScaler().fit_transform(X))
+          return p.components_.T
+    checks:
+      - name: "columns square-sum to the eigenvalues"
+        code: |
+          import numpy as np
+          from sklearn.datasets import load_wine
+          from sklearn.decomposition import PCA
+          from sklearn.preprocessing import StandardScaler
+          X = load_wine().data
+          L = np.asarray(student.loadings(X))
+          ev = PCA().fit(StandardScaler().fit_transform(X)).explained_variance_
+          assert L.shape == (13, 13)
+          assert np.allclose((L ** 2).sum(axis=0), ev)
+      - name: "a strong pair shows strong loadings"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          base = rng.normal(size=5000)
+          colours = np.c_[[base + 0.3 * rng.normal(size=5000) for _ in range(4)]].T
+          pair = rng.multivariate_normal([0, 0], [[1, -0.9], [-0.9, 1]], size=5000)
+          L = np.asarray(student.loadings(np.c_[colours, pair]))
+          assert np.all(np.abs(L[4:, 1]) > 0.95)
+    hints:
+      - "Broadcast: components_.T has one column per component, and np.sqrt(explained_variance_) has one entry per component."
+    solution: |
+      ```python
+      import numpy as np
+      from sklearn.decomposition import PCA
+      from sklearn.preprocessing import StandardScaler
+
+
+      def loadings(X):
+          p = PCA().fit(StandardScaler().fit_transform(X))
+          return p.components_.T * np.sqrt(p.explained_variance_)
+      ```
+      The starter returns the weights. For the strong pair they are 0.707, the same as for a pair with almost no
+      correlation, so they cannot show the strength.

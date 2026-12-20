@@ -1,0 +1,70 @@
+exercises:
+  - id: e1
+    title: Which metrics drifted?
+    minutes: 10
+    prompt: |
+      Write `drifted(old, new, limit)`. `old` and `new` are dicts from metric name to value, with the same keys.
+      Return a sorted list of the names whose relative change, the absolute difference divided by the absolute old
+      value, is larger than `limit`.
+    starter: |
+      def drifted(old, new, limit):
+          return sorted(k for k in old if abs(new[k] - old[k]) > limit)
+    checks:
+      - name: "the two drafts at 5%"
+        code: |
+          old = {"silhouette": 0.324, "dbi": 1.149, "chi": 18346.221}
+          new = {"silhouette": 0.322, "dbi": 0.996, "chi": 18008.055}
+          assert student.drifted(old, new, 0.05) == ["dbi"]
+      - name: "at 1%"
+        code: |
+          old = {"silhouette": 0.324, "dbi": 1.149, "chi": 18346.221}
+          new = {"silhouette": 0.322, "dbi": 0.996, "chi": 18008.055}
+          assert student.drifted(old, new, 0.01) == ["chi", "dbi"]
+    hints:
+      - "Scores on different scales need a relative change: divide by abs(old[k])."
+    solution: |
+      ```python
+      def drifted(old, new, limit):
+          return sorted(k for k in old if abs(new[k] - old[k]) / abs(old[k]) > limit)
+      ```
+      The starter compares absolute differences. Calinski-Harabasz runs in the thousands, so it always looks drifted,
+      while a 13% change in Davies-Bouldin is only 0.153 in absolute terms.
+
+  - id: e2
+    title: A sample you can repeat
+    minutes: 10
+    prompt: |
+      Write `sample_ids(ids, n, seed)`. Return a sorted list of `n` different ids chosen at random from `ids`. The
+      same `ids`, `n` and `seed` must always give the same list; different seeds should usually give different lists.
+    starter: |
+      import numpy as np
+
+
+      def sample_ids(ids, n, seed):
+          chosen = np.random.default_rng().choice(np.asarray(ids), size=n, replace=False)
+          return sorted(chosen.tolist())
+    checks:
+      - name: "same seed, same sample"
+        code: |
+          ids = list(range(59276))
+          a = student.sample_ids(ids, 50, 7)
+          b = student.sample_ids(ids, 50, 7)
+          assert a == b and len(set(a)) == 50
+      - name: "different seeds differ"
+        code: |
+          ids = list(range(1000))
+          assert student.sample_ids(ids, 20, 1) != student.sample_ids(ids, 20, 2)
+    hints:
+      - "Pass the seed to np.random.default_rng."
+    solution: |
+      ```python
+      import numpy as np
+
+
+      def sample_ids(ids, n, seed):
+          rng = np.random.default_rng(seed)
+          chosen = rng.choice(np.asarray(ids), size=n, replace=False)
+          return sorted(chosen.tolist())
+      ```
+      The starter ignores the seed, which is exactly the drafts' problem: two runs draw different rows, and every
+      number built on them drifts.

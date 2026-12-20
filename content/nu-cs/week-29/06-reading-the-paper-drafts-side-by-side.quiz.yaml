@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Every draft title says 'predict'. Why is that misleading for this study?"
+    choices:
+      - "Genre is only mapped onto clusters afterwards; there is no test set and no accuracy"
+      - "Prediction requires a neural network, and the study uses PCA and clustering"
+      - "The title should name the dataset size and not the method"
+      - "IMDb data cannot be used to predict anything about TV shows"
+    answer: 0
+    explain: "The earliest draft itself concludes that the mapping is not a good predictor of genre."
+  - id: q2
+    type: mcq
+    prompt: "PC1's share moves from 0.5449 to 0.5443 between drafts. What is the most likely reason?"
+    choices:
+      - "Each run draws a different random sample of 50,000 rows, with no fixed seed"
+      - "PCA is a random algorithm and gives a different answer on the same data"
+      - "The later draft used a different number of colour channels"
+      - "One of the drafts rounded the shares incorrectly"
+    answer: 0
+    explain: "PCA itself is deterministic on fixed data; the sample changed."
+  - id: q3
+    type: mcq
+    prompt: "Silhouette moves 0.6% between drafts but Davies-Bouldin moves 13%. What should a reviewer conclude?"
+    choices:
+      - "Something besides the sample may have changed, and the drafts do not say what"
+      - "Davies-Bouldin is always far noisier than silhouette, so nothing changed"
+      - "The later run is better, so the earlier numbers can be ignored"
+      - "The two metrics measure the same thing, so one of them is wrong"
+    answer: 0
+    explain: "A different sample alone would move all scores a little; ask for the change behind the jump."
+  - id: q4
+    type: mcq
+    prompt: "Two blobs 6 standard deviations apart, 10,000 points each, give DBSCAN one cluster at eps 0.5 to 1.0. What does this show?"
+    choices:
+      - "One DBSCAN cluster does not mean the data are homogeneous"
+      - "The two blobs are really one group once the sample is large"
+      - "DBSCAN cannot find clusters in three dimensions"
+      - "min_samples 5 is too large for 20,000 points"
+    answer: 0
+    explain: "Chains of core points through the sparse gap join the groups; the draft's inference fails."
+  - id: q5
+    type: multi
+    prompt: "Which items belong in a results log entry for one table?"
+    choices:
+      - "The random seed for every sampling step and model"
+      - "The code version, such as a git commit"
+      - "The data file and its size or hash"
+      - "The names of the reviewers who will read the paper"
+    answer: [0, 1, 2]
+    explain: "With these, any difference between drafts becomes a diff you can explain."
