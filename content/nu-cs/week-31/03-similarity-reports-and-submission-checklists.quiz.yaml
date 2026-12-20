@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Source types read internet 11%, publications 3%, student works 13%, but overall similarity is 16%. Why?"
+    choices:
+      - "One passage can match several source types at once"
+      - "The overall score excludes student papers by default"
+      - "The service rounds each category up to the next percent"
+      - "Publications are counted twice in the overall score"
+    answer: 0
+    explain: "A sentence can match a web page and a student paper at once."
+  - id: q2
+    type: mcq
+    prompt: "Which matches in the report should be fixed first?"
+    choices:
+      - "The 2 quoted passages without a citation"
+      - "Matches in the definition of the silhouette score"
+      - "Matches in the list of Python libraries"
+      - "Sources that each match less than 1% of the text"
+    answer: 0
+    explain: "Quotation marks show borrowed words; add the citation."
+  - id: q3
+    type: mcq
+    prompt: "A paper scores 0% similarity. What does that show?"
+    choices:
+      - "Little: close paraphrase without citation can score zero"
+      - "The paper is fully original and needs no citations"
+      - "The paper was not compared with any sources at all"
+      - "The paper uses no standard definitions or formulas"
+    answer: 0
+    explain: "Plagiarism is about uncredited ideas and words, not the score."
+  - id: q4
+    type: mcq
+    prompt: "Which pattern in a similarity report would be a real warning sign?"
+    choices:
+      - "One source matching 12% in one unbroken paragraph"
+      - "Twenty sources each matching 1% or less"
+      - "Matches in the formulas for standard metrics"
+      - "Matches inside the reference list at the end"
+    answer: 0
+    explain: "Many small matches are typical of shared phrasing; one large block suggests copying."
+  - id: q5
+    type: multi
+    prompt: "Which checklist items would a paper with many drafts most easily fail?"
+    choices:
+      - "The title in the application matches the published paper"
+      - "The author list and order match the paper"
+      - "The affiliation is written in the official form"
+      - "The paper uses the IEEE two-column format"
+    answer: [0, 1, 2]
+    explain: "The checklist does not prescribe a paper format."

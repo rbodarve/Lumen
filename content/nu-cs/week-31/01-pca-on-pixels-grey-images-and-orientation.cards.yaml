@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "PCA grey image"
+    back: "The first principal component of the pixels' R, G, B values: the unit weighting with the most contrast for this image."
+  - id: c2
+    front: "Sign of a PCA grey image"
+    back: "Arbitrary; fix it so the result correlates positively with mean brightness."
+  - id: c3
+    front: "Object orientation by PCA"
+    back: "Angle of the first eigenvector of the object's pixel coordinates; the eigenvalue ratio says how elongated it is."
+  - id: c4
+    front: "Equal eigenvalues of pixel coordinates"
+    back: "The object is round or square; its PCA orientation is arbitrary."
+  - id: c5
+    front: "Image coordinates and angles"
+    back: "Rows grow downwards: use y = -row, and report angles from 0 to 180 degrees."

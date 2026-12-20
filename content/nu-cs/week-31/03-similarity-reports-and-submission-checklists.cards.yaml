@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Overall similarity score"
+    back: "Share of the text that matches any source; categories by source type overlap."
+  - id: c2
+    front: "Quoted but not cited"
+    back: "Borrowed words marked as such without a source; add the citation."
+  - id: c3
+    front: "Many sources, each 1-2%"
+    back: "Typical of shared phrasing in methods papers: definitions, formulas, library lists."
+  - id: c4
+    front: "0% similarity"
+    back: "Not proof of originality; close paraphrase without credit is still plagiarism."
+  - id: c5
+    front: "Before any submission paperwork"
+    back: "Fix the final title, author list and order, and the official affiliation string."

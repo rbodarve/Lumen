@@ -1,0 +1,44 @@
+exercises:
+  - id: e1
+    title: A revision plan
+    minutes: 20
+    prompt: |
+      For each of the reviewer's five comments, write one concrete change that a reader could check in the revised
+      paper: what changes, and in which section, table or figure. Then mark which two changes address the low
+      ratings for innovation and for graphics and tables.
+    hints:
+      - "A checkable change names a place: 'add Fig. 1 with six posters, their genres and RGBW means to Section III'."
+      - "Innovation is about the gap the study fills; graphics are about figures and tables."
+    solution: |
+      One possible plan:
+
+      1. Section II: for each of the poster studies cited, add one sentence on what it left open (supervised only,
+         movie posters only, no colour interpretation), and end with a paragraph stating the gap. Merge 1.1 and 1.2
+         into Section I.
+      2. New Fig. 1 in Section III: six posters from different genres with their genres and RGBW means.
+      3. Replace Table 1 with one row per genre and its count in the 50,000-poster sample.
+      4. Section III: one paragraph comparing the methods' assumptions (round groups, density, elliptical
+         mixtures, tree summaries) and what each implies for the results.
+      5. Title, abstract, Section I objective and conclusion: state that the study is unsupervised and reports
+         clusters and their alignment with genre; remove "prediction".
+
+      Changes 1 and 5 address innovation, because they define the gap and what the study adds. Changes 2 and 3
+      address graphics and tables.
+
+  - id: e2
+    title: Answer comment 4
+    minutes: 15
+    prompt: |
+      Write the response-letter paragraph for comment 4 ("explain the differences between the clustering
+      algorithms"). Quote the comment, state the change and its location, and keep the answer under 120 words.
+    hints:
+      - "Name the assumption of each method and what it means for this data, not its textbook definition."
+    solution: |
+      Comment 4: "It would be better if the authors write the difference between the proposed clustering
+      algorithms."
+
+      Response: We agree. Section III-D now compares the five methods by their assumptions. K-means and Ward
+      linkage assume compact, roughly round clusters of similar size. DBSCAN finds dense regions of any shape and
+      labels sparse points as noise, so it depends on the radius. Gaussian mixtures fit elliptical, overlapping
+      clusters and give soft memberships. BIRCH first summarizes the data in a tree, which makes it fast on 50,000
+      posters. We also explain in Section IV-B why these assumptions lead to the differences in Table IV.

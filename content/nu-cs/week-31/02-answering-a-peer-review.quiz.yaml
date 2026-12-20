@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A paper receives 'Revise with major revisions and review again'. What does that commit the authors to?"
+    choices:
+      - "Substantial changes and a reply to every comment, then a second review"
+      - "Nothing: the paper is accepted and the comments are optional"
+      - "Submitting the paper to a different conference"
+      - "Small wording changes that the editor checks without the reviewer"
+    answer: 0
+    explain: "It is not a rejection, but the reviewer will read the next version."
+  - id: q2
+    type: mcq
+    prompt: "Table 1 lists genres as 'Genre Class | Genre Name | Genre Class | Genre Name'. Why did the reviewer object?"
+    choices:
+      - "Four columns suggest four kinds of information; there are two"
+      - "The table lists too few genres for a study of IMDb data"
+      - "Genre classes should be numbered from zero, not one"
+      - "Tables must not contain text in IEEE papers"
+    answer: 0
+    explain: "Use one list, ideally with each genre's count in the sample."
+  - id: q3
+    type: mcq
+    prompt: "What is the honest answer to 'clustering is unsupervised, so what is the output?'"
+    choices:
+      - "Clusters and their alignment scores with genre, not a genre label per poster"
+      - "A genre label for each poster, taken from its cluster's majority genre"
+      - "A trained classifier that predicts genre from colour features"
+      - "A list of the most popular genres on IMDb"
+    answer: 0
+    explain: "The study tests whether colour features group, and how those groups align with genres."
+  - id: q4
+    type: mcq
+    prompt: "anal.py appends one-hot genre columns to the principal components before clustering. What follows?"
+    choices:
+      - "Cluster-genre alignment from that script is partly circular"
+      - "The clusters become independent of genre by construction"
+      - "PCA removes the genre information before clustering"
+      - "Nothing: appending columns does not change k-means results"
+    answer: 0
+    explain: "Only the genre-free version supports the paper's claim of unbiased clusters."
+  - id: q5
+    type: multi
+    prompt: "Which belong in a good response to reviewers?"
+    choices:
+      - "Each comment quoted, with the change and where it is"
+      - "A reason for every requested change that was not made"
+      - "A brief thanks at the start"
+      - "A one-word 'done' for comments that were addressed"
+    answer: [0, 1, 2]
+    explain: "'Done' gives the reviewer nothing to check."

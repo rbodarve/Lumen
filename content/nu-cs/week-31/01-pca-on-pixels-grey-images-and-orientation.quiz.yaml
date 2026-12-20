@@ -1,0 +1,51 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "For PCA grey conversion, what are the samples and what are the features?"
+    choices:
+      - "Pixels are samples; the R, G and B values are the three features"
+      - "Images are samples; every pixel is one feature"
+      - "Colour channels are samples; pixel positions are features"
+      - "Rows of the image are samples; columns are features"
+    answer: 0
+    explain: "Flatten each plane: M·N pixels, each with three values."
+  - id: q2
+    type: mcq
+    prompt: "Two posters each get a PCA grey image. Why can't their grey values be compared directly?"
+    choices:
+      - "Each image has its own first component, so the weights of R, G and B differ"
+      - "PCA grey images always have a mean of zero, which hides brightness"
+      - "PCA removes the blue channel from one image but not the other"
+      - "The grey values are integers in one image and floats in the other"
+    answer: 0
+    explain: "Use a fixed formula, or one PCA fitted on pixels from all posters."
+  - id: q3
+    type: mcq
+    prompt: "The paper's eigenvalues are 0.6103, 0.3231 and 0.0418. What share of the colour variance does the first component hold?"
+    choices:
+      - "About 63%"
+      - "61%"
+      - "About 96%"
+      - "100%"
+    answer: 0
+    explain: "They sum to 0.9752, so divide: 0.6103 / 0.9752 ≈ 0.626."
+  - id: q4
+    type: mcq
+    prompt: "PCA on the pixel coordinates of a square gives two equal eigenvalues. What does that mean for its orientation?"
+    choices:
+      - "Every direction is a principal axis; the angle is arbitrary"
+      - "The square is rotated by exactly 45 degrees"
+      - "The square has no pixels inside the mask"
+      - "The orientation is the angle of the second eigenvector"
+    answer: 0
+    explain: "Check the eigenvalue ratio before trusting an angle."
+  - id: q5
+    type: multi
+    prompt: "Which details matter when you compute an orientation angle from a mask?"
+    choices:
+      - "Image rows grow downwards, so use y = -row or angles come out mirrored"
+      - "The axis is known only up to 180 degrees, because v and -v are the same line"
+      - "The coordinates must be centred, which np.cov does for you"
+      - "The mask must be converted to a colour image before PCA"
+    answer: [0, 1, 2]
+    explain: "No colour image is needed; the coordinates of the object's pixels are the data."

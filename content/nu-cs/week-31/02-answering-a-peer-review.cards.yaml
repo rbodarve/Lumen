@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Major revision"
+    back: "Worth publishing after substantial changes; the reviewer reads the next version."
+  - id: c2
+    front: "Related work that motivates"
+    back: "For each study: what it did and what it left open. The gap you fill follows from the drawbacks."
+  - id: c3
+    front: "Response to reviewers"
+    back: "Quote each comment; say what changed and where; give reasons for changes not made."
+  - id: c4
+    front: "Clustering study output"
+    back: "Clusters and alignment scores with labels; not a predicted label per item."
+  - id: c5
+    front: "A variable named X_pca that holds PCs plus genre columns"
+    back: "A naming slip that hides label leakage into the clustering."

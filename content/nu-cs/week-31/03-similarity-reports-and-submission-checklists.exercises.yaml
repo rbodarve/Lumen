@@ -1,0 +1,42 @@
+exercises:
+  - id: e1
+    title: Triage four matched passages
+    minutes: 15
+    prompt: |
+      For each matched passage, say whether to cite, quote and cite, rewrite, or leave it, and why.
+      (a) "Silhouette Score measures how well separated clusters are" matched a student paper.
+      (b) A sentence summarizing a cited CNN study's accuracy matched that study's abstract word for word.
+      (c) The formula for the Davies-Bouldin index matched a web page.
+      (d) A quoted sentence from a design thesis about colour in posters has no citation.
+    hints:
+      - "Ask two questions: whose idea is it, and whose words are they?"
+    solution: |
+      (a) Generic definition, common knowledge: rewrite it in your own words, or cite a standard reference for
+      the metric. No copying concern beyond phrasing.
+      (b) The idea and the words are the study's: either quote it with a citation, or paraphrase genuinely
+      (different structure, your words) and cite. Citing alone is not enough for word-for-word text.
+      (c) A standard formula: keep it, and cite the original paper or a textbook for the definition. Matches in
+      formula notation are expected.
+      (d) Add the citation to the thesis. The quotation marks already flag the words as borrowed; the missing
+      source is the error.
+
+  - id: e2
+    title: Audit the paperwork
+    minutes: 10
+    prompt: |
+      The drafts in the folder use three titles: "Genre Prediction of Television Show Posters…", "Using Clustering
+      and PCA to Predict TV Show Attributes from Visual Features of Posters" and "…Predict TV Show Genres From
+      Visual Features of Posters". The similarity report was run on the second. List the checks you would make
+      before filing an incentive application for the published paper.
+    hints:
+      - "Compare every document's title, author list and affiliation with the published version."
+    solution: |
+      1. Find the title of the published version and use exactly that in the application, in the research project
+         title field (or a matching project title) and in the paper title field.
+      2. Check that the similarity report, if required, was run on the final text; rerun it if the title or text
+         changed afterwards.
+      3. Compare the author list and order with the published paper, including any non-university author.
+      4. Check the affiliation string in the paper against the official form the checklist requires.
+      5. Confirm that the requesting author is a listed, non-student author and that the student authors have an
+         eligible faculty co-author.
+      6. Collect all signatures and endorsements before submitting.
