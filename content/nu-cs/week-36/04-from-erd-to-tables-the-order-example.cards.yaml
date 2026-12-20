@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Mapping a one-to-many relationship"
+    back: "Foreign key on the many side."
+  - id: c2
+    front: "Mapping a many-to-many relationship"
+    back: "A junction table with a foreign key to each side."
+  - id: c3
+    front: "OrderLine primary key"
+    back: "(OrderID, ProductID); a repeat purchase raises Quantity."
+  - id: c4
+    front: "UnitPrice in OrderLine"
+    back: "The price at sale time, a snapshot, not a copy of Product.Price."
+  - id: c5
+    front: "Snapshot vs redundancy test"
+    back: "Should the copy change when the source changes? Yes: redundant. No: snapshot."
+  - id: c6
+    front: "Table named Order in SQL"
+    back: "ORDER is reserved; quote it or name the table orders."

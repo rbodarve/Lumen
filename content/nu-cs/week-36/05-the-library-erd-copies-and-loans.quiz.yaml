@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does an ISBN identify?"
+    choices:
+      - "A title in one edition, not a physical copy"
+      - "One physical copy on a library shelf"
+      - "One loan of a book to one borrower"
+      - "An author together with their publisher"
+    answer: 0
+    explain: "Three copies of one textbook share one ISBN."
+  - id: q2
+    type: mcq
+    prompt: "BorrowerBook has primary key (BorrowerID, ISBN). What happens when a student borrows the same book a second time?"
+    choices:
+      - "The insert is rejected as a duplicate key"
+      - "The old row is updated with the new date"
+      - "A second row is stored without any problem"
+      - "SQLite asks which of the two rows to keep"
+    answer: 0
+    explain: "The design can store only one loan per student per book."
+  - id: q3
+    type: mcq
+    prompt: "Why give Loan its own LoanID instead of a key of (CopyID, BorrowerID, BorrowDate)?"
+    choices:
+      - "A loan is an event others refer to, and one column is simpler"
+      - "Composite primary keys are not allowed in SQLite tables"
+      - "BorrowDate values cannot be part of any key"
+      - "LoanID makes the CopyID foreign key unnecessary"
+    answer: 0
+    explain: "Fines and reminders then reference one column, not three."
+  - id: q4
+    type: mcq
+    prompt: "Which index allows many returned loans but one open loan per copy?"
+    choices:
+      - "UNIQUE on copy_id WHERE return_date IS NULL"
+      - "UNIQUE on copy_id over the whole table"
+      - "UNIQUE on (copy_id, borrower_id) over all rows"
+      - "A plain non-unique index on return_date"
+    answer: 0
+    explain: "A partial index covers only the rows matching its WHERE clause."
+  - id: q5
+    type: short
+    prompt: "What value should ReturnDate hold while the copy is still out?"
+    answer: ["NULL", "null"]
+    explain: "Here NULL means 'not returned yet', so open loans are WHERE ReturnDate IS NULL."
+  - id: q6
+    type: mcq
+    prompt: "The lecture stores PublishedDate on Book and on Author-writes-Book. What is the problem?"
+    choices:
+      - "The two copies can disagree, and authors do not publish"
+      - "A date column cannot be placed on a junction table"
+      - "Books do not have a publication date at all"
+      - "PublishedDate would have to be part of the key"
+    answer: 0
+    explain: "Keep it once, on Book. The junction table can hold AuthorOrder instead."

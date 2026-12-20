@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Customer to Order is one-to-many. Where does the foreign key go?"
+    choices:
+      - "In Order, as CustomerID"
+      - "In Customer, as OrderID"
+      - "In a new junction table"
+      - "In both tables, one each"
+    answer: 0
+    explain: "Each order has exactly one customer, so one column in Order holds it."
+  - id: q2
+    type: mcq
+    prompt: "Why can one ProductID column in Order not model the deck's Order-Product relationship?"
+    choices:
+      - "An order can have many products, but the column holds one"
+      - "Foreign keys may not appear in a table that has another one"
+      - "ProductID values are text, and Order keys are integers"
+      - "A product can only appear in one order at a time"
+    answer: 0
+    explain: "The deck's own cardinality is one or many products per order."
+  - id: q3
+    type: mcq
+    prompt: "What is the usual primary key of OrderLine(OrderID, ProductID, Quantity, UnitPrice)?"
+    choices:
+      - "(OrderID, ProductID)"
+      - "(OrderID) alone"
+      - "(ProductID, Quantity)"
+      - "(Quantity, UnitPrice)"
+    answer: 0
+    explain: "Each order lists each product at most once; a repeat raises Quantity."
+  - id: q4
+    type: mcq
+    prompt: "OrderLine stores UnitPrice although Product has Price. Why is this not redundancy?"
+    choices:
+      - "It records the price at the time of sale"
+      - "It makes the join to Product unnecessary"
+      - "SQLite cannot join on a price column"
+      - "Price is a candidate key of Product"
+    answer: 0
+    explain: "Old orders must keep adding up after the price changes."
+  - id: q5
+    type: multi
+    prompt: "The Order table stores these copies. Which are snapshots that should stay? Select all that apply."
+    choices:
+      - "ToStreet, the street the parcel went to"
+      - "ToZip, the zip the parcel went to"
+      - "CustomerName, the customer's current name"
+      - "ProductName, the product's current name"
+    answer: [0, 1]
+    explain: "A copy that must follow its source is redundant; a copy that must not is a snapshot."
+  - id: q6
+    type: short
+    prompt: "What is the name of the table that turns a many-to-many relationship into two one-to-many ones?"
+    answer: ["junction table", "junction", "associative table", "bridge table", "link table", "associative entity"]
+    explain: "It holds a foreign key to each side, plus any attributes of the pairing."

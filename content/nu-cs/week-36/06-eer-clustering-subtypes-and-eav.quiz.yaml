@@ -1,0 +1,56 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Merging two hospitals' patient records by fuzzy name matching is an example of what?"
+    choices:
+      - "Entity resolution (record linkage)"
+      - "An EER entity cluster on a diagram"
+      - "A supertype with two subtypes"
+      - "An entity-attribute-value table"
+    answer: 0
+    explain: "Deciding which rows are the same real person is data cleaning, not a modelling construct."
+  - id: q2
+    type: mcq
+    prompt: "In EER, what happens to an entity cluster when the design becomes tables?"
+    choices:
+      - "It disappears; it was only a drawing device"
+      - "It becomes a supertype table with a discriminator"
+      - "It becomes a junction table for its members"
+      - "It becomes a view over all member tables"
+    answer: 0
+    explain: "A cluster groups entities on the diagram to simplify it."
+  - id: q3
+    type: mcq
+    prompt: "A person can be both a student and an employee. Which constraint describes this hierarchy?"
+    choices:
+      - "Overlapping"
+      - "Disjoint"
+      - "Total, not partial"
+      - "Partial, not total"
+    answer: 0
+    explain: "Overlapping means one instance can belong to more than one subtype."
+  - id: q4
+    type: multi
+    prompt: "Which rules can a plain EAV table (ProductID, Attribute, Value) no longer enforce? Select all that apply."
+    choices:
+      - "That a size is a number"
+      - "That every shoe has a size"
+      - "That 'size' is not misspelled"
+      - "That ProductID refers to a real product"
+    answer: [0, 1, 2]
+    explain: "ProductID is still an ordinary column, so a foreign key on it still works."
+  - id: q5
+    type: mcq
+    prompt: "In the subtype table Shoe(ProductID, Size), what role does ProductID play?"
+    choices:
+      - "Primary key and foreign key to Product"
+      - "Foreign key only, with a separate ShoeID"
+      - "A discriminator that names the subtype"
+      - "A candidate key that is never used"
+    answer: 0
+    explain: "One product row has at most one Shoe row."
+  - id: q6
+    type: short
+    prompt: "What is the name of the supertype column that says which subtype a row belongs to?"
+    answer: ["discriminator", "subtype discriminator", "Discriminator"]
+    explain: "Kind in the example: 'shoe', 'phone' and so on."

@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: Pivot an EAV table
+    minutes: 10
+    prompt: |
+      Write `pivot(triples, attrs)`. `triples` is a list of `(entity, attribute, value)` tuples. `attrs` is a list of
+      attribute names. Return a dict from each entity to a dict with one key per name in `attrs`; use `None` for an
+      attribute the entity does not have. Ignore attributes that are not in `attrs`.
+    starter: |
+      def pivot(triples, attrs):
+          return {e: {a: v} for e, a, v in triples}
+    checks:
+      - name: "missing and misspelled attributes"
+        code: |
+          t = [(1, "size", "42"), (1, "colour", "red"), (2, "sise", "40"), (2, "colour", "blue"), (3, "size", "abc")]
+          assert student.pivot(t, ["size", "colour"]) == {
+              1: {"size": "42", "colour": "red"},
+              2: {"size": None, "colour": "blue"},
+              3: {"size": "abc", "colour": None},
+          }
+    hints:
+      - "Start each entity with `dict.fromkeys(attrs)`, then fill in values whose attribute is in `attrs`."
+    solution: |
+      ```python
+      def pivot(triples, attrs):
+          out = {}
+          for e, a, v in triples:
+              row = out.setdefault(e, dict.fromkeys(attrs))
+              if a in row:
+                  row[a] = v
+          return out
+      ```
+
+  - id: e2
+    title: Supertype and subtype tables
+    minutes: 12
+    prompt: |
+      Write `make_db()`. It returns an in-memory `sqlite3` connection with foreign keys on and two tables:
+
+      - `product(id INTEGER PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL)`, where `kind` is `'shoe'` or `'phone'`
+      - `shoe(product_id INTEGER PRIMARY KEY REFERENCES product(id), size INTEGER NOT NULL)`, where `size` is between
+        30 and 50
+
+      These are the rules an EAV table could not enforce.
+    starter: |
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE product(id INTEGER PRIMARY KEY, name TEXT, kind TEXT);
+          CREATE TABLE shoe(product_id INTEGER, size TEXT);
+          """)
+          return con
+    checks:
+      - name: "valid rows go in"
+        code: |
+          con = student.make_db()
+          con.execute("INSERT INTO product VALUES (1, 'Runner', 'shoe')")
+          con.execute("INSERT INTO shoe VALUES (1, 42)")
+          assert con.execute("SELECT size FROM shoe").fetchall() == [(42,)]
+      - name: "rules are enforced"
+        code: |
+          import sqlite3
+          con = student.make_db()
+          con.execute("INSERT INTO product VALUES (1, 'Runner', 'shoe')")
+          con.execute("INSERT INTO shoe VALUES (1, 42)")
+          for sql in ["INSERT INTO product VALUES (2, 'Hat', 'hat')",
+                      "INSERT INTO product VALUES (3, NULL, 'shoe')",
+                      "INSERT INTO shoe VALUES (1, 43)",
+                      "INSERT INTO shoe VALUES (9, 40)",
+                      "INSERT INTO shoe VALUES (1, NULL)"]:
+              try:
+                  con.execute(sql)
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError("accepted: " + sql)
+          con.execute("INSERT INTO product VALUES (4, 'Boot', 'shoe')")
+          for size in [60, "abc"]:
+              try:
+                  con.execute("INSERT INTO shoe VALUES (4, ?)", (size,))
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError(f"accepted size {size!r}")
+    hints:
+      - "`CHECK (kind IN ('shoe', 'phone'))` and `CHECK (size BETWEEN 30 AND 50)`."
+      - "In SQLite, text compares greater than any number, so 'abc' fails BETWEEN 30 AND 50."
+    solution: |
+      ```python
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("PRAGMA foreign_keys = ON")
+          con.executescript("""
+          CREATE TABLE product(
+              id INTEGER PRIMARY KEY,
+              name TEXT NOT NULL,
+              kind TEXT NOT NULL CHECK (kind IN ('shoe', 'phone')));
+          CREATE TABLE shoe(
+              product_id INTEGER PRIMARY KEY REFERENCES product(id),
+              size INTEGER NOT NULL CHECK (size BETWEEN 30 AND 50));
+          """)
+          return con
+      ```

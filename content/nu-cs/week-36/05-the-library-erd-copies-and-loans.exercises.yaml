@@ -1,0 +1,92 @@
+exercises:
+  - id: e1
+    title: A loan table that remembers history
+    minutes: 12
+    prompt: |
+      Write `make_db()`. It returns an in-memory `sqlite3` connection with a table
+      `loan(id INTEGER PRIMARY KEY, copy_id INTEGER NOT NULL, borrower_id INTEGER NOT NULL, borrow_date TEXT NOT NULL, return_date TEXT)`.
+      Add one index so that:
+
+      - the same borrower can borrow the same copy again after returning it;
+      - a copy can have at most one loan whose `return_date` is NULL.
+    starter: |
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("""CREATE TABLE loan(copy_id INTEGER, borrower_id INTEGER, borrow_date TEXT,
+                         return_date TEXT, PRIMARY KEY (copy_id, borrower_id))""")
+          return con
+    checks:
+      - name: "history is kept"
+        code: |
+          con = student.make_db()
+          con.execute("INSERT INTO loan(copy_id, borrower_id, borrow_date, return_date) VALUES (1, 7, '2026-01-05', '2026-01-19')")
+          con.execute("INSERT INTO loan(copy_id, borrower_id, borrow_date, return_date) VALUES (1, 7, '2026-03-02', '2026-03-16')")
+          con.execute("INSERT INTO loan(copy_id, borrower_id, borrow_date, return_date) VALUES (1, 8, '2026-04-01', NULL)")
+          assert con.execute("SELECT count(*) FROM loan").fetchone()[0] == 3
+      - name: "one open loan per copy"
+        code: |
+          import sqlite3
+          con = student.make_db()
+          con.execute("INSERT INTO loan(copy_id, borrower_id, borrow_date) VALUES (1, 7, '2026-04-01')")
+          con.execute("INSERT INTO loan(copy_id, borrower_id, borrow_date) VALUES (2, 7, '2026-04-01')")
+          try:
+              con.execute("INSERT INTO loan(copy_id, borrower_id, borrow_date) VALUES (1, 8, '2026-04-02')")
+          except sqlite3.IntegrityError:
+              pass
+          else:
+              raise AssertionError("two open loans on copy 1")
+    hints:
+      - "A partial index ends with a WHERE clause: `CREATE UNIQUE INDEX name ON loan(copy_id) WHERE ...`."
+    solution: |
+      ```python
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("""CREATE TABLE loan(
+              id INTEGER PRIMARY KEY,
+              copy_id INTEGER NOT NULL,
+              borrower_id INTEGER NOT NULL,
+              borrow_date TEXT NOT NULL,
+              return_date TEXT)""")
+          con.execute("""CREATE UNIQUE INDEX one_open_loan_per_copy
+                         ON loan(copy_id) WHERE return_date IS NULL""")
+          return con
+      ```
+
+  - id: e2
+    title: Overdue copies
+    minutes: 8
+    prompt: |
+      Write `overdue(con, today)`. `con` has a table `loan(id, copy_id, borrower_id, borrow_date, due_date, return_date)`
+      with ISO dates as text. Return a sorted list of the `copy_id` values that are still out and whose `due_date` is
+      before `today` (an ISO date string).
+    starter: |
+      def overdue(con, today):
+          rows = con.execute("SELECT copy_id FROM loan WHERE due_date < ?", (today,)).fetchall()
+          return sorted(r[0] for r in rows)
+    checks:
+      - name: "returned loans do not count"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE loan(id INTEGER PRIMARY KEY, copy_id, borrower_id, borrow_date, due_date, return_date);
+          INSERT INTO loan VALUES (1, 10, 7, '2026-01-01', '2026-01-15', '2026-01-14');
+          INSERT INTO loan VALUES (2, 11, 7, '2026-01-01', '2026-01-15', NULL);
+          INSERT INTO loan VALUES (3, 12, 8, '2026-02-01', '2026-02-15', NULL);
+          INSERT INTO loan VALUES (4, 13, 8, '2026-01-01', '2026-01-10', NULL);
+          """)
+          assert student.overdue(con, "2026-02-01") == [11, 13]
+    hints:
+      - "Still out means `return_date IS NULL`; `= NULL` never matches."
+      - "ISO date strings compare correctly as text."
+    solution: |
+      ```python
+      def overdue(con, today):
+          rows = con.execute("""SELECT copy_id FROM loan
+                                WHERE return_date IS NULL AND due_date < ?""", (today,)).fetchall()
+          return sorted(r[0] for r in rows)
+      ```

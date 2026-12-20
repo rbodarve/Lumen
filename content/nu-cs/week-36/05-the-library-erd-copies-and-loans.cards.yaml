@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Title vs item"
+    back: "Book (ISBN) is the title; Copy is each physical object."
+  - id: c2
+    front: "Junction key (BorrowerID, ISBN) for loans"
+    back: "Blocks borrowing the same book twice; use a Loan entity instead."
+  - id: c3
+    front: "When a relationship becomes an entity"
+    back: "When each occurrence is an event with dates that others refer to."
+  - id: c4
+    front: "Open loans query"
+    back: "WHERE ReturnDate IS NULL."
+  - id: c5
+    front: "Partial unique index"
+    back: "CREATE UNIQUE INDEX ... ON loan(copy_id) WHERE return_date IS NULL."
+  - id: c6
+    front: "How to test a design"
+    back: "Ask whether it can record ordinary events: copies, repeats, open items."

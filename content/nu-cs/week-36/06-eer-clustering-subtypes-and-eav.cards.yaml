@@ -1,0 +1,22 @@
+cards:
+  - id: c1
+    front: "EER entity cluster"
+    back: "A virtual box that groups entities on a diagram; no table."
+  - id: c2
+    front: "Entity resolution (record linkage)"
+    back: "Finding rows that refer to the same real thing; data cleaning."
+  - id: c3
+    front: "Supertype and subtype keys"
+    back: "The subtype's primary key is also a foreign key to the supertype."
+  - id: c4
+    front: "Disjoint vs overlapping"
+    back: "Disjoint: at most one subtype per instance. Overlapping: can be several."
+  - id: c5
+    front: "Total vs partial"
+    back: "Total: every instance is in some subtype. Partial: not required."
+  - id: c6
+    front: "EAV costs"
+    back: "No types, no spelling control, no per-attribute rules, no FKs on values, pivot queries."
+  - id: c7
+    front: "JSON column in SQLite"
+    back: "attrs TEXT CHECK (json_valid(attrs)); read with json_extract."

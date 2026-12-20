@@ -1,0 +1,123 @@
+exercises:
+  - id: e1
+    title: Build the order schema
+    minutes: 12
+    prompt: |
+      Write `make_db()`. It returns an in-memory `sqlite3` connection with foreign keys switched on and these tables:
+
+      - `customer(id INTEGER PRIMARY KEY, name TEXT)`
+      - `product(id INTEGER PRIMARY KEY, name TEXT, price REAL)`
+      - `orders(id INTEGER PRIMARY KEY, customer_id)` referencing `customer`
+      - `order_line(order_id, product_id, quantity, unit_price)` referencing `orders` and `product`, with primary key
+        `(order_id, product_id)` and `quantity` greater than 0
+
+      One order must be able to hold several products.
+    starter: |
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE customer(id INTEGER PRIMARY KEY, name TEXT);
+          CREATE TABLE product(id INTEGER PRIMARY KEY, name TEXT, price REAL);
+          CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, product_id INTEGER);
+          """)
+          return con
+    checks:
+      - name: "an order with two products"
+        code: |
+          con = student.make_db()
+          con.executescript("""
+          INSERT INTO customer VALUES (1, 'C');
+          INSERT INTO product VALUES (10, 'Shoe', 100), (11, 'Sock', 5);
+          INSERT INTO orders(id, customer_id) VALUES (1, 1);
+          INSERT INTO order_line VALUES (1, 10, 1, 100), (1, 11, 3, 5);
+          """)
+          assert con.execute("SELECT count(*) FROM order_line WHERE order_id = 1").fetchone()[0] == 2
+      - name: "keys and rules are enforced"
+        code: |
+          import sqlite3
+          con = student.make_db()
+          con.executescript("""
+          INSERT INTO customer VALUES (1, 'C');
+          INSERT INTO product VALUES (10, 'Shoe', 100);
+          INSERT INTO orders(id, customer_id) VALUES (1, 1);
+          INSERT INTO order_line VALUES (1, 10, 1, 100);
+          """)
+          for sql in ["INSERT INTO order_line VALUES (1, 10, 2, 100)",
+                      "INSERT INTO order_line VALUES (1, 99, 1, 100)",
+                      "INSERT INTO order_line VALUES (2, 10, 1, 100)",
+                      "INSERT INTO orders(id, customer_id) VALUES (5, 42)"]:
+              try:
+                  con.execute(sql)
+              except sqlite3.IntegrityError:
+                  continue
+              raise AssertionError("accepted: " + sql)
+          try:
+              con.execute("INSERT INTO product VALUES (12, 'Hat', 50)")
+              con.execute("INSERT INTO order_line VALUES (1, 12, 0, 50)")
+          except sqlite3.IntegrityError:
+              pass
+          else:
+              raise AssertionError("accepted quantity 0")
+    hints:
+      - "Run `PRAGMA foreign_keys = ON` right after connecting, before any other statement."
+      - "A composite key is a table constraint: `PRIMARY KEY (order_id, product_id)`."
+    solution: |
+      ```python
+      import sqlite3
+
+      def make_db():
+          con = sqlite3.connect(":memory:")
+          con.execute("PRAGMA foreign_keys = ON")
+          con.executescript("""
+          CREATE TABLE customer(id INTEGER PRIMARY KEY, name TEXT);
+          CREATE TABLE product(id INTEGER PRIMARY KEY, name TEXT, price REAL);
+          CREATE TABLE orders(id INTEGER PRIMARY KEY,
+                              customer_id INTEGER NOT NULL REFERENCES customer(id));
+          CREATE TABLE order_line(
+              order_id INTEGER REFERENCES orders(id),
+              product_id INTEGER REFERENCES product(id),
+              quantity INTEGER NOT NULL CHECK (quantity > 0),
+              unit_price REAL NOT NULL,
+              PRIMARY KEY (order_id, product_id));
+          """)
+          return con
+      ```
+
+  - id: e2
+    title: Order totals survive a price change
+    minutes: 8
+    prompt: |
+      Write `order_totals(con)`. `con` has the tables of the previous exercise. Return a dict from order id to the
+      order's total, computed as the sum of `quantity * unit_price` over its lines. Use the price stored in the line,
+      not the current product price, so that old orders keep their totals after a price change.
+    starter: |
+      def order_totals(con):
+          rows = con.execute("""SELECT l.order_id, SUM(l.quantity * p.price)
+                                FROM order_line l JOIN product p ON p.id = l.product_id
+                                GROUP BY l.order_id""").fetchall()
+          return dict(rows)
+    checks:
+      - name: "totals use the sale price"
+        code: |
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.executescript("""
+          CREATE TABLE product(id INTEGER PRIMARY KEY, name TEXT, price REAL);
+          CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER);
+          CREATE TABLE order_line(order_id, product_id, quantity, unit_price, PRIMARY KEY (order_id, product_id));
+          INSERT INTO product VALUES (10, 'Shoe', 120), (11, 'Sock', 5);
+          INSERT INTO orders VALUES (1, 1), (2, 1);
+          INSERT INTO order_line VALUES (1, 10, 1, 100), (1, 11, 3, 5), (2, 10, 2, 120);
+          """)
+          assert student.order_totals(con) == {1: 115, 2: 240}
+    hints:
+      - "No join is needed: the line table has everything."
+    solution: |
+      ```python
+      def order_totals(con):
+          rows = con.execute("""SELECT order_id, SUM(quantity * unit_price)
+                                FROM order_line GROUP BY order_id""").fetchall()
+          return dict(rows)
+      ```
