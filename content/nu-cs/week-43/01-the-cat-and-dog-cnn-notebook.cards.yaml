@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Conv2D parameter count"
+    back: "filters × (k·k·input channels + 1); the image size does not appear."
+  - id: c2
+    front: "Size after a 3×3 convolution (no padding) and 2×2 pooling"
+    back: "n → n − 2 → floor((n − 2)/2)."
+  - id: c3
+    front: "How image_dataset_from_directory numbers classes"
+    back: "Sub-folder names sorted alphabetically, numbered from 0."
+  - id: c4
+    front: "Safe source of class names in Keras"
+    back: "train_ds.class_names, never a hand-typed list."
+  - id: c5
+    front: "Output units for a K-class classifier with sparse cross-entropy"
+    back: "K units, one logit per class."
+  - id: c6
+    front: "Why put Rescaling inside the model"
+    back: "The saved model takes raw pixels, so scaling cannot be forgotten at prediction time."

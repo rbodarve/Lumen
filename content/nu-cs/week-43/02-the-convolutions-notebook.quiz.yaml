@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The 8 / −1 edge kernel slides over a region where every pixel is 0.6. What is the output?"
+    choices:
+      - "0"
+      - "4.8"
+      - "0.6"
+      - "−4.8"
+    answer: 0
+    explain: "8 × 0.6 − 8 × 0.6 = 0: the weights add up to 0."
+  - id: q2
+    type: mcq
+    prompt: "Why does the notebook reshape the training images to (60000, 28, 28, 1)?"
+    choices:
+      - "Conv2D needs a channel axis"
+      - "To make the images smaller"
+      - "Flatten needs 4-D input"
+      - "To scale the pixels to 0–1"
+    answer: 0
+    explain: "Conv2D takes (N, H, W, C); grey images have C = 1."
+  - id: q3
+    type: mcq
+    prompt: "A 20×20 feature map goes through 2×2 max pooling. How many values are left?"
+    choices:
+      - "100"
+      - "300"
+      - "200"
+      - "400"
+    answer: 0
+    explain: "10 × 10 = 100: a quarter remain, so the map shrinks by 75%."
+  - id: q4
+    type: mcq
+    prompt: "In the notebook's CNN, where do most of the 243,786 parameters sit?"
+    choices:
+      - "In Dense(128)"
+      - "In the first Conv2D"
+      - "In the second Conv2D"
+      - "In Dense(10)"
+    answer: 0
+    explain: "1,600 × 128 + 128 = 204,928."
+  - id: q5
+    type: short
+    prompt: "In the notebook's CNN, how long is the vector after Flatten? (shapes 28 → 26 → 13 → 11 → 5, 64 filters)"
+    answer: ["1600", "1,600"]
+    explain: "5 × 5 × 64 = 1,600."

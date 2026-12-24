@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "With bias correction, how large is Adam's first step for a gradient of 500 and η = 0.001?"
+    choices:
+      - "0.001"
+      - "0.5"
+      - "0.0316"
+      - "0.0001"
+    answer: 0
+    explain: "m̂ = g and v̂ = g², so the step is η·g/|g| = η."
+  - id: q2
+    type: mcq
+    prompt: "What does Adam's second moment v track?"
+    choices:
+      - "A running mean of squared gradients"
+      - "A running mean of the weights"
+      - "A running mean of the loss"
+      - "The number of steps taken"
+    answer: 0
+    explain: "Its square root gives each weight its own scale."
+  - id: q3
+    type: mcq
+    prompt: "Without bias correction, how does Adam's first step compare with η (β1 = 0.9, β2 = 0.999)?"
+    choices:
+      - "About 3.16 times larger"
+      - "About 10 times smaller"
+      - "Exactly equal"
+      - "Zero, because m starts at 0"
+    answer: 0
+    explain: "0.1·g / √(0.001·g²) ≈ 3.16: v is the more biased estimate."
+  - id: q4
+    type: mcq
+    prompt: "The loss is ½(100x² + y²). Above which learning rate does plain gradient descent diverge in x?"
+    choices:
+      - "0.02"
+      - "0.2"
+      - "2"
+      - "0.002"
+    answer: 0
+    explain: "The curvature in x is 100, and GD needs η < 2/100."
+  - id: q5
+    type: short
+    prompt: "In the hiker picture, which quantity tells the hiker the local downhill direction?"
+    answer: ["the gradient", "gradient", "the negative gradient", "negative gradient", "slope", "the slope"]
+    explain: "The gradient gives the local slope; the hiker steps against it."

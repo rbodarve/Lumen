@@ -1,0 +1,60 @@
+exercises:
+  - id: e1
+    title: Trace the shapes and count the parameters
+    minutes: 12
+    prompt: |
+      Write `trace(side, channels, blocks)`. `blocks` is a list of filter counts; each block is a 3×3 convolution with no
+      padding followed by 2×2 max pooling (round down). Return `(flat_size, conv_params)`: the length after Flatten and
+      the total number of convolution parameters.
+    starter: |
+      def trace(side, channels, blocks):
+          params = 0
+          for f in blocks:
+              params += f * 9
+              side = side - 2
+              channels = f
+          return side * side * channels, params
+    checks:
+      - name: "the cat and dog model"
+        code: |
+          assert student.trace(32, 3, [32, 32, 32]) == (128, 896 + 9248 + 9248)
+      - name: "a larger image"
+        code: |
+          assert student.trace(64, 3, [16, 32]) == (14 * 14 * 32, 16 * 28 + 32 * 145)
+    hints:
+      - "Each filter has k·k·channels weights plus one bias, using the channels before the block."
+      - "After the convolution, halve with integer division."
+    solution: |
+      ```python
+      def trace(side, channels, blocks):
+          params = 0
+          for f in blocks:
+              params += f * (3 * 3 * channels + 1)
+              side = (side - 2) // 2
+              channels = f
+          return side * side * channels, params
+      ```
+
+  - id: e2
+    title: Class numbers from folder names
+    minutes: 6
+    prompt: |
+      Write `class_index(folder_names)` that returns the dictionary Keras builds: each folder name maps to its position
+      in alphabetical order. Then check what label the notebook's `["dog", "cat"]` list shows for a cat.
+    starter: |
+      def class_index(folder_names):
+          return {name: i for i, name in enumerate(folder_names)}
+    checks:
+      - name: "alphabetical order, not the given order"
+        code: |
+          assert student.class_index(["dogs", "cats"]) == {"cats": 0, "dogs": 1}
+          assert student.class_index(["zebra", "ant", "moth"]) == {"ant": 0, "moth": 1, "zebra": 2}
+    hints:
+      - "Sort the names first."
+    solution: |
+      ```python
+      def class_index(folder_names):
+          return {name: i for i, name in enumerate(sorted(folder_names))}
+
+      # A cat has label 0, and ["dog", "cat"][0] == "dog": the grid titles are swapped.
+      ```

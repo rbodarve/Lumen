@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Edge-detection kernel 8 / −1"
+    back: "Weights add up to 0, so a flat region gives 0 and edges give large values."
+  - id: c2
+    front: "Input shape Conv2D expects"
+    back: "(images, height, width, channels); grey images need a channel axis of 1."
+  - id: c3
+    front: "2×2 max pooling keeps"
+    back: "One value in four: the image shrinks to 25%."
+  - id: c4
+    front: "Fashion-MNIST dense vs CNN parameters"
+    back: "101,770 vs 243,786: the CNN wins by local, shared filters, not by size."
+  - id: c5
+    front: "Why fewer conv blocks can mean more parameters"
+    back: "Less pooling leaves a bigger input for the first dense layer."

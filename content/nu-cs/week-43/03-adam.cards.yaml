@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Adam's first moment m"
+    back: "Running mean of gradients: m ← β1·m + (1 − β1)·g (momentum)."
+  - id: c2
+    front: "Adam's second moment v"
+    back: "Running mean of squared gradients: v ← β2·v + (1 − β2)·g² (per-weight scale)."
+  - id: c3
+    front: "Adam's bias correction"
+    back: "m̂ = m/(1 − β1^t), v̂ = v/(1 − β2^t): undoes the start at 0."
+  - id: c4
+    front: "Size of Adam's first step"
+    back: "η, whatever the gradient's size (m̂/√v̂ = g/|g|)."
+  - id: c5
+    front: "Adam's common defaults"
+    back: "η = 0.001, β1 = 0.9, β2 = 0.999, ε = 1e−7 (Keras) or 1e−8 (PyTorch)."
+  - id: c6
+    front: "When per-parameter step sizes help"
+    back: "When the loss is much steeper in some directions than others."

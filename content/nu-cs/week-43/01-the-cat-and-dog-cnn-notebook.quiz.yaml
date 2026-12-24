@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A Conv2D layer has 32 filters of size 3×3 and gets a 32-channel input. How many parameters does it have?"
+    choices:
+      - "9,248"
+      - "288"
+      - "896"
+      - "It depends on the image size"
+    answer: 0
+    explain: "32 × (3·3·32 + 1) = 9,248."
+  - id: q2
+    type: mcq
+    prompt: "The class folders are named cats and dogs. Which label does image_dataset_from_directory give to dogs?"
+    choices:
+      - "1"
+      - "0"
+      - "It depends on which folder has more images"
+      - "A random label, fixed by the seed"
+    answer: 0
+    explain: "Folder names are sorted alphabetically: cats = 0, dogs = 1."
+  - id: q3
+    type: mcq
+    prompt: "The notebook ends with Dense(3) for a cat-or-dog task. What is the effect?"
+    choices:
+      - "One output is never the right answer; training only pushes it down"
+      - "The model cannot train, because the loss raises an error"
+      - "The third output learns to mean 'neither'"
+      - "Accuracy is capped at two thirds"
+    answer: 0
+    explain: "Labels are 0 and 1, so the third logit only wastes parameters."
+  - id: q4
+    type: mcq
+    prompt: "Where do most of the cat and dog model's 36,291 parameters sit?"
+    choices:
+      - "In the Dense(128) layer"
+      - "In the first convolution"
+      - "In the pooling layers"
+      - "In the Rescaling layer"
+    answer: 0
+    explain: "Dense(128) has 16,512; pooling and Rescaling have none."
+  - id: q5
+    type: short
+    prompt: "A 32×32 image passes one 3×3 convolution (no padding) and one 2×2 max pooling. What is the new side length?"
+    answer: ["15", "15 pixels", "15x15"]
+    explain: "32 − 2 = 30, then 30 / 2 = 15."

@@ -1,0 +1,99 @@
+exercises:
+  - id: e1
+    title: One Adam step
+    minutes: 10
+    prompt: |
+      Write `adam_step(w, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8)` for NumPy arrays or floats. Return the new
+      `(w, m, v)`. `t` counts from 1. Apply the bias correction.
+    starter: |
+      import numpy as np
+
+      def adam_step(w, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):
+          m = b1 * m + (1 - b1) * g
+          v = b2 * v + (1 - b2) * g * g
+          return w - lr * m / (np.sqrt(v) + eps), m, v
+    checks:
+      - name: "the first step has size lr for any gradient"
+        code: |
+          import numpy as np
+          for g in (1000.0, 0.001, -3.0):
+              w, m, v = student.adam_step(0.0, g, 0.0, 0.0, 1)
+              assert abs(abs(w) - 0.001) < 1e-6 and np.sign(w) == -np.sign(g)
+      - name: "the moments are the uncorrected ones"
+        code: |
+          w, m, v = student.adam_step(1.0, 2.0, 0.0, 0.0, 1)
+          assert abs(m - 0.2) < 1e-12 and abs(v - 0.004) < 1e-12
+    hints:
+      - "Correct copies of m and v for the update, but return the uncorrected m and v."
+    solution: |
+      ```python
+      import numpy as np
+
+      def adam_step(w, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):
+          m = b1 * m + (1 - b1) * g
+          v = b2 * v + (1 - b2) * g * g
+          m_hat = m / (1 - b1 ** t)
+          v_hat = v / (1 - b2 ** t)
+          return w - lr * m_hat / (np.sqrt(v_hat) + eps), m, v
+      ```
+
+  - id: e2
+    title: SGD against Adam on a stretched bowl
+    minutes: 12
+    prompt: |
+      The loss is f(x, y) = ½(100x² + y²). Write `run_sgd(lr, steps)` and `run_adam(lr, steps)`. Both start at (1, 1)
+      and return the final loss. Use your Adam update from e1 (copy it in). Then compare SGD at lr 0.019 with Adam at
+      lr 0.1 over 100 steps.
+    starter: |
+      import numpy as np
+
+      def loss(p):
+          return 0.5 * (100 * p[0] ** 2 + p[1] ** 2)
+
+      def grad(p):
+          return np.array([100 * p[0], p[1]])
+
+      def run_sgd(lr, steps):
+          return loss(np.array([1.0, 1.0]))
+
+      def run_adam(lr, steps):
+          return loss(np.array([1.0, 1.0]))
+    checks:
+      - name: "SGD is slow at the largest safe rate, Adam is fast"
+        code: |
+          s = student.run_sgd(0.019, 100)
+          a = student.run_adam(0.1, 100)
+          assert 0.009 < s < 0.012
+          assert a < 0.001
+      - name: "SGD diverges above 2/100"
+        code: |
+          assert student.run_sgd(0.021, 100) > 1e6
+    hints:
+      - "SGD: p = p - lr * grad(p). Adam: keep m and v as arrays of zeros, and count t from 1."
+    solution: |
+      ```python
+      import numpy as np
+
+      def loss(p):
+          return 0.5 * (100 * p[0] ** 2 + p[1] ** 2)
+
+      def grad(p):
+          return np.array([100 * p[0], p[1]])
+
+      def adam_step(w, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):
+          m = b1 * m + (1 - b1) * g
+          v = b2 * v + (1 - b2) * g * g
+          return w - lr * (m / (1 - b1 ** t)) / (np.sqrt(v / (1 - b2 ** t)) + eps), m, v
+
+      def run_sgd(lr, steps):
+          p = np.array([1.0, 1.0])
+          for _ in range(steps):
+              p = p - lr * grad(p)
+          return loss(p)
+
+      def run_adam(lr, steps):
+          p, m, v = np.array([1.0, 1.0]), np.zeros(2), np.zeros(2)
+          for t in range(1, steps + 1):
+              p, m, v = adam_step(p, grad(p), m, v, t, lr=lr)
+          return loss(p)
+      ```
