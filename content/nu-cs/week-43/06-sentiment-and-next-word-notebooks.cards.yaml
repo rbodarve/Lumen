@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Embedding layer"
+    back: "A learned lookup table: row k is the vector for word number k."
+  - id: c2
+    front: "Flatten vs GlobalAveragePooling1D after an embedding"
+    back: "Flatten: separate weights per position. Average: one order-free summary vector."
+  - id: c3
+    front: "Effect of no mask_zero=True"
+    back: "Padding token 0 is read as a word; in an average it dilutes the real words."
+  - id: c4
+    front: "Next-word training pairs from one line"
+    back: "Every prefix, pre-padded; the last token is the label, the rest the input."
+  - id: c5
+    front: "History key for metrics=['accuracy']"
+    back: "'accuracy' (not 'acc')."
+  - id: c6
+    front: "Why an average misses 'not good'"
+    back: "It ignores order, so 'not' cannot change the meaning of the next word."

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "LSTM long-term and short-term memory"
+    back: "Cell state c (long-term) and hidden state h (short-term, also the output)."
+  - id: c2
+    front: "LSTM cell update"
+    back: "c(t) = f·c(t−1) + i·g"
+  - id: c3
+    front: "LSTM output"
+    back: "h(t) = o·tanh(c(t))"
+  - id: c4
+    front: "Range of the gates and of g"
+    back: "Gates f, i, o: sigmoid, 0 to 1. Potential memory g: tanh, −1 to 1."
+  - id: c5
+    front: "Why LSTMs ease vanishing gradients"
+    back: "The gradient from c(t) to c(t−1) is mainly f, an additive path with no squashing."
+  - id: c6
+    front: "LSTM parameter count"
+    back: "4 × (units × (units + inputs) + units); double it for Bidirectional."

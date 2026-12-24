@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "pad_sequences([[4, 2, 5, 6]], maxlen=6) is called with the default options. What is the result?"
+    choices:
+      - "[[0, 0, 4, 2, 5, 6]]"
+      - "[[4, 2, 5, 6, 0, 0]]"
+      - "[[4, 2, 5, 6]]"
+      - "[[0, 4, 2, 5, 6, 0]]"
+    answer: 0
+    explain: "The default is padding='pre': zeros go at the start."
+  - id: q2
+    type: mcq
+    prompt: "A tokenizer was built without an OOV token. What happens to an unknown word in texts_to_sequences?"
+    choices:
+      - "It is dropped"
+      - "It becomes 0"
+      - "It becomes 1"
+      - "It raises a KeyError"
+    answer: 0
+    explain: "Without oov_token, unknown words are skipped silently."
+  - id: q3
+    type: mcq
+    prompt: "A sentence of 20 words is cut with maxlen=10 and the default truncating option. Which words remain?"
+    choices:
+      - "The last 10"
+      - "The first 10"
+      - "The 10 most frequent"
+      - "Every second word"
+    answer: 0
+    explain: "truncating='pre' removes words from the start."
+  - id: q4
+    type: mcq
+    prompt: "Why is the vocabulary size len(word_index) + 1?"
+    choices:
+      - "Index 0 is kept for padding"
+      - "The OOV token is not in word_index"
+      - "Keras counts from 2"
+      - "To leave room for one new word"
+    answer: 0
+    explain: "Words are numbered from 1; 0 is the padding value."
+  - id: q5
+    type: short
+    prompt: "With oov_token='<OOV>', which number does the OOV token get in the word index?"
+    answer: ["1", "one"]
+    explain: "The OOV token is put first, and numbering starts at 1."

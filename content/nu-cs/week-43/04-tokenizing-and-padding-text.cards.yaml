@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "How Tokenizer numbers words"
+    back: "By frequency, most frequent first; ties by first appearance; OOV token gets 1."
+  - id: c2
+    front: "Why index 0 is never a word"
+    back: "It is kept for padding; vocabulary size = len(word_index) + 1."
+  - id: c3
+    front: "Unknown word with no OOV token"
+    back: "texts_to_sequences drops it silently."
+  - id: c4
+    front: "pad_sequences defaults"
+    back: "padding='pre' and truncating='pre'; length = longest sequence if no maxlen."
+  - id: c5
+    front: "Effect of num_words"
+    back: "Sequences keep only the top-ranked words; word_index still lists all words."
+  - id: c6
+    front: "Current Keras replacement for Tokenizer"
+    back: "The TextVectorization layer; Keras 3 has no keras.preprocessing.text."

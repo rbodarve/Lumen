@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: One LSTM step
+    minutes: 15
+    prompt: |
+      Write `lstm_step(x, h, c, W, b)` for NumPy vectors. `W` and `b` are dictionaries with keys `"f"`, `"i"`, `"g"`,
+      `"o"`. Each `W[k]` has shape (units, units + inputs) and multiplies the concatenation [h, x]. Return the new
+      `(h, c)`.
+    starter: |
+      import numpy as np
+
+      def sigmoid(z):
+          return 1 / (1 + np.exp(-z))
+
+      def lstm_step(x, h, c, W, b):
+          z = np.concatenate([h, x])
+          g = np.tanh(W["g"] @ z + b["g"])
+          c = c + g
+          return np.tanh(c), c
+    checks:
+      - name: "zero weights"
+        code: |
+          import numpy as np
+          W = {k: np.zeros((1, 2)) for k in "figo"}
+          b = {k: np.zeros(1) for k in "figo"}
+          h, c = student.lstm_step(np.array([1.0]), np.array([0.0]), np.array([2.0]), W, b)
+          assert np.allclose(c, [1.0]) and np.allclose(h, [0.5 * np.tanh(1.0)])
+      - name: "keep everything, add nothing"
+        code: |
+          import numpy as np
+          W = {k: np.zeros((2, 3)) for k in "figo"}
+          b = {"f": np.full(2, 50.0), "i": np.full(2, -50.0), "g": np.zeros(2), "o": np.full(2, 50.0)}
+          c0 = np.array([0.3, -1.2])
+          h, c = student.lstm_step(np.array([5.0]), np.zeros(2), c0, W, b)
+          assert np.allclose(c, c0) and np.allclose(h, np.tanh(c0))
+    hints:
+      - "Compute f, i, o with the sigmoid and g with tanh, all from the same z."
+      - "c = f * c + i * g, then h = o * np.tanh(c)."
+    solution: |
+      ```python
+      import numpy as np
+
+      def sigmoid(z):
+          return 1 / (1 + np.exp(-z))
+
+      def lstm_step(x, h, c, W, b):
+          z = np.concatenate([h, x])
+          f = sigmoid(W["f"] @ z + b["f"])
+          i = sigmoid(W["i"] @ z + b["i"])
+          g = np.tanh(W["g"] @ z + b["g"])
+          o = sigmoid(W["o"] @ z + b["o"])
+          c = f * c + i * g
+          return o * np.tanh(c), c
+      ```
+
+  - id: e2
+    title: Count an LSTM layer
+    minutes: 5
+    prompt: |
+      Write `lstm_params(units, inputs, bidirectional=False)` that returns the number of trainable parameters of a
+      Keras LSTM layer.
+    starter: |
+      def lstm_params(units, inputs, bidirectional=False):
+          return units * (units + inputs)
+    checks:
+      - name: "the next-word notebook"
+        code: |
+          assert student.lstm_params(20, 64) == 6800
+          assert student.lstm_params(20, 64, bidirectional=True) == 13600
+          assert student.lstm_params(1, 1) == 12
+    hints:
+      - "Four blocks, each with a weight matrix and a bias vector."
+    solution: |
+      ```python
+      def lstm_params(units, inputs, bidirectional=False):
+          n = 4 * (units * (units + inputs) + units)
+          return 2 * n if bidirectional else n
+      ```

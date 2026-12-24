@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Embedding(1000, 16) feeds Flatten over 100 positions, then Dense(6). How many parameters does Dense(6) have?"
+    choices:
+      - "9,606"
+      - "102"
+      - "16,000"
+      - "606"
+    answer: 0
+    explain: "1600 × 6 + 6 = 9,606."
+  - id: q2
+    type: mcq
+    prompt: "A 5-word review is post-padded to 50 tokens and averaged by GlobalAveragePooling1D without masking. What share of the average comes from the real words?"
+    choices:
+      - "10%"
+      - "100%"
+      - "50%"
+      - "5%"
+    answer: 0
+    explain: "5 of 50 positions; the other 45 are the padding vector."
+  - id: q3
+    type: mcq
+    prompt: "The line [3, 8, 1, 4] is turned into next-word examples. How many examples does it give?"
+    choices:
+      - "3"
+      - "4"
+      - "1"
+      - "6"
+    answer: 0
+    explain: "Prefixes of length 2, 3 and 4."
+  - id: q4
+    type: mcq
+    prompt: "Why does np.argmax(model.predict(x), verbose=0) fail?"
+    choices:
+      - "argmax has no verbose argument"
+      - "predict returns a list"
+      - "verbose must be True"
+      - "argmax needs an axis"
+    answer: 0
+    explain: "verbose belongs inside predict(...)."
+  - id: q5
+    type: short
+    prompt: "Which Embedding argument makes later layers skip the padding token 0?"
+    answer: ["mask_zero=True", "mask_zero", "mask_zero = True"]
+    explain: "With masking, the average covers only the real words."

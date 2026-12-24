@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "f = 0.5, c(t−1) = 2, i = 0.5, g = 0. What is c(t)?"
+    choices:
+      - "1"
+      - "2"
+      - "0.5"
+      - "1.5"
+    answer: 0
+    explain: "0.5 × 2 + 0.5 × 0 = 1."
+  - id: q2
+    type: mcq
+    prompt: "Which LSTM value is called the long-term memory in the deck?"
+    choices:
+      - "The cell state c"
+      - "The hidden state h"
+      - "The forget gate f"
+      - "The input x"
+    answer: 0
+    explain: "c carries long-term memory; h is the short-term memory and the output."
+  - id: q3
+    type: mcq
+    prompt: "How many parameters does LSTM(20) have on 64-dimensional inputs?"
+    choices:
+      - "6,800"
+      - "1,700"
+      - "13,600"
+      - "5,120"
+    answer: 0
+    explain: "4 × (20 × (20 + 64) + 20) = 6,800."
+  - id: q4
+    type: mcq
+    prompt: "Which problem does the LSTM's design NOT fix?"
+    choices:
+      - "Exploding gradients"
+      - "Gradients vanishing along the cell state when f stays near 1"
+      - "Keeping information over many steps"
+      - "Deciding how much new input to store"
+    answer: 0
+    explain: "Exploding gradients still need gradient clipping."
+  - id: q5
+    type: short
+    prompt: "Which activation keeps every LSTM gate value between 0 and 1?"
+    answer: ["sigmoid", "the sigmoid", "logistic", "σ"]
+    explain: "The decks call these values percentages."

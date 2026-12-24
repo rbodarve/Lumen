@@ -1,0 +1,101 @@
+exercises:
+  - id: e1
+    title: A tokenizer in a few lines
+    minutes: 12
+    prompt: |
+      Write `fit(texts, oov=None)` that returns a word index like Keras's Tokenizer: lowercase, replace every character
+      in `FILTERS` with a space, split on whitespace, number the words by count (most frequent first, ties in order of
+      first appearance) starting at 1, with the OOV token first if given. Then write `to_sequence(text, index, oov=None)`:
+      unknown words become the OOV number, or are dropped if there is no OOV token.
+    starter: |
+      FILTERS = '!"#$%&()*+,-./:;<=>?@[\\]^_`{|}~\t\n'
+
+      def fit(texts, oov=None):
+          words = []
+          for t in texts:
+              for w in t.split():
+                  if w not in words:
+                      words.append(w)
+          return {w: i + 1 for i, w in enumerate(words)}
+
+      def to_sequence(text, index, oov=None):
+          return [index[w] for w in text.split() if w in index]
+    checks:
+      - name: "the notebook's index"
+        code: |
+          s = ['My favorite food is ice cream', 'do you like ice cream too?', 'My dog likes ice cream!',
+               "your favorite flavor of icecream is chocolate", "chocolate isn't good for dogs",
+               "your dog, your cat, and your parrot prefer broccoli"]
+          wi = student.fit(s, "<OOV>")
+          assert list(wi.items())[:5] == [("<OOV>", 1), ("your", 2), ("ice", 3), ("cream", 4), ("my", 5)]
+          assert wi["isn't"] == 19 and len(wi) == 27
+      - name: "unknown words: OOV or dropped"
+        code: |
+          wi = student.fit(["I like ice cream", "ice"], "<OOV>")
+          assert student.to_sequence("I like HOT ice!", wi, "<OOV>") == [wi["i"], wi["like"], 1, wi["ice"]]
+          plain = student.fit(["I like ice cream", "ice"])
+          assert student.to_sequence("I like HOT ice!", plain) == [plain["i"], plain["like"], plain["ice"]]
+    hints:
+      - "str.maketrans(FILTERS, ' ' * len(FILTERS)) builds the replacement table."
+      - "sorted(counts, key=counts.get, reverse=True) is stable, so ties keep their dictionary order."
+    solution: |
+      ```python
+      FILTERS = '!"#$%&()*+,-./:;<=>?@[\\]^_`{|}~\t\n'
+      TABLE = str.maketrans(FILTERS, " " * len(FILTERS))
+
+      def words_of(text):
+          return text.lower().translate(TABLE).split()
+
+      def fit(texts, oov=None):
+          counts = {}
+          for t in texts:
+              for w in words_of(t):
+                  counts[w] = counts.get(w, 0) + 1
+          words = sorted(counts, key=counts.get, reverse=True)
+          if oov:
+              words = [oov] + words
+          return {w: i + 1 for i, w in enumerate(words)}
+
+      def to_sequence(text, index, oov=None):
+          out = []
+          for w in words_of(text):
+              if w in index:
+                  out.append(index[w])
+              elif oov:
+                  out.append(index[oov])
+          return out
+      ```
+
+  - id: e2
+    title: pad_sequences by hand
+    minutes: 10
+    prompt: |
+      Write `pad(seqs, maxlen=None, padding="pre", truncating="pre")` that returns a list of lists, all of length
+      `maxlen` (or the longest length if `maxlen` is None). Pad with 0 and cut at the side the options name.
+    starter: |
+      def pad(seqs, maxlen=None, padding="pre", truncating="pre"):
+          n = maxlen or max(len(s) for s in seqs)
+          return [s[:n] + [0] * (n - len(s[:n])) for s in seqs]
+    checks:
+      - name: "defaults pad and cut at the start"
+        code: |
+          a, b = [4, 2, 5, 6], list(range(1, 21))
+          assert student.pad([a, b], 10) == [[0] * 6 + a, list(range(11, 21))]
+          assert student.pad([a, [1, 2]]) == [a, [0, 0, 1, 2]]
+      - name: "post options, as in the deck's figures"
+        code: |
+          a, b = [4, 2, 5, 6], list(range(1, 21))
+          assert student.pad([a, b], 10, "post", "post") == [a + [0] * 6, list(range(1, 11))]
+    hints:
+      - "Cut first: s[-n:] keeps the end, s[:n] keeps the start. Then add the zeros."
+    solution: |
+      ```python
+      def pad(seqs, maxlen=None, padding="pre", truncating="pre"):
+          n = maxlen or max(len(s) for s in seqs)
+          out = []
+          for s in seqs:
+              s = s[-n:] if truncating == "pre" else s[:n]
+              zeros = [0] * (n - len(s))
+              out.append(zeros + s if padding == "pre" else s + zeros)
+          return out
+      ```
