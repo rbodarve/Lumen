@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An RNN is unrolled over 50 steps instead of 5. What happens to its number of weights?"
+    choices:
+      - "It stays the same"
+      - "It grows 10 times"
+      - "It grows by 45 cells' worth"
+      - "It doubles"
+    answer: 0
+    explain: "Every unrolled copy uses the same weights."
+  - id: q2
+    type: mcq
+    prompt: "How many parameters does SimpleRNN(20) have on 64-dimensional inputs?"
+    choices:
+      - "1,700"
+      - "6,800"
+      - "1,300"
+      - "1,280"
+    answer: 0
+    explain: "20 × 64 + 20 × 20 + 20 = 1,700."
+  - id: q3
+    type: mcq
+    prompt: "What does a standard (Elman) RNN feed back to the next step?"
+    choices:
+      - "Its hidden state"
+      - "Its output only"
+      - "Its input"
+      - "Its gradient"
+    answer: 0
+    explain: "The decks' table says 'previous output'; the hidden state is fed back."
+  - id: q4
+    type: mcq
+    prompt: "Which part of the week 42 CNNs requires a fixed image size?"
+    choices:
+      - "Flatten followed by Dense"
+      - "The convolution layers"
+      - "Max pooling"
+      - "The ReLU activations"
+    answer: 0
+    explain: "Dense needs a fixed input length; convolution and pooling work on any size."
+  - id: q5
+    type: short
+    prompt: "What do the decks call the RNN's internal memory that carries information from earlier inputs?"
+    answer: ["states", "state", "hidden state", "the hidden state", "memory elements", "memory element"]
+    explain: "The hidden state h is the memory element."

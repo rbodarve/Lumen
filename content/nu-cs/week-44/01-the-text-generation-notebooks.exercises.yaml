@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: Temperature sampling
+    minutes: 12
+    prompt: |
+      Write `apply_temperature(p, T)` that returns the probabilities p_i ∝ exp(log p_i / T), normalised to sum to 1,
+      and `sample(p, T, rng)` that draws one index with those probabilities using `rng.choice`.
+    starter: |
+      import numpy as np
+
+      def apply_temperature(p, T):
+          return np.asarray(p, dtype=float)
+
+      def sample(p, T, rng):
+          return int(np.argmax(p))
+    checks:
+      - name: "T = 1 keeps p; small T sharpens; large T flattens"
+        code: |
+          import numpy as np
+          p = np.array([0.6, 0.3, 0.1])
+          assert np.allclose(student.apply_temperature(p, 1.0), p)
+          assert student.apply_temperature(p, 0.05)[0] > 0.999
+          q = student.apply_temperature(p, 100.0)
+          assert np.allclose(q, 1 / 3, atol=0.01)
+          assert np.allclose(student.apply_temperature(p, 0.5), p ** 2 / (p ** 2).sum())
+      - name: "sampling is not greedy at T = 1"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          picks = [student.sample([0.6, 0.3, 0.1], 1.0, rng) for _ in range(2000)]
+          assert 0.25 < picks.count(1) / 2000 < 0.35
+    hints:
+      - "exp(log p / T) equals `p ** (1 / T)`. Divide by the sum."
+      - "rng.choice(len(q), p=q)"
+    solution: |
+      ```python
+      import numpy as np
+
+      def apply_temperature(p, T):
+          logits = np.log(np.asarray(p, dtype=float)) / T
+          q = np.exp(logits - logits.max())
+          return q / q.sum()
+
+      def sample(p, T, rng):
+          q = apply_temperature(p, T)
+          return int(rng.choice(len(q), p=q))
+      ```
+
+  - id: e2
+    title: Parameters as a function of the vocabulary
+    minutes: 10
+    prompt: |
+      Write `params_07(V)` and `params_cinderella(V)` that return the parameter counts of the two notebooks' models for a
+      vocabulary of size V. An LSTM layer has 4 × (units × (units + inputs) + units) parameters; double it for
+      Bidirectional. A bidirectional layer outputs 2 × units values.
+    starter: |
+      def lstm(units, inputs):
+          return 4 * (units * (units + inputs) + units)
+
+      def params_07(V):
+          return V * 100 + lstm(150, 100) + V * 150
+
+      def params_cinderella(V):
+          return 0
+    checks:
+      - name: "matches Keras for V = 1000"
+        code: |
+          assert student.params_07(1000) == 702200
+          assert student.params_cinderella(1000) == 3931608
+          assert student.params_07(1) - student.params_07(0) == 401
+    hints:
+      - "07: embedding 100V, Bi-LSTM 2 × lstm(150, 100), output (300 + 1) × V."
+      - "Cinderella: the LSTM(256) reads 1024 values per step; Dense(128) reads 256."
+    solution: |
+      ```python
+      def lstm(units, inputs):
+          return 4 * (units * (units + inputs) + units)
+
+      def params_07(V):
+          return 100 * V + 2 * lstm(150, 100) + (300 + 1) * V
+
+      def params_cinderella(V):
+          return 70 * V + 2 * lstm(512, 70) + lstm(256, 1024) + (256 * 128 + 128) + (128 + 1) * V
+      ```

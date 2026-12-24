@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Gradient of h(T) w.r.t. x(1) in a linear RNN h(t) = w·h(t−1) + x(t)"
+    back: "w^(T−1)"
+  - id: c2
+    front: "Exploding vs vanishing gradient condition (one unit)"
+    back: "|w| > 1 explodes; |w| < 1 vanishes. For a matrix, its largest singular values."
+  - id: c3
+    front: "Why tanh makes vanishing more likely"
+    back: "Each step multiplies by tanh′ = 1 − h² ≤ 1, near 0 when saturated."
+  - id: c4
+    front: "Gradient clipping by norm"
+    back: "If ‖g‖ > c, set g ← c·g/‖g‖: same direction, shorter."
+  - id: c5
+    front: "What clipping cannot fix"
+    back: "Vanishing gradients; it only shortens large gradients."
+  - id: c6
+    front: "Real cost of vanishing gradients"
+    back: "Long-range dependencies get almost no gradient, so the model never learns them."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does keras.optimizers.Adam(lr=0.01) do in Keras 3?"
+    choices:
+      - "It raises a ValueError"
+      - "It sets the learning rate to 0.01"
+      - "It ignores lr and uses 0.001"
+      - "It prints a warning and uses 0.01"
+    answer: 0
+    explain: "The argument is learning_rate; lr is not recognised."
+  - id: q2
+    type: mcq
+    prompt: "The generated text has grown to 40 words, and the model input length is 15. Which words does the model see?"
+    choices:
+      - "The last 15"
+      - "The first 15"
+      - "All 40, compressed"
+      - "The seed text only"
+    answer: 0
+    explain: "pad_sequences truncates at the start by default."
+  - id: q3
+    type: mcq
+    prompt: "Notebook 07's output layer follows Bidirectional(LSTM(150)). How many parameters does it have per vocabulary word?"
+    choices:
+      - "301"
+      - "151"
+      - "150"
+      - "600"
+    answer: 0
+    explain: "300 inputs plus one bias per output word."
+  - id: q4
+    type: mcq
+    prompt: "What happens to temperature sampling as T approaches 0?"
+    choices:
+      - "It becomes greedy decoding"
+      - "Every word becomes equally likely"
+      - "It samples from the model's own probabilities"
+      - "It stops after one word"
+    answer: 0
+    explain: "Dividing log-probabilities by a tiny T makes the top word dominate."
+  - id: q5
+    type: short
+    prompt: "Which history key holds the training accuracy when you compile with metrics=['accuracy']?"
+    answer: ["accuracy", "'accuracy'"]
+    explain: "'acc' raises a KeyError."

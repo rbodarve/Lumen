@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Simple RNN update"
+    back: "h(t) = tanh(W_x·x(t) + W_h·h(t−1) + b)"
+  - id: c2
+    front: "Unrolling an RNN"
+    back: "One copy of the cell per time step, each passing its state to the next, all with the same weights."
+  - id: c3
+    front: "Why an RNN handles sequences of any length"
+    back: "The weights are shared across steps, so their number does not depend on the length."
+  - id: c4
+    front: "SimpleRNN parameter count"
+    back: "u·d + u·u + u for u units and d inputs."
+  - id: c5
+    front: "What an Elman RNN feeds back"
+    back: "Its hidden state, not its output."
+  - id: c6
+    front: "Which part of a CNN fixes the image size"
+    back: "Flatten + Dense; convolution and pooling accept any size."

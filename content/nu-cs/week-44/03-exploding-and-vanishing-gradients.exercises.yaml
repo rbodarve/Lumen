@@ -1,0 +1,85 @@
+exercises:
+  - id: e1
+    title: The gradient that reaches the first input
+    minutes: 12
+    prompt: |
+      A one-unit RNN runs h(t) = tanh(w·h(t−1) + x(t)) from h(0) = 0. Write `forward(w, xs)` that returns h(T), and
+      `grad_first(w, xs)` that returns ∂h(T)/∂x(1) by the chain rule: (1 − h(1)²) times the product over t ≥ 2 of
+      w·(1 − h(t)²).
+    starter: |
+      import numpy as np
+
+      def forward(w, xs):
+          h = 0.0
+          for x in xs:
+              h = np.tanh(w * h + x)
+          return h
+
+      def grad_first(w, xs):
+          return w ** (len(xs) - 1)
+    checks:
+      - name: "matches a finite difference"
+        code: |
+          import numpy as np
+          xs = [0.3, -0.2, 0.5, 0.1, 0.4]
+          for w in (0.5, 1.5, 3.0):
+              e = 1e-6
+              num = (student.forward(w, [xs[0] + e] + xs[1:]) - student.forward(w, [xs[0] - e] + xs[1:])) / (2 * e)
+              assert abs(student.grad_first(w, xs) - num) < 1e-6
+      - name: "vanishes over a long sequence"
+        code: |
+          assert abs(student.grad_first(0.9, [0.5] * 40)) < 1e-3
+    hints:
+      - "Store every h(t) in a list during the forward pass."
+      - "Start with g = 1 − h(1)², then multiply by w·(1 − h(t)²) for t = 2 … T."
+    solution: |
+      ```python
+      import numpy as np
+
+      def forward(w, xs):
+          h = 0.0
+          for x in xs:
+              h = np.tanh(w * h + x)
+          return h
+
+      def grad_first(w, xs):
+          hs, h = [], 0.0
+          for x in xs:
+              h = np.tanh(w * h + x)
+              hs.append(h)
+          g = 1 - hs[0] ** 2
+          for h in hs[1:]:
+              g *= w * (1 - h ** 2)
+          return g
+      ```
+
+  - id: e2
+    title: Clip by norm
+    minutes: 6
+    prompt: |
+      Write `clip_by_norm(g, c)`: if the Euclidean norm of the NumPy array `g` is above `c`, return `g` rescaled to
+      norm `c`; otherwise return `g` unchanged.
+    starter: |
+      import numpy as np
+
+      def clip_by_norm(g, c):
+          return np.clip(g, -c, c)
+    checks:
+      - name: "keeps direction, limits length"
+        code: |
+          import numpy as np
+          assert np.allclose(student.clip_by_norm(np.array([3.0, 4.0]), 1.0), [0.6, 0.8])
+          assert np.allclose(student.clip_by_norm(np.array([0.3, 0.4]), 1.0), [0.3, 0.4])
+          big = np.array([100.0, 1.0])
+          out = student.clip_by_norm(big, 2.0)
+          assert np.isclose(np.linalg.norm(out), 2.0) and np.isclose(out[0] / out[1], 100.0)
+    hints:
+      - "Clipping each value separately (np.clip) changes the direction."
+    solution: |
+      ```python
+      import numpy as np
+
+      def clip_by_norm(g, c):
+          n = np.linalg.norm(g)
+          return g * (c / n) if n > c else g
+      ```

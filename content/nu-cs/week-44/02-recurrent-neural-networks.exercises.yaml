@@ -1,0 +1,68 @@
+exercises:
+  - id: e1
+    title: Run a simple RNN over a sequence
+    minutes: 12
+    prompt: |
+      Write `rnn(xs, Wx, Wh, b, h0)` for NumPy arrays. `xs` has shape (T, d), `Wx` (u, d), `Wh` (u, u), `b` and `h0`
+      shape (u,). Apply h = tanh(Wx·x + Wh·h + b) for each row of `xs` in order and return the array of all hidden
+      states, shape (T, u).
+    starter: |
+      import numpy as np
+
+      def rnn(xs, Wx, Wh, b, h0):
+          return np.array([np.tanh(Wx @ x + b) for x in xs])
+    checks:
+      - name: "the state carries the past"
+        code: |
+          import numpy as np
+          Wx, Wh, b, h0 = np.array([[1.0]]), np.array([[0.5]]), np.zeros(1), np.zeros(1)
+          H = student.rnn(np.array([[1.0], [0.0], [0.0]]), Wx, Wh, b, h0)
+          h1 = np.tanh(1.0); h2 = np.tanh(0.5 * h1); h3 = np.tanh(0.5 * h2)
+          assert H.shape == (3, 1) and np.allclose(H.ravel(), [h1, h2, h3])
+      - name: "works for any length with the same weights"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          Wx, Wh, b = rng.normal(size=(4, 3)), rng.normal(size=(4, 4)) * 0.3, rng.normal(size=4)
+          xs = rng.normal(size=(9, 3))
+          assert np.allclose(student.rnn(xs, Wx, Wh, b, np.zeros(4))[:5], student.rnn(xs[:5], Wx, Wh, b, np.zeros(4)))
+    hints:
+      - "Keep h in a variable, update it in a loop, and append each new h."
+    solution: |
+      ```python
+      import numpy as np
+
+      def rnn(xs, Wx, Wh, b, h0):
+          h, out = h0, []
+          for x in xs:
+              h = np.tanh(Wx @ x + Wh @ h + b)
+              out.append(h)
+          return np.array(out)
+      ```
+
+  - id: e2
+    title: Count recurrent layers
+    minutes: 5
+    prompt: |
+      Write `simple_rnn_params(units, inputs)` and `lstm_params(units, inputs)` for Keras's SimpleRNN and LSTM layers.
+    starter: |
+      def simple_rnn_params(units, inputs):
+          return units * inputs + units
+
+      def lstm_params(units, inputs):
+          return simple_rnn_params(units, inputs) * 4
+    checks:
+      - name: "SimpleRNN(20) and LSTM(20) on 64 inputs"
+        code: |
+          assert student.simple_rnn_params(20, 64) == 1700
+          assert student.lstm_params(20, 64) == 6800
+    hints:
+      - "Do not forget the recurrent weights W_h: units × units."
+    solution: |
+      ```python
+      def simple_rnn_params(units, inputs):
+          return units * inputs + units * units + units
+
+      def lstm_params(units, inputs):
+          return 4 * simple_rnn_params(units, inputs)
+      ```

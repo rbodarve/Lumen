@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Why the generation loop is a sliding window"
+    back: "pad_sequences truncates at the start by default, keeping the last L − 1 words."
+  - id: c2
+    front: "Adam's learning rate argument in current Keras"
+    back: "learning_rate= (lr= raises a ValueError)."
+  - id: c3
+    front: "Replacement for model.predict_classes"
+    back: "np.argmax(model.predict(x, verbose=0), axis=-1)"
+  - id: c4
+    front: "Greedy decoding"
+    back: "Always pick the most likely word; a repeated window makes the text loop."
+  - id: c5
+    front: "Temperature sampling"
+    back: "Sample from p ∝ exp(log p / T); T < 1 sharper, T > 1 flatter, T → 0 greedy."
+  - id: c6
+    front: "Dense layer with no activation before a softmax layer"
+    back: "Two linear maps act as one rank-limited linear map: a bottleneck, no non-linearity."
