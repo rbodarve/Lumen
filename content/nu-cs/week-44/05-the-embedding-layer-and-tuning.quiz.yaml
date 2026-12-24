@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is the cosine similarity of [1, 0] and [3, 0]?"
+    choices:
+      - "1"
+      - "3"
+      - "0"
+      - "1/3"
+    answer: 0
+    explain: "Same direction; cosine ignores length."
+  - id: q2
+    type: mcq
+    prompt: "A sentiment model averages unmasked embeddings. You switch from pre to post padding. What changes?"
+    choices:
+      - "Nothing"
+      - "The real words get more weight"
+      - "Accuracy drops, because the zeros move"
+      - "The model needs retraining with a new vocabulary"
+    answer: 0
+    explain: "A mean does not depend on order."
+  - id: q3
+    type: mcq
+    prompt: "What does Keras 3.13 do with Embedding(1000, 16, input_length=100)?"
+    choices:
+      - "Accepts it with a deprecation warning"
+      - "Raises a TypeError"
+      - "Pads every input to 100"
+      - "Truncates the vocabulary to 100"
+    answer: 0
+    explain: "The warning says to remove the argument."
+  - id: q4
+    type: mcq
+    prompt: "Embedding dimension rises from 16 to 32 with a vocabulary of 1,000. How many weights does the Embedding layer add?"
+    choices:
+      - "16,000"
+      - "16"
+      - "32,000"
+      - "1,000"
+    answer: 0
+    explain: "1,000 × 16 more weights: 32,000 in total."
+  - id: q5
+    type: short
+    prompt: "Which Embedding argument makes later layers skip padding?"
+    answer: ["mask_zero=True", "mask_zero", "mask_zero = True"]
+    explain: "Without it, padding is read as a word."

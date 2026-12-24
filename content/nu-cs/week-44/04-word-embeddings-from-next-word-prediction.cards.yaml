@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "One-hot vector times a weight matrix"
+    back: "Picks out one row: the word's embedding."
+  - id: c2
+    front: "Why Brownie and Snowy get similar embeddings"
+    back: "Both must predict the same next word, so backpropagation pushes their rows the same way."
+  - id: c3
+    front: "Distributional hypothesis"
+    back: "Words that appear in similar contexts get similar vectors."
+  - id: c4
+    front: "Static vs contextual embeddings"
+    back: "Static: one fixed vector per word. Contextual: a vector computed from the whole sentence."
+  - id: c5
+    front: "Why a word gets several numbers in an embedding"
+    back: "A vector has room for several properties; it is the same vector in every sentence."

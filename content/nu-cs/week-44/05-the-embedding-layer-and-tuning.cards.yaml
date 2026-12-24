@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Keras 3 Embedding arguments"
+    back: "Embedding(vocab_size, dim), optional mask_zero=True; input_length is deprecated."
+  - id: c2
+    front: "Cosine similarity"
+    back: "a·b / (‖a‖‖b‖), between −1 and 1; ignores vector length."
+  - id: c3
+    front: "Files for the TensorFlow projector"
+    back: "vecs.tsv (one vector per row) and meta.tsv (one word per row)."
+  - id: c4
+    front: "Why GlobalAveragePooling1D often beats Flatten here"
+    back: "Far fewer weights in the next layer, so less overfitting."
+  - id: c5
+    front: "Padding side with an unmasked average"
+    back: "No effect: a mean ignores order."

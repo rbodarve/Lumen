@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Bottleneck of a basic encoder-decoder"
+    back: "The whole input must fit into one fixed-size context vector."
+  - id: c2
+    front: "Attention in three steps"
+    back: "Score each encoder state, softmax the scores, take the weighted sum of encoder states."
+  - id: c3
+    front: "Bahdanau's score"
+    back: "Additive: vᵀ tanh(W₁·s + W₂·h)."
+  - id: c4
+    front: "Scaled dot-product score"
+    back: "s·h / √d; the scaling stops long vectors from saturating the softmax."
+  - id: c5
+    front: "Cost of attention in translation"
+    back: "T_in × T_out scores: every output step scores every input step."
+  - id: c6
+    front: "What makes the context-vector bottleneck worse"
+    back: "Longer sentences, not a larger vocabulary."

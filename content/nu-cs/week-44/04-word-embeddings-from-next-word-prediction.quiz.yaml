@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "W is a 4×2 matrix and x is the one-hot vector for word 3 (counting from 0). What is x·W?"
+    choices:
+      - "Row 3 of W"
+      - "Column 3 of W"
+      - "The sum of all rows"
+      - "A vector of zeros"
+    answer: 0
+    explain: "Only the 1 at position 3 contributes."
+  - id: q2
+    type: mcq
+    prompt: "In 'Brownie is cute' and 'Snowy is cute', why do Brownie and Snowy end up close?"
+    choices:
+      - "They predict the same next word"
+      - "They have the same number of letters"
+      - "They start with the same random weights"
+      - "The softmax forces all words together"
+    answer: 0
+    explain: "Same target, same gradient direction for their rows."
+  - id: q3
+    type: mcq
+    prompt: "A Keras Embedding layer sees 'cute' in a kind sentence and in a sarcastic one. What does it return?"
+    choices:
+      - "The same vector both times"
+      - "Two different vectors"
+      - "A vector averaged over the sentence"
+      - "A vector chosen by the sentiment label"
+    answer: 0
+    explain: "Plain embeddings are fixed per word; contextual ones need the whole sentence."
+  - id: q4
+    type: mcq
+    prompt: "What activation do the deck's two hidden units use?"
+    choices:
+      - "Identity (none)"
+      - "ReLU"
+      - "Sigmoid"
+      - "Softmax"
+    answer: 0
+    explain: "They only add their inputs; the softmax comes at the output."
+  - id: q5
+    type: short
+    prompt: "What is the name of the idea that words in similar contexts get similar vectors?"
+    answer: ["distributional hypothesis", "the distributional hypothesis", "distributional semantics"]
+    explain: "It is the basis of word2vec and of this deck's network."

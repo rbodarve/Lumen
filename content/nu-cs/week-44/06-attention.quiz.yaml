@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Dot-product scores for three encoder states are 2, 0 and 2. What weight does the second state get after the softmax?"
+    choices:
+      - "About 0.06"
+      - "0"
+      - "About 0.33"
+      - "About 0.47"
+    answer: 0
+    explain: "e⁰ / (e² + e⁰ + e²) ≈ 0.063."
+  - id: q2
+    type: mcq
+    prompt: "Which score did Bahdanau et al. use in the original attention paper?"
+    choices:
+      - "An additive score with a small network"
+      - "The scaled dot product"
+      - "The plain dot product"
+      - "Euclidean distance"
+    answer: 0
+    explain: "vᵀ tanh(W₁·s + W₂·h); dot products came with Luong et al. and transformers."
+  - id: q3
+    type: mcq
+    prompt: "Why do transformers divide dot-product scores by √d?"
+    choices:
+      - "Long vectors give large scores that saturate the softmax"
+      - "To make the weights add up to 1"
+      - "To save memory"
+      - "Because d is the sentence length"
+    answer: 0
+    explain: "Large scores put almost all weight on one position and shrink gradients."
+  - id: q4
+    type: mcq
+    prompt: "A translation has 20 input words and 25 output words. How many attention scores are computed?"
+    choices:
+      - "500"
+      - "45"
+      - "20"
+      - "625"
+    answer: 0
+    explain: "Every output step scores every input step: 20 × 25."
+  - id: q5
+    type: short
+    prompt: "What is the weighted sum of encoder states, computed at each decoder step, called?"
+    answer: ["context vector", "the context vector", "context", "the context"]
+    explain: "With attention, it changes at every output step."

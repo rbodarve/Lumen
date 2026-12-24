@@ -1,0 +1,91 @@
+exercises:
+  - id: e1
+    title: Embedding as a lookup
+    minutes: 6
+    prompt: |
+      Write `one_hot(k, n)` that returns a length-n float vector with a 1 at position k, and `embed(tokens, E)` that
+      returns the embedding rows for a list of token numbers without any matrix product.
+    starter: |
+      import numpy as np
+
+      def one_hot(k, n):
+          return np.zeros(n)
+
+      def embed(tokens, E):
+          return np.array([one_hot(t, E.shape[0]) for t in tokens])
+    checks:
+      - name: "one-hot times E equals the lookup"
+        code: |
+          import numpy as np
+          E = np.arange(12.0).reshape(4, 3)
+          assert np.array_equal(student.one_hot(2, 4) @ E, E[2])
+          assert np.array_equal(student.embed([3, 0, 3], E), E[[3, 0, 3]])
+    hints:
+      - "Index with the list: E[tokens]."
+    solution: |
+      ```python
+      import numpy as np
+
+      def one_hot(k, n):
+          v = np.zeros(n)
+          v[k] = 1.0
+          return v
+
+      def embed(tokens, E):
+          return E[np.asarray(tokens)]
+      ```
+
+  - id: e2
+    title: Train the Brownie and Snowy network
+    minutes: 18
+    prompt: |
+      Words: brownie = 0, is = 1, cute = 2, snowy = 3. Training pairs (current, next): (0, 1), (1, 2), (3, 1).
+      Write `train(seed, steps=2000, lr=0.5)`. Start with `rng = np.random.default_rng(seed)`,
+      `E = rng.normal(0, 0.5, (4, 2))` and `W = rng.normal(0, 0.5, (2, 4))`. Each step: for every pair, h = E[a],
+      p = softmax(h @ W); the gradient of the cross-entropy with respect to the logits is p with 1 subtracted at the
+      true next word. Add up the gradients of W and of E[a] over the pairs, divide by 3, and take a gradient step.
+      Return E.
+    starter: |
+      import numpy as np
+
+      def train(seed, steps=2000, lr=0.5):
+          rng = np.random.default_rng(seed)
+          E = rng.normal(0, 0.5, (4, 2))
+          W = rng.normal(0, 0.5, (2, 4))
+          return E
+    checks:
+      - name: "brownie and snowy end up close"
+        code: |
+          import numpy as np
+          for seed in range(4):
+              E = student.train(seed)
+              cos = E[0] @ E[3] / np.linalg.norm(E[0]) / np.linalg.norm(E[3])
+              assert cos > 0.95
+              assert np.linalg.norm(E[0] - E[3]) < np.linalg.norm(E[0] - E[2])
+    hints:
+      - "gW += np.outer(h, dz) and gE[a] += W @ dz, where dz = p with 1 subtracted at the true word."
+      - "Subtract z.max() before np.exp for a stable softmax."
+    solution: |
+      ```python
+      import numpy as np
+
+      def train(seed, steps=2000, lr=0.5):
+          rng = np.random.default_rng(seed)
+          E = rng.normal(0, 0.5, (4, 2))
+          W = rng.normal(0, 0.5, (2, 4))
+          pairs = [(0, 1), (1, 2), (3, 1)]
+          for _ in range(steps):
+              gE, gW = np.zeros_like(E), np.zeros_like(W)
+              for a, b in pairs:
+                  h = E[a]
+                  z = h @ W
+                  p = np.exp(z - z.max())
+                  p /= p.sum()
+                  dz = p.copy()
+                  dz[b] -= 1
+                  gW += np.outer(h, dz)
+                  gE[a] += W @ dz
+              E -= lr * gE / 3
+              W -= lr * gW / 3
+          return E
+      ```
