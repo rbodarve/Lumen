@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Special tokens in the seq2seq notebook"
+    back: "<unk> 0, <pad> 1, <sos> 2, <eos> 3, the same in both vocabularies."
+  - id: c2
+    front: "Why min_freq = 2"
+    back: "Rare training words become <unk>, so the model learns to handle unknown words."
+  - id: c3
+    front: "Why build the vocabulary from training data only"
+    back: "Test-only words must look unknown, as in real use; otherwise information leaks."
+  - id: c4
+    front: "Default output shape of nn.utils.rnn.pad_sequence"
+    back: "[length, batch]: one column per sentence (time-major)."
+  - id: c5
+    front: "torchtext vocabulary and a missing word"
+    back: "Raises an error unless set_default_index(unk_index) is called."
+  - id: c6
+    front: "Why <sos> and <eos>"
+    back: "<sos> is the decoder's first input; <eos> lets it signal the end."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A word appears once in the training set, and min_freq = 2. What id does it get?"
+    choices:
+      - "The <unk> index"
+      - "A new index at the end of the vocabulary"
+      - "The <pad> index"
+      - "It is removed from the sentence"
+    answer: 0
+    explain: "Tokens below min_freq are not in the vocabulary, so they map to <unk>."
+  - id: q2
+    type: mcq
+    prompt: "pad_sequence gets a batch of 32 sentences, the longest with 18 tokens. What shape does it return by default?"
+    choices:
+      - "[18, 32]"
+      - "[32, 18]"
+      - "[32, 32]"
+      - "[18, 18]"
+    answer: 0
+    explain: "Time-major: [length, batch]."
+  - id: q3
+    type: mcq
+    prompt: "Why should the training data contain <unk> tokens?"
+    choices:
+      - "So the model learns what to do with unknown words"
+      - "To make the vocabulary larger"
+      - "Because spaCy cannot tokenize rare words"
+      - "To mark the end of each sentence"
+    answer: 0
+    explain: "Test sentences will contain unseen words."
+  - id: q4
+    type: mcq
+    prompt: "Where may the vocabulary's words come from?"
+    choices:
+      - "The training set only"
+      - "Training and validation sets"
+      - "All three splits"
+      - "The test set only"
+    answer: 0
+    explain: "Using other splits leaks information and inflates the scores."
+  - id: q5
+    type: short
+    prompt: "Which torchtext method makes the vocabulary return <unk> for missing words?"
+    answer: ["set_default_index", "set_default_index()", "vocab.set_default_index"]
+    explain: "Without it, a missing word raises an error."

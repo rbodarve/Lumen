@@ -1,0 +1,69 @@
+exercises:
+  - id: e1
+    title: Count the seq2seq model
+    minutes: 10
+    prompt: |
+      Write `torch_lstm_params(inputs, hidden, layers)` for PyTorch's `nn.LSTM` (layer 1 reads `inputs`, later layers
+      read `hidden`; two bias vectors per block), and `seq2seq_params(v_de, v_en, emb=256, hidden=512, layers=2)` for
+      the notebook's whole model.
+    starter: |
+      def torch_lstm_params(inputs, hidden, layers):
+          return layers * 4 * (hidden * (inputs + hidden) + hidden)
+
+      def seq2seq_params(v_de, v_en, emb=256, hidden=512, layers=2):
+          return 0
+    checks:
+      - name: "matches PyTorch"
+        code: |
+          assert student.torch_lstm_params(256, 512, 1) == 1576960
+          assert student.torch_lstm_params(256, 512, 2) == 1576960 + 2101248
+          assert student.seq2seq_params(7853, 5893) == 13898501
+    hints:
+      - "Layer 1 and the later layers differ only in their input size."
+      - "Model = two embeddings + two LSTMs + Linear(hidden, v_en) with bias."
+    solution: |
+      ```python
+      def torch_lstm_params(inputs, hidden, layers):
+          total = 0
+          for layer in range(layers):
+              n_in = inputs if layer == 0 else hidden
+              total += 4 * (hidden * (n_in + hidden) + 2 * hidden)
+          return total
+
+      def seq2seq_params(v_de, v_en, emb=256, hidden=512, layers=2):
+          lstm = torch_lstm_params(emb, hidden, layers)
+          return v_de * emb + lstm + v_en * emb + lstm + hidden * v_en + v_en
+      ```
+
+  - id: e2
+    title: The decoding loop with teacher forcing
+    minutes: 12
+    prompt: |
+      Write `decode(step, trg, ratio, rng)`. `step(token)` is a toy decoder: it returns the predicted next token. `trg`
+      is the true target list, starting with `<sos>`. Follow the notebook: start from `trg[0]`; for t = 1 … len(trg) − 1
+      call `step`, store the prediction, then draw `rng.random()` once and use `trg[t]` as the next input if the draw is
+      below `ratio`, else the prediction. Return the list of predictions (length len(trg) − 1).
+    starter: |
+      def decode(step, trg, ratio, rng):
+          return [step(t) for t in trg[:-1]]
+    checks:
+      - name: "ratio 1 feeds the truth, ratio 0 feeds the guesses"
+        code: |
+          import random
+          table = {"<sos>": "a", "a": "dog", "dog": "runs", "man": "sits", "the": "man"}
+          step = lambda tok: table.get(tok, "?")
+          trg = ["<sos>", "the", "man", "<eos>"]
+          assert student.decode(step, trg, 1.0, random.Random(0)) == ["a", "man", "sits"]
+          assert student.decode(step, trg, 0.0, random.Random(0)) == ["a", "dog", "runs"]
+    hints:
+      - "Keep the current input in a variable; update it after every step."
+    solution: |
+      ```python
+      def decode(step, trg, ratio, rng):
+          inp, preds = trg[0], []
+          for t in range(1, len(trg)):
+              pred = step(inp)
+              preds.append(pred)
+              inp = trg[t] if rng.random() < ratio else pred
+          return preds
+      ```

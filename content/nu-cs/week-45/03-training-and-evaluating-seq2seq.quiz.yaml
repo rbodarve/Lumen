@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A validation loss of 3.0 corresponds to which perplexity?"
+    choices:
+      - "About 20"
+      - "3"
+      - "About 1,000"
+      - "About 9"
+    answer: 0
+    explain: "e³ ≈ 20.1."
+  - id: q2
+    type: mcq
+    prompt: "Candidate 'the the the the', reference 'the cat sat'. What is the clipped unigram precision?"
+    choices:
+      - "1/4"
+      - "1"
+      - "0"
+      - "3/4"
+    answer: 0
+    explain: "'the' occurs once in the reference, so only one of four counts."
+  - id: q3
+    type: mcq
+    prompt: "Why does the training function slice output[1:] and trg[1:]?"
+    choices:
+      - "outputs[0] is never filled; it would be compared with <sos>"
+      - "To remove the <eos> token"
+      - "To skip the padding"
+      - "To reverse the sentence"
+    answer: 0
+    explain: "The decoder loop starts at t = 1."
+  - id: q4
+    type: mcq
+    prompt: "What does 'Ein Mann sitzt auf einer Bank.' mean?"
+    choices:
+      - "A man is sitting on a bench."
+      - "A man is watching a film."
+      - "A man works at a bank."
+      - "A man sits in a car."
+    answer: 0
+    explain: "The notebook's text gives the wrong English sentence."
+  - id: q5
+    type: short
+    prompt: "What trick did Sutskever et al. apply to the source sentence that the notebook leaves out?"
+    answer: ["reversing it", "reverse it", "reversal", "reversed the source", "reverse the source sentence", "reverse the order", "reversing the source"]
+    explain: "Early source words then sit close to early target words."

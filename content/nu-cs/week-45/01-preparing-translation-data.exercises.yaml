@@ -1,0 +1,68 @@
+exercises:
+  - id: e1
+    title: A vocabulary without torchtext
+    minutes: 12
+    prompt: |
+      Write `build_vocab(token_lists, min_freq, specials)`: count tokens over all lists, keep those with a count of at
+      least `min_freq`, and return a dictionary token → index. The specials come first, in order; then the kept tokens,
+      most frequent first, ties in alphabetical order. Then write `lookup(tokens, vocab, unk="<unk>")` that maps unknown
+      tokens to the index of `unk`.
+    starter: |
+      def build_vocab(token_lists, min_freq, specials):
+          words = list(specials)
+          for tokens in token_lists:
+              for t in tokens:
+                  if t not in words:
+                      words.append(t)
+          return {w: i for i, w in enumerate(words)}
+
+      def lookup(tokens, vocab, unk="<unk>"):
+          return [vocab[t] for t in tokens]
+    checks:
+      - name: "specials first, rare words left out"
+        code: |
+          data = [["a", "man", "runs"], ["a", "dog", "runs"], ["a", "man", "sits"]]
+          v = student.build_vocab(data, 2, ["<unk>", "<pad>", "<sos>", "<eos>"])
+          assert v == {"<unk>": 0, "<pad>": 1, "<sos>": 2, "<eos>": 3, "a": 4, "man": 5, "runs": 6}
+          assert student.lookup(["a", "cat", "runs"], v) == [4, 0, 6]
+    hints:
+      - "collections.Counter counts; sort with key=lambda w: (-counts[w], w)."
+      - "vocab.get(t, vocab[unk]) handles missing tokens."
+    solution: |
+      ```python
+      from collections import Counter
+
+      def build_vocab(token_lists, min_freq, specials):
+          counts = Counter(t for tokens in token_lists for t in tokens)
+          kept = sorted((w for w, c in counts.items() if c >= min_freq and w not in specials),
+                        key=lambda w: (-counts[w], w))
+          return {w: i for i, w in enumerate(list(specials) + kept)}
+
+      def lookup(tokens, vocab, unk="<unk>"):
+          return [vocab.get(t, vocab[unk]) for t in tokens]
+      ```
+
+  - id: e2
+    title: Pad a batch, time-major
+    minutes: 8
+    prompt: |
+      Write `pad_time_major(seqs, pad)` for a list of Python lists of ids. Return a list of rows: row t holds token t of
+      every sentence, with `pad` where a sentence is shorter. This matches `pad_sequence`'s default [length, batch] layout.
+    starter: |
+      def pad_time_major(seqs, pad):
+          n = max(len(s) for s in seqs)
+          return [s + [pad] * (n - len(s)) for s in seqs]
+    checks:
+      - name: "the lesson's example"
+        code: |
+          assert student.pad_time_major([[2, 5, 3], [2, 7, 8, 9, 3]], 1) == [[2, 2], [5, 7], [3, 8], [1, 9], [1, 3]]
+          assert student.pad_time_major([[4]], 1) == [[4]]
+    hints:
+      - "Pad each sentence first, then transpose with zip(*padded)."
+    solution: |
+      ```python
+      def pad_time_major(seqs, pad):
+          n = max(len(s) for s in seqs)
+          padded = [s + [pad] * (n - len(s)) for s in seqs]
+          return [list(row) for row in zip(*padded)]
+      ```

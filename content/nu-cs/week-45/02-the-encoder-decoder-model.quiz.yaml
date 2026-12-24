@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "How many parameters does nn.LSTM(256, 512) have (one layer)?"
+    choices:
+      - "1,576,960"
+      - "1,574,912"
+      - "2,101,248"
+      - "394,240"
+    answer: 0
+    explain: "4 × (512 × 768 + 2 × 512); Keras's single bias would give 1,574,912."
+  - id: q2
+    type: mcq
+    prompt: "With teacher_forcing_ratio = 0.5, how does the notebook choose the next decoder input?"
+    choices:
+      - "One coin flip per time step for the whole batch"
+      - "One coin flip per sentence per time step"
+      - "Always the true word in even steps"
+      - "One coin flip per batch, for all steps"
+    answer: 0
+    explain: "random.random() is called once inside the time loop."
+  - id: q3
+    type: mcq
+    prompt: "What does the encoder hand to the decoder?"
+    choices:
+      - "The final hidden and cell states of both LSTM layers"
+      - "The outputs at every time step"
+      - "The embedded source sentence"
+      - "The top layer's last output only"
+    answer: 0
+    explain: "Attention models in part 2 use every time step; this one uses only the final states."
+  - id: q4
+    type: mcq
+    prompt: "Where does the LSTM's dropout=0.5 argument apply in a two-layer nn.LSTM?"
+    choices:
+      - "Between layer 1 and layer 2"
+      - "After layer 2"
+      - "Inside each gate"
+      - "On the embeddings"
+    answer: 0
+    explain: "The embeddings get their own nn.Dropout."
+  - id: q5
+    type: short
+    prompt: "Which token is always the decoder's first input?"
+    answer: ["<sos>", "sos", "start of sequence", "the start-of-sequence token"]
+    explain: "The loop then starts at t = 1."

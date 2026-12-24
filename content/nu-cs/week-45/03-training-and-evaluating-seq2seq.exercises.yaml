@@ -1,0 +1,73 @@
+exercises:
+  - id: e1
+    title: Masked loss and perplexity
+    minutes: 10
+    prompt: |
+      Write `masked_ce(logits, targets, pad)` for NumPy arrays: `logits` (N, V), `targets` (N,). Return the mean
+      cross-entropy over the rows whose target is not `pad`. Then write `perplexity(loss)`.
+    starter: |
+      import numpy as np
+
+      def masked_ce(logits, targets, pad):
+          p = np.exp(logits) / np.exp(logits).sum(axis=1, keepdims=True)
+          return float(-np.log(p[np.arange(len(targets)), targets]).mean())
+
+      def perplexity(loss):
+          return loss
+    checks:
+      - name: "padding is ignored; matches PyTorch's value"
+        code: |
+          import numpy as np
+          logits = np.array([[2.0, 0.0, 0.0], [0.0, 0.0, 2.0], [5.0, 5.0, 5.0]])
+          loss = student.masked_ce(logits, np.array([0, 2, 1]), pad=1)
+          assert abs(loss - 0.2395447662) < 1e-6
+          assert abs(student.perplexity(np.log(5893)) - 5893) < 1e-6
+    hints:
+      - "Keep rows with targets != pad; subtract the row maximum before np.exp."
+    solution: |
+      ```python
+      import numpy as np
+
+      def masked_ce(logits, targets, pad):
+          keep = targets != pad
+          z = logits[keep] - logits[keep].max(axis=1, keepdims=True)
+          logp = z - np.log(np.exp(z).sum(axis=1, keepdims=True))
+          return float(-logp[np.arange(keep.sum()), targets[keep]].mean())
+
+      def perplexity(loss):
+          return float(np.exp(loss))
+      ```
+
+  - id: e2
+    title: Clipped n-gram precision
+    minutes: 10
+    prompt: |
+      Write `clipped_precision(candidate, reference, n)` for lists of tokens: the number of candidate n-grams that match
+      the reference, each n-gram counted at most as often as it occurs in the reference, divided by the number of
+      candidate n-grams. Return 0.0 if the candidate has no n-grams.
+    starter: |
+      def clipped_precision(candidate, reference, n):
+          grams = [tuple(candidate[i:i + n]) for i in range(len(candidate) - n + 1)]
+          ref = [tuple(reference[i:i + n]) for i in range(len(reference) - n + 1)]
+          return sum(g in ref for g in grams) / len(grams)
+    checks:
+      - name: "clipping and bigrams"
+        code: |
+          ref = "the cat sat on the mat".split()
+          assert student.clipped_precision("the the the the".split(), ref, 1) == 2 / 4
+          assert student.clipped_precision("the cat sat on a mat".split(), ref, 2) == 3 / 5
+          assert student.clipped_precision(["cat"], ref, 2) == 0.0
+    hints:
+      - "collections.Counter for both; sum min(count, ref_count) over the candidate's n-grams."
+    solution: |
+      ```python
+      from collections import Counter
+
+      def clipped_precision(candidate, reference, n):
+          grams = Counter(tuple(candidate[i:i + n]) for i in range(len(candidate) - n + 1))
+          ref = Counter(tuple(reference[i:i + n]) for i in range(len(reference) - n + 1))
+          total = sum(grams.values())
+          if total == 0:
+              return 0.0
+          return sum(min(c, ref[g]) for g, c in grams.items()) / total
+      ```

@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Context vector of a 2-layer LSTM encoder"
+    back: "The final hidden and cell state of each layer: (h, c), shape [2, batch, hidden]."
+  - id: c2
+    front: "Teacher forcing"
+    back: "Feed the true previous word to the decoder during training instead of its own guess."
+  - id: c3
+    front: "Cost of teacher forcing"
+    back: "At test time the model reads only its own guesses, which it saw less often in training."
+  - id: c4
+    front: "PyTorch LSTM layer parameters"
+    back: "4 × (h × (inputs + h) + 2h): two bias vectors per block."
+  - id: c5
+    front: "dropout argument of nn.LSTM"
+    back: "Applies only between stacked layers."
+  - id: c6
+    front: "Why the decoder runs step by step"
+    back: "Each input depends on the previous output."

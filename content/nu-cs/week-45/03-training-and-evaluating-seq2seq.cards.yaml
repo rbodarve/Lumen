@@ -1,0 +1,19 @@
+cards:
+  - id: c1
+    front: "Perplexity"
+    back: "exp(cross-entropy loss): the effective number of equally likely choices."
+  - id: c2
+    front: "Perplexity of a uniform guess over V words"
+    back: "V (loss ln V)."
+  - id: c3
+    front: "CrossEntropyLoss(ignore_index=pad)"
+    back: "Log-softmax plus NLL, averaged over non-padding targets only."
+  - id: c4
+    front: "Clipped n-gram precision"
+    back: "Share of candidate n-grams found in the reference, each counted at most as often as in the reference."
+  - id: c5
+    front: "Sutskever et al.'s source trick"
+    back: "Reverse the source sentence, so early source words sit near early target words."
+  - id: c6
+    front: "Overfitting the validation set"
+    back: "Keeping changes because they raise the validation score uses up its independence."
