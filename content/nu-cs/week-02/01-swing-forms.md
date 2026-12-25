@@ -101,7 +101,9 @@ save.addActionListener(e -> {
 
 ## Validation that helps the user
 
-- Check **all** fields, and say exactly what is wrong and how to fix it: "Room must be 100-999", not "Invalid input".
+- Say exactly what is wrong and how to fix it: "Room must be 100-999", not "Invalid input".
+  `parse` stops at the first problem. To report every problem at once, collect the messages in a list
+  and throw one exception that holds them all.
 - Keep what the user typed. Clear the fields only after a successful save.
 - Put the focus back where the user needs it (`requestFocusInWindow()`).
 - Disable the Save button while required fields are empty, if you want to go further: listen to the

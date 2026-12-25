@@ -52,11 +52,12 @@ At power-on, RAM is empty and the CPU has nothing to run. It starts executing fi
 chip on the motherboard. This is **bootstrapping**, or booting. The firmware has four classic jobs:
 
 ```
- power on ─► 1. POST ─────────► 2. find a boot device ─► 3. load boot loader ─► OS starts
+ power on ─► 1. POST ─────────► 2. find a boot device ─► load boot loader ──► OS starts
              (test CPU, RAM,     (order set in setup)      (hands control over)
               video; beep codes
               if something fails)
-                          4. SETUP utility (on a key press: Del, F2, F10, Esc...)
+             3. basic drivers (keyboard, display, disks) serve steps 1-2 and the boot loader
+             4. SETUP utility (on a key press: Del, F2, F10, Esc...)
 ```
 
 1. **POST** (power-on self-test) checks the essential hardware. Beep codes or LEDs report failures.
@@ -70,7 +71,7 @@ chip on the motherboard. This is **bootstrapping**, or booting. The firmware has
 |---|---|---|
 | Code | 16-bit, from the 1980s PC | 32/64-bit, modular |
 | Disks | MBR partitions, boot disk up to 2 TB | GPT partitions, huge disks |
-| Security | none | **Secure Boot**: only signed boot loaders run (Windows 11 requires it) |
+| Security | none | **Secure Boot**: only signed boot loaders run (Windows 11 requires a Secure Boot-capable PC) |
 | Interface | text menus | often graphical, with mouse support |
 
 People still say "BIOS" for both. Modern PCs use UEFI, sometimes with a legacy compatibility mode (CSM).

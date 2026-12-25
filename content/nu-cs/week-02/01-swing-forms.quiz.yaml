@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "Why move the form's rules out of the button listener into a class like `Resident.parse`?"
     choices:
-      - "Listeners cannot throw exceptions"
-      - "The rules can then be tested and reused without opening a window"
-      - "Swing requires it"
-      - "It makes the window appear faster"
+      - "Listener code runs on a background thread, so its checks come too late"
+      - "The rules can be tested and reused without a window"
+      - "Swing forbids if statements inside an ActionListener lambda"
+      - "Records draw their fields on screen faster than listeners"
     answer: 1
     explain: "Code inside a listener can only be tried by clicking. A plain method can be called from main or a unit test."
 
@@ -31,7 +31,7 @@ questions:
   - id: q4
     type: mcq
     prompt: "Which component lets the user pick exactly one of several options shown at once?"
-    choices: ["JCheckBox", "JRadioButton in a ButtonGroup", "JTextArea", "JPasswordField"]
+    choices: ["JCheckBox in a JPanel", "JRadioButton in a ButtonGroup", "JTextArea in a JScrollPane", "JPasswordField with an echo char"]
     answer: 1
     explain: "A ButtonGroup makes its radio buttons mutually exclusive. Check boxes allow any number."
 

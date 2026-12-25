@@ -2,7 +2,7 @@ questions:
   - id: q1
     type: mcq
     prompt: "In an LGA socket, where are the pins?"
-    choices: ["On the CPU", "In the socket on the motherboard", "On the RAM", "There are no pins"]
+    choices: ["On the bottom of the CPU package", "In the socket on the motherboard", "On a removable adapter between CPU and board", "Nowhere: both sides have flat pads"]
     answer: 1
     explain: "LGA: pins in the socket, flat pads on the CPU. PGA is the reverse."
 
@@ -35,9 +35,9 @@ questions:
     type: mcq
     prompt: "What does the chipset mainly decide?"
     choices:
-      - "The CPU's clock speed"
-      - "Board features such as extra PCIe lanes, USB/SATA ports and overclocking support"
-      - "The case size"
-      - "The monitor resolution"
+      - "The CPU's base and boost clock speeds"
+      - "Board features: extra PCIe lanes, USB/SATA ports, overclocking"
+      - "Which case sizes and form factors the board will fit"
+      - "The highest monitor resolution the board can output"
     answer: 1
     explain: "The chipset links the CPU to slower interfaces, and its tier sets the feature list."

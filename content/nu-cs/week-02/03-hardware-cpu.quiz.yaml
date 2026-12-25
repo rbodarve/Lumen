@@ -9,10 +9,10 @@ questions:
     type: mcq
     prompt: "Why compare CPU clock speeds only within one brand and generation?"
     choices:
-      - "Other brands measure GHz differently"
+      - "Other brands measure GHz with a different reference clock"
       - "Different designs complete different numbers of instructions per cycle"
-      - "Clock speed is a marketing number with no meaning"
-      - "Newer CPUs have no clock"
+      - "Clock speed is set by the motherboard, not by the CPU design"
+      - "Newer CPUs count each boost cycle as two base cycles"
     answer: 1
     explain: "Work per cycle differs between designs. Across families, compare benchmarks."
 
@@ -34,12 +34,12 @@ questions:
     type: mcq
     prompt: "Why do CPUs have caches?"
     choices:
-      - "To store files when the power is off"
-      - "Main memory is too slow; small fast SRAM near the cores keeps recently used data"
-      - "To hold the BIOS"
-      - "To cool the CPU"
+      - "To keep open files safe when the power is switched off"
+      - "RAM is slow; small fast SRAM on the chip keeps recently used data"
+      - "To hold the BIOS firmware so the PC can boot without a disk"
+      - "To spread heat away from the cores at high clock speeds"
     answer: 1
-    explain: "DRAM takes on the order of 100 cycles. Caches answer in a few to tens of cycles."
+    explain: "DRAM takes several hundred cycles (about 80-100 ns). Caches answer in a few to tens of cycles."
 
   - id: q6
     type: mcq

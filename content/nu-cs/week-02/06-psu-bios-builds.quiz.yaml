@@ -8,7 +8,7 @@ questions:
   - id: q2
     type: mcq
     prompt: "A 1000 W PSU powers a system that needs 300 W. How much does it supply?"
-    choices: ["1000 W", "About 300 W (plus losses at the wall)", "650 W", "Nothing, it is oversized"]
+    choices: ["1000 W, its full rating at all times", "About 300 W (plus losses at the wall)", "650 W, the midpoint of load and rating", "Nothing; it shuts down when oversized"]
     answer: 1
     explain: "The rating is the maximum. The PSU delivers what the parts actually draw."
 
@@ -16,10 +16,10 @@ questions:
     type: mcq
     prompt: "What does POST do?"
     choices:
-      - "Installs the operating system"
+      - "Installs the operating system on first start"
       - "Tests essential hardware before booting"
-      - "Updates the BIOS"
-      - "Posts error reports online"
+      - "Updates the BIOS to the newest version"
+      - "Posts hardware error reports to the vendor"
     answer: 1
     explain: "The power-on self-test checks CPU, memory and video, and reports failures with beep codes or LEDs."
 
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "When should you flash a new BIOS/UEFI version?"
     choices:
-      - "Every month, like Windows updates"
-      - "When you need it: new CPU support, a known bug fix, a needed feature or a security fix"
-      - "Never"
-      - "Whenever the PC feels slow"
+      - "Every month, on the same schedule as the Windows updates arrive"
+      - "Only for a reason: new CPU support, a bug fix, a feature or security"
+      - "Never, because every board ships with its final firmware"
+      - "Whenever the PC starts to feel slower than it did when new"
     answer: 1
     explain: "Flashing carries the risk of a dead board, so do it only for a concrete reason."
 

@@ -83,7 +83,7 @@ also need higher voltage. That is why chip makers moved to more cores instead of
 
 ## Cache: memory inside the CPU
 
-Main memory (DRAM) takes on the order of 100 cycles to answer. A CPU that waited on every access would idle
+Main memory (DRAM) takes about 80-100 ns to answer. At 3-4 GHz that is several hundred cycles. A CPU that waited on every access would idle
 most of the time. **Caches** are small, fast SRAM memories on the chip that keep recently used data:
 
 | Level | Typical size | Speed | Shared? |

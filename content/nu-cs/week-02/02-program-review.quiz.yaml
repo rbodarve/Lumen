@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "In Java, what is the difference between `a & b` and `a && b` for booleans?"
     choices:
-      - "None at all"
+      - "None; both operators always evaluate a and then b"
       - "`&&` skips b when a is false; `&` always evaluates both"
-      - "`&` is a compile error for booleans"
-      - "`&` has lower precedence than ||"
+      - "`&` is a compile error for booleans; it works only on ints"
+      - "`&` has lower precedence than `||`, so it groups last"
     answer: 1
     explain: "&& short-circuits. & always evaluates both sides; it also binds tighter than ||."
 
@@ -34,9 +34,9 @@ questions:
     type: mcq
     prompt: "Why is `static Stats stats(double... xs)` easier to test than the same code inside main?"
     choices:
-      - "Static methods run faster"
-      - "It has inputs and a return value and no I/O, so a test can call it and compare the result"
-      - "Records cannot be printed"
-      - "main cannot use loops"
+      - "Static methods run faster, so tests finish before they time out"
+      - "It takes inputs, returns a value and does no I/O, so a test can call it"
+      - "Records print themselves, so the test output needs no formatting"
+      - "A test class is not allowed to call main, so code there is unreachable"
     answer: 1
     explain: "A pure method gives the same output for the same input. Checking it needs no typing at a prompt."

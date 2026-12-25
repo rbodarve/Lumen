@@ -29,10 +29,10 @@ questions:
     type: mcq
     prompt: "Why does replacing an HDD with any SSD make a PC feel much faster at boot and app start?"
     choices:
-      - "SSDs have more capacity"
+      - "SSDs hold more data, so the OS finds its files in fewer places"
       - "SSDs have no moving parts, so random access is orders of magnitude faster"
-      - "SSDs use less power"
-      - "The CPU runs faster with an SSD"
+      - "SSDs use less power, so the CPU can stay at its boost clock"
+      - "The CPU switches to a faster clock when it detects an SSD"
     answer: 1
     explain: "Booting reads thousands of small scattered files. An HDD needs a ~10 ms seek for each."
 
@@ -41,8 +41,8 @@ questions:
     prompt: "What does 'DDR' mean for how data moves?"
     choices:
       - "Data on both rising and falling clock edges"
-      - "Two modules are required"
-      - "Twice the voltage"
-      - "Data is stored twice for safety"
+      - "Two modules are required, one per channel"
+      - "Twice the voltage of the older SDR modules"
+      - "Every bit is stored twice for error safety"
     answer: 0
     explain: "Double data rate: two transfers per clock cycle. So MT/s = 2 × clock."
