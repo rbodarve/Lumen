@@ -1,0 +1,64 @@
+exercises:
+  - id: e1
+    title: Attention or recurrence?
+    minutes: 8
+    prompt: |
+      Write `layer_cost(n, d, kind)`: about n² · d for kind "attention" and n · d² for kind "recurrent". Then write
+      `cheaper(n, d)`, returning "attention", "recurrent" or "equal".
+    starter: |
+      def layer_cost(n, d, kind):
+          return n * d
+
+      def cheaper(n, d):
+          return "attention"
+    checks:
+      - name: "the lesson's examples"
+        code: |
+          assert student.layer_cost(40, 128, "attention") == 204800
+          assert student.layer_cost(40, 128, "recurrent") == 655360
+          assert student.cheaper(40, 128) == "attention"
+          assert student.cheaper(1000, 512) == "recurrent"
+          assert student.cheaper(256, 256) == "equal"
+    hints:
+      - "Compare n with d: the costs are equal when n = d."
+    solution: |
+      ```python
+      def layer_cost(n, d, kind):
+          return n * n * d if kind == "attention" else n * d * d
+
+      def cheaper(n, d):
+          a, r = layer_cost(n, d, "attention"), layer_cost(n, d, "recurrent")
+          return "equal" if a == r else "attention" if a < r else "recurrent"
+      ```
+
+  - id: e2
+    title: How long a sequence fits?
+    minutes: 10
+    prompt: |
+      Write `attention_bytes(n, heads, layers, batch, bytes_per=4)`, the memory for all attention weights, and
+      `longest_fit(budget, heads, layers, batch, bytes_per=4)`, the largest n whose attention weights fit in
+      `budget` bytes.
+    starter: |
+      def attention_bytes(n, heads, layers, batch, bytes_per=4):
+          return n * heads * layers * batch * bytes_per
+
+      def longest_fit(budget, heads, layers, batch, bytes_per=4):
+          return 0
+    checks:
+      - name: "1.5 GiB at n = 512, and a 1 GiB budget"
+        code: |
+          assert student.attention_bytes(512, 8, 6, 32) == 1_610_612_736
+          assert student.longest_fit(2 ** 30, 8, 6, 32) == 418
+          assert student.longest_fit(1_610_612_736, 8, 6, 32) == 512
+    hints:
+      - "math.isqrt(budget // (heads * layers * batch * bytes_per)) is the integer square root."
+    solution: |
+      ```python
+      import math
+
+      def attention_bytes(n, heads, layers, batch, bytes_per=4):
+          return batch * heads * layers * n * n * bytes_per
+
+      def longest_fit(budget, heads, layers, batch, bytes_per=4):
+          return math.isqrt(budget // (heads * layers * batch * bytes_per))
+      ```

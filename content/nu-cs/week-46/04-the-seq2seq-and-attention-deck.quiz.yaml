@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The target at step t is onehot(y_t). What does the cross-entropy reduce to?"
+    choices:
+      - "−log p(y_t | y_<t, x)"
+      - "−Σ log p_w over the whole vocabulary"
+      - "1 − p(y_t)"
+      - "(1 − p(y_t))²"
+    answer: 0
+    explain: "Only the correct token's term is non-zero."
+  - id: q2
+    type: mcq
+    prompt: "Which attention score has no parameters of its own?"
+    choices:
+      - "Dot product"
+      - "Bilinear"
+      - "MLP (additive)"
+      - "All three have the same number"
+    answer: 0
+    explain: "h_tᵀ s_k; it also needs both states to have the same size."
+  - id: q3
+    type: mcq
+    prompt: "Which score did week 45's notebook 2 use?"
+    choices:
+      - "The MLP (additive) score, w₂ᵀ tanh(W₁[h ; s])"
+      - "The dot product"
+      - "The bilinear score"
+      - "The scaled dot product"
+    answer: 0
+    explain: "attn_fc on the concatenation, tanh, then v_fc."
+  - id: q4
+    type: mcq
+    prompt: "In the deck's map, 'European Economic Area' → 'zone économique européenne' gives which pattern?"
+    choices:
+      - "An anti-diagonal block, because French reverses the order"
+      - "A perfect diagonal"
+      - "One column holding all the weight"
+      - "Uniform weights"
+    answer: 0
+    explain: "Attention follows the reordering without alignment labels."
+  - id: q5
+    type: short
+    prompt: "The deck and an '(old)' copy are both in the course. How do they differ in content?"
+    answer: ["they don't", "they do not", "no difference", "not at all", "same text", "identical", "they are identical", "same content", "none"]
+    explain: "Same size and same text; only the file bytes differ."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "'More LSTM cells' and 'more layers'"
+    back: "More cells = a larger hidden size; more layers = depth, each layer reading the outputs of the one below."
+  - id: c2
+    front: "Context vector of a multi-layer LSTM encoder"
+    back: "The final (h, c) of every layer; each decoder layer starts from its matching encoder layer."
+  - id: c3
+    front: "When does seq2seq decoding stop?"
+    back: "When the model outputs <EOS>, or at a maximum length."
+  - id: c4
+    front: "Sutskever et al. 2014, size"
+    back: "160k/80k vocabularies, 1,000-d embeddings, 4 × 1,000 LSTM layers: 384M parameters, 240M in embeddings."
+  - id: c5
+    front: "GPT vs encoder-decoder"
+    back: "GPT keeps only a decoder stack of masked self-attention: no encoder, no encoder-decoder attention."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which of the three models trains all target positions in parallel?"
+    choices:
+      - "Only the Transformer"
+      - "Only the RNN encoder-decoder"
+      - "The attention encoder-decoder and the Transformer"
+      - "All three"
+    answer: 0
+    explain: "The two RNN decoders still run one step per token in training."
+  - id: q2
+    type: mcq
+    prompt: "With n = 40 positions and d = 128, which layer type costs fewer operations?"
+    choices:
+      - "Self-attention: 204,800 vs 655,360"
+      - "Recurrence: 204,800 vs 655,360"
+      - "They are equal"
+      - "It depends on the number of heads"
+    answer: 0
+    explain: "n²·d < n·d² whenever n < d."
+  - id: q3
+    type: mcq
+    prompt: "The sequence length doubles. How does the memory for the attention weights change?"
+    choices:
+      - "It grows four times"
+      - "It doubles"
+      - "It stays the same"
+      - "It grows eight times"
+    answer: 0
+    explain: "Each head in each layer stores an n × n matrix."
+  - id: q4
+    type: mcq
+    prompt: "Which family is GPT?"
+    choices:
+      - "Decoder-only: masked self-attention, no encoder"
+      - "Encoder-only: no look-ahead mask"
+      - "Encoder-decoder, like the original Transformer"
+      - "An RNN encoder-decoder"
+    answer: 0
+    explain: "It is trained to predict the next token; the prompt replaces the source sentence."
+  - id: q5
+    type: short
+    prompt: "In the RNN and attention models, what gives the model word order? (In the Transformer it is positional encoding.)"
+    answer: ["recurrence", "the recurrence", "the rnn", "recurrent connections", "the recurrent connection", "processing in order", "the hidden state"]
+    explain: "An RNN reads tokens one after another, so order is built in."

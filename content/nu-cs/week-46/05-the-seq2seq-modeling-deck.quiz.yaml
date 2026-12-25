@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The deck draws 'two LSTM cells' per layer. In PyTorch or Keras terms, this is:"
+    choices:
+      - "One LSTM layer with hidden size 2"
+      - "Two LSTM layers"
+      - "Two independent LSTMs with no shared information"
+      - "A bidirectional LSTM"
+    answer: 0
+    explain: "The units are coupled through the 2 × 2 recurrent matrix."
+  - id: q2
+    type: mcq
+    prompt: "What is the context vector in the deck's two-layer encoder?"
+    choices:
+      - "The final long- and short-term memories (c and h) of both layers"
+      - "The embedding of the last input token"
+      - "The output of the fully connected layer"
+      - "Only the top layer's short-term memory"
+    answer: 0
+    explain: "Each decoder layer starts from the matching encoder layer."
+  - id: q3
+    type: mcq
+    prompt: "Why does the deck's decoder start with <EOS>?"
+    choices:
+      - "Sutskever et al. end each input with <EOS> and then start the output"
+      - "Because <EOS> has the largest embedding"
+      - "To make the output shorter"
+      - "Because Tagalog sentences start with <EOS>"
+    answer: 0
+    explain: "Week 45's notebook uses a separate <sos> token instead."
+  - id: q4
+    type: mcq
+    prompt: "Which part holds most of Sutskever et al.'s 384 million parameters?"
+    choices:
+      - "The two embedding tables, 240 million"
+      - "The eight LSTM layers"
+      - "The output layer"
+      - "The attention layer"
+    answer: 0
+    explain: "(160,000 + 80,000) × 1,000; the LSTMs hold 64 million and the output layer 80 million."
+  - id: q5
+    type: short
+    prompt: "How many parameters does the deck's toy model have, with one bias vector per gate block?"
+    answer: ["188"]
+    explain: "16 (embeddings) + 160 (four LSTM layers) + 12 (Linear(2, 4))."

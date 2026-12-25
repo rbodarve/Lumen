@@ -1,0 +1,60 @@
+exercises:
+  - id: e1
+    title: From toy model to paper model
+    minutes: 10
+    prompt: |
+      Write `seq2seq_size(v_in, v_out, emb, hidden, layers, biases=1)`: the parameters of an LSTM encoder-decoder with
+      two embedding tables (v_in × emb, v_out × emb), `layers` LSTM layers of `hidden` units on each side (the first
+      layer reads `emb` values), `biases` bias vectors per gate block, and an output Linear(hidden, v_out) with bias.
+    starter: |
+      def seq2seq_size(v_in, v_out, emb, hidden, layers, biases=1):
+          lstm = layers * 4 * hidden * hidden
+          return (v_in + v_out) * emb + 2 * lstm + hidden * v_out
+    checks:
+      - name: "the deck's toy model and Sutskever et al."
+        code: |
+          assert student.seq2seq_size(4, 4, 2, 2, 2) == 188
+          assert student.seq2seq_size(4, 4, 2, 2, 2, biases=2) == 220
+          assert student.seq2seq_size(160_000, 80_000, 1000, 1000, 4) == 384_112_000
+    hints:
+      - "One layer: 4 × (hidden × (inputs + hidden) + biases × hidden), with inputs = emb for layer 1 and hidden after."
+    solution: |
+      ```python
+      def seq2seq_size(v_in, v_out, emb, hidden, layers, biases=1):
+          lstm = sum(4 * (hidden * ((emb if i == 0 else hidden) + hidden) + biases * hidden)
+                     for i in range(layers))
+          return (v_in + v_out) * emb + 2 * lstm + hidden * v_out + v_out
+      ```
+
+  - id: e2
+    title: Greedy decoding until <EOS>
+    minutes: 10
+    prompt: |
+      Write `greedy(next_scores, vocab, start="<EOS>", max_len=10)`. `next_scores(token)` returns one score per
+      vocabulary entry for the next token. Start from `start`; at each step take the highest-scoring token. Stop when
+      it is "<EOS>" (do not include it) or after `max_len` tokens. Return the list of produced tokens.
+    starter: |
+      def greedy(next_scores, vocab, start="<EOS>", max_len=10):
+          return [vocab[0]] * max_len
+    checks:
+      - name: "the deck's two steps, and the length limit"
+        code: |
+          vocab = ["at", "Tara", "ba", "<EOS>"]
+          table = {"<EOS>": [-0.9, 6.0, -2, -0.2], "Tara": [-2, 0.2, -2, 6.5]}
+          assert student.greedy(table.get, vocab) == ["Tara"]
+          loop = lambda tok: [0, 0, 5, 0]
+          assert student.greedy(loop, vocab, max_len=3) == ["ba", "ba", "ba"]
+    hints:
+      - "vocab[max(range(len(s)), key=s.__getitem__)] picks the best token for scores s."
+    solution: |
+      ```python
+      def greedy(next_scores, vocab, start="<EOS>", max_len=10):
+          out, token = [], start
+          for _ in range(max_len):
+              s = next_scores(token)
+              token = vocab[max(range(len(s)), key=s.__getitem__)]
+              if token == "<EOS>":
+                  break
+              out.append(token)
+          return out
+      ```

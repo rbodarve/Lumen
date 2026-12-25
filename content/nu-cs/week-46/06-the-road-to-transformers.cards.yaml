@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Per-layer cost: self-attention vs recurrence"
+    back: "About n²·d vs n·d²; self-attention is cheaper when n < d, and its positions run in parallel."
+  - id: c2
+    front: "Memory of attention weights in training"
+    back: "batch × heads × layers × n² numbers; doubling n multiplies it by 4."
+  - id: c3
+    front: "Encoder-only, decoder-only, encoder-decoder"
+    back: "BERT (no look-ahead mask), GPT (masked self-attention only), the original Transformer."
+  - id: c4
+    front: "Path from a source word to the decoder"
+    back: "RNN encoder-decoder: about n steps; with attention or in a Transformer: 1 step."
+  - id: c5
+    front: "What stays sequential in all three models"
+    back: "Generation: each new token depends on the tokens before it."

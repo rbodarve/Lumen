@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Seq2seq training loss per step"
+    back: "−log p(y_t | y_<t, x): cross-entropy against onehot(y_t)."
+  - id: c2
+    front: "Fixed-representation problem"
+    back: "One vector must hold the whole source, but the decoder needs different source parts at different steps."
+  - id: c3
+    front: "Bilinear (general) attention score"
+    back: "h_tᵀ W s_k; W has d_dec × d_enc parameters and allows states of different sizes."
+  - id: c4
+    front: "Three classic attention scores"
+    back: "Dot product hᵀs; bilinear hᵀWs; MLP w₂ᵀ tanh(W₁[h ; s]) (Bahdanau's additive score)."
+  - id: c5
+    front: "Why 'nearly' an alignment"
+    back: "Weights are soft and spread over several words; no alignment labels are used in training."
