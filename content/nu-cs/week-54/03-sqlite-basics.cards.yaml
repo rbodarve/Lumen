@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "INT PRIMARY KEY vs INTEGER PRIMARY KEY in SQLite"
+    back: "Only INTEGER PRIMARY KEY becomes the rowid with automatic numbering; INT PRIMARY KEY even allows NULL keys."
+  - id: c2
+    front: "What does STRICT do at the end of CREATE TABLE?"
+    back: "Makes SQLite reject values of the wrong type instead of storing them under type affinity."
+  - id: c3
+    front: "UPDATE teachers SET subject = 'Spanish'; (no WHERE)"
+    back: "Changes every row. Write WHERE first, preview with SELECT, and check the affected-row count."
+  - id: c4
+    front: "Safe way to query by a user-typed name in Python sqlite3"
+    back: "conn.execute('SELECT * FROM t WHERE name = ?', (name,)); never build SQL with f-strings."
+  - id: c5
+    front: "SQL command families"
+    back: "DDL: CREATE, ALTER, DROP. DML: INSERT, UPDATE, DELETE. DQL: SELECT."

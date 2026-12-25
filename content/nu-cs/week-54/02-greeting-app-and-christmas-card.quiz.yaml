@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which unit should a TextView's textSize use?"
+    choices:
+      - "sp, so it follows the user's font-size setting"
+      - "px, for exact pixels"
+      - "dp, which ignores font settings"
+      - "pt, as in print"
+    answer: 0
+    explain: "sp scales with accessibility font settings; dp is for sizes and spacing."
+  - id: q2
+    type: mcq
+    prompt: "Code calls findViewById(R.id.etName) before setContentView. What happens?"
+    choices:
+      - "It returns null, and using the result crashes with a NullPointerException"
+      - "It works the same"
+      - "Android Studio refuses to build"
+      - "It inflates the layout automatically"
+    answer: 0
+    explain: "The view tree does not exist yet, so the search finds nothing."
+  - id: q3
+    type: mcq
+    prompt: "Inside new View.OnClickListener() { ... }, why does Toast.makeText(this, ...) fail to compile?"
+    choices:
+      - "this is the listener object, not a Context; use MainActivity.this"
+      - "Toasts cannot be shown from listeners"
+      - "makeText needs a View, not a Context"
+      - "this is null inside listeners"
+    answer: 0
+    explain: "In an anonymous class, this refers to that class's instance."
+  - id: q4
+    type: mcq
+    prompt: "Why use `getString(R.string.greeting, name)` with `%1$s` instead of string concatenation?"
+    choices:
+      - "Translations can place the name anywhere without code changes"
+      - "Concatenation is slower"
+      - "Java cannot concatenate strings"
+      - "Toasts only accept resources"
+    answer: 0
+    explain: "Resources keep text out of code and let each language order the sentence."
+  - id: q5
+    type: short
+    prompt: "Which attribute gives an ImageView a description for screen readers?"
+    answer: ["android:contentDescription", "contentDescription"]
+    explain: "Decorative images can instead be hidden with importantForAccessibility='no'."

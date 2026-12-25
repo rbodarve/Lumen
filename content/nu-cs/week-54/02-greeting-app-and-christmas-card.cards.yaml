@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "dp vs sp in Android layouts"
+    back: "dp: density-independent size, same physical size on every screen. sp: like dp but scales with the user's font size; use for text."
+  - id: c2
+    front: "What does setContentView(R.layout.activity_main) do, and when?"
+    back: "At run time on the phone it inflates the layout XML into view objects and makes them the activity's screen."
+  - id: c3
+    front: "When does findViewById return null?"
+    back: "When no view with that ID exists in the current layout, for example if called before setContentView."
+  - id: c4
+    front: "Show a Toast from inside an anonymous OnClickListener"
+    back: "Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show(); plain 'this' is the listener."
+  - id: c5
+    front: "The greeting TextView goes blank after rotation, but the EditText keeps its text. Why?"
+    back: "Rotation recreates the activity; EditText saves its text, TextView does not by default. Save state or use a ViewModel."

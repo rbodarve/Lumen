@@ -1,0 +1,92 @@
+exercises:
+  - id: e1
+    title: Which phones can install the app?
+    minutes: 10
+    prompt: |
+      Write `installable(min_sdk, devices)`. `devices` is a dict from a device name to its Android version
+      string ("5.0", "9", "12L", "14"). Map versions to API levels with this table:
+      5.0 -> 21, 5.1 -> 22, 6.0 -> 23, 7.0 -> 24, 7.1 -> 25, 8.0 -> 26, 8.1 -> 27, 9 -> 28, 10 -> 29, 11 -> 30,
+      12 -> 31, 12L -> 32, 13 -> 33, 14 -> 34, 15 -> 35, 16 -> 36.
+      Return the sorted list of device names whose API level is at least `min_sdk`.
+    starter: |
+      API = {"5.0": 21, "9": 28, "14": 34}
+
+      def installable(min_sdk, devices):
+          return [d for d, v in devices.items() if API[v] > min_sdk]
+    checks:
+      - name: "Lab 1's minSdk 21 accepts Lollipop"
+        code: |
+          devs = {"old": "5.0", "mid": "9", "new": "14"}
+          assert student.installable(21, devs) == ["mid", "new", "old"]
+      - name: "Raising minSdk drops phones"
+        code: |
+          devs = {"a": "12L", "b": "12", "c": "13", "d": "16"}
+          assert student.installable(32, devs) == ["a", "c", "d"]
+    hints:
+      - "Write out the whole table as a dict; compare with `>=`."
+    solution: |
+      ```python
+      API = {"5.0": 21, "5.1": 22, "6.0": 23, "7.0": 24, "7.1": 25, "8.0": 26, "8.1": 27, "9": 28,
+             "10": 29, "11": 30, "12": 31, "12L": 32, "13": 33, "14": 34, "15": 35, "16": 36}
+
+      def installable(min_sdk, devices):
+          return sorted(d for d, v in devices.items() if API[v] >= min_sdk)
+      ```
+  - id: e2
+    title: Find the launcher activity in a manifest
+    minutes: 15
+    prompt: |
+      Write `launcher(manifest_xml)`. It receives the text of an AndroidManifest.xml. Return the `android:name`
+      of the activity whose intent-filter has action `android.intent.action.MAIN` and category
+      `android.intent.category.LAUNCHER`, or `None` if there is none. Use `xml.etree.ElementTree`.
+      Attributes use the namespace `http://schemas.android.com/apk/res/android`.
+    starter: |
+      import xml.etree.ElementTree as ET
+
+      def launcher(manifest_xml):
+          root = ET.fromstring(manifest_xml)
+          act = root.find("application/activity")
+          return act.get("name")
+    checks:
+      - name: "Second activity is the launcher"
+        code: |
+          m = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application>
+              <activity android:name=".SettingsActivity" />
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>'''
+          assert student.launcher(m) == ".MainActivity"
+      - name: "MAIN without LAUNCHER does not count"
+        code: |
+          m = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application>
+              <activity android:name=".A"><intent-filter>
+                <action android:name="android.intent.action.MAIN" /></intent-filter></activity>
+            </application>
+          </manifest>'''
+          assert student.launcher(m) is None
+    hints:
+      - "Namespaced attributes are read as `el.get('{http://schemas.android.com/apk/res/android}name')`."
+      - "Collect the action names and category names inside each intent-filter, then test membership."
+    solution: |
+      ```python
+      import xml.etree.ElementTree as ET
+
+      A = "{http://schemas.android.com/apk/res/android}name"
+
+      def launcher(manifest_xml):
+          root = ET.fromstring(manifest_xml)
+          for act in root.iter("activity"):
+              for f in act.iter("intent-filter"):
+                  actions = {a.get(A) for a in f.iter("action")}
+                  cats = {c.get(A) for c in f.iter("category")}
+                  if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in cats:
+                      return act.get(A)
+          return None
+      ```

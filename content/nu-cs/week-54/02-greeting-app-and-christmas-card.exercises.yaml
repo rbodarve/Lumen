@@ -1,0 +1,90 @@
+exercises:
+  - id: e1
+    title: IDs the Java code uses but the layout lacks
+    minutes: 15
+    prompt: |
+      Write `missing_ids(layout_xml, java_src)`. Find every ID the Java source uses as `R.id.NAME`, and every
+      ID the layout declares as `@+id/NAME`. Return the sorted list of names used in Java but not declared in
+      the layout. (At run time, findViewById would return null for these.)
+    starter: |
+      import re
+
+      def missing_ids(layout_xml, java_src):
+          used = re.findall(r"R\.id\.(\w+)", java_src)
+          return sorted(used)
+    checks:
+      - name: "Lab 1 is consistent"
+        code: |
+          layout = '<LinearLayout><TextView android:id="@+id/tvTitle"/><EditText android:id="@+id/etName"/>' \
+                   '<Button android:id="@+id/btnGreet"/><TextView android:id="@+id/tvGreeting"/></LinearLayout>'
+          java = "etName = findViewById(R.id.etName); btnGreet = findViewById(R.id.btnGreet); tvGreeting = findViewById(R.id.tvGreeting);"
+          assert student.missing_ids(layout, java) == []
+      - name: "A renamed view"
+        code: |
+          layout = '<LinearLayout><EditText android:id="@+id/editName"/><Button android:id="@+id/btnGreet"/></LinearLayout>'
+          java = "a = findViewById(R.id.etName); b = findViewById(R.id.btnGreet); c = findViewById(R.id.tvOut); d = findViewById(R.id.etName);"
+          assert student.missing_ids(layout, java) == ["etName", "tvOut"]
+    hints:
+      - "Use sets: `set(re.findall(...)) - set(re.findall(r'@\\+id/(\\w+)', layout_xml))`."
+    solution: |
+      ```python
+      import re
+
+      def missing_ids(layout_xml, java_src):
+          used = set(re.findall(r"R\.id\.(\w+)", java_src))
+          declared = set(re.findall(r"@\+id/(\w+)", layout_xml))
+          return sorted(used - declared)
+      ```
+  - id: e2
+    title: Find hard-coded text in a layout
+    minutes: 15
+    prompt: |
+      Write `hardcoded_texts(layout_xml)`. Parse the layout with `xml.etree.ElementTree`. For every element
+      with a non-empty `android:text` or `android:hint` that does not start with "@", record it. Return a list
+      of `(view_id, attribute, value)` tuples in document order, where view_id is the name after "@+id/" (or
+      None if the view has no ID) and attribute is "text" or "hint".
+    starter: |
+      import xml.etree.ElementTree as ET
+
+      def hardcoded_texts(layout_xml):
+          root = ET.fromstring(layout_xml)
+          return [(None, "text", el.get("text")) for el in root.iter() if el.get("text")]
+    checks:
+      - name: "Lab 1 layout"
+        code: |
+          x = '''<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android">
+            <TextView android:id="@+id/tvTitle" android:text="Welcome to Android Development"/>
+            <EditText android:id="@+id/etName" android:hint="Enter your name"/>
+            <Button android:id="@+id/btnGreet" android:text="Greet Me"/>
+            <TextView android:id="@+id/tvGreeting" android:text=""/>
+          </LinearLayout>'''
+          assert student.hardcoded_texts(x) == [
+              ("tvTitle", "text", "Welcome to Android Development"),
+              ("etName", "hint", "Enter your name"),
+              ("btnGreet", "text", "Greet Me")]
+      - name: "Resources and missing IDs"
+        code: |
+          x = '''<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android">
+            <TextView android:text="@string/title"/>
+            <TextView android:text="From: Juan"/>
+          </LinearLayout>'''
+          assert student.hardcoded_texts(x) == [(None, "text", "From: Juan")]
+    hints:
+      - "Namespaced attributes: `el.get('{http://schemas.android.com/apk/res/android}text')`."
+    solution: |
+      ```python
+      import xml.etree.ElementTree as ET
+
+      NS = "{http://schemas.android.com/apk/res/android}"
+
+      def hardcoded_texts(layout_xml):
+          out = []
+          for el in ET.fromstring(layout_xml).iter():
+              vid = el.get(NS + "id")
+              vid = vid.split("/", 1)[1] if vid else None
+              for attr in ("text", "hint"):
+                  v = el.get(NS + attr)
+                  if v and not v.startswith("@"):
+                      out.append((vid, attr, v))
+          return out
+      ```

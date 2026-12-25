@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Your app takes a photo. Which layer does your code call directly?"
+    choices:
+      - "The Java API framework"
+      - "The camera driver in the Linux kernel"
+      - "The Hardware Abstraction Layer"
+      - "Another app's process"
+    answer: 0
+    explain: "Apps use framework APIs; the HAL and drivers below differ per device and stay hidden."
+  - id: q2
+    type: mcq
+    prompt: "An app sets minSdk 26. What happens on a phone with Android 7.1 (API 25)?"
+    choices:
+      - "The app cannot be installed"
+      - "It installs but crashes on start"
+      - "It installs with reduced features automatically"
+      - "Nothing; minSdk is only a hint"
+    answer: 0
+    explain: "minSdk is the lowest API level the app installs on."
+  - id: q3
+    type: mcq
+    prompt: "Which file declares an app's activities, its permissions and its launcher activity?"
+    choices:
+      - "AndroidManifest.xml"
+      - "build.gradle"
+      - "activity_main.xml"
+      - "strings.xml"
+    answer: 0
+    explain: "The manifest describes the app to the system."
+  - id: q4
+    type: mcq
+    prompt: "Which statement about current Android development is accurate?"
+    choices:
+      - "Kotlin is Google's preferred language, but Java apps with XML layouts still work"
+      - "Java is no longer supported on Android"
+      - "XML layouts were removed in Android 14"
+      - "Android Studio only supports Groovy build files"
+    answer: 0
+    explain: "Kotlin has been preferred since 2019; Compose is the modern UI toolkit; Java and XML remain supported."
+  - id: q5
+    type: short
+    prompt: "What is the API level of Android 9 Pie?"
+    answer: ["28"]
+    explain: "The slides' table ends with Pie, API 28, released August 2018."

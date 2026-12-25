@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "The five layers of the Android stack, top to bottom"
+    back: "System and user apps; Java API framework; Android Runtime with native C/C++ libraries; Hardware Abstraction Layer; Linux kernel."
+  - id: c2
+    front: "minSdk vs targetSdk vs compileSdk"
+    back: "minSdk: oldest version the app installs on. targetSdk: behaviour the app is tested against. compileSdk: API level the code compiles against."
+  - id: c3
+    front: "Android 14, 15 and 16: API levels"
+    back: "34, 35 and 36."
+  - id: c4
+    front: "Where are an Android app's layouts, Java code and manifest?"
+    back: "res/layout/ (XML), java/<package>/ (Java or Kotlin), and AndroidManifest.xml in app/src/main/."
+  - id: c5
+    front: "What is the R class?"
+    back: "A generated class of integer IDs for resources, such as R.layout.activity_main and R.id.btnGreet."

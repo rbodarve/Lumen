@@ -1,0 +1,112 @@
+exercises:
+  - id: e1
+    title: The TEACHERS table, done right
+    minutes: 15
+    prompt: |
+      Write `setup(conn)`. `conn` is an open `sqlite3` connection. Create a STRICT table `teachers` with
+      `id INTEGER PRIMARY KEY`, `name TEXT NOT NULL` and `subject TEXT NOT NULL`. Insert the five rows
+      (Jim, English), (John, Geology), (Watson, French), (Holmes, Chemistry), (Tony, Physics) in that order,
+      letting SQLite number the ids, and using parameters. Commit.
+    starter: |
+      def setup(conn):
+          conn.execute("CREATE TABLE teachers(id INT PRIMARY KEY, name TEXT, subject TEXT,)")
+    checks:
+      - name: "Ids numbered 1-5"
+        code: |
+          import sqlite3
+          c = sqlite3.connect(":memory:")
+          student.setup(c)
+          assert c.execute("SELECT id, name, subject FROM teachers ORDER BY id").fetchall() == [
+              (1, "Jim", "English"), (2, "John", "Geology"), (3, "Watson", "French"),
+              (4, "Holmes", "Chemistry"), (5, "Tony", "Physics")]
+      - name: "Types and NOT NULL are enforced"
+        code: |
+          import sqlite3
+          c = sqlite3.connect(":memory:")
+          student.setup(c)
+          for bad in [("INSERT INTO teachers(name, subject) VALUES (NULL, 'x')", ()),
+                      ("INSERT INTO teachers(id, name, subject) VALUES ('abc', 'a', 'b')", ())]:
+              try:
+                  c.execute(*bad)
+              except sqlite3.IntegrityError:
+                  pass
+              else:
+                  raise AssertionError("accepted: " + bad[0])
+          c.execute("INSERT INTO teachers(name, subject) VALUES ('Ana', 'Math')")
+          assert c.execute("SELECT id FROM teachers WHERE name = 'Ana'").fetchone() == (6,)
+    hints:
+      - "End the CREATE TABLE with `) STRICT`; use `conn.executemany('INSERT INTO teachers(name, subject) VALUES (?, ?)', rows)`."
+    solution: |
+      ```python
+      ROWS = [("Jim", "English"), ("John", "Geology"), ("Watson", "French"),
+              ("Holmes", "Chemistry"), ("Tony", "Physics")]
+
+      def setup(conn):
+          conn.execute("CREATE TABLE teachers(id INTEGER PRIMARY KEY, name TEXT NOT NULL, "
+                       "subject TEXT NOT NULL) STRICT")
+          conn.executemany("INSERT INTO teachers(name, subject) VALUES (?, ?)", ROWS)
+          conn.commit()
+      ```
+  - id: e2
+    title: A guarded, parameterised update
+    minutes: 15
+    prompt: |
+      Write `set_subject(conn, teacher_id, subject)`. Update the subject of exactly one teacher, using
+      parameters. If the statement affects a number of rows other than 1, roll back and raise `ValueError`;
+      otherwise commit. Also write `find(conn, name)` that returns the list of `(id, subject)` rows for a name,
+      using a parameter.
+    starter: |
+      def set_subject(conn, teacher_id, subject):
+          conn.execute(f"UPDATE teachers SET subject = '{subject}'")
+          conn.commit()
+
+      def find(conn, name):
+          return conn.execute(f"SELECT id, subject FROM teachers WHERE name = '{name}'").fetchall()
+    checks:
+      - name: "One row changes"
+        code: |
+          import sqlite3
+          c = sqlite3.connect(":memory:")
+          c.execute("CREATE TABLE teachers(id INTEGER PRIMARY KEY, name TEXT, subject TEXT)")
+          c.executemany("INSERT INTO teachers(name, subject) VALUES (?, ?)", [("Jim", "English"), ("Watson", "French")])
+          student.set_subject(c, 2, "Spanish")
+          assert c.execute("SELECT subject FROM teachers ORDER BY id").fetchall() == [("English",), ("Spanish",)]
+      - name: "Missing id raises and changes nothing"
+        code: |
+          import sqlite3
+          c = sqlite3.connect(":memory:")
+          c.execute("CREATE TABLE teachers(id INTEGER PRIMARY KEY, name TEXT, subject TEXT)")
+          c.execute("INSERT INTO teachers(name, subject) VALUES ('Jim', 'English')")
+          c.commit()
+          try:
+              student.set_subject(c, 99, "Spanish")
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("no ValueError")
+          assert c.execute("SELECT subject FROM teachers").fetchall() == [("English",)]
+      - name: "Injection does not work"
+        code: |
+          import sqlite3
+          c = sqlite3.connect(":memory:")
+          c.execute("CREATE TABLE teachers(id INTEGER PRIMARY KEY, name TEXT, subject TEXT)")
+          c.execute("INSERT INTO teachers(name, subject) VALUES ('Jim', 'English')")
+          assert student.find(c, "x' OR '1'='1") == []
+          assert student.find(c, "Jim") == [(1, "English")]
+          student.set_subject(c, 1, "O'Brien studies")
+          assert student.find(c, "Jim") == [(1, "O'Brien studies")]
+    hints:
+      - "`cur = conn.execute('UPDATE teachers SET subject = ? WHERE id = ?', (subject, teacher_id))`; check `cur.rowcount`."
+      - "`conn.rollback()` undoes the uncommitted change."
+    solution: |
+      ```python
+      def set_subject(conn, teacher_id, subject):
+          cur = conn.execute("UPDATE teachers SET subject = ? WHERE id = ?", (subject, teacher_id))
+          if cur.rowcount != 1:
+              conn.rollback()
+              raise ValueError(f"expected 1 row, got {cur.rowcount}")
+          conn.commit()
+
+      def find(conn, name):
+          return conn.execute("SELECT id, subject FROM teachers WHERE name = ?", (name,)).fetchall()
+      ```

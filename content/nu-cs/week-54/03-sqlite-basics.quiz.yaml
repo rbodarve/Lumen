@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why does the slides' CREATE TABLE TEACHERS fail?"
+    choices:
+      - "There is a comma after the last column definition"
+      - "INT is not a valid SQLite type"
+      - "Table names must be lowercase"
+      - "PRIMARY KEY needs AUTOINCREMENT"
+    answer: 0
+    explain: "SQLite reports near \")\": syntax error."
+  - id: q2
+    type: mcq
+    prompt: "A column is declared ID INT. You insert the text 'abc' into it (no STRICT). What happens?"
+    choices:
+      - "SQLite stores the text; the declared type is only an affinity"
+      - "SQLite raises a type error"
+      - "SQLite stores 0"
+      - "SQLite stores NULL"
+    answer: 0
+    explain: "Type affinity converts when it can ('7' becomes 7) and otherwise keeps the value; STRICT tables reject it."
+  - id: q3
+    type: mcq
+    prompt: "UPDATE TEACHERS SET SUBJECT = 'Spanish'; runs on the five-row table. How many rows change?"
+    choices:
+      - "5"
+      - "1"
+      - "0"
+      - "It is a syntax error"
+    answer: 0
+    explain: "Without WHERE, UPDATE applies to every row."
+  - id: q4
+    type: mcq
+    prompt: "Which query is safe against SQL injection?"
+    choices:
+      - "conn.execute('SELECT * FROM t WHERE name = ?', (name,))"
+      - "conn.execute(f\"SELECT * FROM t WHERE name = '{name}'\")"
+      - "conn.execute('SELECT * FROM t WHERE name = ' + repr(name))"
+      - "conn.execute('SELECT * FROM t WHERE name = %s' % name)"
+    answer: 0
+    explain: "A parameter is passed as data, never parsed as SQL."
+  - id: q5
+    type: short
+    prompt: "Which SQL command family does SELECT belong to (three-letter abbreviation)?"
+    answer: ["DQL"]
+    explain: "Data Query Language; INSERT, UPDATE and DELETE are DML; CREATE, ALTER and DROP are DDL."
