@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Two messages were encrypted with the same one-time pad key. What does subtracting the ciphertexts give?"
+    choices:
+      - "The difference of the two plaintexts, with the key cancelled"
+      - "The key"
+      - "Random noise"
+      - "Nothing useful"
+    answer: 0
+    explain: "c1 - c2 = (p1 + k) - (p2 + k) = p1 - p2."
+  - id: q2
+    type: mcq
+    prompt: "What does an HMAC provide?"
+    choices:
+      - "Integrity and authenticity for holders of the shared key"
+      - "Confidentiality of the message"
+      - "Access control on the digest"
+      - "Compression"
+    answer: 0
+    explain: "It does not hide the message."
+  - id: q3
+    type: mcq
+    prompt: "An attacker can get chosen ciphertexts decrypted and learns from the padding errors. Which attack model, and a famous example?"
+    choices:
+      - "Chosen-ciphertext; Bleichenbacher's attack on RSA PKCS#1 v1.5"
+      - "Ciphertext-only; frequency analysis"
+      - "Known-plaintext; linear cryptanalysis"
+      - "Brute force"
+    answer: 0
+    explain: "The attacker submits ciphertexts and observes the system's reaction."
+  - id: q4
+    type: mcq
+    prompt: "stegdetect reports nothing for an image. What can you conclude?"
+    choices:
+      - "None of its tests for specific tools fired; data may still be hidden"
+      - "The image certainly contains nothing"
+      - "The image is encrypted"
+      - "The image is a PNG"
+    answer: 0
+    explain: "Detectors only find what they test for."
+  - id: q5
+    type: short
+    prompt: "Which hash family member should replace SHA-1 for new work? (one name)"
+    answer: ["SHA-256", "sha256", "SHA-3", "SHA3"]
+    explain: "SHA-2 (e.g. SHA-256) or SHA-3."

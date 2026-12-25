@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A threat is expected once every four years. What is its ARO?"
+    choices:
+      - "0.25"
+      - "4"
+      - "0.4"
+      - "25"
+    answer: 0
+    explain: "One occurrence over four years is 0.25 per year."
+  - id: q2
+    type: mcq
+    prompt: "A company buys cyber insurance to cover breach costs. Which strategy?"
+    choices:
+      - "Transfer"
+      - "Defence"
+      - "Termination"
+      - "Acceptance"
+    answer: 0
+    explain: "The financial risk shifts to the insurer."
+  - id: q3
+    type: mcq
+    prompt: "In the module's Asset B example, (1% x 10%) x (25 x 50%) equals:"
+    choices:
+      - "0.0125"
+      - "0.125"
+      - "1.25"
+      - "12.5"
+    answer: 0
+    explain: "0.001 x 12.5 = 0.0125; the module writes 0.125."
+  - id: q4
+    type: mcq
+    prompt: "Who certifies an organisation against ISO/IEC 27001?"
+    choices:
+      - "An accredited independent certification body"
+      - "ISO itself"
+      - "NIST"
+      - "The organisation's own IT staff"
+    answer: 0
+    explain: "ISO writes standards; accredited bodies audit and certify."
+  - id: q5
+    type: short
+    prompt: "What is the formula for annualised loss expectancy? (in terms of SLE and ARO)"
+    answer: ["SLE x ARO", "SLE * ARO", "SLE×ARO", "ALE = SLE x ARO"]
+    explain: "Single loss expectancy times annual rate of occurrence."

@@ -1,0 +1,58 @@
+exercises:
+  - id: e1
+    title: Recompute the module's risk ratings
+    minutes: 10
+    prompt: |
+      Write `risk_rating(likelihood, success, value, share_lost, accuracy)` returning
+      `likelihood * success * value * share_lost`, plus `(1 - accuracy)` times that product, rounded to 5 decimals.
+      Probabilities and shares are fractions (0.1 for 10%). The checks use the module's assets A and B.
+    starter: |
+      def risk_rating(likelihood, success, value, share_lost, accuracy):
+          return likelihood * success * value * share_lost + (1 - accuracy)
+    checks:
+      - name: "Asset A"
+        code: |
+          assert student.risk_rating(0.10, 0.50, 50, 1.0, 0.9) == 2.75
+      - name: "Asset B, corrected"
+        code: |
+          assert student.risk_rating(0.01, 0.10, 25, 0.5, 0.9) == 0.01375
+          assert student.risk_rating(0.01, 0.10, 25, 0.5, 0.9) != 0.1375
+    hints:
+      - "The uncertainty is a percentage of the product, not a number added to it."
+    solution: |
+      ```python
+      def risk_rating(likelihood, success, value, share_lost, accuracy):
+          base = likelihood * success * value * share_lost
+          return round(base * (1 + (1 - accuracy)), 5)
+      ```
+  - id: e2
+    title: Is the control worth it?
+    minutes: 10
+    prompt: |
+      Write `ale(asset_value, exposure_factor, aro)` returning SLE x ARO, and
+      `cba(asset_value, ef_before, ef_after, aro_before, aro_after, annual_cost)` returning
+      ALE(before) - ALE(after) - annual_cost. Round both to 2 decimals.
+    starter: |
+      def ale(asset_value, exposure_factor, aro):
+          return asset_value * exposure_factor
+
+      def cba(asset_value, ef_before, ef_after, aro_before, aro_after, annual_cost):
+          return 0
+    checks:
+      - name: "The stolen-laptop example"
+        code: |
+          assert student.ale(100000, 0.3, 0.5) == 15000
+          assert student.cba(100000, 0.3, 0.05, 0.5, 0.5, 2000) == 10500
+      - name: "A control that costs more than it saves"
+        code: |
+          assert student.cba(20000, 0.5, 0.25, 0.1, 0.1, 1000) == -500
+    hints:
+      - "ALE(after) uses the new exposure factor and rate."
+    solution: |
+      ```python
+      def ale(asset_value, exposure_factor, aro):
+          return round(asset_value * exposure_factor * aro, 2)
+
+      def cba(asset_value, ef_before, ef_after, aro_before, aro_after, annual_cost):
+          return round(ale(asset_value, ef_before, aro_before) - ale(asset_value, ef_after, aro_after) - annual_cost, 2)
+      ```

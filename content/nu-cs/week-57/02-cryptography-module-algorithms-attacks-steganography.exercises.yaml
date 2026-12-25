@@ -1,0 +1,83 @@
+exercises:
+  - id: e1
+    title: Recompute the module's transposition examples
+    minutes: 15
+    prompt: |
+      Write `rail_fence(text, rails)` that encrypts by writing the text in a zigzag over `rails` rows and reading row by
+      row, and `columnar(text, cols, order)` that writes the text row by row into `cols` columns and reads the columns in
+      the given order (1-based), skipping empty cells of a short last row. Spaces are part of the text if present.
+    starter: |
+      def rail_fence(text, rails):
+          return text
+
+      def columnar(text, cols, order):
+          return text
+    checks:
+      - name: "Columnar matches the module"
+        code: |
+          assert student.columnar("INCLUDEHELPISAWESOME", 4, [4, 1, 3, 2]) == "LHIEEIUESSCEPWMNDLAO"
+      - name: "Rail fence: the module's last letter is wrong"
+        code: |
+          assert student.rail_fence("INCLUDEHELPISAWESOME", 2) == "ICUEEPSWSMNLDHLIAEOE"
+          assert student.rail_fence("INCLUDEHELPISAWESOME", 2) != "ICUEEPSWSMNLDHLIAEOW"
+          assert student.rail_fence("MOBILE FORENSICS IS FUN", 5) == "MO OFRSIB ECSNIENI ULSF"
+    hints:
+      - "Rail index cycles 0,1,...,n-1,n-2,...,1. For columnar, slice the text into rows of length `cols`."
+    solution: |
+      ```python
+      def rail_fence(text, rails):
+          cycle = list(range(rails)) + list(range(rails - 2, 0, -1))
+          rows = [[] for _ in range(rails)]
+          for i, ch in enumerate(text):
+              rows[cycle[i % len(cycle)]].append(ch)
+          return "".join("".join(r) for r in rows)
+
+      def columnar(text, cols, order):
+          grid = [text[i:i + cols] for i in range(0, len(text), cols)]
+          return "".join(row[c - 1] for c in order for row in grid if len(row) >= c)
+      ```
+  - id: e2
+    title: The one-time pad, used twice
+    minutes: 15
+    prompt: |
+      Letters are A=0..Z=25. Write `otp(text, key)` adding key letters to text letters mod 26, and `otp_dec(text, key)`
+      subtracting them. Then write `two_time_leak(c1, c2)` returning `c1 - c2` letter by letter mod 26 as letters.
+      The checks show that when one key encrypts two messages, the leak equals `p1 - p2`: the key has vanished.
+    starter: |
+      def otp(text, key):
+          return text
+
+      def otp_dec(text, key):
+          return text
+
+      def two_time_leak(c1, c2):
+          return ""
+    checks:
+      - name: "The module's Vernam example"
+        code: |
+          assert student.otp("INCLUDEHELP", "ATQXRZWOBYV") == "IGSILCAVFJK"
+          assert student.otp_dec("IGSILCAVFJK", "ATQXRZWOBYV") == "INCLUDEHELP"
+      - name: "Key reuse leaks p1 - p2"
+        code: |
+          k = "QWERTYUIOPAS"
+          p1, p2 = "ATTACKATDAWN", "RETREATATTEN"
+          c1, c2 = student.otp(p1, k), student.otp(p2, k)
+          assert student.two_time_leak(c1, c2) == student.two_time_leak(p1, p2)
+          k2 = "ZXCVBNMLKJHG"
+          assert student.two_time_leak(student.otp(p1, k2), student.otp(p2, k2)) == student.two_time_leak(c1, c2)
+    hints:
+      - "`chr((ord(a) - 65 + ord(b) - 65) % 26 + 65)` adds two letters."
+    solution: |
+      ```python
+      def _comb(a, b, sign):
+          return "".join(chr((ord(x) - 65 + sign * (ord(y) - 65)) % 26 + 65) for x, y in zip(a, b))
+
+      def otp(text, key):
+          return _comb(text, key, 1)
+
+      def otp_dec(text, key):
+          return _comb(text, key, -1)
+
+      def two_time_leak(c1, c2):
+          return _comb(c1, c2, -1)
+      ```

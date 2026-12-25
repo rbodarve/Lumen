@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Three conditions for a perfectly secure one-time pad"
+    back: "Truly random key, at least as long as the message, never reused."
+  - id: c2
+    front: "Is SHA-1 secure?"
+    back: "No. Practical collisions were shown in 2017; use SHA-256 or SHA-3."
+  - id: c3
+    front: "What are public-key algorithms based on?"
+    back: "Trapdoor one-way problems: factoring (RSA) and discrete logarithms, including elliptic curves. Not hashes."
+  - id: c4
+    front: "Diffie-Hellman: encryption or key agreement?"
+    back: "Key agreement: both sides derive the same secret without sending it; the data is then encrypted symmetrically."
+  - id: c5
+    front: "Why do cracked NTLM hashes fall so fast?"
+    back: "NT hashes are unsalted MD4: same password, same hash everywhere, very fast to compute."

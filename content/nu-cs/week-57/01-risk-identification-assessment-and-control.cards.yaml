@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Three steps of risk management"
+    back: "Risk identification, risk assessment, risk control."
+  - id: c2
+    front: "SLE, ALE and CBA formulas"
+    back: "SLE = asset value x exposure factor; ALE = SLE x ARO; CBA = ALE(prior) - ALE(post) - annual cost of safeguard."
+  - id: c3
+    front: "Five risk control strategies in Module 4"
+    back: "Defence, transfer, mitigation, acceptance, termination."
+  - id: c4
+    front: "When is risk acceptance legitimate?"
+    back: "Only after measuring the risk, estimating probability and damage, doing a cost-benefit analysis, and deciding on purpose."
+  - id: c5
+    front: "Benchmarking versus baselining"
+    back: "Benchmarking compares with peer organisations; baselining compares with your own past performance."
