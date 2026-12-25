@@ -1,0 +1,71 @@
+exercises:
+  - id: e1
+    title: Is this policy enforceable?
+    minutes: 10
+    prompt: |
+      An organisation keeps evidence for each policy as a dict of booleans with the keys "dissemination", "review",
+      "comprehension", "compliance" and "uniform_enforcement" (a key may be missing, meaning no evidence).
+      Write `missing_evidence(evidence)` returning the missing or False criteria in that order, and
+      `enforceable(evidence)` returning True only if none is missing.
+    starter: |
+      def missing_evidence(evidence):
+          return [k for k, v in evidence.items() if not v]
+
+      def enforceable(evidence):
+          return len(evidence) == 5
+    checks:
+      - name: "Signed but never quizzed, and managers exempted"
+        code: |
+          ev = {"dissemination": True, "review": True, "compliance": True, "uniform_enforcement": False}
+          assert student.missing_evidence(ev) == ["comprehension", "uniform_enforcement"]
+          assert not student.enforceable(ev)
+      - name: "All five"
+        code: |
+          ev = dict.fromkeys(["dissemination", "review", "comprehension", "compliance", "uniform_enforcement"], True)
+          assert student.missing_evidence(ev) == [] and student.enforceable(ev)
+          assert not student.enforceable({})
+    hints:
+      - "Loop over the five names in order and use `evidence.get(name)`."
+    solution: |
+      ```python
+      CRITERIA = ["dissemination", "review", "comprehension", "compliance", "uniform_enforcement"]
+
+      def missing_evidence(evidence):
+          return [c for c in CRITERIA if not evidence.get(c)]
+
+      def enforceable(evidence):
+          return not missing_evidence(evidence)
+      ```
+  - id: e2
+    title: When does a penalty deter?
+    minutes: 10
+    prompt: |
+      Model a rational offender. Write `expected_penalty(p_caught, p_punished, penalty)` returning
+      `p_caught * p_punished * penalty`, and `deters(gain, p_caught, p_punished, penalty)` returning True when the
+      expected penalty is larger than the gain. The checks compare a harsh rule that is rarely enforced with a mild
+      rule that is reliably enforced.
+    starter: |
+      def expected_penalty(p_caught, p_punished, penalty):
+          return penalty
+
+      def deters(gain, p_caught, p_punished, penalty):
+          return penalty > gain
+    checks:
+      - name: "Harsh but unenforced versus mild but certain"
+        code: |
+          assert abs(student.expected_penalty(0.05, 0.2, 100000) - 1000) < 1e-9
+          assert not student.deters(5000, 0.05, 0.2, 100000)
+          assert student.deters(5000, 0.6, 0.9, 10000)
+      - name: "Zero chance of being caught never deters"
+        code: |
+          assert not student.deters(1, 0.0, 1.0, 10**9)
+    hints:
+      - "All three factors multiply, so any one near zero makes the product small."
+    solution: |
+      ```python
+      def expected_penalty(p_caught, p_punished, penalty):
+          return p_caught * p_punished * penalty
+
+      def deters(gain, p_caught, p_punished, penalty):
+          return expected_penalty(p_caught, p_punished, penalty) > gain
+      ```

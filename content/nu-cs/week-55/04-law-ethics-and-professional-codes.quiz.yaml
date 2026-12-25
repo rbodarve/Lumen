@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A company installs nightly backups but never tests a restore. Which duty is it failing?"
+    choices:
+      - "Due diligence"
+      - "Due care"
+      - "Jurisdiction"
+      - "Dissemination"
+    answer: 0
+    explain: "It took a reasonable measure (care) but does not verify that it works (diligence)."
+  - id: q2
+    type: mcq
+    prompt: "An employee is fired for breaking an acceptable-use policy that was emailed once, in English only, to staff who mostly read Filipino. Which enforceability condition is weakest?"
+    choices:
+      - "Review: the policy was not in a form employees could read"
+      - "Uniform enforcement"
+      - "Jurisdiction"
+      - "Due care"
+    answer: 0
+    explain: "The organisation must show the policy was intelligible to the employee."
+  - id: q3
+    type: mcq
+    prompt: "A student finds an open admin page on a company's site and logs in 'just to warn them'. Under Philippine law this is:"
+    choices:
+      - "Possibly illegal access under RA 10175, whatever the motive"
+      - "Legal because the intent was good"
+      - "Covered only by the Data Privacy Act"
+      - "Legal because the page was open"
+    answer: 0
+    explain: "Unauthorised access is an offence in itself; report without logging in."
+  - id: q4
+    type: mcq
+    prompt: "A report copies three pages from a textbook and cites them properly. Which is true?"
+    choices:
+      - "Citation avoids plagiarism but does not make the copying permitted"
+      - "Citation makes any copying fair use"
+      - "Copying is always fine for students"
+      - "Only images need permission"
+    answer: 0
+    explain: "Attribution and permission are separate questions."
+  - id: q5
+    type: short
+    prompt: "Name the 1998 U.S. law that bans circumventing copy protection (its abbreviation is enough)."
+    answer: ["DMCA", "Digital Millennium Copyright Act"]
+    explain: "It implements the 1996 WIPO treaties."

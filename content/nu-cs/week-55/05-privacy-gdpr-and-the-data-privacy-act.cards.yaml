@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Aggregate information versus information aggregation"
+    back: "Aggregate: blinded summary data, no individuals. Aggregation: combining facts about one person into a profile."
+  - id: c2
+    front: "The Data Privacy Act's three principles"
+    back: "Transparency, legitimate purpose, proportionality."
+  - id: c3
+    front: "Breach notification deadline under the GDPR and under the DPA"
+    back: "72 hours in both: GDPR to the supervisory authority; DPA to the NPC and affected persons (NPC Circular 16-03)."
+  - id: c4
+    front: "Is pseudonymised data personal data?"
+    back: "Yes: with the key or a matching table it can be linked back, and tokens still join records."
+  - id: c5
+    front: "Who regulates the Philippine Data Privacy Act?"
+    back: "The National Privacy Commission (NPC)."

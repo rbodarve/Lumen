@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "\"Passwords must be at least 15 characters and checked against a breach list.\" What kind of document statement is this?"
+    choices:
+      - "A standard"
+      - "A policy"
+      - "A procedure"
+      - "A strategic plan"
+    answer: 0
+    explain: "It is a measurable, mandatory specific that implements a policy."
+  - id: q2
+    type: mcq
+    prompt: "A fire destroys the server room. Systems will run from a rented site for two months. Which plan governs that?"
+    choices:
+      - "The business continuity plan"
+      - "The incident response plan"
+      - "The SETA programme"
+      - "The EISP"
+    answer: 0
+    explain: "BC re-establishes critical functions at an alternate site."
+  - id: q3
+    type: mcq
+    prompt: "Checkout can lose at most 1 hour of orders, but backups run nightly. What does the BIA reveal?"
+    choices:
+      - "An RPO gap"
+      - "An RTO gap"
+      - "No problem"
+      - "A missing EISP"
+    answer: 0
+    explain: "Backup frequency must be at least as frequent as the RPO."
+  - id: q4
+    type: mcq
+    prompt: "Why do many organisations now prefer zero trust over a perimeter model?"
+    choices:
+      - "Insiders, cloud services and remote work make location a poor basis for trust"
+      - "Firewalls are illegal"
+      - "Zero trust needs no authentication"
+      - "Perimeters are too cheap"
+    answer: 0
+    explain: "Every request is authenticated and authorised, wherever it comes from."
+  - id: q5
+    type: short
+    prompt: "Which analysis comes first in contingency planning and ranks business processes by criticality? (abbreviation)"
+    answer: ["BIA", "business impact analysis"]
+    explain: "NIST SP 800-34 describes it in three stages."

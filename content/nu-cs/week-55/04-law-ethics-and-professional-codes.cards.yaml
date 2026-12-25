@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Due care versus due diligence"
+    back: "Due care: taking the reasonable measures. Due diligence: continually verifying they stay in place and work."
+  - id: c2
+    front: "Five conditions for an enforceable policy"
+    back: "Dissemination, review (readable form), comprehension, compliance (agreement), uniform enforcement."
+  - id: c3
+    front: "Philippine law on illegal access, interception and system interference"
+    back: "RA 10175, the Cybercrime Prevention Act of 2012."
+  - id: c4
+    front: "What does the DMCA (1998) implement?"
+    back: "The 1996 WIPO Copyright and Performances and Phonograms treaties; not EU Directive 95/46/EC, which is data protection."
+  - id: c5
+    front: "Three conditions for deterrence"
+    back: "Fear of the penalty, probability of being caught, probability the penalty is applied."

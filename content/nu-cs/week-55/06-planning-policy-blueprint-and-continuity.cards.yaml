@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Policy versus standard versus procedure"
+    back: "Policy: what and why (intent). Standard: measurable, mandatory specifics. Procedure: step-by-step how."
+  - id: c2
+    front: "EISP, ISSP, SysSP"
+    back: "EISP: whole programme; ISSP: one issue such as email or BYOD; SysSP: one system's configuration, with ACLs and configuration rules."
+  - id: c3
+    front: "IR versus DR versus BC plan"
+    back: "IR: contain and recover from an incident. DR: restore systems at the primary site. BC: run critical functions at an alternate site."
+  - id: c4
+    front: "RTO and RPO"
+    back: "RTO: maximum tolerable downtime. RPO: maximum tolerable data loss, which sets backup frequency."
+  - id: c5
+    front: "Three elements of SETA"
+    back: "Security education (deep, formal), training (job skills), awareness (keeping security in mind)."

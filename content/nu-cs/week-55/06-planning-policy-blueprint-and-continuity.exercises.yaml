@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Recovery order from a business impact analysis
+    minutes: 15
+    prompt: |
+      Each process is a dict with "name", "rto_hours" (maximum tolerable downtime), "rpo_hours" (maximum tolerable
+      data loss) and "backup_every_hours". Write `recovery_order(processes)` returning the names sorted by RTO
+      (shortest first, ties by name). Write `rpo_gaps(processes)` returning the sorted names whose backups are less
+      frequent than their RPO allows (backup interval longer than the RPO).
+    starter: |
+      def recovery_order(processes):
+          return [p["name"] for p in processes]
+
+      def rpo_gaps(processes):
+          return []
+    checks:
+      - name: "A small online shop"
+        code: |
+          ps = [
+            {"name": "payroll", "rto_hours": 72, "rpo_hours": 24, "backup_every_hours": 24},
+            {"name": "checkout", "rto_hours": 2, "rpo_hours": 1, "backup_every_hours": 24},
+            {"name": "catalogue", "rto_hours": 8, "rpo_hours": 24, "backup_every_hours": 24},
+            {"name": "blog", "rto_hours": 8, "rpo_hours": 168, "backup_every_hours": 24},
+          ]
+          assert student.recovery_order(ps) == ["checkout", "blog", "catalogue", "payroll"]
+          assert student.rpo_gaps(ps) == ["checkout"]
+      - name: "Empty"
+        code: |
+          assert student.recovery_order([]) == [] and student.rpo_gaps([]) == []
+    hints:
+      - "`sorted(processes, key=lambda p: (p['rto_hours'], p['name']))`."
+    solution: |
+      ```python
+      def recovery_order(processes):
+          return [p["name"] for p in sorted(processes, key=lambda p: (p["rto_hours"], p["name"]))]
+
+      def rpo_gaps(processes):
+          return sorted(p["name"] for p in processes if p["backup_every_hours"] > p["rpo_hours"])
+      ```
+  - id: e2
+    title: Which policies need attention?
+    minutes: 10
+    prompt: |
+      Each policy is a dict with "title", "owner" (string or None), "revised" (ISO date string or None) and
+      "review_months". Write `policy_problems(policies, today)` where `today` is an ISO date string. Return a sorted
+      list of `(title, problem)` pairs, with problem "no owner", "undated", or "review overdue" (the revision date
+      plus `review_months * 30` days is before today). A policy can have several problems.
+    starter: |
+      def policy_problems(policies, today):
+          return [(p["title"], "no owner") for p in policies if p["owner"] is None]
+    checks:
+      - name: "Three policies"
+        code: |
+          ps = [
+            {"title": "Acceptable use", "owner": "CISO", "revised": "2025-01-10", "review_months": 12},
+            {"title": "BYOD", "owner": None, "revised": None, "review_months": 12},
+            {"title": "Backup", "owner": "IT ops", "revised": "2026-06-01", "review_months": 12},
+          ]
+          assert student.policy_problems(ps, "2026-03-01") == [
+              ("Acceptable use", "review overdue"), ("BYOD", "no owner"), ("BYOD", "undated")]
+    hints:
+      - "`date.fromisoformat(p['revised']) + timedelta(days=30 * p['review_months']) < date.fromisoformat(today)`."
+    solution: |
+      ```python
+      from datetime import date, timedelta
+
+      def policy_problems(policies, today):
+          now = date.fromisoformat(today)
+          out = []
+          for p in policies:
+              if p["owner"] is None:
+                  out.append((p["title"], "no owner"))
+              if p["revised"] is None:
+                  out.append((p["title"], "undated"))
+              elif date.fromisoformat(p["revised"]) + timedelta(days=30 * p["review_months"]) < now:
+                  out.append((p["title"], "review overdue"))
+          return sorted(out)
+      ```

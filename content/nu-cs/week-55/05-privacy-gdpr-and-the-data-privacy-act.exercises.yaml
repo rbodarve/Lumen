@@ -1,0 +1,80 @@
+exercises:
+  - id: e1
+    title: The 72-hour clock
+    minutes: 10
+    prompt: |
+      Write `deadline(discovered)` that takes an ISO date-time string such as "2026-03-02T14:30" and returns the
+      ISO string 72 hours later (use `datetime.fromisoformat` and `isoformat(timespec="minutes")`). Then write
+      `late(discovered, notified)` returning True if the notification time is after the deadline.
+    starter: |
+      def deadline(discovered):
+          return discovered
+
+      def late(discovered, notified):
+          return False
+    checks:
+      - name: "Deadline across a month end"
+        code: |
+          assert student.deadline("2026-02-27T09:00") == "2026-03-02T09:00"
+          assert student.deadline("2026-03-02T14:30") == "2026-03-05T14:30"
+      - name: "On time and late"
+        code: |
+          assert not student.late("2026-03-02T14:30", "2026-03-05T14:30")
+          assert student.late("2026-03-02T14:30", "2026-03-05T14:31")
+    hints:
+      - "`datetime.fromisoformat(s) + timedelta(hours=72)`; compare datetimes, not strings."
+    solution: |
+      ```python
+      from datetime import datetime, timedelta
+
+      def deadline(discovered):
+          d = datetime.fromisoformat(discovered) + timedelta(hours=72)
+          return d.isoformat(timespec="minutes")
+
+      def late(discovered, notified):
+          return datetime.fromisoformat(notified) > datetime.fromisoformat(deadline(discovered))
+      ```
+  - id: e2
+    title: Minimise, then pseudonymise
+    minutes: 15
+    prompt: |
+      Write `minimise(record, needed)` returning a new dict with only the keys in `needed`. Then write
+      `pseudonymise(record, key)` that returns a copy where "student_id" is replaced by the first 16 hex characters
+      of HMAC-SHA256 over the ID (UTF-8) with the bytes `key`, and "name" and "email" are removed. The checks show
+      the same student gets the same token, which is why the result is still personal data.
+    starter: |
+      def minimise(record, needed):
+          return record
+
+      def pseudonymise(record, key):
+          return dict(record)
+    checks:
+      - name: "Only the needed fields"
+        code: |
+          r = {"student_id": "2023-00123", "name": "A. Cruz", "email": "a@x.ph", "birthdate": "2004-05-01", "grade": 88}
+          assert student.minimise(r, ["student_id", "grade"]) == {"student_id": "2023-00123", "grade": 88}
+          assert "birthdate" in r
+      - name: "Tokens are stable, so records still link"
+        code: |
+          key = b"held-by-registrar"
+          a = student.pseudonymise({"student_id": "2023-00123", "name": "A. Cruz", "email": "a@x.ph", "grade": 88}, key)
+          b = student.pseudonymise({"student_id": "2023-00123", "grade": 91}, key)
+          c = student.pseudonymise({"student_id": "2023-00124", "grade": 75}, key)
+          assert set(a) == {"student_id", "grade"} and len(a["student_id"]) == 16
+          assert a["student_id"] == b["student_id"] != c["student_id"]
+          assert a["student_id"] != "2023-00123"
+    hints:
+      - "`{k: record[k] for k in needed if k in record}`; `hmac.new(key, sid.encode(), hashlib.sha256).hexdigest()[:16]`."
+    solution: |
+      ```python
+      import hashlib, hmac
+
+      def minimise(record, needed):
+          return {k: record[k] for k in needed if k in record}
+
+      def pseudonymise(record, key):
+          out = {k: v for k, v in record.items() if k not in ("name", "email")}
+          sid = out["student_id"].encode()
+          out["student_id"] = hmac.new(key, sid, hashlib.sha256).hexdigest()[:16]
+          return out
+      ```

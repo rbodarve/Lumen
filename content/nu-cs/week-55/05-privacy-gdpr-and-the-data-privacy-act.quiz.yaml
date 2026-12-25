@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A shop encrypts its customer database perfectly but sells the email list to advertisers without telling customers. Which DPA principle is violated?"
+    choices:
+      - "Legitimate purpose (and transparency)"
+      - "None: the data stayed confidential"
+      - "Only proportionality"
+      - "Availability"
+    answer: 0
+    explain: "Privacy covers use and sharing, not only confidentiality."
+  - id: q2
+    type: mcq
+    prompt: "A data set has names removed but keeps ZIP code, birth date and sex. Why is it not anonymous?"
+    choices:
+      - "Those fields together single out most people and can be joined with other data"
+      - "ZIP codes are encrypted"
+      - "Birth dates are not personal data"
+      - "It is anonymous"
+    answer: 0
+    explain: "Sweeney estimated about 87% of the U.S. population is unique on those three."
+  - id: q3
+    type: mcq
+    prompt: "Which enforcement tool is most characteristic of the GDPR, compared with the DPA?"
+    choices:
+      - "Administrative fines up to 4% of worldwide annual turnover"
+      - "Criminal imprisonment for listed offences"
+      - "No penalties"
+      - "Mandatory encryption of all data"
+    answer: 0
+    explain: "The DPA relies more on criminal penalties and NPC orders."
+  - id: q4
+    type: mcq
+    prompt: "Student IDs are replaced by keyed hashes; the registrar holds the key. Under both laws the result is:"
+    choices:
+      - "Still personal data (pseudonymised)"
+      - "Anonymous data outside the law"
+      - "Sensitive personal information"
+      - "Aggregate information"
+    answer: 0
+    explain: "The link can be restored and records still join."
+  - id: q5
+    type: short
+    prompt: "Within how many hours must a qualifying breach be reported under both the GDPR and the DPA rules?"
+    answer: ["72", "72 hours", "seventy-two"]
+    explain: "From becoming aware of (knowing about) the breach."
