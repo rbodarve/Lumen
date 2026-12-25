@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Where must the blog validate the postId of a new comment?"
+    choices:
+      - "On the server, before using it"
+      - "Only in the React form"
+      - "Only in MongoDB"
+      - "Nowhere; Mongoose handles it"
+    answer: 0
+    explain: "Client checks can be bypassed; the server is the trust boundary."
+  - id: q2
+    type: mcq
+    prompt: "Activity 4's top band asks for 'end-to-end encryption for data at rest and in transit'. What should a MERN report claim instead?"
+    choices:
+      - "TLS in transit and encrypted storage at rest, with keys outside the code"
+      - "End-to-end encryption between browser and database"
+      - "Base64 encoding of all fields"
+      - "No encryption is needed"
+    answer: 0
+    explain: "The server must read its data, so it is not end-to-end."
+  - id: q3
+    type: mcq
+    prompt: "Activity 5 asks to hide Apache's server signature. What is the Express equivalent?"
+    choices:
+      - "Disable the X-Powered-By header (or use helmet)"
+      - "Rename server.js"
+      - "Edit httpd.conf"
+      - "Turn off JSON parsing"
+    answer: 0
+    explain: "Express advertises itself in X-Powered-By by default."
+  - id: q4
+    type: mcq
+    prompt: "Both rubrics have six criteria at 0-4 and a top band of 21-25. What follows?"
+    choices:
+      - "The maximum is 24, so 25 is unreachable"
+      - "Each criterion is worth 5"
+      - "Bonus points exist"
+      - "Nothing; the totals match"
+    answer: 0
+    explain: "Six times four is 24."
+  - id: q5
+    type: short
+    prompt: "Which environment variable value makes Express hide stack traces from clients?"
+    answer: ["NODE_ENV=production", "production"]
+    explain: "Set it on the deployed server."

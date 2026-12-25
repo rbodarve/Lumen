@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A ciphertext contains exactly the letters of a normal English sentence, only in a strange order. Which family is it?"
+    choices:
+      - "Transposition (e.g. rail fence)"
+      - "Substitution (e.g. Caesar)"
+      - "Vigenère"
+      - "AES"
+    answer: 0
+    explain: "Transposition reorders letters; letter frequencies stay those of English."
+  - id: q2
+    type: mcq
+    prompt: "How many keys does an attacker try to break a Caesar shift by brute force?"
+    choices:
+      - "25"
+      - "26!"
+      - "2^128"
+      - "5"
+    answer: 0
+    explain: "Shifts 1 to 25; shift 0 or 26 is the plaintext."
+  - id: q3
+    type: mcq
+    prompt: "The seatwork's third clue names Giovan Battista Bellaso. Which cipher does that point to?"
+    choices:
+      - "The Vigenère cipher"
+      - "The rail fence"
+      - "Morse code"
+      - "RSA"
+    answer: 0
+    explain: "Bellaso described it in 1553; it was later misattributed to Vigenère."
+  - id: q4
+    type: mcq
+    prompt: "binwalk reports a ZIP archive after a JPEG's FF D9 marker. What is the next step?"
+    choices:
+      - "Extract it and check the extracted file's magic number before opening it"
+      - "Assume the JPEG is clean"
+      - "Run steghide on the ZIP"
+      - "Rename it to .jpg"
+    answer: 0
+    explain: "Identify the file type from its bytes, then examine it safely."
+  - id: q5
+    type: short
+    prompt: "What is the Vigenère key for the seatwork's third cipher?"
+    answer: ["LOVED", "loved"]
+    explain: "The capitalised word in the clue; it decodes to PIGS ARE TRULY AMAZING ANIMALS."

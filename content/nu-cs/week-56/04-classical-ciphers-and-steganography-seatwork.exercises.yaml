@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: Decode the three seatwork ciphers
+    minutes: 20
+    prompt: |
+      Write three decoders.
+      `caesar(text, shift)` shifts each letter forward by `shift` (wrapping, keeping case; other characters unchanged).
+      `rail_fence_decrypt(text, rails)` reverses a zigzag rail fence over all characters, spaces included.
+      `vigenere_decrypt(text, key)` subtracts the key letters (A=0) from the letters of an upper-case text, repeating
+      the key over letters only.
+    starter: |
+      def caesar(text, shift):
+          return text
+
+      def rail_fence_decrypt(text, rails):
+          return text
+
+      def vigenere_decrypt(text, key):
+          return text
+    checks:
+      - name: "ROT clue"
+        code: |
+          assert student.caesar("rfgq ayl lmr zc rfgq qgknjc", 2) == "this can not be this simple"
+          assert student.caesar("Hello, World", 13) == "Uryyb, Jbeyq"
+      - name: "RAIL clue"
+        code: |
+          assert student.rail_fence_decrypt("MO OFRSIB ECSNIENI ULSF", 5) == "MOBILE FORENSICS IS FUN"
+      - name: "Bellaso clue"
+        code: |
+          assert student.vigenere_decrypt("AWBWDCSOVXWMVQDKWIKDYWHEOD", "LOVED") == "PIGSARETRULYAMAZINGANIMALS"
+          assert student.vigenere_decrypt("AWB WDC", "LOVED") == "PIG SAR"
+    hints:
+      - "Rail fence: compute the rail index of every position (0,1,..,n-1,n-2,..,1,...), sort positions by (rail, position), and fill the ciphertext into that order."
+    solution: |
+      ```python
+      def caesar(text, shift):
+          out = []
+          for ch in text:
+              if ch.isalpha():
+                  base = ord("a") if ch.islower() else ord("A")
+                  out.append(chr((ord(ch) - base + shift) % 26 + base))
+              else:
+                  out.append(ch)
+          return "".join(out)
+
+      def rail_fence_decrypt(text, rails):
+          cycle = list(range(rails)) + list(range(rails - 2, 0, -1))
+          rail_of = [cycle[i % len(cycle)] for i in range(len(text))]
+          order = sorted(range(len(text)), key=lambda i: (rail_of[i], i))
+          out = [""] * len(text)
+          for ch, pos in zip(text, order):
+              out[pos] = ch
+          return "".join(out)
+
+      def vigenere_decrypt(text, key):
+          out, k = [], 0
+          for ch in text:
+              if ch.isalpha():
+                  shift = ord(key[k % len(key)]) - ord("A")
+                  out.append(chr((ord(ch) - ord("A") - shift) % 26 + ord("A")))
+                  k += 1
+              else:
+                  out.append(ch)
+          return "".join(out)
+      ```
+  - id: e2
+    title: Data after the end of a JPEG
+    minutes: 10
+    prompt: |
+      Write `appended(data)` that takes the bytes of a JPEG and returns the bytes after the last end-of-image marker
+      `b"\xff\xd9"` (empty bytes if nothing follows or there is no marker). Then write `kind(blob)` returning "zip" if
+      `blob` starts with `b"PK\x03\x04"`, "png" if it starts with `b"\x89PNG"`, "pdf" if with `b"%PDF"`, else "unknown".
+    starter: |
+      def appended(data):
+          return b""
+
+      def kind(blob):
+          return "unknown"
+    checks:
+      - name: "A ZIP glued after a JPEG"
+        code: |
+          jpeg = b"\xff\xd8\xff\xe0" + b"\x00" * 20 + b"\xff\xd9"
+          payload = b"PK\x03\x04secret.txt..."
+          assert student.appended(jpeg + payload) == payload
+          assert student.kind(student.appended(jpeg + payload)) == "zip"
+      - name: "Clean file and other types"
+        code: |
+          jpeg = b"\xff\xd8\xff\xe0" + b"\x00" * 20 + b"\xff\xd9"
+          assert student.appended(jpeg) == b""
+          assert student.appended(b"no marker") == b""
+          assert student.kind(b"%PDF-1.7") == "pdf" and student.kind(b"\x89PNG\r\n") == "png"
+    hints:
+      - "`data.rfind(b'\\xff\\xd9')` returns -1 when absent."
+    solution: |
+      ```python
+      def appended(data):
+          i = data.rfind(b"\xff\xd9")
+          return b"" if i < 0 else data[i + 2:]
+
+      def kind(blob):
+          for magic, name in [(b"PK\x03\x04", "zip"), (b"\x89PNG", "png"), (b"%PDF", "pdf")]:
+              if blob.startswith(magic):
+                  return name
+          return "unknown"
+      ```

@@ -1,0 +1,88 @@
+exercises:
+  - id: e1
+    title: Audit a response's headers
+    minutes: 15
+    prompt: |
+      Write `header_audit(headers)` where `headers` maps header names to values (names in any case). Return a sorted list
+      of problems:
+      "missing content-security-policy", "missing strict-transport-security", "missing x-content-type-options"
+      (also when its value is not "nosniff", case-insensitive), "missing frame protection" (when there is no
+      X-Frame-Options and the CSP has no "frame-ancestors"), and "leaks x-powered-by" or "leaks server version"
+      (a Server header containing a digit).
+    starter: |
+      def header_audit(headers):
+          return []
+    checks:
+      - name: "Guide 4's Express defaults"
+        code: |
+          h = {"X-Powered-By": "Express", "Content-Type": "application/json; charset=utf-8", "ETag": "W/\"2\""}
+          assert student.header_audit(h) == ["leaks x-powered-by", "missing content-security-policy",
+                                             "missing frame protection", "missing strict-transport-security",
+                                             "missing x-content-type-options"]
+      - name: "Hardened behind nginx"
+        code: |
+          h = {"content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+               "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "NOSNIFF",
+               "Server": "nginx"}
+          assert student.header_audit(h) == []
+          h["Server"] = "nginx/1.27.3"
+          assert student.header_audit(h) == ["leaks server version"]
+    hints:
+      - "Lower-case the names first: `h = {k.lower(): v for k, v in headers.items()}`."
+    solution: |
+      ```python
+      def header_audit(headers):
+          h = {k.lower(): v for k, v in headers.items()}
+          out = []
+          csp = h.get("content-security-policy")
+          if csp is None:
+              out.append("missing content-security-policy")
+          if "strict-transport-security" not in h:
+              out.append("missing strict-transport-security")
+          if h.get("x-content-type-options", "").lower() != "nosniff":
+              out.append("missing x-content-type-options")
+          if "x-frame-options" not in h and "frame-ancestors" not in (csp or ""):
+              out.append("missing frame protection")
+          if "x-powered-by" in h:
+              out.append("leaks x-powered-by")
+          if any(c.isdigit() for c in h.get("server", "")):
+              out.append("leaks server version")
+          return sorted(out)
+      ```
+  - id: e2
+    title: Redact secrets from log lines
+    minutes: 10
+    prompt: |
+      Write `redact(line)` that replaces secrets in a log line with "[REDACTED]":
+      the value after `password=` or `"password":"` up to the next space, comma, quote or end;
+      any `Bearer ` token (the run of non-space characters after it);
+      and any JWT-looking string (three base64url parts of at least 10 characters each, joined by dots).
+      Use the `re` module.
+    starter: |
+      def redact(line):
+          return line
+    checks:
+      - name: "Passwords and tokens"
+        code: |
+          assert student.redact("login attempt email=a@b.c password=hunter2 ip=1.2.3.4") == "login attempt email=a@b.c password=[REDACTED] ip=1.2.3.4"
+          assert student.redact('body {"email":"a@b.c","password":"s3cret"}') == 'body {"email":"a@b.c","password":"[REDACTED]"}'
+          assert student.redact("Authorization: Bearer abc.def.ghi") == "Authorization: Bearer [REDACTED]"
+      - name: "A bare JWT"
+        code: |
+          t = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzAwODBjIiwicm9sZSI6ImFkbWluIn0.3exqZ36RGl1Bkno_3IUBMdNQL2VzzOxUrUyF7gepcik"
+          assert student.redact("token verify failed for " + t) == "token verify failed for [REDACTED]"
+          assert student.redact("nothing secret here, version 1.2.3") == "nothing secret here, version 1.2.3"
+    hints:
+      - "`re.sub(r'(password=)[^\\s,\"]+', r'\\1[REDACTED]', line)`; handle the JWT pattern before the Bearer one or after, but test both."
+    solution: |
+      ```python
+      import re
+
+      JWT = re.compile(r"[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")
+
+      def redact(line):
+          line = re.sub(r'(password=)[^\s,"]+', r"\1[REDACTED]", line)
+          line = re.sub(r'("password":")[^"]*', r"\1[REDACTED]", line)
+          line = re.sub(r"(Bearer )\S+", r"\1[REDACTED]", line)
+          return JWT.sub("[REDACTED]", line)
+      ```

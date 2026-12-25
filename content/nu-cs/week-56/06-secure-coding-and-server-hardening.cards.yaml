@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Activity 4's five secure-coding areas"
+    back: "Input validation and sanitisation; authentication and sessions; authorisation and access control; secure storage and encryption; error handling and logging."
+  - id: c2
+    front: "Why is 'end-to-end encryption' the wrong term for the blog's data?"
+    back: "E2E means only the endpoints can decrypt, not the server. A server-side app needs encryption in transit (TLS) and at rest."
+  - id: c3
+    front: "Express equivalent of hiding Apache's server signature"
+    back: "app.disable('x-powered-by'), or the helmet middleware, which also sets security headers."
+  - id: c4
+    front: "What does NODE_ENV=production change in Express error handling?"
+    back: "The default error handler stops sending stack traces to the client."
+  - id: c5
+    front: "Five security headers a ZAP scan checks"
+    back: "Content-Security-Policy, X-Content-Type-Options nosniff, X-Frame-Options (or CSP frame-ancestors), Strict-Transport-Security, Referrer-Policy."

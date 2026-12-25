@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Substitution versus transposition cipher"
+    back: "Substitution replaces letters (Caesar, Vigenère, pigpen); transposition reorders them (rail fence)."
+  - id: c2
+    front: "How is Vigenère broken?"
+    back: "Kasiski examination finds the key length from repeated fragments; each key position is then a Caesar cipher solved by frequency analysis."
+  - id: c3
+    front: "Kerckhoffs's principle"
+    back: "A cipher must stay secure even if everything except the key is public."
+  - id: c4
+    front: "Why is asymmetric encryption slow?"
+    back: "Its operations are arithmetic on very large numbers, far costlier than AES; so TLS uses it only to agree on a symmetric key."
+  - id: c5
+    front: "Where does a file appended to a JPEG hide?"
+    back: "After the end-of-image marker FF D9; viewers ignore it. binwalk finds embedded signatures such as ZIP's PK 03 04."
