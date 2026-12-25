@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In seq2seq with attention, what processes the sequence within the encoder?"
+    choices:
+      - "An RNN (or CNN)"
+      - "Self-attention"
+      - "A static fixed-size vector"
+      - "Nothing; the embeddings go straight to the decoder"
+    answer: 0
+    explain: "Attention links decoder and encoder; inside each, the RNN remains."
+  - id: q2
+    type: mcq
+    prompt: "In the decoder-encoder attention block, where do the keys and values come from?"
+    choices:
+      - "The encoder output"
+      - "The decoder states"
+      - "The positional encodings"
+      - "The previous layer's queries"
+    answer: 0
+    explain: "Queries come from the decoder: target tokens look at the source."
+  - id: q3
+    type: mcq
+    prompt: "The deck says a Transformer needs a constant number of steps for any sentence. What still grows with the length N?"
+    choices:
+      - "The work per layer (about N²) and the steps to generate N tokens"
+      - "Nothing; everything is constant"
+      - "Only the number of layers"
+      - "The size of the vocabulary"
+    answer: 0
+    explain: "Constant sequential steps for reading; not constant cost, and not for generation."
+  - id: q4
+    type: mcq
+    prompt: "Which block needs the look-ahead mask?"
+    choices:
+      - "The decoder's self-attention"
+      - "The encoder's self-attention"
+      - "The decoder-encoder attention"
+      - "The feed-forward network"
+    answer: 0
+    explain: "Only there could a token see target tokens it has not produced yet."
+  - id: q5
+    type: short
+    prompt: "The deck's outline promises a section that no slide covers. What is it called?"
+    answer: ["similarity score", "Similarity Score", "the similarity score"]
+    explain: "The score is week 46's scaled dot product."

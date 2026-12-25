@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Query, key, value"
+    back: "Query: what a token looks for. Key: what it is matched on. Value: what it passes on when matched."
+  - id: c2
+    front: "Contextual representation"
+    back: "A token vector that depends on its sentence; self-attention moves 'bank' towards 'river' or 'street'."
+  - id: c3
+    front: "Why W_Q ≠ W_K"
+    back: "So scores can be one-way (q_a·k_b ≠ q_b·k_a) and tokens do not mostly match themselves."
+  - id: c4
+    front: "Why a separate W_V"
+    back: "What a token is matched on can differ from what it passes on."
+  - id: c5
+    front: "'Heads work independently'"
+    back: "Each head has its own W_Q, W_K, W_V and can learn its own relation between tokens."

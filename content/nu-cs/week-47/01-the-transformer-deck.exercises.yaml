@@ -1,0 +1,59 @@
+exercises:
+  - id: e1
+    title: Which mask for which block?
+    minutes: 8
+    prompt: |
+      Write `block_inputs(block)` for block = "encoder self", "decoder self" or "decoder-encoder". Return a dict with
+      keys "q", "kv" (each "encoder" or "decoder") and "causal" (True if the block needs the look-ahead mask).
+    starter: |
+      def block_inputs(block):
+          return {"q": "encoder", "kv": "encoder", "causal": False}
+    checks:
+      - name: "the three blocks"
+        code: |
+          assert student.block_inputs("encoder self") == {"q": "encoder", "kv": "encoder", "causal": False}
+          assert student.block_inputs("decoder self") == {"q": "decoder", "kv": "decoder", "causal": True}
+          assert student.block_inputs("decoder-encoder") == {"q": "decoder", "kv": "encoder", "causal": False}
+    hints:
+      - "Only the decoder's own self-attention could see future target tokens."
+    solution: |
+      ```python
+      def block_inputs(block):
+          return {
+              "encoder self": {"q": "encoder", "kv": "encoder", "causal": False},
+              "decoder self": {"q": "decoder", "kv": "decoder", "causal": True},
+              "decoder-encoder": {"q": "decoder", "kv": "encoder", "causal": False},
+          }[block]
+      ```
+
+  - id: e2
+    title: Sequential steps
+    minutes: 8
+    prompt: |
+      Write `sequential_steps(model, n, layers=1)`: the number of steps that must run one after another to read a
+      sentence of n tokens. An "rnn" needs n steps per layer; a "transformer" needs 1 step per layer. Then write
+      `generation_steps(n)`: the number of sequential decoder runs to generate n tokens with either model.
+    starter: |
+      def sequential_steps(model, n, layers=1):
+          return n
+
+      def generation_steps(n):
+          return 1
+    checks:
+      - name: "reading vs generating"
+        code: |
+          assert student.sequential_steps("rnn", 40) == 40
+          assert student.sequential_steps("rnn", 40, layers=2) == 80
+          assert student.sequential_steps("transformer", 40, layers=6) == 6
+          assert student.sequential_steps("transformer", 4000, layers=6) == 6
+          assert student.generation_steps(25) == 25
+    hints:
+      - "Generation is one token per run for both models."
+    solution: |
+      ```python
+      def sequential_steps(model, n, layers=1):
+          return layers * (n if model == "rnn" else 1)
+
+      def generation_steps(n):
+          return n
+      ```

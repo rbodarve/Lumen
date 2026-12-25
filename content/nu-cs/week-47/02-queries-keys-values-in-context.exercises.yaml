@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Self-attention with three projections
+    minutes: 12
+    prompt: |
+      Write `self_attention(X, Wq, Wk, Wv)` with numpy. X has one token per row (shape [n, d]). Compute
+      Q = X @ Wq, K = X @ Wk, V = X @ Wv, then softmax(Q Kᵀ / √d_k) V, where d_k is the number of columns of K.
+      Return `(output, weights)`. Then reproduce the "bank" example from the lesson.
+    starter: |
+      import numpy as np
+
+      def self_attention(X, Wq, Wk, Wv):
+          X = np.asarray(X, float)
+          return X, np.eye(len(X))
+    checks:
+      - name: "bank next to river and street"
+        code: |
+          import numpy as np
+          I = np.eye(2)
+          out, w = student.self_attention([[1, 1], [0, 2]], I, I, I)
+          assert np.allclose(w[0], [0.5, 0.5]) and np.allclose(out[0], [0.5, 1.5])
+          out, _ = student.self_attention([[1, 1], [2, 0]], I, I, I)
+          assert np.allclose(out[0], [1.5, 0.5])
+      - name: "different projections and sizes"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X, Wq, Wk, Wv = rng.normal(size=(4, 3)), rng.normal(size=(3, 2)), rng.normal(size=(3, 2)), rng.normal(size=(3, 5))
+          Q, K, V = X @ Wq, X @ Wk, X @ Wv
+          s = Q @ K.T / np.sqrt(2)
+          w = np.exp(s - s.max(1, keepdims=True)); w /= w.sum(1, keepdims=True)
+          out, w2 = student.self_attention(X, Wq, Wk, Wv)
+          assert out.shape == (4, 5) and np.allclose(w2, w) and np.allclose(out, w @ V)
+    hints:
+      - "Subtract each row's maximum score before np.exp."
+    solution: |
+      ```python
+      import numpy as np
+
+      def self_attention(X, Wq, Wk, Wv):
+          X = np.asarray(X, float)
+          Q, K, V = X @ Wq, X @ Wk, X @ Wv
+          s = Q @ K.T / np.sqrt(K.shape[1])
+          w = np.exp(s - s.max(axis=1, keepdims=True))
+          w /= w.sum(axis=1, keepdims=True)
+          return w @ V, w
+      ```
+
+  - id: e2
+    title: Is the score symmetric?
+    minutes: 8
+    prompt: |
+      Write `score_matrix(X, Wq, Wk)`: the matrix of q_a · k_b for every pair of rows a, b (no scaling). Then write
+      `is_symmetric(M)`, True if M equals its transpose (use np.allclose). Show that Wq = Wk gives a symmetric matrix
+      and different matrices usually do not.
+    starter: |
+      import numpy as np
+
+      def score_matrix(X, Wq, Wk):
+          X = np.asarray(X, float)
+          return X @ X.T
+
+      def is_symmetric(M):
+          return True
+    checks:
+      - name: "same vs different projections"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          X, A, B = rng.normal(size=(4, 3)), rng.normal(size=(3, 3)), rng.normal(size=(3, 3))
+          assert student.is_symmetric(student.score_matrix(X, A, A))
+          M = student.score_matrix(X, A, B)
+          assert np.allclose(M, (X @ A) @ (X @ B).T)
+          assert not student.is_symmetric(M)
+    hints:
+      - "(X @ Wq) @ (X @ Wk).T: row a holds query a against every key."
+    solution: |
+      ```python
+      import numpy as np
+
+      def score_matrix(X, Wq, Wk):
+          X = np.asarray(X, float)
+          return (X @ Wq) @ (X @ Wk).T
+
+      def is_symmetric(M):
+          return np.allclose(M, M.T)
+      ```

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which role's line is 'Here's the information I have!'?"
+    choices:
+      - "Value"
+      - "Query"
+      - "Key"
+      - "Positional encoding"
+    answer: 0
+    explain: "The weighted sum of the values is the attention output."
+  - id: q2
+    type: mcq
+    prompt: "bank = (1, 1), river = (0, 2), identity projections, scaled dot product. What is bank's output in 'bank river'?"
+    choices:
+      - "(0.5, 1.5)"
+      - "(1, 1)"
+      - "(0, 2)"
+      - "(1.5, 0.5)"
+    answer: 0
+    explain: "Both scores are 2/√2, so the weights are 0.5 and 0.5."
+  - id: q3
+    type: mcq
+    prompt: "What goes wrong if W_Q = W_K = identity?"
+    choices:
+      - "Scores become symmetric, and tokens tend to match themselves strongly"
+      - "The softmax no longer sums to 1"
+      - "The model cannot be trained"
+      - "Nothing; it is the standard choice"
+    answer: 0
+    explain: "x · y ≤ |x|·|y|, so only a longer vector can outscore x · x."
+  - id: q4
+    type: mcq
+    prompt: "What does a contextual representation mean?"
+    choices:
+      - "A word's vector depends on the other words in its sentence"
+      - "A word has one fixed vector"
+      - "The vector holds the word's position"
+      - "The vector is the one-hot encoding"
+    answer: 0
+    explain: "Week 44's embeddings were static; self-attention makes them contextual."
+  - id: q5
+    type: short
+    prompt: "Which learned matrix produces what a token 'is looking for'?"
+    answer: ["W_Q", "WQ", "the query matrix", "query matrix", "W_q", "Wq", "query"]
+    explain: "The query is W_Q x."

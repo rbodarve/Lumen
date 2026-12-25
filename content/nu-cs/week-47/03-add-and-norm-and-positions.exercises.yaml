@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: Layer norm vs batch norm
+    minutes: 12
+    prompt: |
+      Write `layer_norm(X, eps=1e-5)` and `batch_norm(X, eps=1e-5)` with numpy for a 2-D array X (rows = token
+      vectors, columns = features), without scale and bias. Layer norm uses each row's mean and variance; batch norm
+      uses each column's. Use the population variance (np.var's default).
+    starter: |
+      import numpy as np
+
+      def layer_norm(X, eps=1e-5):
+          X = np.asarray(X, float)
+          return (X - X.mean()) / X.std()
+
+      def batch_norm(X, eps=1e-5):
+          return layer_norm(X, eps)
+    checks:
+      - name: "the lesson's numbers"
+        code: |
+          import numpy as np
+          out = student.layer_norm([[1, 2, 3, 6]], eps=0)
+          assert np.allclose(out, [[-1.0690, -0.5345, 0.0, 1.6036]], atol=1e-4)
+          X = [[1, 10], [3, 30]]
+          assert np.allclose(student.layer_norm(X, eps=0), [[-1, 1], [-1, 1]])
+          assert np.allclose(student.batch_norm(X, eps=0), [[-1, -1], [1, 1]])
+      - name: "eps is used"
+        code: |
+          import numpy as np
+          assert np.allclose(student.layer_norm([[2.0, 2.0]], eps=1.0), [[0.0, 0.0]])
+          assert np.allclose(student.layer_norm([[0.0, 2.0]], eps=3.0), [[-0.5, 0.5]])
+    hints:
+      - "Use axis=1, keepdims=True for rows and axis=0, keepdims=True for columns."
+    solution: |
+      ```python
+      import numpy as np
+
+      def layer_norm(X, eps=1e-5):
+          X = np.asarray(X, float)
+          mu, var = X.mean(axis=1, keepdims=True), X.var(axis=1, keepdims=True)
+          return (X - mu) / np.sqrt(var + eps)
+
+      def batch_norm(X, eps=1e-5):
+          X = np.asarray(X, float)
+          mu, var = X.mean(axis=0, keepdims=True), X.var(axis=0, keepdims=True)
+          return (X - mu) / np.sqrt(var + eps)
+      ```
+
+  - id: e2
+    title: Position embeddings and their limits
+    minutes: 8
+    prompt: |
+      Write `position_params(kind, max_len, d)`: max_len × d for kind "learned", 0 for "sinusoidal". Then write
+      `can_encode(kind, position, max_len)`: a learned table covers positions 0 … max_len − 1; a sinusoidal encoding
+      can be computed for any position ≥ 0.
+    starter: |
+      def position_params(kind, max_len, d):
+          return max_len * d
+
+      def can_encode(kind, position, max_len):
+          return True
+    checks:
+      - name: "sizes and limits"
+        code: |
+          assert student.position_params("learned", 512, 768) == 393216
+          assert student.position_params("sinusoidal", 512, 768) == 0
+          assert student.can_encode("learned", 511, 512)
+          assert not student.can_encode("learned", 512, 512)
+          assert student.can_encode("sinusoidal", 5000, 512)
+    hints:
+      - "A table with max_len rows has indices 0 to max_len − 1."
+    solution: |
+      ```python
+      def position_params(kind, max_len, d):
+          return max_len * d if kind == "learned" else 0
+
+      def can_encode(kind, position, max_len):
+          return position >= 0 and (kind == "sinusoidal" or position < max_len)
+      ```

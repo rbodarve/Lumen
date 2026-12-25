@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Layer normalization"
+    back: "(h − μ)/√(σ² + ε) · scale + bias, with μ and σ² from the d values of one token vector."
+  - id: c2
+    front: "Layer norm vs batch norm"
+    back: "Layer norm: per token, across features; no batch needed. Batch norm: per feature, across the batch."
+  - id: c3
+    front: "Residual connection"
+    back: "y = x + F(x); ∂y/∂x = I + ∂F/∂x keeps a direct gradient path through deep stacks."
+  - id: c4
+    front: "Learned vs sinusoidal positions"
+    back: "Learned: max_len × d parameters, no row beyond max_len. Sinusoidal: 0 parameters, any position."
+  - id: c5
+    front: "Feed-forward block in the base Transformer"
+    back: "Linear(512, 2048), ReLU, Linear(2048, 512), per position; about two thirds of an encoder layer's parameters."

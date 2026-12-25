@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In a Transformer, over which numbers does layer normalization compute its mean and variance?"
+    choices:
+      - "The d values of one token vector"
+      - "One feature across the batch"
+      - "All tokens of all sentences in the batch"
+      - "The whole training set"
+    answer: 0
+    explain: "Each position of each sentence gets its own μ and σ; batch norm uses one feature across the batch."
+  - id: q2
+    type: mcq
+    prompt: "What is the layer norm of (1, 2, 3, 6), before scale and bias (ε = 0)?"
+    choices:
+      - "(−1.069, −0.535, 0, 1.604)"
+      - "(−2, −1, 0, 3)"
+      - "(0.083, 0.167, 0.25, 0.5)"
+      - "(−0.5, −0.25, 0, 0.75)"
+    answer: 0
+    explain: "μ = 3, σ² = 3.5, σ ≈ 1.871."
+  - id: q3
+    type: mcq
+    prompt: "y = x + F(x). What is ∂y/∂x?"
+    choices:
+      - "I + ∂F/∂x"
+      - "∂F/∂x"
+      - "I · ∂F/∂x"
+      - "1 / ∂F/∂x"
+    answer: 0
+    explain: "The identity term keeps a gradient path even when ∂F/∂x is tiny."
+  - id: q4
+    type: mcq
+    prompt: "Why did the original paper choose sinusoidal positions over learned ones?"
+    choices:
+      - "Similar results, and they may extend to longer sentences than seen in training"
+      - "Learned embeddings failed to train"
+      - "Sinusoids gave much higher BLEU"
+      - "Learned embeddings need a GPU"
+    answer: 0
+    explain: "The paper reports nearly identical results for both."
+  - id: q5
+    type: short
+    prompt: "In 'Add & Norm', what does 'Add' stand for?"
+    answer: ["residual connection", "the residual connection", "residual", "a residual connection", "skip connection", "the skip connection"]
+    explain: "The block's input is added to its output."

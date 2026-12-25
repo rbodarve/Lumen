@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Seq2seq → + attention → Transformer: what changes"
+    back: "Attention first replaces the fixed vector between decoder and encoder, then replaces the RNNs inside both."
+  - id: c2
+    front: "Three attention blocks of the Transformer"
+    back: "Encoder self-attention, masked decoder self-attention, decoder-encoder attention (Q from decoder, K and V from encoder)."
+  - id: c3
+    front: "'Constant number of steps' in a Transformer"
+    back: "Constant sequential steps per layer for reading; cost still grows as N², and generation is token by token."
+  - id: c4
+    front: "Self-attention vs attention"
+    back: "Self-attention relates representations of the same kind, e.g. all encoder states of one layer."
+  - id: c5
+    front: "Why 'bank' needs context"
+    back: "'I arrived at the bank after crossing the …': the meaning depends on a later word, street or river."
