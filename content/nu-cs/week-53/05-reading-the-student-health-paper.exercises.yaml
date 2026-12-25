@@ -1,0 +1,77 @@
+exercises:
+  - id: e1
+    title: Weights that do not depend on units
+    minutes: 15
+    prompt: |
+      Write `std_weights(X, y)`. `X` is a 2-D array of features and `y` a 0/1 array. Standardise each column
+      (mean 0, SD 1), fit scikit-learn's `LogisticRegression()` with default settings, and return its weight
+      vector (1-D array). Multiplying a column of X by 1000 must not change the result.
+    starter: |
+      import numpy as np
+      from sklearn.linear_model import LogisticRegression
+
+      def std_weights(X, y):
+          return LogisticRegression().fit(X, y).coef_[0]
+    checks:
+      - name: "Units do not matter"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          X = rng.normal(size=(200, 3))
+          y = (X[:, 0] - 0.5 * X[:, 1] + rng.normal(scale=0.5, size=200) > 0).astype(int)
+          w1 = student.std_weights(X, y)
+          X2 = X.copy(); X2[:, 1] *= 1000
+          w2 = student.std_weights(X2, y)
+          assert np.allclose(w1, w2, atol=1e-6)
+      - name: "Signs follow the data"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          X = rng.normal(size=(300, 2))
+          y = (2 * X[:, 0] - X[:, 1] > 0).astype(int)
+          w = student.std_weights(X, y)
+          assert w.shape == (2,) and w[0] > 0 and w[1] < 0
+    hints:
+      - "`sklearn.preprocessing.StandardScaler().fit_transform(X)` standardises the columns."
+    solution: |
+      ```python
+      from sklearn.linear_model import LogisticRegression
+      from sklearn.preprocessing import StandardScaler
+
+      def std_weights(X, y):
+          Z = StandardScaler().fit_transform(X)
+          return LogisticRegression().fit(Z, y).coef_[0]
+      ```
+  - id: e2
+    title: Define a mutual agreement score
+    minutes: 15
+    prompt: |
+      The paper combines LR and SVM weights without a formula. Implement one explicit definition:
+      `agreement(w_a, w_b)` scales each weight vector by its largest absolute value, then returns, per feature,
+      the mean of the two scaled weights if they have the same sign, and 0 if the signs differ or either is 0.
+      Return a list of floats.
+    starter: |
+      def agreement(w_a, w_b):
+          return [(a + b) / 2 for a, b in zip(w_a, w_b)]
+    checks:
+      - name: "Scaling and averaging"
+        code: |
+          r = student.agreement([2.0, -1.0, 0.5], [0.4, -0.2, 0.1])
+          assert [round(x, 6) for x in r] == [1.0, -0.5, 0.25]
+      - name: "Disagreement gives 0"
+        code: |
+          r = student.agreement([1.0, -3.0, 0.0], [-0.5, -1.0, 0.2])
+          assert [round(x, 6) for x in r] == [0.0, 0.5 * (-1.0 - 1.0), 0.0]
+    hints:
+      - "Divide each vector by `max(abs(w) for w in ws)`; signs agree when `a * b > 0`."
+    solution: |
+      ```python
+      def agreement(w_a, w_b):
+          ma = max(abs(w) for w in w_a)
+          mb = max(abs(w) for w in w_b)
+          out = []
+          for a, b in zip(w_a, w_b):
+              a, b = a / ma, b / mb
+              out.append((a + b) / 2 if a * b > 0 else 0.0)
+          return out
+      ```

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which sentence belongs in Results rather than Discussion?"
+    choices:
+      - "Wins had higher median KDA than losses (U = 2153.5, p < 0.001)."
+      - "Winning teams fight on their own terms, which raises KDA."
+      - "Future studies should include role assignment."
+      - "These findings agree with prior esports research."
+    answer: 0
+    explain: "Results report the numbers; explanations, comparisons and future work are discussion."
+  - id: q2
+    type: mcq
+    prompt: "A methods section says 'we used a t-test'. Which guide question is still unanswered?"
+    choices:
+      - "Why that statistical method was selected"
+      - "What period the dataset covers"
+      - "What the key findings are"
+      - "What you learned about yourself"
+    answer: 0
+    explain: "The guide asks which methods you selected and why, for example because of skew or group sizes."
+  - id: q3
+    type: mcq
+    prompt: "Your text cites [5] first, then [2]. Under IEEE rules the first citation should be..."
+    choices:
+      - "[1]"
+      - "[5]"
+      - "[2]"
+      - "Ref. [5]"
+    answer: 0
+    explain: "References are numbered consecutively in order of first appearance."
+  - id: q4
+    type: mcq
+    prompt: "A paper has been accepted but not yet published. How does the guide say to cite it?"
+    choices:
+      - "As 'in press'"
+      - "As 'unpublished'"
+      - "Not at all"
+      - "With the submission date only"
+    answer: 0
+    explain: "Submitted but not accepted is 'unpublished'; accepted is 'in press'."
+  - id: q5
+    type: short
+    prompt: "From how many authors does the guide allow 'et al.' instead of all names?"
+    answer: ["6", "six"]
+    explain: "Unless there are six authors or more, give all authors' names."

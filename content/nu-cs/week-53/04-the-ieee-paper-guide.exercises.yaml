@@ -1,0 +1,83 @@
+exercises:
+  - id: e1
+    title: Renumber citations by first appearance
+    minutes: 20
+    prompt: |
+      Write `renumber(text)`. `text` contains citations such as [4] or [2], [7]. IEEE numbers references in order
+      of first appearance. Return `(new_text, mapping)` where every old number is replaced by its new number
+      and `mapping` is a dict old -> new. Only bracketed integers are citations.
+    starter: |
+      import re
+
+      def renumber(text):
+          olds = [int(n) for n in re.findall(r"\[(\d+)\]", text)]
+          mapping = {old: i + 1 for i, old in enumerate(sorted(set(olds)))}
+          return text, mapping
+    checks:
+      - name: "Order of first appearance"
+        code: |
+          t = "Prior work [4] and [2]. Later [4] again, then [7]."
+          new, m = student.renumber(t)
+          assert m == {4: 1, 2: 2, 7: 3}
+          assert new == "Prior work [1] and [2]. Later [1] again, then [3]."
+      - name: "Swaps do not collide"
+        code: |
+          new, m = student.renumber("See [2], then [1].")
+          assert new == "See [1], then [2]." and m == {2: 1, 1: 2}
+      - name: "Other brackets untouched"
+        code: |
+          new, m = student.renumber("A list [a] and [3].")
+          assert new == "A list [a] and [1]."
+    hints:
+      - "Build the mapping in one pass with a dict: assign `len(mapping) + 1` to each number not yet seen."
+      - "`re.sub(r'\\[(\\d+)\\]', lambda mo: f'[{mapping[int(mo.group(1))]}]', text)` replaces all at once, so swaps cannot collide."
+    solution: |
+      ```python
+      import re
+
+      def renumber(text):
+          mapping = {}
+          for n in re.findall(r"\[(\d+)\]", text):
+              mapping.setdefault(int(n), len(mapping) + 1)
+          new = re.sub(r"\[(\d+)\]", lambda mo: f"[{mapping[int(mo.group(1))]}]", text)
+          return new, mapping
+      ```
+  - id: e2
+    title: IEEE author lists
+    minutes: 15
+    prompt: |
+      Write `ieee_authors(names)`. `names` is a list of full names such as "Abigale Kim" or "Janine M. Dutcher".
+      Shorten each to initials plus surname ("A. Kim", "J. M. Dutcher"); the surname is the last word.
+      Join two names with " and ", three or more as "A, B, and C". With six or more names, return the first
+      name followed by " et al.".
+    starter: |
+      def ieee_authors(names):
+          return ", ".join(names)
+    checks:
+      - name: "Initials and joining"
+        code: |
+          assert student.ieee_authors(["Abigale Kim"]) == "A. Kim"
+          assert student.ieee_authors(["Abigale Kim", "Janine M. Dutcher"]) == "A. Kim and J. M. Dutcher"
+          assert student.ieee_authors(["D. Zhang", "Z. Xu", "M. Rashid"]) == "D. Zhang, Z. Xu, and M. Rashid"
+      - name: "Six or more"
+        code: |
+          six = ["Abigale Kim", "Fateme Nikseresht", "Janine M. Dutcher", "Michael Tumminia",
+                 "Daniella Villalba", "Sheldon Cohen"]
+          assert student.ieee_authors(six) == "A. Kim et al."
+          five = six[:5]
+          assert student.ieee_authors(five).endswith(", and D. Villalba")
+    hints:
+      - "For each name: `parts = name.split()`; initials are `p[0] + '.'` for every part except the last."
+    solution: |
+      ```python
+      def ieee_authors(names):
+          def short(name):
+              parts = name.split()
+              return " ".join([p[0] + "." for p in parts[:-1]] + [parts[-1]])
+          s = [short(n) for n in names]
+          if len(s) >= 6:
+              return s[0] + " et al."
+          if len(s) <= 2:
+              return " and ".join(s)
+          return ", ".join(s[:-1]) + ", and " + s[-1]
+      ```

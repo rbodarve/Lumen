@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Results section vs discussion section (course IEEE guide)"
+    back: "Results report what the data show, with no interpretation; discussion explains, compares with prior work and lists limitations."
+  - id: c2
+    front: "What must every figure in the paper have?"
+    back: "A title, a caption, and an interpretation in the text."
+  - id: c3
+    front: "IEEE citation numbering"
+    back: "Consecutive numbers in brackets by first appearance; punctuation after the bracket; 'as in [3]', not 'Ref. [3]' mid-sentence."
+  - id: c4
+    front: "IEEE guide: when may you shorten the author list?"
+    back: "Only with six or more authors; otherwise give all names and do not use 'et al.'."
+  - id: c5
+    front: "The template says 'You (the student) as the subject', but your data came from an API. What do you write?"
+    back: "The real source and selection rule, the data's status and anonymisation, and the limitations that fit that design."

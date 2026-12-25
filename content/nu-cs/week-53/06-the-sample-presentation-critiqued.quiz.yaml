@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Waste rate = unsold / prepared, and prepared is 10-15. Waste rate and unsold have r = 0.995. What is this?"
+    choices:
+      - "A correlation that holds by construction, not a finding"
+      - "Strong evidence that unsold food causes waste"
+      - "Evidence of multicollinearity in profit"
+      - "A sign of data entry errors"
+    answer: 0
+    explain: "One variable is computed from the other with an almost constant denominator."
+  - id: q2
+    type: mcq
+    prompt: "A heatmap of 10 variables shows several p < 0.05. What is wrong with 'multiple significant correlations → reject H0'?"
+    choices:
+      - "There are 45 tests and no single H0; about 2 would pass by chance, so adjust p-values"
+      - "Heatmaps cannot show correlations"
+      - "p < 0.05 is too strict"
+      - "Pearson r cannot be negative"
+    answer: 0
+    explain: "State hypotheses per pair and correct for multiple testing, for example with Holm."
+  - id: q3
+    type: mcq
+    prompt: "Pooled r(waste, profit) = -0.34, but within each dish type r is near 0. Best reading?"
+    choices:
+      - "The pooled correlation mostly reflects differences between dish types"
+      - "Waste strongly lowers profit within every dish"
+      - "The within-group values are wrong"
+      - "Pooled and within correlations must always agree"
+    answer: 0
+    explain: "A group with high waste and low profit can create a pooled slope that is absent inside groups."
+  - id: q4
+    type: mcq
+    prompt: "Which part of the sample deck is worth copying?"
+    choices:
+      - "The ANOVA slide that states F, p and the decision, then ranks the categories"
+      - "The 'Home / Profile / Our Contact' labels"
+      - "The heatmap conclusion"
+      - "Listing profit vs margin as a driver"
+    answer: 0
+    explain: "It gives the statistic, the decision and what it means for the business."
+  - id: q5
+    type: short
+    prompt: "How many pairwise correlations does a heatmap of 10 variables contain?"
+    answer: ["45"]
+    explain: "10 * 9 / 2 = 45."

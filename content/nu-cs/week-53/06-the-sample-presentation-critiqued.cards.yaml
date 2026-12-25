@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Profit vs profit margin r = 0.947; profit vs cost ratio r = -0.947. What do the equal magnitudes reveal?"
+    back: "Cost ratio = 1 - margin, so the two are the same variable; both correlations hold by construction, not as findings."
+  - id: c2
+    front: "How many tests does a correlation heatmap of k variables contain?"
+    back: "k(k - 1) / 2; ten variables give 45 tests, about 2 'significant' by chance at alpha = 0.05."
+  - id: c3
+    front: "Holm correction, in one line"
+    back: "Sort p-values; reject p(i) while p(i) < alpha / (m - i + 1); stop at the first that fails."
+  - id: c4
+    front: "Pooled r = -0.34 between waste and profit, but colours show one dish clustered at high waste and low profit. Next step?"
+    back: "Compute r within each dish type, or fit profit ~ waste + dish type."
+  - id: c5
+    front: "Correct way to write correlation hypotheses"
+    back: "H0: rho = 0, H1: rho != 0, about the population correlation; 'significant' describes a test result."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The paper reads feature weights 'rather than the accuracy of the classification'. What is the risk?"
+    choices:
+      - "If the models predict no better than chance, the weights describe noise"
+      - "Accuracy is not defined for logistic regression"
+      - "Weights are always more reliable than accuracy"
+      - "There is no risk with 138 students"
+    answer: 0
+    explain: "Report cross-validated accuracy or AUC first; only a model that predicts deserves interpretation."
+  - id: q2
+    type: mcq
+    prompt: "Time at home is in minutes and steps in thousands. Why compare their weights only after standardising?"
+    choices:
+      - "A raw weight's size depends on the feature's unit"
+      - "Logistic regression rejects unscaled data"
+      - "Standardising always improves accuracy"
+      - "Steps cannot be negative"
+    answer: 0
+    explain: "With mean 0 and SD 1 for every feature, a weight measures the effect of one SD change."
+  - id: q3
+    type: mcq
+    prompt: "188 students started and 138 finished. Why does a reviewer care?"
+    choices:
+      - "If those who left differ, the results describe only the completers"
+      - "138 is too small for any analysis"
+      - "Attrition makes GPA undefined"
+      - "It does not matter for prediction"
+    answer: 0
+    explain: "26.6% attrition can bias the sample, for example toward less stressed students."
+  - id: q4
+    type: mcq
+    prompt: "Which phrase from the paper overstates its evidence?"
+    choices:
+      - "personality traits ensuring that one does poorly"
+      - "features that contribute to the prediction of the GPA level"
+      - "data was collected from smartphone and Fitbit sensors"
+      - "the semester data was divided into three periods"
+    answer: 0
+    explain: "Prediction weights cannot 'ensure' an outcome; that is causal wording."
+  - id: q5
+    type: short
+    prompt: "What is the binary label in the reference study? (GPA above which value?)"
+    answer: ["3.5"]
+    explain: "The models classify whether a student's GPA is above 3.5."

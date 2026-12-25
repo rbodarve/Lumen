@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Reference study design (arXiv 2102.04212)"
+    back: "138 of 188 first-year students; phone and Fitbit for 16 weeks; three periods; label GPA > 3.5; LR and SVM weights combined."
+  - id: c2
+    front: "Why report a model's accuracy before reading its weights?"
+    back: "Weights from a model that predicts no better than chance describe noise, not behaviour."
+  - id: c3
+    front: "When are linear-model weights comparable across features?"
+    back: "After each feature is standardised (mean 0, SD 1); otherwise a weight depends on the feature's unit."
+  - id: c4
+    front: "Three things the reference paper does well in its methods"
+    back: "Consent and IRB approval with de-identified storage; sampling rate per sensor; attrition reported (138 of 188)."
+  - id: c5
+    front: "'High-GPA students spend more time in academic buildings.' Can students raise their GPA by doing the same?"
+    back: "Not shown: the models predict; motivation or other traits could drive both location and GPA."

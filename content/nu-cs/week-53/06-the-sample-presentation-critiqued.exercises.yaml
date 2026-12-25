@@ -1,0 +1,74 @@
+exercises:
+  - id: e1
+    title: Holm correction for many correlations
+    minutes: 15
+    prompt: |
+      Write `holm(pvals, alpha=0.05)`. `pvals` is a dict from a name (such as "profit~units") to a p-value.
+      Apply the Holm step-down method and return the set of names whose null hypothesis is rejected.
+    starter: |
+      def holm(pvals, alpha=0.05):
+          return {k for k, p in pvals.items() if p < alpha}
+    checks:
+      - name: "Step-down stops at the first failure"
+        code: |
+          p = {"a": 0.001, "b": 0.012, "c": 0.03, "d": 0.04}
+          assert student.holm(p) == {"a", "b"}
+      - name: "Nothing passes"
+        code: |
+          assert student.holm({"x": 0.03, "y": 0.04}) == set()
+      - name: "Only the last one fails"
+        code: |
+          p = {"q": 0.0001, "r": 0.004, "s": 0.012, "t": 0.5}
+          assert student.holm(p, alpha=0.05) == {"q", "r", "s"}
+    hints:
+      - "Sort the items by p-value; the i-th (from 0) is compared with alpha / (m - i)."
+    solution: |
+      ```python
+      def holm(pvals, alpha=0.05):
+          items = sorted(pvals.items(), key=lambda kv: kv[1])
+          m = len(items)
+          out = set()
+          for i, (k, p) in enumerate(items):
+              if p >= alpha / (m - i):
+                  break
+              out.add(k)
+          return out
+      ```
+  - id: e2
+    title: Pooled versus within-group correlation
+    minutes: 15
+    prompt: |
+      Write `pooled_and_within(df, x, y, group)`. Return `(pooled, within)` where `pooled` is the Pearson r of
+      `x` and `y` over all rows, and `within` is a dict from each group to the Pearson r inside that group.
+    starter: |
+      def pooled_and_within(df, x, y, group):
+          return df[x].corr(df[y]), {}
+    checks:
+      - name: "A between-group effect"
+        code: |
+          import numpy as np, pandas as pd
+          rng = np.random.default_rng(0)
+          fish = pd.DataFrame({"waste": rng.uniform(0, 0.15, 40), "dish": "fish"})
+          fish["profit"] = 400 + rng.normal(0, 50, 40)
+          chick = pd.DataFrame({"waste": rng.uniform(0.18, 0.25, 15), "dish": "chicken"})
+          chick["profit"] = -50 + rng.normal(0, 30, 15)
+          df = pd.concat([fish, chick], ignore_index=True)
+          pooled, within = student.pooled_and_within(df, "waste", "profit", "dish")
+          assert pooled < -0.7
+          assert set(within) == {"fish", "chicken"}
+          assert all(abs(r) < 0.5 for r in within.values())
+      - name: "Matches pandas"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"g": ["a"] * 4 + ["b"] * 4, "x": [1, 2, 3, 4, 1, 2, 3, 4], "y": [2, 4, 5, 9, 8, 6, 5, 1]})
+          pooled, within = student.pooled_and_within(df, "x", "y", "g")
+          assert abs(pooled - df["x"].corr(df["y"])) < 1e-12
+          assert abs(within["a"] - df[df.g == "a"]["x"].corr(df[df.g == "a"]["y"])) < 1e-12
+    hints:
+      - "`for name, part in df.groupby(group): ...` gives each group's rows."
+    solution: |
+      ```python
+      def pooled_and_within(df, x, y, group):
+          within = {name: part[x].corr(part[y]) for name, part in df.groupby(group)}
+          return df[x].corr(df[y]), within
+      ```
