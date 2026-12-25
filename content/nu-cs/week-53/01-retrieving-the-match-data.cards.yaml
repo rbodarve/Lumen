@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Three fixes for an API wrapper that sleeps and retries on HTTP 429"
+    back: "Cap the retries with exponential backoff; pass timeout= to requests.get; log errors apart from real rejections."
+  - id: c2
+    front: "Selection on the outcome (Dota 2 project)"
+    back: "The player was chosen for steady weekly playtime, then studied for performance consistency; the filter favours the finding."
+  - id: c3
+    front: "Study week index of a match"
+    back: "(match_date - start_date).days // 7; with an 83-day window the indices run 0-11 (12 weeks)."
+  - id: c4
+    front: "Why can datetime.fromtimestamp(ts) put a match in a different week on two computers?"
+    back: "It converts to local time. Use datetime.fromtimestamp(ts, tz=timezone.utc)."
+  - id: c5
+    front: "What should a reproducible retrieval step save besides the CSVs?"
+    back: "Raw JSON responses, a search/selection log, library versions and the run date."

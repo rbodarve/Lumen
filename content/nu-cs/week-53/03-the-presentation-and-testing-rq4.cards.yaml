@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Assertion title for the RQ1 slide"
+    back: "'Wins have 2.2 times the KDA of losses (4.58 vs 2.05)' instead of the question as a topic title."
+  - id: c2
+    front: "Last check before presenting slides"
+    back: "Export to PDF and look at every page at audience size: cut-off text, double bullets, unreadable screenshots."
+  - id: c3
+    front: "Two CVs differ (42.73% vs 23.55%). Can you say 'H0 rejected'?"
+    back: "No: that needs a test or a confidence interval. Say 'KDA varied more' or bootstrap the ratio."
+  - id: c4
+    front: "Bootstrap CI of a statistic"
+    back: "Resample rows with replacement B times, recompute the statistic, take the 2.5th and 97.5th percentiles."
+  - id: c5
+    front: "Why resample whole matches when bootstrapping CV(KDA) / CV(GPM)?"
+    back: "Each match keeps its KDA and GPM together, which preserves the correlation between the two metrics."

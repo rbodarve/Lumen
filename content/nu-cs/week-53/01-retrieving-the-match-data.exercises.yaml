@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Weekly play time in study weeks
+    minutes: 15
+    prompt: |
+      Write `weekly_seconds(matches, start, end)`. `matches` is a list of dicts with `start_time` (Unix seconds)
+      and `duration` (seconds). `start` and `end` are timezone-aware UTC datetimes. Return a dict mapping every
+      study week index 0 .. (end - start).days // 7 to the total duration of matches with
+      start <= match time < end. Weeks without matches map to 0. Convert timestamps in UTC.
+    starter: |
+      from datetime import datetime
+
+      def weekly_seconds(matches, start, end):
+          out = {}
+          for m in matches:
+              dt = datetime.fromtimestamp(m["start_time"])
+              wk = (dt - start).days // 7
+              out[wk] = out.get(wk, 0) + m["duration"]
+          return out
+    checks:
+      - name: "Project window: 12 weeks, last match excluded at midnight"
+        code: |
+          from datetime import datetime, timezone
+          s = datetime(2025, 11, 16, tzinfo=timezone.utc)
+          e = datetime(2026, 2, 7, tzinfo=timezone.utc)
+          t0 = int(s.timestamp())
+          m = [{"start_time": t0 + 3600, "duration": 2000},
+               {"start_time": t0 + 8 * 86400, "duration": 3000},
+               {"start_time": int(e.timestamp()), "duration": 9999}]
+          r = student.weekly_seconds(m, s, e)
+          assert sorted(r) == list(range(12))
+          assert r[0] == 2000 and r[1] == 3000 and r[11] == 0
+      - name: "UTC, not local time"
+        code: |
+          from datetime import datetime, timezone
+          s = datetime(2025, 1, 6, tzinfo=timezone.utc)
+          e = datetime(2025, 1, 19, tzinfo=timezone.utc)
+          late = int(datetime(2025, 1, 12, 23, 30, tzinfo=timezone.utc).timestamp())
+          assert student.weekly_seconds([{"start_time": late, "duration": 60}], s, e) == {0: 60, 1: 0}
+    hints:
+      - "`datetime.fromtimestamp(ts, tz=timezone.utc)` gives an aware datetime you can subtract from `start`."
+      - "Build the dict with all weeks first: `{i: 0 for i in range((end - start).days // 7 + 1)}`."
+    solution: |
+      ```python
+      from datetime import datetime, timezone
+
+      def weekly_seconds(matches, start, end):
+          out = {i: 0 for i in range((end - start).days // 7 + 1)}
+          for m in matches:
+              dt = datetime.fromtimestamp(m["start_time"], tz=timezone.utc)
+              if start <= dt < end:
+                  out[(dt - start).days // 7] += m["duration"]
+          return out
+      ```
+  - id: e2
+    title: Why did a player fail?
+    minutes: 10
+    prompt: |
+      Write `activity_report(weekly, lo=14400, hi=36000)`. `weekly` is a dict from week index to seconds, or
+      `None` if the API call failed. Return "error" for `None`. Otherwise return "pass" if every week has
+      lo < seconds < hi, or "fail week N" with the first failing week index N (lowest index).
+    starter: |
+      def activity_report(weekly, lo=14400, hi=36000):
+          if not weekly:
+              return "fail week 0"
+          return "pass" if all(lo < s < hi for s in weekly.values()) else "fail"
+    checks:
+      - name: "Pass, fail and error are different answers"
+        code: |
+          assert student.activity_report({0: 20000, 1: 30000}) == "pass"
+          assert student.activity_report({0: 20000, 1: 36000, 2: 100}) == "fail week 1"
+          assert student.activity_report(None) == "error"
+      - name: "Strict bounds; unsorted keys"
+        code: |
+          assert student.activity_report({1: 20000, 0: 14400}) == "fail week 0"
+    hints:
+      - "Loop over `sorted(weekly)` and return at the first week outside the bounds."
+    solution: |
+      ```python
+      def activity_report(weekly, lo=14400, hi=36000):
+          if weekly is None:
+              return "error"
+          for wk in sorted(weekly):
+              if not (lo < weekly[wk] < hi):
+                  return f"fail week {wk}"
+          return "pass"
+      ```

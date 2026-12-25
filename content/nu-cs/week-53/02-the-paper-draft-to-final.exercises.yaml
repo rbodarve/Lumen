@@ -1,0 +1,80 @@
+exercises:
+  - id: e1
+    title: Reviewer's effect-size cross-checks
+    minutes: 15
+    prompt: |
+      Write two functions. `r_from_d(d, n1, n2)` returns the point-biserial r for Cohen's d with group sizes
+      n1 and n2: r = d / sqrt(d^2 + (N^2 - 2N) / (n1 * n2)), N = n1 + n2. `rank_biserial(U, n1, n2)` returns
+      2U / (n1 * n2) - 1.
+    starter: |
+      from math import sqrt
+
+      def r_from_d(d, n1, n2):
+          return d / sqrt(d ** 2 + 4)
+
+      def rank_biserial(U, n1, n2):
+          return U / (n1 * n2)
+    checks:
+      - name: "The paper's d values"
+        code: |
+          got = [round(student.r_from_d(d, 51, 48), 3) for d in (1.351, 0.577, 0.537)]
+          assert got == [0.564, 0.28, 0.262], got
+      - name: "The paper's U values"
+        code: |
+          got = [round(student.rank_biserial(U, 51, 48), 3) for U in (2153.5, 1627, 1597)]
+          assert got == [0.759, 0.329, 0.305], got
+      - name: "Agrees with a direct point-biserial correlation"
+        code: |
+          import numpy as np
+          a = np.array([3.0, 4, 5, 6, 7]); b = np.array([1.0, 2, 2, 3])
+          sp = np.sqrt(((len(a) - 1) * a.var(ddof=1) + (len(b) - 1) * b.var(ddof=1)) / (len(a) + len(b) - 2))
+          d = (a.mean() - b.mean()) / sp
+          y = np.r_[np.ones(len(a)), np.zeros(len(b))]
+          r = np.corrcoef(np.r_[a, b], y)[0, 1]
+          assert abs(student.r_from_d(d, len(a), len(b)) - r) < 1e-12
+    hints:
+      - "For equal groups the constant (N^2 - 2N) / (n1 n2) is close to 4, but use the exact sizes."
+    solution: |
+      ```python
+      from math import sqrt
+
+      def r_from_d(d, n1, n2):
+          N = n1 + n2
+          return d / sqrt(d ** 2 + (N ** 2 - 2 * N) / (n1 * n2))
+
+      def rank_biserial(U, n1, n2):
+          return 2 * U / (n1 * n2) - 1
+      ```
+  - id: e2
+    title: A CV that ignores tiny weeks
+    minutes: 15
+    prompt: |
+      Write `weekly_cv(df, value, week, min_n=1)`. `df` has one row per match. Compute the mean of `value` per
+      `week`, keep weeks with at least `min_n` matches, and return the coefficient of variation of those weekly
+      means in percent: 100 * sample SD (ddof=1) / mean.
+    starter: |
+      def weekly_cv(df, value, week, min_n=1):
+          m = df.groupby(week)[value].mean()
+          return m.std() / m.mean()
+    checks:
+      - name: "Small week dropped"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"wk": [1, 2, 2, 3, 3], "gpm": [834, 500, 520, 450, 470]})
+          assert abs(student.weekly_cv(df, "gpm", "wk") - 33.76) < 0.01
+          assert abs(student.weekly_cv(df, "gpm", "wk", min_n=2) - 7.29) < 0.01
+      - name: "Matches pandas on equal weeks"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"wk": [1, 1, 2, 2], "v": [1.0, 3.0, 5.0, 7.0]})
+          m = pd.Series([2.0, 6.0])
+          assert abs(student.weekly_cv(df, "v", "wk") - 100 * m.std() / m.mean()) < 1e-12
+    hints:
+      - "`df.groupby(week)[value].agg(['mean', 'size'])` gives both the weekly mean and the count."
+    solution: |
+      ```python
+      def weekly_cv(df, value, week, min_n=1):
+          g = df.groupby(week)[value].agg(['mean', 'size'])
+          m = g.loc[g['size'] >= min_n, 'mean']
+          return 100 * m.std(ddof=1) / m.mean()
+      ```

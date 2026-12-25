@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Convert Cohen's d to a point-biserial r (group sizes n1, n2)"
+    back: "r = d / sqrt(d^2 + (N^2 - 2N) / (n1 n2)), N = n1 + n2. d = 1.351 with 51/48 gives r = 0.564."
+  - id: c2
+    front: "Rank-biserial r from a Mann-Whitney U"
+    back: "r = 2U / (n1 n2) - 1. U = 2153.5 with 51/48 gives 0.759."
+  - id: c3
+    front: "Why write the abstract last?"
+    back: "It must report the final methods and numbers; the Dota 2 paper's abstract kept the draft's t-tests and Pearson r."
+  - id: c4
+    front: "A weekly CV includes a week with one match. What check should the paper report?"
+    back: "Recompute without small weeks and at match level; if the ranking holds, say so (here it does)."
+  - id: c5
+    front: "Rewrite 'KDA is the primary driver of match outcomes' for observational data"
+    back: "'KDA differs most between wins and losses' or 'is most strongly associated with the result'."

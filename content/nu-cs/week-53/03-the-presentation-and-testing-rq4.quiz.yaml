@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which slide title follows the assertion-title habit?"
+    choices:
+      - "Wins have 2.2 times the KDA of losses"
+      - "RQ1: Does KDA differ between wins and losses?"
+      - "Results"
+      - "Mann-Whitney U Test Results"
+    answer: 0
+    explain: "An assertion title states the finding, so the audience gets it even if it misses the chart."
+  - id: q2
+    type: mcq
+    prompt: "The draft deck showed seven charts and a findings slide. What was its main weakness?"
+    choices:
+      - "No numbers supported the stated findings"
+      - "Too many tables"
+      - "It used non-parametric tests"
+      - "It had a limitations slide"
+    answer: 0
+    explain: "The final deck added means, U statistics and effect sizes."
+  - id: q3
+    type: mcq
+    prompt: "RQ4 compared CV 42.73% (KDA) with 23.55% (GPM). What may the slide claim?"
+    choices:
+      - "KDA varied more than GPM in these data; no test was run"
+      - "H0 was rejected at alpha = 0.05"
+      - "KDA causes variability in GPM"
+      - "GPM is more important than KDA"
+    answer: 0
+    explain: "Rejecting H0 needs a test or interval, such as a bootstrap CI of the CV ratio."
+  - id: q4
+    type: mcq
+    prompt: "A bootstrap 95% CI for CV(KDA)/CV(GPM) runs from 1.6 to 2.9. What does it suggest?"
+    choices:
+      - "KDA's relative variability is reliably higher than GPM's"
+      - "The two are equally variable"
+      - "The CI is invalid because it excludes 1"
+      - "KDA is less variable"
+    answer: 0
+    explain: "The whole interval lies above 1."
+  - id: q5
+    type: short
+    prompt: "In a bootstrap, are samples drawn with or without replacement?"
+    answer: ["with replacement", "with"]
+    explain: "Drawing n rows with replacement mimics drawing a new sample of the same size."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The search keeps the first player with 4-10 hours of play every week. Why does this matter for a study of consistency?"
+    choices:
+      - "The player was selected for regular habits, which favours finding consistent performance"
+      - "It does not matter; any player would give the same result"
+      - "It makes the sample size 12"
+      - "It removes the need for a methods section"
+    answer: 0
+    explain: "Selecting on a trait related to the outcome biases the result; the methods must report it."
+  - id: q2
+    type: mcq
+    prompt: "What is missing from a loop that sleeps 60 s and retries forever on HTTP 429?"
+    choices:
+      - "A retry cap with backoff, so it cannot run forever"
+      - "A shorter sleep"
+      - "Nothing; APIs always recover"
+      - "Switching to POST requests"
+    answer: 0
+    explain: "Cap the attempts and grow the wait; also pass a timeout to requests.get."
+  - id: q3
+    type: mcq
+    prompt: "The window starts on Sunday 16 November 2025. Grouping by Monday-Sunday calendar weeks gives..."
+    choices:
+      - "A first 'week' that holds only that Sunday's matches"
+      - "Exactly the same 12 groups as the study weeks"
+      - "11 groups"
+      - "An error"
+    answer: 0
+    explain: "The first calendar week ends on the start date, so it holds a single day; 12 study weeks become 13 groups."
+  - id: q4
+    type: mcq
+    prompt: "The paper says the player was anonymised. What in the submitted code contradicts it?"
+    choices:
+      - "The account ID is typed into a cell and the profile URL is printed"
+      - "The code uses pandas"
+      - "The CSVs are zipped"
+      - "The rank filter"
+    answer: 0
+    explain: "Code handed in with a paper is part of it; replace the ID with a placeholder."
+  - id: q5
+    type: short
+    prompt: "Which HTTP status code means Too Many Requests?"
+    answer: ["429"]
+    explain: "Rate-limited APIs return 429; back off and retry later."

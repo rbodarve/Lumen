@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The abstract reports win-KDA correlation r = 0.564 next to Cohen's d = 1.351 (51 wins, 48 losses). What does a reviewer conclude?"
+    choices:
+      - "The r is the same comparison as d in another unit, not separate evidence"
+      - "The two numbers contradict each other"
+      - "r = 0.564 is evidence of causation"
+      - "d must be wrong because it is larger than 1"
+    answer: 0
+    explain: "d = 1.351 converts to a point-biserial r of 0.564 with these group sizes."
+  - id: q2
+    type: mcq
+    prompt: "Why did the final version switch to Mann-Whitney U and Spearman correlation?"
+    choices:
+      - "KDA is right-skewed, so rank-based methods fit better"
+      - "t-tests cannot handle 99 observations"
+      - "Spearman always gives larger correlations"
+      - "IEEE format requires non-parametric tests"
+    answer: 0
+    explain: "Mean 3.35 vs median 2.67 and a long tail to 12.67 make ranks a safer basis."
+  - id: q3
+    type: mcq
+    prompt: "The methods say the participant gave informed consent, but the code picked the first public player passing a filter. What should change?"
+    choices:
+      - "The methods must describe what the code did, and the consent claim must be justified or removed"
+      - "Nothing; consent statements are standard text"
+      - "Delete the retrieval code from the submission"
+      - "Add more players"
+    answer: 0
+    explain: "A methods section is a factual record of how the data were obtained."
+  - id: q4
+    type: mcq
+    prompt: "Dropping the one-match week lowers the GPM CV from 23.55% to 17.16%, but KDA still varies most. How should the paper use this?"
+    choices:
+      - "Report it as a robustness check that supports the ranking"
+      - "Hide it, because the numbers changed"
+      - "Replace all results with the new numbers without comment"
+      - "Conclude that CV is meaningless"
+    answer: 0
+    explain: "A conclusion that survives reasonable changes in the analysis is stronger; say so."
+  - id: q5
+    type: short
+    prompt: "Rank-biserial r for U = 1627 with groups of 51 and 48, to 3 decimals?"
+    answer: ["0.329", ".329"]
+    explain: "2 * 1627 / (51 * 48) - 1 = 0.329."
