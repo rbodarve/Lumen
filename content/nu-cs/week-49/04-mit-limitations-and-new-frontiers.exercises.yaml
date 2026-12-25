@@ -1,0 +1,89 @@
+exercises:
+  - id: e1
+    title: One FGSM step on logistic regression
+    minutes: 15
+    prompt: |
+      Write `fgsm(w, b, x, y, eps)` for a logistic-regression model p = σ(w·x + b) with binary cross-entropy loss.
+      The gradient of the loss with respect to the input is (p − y)·w. Return the adversarial input
+      x + eps·sign(gradient) as a numpy array. Do not use the slide's plain gradient step: every input value
+      must move by exactly eps (or 0 where the gradient is 0).
+    starter: |
+      import numpy as np
+
+      def fgsm(w, b, x, y, eps):
+          w, x = np.asarray(w, float), np.asarray(x, float)
+          p = 1 / (1 + np.exp(-(w @ x + b)))
+          grad = (p - y) * w
+          return x + eps * grad
+    checks:
+      - name: "the lesson's example flips the prediction"
+        code: |
+          import numpy as np
+          xa = student.fgsm([2, -1], 0.0, [0.5, 0.5], 1, 0.3)
+          assert np.allclose(xa, [0.2, 0.8])
+          assert 1 / (1 + np.exp(-(2 * xa[0] - xa[1]))) < 0.5
+      - name: "every value moves by exactly eps"
+        code: |
+          import numpy as np
+          x = np.array([0.1, 0.9, 0.4])
+          xa = student.fgsm([3.0, -0.5, 1.2], 0.2, x, 1, 0.05)
+          assert np.allclose(np.abs(xa - x), 0.05)
+      - name: "label 0 pushes the other way"
+        code: |
+          import numpy as np
+          xa = student.fgsm([2, -1], 0.0, [0.5, 0.5], 0, 0.3)
+          assert np.allclose(xa, [0.8, 0.2])
+    hints:
+      - "np.sign turns the gradient into a vector of −1, 0 and +1."
+      - "For y = 0, p − y is positive, so the signs flip compared with y = 1."
+    solution: |
+      ```python
+      import numpy as np
+
+      def fgsm(w, b, x, y, eps):
+          w, x = np.asarray(w, float), np.asarray(x, float)
+          p = 1 / (1 + np.exp(-(w @ x + b)))
+          grad = (p - y) * w
+          return x + eps * np.sign(grad)
+      ```
+  - id: e2
+    title: Linear and variance-preserving noising
+    minutes: 15
+    prompt: |
+      Write `add_noise(x0, noise, t, kind)`. `t` is a number in [0, 1]. For kind "linear", return the slide's
+      mix (1 − t)·x0 + t·noise. For kind "vp", return the variance-preserving mix √(1 − t)·x0 + √t·noise.
+      Return a numpy array.
+    starter: |
+      import numpy as np
+
+      def add_noise(x0, noise, t, kind):
+          x0, noise = np.asarray(x0, float), np.asarray(noise, float)
+          return (1 - t) * x0 + t * noise
+    checks:
+      - name: "exact values"
+        code: |
+          import numpy as np
+          assert np.allclose(student.add_noise([2.0], [1.0], 0.5, "linear"), [1.5])
+          assert np.allclose(student.add_noise([2.0], [1.0], 0.5, "vp"), [np.sqrt(0.5) * 3])
+          assert np.allclose(student.add_noise([2.0], [1.0], 0.0, "vp"), [2.0])
+          assert np.allclose(student.add_noise([2.0], [1.0], 1.0, "vp"), [1.0])
+      - name: "variance at t = 0.5"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          x0, e = rng.standard_normal(100000), rng.standard_normal(100000)
+          assert abs(student.add_noise(x0, e, 0.5, "linear").var() - 0.5) < 0.02
+          assert abs(student.add_noise(x0, e, 0.5, "vp").var() - 1.0) < 0.02
+    hints:
+      - "Branch on kind and use np.sqrt for the vp weights."
+      - "Check the vp weights: their squares must sum to 1."
+    solution: |
+      ```python
+      import numpy as np
+
+      def add_noise(x0, noise, t, kind):
+          x0, noise = np.asarray(x0, float), np.asarray(noise, float)
+          if kind == "vp":
+              return np.sqrt(1 - t) * x0 + np.sqrt(t) * noise
+          return (1 - t) * x0 + t * noise
+      ```

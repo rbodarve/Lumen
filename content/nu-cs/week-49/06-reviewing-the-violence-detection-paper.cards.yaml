@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Standard error of an accuracy on n examples"
+    back: "√(acc·(1 − acc)/n). At 97.7% and n = 400: 0.75 points."
+  - id: c2
+    front: "Two accuracies: when is the gap more than noise?"
+    back: "When it exceeds about 2·√(se1² + se2²). On the same test set, a paired test (McNemar) on the disagreeing examples is sharper."
+  - id: c3
+    front: "Group split for video data"
+    back: "Choose validation videos first, then take all their windows. No video may appear in both training and validation."
+  - id: c4
+    front: "Reviewer check: claims vs tables"
+    back: "Every claim in the text, such as identical settings or the datasets used, must match the paper's own tables and experiments."
+  - id: c5
+    front: "What a deployment claim needs"
+    back: "Measured numbers on named hardware: model size, frames per second, and the input size the app actually feeds the model."

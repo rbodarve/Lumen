@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Universal approximation theorem: the two caveats"
+    back: "The hidden layer may need infeasibly many units, and the theorem says nothing about generalization."
+  - id: c2
+    front: "Fast gradient sign method (FGSM)"
+    back: "x_adv = x + ε·sign(∂J/∂x). Every input value moves by exactly ε, in the direction that raises the loss."
+  - id: c3
+    front: "Diffusion model: the two processes"
+    back: "Forward: a fixed process adds noise step by step. Reverse: a trained network removes noise step by step, starting from pure noise to sample."
+  - id: c4
+    front: "Variance-preserving noising"
+    back: "x_t = √(1 − t)·x0 + √t·ε. The squared weights sum to 1, so the variance stays 1 at every step. Linear mixing drops it to 0.5 at t = 0.5."
+  - id: c5
+    front: "Emergent ability (Wei et al. 2022), and the caveat"
+    back: "Absent in smaller models, present in larger ones. Part of the sudden jump comes from all-or-nothing metrics such as exact match."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The midterm's loss is (y − p̂)² with no ½. What is ∂L/∂p̂?"
+    choices:
+      - "2(p̂ − y)"
+      - "p̂ − y"
+      - "(p̂ − y)²"
+      - "y − p̂"
+    answer: 0
+    explain: "d/dp̂ (y − p̂)² = −2(y − p̂) = 2(p̂ − y). The ½ in many textbooks exists only to cancel this 2."
+  - id: q2
+    type: mcq
+    prompt: "The bias b2 feeds both output neurons. What is ∂L/∂b2?"
+    choices:
+      - "δ3 + δ4, the sum of both output δs"
+      - "δ3 only"
+      - "The mean of δ3 and δ4"
+      - "δ3·δ4"
+    answer: 0
+    explain: "A parameter used in two places collects a gradient from each use. Here: 0.274850 + (−0.079278) = 0.195572."
+  - id: q3
+    type: mcq
+    prompt: "The sheet prints σ(z) = 1/(1 + e^z). What does that formula give for z_h1 = 0.3825?"
+    choices:
+      - "0.4055, which is 1 − σ(0.3825), so every later value is wrong"
+      - "0.5945, the same as the standard sigmoid"
+      - "0.3825, because the formula is the identity"
+      - "An error, because the formula is undefined for positive z"
+    answer: 0
+    explain: "1/(1 + e^z) = σ(−z) = 1 − σ(z). It is a mirrored sigmoid, so the error spreads through the whole network."
+  - id: q4
+    type: mcq
+    prompt: "Why are the input-layer gradients (∂L/∂w1 = 0.000895) so much smaller than the output-layer ones (∂L/∂w5 = 0.163)?"
+    choices:
+      - "Each σ′ is at most 0.25 and the inputs are small, so the chain rule multiplies by small factors"
+      - "The learning rate is applied twice to the input layer"
+      - "The input layer has fewer weights"
+      - "Biases absorb most of the gradient"
+    answer: 0
+    explain: "The gradient passes through another σ′ ≤ 0.25 and is then multiplied by x1 = 0.05. This is vanishing gradients on a small scale."
+  - id: q5
+    type: short
+    prompt: "With learning rate 0.5 and ∂L/∂w5 = 0.163392, what is the new w5 (old 0.40)? Give 4 decimals."
+    answer: ["0.3183", ".3183"]
+    explain: "0.40 − 0.5·0.163392 = 0.318304."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A network reaches 100% training accuracy on labels that were replaced at random. What does this show?"
+    choices:
+      - "The network can memorize any labelling, so training accuracy alone says nothing about generalization"
+      - "The random labels contained a hidden pattern"
+      - "The network is too small for the task"
+      - "Test accuracy will also be 100%"
+    answer: 0
+    explain: "In Zhang et al.'s experiment, test accuracy falls toward chance while training accuracy stays at 100%. Only held-out data shows learning."
+  - id: q2
+    type: mcq
+    prompt: "How does the adversarial-example update differ from the training update?"
+    choices:
+      - "It changes the input to raise the loss, with the weights and label fixed"
+      - "It changes the weights to raise the loss, with the input fixed"
+      - "It changes the label to lower the loss"
+      - "It changes the input to lower the loss"
+    answer: 0
+    explain: "Training: W ← W − η·∂J/∂W. Attack: x ← x + η·∂J/∂x. Same gradient machinery, opposite roles and direction."
+  - id: q3
+    type: mcq
+    prompt: "Image x0 and noise ε are independent, each with variance 1. What is the variance of the slide's halfway frame, 0.5·x0 + 0.5·ε?"
+    choices:
+      - "0.5"
+      - "1"
+      - "0.25"
+      - "2"
+    answer: 0
+    explain: "0.5²·1 + 0.5²·1 = 0.5. The variance-preserving mix √0.5·x0 + √0.5·ε keeps it at 1."
+  - id: q4
+    type: mcq
+    prompt: "What is a large language model trained to do?"
+    choices:
+      - "Predict the next token given the tokens before it, with a cross-entropy loss"
+      - "Classify whole documents into labelled topics"
+      - "Reconstruct its input through a bottleneck"
+      - "Remove noise from a corrupted sentence in T steps"
+    answer: 0
+    explain: "Pages 74–75: given a sequence of tokens, predict the next one, and update the parameters from the cross-entropy of that prediction."
+  - id: q5
+    type: short
+    prompt: "In the lesson's FGSM example (w = (2, −1), x = (0.5, 0.5), y = 1, ε = 0.3), what is the first value of x_adv?"
+    answer: ["0.2", ".2"]
+    explain: "The gradient's first value is −0.755, whose sign is −1, so 0.5 − 0.3 = 0.2."

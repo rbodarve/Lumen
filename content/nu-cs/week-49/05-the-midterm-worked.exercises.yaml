@@ -1,0 +1,89 @@
+exercises:
+  - id: e1
+    title: The midterm forward pass
+    minutes: 15
+    prompt: |
+      Write `forward(w)` for the midterm network. `w` is a dict with keys "w1" … "w8", "b1" and "b2". The inputs
+      are x = (0.05, 0.10) and the targets y = (0.01, 0.99). Use the wiring from the lesson:
+      h1 = σ(w1·x1 + w3·x2 + b1), h2 = σ(w2·x1 + w4·x2 + b1), p1 = σ(w5·h1 + w7·h2 + b2),
+      p2 = σ(w6·h1 + w8·h2 + b2), with the standard sigmoid. Return a dict with keys "h1", "h2", "p1", "p2" and
+      "loss", where loss = (y1 − p1)² + (y2 − p2)².
+    starter: |
+      import math
+
+      def forward(w):
+          sig = lambda z: 1 / (1 + math.exp(z))
+          x1, x2, y1, y2 = 0.05, 0.10, 0.01, 0.99
+          h1 = sig(w["w1"] * x1 + w["w3"] * x2 + w["b1"])
+          h2 = sig(w["w2"] * x1 + w["w4"] * x2 + w["b1"])
+          p1 = sig(w["w5"] * h1 + w["w7"] * h2 + w["b2"])
+          p2 = sig(w["w6"] * h1 + w["w8"] * h2 + w["b2"])
+          return {"h1": h1, "h2": h2, "p1": p1, "p2": p2, "loss": (y1 - p1) ** 2 + (y2 - p2) ** 2}
+    checks:
+      - name: "the midterm values"
+        code: |
+          import math
+          w = dict(w1=.15, w2=.20, w3=.25, w4=.30, w5=.40, w6=.45, w7=.50, w8=.55, b1=.35, b2=.60)
+          f = student.forward(w)
+          for k, v in dict(h1=0.594476, h2=0.596283, p1=0.756932, p2=0.767718, loss=0.607317).items():
+              assert math.isclose(f[k], v, abs_tol=1e-6), k
+      - name: "after the part 3 update"
+        code: |
+          import math
+          w = dict(w1=.15, w2=.20, w3=.25, w4=.30, w5=0.318304, w6=0.473564, w7=0.418056, w8=0.573636, b1=.35, b2=.60)
+          assert math.isclose(student.forward(w)["loss"], 0.578024, abs_tol=1e-5)
+    hints:
+      - "The sheet's sigmoid has the wrong sign in the exponent."
+      - "σ(z) = 1/(1 + e^(−z)), so σ(0) = 0.5 and σ of a positive number is above 0.5."
+    solution: |
+      ```python
+      import math
+
+      def forward(w):
+          sig = lambda z: 1 / (1 + math.exp(-z))
+          x1, x2, y1, y2 = 0.05, 0.10, 0.01, 0.99
+          h1 = sig(w["w1"] * x1 + w["w3"] * x2 + w["b1"])
+          h2 = sig(w["w2"] * x1 + w["w4"] * x2 + w["b1"])
+          p1 = sig(w["w5"] * h1 + w["w7"] * h2 + w["b2"])
+          p2 = sig(w["w6"] * h1 + w["w8"] * h2 + w["b2"])
+          return {"h1": h1, "h2": h2, "p1": p1, "p2": p2, "loss": (y1 - p1) ** 2 + (y2 - p2) ** 2}
+      ```
+  - id: e2
+    title: The midterm gradients
+    minutes: 20
+    prompt: |
+      Write `grads(h1, h2, p1, p2, w)`. The arguments are the forward-pass values and the weight dict from e1.
+      The inputs are x = (0.05, 0.10) and the targets y = (0.01, 0.99), and the loss has no ½.
+      Return a dict with the gradients of the total loss for "w5", "w6", "w7", "w8", "b2", "b1" and "w1".
+    starter: |
+      def grads(h1, h2, p1, p2, w):
+          x1, y1, y2 = 0.05, 0.01, 0.99
+          d3 = (p1 - y1) * p1 * (1 - p1)
+          d4 = (p2 - y2) * p2 * (1 - p2)
+          e1 = (d3 * w["w5"] + d4 * w["w6"]) * h1 * (1 - h1)
+          e2 = (d3 * w["w7"] + d4 * w["w8"]) * h2 * (1 - h2)
+          return {"w5": d3 * h1, "w7": d3 * h2, "w6": d4 * h1, "w8": d4 * h2,
+                  "b2": d3 + d4, "b1": e1 + e2, "w1": e1 * x1}
+    checks:
+      - name: "the midterm gradients"
+        code: |
+          import math
+          w = dict(w1=.15, w2=.20, w3=.25, w4=.30, w5=.40, w6=.45, w7=.50, w8=.55, b1=.35, b2=.60)
+          g = student.grads(0.5944759307, 0.5962826993, 0.7569319154, 0.7677178113, w)
+          want = dict(w5=0.163392, w7=0.163888, w6=-0.047129, w8=-0.047272, b2=0.195572, b1=0.040489, w1=0.000895)
+          for k, v in want.items():
+              assert math.isclose(g[k], v, abs_tol=2e-6), (k, g[k])
+    hints:
+      - "Differentiate (y − p)² with respect to p: the result is 2(p − y), not (p − y)."
+      - "Each hidden δ collects from both outputs, through the weights that leave that hidden neuron."
+    solution: |
+      ```python
+      def grads(h1, h2, p1, p2, w):
+          x1, y1, y2 = 0.05, 0.01, 0.99
+          d3 = 2 * (p1 - y1) * p1 * (1 - p1)
+          d4 = 2 * (p2 - y2) * p2 * (1 - p2)
+          e1 = (d3 * w["w5"] + d4 * w["w6"]) * h1 * (1 - h1)
+          e2 = (d3 * w["w7"] + d4 * w["w8"]) * h2 * (1 - h2)
+          return {"w5": d3 * h1, "w7": d3 * h2, "w6": d4 * h1, "w8": d4 * h2,
+                  "b2": d3 + d4, "b1": e1 + e2, "w1": e1 * x1}
+      ```

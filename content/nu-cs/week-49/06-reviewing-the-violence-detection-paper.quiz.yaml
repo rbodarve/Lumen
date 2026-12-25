@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "GRU reaches training loss 0.0008 and validation loss 0.3754. What does that gap show?"
+    choices:
+      - "Overfitting: the model fits the training clips far better than unseen clips"
+      - "Underfitting: the model is too small"
+      - "A bug: validation loss can never exceed training loss"
+      - "Data leakage between training and validation"
+    answer: 0
+    explain: "Near-zero training loss with a much higher validation loss is the classic overfitting pattern, even with dropout and L2."
+  - id: q2
+    type: mcq
+    prompt: "GRU scores 94.38% and TSM 94.25% on an assumed 400 validation clips. What can you conclude?"
+    choices:
+      - "Nothing: the 0.13-point gap is far below two standard errors of the difference (about 3.3 points)"
+      - "GRU is better, because its accuracy is higher"
+      - "TSM is better, because its validation loss is higher"
+      - "Both are worse than the base model"
+    answer: 0
+    explain: "Each accuracy has a standard error of about 1.15 points at n = 400, so a 0.13-point gap is noise."
+  - id: q3
+    type: mcq
+    prompt: "The paper says all variants were trained under identical settings. What does Table I show?"
+    choices:
+      - "Different batch sizes, epochs, input sizes and L2 strengths across the variants"
+      - "The same settings for all four, as claimed"
+      - "Different optimizers for each variant"
+      - "Different loss functions for each variant"
+    answer: 0
+    explain: "Batch 16/8/4/8, epochs 50/30/20/30, input 224 for the base and 128 for the rest, L2 0.0005 vs 0.001. Optimizer (Adam, 1e-4) and loss (BCE) are the same."
+  - id: q4
+    type: mcq
+    prompt: "Why must video windows be split by video rather than at random?"
+    choices:
+      - "Windows from one video are near-duplicates; splitting them across sets inflates validation accuracy"
+      - "A random split is too slow for 2,000 clips"
+      - "A random split changes the class labels"
+      - "Keras cannot train on windows from a random split"
+    answer: 0
+    explain: "If the same video appears on both sides, the model is partly scored on footage it already trained on. That is leakage."
+  - id: q5
+    type: short
+    prompt: "What is the standard error, in percentage points, of a 97.70% accuracy measured on 400 clips? Give 2 decimals."
+    answer: ["0.75", ".75"]
+    explain: "√(0.977·0.023/400) = 0.0075, i.e. 0.75 points."

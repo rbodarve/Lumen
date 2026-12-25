@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Output δ for a sigmoid output with loss (y − p̂)²"
+    back: "δ = 2(p̂ − y)·p̂(1 − p̂). With a ½ in the loss, the 2 disappears."
+  - id: c2
+    front: "Gradient of a weight"
+    back: "The δ of the neuron the weight feeds × the activation the weight carries. Example: ∂L/∂w5 = δ3·h1."
+  - id: c3
+    front: "Gradient at a hidden neuron with two outgoing weights"
+    back: "Sum over both outputs: ∂L/∂h1 = δ3·w5 + δ4·w6. Then multiply by σ′ to get δ_h1."
+  - id: c4
+    front: "Shared bias gradient"
+    back: "A bias that feeds several neurons collects the sum of their δs: ∂L/∂b2 = δ3 + δ4."
+  - id: c5
+    front: "Rubric 'Completeness': five items a paper must report"
+    back: "Class distribution, exploratory analysis, preprocessing, parameter count, and accuracy, precision, recall and F1, compared across configurations."

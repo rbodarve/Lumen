@@ -1,0 +1,88 @@
+exercises:
+  - id: e1
+    title: Can two validation accuracies be told apart?
+    minutes: 15
+    prompt: |
+      Write `accuracy_se(acc, n)`, the standard error √(acc·(1 − acc)/n) of an accuracy measured on n examples
+      (acc is a fraction, e.g. 0.977). Then write `distinguishable(acc1, acc2, n)`, which returns True when
+      |acc1 − acc2| is larger than 2·√(se1² + se2²), and False otherwise.
+    starter: |
+      import math
+
+      def accuracy_se(acc, n):
+          return acc * (1 - acc) / n
+
+      def distinguishable(acc1, acc2, n):
+          return abs(acc1 - acc2) > 2 * (accuracy_se(acc1, n) + accuracy_se(acc2, n))
+    checks:
+      - name: "standard errors at n = 400"
+        code: |
+          import math
+          assert math.isclose(student.accuracy_se(0.977, 400), 0.0074953, abs_tol=1e-6)
+          assert math.isclose(student.accuracy_se(0.5, 100), 0.05, abs_tol=1e-9)
+      - name: "the paper's comparisons"
+        code: |
+          assert student.distinguishable(0.9770, 0.9438, 400) is True
+          assert student.distinguishable(0.9438, 0.9425, 400) is False
+          assert student.distinguishable(0.9770, 0.9438, 100) is False
+    hints:
+      - "The standard error has a square root; without it the number is a variance."
+      - "Add the two variances (se²), then take the square root once."
+    solution: |
+      ```python
+      import math
+
+      def accuracy_se(acc, n):
+          return math.sqrt(acc * (1 - acc) / n)
+
+      def distinguishable(acc1, acc2, n):
+          se = math.sqrt(accuracy_se(acc1, n) ** 2 + accuracy_se(acc2, n) ** 2)
+          return abs(acc1 - acc2) > 2 * se
+      ```
+  - id: e2
+    title: Split windows by video
+    minutes: 20
+    prompt: |
+      Each training example is an 8-frame window, and `video_ids[i]` names the video that window i came from.
+      Write `split_by_video(video_ids, val_frac, seed)`. It picks round(val_frac × number of distinct videos)
+      videos at random (use `np.random.default_rng(seed)`), puts every window of those videos in validation, and
+      puts every other window in training. Return (train_idx, val_idx) as sorted numpy integer arrays.
+    starter: |
+      import numpy as np
+
+      def split_by_video(video_ids, val_frac, seed):
+          rng = np.random.default_rng(seed)
+          idx = rng.permutation(len(video_ids))
+          k = round(val_frac * len(video_ids))
+          return np.sort(idx[k:]), np.sort(idx[:k])
+    checks:
+      - name: "no video on both sides"
+        code: |
+          import numpy as np
+          ids = np.repeat(np.arange(50), 6)
+          tr, va = student.split_by_video(ids, 0.2, 0)
+          assert set(ids[tr]).isdisjoint(set(ids[va]))
+          assert len(set(ids[va])) == 10
+          assert np.array_equal(np.sort(np.concatenate([tr, va])), np.arange(len(ids)))
+      - name: "videos with different window counts"
+        code: |
+          import numpy as np
+          ids = np.array(["a", "a", "b", "c", "c", "c", "d", "e", "e", "f"])
+          tr, va = student.split_by_video(ids, 0.5, 1)
+          assert set(ids[tr]).isdisjoint(set(ids[va]))
+          assert len(set(ids[va])) == 3 and len(set(ids[tr])) == 3
+          assert list(tr) == sorted(tr) and list(va) == sorted(va)
+    hints:
+      - "np.unique(video_ids) gives the distinct videos; permute those, not the windows."
+      - "np.isin(video_ids, chosen) marks the windows of the chosen videos."
+    solution: |
+      ```python
+      import numpy as np
+
+      def split_by_video(video_ids, val_frac, seed):
+          video_ids = np.asarray(video_ids)
+          videos = np.random.default_rng(seed).permutation(np.unique(video_ids))
+          chosen = videos[:round(val_frac * len(videos))]
+          in_val = np.isin(video_ids, chosen)
+          return np.flatnonzero(~in_val), np.flatnonzero(in_val)
+      ```
