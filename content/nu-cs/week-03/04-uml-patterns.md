@@ -82,7 +82,7 @@ library. The 1994 "Gang of Four" catalogue sorts them into three families:
 You have already used two: **Template Method** (lesson 3) and **Visitor** (double dispatch). The
 `AuditedAccount` in lesson 1 was a **Decorator**.
 
-### Factory Method: hide which class gets created
+### Factory: hide which class gets created
 
 ```java
 interface Notifier { void send(String msg); }
@@ -97,6 +97,10 @@ static Notifier notifierFor(String channel) {      // callers never write 'new E
     };
 }
 ```
+
+Strictly, this static method is a **simple factory**. The Gang of Four **Factory Method** puts the
+creation step in an overridable method instead: an abstract `Notifier createNotifier()` in a base class,
+and each subclass returns its own kind. Both hide the concrete class from the caller.
 
 ### Singleton: exactly one instance
 

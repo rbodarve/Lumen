@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "What is the difference between `df.loc[0]` and `df.iloc[0]`?"
     choices:
-      - "None"
+      - "None; both select the first row"
       - "loc selects by index label, iloc by integer position"
       - "loc selects columns, iloc selects rows"
-      - "iloc is deprecated"
+      - "iloc is deprecated; loc replaced it in pandas 2"
     answer: 1
     explain: "They agree only when the index is 0, 1, 2, ... After sorting or filtering, they can differ."
 

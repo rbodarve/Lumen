@@ -40,6 +40,6 @@ questions:
   - id: q6
     type: mcq
     prompt: "Which Python feature is closest to a Java record?"
-    choices: ["A dict", "@dataclass(frozen=True)", "A tuple of strings", "A module"]
+    choices: ["A dict with fixed keys", "@dataclass(frozen=True)", "A tuple of strings", "A module of constants"]
     answer: 1
     explain: "A frozen dataclass generates __init__, __eq__ and __repr__ and forbids changing the fields."

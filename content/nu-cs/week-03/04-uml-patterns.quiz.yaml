@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "In a UML class box, what does `- salary: double` mean?"
     choices:
-      - "A public method returning double"
+      - "A public method named salary that returns a double"
       - "A private attribute named salary of type double"
-      - "A protected attribute"
-      - "A deleted attribute"
+      - "A protected attribute named salary of type double"
+      - "An attribute removed from the class since the last version"
     answer: 1
     explain: "- means private, + public, # protected, ~ package."
 
@@ -35,10 +35,10 @@ questions:
     type: mcq
     prompt: "Why are Singletons often discouraged?"
     choices:
-      - "Java does not support them"
-      - "They act as hidden global state and make testing and replacement harder"
-      - "They use too much memory"
-      - "They cannot have methods"
+      - "Java has no way to stop a second instance being created"
+      - "They act as hidden global state and make testing harder"
+      - "They keep their memory until the program exits, a leak"
+      - "An enum Singleton cannot have methods, only constants"
     answer: 1
     explain: "Passing dependencies in explicitly usually gives cleaner, more testable code."
 

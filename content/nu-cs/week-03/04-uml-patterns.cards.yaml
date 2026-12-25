@@ -13,7 +13,7 @@ cards:
     back: "Creational (object creation), structural (composition of classes/objects), behavioural (interaction and responsibility)."
   - id: c5
     front: "Factory Method"
-    back: "A method decides which concrete class to create; callers depend only on the interface."
+    back: "Subclasses override a creation method to decide which concrete class to make; callers depend only on the interface. A static method with a switch is the simpler cousin, a simple factory."
   - id: c6
     front: "Strategy"
     back: "Interchangeable algorithms behind one interface, chosen at run time (often a lambda in Java)."

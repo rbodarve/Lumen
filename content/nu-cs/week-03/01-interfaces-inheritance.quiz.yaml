@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "What does a class inherit when it `implements` an interface?"
     choices:
-      - "The interface's instance fields"
-      - "A contract: method signatures it must provide (plus any default methods)"
-      - "The interface's constructor"
-      - "Nothing"
+      - "The interface's instance fields, copied into each object"
+      - "A contract: methods it must provide, plus any default methods"
+      - "The interface's constructor, which runs before the class's own"
+      - "Nothing; implements is only a label for documentation"
     answer: 1
     explain: "Interfaces carry no instance state or constructors. They define what implementers must do."
 
@@ -21,10 +21,10 @@ questions:
     type: mcq
     prompt: "What is the fragile base class problem?"
     choices:
-      - "Base classes cannot be changed after compilation"
-      - "Changes inside a parent class can break subclasses that depend on its internals"
-      - "Interfaces break when a class implements two of them"
-      - "Abstract classes cannot have constructors"
+      - "Base classes cannot be changed once a subclass is compiled"
+      - "Changes inside a parent class can break subclasses that rely on them"
+      - "Interfaces break when one class implements two of them at once"
+      - "Abstract base classes crash if they declare a constructor"
     answer: 1
     explain: "Implementation inheritance couples subclasses to the parent's internal behaviour, not just its contract."
 

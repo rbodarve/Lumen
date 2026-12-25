@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "Why does a mutable `Square extends Rectangle` violate LSP?"
     choices:
-      - "Squares have fewer fields"
-      - "setWidth on a Square also changes the height, breaking what Rectangle callers rely on"
-      - "Java forbids overriding setters"
-      - "A square is not a rectangle mathematically"
+      - "Square has fewer fields, so Rectangle methods read garbage"
+      - "Square's setWidth also changes the height, which callers do not expect"
+      - "Java forbids overriding setter methods in a subclass"
+      - "A square is not a rectangle in mathematics, so the is-a fails"
     answer: 1
     explain: "Code that sets width 5 and height 4 expects area 20. A Square gives 16."
 
@@ -36,10 +36,10 @@ questions:
     type: mcq
     prompt: "What does `sealed interface Shape permits Circle, Rect` give you?"
     choices:
-      - "Faster method calls"
-      - "Only Circle and Rect may implement Shape, so a switch over Shape can be checked for completeness"
-      - "Shape objects become immutable"
-      - "Shape can no longer be used polymorphically"
+      - "Faster method calls, because the JVM can inline every Shape method"
+      - "Only Circle and Rect may implement Shape, so a switch can be checked for all cases"
+      - "Every Shape object becomes immutable, like a record"
+      - "Shape can no longer be used polymorphically, only through casts"
     answer: 1
     explain: "With a closed set of subtypes, a pattern switch needs no default, and a missing case is a compile error."
 
@@ -47,9 +47,9 @@ questions:
     type: mcq
     prompt: "What does `if (s instanceof Circle c)` do?"
     choices:
-      - "Creates a new Circle"
-      - "Tests the type and, if it matches, binds s to the variable c already cast to Circle"
-      - "Throws ClassCastException if s is not a Circle"
-      - "Compares s with c using equals"
+      - "Creates a new Circle c and copies the fields of s into it"
+      - "Tests the type and, if it matches, binds s to c, already cast to Circle"
+      - "Casts s to Circle, and throws ClassCastException if it is not one"
+      - "Compares s with an existing variable c using equals"
     answer: 1
     explain: "Pattern matching for instanceof (Java 16+) combines the test and the cast."

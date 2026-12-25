@@ -16,10 +16,10 @@ questions:
     type: mcq
     prompt: "In the Visitor pattern, why does `Circle.accept(v)` call `v.visit(this)` in every class instead of once in a parent?"
     choices:
-      - "To save memory"
-      - "Inside Circle, `this` has the static type Circle, so the compiler picks visit(Circle)"
-      - "Java forbids inherited accept methods"
-      - "It makes the visitor run in parallel"
+      - "To save memory, because each class then needs no visitor field"
+      - "Inside Circle, `this` has the static type Circle, so visit(Circle) is chosen"
+      - "Java forbids a subclass to inherit a generic method like accept"
+      - "So that the visitor can run on all shapes in parallel threads"
     answer: 1
     explain: "Written once in a parent, `this` would be typed as the parent and the wrong overload would be chosen."
 
@@ -27,10 +27,10 @@ questions:
     type: mcq
     prompt: "What does `final` on a template method achieve?"
     choices:
-      - "Subclasses must override it"
-      - "Subclasses cannot change the order of steps, only the steps they are allowed to override"
-      - "The method runs faster"
-      - "The class cannot be subclassed"
+      - "Every subclass must override it with its own version"
+      - "Subclasses cannot change the order of steps, only the steps themselves"
+      - "The method runs faster because it is resolved at compile time"
+      - "The class that declares it can no longer be subclassed"
     answer: 1
     explain: "The skeleton stays fixed. The abstract or overridable steps vary."
 
