@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "sessionStorage versus HttpOnly cookie for a token"
+    back: "sessionStorage: readable by any page script (XSS steals it). HttpOnly cookie: unreadable by scripts, but needs CSRF protection (SameSite)."
+  - id: c2
+    front: "Guide 4 logout removes the token from sessionStorage. Is the token now invalid?"
+    back: "No. It stays valid on the server until it expires (30 days); copies keep working."
+  - id: c3
+    front: "Why does a refresh send a logged-in user to /login in Guide 4?"
+    back: "currentUser starts as null and is filled in useEffect, which runs after the first render, when the route guards already redirected."
+  - id: c4
+    front: "Fix for the refresh bug"
+    back: "useState(() => JSON.parse(sessionStorage.getItem('user')) or null): read storage during the first render."
+  - id: c5
+    front: "What do Guide 4's Edit and Delete buttons get from the backend?"
+    back: "404 'Route not found': PUT and DELETE /api/blog/:id are only commented-out placeholders."

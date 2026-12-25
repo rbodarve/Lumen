@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A team scores 4, 4, 4, 4 and 3. Which band?"
+    choices:
+      - "Proficient (19)"
+      - "Exceptional"
+      - "Satisfactory"
+      - "Needs Improvement"
+    answer: 0
+    explain: "Exceptional requires all 20 points."
+  - id: q2
+    type: mcq
+    prompt: "Where does server hardening earn credit, given that no rubric row names it?"
+    choices:
+      - "Through documentation completeness and encryption in transit, made explicit by linking to threat IDs"
+      - "Nowhere, so skip it"
+      - "Only in the peer evaluation"
+      - "Only in the reflection"
+    answer: 0
+    explain: "It is a required section; connect it to the scored rows."
+  - id: q3
+    type: mcq
+    prompt: "The post-remediation ZAP scan shows an alert that the initial scan did not. What should the report do?"
+    choices:
+      - "List it as new, explain its cause, and fix or justify it"
+      - "Omit it"
+      - "Rerun ZAP until it disappears"
+      - "Count it as fixed"
+    answer: 0
+    explain: "Showing that you noticed regressions is strong evidence."
+  - id: q4
+    type: mcq
+    prompt: "Why run both ZAP scans with the same scope and login?"
+    choices:
+      - "So the difference reflects your fixes, not a change in what was scanned"
+      - "ZAP requires it"
+      - "To make the report shorter"
+      - "Logged-in scans are always faster"
+    answer: 0
+    explain: "Otherwise fixed and new alerts cannot be attributed."
+  - id: q5
+    type: short
+    prompt: "What is the maximum total on the course project rubric?"
+    answer: ["20", "twenty"]
+    explain: "Five components at 0-4 each."

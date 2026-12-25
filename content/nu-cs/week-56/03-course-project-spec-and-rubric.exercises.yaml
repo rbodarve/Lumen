@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: Score and band
+    minutes: 10
+    prompt: |
+      Write `band(scores)` where `scores` is a dict of five component scores (0-4 each). Return `(total, label)` with the
+      labels "Exceptional" (20), "Proficient" (16-19), "Satisfactory" (12-15), "Needs Improvement" (8-11) and
+      "Unsatisfactory" (0-7). Raise ValueError if there are not exactly five scores or any score is outside 0-4.
+    starter: |
+      def band(scores):
+          total = sum(scores.values())
+          return total, "Proficient"
+    checks:
+      - name: "One 3 drops you out of Exceptional"
+        code: |
+          s = {"coding": 4, "development": 4, "testing": 4, "documentation": 4, "presentation": 4}
+          assert student.band(s) == (20, "Exceptional")
+          s["presentation"] = 3
+          assert student.band(s) == (19, "Proficient")
+          assert student.band(dict.fromkeys("abcde", 2)) == (10, "Needs Improvement")
+          assert student.band(dict.fromkeys("abcde", 1)) == (5, "Unsatisfactory")
+      - name: "Invalid input"
+        code: |
+          for bad in [{"a": 4, "b": 4, "c": 4, "d": 4}, dict(a=5, b=4, c=4, d=4, e=4)]:
+              try:
+                  student.band(bad)
+                  raise AssertionError("expected ValueError")
+              except ValueError:
+                  pass
+    hints:
+      - "Check the thresholds from the top down: 20, then 16, 12, 8."
+    solution: |
+      ```python
+      def band(scores):
+          if len(scores) != 5 or any(not 0 <= v <= 4 for v in scores.values()):
+              raise ValueError("need five scores between 0 and 4")
+          total = sum(scores.values())
+          for low, label in [(20, "Exceptional"), (16, "Proficient"), (12, "Satisfactory"), (8, "Needs Improvement")]:
+              if total >= low:
+                  return total, label
+          return total, "Unsatisfactory"
+      ```
+  - id: e2
+    title: Compare two ZAP scans
+    minutes: 15
+    prompt: |
+      Each scan is a list of `(alert_name, risk)` pairs, risk one of "High", "Medium", "Low", "Informational". Write
+      `compare(initial, post)` returning a dict with keys "fixed" (in initial, not in post), "open" (in both) and
+      "new" (in post, not in initial), each a list of alert names sorted by risk (High first) then by name.
+      Compare by alert name.
+    starter: |
+      def compare(initial, post):
+          return {"fixed": [], "open": [], "new": []}
+    checks:
+      - name: "Hardening the blog"
+        code: |
+          initial = [("Content Security Policy (CSP) Header Not Set", "Medium"), ("Missing Anti-clickjacking Header", "Medium"),
+                     ("Server Leaks Information via X-Powered-By", "Low"), ("Cross-Domain Misconfiguration", "Medium"),
+                     ("Information Disclosure - Suspicious Comments", "Informational")]
+          post = [("Information Disclosure - Suspicious Comments", "Informational"), ("Cookie without SameSite Attribute", "Low")]
+          r = student.compare(initial, post)
+          assert r["fixed"] == ["Content Security Policy (CSP) Header Not Set", "Cross-Domain Misconfiguration",
+                                "Missing Anti-clickjacking Header", "Server Leaks Information via X-Powered-By"]
+          assert r["open"] == ["Information Disclosure - Suspicious Comments"]
+          assert r["new"] == ["Cookie without SameSite Attribute"]
+    hints:
+      - "A rank dict {'High': 0, 'Medium': 1, 'Low': 2, 'Informational': 3} gives the sort key."
+    solution: |
+      ```python
+      RANK = {"High": 0, "Medium": 1, "Low": 2, "Informational": 3}
+
+      def compare(initial, post):
+          a, b = dict(initial), dict(post)
+          def order(names, risks):
+              return sorted(names, key=lambda n: (RANK[risks[n]], n))
+          return {"fixed": order(a.keys() - b.keys(), a),
+                  "open": order(a.keys() & b.keys(), b),
+                  "new": order(b.keys() - a.keys(), b)}
+      ```

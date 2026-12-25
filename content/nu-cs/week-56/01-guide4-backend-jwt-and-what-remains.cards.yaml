@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "The three parts of an HS256 JWT"
+    back: "base64url header . base64url payload . base64url HMAC-SHA256 of the first two with the secret."
+  - id: c2
+    front: "Is a JWT payload confidential?"
+    back: "No. base64url is an encoding; anyone with the token can read the ID and role. It is signed, not encrypted."
+  - id: c3
+    front: "What does Guide 4's protect middleware do?"
+    back: "Verifies the Bearer token, loads the user from the database without the password, returns 401 if invalid or missing."
+  - id: c4
+    front: "Why is a fallback JWT secret in code dangerous?"
+    back: "Anyone who reads the code can sign tokens the server accepts. Refuse to start without a real secret instead."
+  - id: c5
+    front: "Guide 4 imports express-async-handler. What happens with the guide's package.json?"
+    back: "It is not listed, so the server fails at startup with a module-not-found error."

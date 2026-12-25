@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "The five course-project rubric components"
+    back: "Secure coding practices; secure web app development; security testing and vulnerability assessment; documentation; presentation. Each 0-4, total 20."
+  - id: c2
+    front: "Course-project bands"
+    back: "Exceptional 20, Proficient 16-19, Satisfactory 12-15, Needs Improvement 8-11, Unsatisfactory 0-7."
+  - id: c3
+    front: "Which required sections have no rubric row of their own?"
+    back: "Server hardening and the threat model. Link them to scored rows with threat IDs."
+  - id: c4
+    front: "Three outcomes when comparing an initial and a post ZAP scan"
+    back: "Fixed, still open (accepted with a reason, or not), and new since the fixes."
+  - id: c5
+    front: "Why scan with a logged-in session?"
+    back: "An authenticated scan reaches protected pages and finds far more than an anonymous one."

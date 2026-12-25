@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A student puts the user's email and role in the JWT payload. Who can read them?"
+    choices:
+      - "Anyone who has the token"
+      - "Only the server"
+      - "Only someone with JWT_SECRET"
+      - "Nobody; JWTs are encrypted"
+    answer: 0
+    explain: "The payload is base64url-encoded, not encrypted."
+  - id: q2
+    type: mcq
+    prompt: "JWT_SECRET is unset, so the server uses the fallback from the guide. What can an attacker do?"
+    choices:
+      - "Sign tokens for any user ID, including an admin's"
+      - "Nothing, because tokens expire"
+      - "Only read posts"
+      - "Change the database password"
+    answer: 0
+    explain: "The fallback secret is public, so signatures prove nothing."
+  - id: q3
+    type: mcq
+    prompt: "Which Guide 4 change closes Guide 3's comment-impersonation hole?"
+    choices:
+      - "The comment author comes from req.user, set by protect"
+      - "CORS allows only localhost:3000"
+      - "Tokens last 30 days"
+      - "Posts are sorted by date"
+    answer: 0
+    explain: "The server, not the request body, names the author."
+  - id: q4
+    type: mcq
+    prompt: "POST /api/comments with postId 'abc' (not a valid ObjectId). What happens with Guide 4's code in development?"
+    choices:
+      - "Mongoose throws; Express's default handler returns an HTML error with a stack trace"
+      - "A 404 JSON message"
+      - "The comment is saved under 'abc'"
+      - "A 401"
+    answer: 0
+    explain: "Validate the ID first, as getPostById does."
+  - id: q5
+    type: short
+    prompt: "Which npm package does commentController.js import that the guide's package.json does not list?"
+    answer: ["express-async-handler"]
+    explain: "The server fails at startup until it is installed or removed."

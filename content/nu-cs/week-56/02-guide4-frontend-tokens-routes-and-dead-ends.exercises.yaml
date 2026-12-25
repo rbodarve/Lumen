@@ -1,0 +1,77 @@
+exercises:
+  - id: e1
+    title: Model the first render
+    minutes: 10
+    prompt: |
+      Model App.js on a page reload. Write `first_render_route(path, stored_user, lazy)`: `stored_user` is the user dict
+      in sessionStorage (or None); with `lazy=False` the first render sees no user (state starts as None), with
+      `lazy=True` it sees `stored_user`. Return where the first render ends up: "/login" if the path is protected
+      ("/home", "/posts/...", "/dashboard", "/admin/...") and no user is seen; "403" if the path is "/dashboard" or
+      starts with "/admin" and the user's role is not "admin"; otherwise the path itself.
+    starter: |
+      def first_render_route(path, stored_user, lazy):
+          return path
+    checks:
+      - name: "Without the lazy initialiser every refresh goes to /login"
+        code: |
+          admin = {"role": "admin"}
+          assert student.first_render_route("/dashboard", admin, lazy=False) == "/login"
+          assert student.first_render_route("/posts/42", {"role": "user"}, lazy=False) == "/login"
+      - name: "With it, the user stays"
+        code: |
+          assert student.first_render_route("/dashboard", {"role": "admin"}, lazy=True) == "/dashboard"
+          assert student.first_render_route("/admin/posts/list", {"role": "user"}, lazy=True) == "403"
+          assert student.first_render_route("/home", None, lazy=True) == "/login"
+          assert student.first_render_route("/login", None, lazy=False) == "/login"
+    hints:
+      - "Compute `user = stored_user if lazy else None` first."
+    solution: |
+      ```python
+      def first_render_route(path, stored_user, lazy):
+          user = stored_user if lazy else None
+          admin_path = path == "/dashboard" or path.startswith("/admin")
+          protected = admin_path or path == "/home" or path.startswith("/posts/")
+          if protected and user is None:
+              return "/login"
+          if admin_path and user.get("role") != "admin":
+              return "403"
+          return path
+      ```
+  - id: e2
+    title: Frontend calls without a backend route
+    minutes: 15
+    prompt: |
+      `routes` is a list of `(method, pattern)` the backend defines, where a pattern segment starting with ":" matches
+      any one non-empty segment. `calls` is a list of `(method, path)` the frontend makes. Write
+      `unmatched(calls, routes)` returning, in call order without duplicates, the calls that no route matches
+      (method and every segment must match).
+    starter: |
+      def unmatched(calls, routes):
+          return [c for c in calls if c not in routes]
+    checks:
+      - name: "Guide 4's blog API"
+        code: |
+          routes = [("GET", "/api/blog"), ("POST", "/api/blog"), ("GET", "/api/blog/:id"),
+                    ("POST", "/api/comments"), ("GET", "/api/comments/:postId"), ("GET", "/api/users")]
+          calls = [("GET", "/api/blog"), ("GET", "/api/blog/693a"), ("PUT", "/api/blog/693a"),
+                   ("DELETE", "/api/blog/693a"), ("GET", "/api/comments/693a"), ("DELETE", "/api/blog/693a")]
+          assert student.unmatched(calls, routes) == [("PUT", "/api/blog/693a"), ("DELETE", "/api/blog/693a")]
+      - name: "Segment counts must agree"
+        code: |
+          assert student.unmatched([("GET", "/api/blog/1/2")], [("GET", "/api/blog/:id")]) == [("GET", "/api/blog/1/2")]
+    hints:
+      - "Split on '/', compare lengths, then compare segment by segment."
+    solution: |
+      ```python
+      def _matches(pattern, path):
+          p, q = pattern.split("/"), path.split("/")
+          return len(p) == len(q) and all(a == b or (a.startswith(":") and b) for a, b in zip(p, q))
+
+      def unmatched(calls, routes):
+          out = []
+          for method, path in calls:
+              ok = any(m == method and _matches(pat, path) for m, pat in routes)
+              if not ok and (method, path) not in out:
+                  out.append((method, path))
+          return out
+      ```

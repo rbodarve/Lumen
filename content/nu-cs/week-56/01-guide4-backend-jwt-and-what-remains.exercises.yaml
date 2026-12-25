@@ -1,0 +1,97 @@
+exercises:
+  - id: e1
+    title: Sign and verify an HS256 token
+    minutes: 20
+    prompt: |
+      Implement the JWT format with the standard library. `b64url(data)` returns the URL-safe base64 of the bytes
+      without "=" padding, as a string. `sign(payload, secret)` builds the header `{"alg":"HS256","typ":"JWT"}` and the
+      payload, each as compact JSON (`json.dumps(..., separators=(",", ":"))`), joins their b64url forms with ".",
+      and appends "." plus the b64url HMAC-SHA256 of that string with the secret (both UTF-8).
+      `verify(token, secret)` returns the payload dict if the signature matches (use `hmac.compare_digest`),
+      otherwise None. The checks forge an admin token with the guide's fallback secret.
+    starter: |
+      import base64, json
+
+      def b64url(data):
+          return base64.b64encode(data).decode()
+
+      def sign(payload, secret):
+          return ""
+
+      def verify(token, secret):
+          return None
+    checks:
+      - name: "Matches a token from the guide's fallback secret"
+        code: |
+          t = student.sign({"id": "6930080c", "role": "admin"}, "insecure-test-secret")
+          assert t == "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzAwODBjIiwicm9sZSI6ImFkbWluIn0.3exqZ36RGl1Bkno_3IUBMdNQL2VzzOxUrUyF7gepcik"
+          assert student.verify(t, "insecure-test-secret") == {"id": "6930080c", "role": "admin"}
+      - name: "Wrong secret or changed payload fails"
+        code: |
+          t = student.sign({"id": "u1", "role": "user"}, "k" * 32)
+          assert student.verify(t, "k" * 31) is None
+          h, p, s = t.split(".")
+          evil = student.b64url(b'{"id":"u1","role":"admin"}')
+          assert student.verify(f"{h}.{evil}.{s}", "k" * 32) is None
+    hints:
+      - "`base64.urlsafe_b64encode(data).rstrip(b'=').decode()`. To decode the payload, add back `'=' * (-len(p) % 4)`."
+    solution: |
+      ```python
+      import base64, hashlib, hmac, json
+
+      def b64url(data):
+          return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+      def _compact(obj):
+          return json.dumps(obj, separators=(",", ":")).encode()
+
+      def _sig(signing_input, secret):
+          return b64url(hmac.new(secret.encode(), signing_input.encode(), hashlib.sha256).digest())
+
+      def sign(payload, secret):
+          head = b64url(_compact({"alg": "HS256", "typ": "JWT"})) + "." + b64url(_compact(payload))
+          return head + "." + _sig(head, secret)
+
+      def verify(token, secret):
+          h, p, s = token.split(".")
+          if not hmac.compare_digest(_sig(h + "." + p, secret), s):
+              return None
+          return json.loads(base64.urlsafe_b64decode(p + "=" * (-len(p) % 4)))
+      ```
+  - id: e2
+    title: Anyone can read a JWT
+    minutes: 10
+    prompt: |
+      Write `peek(token)` that returns the payload of any JWT as a dict without checking the signature, and
+      `leaks(token, sensitive)` that returns the sorted keys of the payload that appear in the list `sensitive`.
+      This is what an attacker sees in a token copied from browser storage.
+    starter: |
+      def peek(token):
+          return {}
+
+      def leaks(token, sensitive):
+          return []
+    checks:
+      - name: "Payload readable without the secret"
+        code: |
+          t = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzAwODBjIiwicm9sZSI6ImFkbWluIn0.3exqZ36RGl1Bkno_3IUBMdNQL2VzzOxUrUyF7gepcik"
+          assert student.peek(t) == {"id": "6930080c", "role": "admin"}
+      - name: "Flag sensitive claims"
+        code: |
+          import base64, json
+          p = base64.urlsafe_b64encode(json.dumps({"id": "u1", "password": "123", "email": "a@b.c"}).encode()).rstrip(b"=").decode()
+          t = "x." + p + ".y"
+          assert student.leaks(t, ["password", "email", "ssn"]) == ["email", "password"]
+    hints:
+      - "Split on '.', take the middle part, restore padding, `base64.urlsafe_b64decode`, `json.loads`."
+    solution: |
+      ```python
+      import base64, json
+
+      def peek(token):
+          p = token.split(".")[1]
+          return json.loads(base64.urlsafe_b64decode(p + "=" * (-len(p) % 4)))
+
+      def leaks(token, sensitive):
+          return sorted(k for k in peek(token) if k in sensitive)
+      ```

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An attacker injects a script into the blog page. Where is a token safest from that script?"
+    choices:
+      - "In an HttpOnly cookie"
+      - "In sessionStorage"
+      - "In localStorage"
+      - "In a JavaScript global variable"
+    answer: 0
+    explain: "Page scripts cannot read HttpOnly cookies."
+  - id: q2
+    type: mcq
+    prompt: "A logged-in admin presses F5 on /dashboard in the Guide 4 app. What happens?"
+    choices:
+      - "They are sent to /login, though their token is still valid"
+      - "The dashboard reloads normally"
+      - "They see 403 Forbidden"
+      - "The server rejects the token"
+    answer: 0
+    explain: "The first render sees currentUser as null before the effect restores it."
+  - id: q3
+    type: mcq
+    prompt: "An admin clicks Delete on a post in AdminPostList. What does the user see?"
+    choices:
+      - "Deletion failed: Route not found"
+      - "Post deleted successfully"
+      - "Nothing; the request hangs"
+      - "A login page"
+    answer: 0
+    explain: "The DELETE route does not exist, and the page checks response.ok."
+  - id: q4
+    type: mcq
+    prompt: "The Register form no longer has a role field. Can a user still become admin?"
+    choices:
+      - "Yes, by sending role: admin directly to the API, as the guide's Postman step does"
+      - "No, the form decides"
+      - "Only with the database password"
+      - "Only on localhost"
+    answer: 0
+    explain: "The server must ignore role at registration."
+  - id: q5
+    type: short
+    prompt: "Which React hook runs after the first render, causing the refresh redirect? (name only)"
+    answer: ["useEffect"]
+    explain: "Use a lazy useState initialiser instead."
