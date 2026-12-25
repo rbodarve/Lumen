@@ -29,7 +29,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "What is the relation between the course-slide layout (rows = predicted) and scikit-learn's layout?"
-    choices: ["They are identical", "One is the transpose of the other", "The diagonals differ", "scikit-learn omits TN"]
+    choices: ["They are identical in every cell", "One is the transpose of the other", "The diagonals differ, the rest is equal", "scikit-learn omits the TN cell entirely"]
     answer: 1
     explain: "The diagonal stays; FP and FN swap places."
 
@@ -37,9 +37,9 @@ questions:
     type: mcq
     prompt: "In a 3-class Iris confusion matrix, all errors are in the versicolor/virginica cells. What does this tell you?"
     choices:
-      - "The model is useless"
+      - "The model is useless, since any error at all ruins it"
       - "Setosa is easy; the model confuses only the two overlapping species"
-      - "The test set is too small"
-      - "The labels are shuffled"
+      - "The test set is too small to contain any setosa flowers"
+      - "The labels were shuffled between versicolor and virginica"
     answer: 1
     explain: "Off-diagonal cells show which classes are confused."

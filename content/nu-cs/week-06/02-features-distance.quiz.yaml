@@ -2,7 +2,7 @@ questions:
   - id: q1
     type: mcq
     prompt: "A model that stores all training examples in a lookup table is perfect on them. What does it lack?"
-    choices: ["Parameters", "Generalisation to new examples", "Features", "Labels"]
+    choices: ["Enough parameters to fit the data", "Generalisation to new examples", "Features that a model can read", "Labels for the training examples"]
     answer: 1
     explain: "Memorising is not learning; the goal is good predictions on unseen examples."
 
@@ -10,17 +10,17 @@ questions:
     type: mcq
     prompt: "In the animal table, why is the alligator nearest to non-reptiles?"
     choices:
-      - "Euclidean distance is always wrong"
+      - "Euclidean distance is always wrong for animals"
       - "The legs feature (0-4) dominates the 0/1 features"
-      - "There are too few animals"
-      - "The labels are wrong"
+      - "There are too few animals to find real neighbours"
+      - "The labels of the snakes are wrong in the table"
     answer: 1
     explain: "A difference of 4 legs squares to 16, swamping the binary differences."
 
   - id: q3
     type: mcq
     prompt: "Two examples have identical feature vectors but different labels. What can fix this?"
-    choices: ["A more complex model", "More epochs", "A new feature that differs between them", "Scaling the features"]
+    choices: ["A more complex model with more parameters", "More epochs, so the model sees them more often", "A new feature that differs between them", "Scaling the features to the same range"]
     answer: 2
     explain: "No model can separate identical inputs."
 
@@ -41,9 +41,9 @@ questions:
     type: mcq
     prompt: "Why can adding many features with little signal hurt a KNN model?"
     choices:
-      - "It makes training slower but never less accurate"
+      - "It slows prediction down but never lowers the accuracy"
       - "The noise makes distances less meaningful and overfitting easier"
-      - "KNN accepts at most 10 features"
-      - "It changes the labels"
+      - "KNN can use at most 10 features before it raises an error"
+      - "Extra features change the labels of the training examples"
     answer: 1
     explain: "More features are not automatically better."

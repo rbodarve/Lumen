@@ -28,8 +28,9 @@ The confusion matrix holds four counts. Metrics condense them into rates between
 | **specificity** (true negative rate) | $\dfrac{TN}{TN + FP}$ | Of the real negatives, how many does it correctly reject? |
 | **F1** | $\dfrac{2 \cdot P \cdot R}{P + R}$ | A single score that is high only if precision **and** recall are high |
 
-A way to remember them: precision's denominator is a **column of predictions** ("everything I flagged"); recall's denominator is
-a **row of reality** ("everything that was really there").
+A way to remember them: precision divides by **everything predicted positive** ("everything I flagged"); recall divides by
+**everything actually positive** ("everything that was really there"). In scikit-learn's layout (rows = actual), these are the
+positive column and the positive row. In the course slides' layout (rows = predicted), it is the other way round.
 
 Worked example: TP = 120, FN = 40, FP = 35, TN = 105 (the KNN model of last lesson).
 

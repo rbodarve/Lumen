@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "You scale all 150 Iris rows with StandardScaler, then split into train and test. What is wrong?"
     choices:
-      - "Nothing"
+      - "Nothing; scaling before splitting is the usual order"
       - "Data leakage: the scaler used test-set statistics"
-      - "Iris cannot be scaled"
-      - "The labels get scaled too"
+      - "Iris features are in cm, so scaling them breaks KNN"
+      - "StandardScaler also scales the labels in y"
     answer: 1
     explain: "Fit preprocessing on training data only, e.g. with a Pipeline."
 
@@ -15,9 +15,9 @@ questions:
     prompt: "What does `make_pipeline(StandardScaler(), KNeighborsClassifier())` guarantee when you call fit(X_train, y_train)?"
     choices:
       - "The scaler learns mean and std from X_train only"
-      - "The test set is never used"
-      - "The best k is chosen"
-      - "Features are one-hot encoded"
+      - "The test set can never be passed to the pipeline"
+      - "The best k is chosen automatically during fit"
+      - "Text features are one-hot encoded before scaling"
     answer: 0
     explain: "At predict time, new data is scaled with the training statistics."
 
@@ -25,9 +25,9 @@ questions:
     type: mcq
     prompt: "You try k = 1..30 and report the best test accuracy. Why is that number optimistic?"
     choices:
-      - "Test accuracy is always optimistic"
-      - "k was chosen to suit these test examples, so the test set influenced the model"
-      - "KNN overfits for every k"
+      - "Test accuracy is always higher than real accuracy"
+      - "k was chosen to suit these test examples"
+      - "KNN overfits for every value of k"
       - "Accuracy ignores the confusion matrix"
     answer: 1
     explain: "Choose k on validation data or by cross-validation."
@@ -42,12 +42,12 @@ questions:
     type: mcq
     prompt: "`predict_proba` for a new flower returns [0, 0.6, 0.4] with k = 5. What does this mean?"
     choices:
-      - "60% of the training set is versicolor"
-      - "3 of its 5 nearest neighbours are class 1 and 2 are class 2: a less certain prediction"
-      - "The model is 60% accurate"
-      - "The flower is 60% versicolor"
+      - "60% of the training set is versicolor, 40% virginica"
+      - "3 of its 5 nearest neighbours are class 1, and 2 are class 2"
+      - "The model is 60% accurate on flowers like this one"
+      - "The flower is a 60/40 cross of the two species"
     answer: 1
-    explain: "KNN probabilities are neighbour vote shares."
+    explain: "KNN probabilities are neighbour vote shares. A 3-2 vote is a less certain prediction than 5-0."
 
   - id: q6
     type: mcq

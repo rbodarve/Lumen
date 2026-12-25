@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "Why is ordinal encoding (Manila → 0, Cebu → 1, Davao → 2) wrong for a city feature?"
     choices:
-      - "It uses too many columns"
+      - "It creates one column per city, far too many for a model"
       - "It invents an order and distances between cities that mean nothing"
-      - "Models cannot read integers"
-      - "It loses one city"
+      - "Models cannot read integers, only floats in [0, 1]"
+      - "Code 0 counts as missing, so Manila is lost from the data"
     answer: 1
     explain: "Use one-hot encoding for nominal features."
 
@@ -34,10 +34,10 @@ questions:
     type: mcq
     prompt: "Why does the course notebook drop the `Id` column before training?"
     choices:
-      - "It is text"
+      - "It is stored as text, which models cannot read at all"
       - "It identifies rows but carries no information about the label"
-      - "It has missing values"
-      - "scikit-learn rejects columns named Id"
+      - "It has missing values for rows added after collection"
+      - "scikit-learn rejects any column whose name ends in Id"
     answer: 1
     explain: "A model could even latch onto it if the rows are ordered by class."
 

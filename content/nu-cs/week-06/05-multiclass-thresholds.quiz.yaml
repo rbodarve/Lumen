@@ -23,7 +23,7 @@ questions:
   - id: q4
     type: mcq
     prompt: "You lower the decision threshold from 0.5 to 0.2. What usually happens?"
-    choices: ["Recall rises and the false positive rate rises", "Recall falls", "Precision rises and recall falls", "Nothing changes"]
+    choices: ["Recall rises and the false positive rate rises", "Recall falls and the false positive rate falls", "Precision rises and the false positive rate falls", "Nothing changes, because the model is the same"]
     answer: 0
     explain: "More examples are flagged positive: more TP and more FP."
 
