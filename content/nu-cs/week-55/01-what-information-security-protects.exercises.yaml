@@ -1,0 +1,84 @@
+exercises:
+  - id: e1
+    title: What does "99.9% available" allow?
+    minutes: 10
+    prompt: |
+      A service level agreement (SLA) promises a fraction of uptime. Write `allowed_downtime_minutes(availability, days)`
+      that returns the minutes of downtime the SLA allows over a period of `days` days, rounded to 1 decimal.
+      Then write `meets_sla(availability, days, outages)`, where `outages` is a list of outage lengths in
+      minutes; return True if their total is within the allowed downtime.
+    starter: |
+      def allowed_downtime_minutes(availability, days):
+          return availability * days * 24 * 60
+
+      def meets_sla(availability, days, outages):
+          return True
+    checks:
+      - name: "Three nines over 30 days and a year"
+        code: |
+          assert student.allowed_downtime_minutes(0.999, 30) == 43.2
+          assert student.allowed_downtime_minutes(0.999, 365) == 525.6
+          assert student.allowed_downtime_minutes(0.9999, 365) == 52.6
+      - name: "Outages against the SLA"
+        code: |
+          assert student.meets_sla(0.999, 30, [20, 20])
+          assert not student.meets_sla(0.999, 30, [20, 25])
+          assert student.meets_sla(0.99, 30, [])
+    hints:
+      - "Downtime is the unavailable fraction, `1 - availability`, times the minutes in the period."
+    solution: |
+      ```python
+      def allowed_downtime_minutes(availability, days):
+          return round((1 - availability) * days * 24 * 60, 1)
+
+      def meets_sla(availability, days, outages):
+          return sum(outages) <= allowed_downtime_minutes(availability, days)
+      ```
+  - id: e2
+    title: Integrity versus authenticity
+    minutes: 15
+    prompt: |
+      Write `fingerprint(data)` returning the SHA-256 hex digest of the bytes `data`, and `tag(key, data)` returning the
+      HMAC-SHA256 hex digest with the secret bytes `key`. Then write `verify(key, data, expected_tag)` that returns
+      True only if `tag(key, data)` equals `expected_tag`, compared with `hmac.compare_digest`. The checks play an
+      attacker who changes a file and recomputes the plain fingerprint, which succeeds, and then cannot forge the tag.
+    starter: |
+      import hashlib
+
+      def fingerprint(data):
+          return hashlib.md5(data).hexdigest()
+
+      def tag(key, data):
+          return fingerprint(key + data)
+
+      def verify(key, data, expected_tag):
+          return tag(key, data) == expected_tag
+    checks:
+      - name: "Known SHA-256 value"
+        code: |
+          assert student.fingerprint(b"abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      - name: "Attacker can recompute a fingerprint but not a tag"
+        code: |
+          key = b"server-secret"
+          original = b"grade=75"
+          t = student.tag(key, original)
+          forged = b"grade=95"
+          assert student.fingerprint(forged) != student.fingerprint(original)
+          assert student.verify(key, original, t)
+          assert not student.verify(key, forged, t)
+          assert not student.verify(key, forged, student.tag(b"guess", forged))
+    hints:
+      - "`hmac.new(key, data, hashlib.sha256).hexdigest()`."
+    solution: |
+      ```python
+      import hashlib, hmac
+
+      def fingerprint(data):
+          return hashlib.sha256(data).hexdigest()
+
+      def tag(key, data):
+          return hmac.new(key, data, hashlib.sha256).hexdigest()
+
+      def verify(key, data, expected_tag):
+          return hmac.compare_digest(tag(key, data), expected_tag)
+      ```

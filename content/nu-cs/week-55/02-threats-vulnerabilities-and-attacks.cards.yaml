@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Threat versus attack"
+    back: "A threat is the ever-present possibility of harm; an attack is the act that may cause a loss, existing only while it happens."
+  - id: c2
+    front: "Vulnerability versus exploit"
+    back: "A vulnerability is a weakness in an asset or its defences; an exploit is the technique or tool that takes advantage of it."
+  - id: c3
+    front: "Which threat category does Module 1 list in its summary but never describe?"
+    back: "Theft: illegal taking of physical or electronic property."
+  - id: c4
+    front: "Professional hacker versus penetration tester"
+    back: "Same tools; the tester has written authorisation and reports the findings."
+  - id: c5
+    front: "Can a single organisation defend against DDoS today?"
+    back: "Partly: ISP or CDN DDoS protection absorbs traffic, plus rate limiting and autoscaling."

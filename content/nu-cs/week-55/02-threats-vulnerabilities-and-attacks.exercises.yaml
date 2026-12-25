@@ -1,0 +1,68 @@
+exercises:
+  - id: e1
+    title: Find the exposures in a threat register
+    minutes: 15
+    prompt: |
+      A register is a list of dicts with keys "asset", "threat", "control" (a string, or None) and "control_tested"
+      (True if the control was tested in the last year). Write `exposures(register)` that returns a sorted list of
+      `(asset, threat)` pairs whose control is None or untested. Then write `assets_at_risk(register)` returning the
+      sorted list of distinct assets with at least one exposure.
+    starter: |
+      def exposures(register):
+          return [(r["asset"], r["threat"]) for r in register if r["control"] is None]
+
+      def assets_at_risk(register):
+          return []
+    checks:
+      - name: "Missing and untested controls"
+        code: |
+          reg = [
+            {"asset": "blog db", "threat": "theft", "control": "encrypted backups", "control_tested": True},
+            {"asset": "blog db", "threat": "espionage or trespass", "control": None, "control_tested": False},
+            {"asset": "web server", "threat": "forces of nature", "control": "offsite backup", "control_tested": False},
+            {"asset": "laptops", "threat": "theft", "control": "disk encryption", "control_tested": True},
+          ]
+          assert student.exposures(reg) == [("blog db", "espionage or trespass"), ("web server", "forces of nature")]
+          assert student.assets_at_risk(reg) == ["blog db", "web server"]
+      - name: "Empty register"
+        code: |
+          assert student.exposures([]) == [] and student.assets_at_risk([]) == []
+    hints:
+      - "A row is exposed when `r['control'] is None or not r['control_tested']`."
+    solution: |
+      ```python
+      def exposures(register):
+          return sorted((r["asset"], r["threat"]) for r in register
+                        if r["control"] is None or not r["control_tested"])
+
+      def assets_at_risk(register):
+          return sorted({asset for asset, _ in exposures(register)})
+      ```
+  - id: e2
+    title: Which threat categories did the register forget?
+    minutes: 10
+    prompt: |
+      Write `missing_categories(register, categories)` that returns the categories (in the order given) that no row's
+      "threat" mentions. Compare case-insensitively.
+    starter: |
+      def missing_categories(register, categories):
+          return categories
+    checks:
+      - name: "Twelve categories, three covered"
+        code: |
+          cats = ["Compromises to intellectual property", "Deviations in quality of service", "Espionage or trespass",
+                  "Forces of nature", "Human error or failure", "Information extortion", "Sabotage or vandalism",
+                  "Software attacks", "Technical hardware failures", "Technical software failures",
+                  "Technological obsolescence", "Theft"]
+          reg = [{"threat": "theft"}, {"threat": "Forces of Nature"}, {"threat": "software attacks"}]
+          out = student.missing_categories(reg, cats)
+          assert len(out) == 9
+          assert "Theft" not in out and out[0] == "Compromises to intellectual property"
+    hints:
+      - "Build a set of lower-cased threats first."
+    solution: |
+      ```python
+      def missing_categories(register, categories):
+          seen = {r["threat"].lower() for r in register}
+          return [c for c in categories if c.lower() not in seen]
+      ```

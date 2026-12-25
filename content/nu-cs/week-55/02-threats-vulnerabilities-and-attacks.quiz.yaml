@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A web server runs an operating system that no longer receives patches. Which term describes the unpatched system?"
+    choices:
+      - "Vulnerability"
+      - "Attack"
+      - "Threat agent"
+      - "Exploit"
+    answer: 0
+    explain: "It is a weakness; an attack happens only when someone uses an exploit against it."
+  - id: q2
+    type: mcq
+    prompt: "A typhoon floods the server room. Which category, and which kind of control fits?"
+    choices:
+      - "Forces of nature; preparation such as offsite backups and a recovery plan"
+      - "Sabotage; firewalls"
+      - "Espionage; encryption"
+      - "Human error; training"
+    answer: 0
+    explain: "Forces of nature cannot be prevented, only prepared for."
+  - id: q3
+    type: mcq
+    prompt: "What separates a penetration tester from a professional hacker?"
+    choices:
+      - "Written authorisation and an ethical report"
+      - "Better tools"
+      - "Higher skill"
+      - "Working only on weekends"
+    answer: 0
+    explain: "The techniques can be the same."
+  - id: q4
+    type: mcq
+    prompt: "A former employee copies the customer list before leaving. The original file is untouched. Which characteristic is breached even if no one has read it yet?"
+    choices:
+      - "Possession"
+      - "Availability"
+      - "Accuracy"
+      - "Utility"
+    answer: 0
+    explain: "Electronic theft leaves the original in place; control of a copy is lost."
+  - id: q5
+    type: short
+    prompt: "Which of the twelve threat categories does Module 1 list but not describe?"
+    answer: ["theft"]
+    explain: "The summary lists twelve; the body has eleven sections."

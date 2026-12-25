@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Ransomware encrypts a hospital's patient records; nothing is copied out. Which C.I.A. property is breached first?"
+    choices:
+      - "Availability"
+      - "Confidentiality"
+      - "Accuracy"
+      - "Possession only"
+    answer: 0
+    explain: "Staff cannot read the records they need. Modern ransomware often also steals data, which would add confidentiality."
+  - id: q2
+    type: mcq
+    prompt: "A dashboard shows a temperature of 98 that was recorded in Fahrenheit but labelled Celsius. Which characteristic is lost?"
+    choices:
+      - "Accuracy"
+      - "Possession"
+      - "Availability"
+      - "Confidentiality"
+    answer: 0
+    explain: "The value is not what the user expects it to mean."
+  - id: q3
+    type: mcq
+    prompt: "Which statement is true?"
+    choices:
+      - "Every confidentiality breach is also a possession breach"
+      - "Every possession breach is also a confidentiality breach"
+      - "Possession and confidentiality are the same"
+      - "Encryption protects possession"
+    answer: 0
+    explain: "A stolen encrypted copy loses possession without exposing the content."
+  - id: q4
+    type: mcq
+    prompt: "Why does the bottom-up approach to a security programme rarely last?"
+    choices:
+      - "It lacks management authority, funding and staying power"
+      - "Administrators lack technical knowledge"
+      - "It uses a formal life cycle"
+      - "It is too expensive"
+    answer: 0
+    explain: "Administrators know the systems well but cannot set policy or budgets."
+  - id: q5
+    type: short
+    prompt: "Which component of an information system does Module 1 call the most difficult to secure?"
+    answer: ["software"]
+    explain: "Programming errors cause a large share of attacks."

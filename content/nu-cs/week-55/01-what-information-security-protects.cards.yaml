@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "C.I.A. triangle"
+    back: "Confidentiality (only authorised readers), integrity (unchanged except by authorised changes), availability (accessible when needed)."
+  - id: c2
+    front: "The four characteristics Module 1 adds to C.I.A."
+    back: "Accuracy, authenticity, utility, possession."
+  - id: c3
+    front: "A thief steals a laptop with a fully encrypted disk. Which characteristic is breached?"
+    back: "Possession, not confidentiality: the thief has the copy but cannot read it."
+  - id: c4
+    front: "Why does a plain SHA-256 checksum not prove authenticity?"
+    back: "An attacker who changes the file can recompute the hash. Authenticity needs a secret key (HMAC) or a signature."
+  - id: c5
+    front: "Six components of an information system"
+    back: "Hardware, software, data, people, procedures, networks."
