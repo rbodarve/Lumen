@@ -50,11 +50,11 @@ df = pd.DataFrame({"name": ["Ana", "Ben", "Cai"],
                    "city": ["Manila", "Cebu", "Davao"]})
 df["age"]          # one column → a Series
 df[["name", "age"]]   # a list of columns → a DataFrame
-df.dtypes          # name object, age int64, city object: one dtype per column
+df.dtypes          # name object, age int64, city object (pandas 2): one dtype per column
 df.shape           # (3, 3)
 ```
 
-Unlike a NumPy array, each **column** has its own dtype. Text columns have the dtype `object` (or `string`).
+Unlike a NumPy array, each **column** has its own dtype. Text columns have the dtype `object` in pandas 2. pandas 3 gives them a dedicated `str` dtype.
 
 ## Named indexes
 

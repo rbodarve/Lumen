@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "In machine learning, what is given and what is produced?"
     choices:
-      - "Given input and rule; produces output"
+      - "Given input and a rule; produces the output for each input"
       - "Given input and output examples; produces the rule (a model)"
-      - "Given the rule; produces examples"
-      - "Given output only; produces input"
+      - "Given the rule; produces new examples that follow the rule"
+      - "Given outputs only; produces the inputs that caused them"
     answer: 1
     explain: "Traditional programming gives the rule; ML learns it from examples."
 
@@ -34,7 +34,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "What does the loss measure?"
-    choices: ["How long training takes", "How wrong the model's predictions are, as one number", "How many features there are", "The model's size"]
+    choices: ["How long training takes, in epochs or seconds", "How wrong the model's predictions are, as one number", "How many features the model uses as inputs", "The model's size, as a count of its parameters"]
     answer: 1
     explain: "Training adjusts the parameters to make the loss small."
 
@@ -42,9 +42,9 @@ questions:
     type: mcq
     prompt: "A model trained only on daytime photos fails on night photos. Which principle was broken?"
     choices:
-      - "The model had too many parameters"
-      - "The training examples must represent the cases the model will meet"
-      - "Classification needs numeric labels"
-      - "The loss was not defined"
+      - "The model had too many parameters for so few photos"
+      - "Training data must represent the cases the model will meet"
+      - "Classification needs numeric labels, not photo names"
+      - "The loss was not defined for night-time pixel values"
     answer: 1
     explain: "A model learns only what its data contains."

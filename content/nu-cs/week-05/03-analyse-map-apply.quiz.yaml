@@ -2,14 +2,14 @@ questions:
   - id: q1
     type: mcq
     prompt: "In `describe()`, an income column has mean 85 000 and median (50%) 30 000. What does this suggest?"
-    choices: ["The data is symmetric", "A long right tail: a few very large incomes", "Many missing values", "The column is text"]
+    choices: ["The data is symmetric around the mean", "A long right tail: a few very large incomes", "Many missing values lower the median", "A long left tail: many incomes near zero"]
     answer: 1
     explain: "Large outliers pull the mean far above the median."
 
   - id: q2
     type: mcq
     prompt: "`s = pd.Series([\"a\", \"b\", \"c\"])`. What is `s.map({\"a\": 1, \"b\": 2}).tolist()`?"
-    choices: ["[1, 2, 'c']", "[1.0, 2.0, nan]", "[1, 2]", "an error"]
+    choices: ["[1, 2, 'c']", "[1.0, 2.0, nan]", "[1, 2, None]", "a KeyError for 'c'"]
     answer: 1
     explain: "A value missing from the dict becomes NaN, and NaN makes the result float."
 
@@ -23,7 +23,7 @@ questions:
   - id: q4
     type: mcq
     prompt: "Which method finds the class balance of a label column?"
-    choices: ["df.describe()", "df[\"label\"].value_counts()", "df.info()", "df[\"label\"].isna()"]
+    choices: ["df[\"label\"].describe()", "df[\"label\"].value_counts()", "df[\"label\"].nunique()", "df[\"label\"].isna().sum()"]
     answer: 1
     explain: "value_counts counts each category (normalize=True gives fractions)."
 
@@ -37,6 +37,6 @@ questions:
   - id: q6
     type: mcq
     prompt: "Why avoid `df.apply(f, axis=1)` on a table with millions of rows when a vectorised version exists?"
-    choices: ["It returns a copy", "It calls a Python function once per row, which is slow", "It ignores missing values", "It cannot return strings"]
+    choices: ["It returns a copy, which doubles the memory used", "It calls a Python function once per row, which is slow", "It skips rows with missing values without warning", "It cannot return strings, so labels need a second pass"]
     answer: 1
     explain: "Vectorised code runs in compiled loops; apply(axis=1) runs a Python loop."

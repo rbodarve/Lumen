@@ -67,7 +67,7 @@ Supervised learning splits by the type of label:
 - **Regression**: a number (temperature, price).
 - **Classification**: a category (species, spam or not).
 
-This curriculum later gives each kind its own subject: Reinforcement Learning, Deep Learning and Data Science.
+Later subjects go deeper. Reinforcement Learning covers the third kind. Deep Learning and Data Science build on the first two.
 
 ## Learning from examples needs the right examples
 

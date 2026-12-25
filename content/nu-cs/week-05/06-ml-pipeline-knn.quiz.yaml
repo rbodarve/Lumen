@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "Why evaluate a model on a held-out test set instead of its training data?"
     choices:
-      - "The training data is too small"
-      - "A model can score perfectly on data it memorised; the test set stands in for unseen future data"
-      - "scikit-learn requires it"
-      - "The test set has better labels"
+      - "The training data is too small to compute accuracy"
+      - "A model can score perfectly on data it memorised"
+      - "scikit-learn refuses to score the data used in fit"
+      - "The test set has cleaner, better checked labels"
     answer: 1
     explain: "KNN with k = 1 scores 100% on its own training data."
 
@@ -33,7 +33,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "What does `stratify=y` do in `train_test_split`?"
-    choices: ["Sorts the data by y", "Keeps the class proportions the same in both parts", "Removes duplicate labels", "Balances the classes by copying rows"]
+    choices: ["Sorts the rows by y before cutting them in two", "Keeps the class proportions the same in both parts", "Removes rows whose labels appear only once", "Balances the classes by copying rows of small ones"]
     answer: 1
     explain: "Iris has 50/50/50; stratify keeps each part one third per species."
 

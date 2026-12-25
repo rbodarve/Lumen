@@ -29,7 +29,7 @@ questions:
   - id: q5
     type: mcq
     prompt: "In the gradient-descent update w -= lr · dw, why the minus sign?"
-    choices: ["The gradient points uphill, so we step the opposite way", "To keep w negative", "Because the loss is negative", "It is a convention with no effect"]
+    choices: ["The gradient points uphill, so we step the opposite way", "To keep w negative, so the line slopes downhill", "Because the loss is negative, so it must be flipped", "It is a convention; a plus sign would work just as well"]
     answer: 0
     explain: "Moving against the gradient lowers the loss."
 

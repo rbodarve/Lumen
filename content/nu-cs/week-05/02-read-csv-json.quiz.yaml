@@ -16,7 +16,7 @@ questions:
   - id: q3
     type: mcq
     prompt: "You save with `df.to_csv(\"a.csv\")` and read it back. What extra column appears?"
-    choices: ["index", "Unnamed: 0", "id", "None"]
+    choices: ["index_0", "Unnamed: 0", "row_number", "level_0"]
     answer: 1
     explain: "The index was written as an unnamed first column. Use index=False."
 
@@ -24,10 +24,10 @@ questions:
     type: mcq
     prompt: "`price` has dtype `object` after loading, but it should be numeric. What is the most likely cause?"
     choices:
-      - "pandas cannot read decimals"
+      - "pandas reads decimals as text unless dtype=float is given"
       - "At least one cell holds text such as \"1,200\" or \"n/a\""
-      - "The file is too large"
-      - "The column has no header"
+      - "The file is too large, so pandas falls back to text"
+      - "The column has no header, so its type is unknown"
     answer: 1
     explain: "One non-numeric cell makes the whole column object."
 

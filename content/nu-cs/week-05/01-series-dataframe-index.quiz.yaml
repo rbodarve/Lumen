@@ -23,7 +23,7 @@ questions:
   - id: q4
     type: mcq
     prompt: "What type does `df[[\"age\"]]` return?"
-    choices: ["a Series", "a DataFrame with one column", "a NumPy array", "a list"]
+    choices: ["a Series named age", "a DataFrame with one column", "a NumPy array of ages", "a list of column names"]
     answer: 1
     explain: "A list of column names always gives a DataFrame; df[\"age\"] gives a Series."
 
@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "Why can `df[df.age > 30][\"senior\"] = True` fail to change df?"
     choices:
-      - "The mask is wrong"
-      - "The first indexing may return a copy, so the assignment changes the copy"
-      - "Boolean columns cannot be created"
-      - "It raises a SyntaxError"
+      - "The mask is wrong: df.age is a method, not a column"
+      - "The first indexing may return a copy, which gets the change"
+      - "New boolean columns can only be added with df.insert"
+      - "Assignment to a filtered frame raises a SyntaxError"
     answer: 1
     explain: "Use one loc call instead: df.loc[df.age > 30, \"senior\"] = True."
 
