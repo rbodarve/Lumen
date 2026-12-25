@@ -7,6 +7,7 @@
 A passing exercise is remembered in .pytest_cache/lumen-exercise-ok.json (git-ignored), keyed by a hash of its solution, starter, checks,
 the checker code that runs it and the versions of Python and the libraries in LIBS, so only new or changed exercises are re-run.
 """
+import ast
 import hashlib
 import inspect
 import json
@@ -27,7 +28,7 @@ AUTO = [(l, x) for l in LESSONS for x in l.exercises if x.auto_checked]
 CODE = re.compile(r"```python\n(.*?)```", re.S)
 CHECKER_SRC = checker._RUNNER + inspect.getsource(checker.run_checks)  # the code that decides pass or fail
 LIBS = [f"{p} {version(p)}" for p in  # every library the exercises import
-        ("numpy", "scikit-learn", "torch", "pandas", "pydantic", "matplotlib", "scipy", "statsmodels")]
+        ("numpy", "scikit-learn", "torch", "pandas", "pydantic", "matplotlib", "scipy", "statsmodels", "joblib")]
 OK_FILE = Path(__file__).resolve().parents[1] / ".pytest_cache" / "lumen-exercise-ok.json"
 OK = set(json.loads(OK_FILE.read_text())) if OK_FILE.exists() else set()
 
@@ -55,6 +56,26 @@ def test_solution_passes_and_starter_fails(lesson, ex, tmp_path):
     OK.add(digest)
     OK_FILE.parent.mkdir(exist_ok=True)
     OK_FILE.write_text(json.dumps(sorted(OK)))
+
+
+NETWORK = ("socket", "ssl", "urllib.request", "http", "ftplib", "smtplib", "xmlrpc", "imaplib", "poplib", "asyncio",
+           "webbrowser", "subprocess", "torch.hub", "sklearn.datasets.fetch_")  # name prefixes
+IMPORTABLE = set(sys.stdlib_module_names) | {p.split()[0].replace("scikit-learn", "sklearn") for p in LIBS} | {"student"}
+
+
+@pytest.mark.parametrize("lesson,ex", AUTO, ids=[f"{l.id}:{x.id}" for l, x in AUTO])
+def test_exercise_code_imports_only_offline_libraries(lesson, ex):
+    """Checks run offline: no network modules, no package outside LIBS (whose versions key the cache above)."""
+    for code in [*CODE.findall(ex.solution), ex.starter or "", *(c["code"] for c in ex.checks)]:
+        try:
+            tree = ast.parse(code)
+        except SyntaxError:  # a starter may be deliberately broken
+            continue
+        for node in ast.walk(tree):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                [f"{node.module}.{a.name}" for a in node.names] if isinstance(node, ast.ImportFrom) and node.module else []
+            assert {n.split(".")[0] for n in names} <= IMPORTABLE, names
+            assert not any(n.startswith(NETWORK) for n in names), names
 
 
 @pytest.mark.parametrize("lesson", [l for l in LESSONS if l.id != "w01-00-welcome"],

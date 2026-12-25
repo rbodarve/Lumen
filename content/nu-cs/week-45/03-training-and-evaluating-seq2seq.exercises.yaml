@@ -58,7 +58,7 @@ exercises:
           assert student.clipped_precision("the cat sat on a mat".split(), ref, 2) == 3 / 5
           assert student.clipped_precision(["cat"], ref, 2) == 0.0
     hints:
-      - "collections.Counter for both; sum min(count, ref_count) over the candidate's n-grams."
+      - "collections.Counter for both; grams & ref keeps each n-gram's smaller count, which is the clipping."
     solution: |
       ```python
       from collections import Counter
@@ -67,7 +67,5 @@ exercises:
           grams = Counter(tuple(candidate[i:i + n]) for i in range(len(candidate) - n + 1))
           ref = Counter(tuple(reference[i:i + n]) for i in range(len(reference) - n + 1))
           total = sum(grams.values())
-          if total == 0:
-              return 0.0
-          return sum(min(c, ref[g]) for g, c in grams.items()) / total
+          return sum((grams & ref).values()) / total if total else 0.0
       ```

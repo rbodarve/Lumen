@@ -3,8 +3,8 @@ exercises:
     title: Additive attention with a mask
     minutes: 15
     prompt: |
-      Write `additive_attention(s, H, W, b, v, mask)` with numpy, as the notebook's Attention module does for one
-      sentence. `s` is the decoder state (length ds), `H` the encoder outputs (shape [T, dh]), `W` and `b` the
+      Extend your `attend` from week 44, lesson 6: write `additive_attention(s, H, W, b, v, mask)` with numpy, as the
+      notebook's Attention module does for one sentence. `s` is the decoder state (length ds), `H` the encoder outputs (shape [T, dh]), `W` and `b` the
       `attn_fc` weight (shape [d, ds + dh]) and bias, `v` the `v_fc` weight (length d), and `mask` a list of T booleans
       (True = real token). Score each position with v · tanh(W @ [s ; H[j]] + b), set masked scores to -1e10, take the
       softmax, and return `(weights, context)` where context = Σ weights[j] · H[j].
@@ -82,7 +82,9 @@ exercises:
       def attention_model_params(v_de, v_en, emb=256, hidden=512):
           h2 = 2 * hidden
           encoder = v_de * emb + 2 * torch_gru_params(emb, hidden) + h2 * hidden + hidden
-          attention = (h2 + hidden) * hidden + hidden + hidden
+          attn_fc = (h2 + hidden) * hidden + hidden
+          v_fc = hidden  # Linear(hidden, 1) without bias
+          attention = attn_fc + v_fc
           decoder = (v_en * emb + torch_gru_params(h2 + emb, hidden)
                      + (h2 + hidden + emb) * v_en + v_en)
           return encoder + attention + decoder

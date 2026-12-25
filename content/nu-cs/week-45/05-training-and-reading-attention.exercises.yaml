@@ -34,34 +34,52 @@ exercises:
       ```
 
   - id: e2
-    title: Clipped precision on "a a a"
+    title: Sentence BLEU on the film sentence
     minutes: 12
     prompt: |
-      Write `clipped_precision(candidate, reference, n)` for token lists. Count the candidate's n-grams; each counts
-      at most as often as it occurs in the reference. Return (clipped matches, number of candidate n-grams) as a
-      tuple of ints. Try it on the notebook's film sentence.
+      Write `sentence_bleu(candidate, reference)` for token lists. Reuse `clipped_precision` from lesson 3 for
+      n = 1 … 4, combine the four precisions by a geometric mean, and multiply by the brevity penalty (1 if the
+      candidate is not shorter, else exp(1 − len(reference) / len(candidate))). Return 0.0 if any precision is 0.
+      Then try the notebook's film sentence.
     starter: |
-      def clipped_precision(candidate, reference, n):
-          grams = [tuple(candidate[i:i + n]) for i in range(len(candidate) - n + 1)]
-          ref = {tuple(reference[i:i + n]) for i in range(len(reference) - n + 1)}
-          return sum(g in ref for g in grams), len(grams)
-    checks:
-      - name: "repeats are clipped"
-        code: |
-          cand = "a man watches a a a .".split()
-          ref = "a man is watching a film .".split()
-          assert student.clipped_precision(cand, ref, 1) == (4, 7)
-          assert student.clipped_precision(cand, ref, 2) == (1, 6)
-          assert student.clipped_precision("the the the the".split(), "the cat".split(), 1) == (1, 4)
-    hints:
-      - "collections.Counter counts n-grams; take min(count in candidate, count in reference) for each."
-    solution: |
-      ```python
       from collections import Counter
 
       def clipped_precision(candidate, reference, n):
-          def grams(tokens):
-              return Counter(tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1))
-          cand, ref = grams(candidate), grams(reference)
-          return sum(min(c, ref[g]) for g, c in cand.items()), sum(cand.values())
+          grams = Counter(tuple(candidate[i:i + n]) for i in range(len(candidate) - n + 1))
+          ref = Counter(tuple(reference[i:i + n]) for i in range(len(reference) - n + 1))
+          total = sum(grams.values())
+          return sum((grams & ref).values()) / total if total else 0.0
+
+      def sentence_bleu(candidate, reference):
+          return clipped_precision(candidate, reference, 1)
+    checks:
+      - name: "film sentence, near miss, exact match, short candidate"
+        code: |
+          import math
+          ref = "a man is watching a film .".split()
+          assert student.sentence_bleu("a man watches a a a .".split(), ref) == 0.0
+          near = "a man is watching a movie .".split()
+          assert abs(student.sentence_bleu(near, ref) - (6 / 7 * 4 / 6 * 3 / 5 * 2 / 4) ** 0.25) < 1e-12
+          assert abs(student.sentence_bleu(ref, ref) - 1.0) < 1e-12
+          assert abs(student.sentence_bleu("a man is watching".split(), ref) - math.exp(1 - 7 / 4)) < 1e-12
+    hints:
+      - "The film sentence shares no 3-gram with the reference, so one precision is 0."
+    solution: |
+      ```python
+      import math
+      from collections import Counter
+
+      def clipped_precision(candidate, reference, n):
+          grams = Counter(tuple(candidate[i:i + n]) for i in range(len(candidate) - n + 1))
+          ref = Counter(tuple(reference[i:i + n]) for i in range(len(reference) - n + 1))
+          total = sum(grams.values())
+          return sum((grams & ref).values()) / total if total else 0.0
+
+      def sentence_bleu(candidate, reference):
+          p = [clipped_precision(candidate, reference, n) for n in range(1, 5)]
+          if min(p) == 0:
+              return 0.0
+          c, r = len(candidate), len(reference)
+          bp = 1.0 if c >= r else math.exp(1 - r / c)
+          return bp * math.exp(sum(map(math.log, p)) / 4)
       ```

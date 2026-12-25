@@ -49,7 +49,6 @@ exercises:
       ```python
       def padded_tokens(lengths, batch_size, max_length=512):
           cut = [min(n, max_length) for n in lengths]
-          dynamic = sum(max(cut[i:i + batch_size]) * len(cut[i:i + batch_size])
-                        for i in range(0, len(cut), batch_size))
-          return len(cut) * max_length, dynamic
+          batches = [cut[i:i + batch_size] for i in range(0, len(cut), batch_size)]
+          return len(cut) * max_length, sum(max(b) * len(b) for b in batches)
       ```

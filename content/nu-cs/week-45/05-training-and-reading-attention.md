@@ -53,7 +53,7 @@ Where German and English keep the same word order, as in "ein mann mit einem ora
 
 ## BLEU from its parts
 
-The notebook calls `evaluate.load("bleu")` with the same spaCy tokenizer and gets 0.283. BLEU is the brevity penalty times the geometric mean of the clipped 1- to 4-gram precisions:
+The notebook calls `evaluate.load("bleu")` with the same spaCy tokenizer and gets 0.283. Lesson 3 described BLEU in words; here is the formula. BLEU is the brevity penalty times the geometric mean of the clipped 1- to 4-gram precisions:
 
 BLEU = BP × (p₁ · p₂ · p₃ · p₄)^(1/4)
 
