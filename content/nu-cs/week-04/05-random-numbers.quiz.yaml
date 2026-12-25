@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "What does a seed do for a pseudo-random number generator?"
     choices:
-      - "It makes the numbers truly random"
-      - "It fixes the starting state, so the same sequence is produced every run"
-      - "It sets the range of the numbers"
-      - "It makes the generator faster"
+      - "It mixes in hardware noise, so the numbers become truly random"
+      - "It fixes the start state, so every run gives the same sequence"
+      - "It sets the range the numbers are drawn from, like 0 to 42"
+      - "It picks the fastest algorithm for the current machine"
     answer: 1
     explain: "A PRNG is deterministic. The seed chooses its starting state."
 
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "`x = np.arange(5); y = rng.permutation(x)`. What is true afterwards?"
     choices:
-      - "x is shuffled, y is None"
+      - "x is shuffled in place, y is None"
       - "x is unchanged, y is a shuffled copy"
-      - "x and y share memory"
-      - "y is sorted"
+      - "x and y share memory, both shuffled"
+      - "y is a sorted copy, x is unchanged"
     answer: 1
     explain: "permutation returns a copy. shuffle works in place and returns None."
 

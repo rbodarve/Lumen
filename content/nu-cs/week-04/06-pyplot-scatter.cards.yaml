@@ -19,4 +19,4 @@ cards:
     back: "fig.colorbar(pts, ax=ax), where pts is what ax.scatter returned."
   - id: c7
     front: "Save a figure properly"
-    back: "fig.savefig(\"plot.png\", dpi=150, bbox_inches=\"tight\") before plt.show(); PDF for vector output."
+    back: "fig.savefig(\"plot.png\", dpi=150, bbox_inches=\"tight\") before plt.show() (plt.savefig after show saves a blank image); PDF for vector output."

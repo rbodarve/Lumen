@@ -126,7 +126,9 @@ fig.savefig("plot.pdf")                                 # vector, sharp at any z
 plt.close(fig)                                          # free memory when making many figures
 ```
 
-Call `savefig` **before** `plt.show()`. After the window closes, the figure is empty.
+Call `savefig` **before** `plt.show()`. When the window closes, pyplot forgets the figure, so a later
+`plt.savefig` saves a new, empty one. `fig.savefig` still works, because you hold the figure, but saving
+first is the safe habit.
 
 ## Summary
 

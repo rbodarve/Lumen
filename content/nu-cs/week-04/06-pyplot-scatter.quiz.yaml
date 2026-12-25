@@ -2,14 +2,14 @@ questions:
   - id: q1
     type: mcq
     prompt: "In matplotlib, what is an Axes?"
-    choices: ["One number line (x or y)", "One plot area with its own axes, title and legend", "The whole image file", "A colour map"]
+    choices: ["One number line, x or y, with its ticks and label", "One plot area with its own axes, title and legend", "The whole window or image file holding all plots", "A colour map that turns numbers into colours"]
     answer: 1
     explain: "A Figure holds Axes; each Axes is one plot. An Axis is one number line."
 
   - id: q2
     type: mcq
     prompt: "What does the format string `\"g^:\"` draw?"
-    choices: ["Green triangles joined by a dotted line", "Green squares and a dashed line", "A grey solid line", "Green circles with no line"]
+    choices: ["Green triangles joined by a dotted line", "Green squares joined by a dashed line", "A grey solid line with no markers", "Green circles with no line between them"]
     answer: 0
     explain: "g = green, ^ = triangle marker, : = dotted line."
 
@@ -31,16 +31,16 @@ questions:
     type: mcq
     prompt: "Why is `viridis` preferred over `jet` as a colormap?"
     choices:
-      - "It is faster to draw"
-      - "It is perceptually uniform, so it reads correctly in greyscale and for colour-blind readers"
-      - "It has more colours"
-      - "jet does not work with scatter"
+      - "It draws faster, because it has fewer colours to interpolate"
+      - "It is perceptually uniform, so it stays readable in greyscale"
+      - "It has more distinct colours than jet, so more classes fit"
+      - "jet only works with imshow images, not with scatter plots"
     answer: 1
     explain: "Rainbow maps create false edges and lose order in greyscale."
 
   - id: q6
     type: mcq
-    prompt: "You call `plt.show()` and then `fig.savefig(\"a.png\")`. What can happen?"
-    choices: ["The file is saved twice", "An empty image is saved, because the figure was closed", "An error is always raised", "Nothing changes"]
+    prompt: "You call `plt.show()`, close the window, and then call `plt.savefig(\"a.png\")`. What happens?"
+    choices: ["The file is saved twice, once by show and once by savefig", "An empty image is saved, because the figure was closed", "An error is raised: the figure no longer exists", "Nothing changes; the plot is saved as usual"]
     answer: 1
-    explain: "Save before show."
+    explain: "Closing the window removes the figure from pyplot, so plt.savefig saves a new, empty current figure. fig.savefig would still work, but save before show."

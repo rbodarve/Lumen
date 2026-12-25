@@ -11,9 +11,9 @@ questions:
     prompt: "Why does `x[x > 2 and x < 9]` raise a ValueError?"
     choices:
       - "`and` needs a single True/False, but `x > 2` is an array of many"
-      - "Masks cannot be combined"
-      - "`x < 9` has the wrong dtype"
-      - "Boolean indexing needs a list, not an array"
+      - "Masks cannot be combined; filter in two steps instead"
+      - "`x < 9` has the wrong dtype for a comparison with and"
+      - "Boolean indexing needs a Python list, not a NumPy array"
     answer: 0
     explain: "Use & with parentheses for element-wise logic."
 

@@ -45,7 +45,7 @@ a.sum()        # one call into compiled code
 ## Creating arrays
 
 ```python
-np.array([1, 2, 3])                 # from a list: dtype int64
+np.array([1, 2, 3])                 # from a list: dtype int64 (int32 on Windows before NumPy 2)
 np.array([[1, 2], [3, 4]])          # 2-D, from a list of lists
 np.zeros((2, 3))                    # 2×3 of 0.0
 np.ones(4)                          # [1. 1. 1. 1.]
@@ -73,7 +73,7 @@ the memory of `float64`.
 
 ## Reshape and flatten
 
-`reshape` gives a new view of the same data with a different shape. The total size must stay the same:
+`reshape` gives a new view of the same data with a different shape (a copy only when a view is impossible). The total size must stay the same:
 
 ```python
 a = np.arange(12)          # shape (12,)
