@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A 3×3 filter of +1 and −1 values is placed on a patch with exactly the same values. What does it score?"
+    choices:
+      - "9"
+      - "1"
+      - "0"
+      - "3"
+    answer: 0
+    explain: "Every product is (+1)(+1) or (−1)(−1) = 1, and there are nine of them."
+  - id: q2
+    type: mcq
+    prompt: "The lecture writes an output neuron as Σ w_ij x_{i+p, j+q} + b. What is wrong when the stride is 2?"
+    choices:
+      - "The input index should be x_{i+2p, j+2q}"
+      - "The bias should be multiplied by 2"
+      - "The weights should be flipped"
+      - "Nothing; the stride does not change the formula"
+    answer: 0
+    explain: "With stride s, output (p, q) starts at pixel (s·p, s·q). The slide's formula is the stride-1 case."
+  - id: q3
+    type: mcq
+    prompt: "In the lecture's CNN on 28×28×1 inputs, which layer holds most of the 1,668,490 parameters?"
+    choices:
+      - "The dense layer with 1024 units"
+      - "The first conv layer"
+      - "The second conv layer"
+      - "The max-pooling layers"
+    answer: 0
+    explain: "It has 1,600·1024 + 1024 = 1,639,424 parameters, about 98%. Pooling has none."
+  - id: q4
+    type: mcq
+    prompt: "The Keras slide calls Conv2D(32, filter_size=3, activation='relu'). What happens?"
+    choices:
+      - "It fails: the Keras argument is kernel_size"
+      - "It builds a 3×3 conv layer"
+      - "It builds 3 filters of size 32"
+      - "It silently ignores the argument and uses 1×1 filters"
+    answer: 0
+    explain: "Conv2D takes filters and kernel_size. filter_size is not one of its arguments."
+  - id: q5
+    type: short
+    prompt: "What is the output width of a conv layer with input width 32, filter size 3, padding 1 and stride 2?"
+    answer: ["16"]
+    explain: "(32 − 3 + 2·1) // 2 + 1 = 15 + 1 = 16."

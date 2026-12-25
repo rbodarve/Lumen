@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Parameter sharing in a conv layer"
+    back: "One small filter slides over the whole image, so the same weights are used at every position."
+  - id: c2
+    front: "Conv output size per direction"
+    back: "(n − k + 2p)/s + 1, for input n, filter k, padding p and stride s (floored)."
+  - id: c3
+    front: "Conv neuron formula with stride s"
+    back: "Σ_{i,j} w_ij x_{i+s·p, j+s·q} + b. The lecture's slide drops the s."
+  - id: c4
+    front: "2×2 max pooling, stride 2"
+    back: "Keeps the largest value of each 2×2 block, halves height and width, and has no parameters."
+  - id: c5
+    front: "Parameters of a k×k conv layer"
+    back: "(k·k·c_in + 1)·c_out: one bias per filter."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "R-CNN vs Faster R-CNN"
+    back: "R-CNN runs the CNN on each of about 2,000 proposed regions. Faster R-CNN runs it once and learns proposals with a region proposal network."
+  - id: c2
+    front: "Transposed convolution (1-D, no padding)"
+    back: "Each input value adds value·k to the output at position i·s; overlaps add. Output length (n − 1)·s + k."
+  - id: c3
+    front: "Semantic segmentation"
+    back: "A class for every pixel. A fully convolutional network shrinks the image, then upsamples back to full size."
+  - id: c4
+    front: "Mixture of Gaussians output"
+    back: "P(θ) = Σ φ_i N(θ; μ_i, σ_i²), with φ from a softmax and σ = exp(a). Trained with −log P(θ_true)."
+  - id: c5
+    front: "Why not MSE when several answers are correct?"
+    back: "MSE learns the mean of the answers, which may itself be wrong (straight ahead between two turns)."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Autoencoder"
+    back: "Encoder compresses x to a small code z; decoder rebuilds x̂. Trained on ||x − x̂||², no labels."
+  - id: c2
+    front: "VAE loss"
+    back: "Reconstruction loss + D_KL(q_φ(z|x) ‖ N(0, 1)). The KL term regularizes the latent space."
+  - id: c3
+    front: "KL of N(μ, σ²) to N(0, 1), per dimension"
+    back: "½(σ² + μ² − 1 − log σ²). Never negative; 0 only at μ = 0, σ = 1."
+  - id: c4
+    front: "Reparametrization trick"
+    back: "z = μ + σ⊙ε with ε ~ N(0, 1): the noise becomes an input, so gradients reach μ and σ."
+  - id: c5
+    front: "β-VAE"
+    back: "loss = reconstruction + β·D_KL. β > 1 gives more disentangled latents and blurrier reconstructions."

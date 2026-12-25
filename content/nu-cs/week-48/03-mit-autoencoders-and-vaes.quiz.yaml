@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does an autoencoder's loss compare?"
+    choices:
+      - "The reconstruction x̂ with the input x"
+      - "The code z with a label y"
+      - "The encoder output with a standard normal"
+      - "Two different inputs"
+    answer: 0
+    explain: "The target is the input itself, so no labels are needed. The KL term against N(0, 1) belongs to the VAE."
+  - id: q2
+    type: mcq
+    prompt: "The lecture's KL slide gives −0.5 for μ = 1, σ = 1. What is the correct value?"
+    choices:
+      - "0.5"
+      - "−0.5"
+      - "0"
+      - "1"
+    answer: 0
+    explain: "½(σ² + μ² − 1 − log σ²) = ½(1 + 1 − 1 − 0) = 0.5. A KL divergence is never negative."
+  - id: q3
+    type: mcq
+    prompt: "Why does a VAE write z = μ + σ·ε with ε ~ N(0, 1)?"
+    choices:
+      - "So gradients can flow to μ and σ through a plain function"
+      - "So z always equals μ"
+      - "So the KL term becomes 0"
+      - "So the decoder needs no parameters"
+    answer: 0
+    explain: "Sampling directly from N(μ, σ²) has no derivative. With the noise as an input, ∂z/∂μ = 1 and ∂z/∂σ = ε."
+  - id: q4
+    type: mcq
+    prompt: "What does raising β above 1 in a β-VAE gain, and what does it cost?"
+    choices:
+      - "It gains more disentangled latents and costs sharp reconstructions"
+      - "It gains sharper reconstructions and costs disentanglement"
+      - "It gains training speed and costs model size"
+      - "Nothing; β only rescales the loss"
+    answer: 0
+    explain: "A larger β pulls harder towards the independent prior: latents disentangle, reconstructions blur."
+  - id: q5
+    type: short
+    prompt: "Which property of a VAE latent space means that any z drawn from the prior decodes to something meaningful?"
+    answer: ["completeness", "complete"]
+    explain: "Continuity means nearby codes decode to similar outputs; completeness means sampled codes decode to meaningful outputs."

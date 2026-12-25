@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: The KL term, with the right sign
+    minutes: 10
+    prompt: |
+      Write `kl_to_standard_normal(mu, sigma)`. It returns D_KL(N(mu, sigma²) ‖ N(0, 1)) summed over the latent
+      dimensions, for lists or arrays mu and sigma (sigma is the standard deviation). Return a float.
+    starter: |
+      import numpy as np
+
+      def kl_to_standard_normal(mu, sigma):
+          mu, sigma = np.asarray(mu, float), np.asarray(sigma, float)
+          return float(-0.5 * np.sum(sigma + mu ** 2 - 1 - np.log(sigma)))
+    checks:
+      - name: "the prior itself has KL 0"
+        code: |
+          assert abs(student.kl_to_standard_normal([0, 0], [1, 1])) < 1e-12
+      - name: "the lesson's two examples"
+        code: |
+          assert abs(student.kl_to_standard_normal([1], [1]) - 0.5) < 1e-12
+          assert abs(student.kl_to_standard_normal([0], [2]) - 0.8068528) < 1e-6
+      - name: "dimensions add, and KL is never negative"
+        code: |
+          assert abs(student.kl_to_standard_normal([1, 0], [1, 2]) - 1.3068528) < 1e-6
+          assert student.kl_to_standard_normal([0], [0.5]) > 0
+    hints:
+      - "Each dimension contributes ½(σ² + μ² − 1 − log σ²)."
+    solution: |
+      ```python
+      import numpy as np
+
+      def kl_to_standard_normal(mu, sigma):
+          mu, sigma = np.asarray(mu, float), np.asarray(sigma, float)
+          return float(0.5 * np.sum(sigma ** 2 + mu ** 2 - 1 - np.log(sigma ** 2)))
+      ```
+
+  - id: e2
+    title: Reparametrize, then score a β-VAE
+    minutes: 15
+    prompt: |
+      Write `reparam(mu, sigma, eps)`, which returns z = mu + sigma·eps as a numpy array. Then write
+      `beta_vae_loss(x, x_hat, mu, sigma, beta)`: the summed squared reconstruction error between x and x_hat,
+      plus beta times the KL term of exercise 1 (write it again here). Return a float.
+    starter: |
+      import numpy as np
+
+      def reparam(mu, sigma, eps):
+          return np.asarray(mu, float) + np.asarray(eps, float)
+
+      def beta_vae_loss(x, x_hat, mu, sigma, beta):
+          x, x_hat = np.asarray(x, float), np.asarray(x_hat, float)
+          return float(np.sum((x - x_hat) ** 2))
+    checks:
+      - name: "z = μ + σ·ε"
+        code: |
+          import numpy as np
+          z = student.reparam([1.0, -1.0], [0.5, 2.0], [2.0, 0.25])
+          assert np.allclose(z, [2.0, -0.5])
+      - name: "β scales only the KL term"
+        code: |
+          x, xh = [1, 0, 1], [0.8, 0.1, 0.7]
+          assert abs(student.beta_vae_loss(x, xh, [1, 0], [1, 2], 1) - 1.4468528) < 1e-6
+          assert abs(student.beta_vae_loss(x, xh, [1, 0], [1, 2], 4) - 5.3674113) < 1e-6
+          assert abs(student.beta_vae_loss(x, xh, [0, 0], [1, 1], 250) - 0.14) < 1e-9
+    hints:
+      - "The reconstruction error here is 0.2² + 0.1² + 0.3² = 0.14."
+    solution: |
+      ```python
+      import numpy as np
+
+      def reparam(mu, sigma, eps):
+          return np.asarray(mu, float) + np.asarray(sigma, float) * np.asarray(eps, float)
+
+      def beta_vae_loss(x, x_hat, mu, sigma, beta):
+          x, x_hat = np.asarray(x, float), np.asarray(x_hat, float)
+          mu, sigma = np.asarray(mu, float), np.asarray(sigma, float)
+          kl = 0.5 * np.sum(sigma ** 2 + mu ** 2 - 1 - np.log(sigma ** 2))
+          return float(np.sum((x - x_hat) ** 2) + beta * kl)
+      ```

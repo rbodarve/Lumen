@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: The lecture's feature map, with a stride
+    minutes: 15
+    prompt: |
+      Write `conv2d(img, k, stride=1)` that slides the 2-D filter k over the 2-D image img with no padding and
+      returns the feature map as a numpy array. Each output value is the sum of the element-wise products of k
+      and one patch (no flip, as in deep-learning libraries). Output (p, q) starts at pixel (stride·p, stride·q).
+    starter: |
+      import numpy as np
+
+      def conv2d(img, k, stride=1):
+          img, k = np.asarray(img, float), np.asarray(k, float)
+          kh, kw = k.shape
+          oh, ow = img.shape[0] - kh + 1, img.shape[1] - kw + 1
+          out = np.zeros((oh, ow))
+          for p in range(oh):
+              for q in range(ow):
+                  out[p, q] = np.sum(img[p:p + kh, q:q + kw] * k)
+          return out
+    checks:
+      - name: "the slide's 5×5 example, stride 1"
+        code: |
+          import numpy as np
+          img = [[1,1,1,0,0],[0,1,1,1,0],[0,0,1,1,1],[0,0,1,1,0],[0,1,1,0,0]]
+          f = [[1,0,1],[0,1,0],[1,0,1]]
+          assert np.array_equal(student.conv2d(img, f), [[4,3,4],[2,4,3],[2,3,4]])
+      - name: "stride 2 visits the corners"
+        code: |
+          import numpy as np
+          img = [[1,1,1,0,0],[0,1,1,1,0],[0,0,1,1,1],[0,0,1,1,0],[0,1,1,0,0]]
+          f = [[1,0,1],[0,1,0],[1,0,1]]
+          assert np.array_equal(student.conv2d(img, f, stride=2), [[4,4],[2,4]])
+      - name: "a matching ±1 patch scores 9"
+        code: |
+          import numpy as np
+          d = np.array([[1,-1,-1],[-1,1,-1],[-1,-1,1]])
+          assert student.conv2d(d, d)[0, 0] == 9
+          assert student.conv2d(d, np.fliplr(d))[0, 0] == 1
+    hints:
+      - "The output size per direction is (n − k) // stride + 1."
+      - "Patch (p, q) is img[stride*p : stride*p + kh, stride*q : stride*q + kw]."
+    solution: |
+      ```python
+      import numpy as np
+
+      def conv2d(img, k, stride=1):
+          img, k = np.asarray(img, float), np.asarray(k, float)
+          kh, kw = k.shape
+          oh = (img.shape[0] - kh) // stride + 1
+          ow = (img.shape[1] - kw) // stride + 1
+          out = np.zeros((oh, ow))
+          for p in range(oh):
+              for q in range(ow):
+                  r, c = stride * p, stride * q
+                  out[p, q] = np.sum(img[r:r + kh, c:c + kw] * k)
+          return out
+      ```
+
+  - id: e2
+    title: Max pooling and the parameter count
+    minutes: 15
+    prompt: |
+      Write `maxpool(x)`, 2×2 max pooling with stride 2 on a 2-D array (drop a last odd row or column), and
+      `conv_params(k, c_in, c_out)`, the number of weights plus biases of a conv layer with c_out filters of size
+      k×k over c_in input channels.
+    starter: |
+      import numpy as np
+
+      def maxpool(x):
+          x = np.asarray(x, float)
+          return x[::2, ::2]
+
+      def conv_params(k, c_in, c_out):
+          return k * k * c_out
+    checks:
+      - name: "the slide's pooling example"
+        code: |
+          import numpy as np
+          x = [[1,1,2,4],[5,6,7,8],[3,2,1,0],[1,2,3,4]]
+          assert np.array_equal(student.maxpool(x), [[6,8],[3,4]])
+      - name: "an odd size drops the last row and column"
+        code: |
+          import numpy as np
+          assert student.maxpool(np.arange(25).reshape(5, 5)).shape == (2, 2)
+          assert student.maxpool(np.arange(25).reshape(5, 5))[1, 1] == 18
+      - name: "the lecture's two conv layers"
+        code: |
+          assert student.conv_params(3, 1, 32) == 320
+          assert student.conv_params(3, 32, 64) == 18496
+    hints:
+      - "Crop to an even size, then reshape to (h, 2, w, 2) and take the max over axes 1 and 3."
+      - "Each filter has k·k·c_in weights and one bias."
+    solution: |
+      ```python
+      import numpy as np
+
+      def maxpool(x):
+          x = np.asarray(x, float)
+          h, w = x.shape[0] // 2, x.shape[1] // 2
+          return x[:2 * h, :2 * w].reshape(h, 2, w, 2).max(axis=(1, 3))
+
+      def conv_params(k, c_in, c_out):
+          return (k * k * c_in + 1) * c_out
+      ```

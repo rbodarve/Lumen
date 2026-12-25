@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why is R-CNN slow?"
+    choices:
+      - "It runs the CNN separately on each of about 2,000 proposed regions"
+      - "It uses a softmax with 2,000 classes"
+      - "It upsamples every image to 2,000 pixels"
+      - "It trains the proposal network for 2,000 epochs"
+    answer: 0
+    explain: "Faster R-CNN fixes this: one CNN pass per image, and a learned region proposal network on the shared features."
+  - id: q2
+    type: mcq
+    prompt: "A 1-D transposed convolution has input length 7, filter size 3, stride 2 and no padding. What is the output length?"
+    choices:
+      - "15"
+      - "14"
+      - "3"
+      - "17"
+    answer: 0
+    explain: "(n − 1)·s + k = 6·2 + 3 = 15."
+  - id: q3
+    type: mcq
+    prompt: "At an intersection, drivers in the data turn left or right. What does a steering network trained with MSE predict?"
+    choices:
+      - "About straight ahead, the average of the two"
+      - "Always left"
+      - "A random choice between left and right"
+      - "Two angles, one per turn"
+    answer: 0
+    explain: "MSE is minimized by the mean of the targets. A mixture of Gaussians can put probability on both turns."
+  - id: q4
+    type: mcq
+    prompt: "Why does the steering network output σ = exp(a) instead of σ = a?"
+    choices:
+      - "exp keeps σ positive for any network output a"
+      - "exp makes σ sum to 1 over the components"
+      - "exp makes the loss convex"
+      - "exp turns σ into a variance"
+    answer: 0
+    explain: "A standard deviation must be positive. The weights φ use a softmax to sum to 1."
+  - id: q5
+    type: short
+    prompt: "What does a semantic segmentation network output for each pixel?"
+    answer: ["a class", "class", "a class label", "class label", "a label", "label", "class probabilities"]
+    explain: "It outputs a class map of the same height and width as the image."
