@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Scaled dot-product attention"
+    back: "softmax(Q Kᵀ / √d_k) V: each query's weights over the keys average the values."
+  - id: c2
+    front: "Self-attention"
+    back: "Attention where Q, K and V all come from the same sequence."
+  - id: c3
+    front: "Why divide by √d_k"
+    back: "q · k has variance d_k; large scores make the softmax nearly one-hot with tiny gradients."
+  - id: c4
+    front: "Look-ahead mask, length 3"
+    back: "1 above the diagonal: [[0,1,1],[0,0,1],[0,0,0]]; position i sees positions 0 … i."
+  - id: c5
+    front: "Mask conventions in PyTorch"
+    back: "key_padding_mask: True = ignore. F.scaled_dot_product_attention attn_mask: True = may attend."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What happens to self-attention outputs when the input words are shuffled and there is no positional encoding?"
+    choices:
+      - "They are shuffled the same way and otherwise unchanged"
+      - "They stay in the original order"
+      - "They all become equal"
+      - "The model raises an error"
+    answer: 0
+    explain: "Attention treats its input as a set: the 'bag of words' warning in the notebook."
+  - id: q2
+    type: mcq
+    prompt: "MultiHeadAttention(d_model=128, num_heads=8): how does the parameter count change with 16 heads?"
+    choices:
+      - "It stays 66,048"
+      - "It doubles"
+      - "It halves"
+      - "It grows by 8 × 128"
+    answer: 0
+    explain: "The four Dense(d_model) layers do not depend on the number of heads."
+  - id: q3
+    type: mcq
+    prompt: "In the decoder's second attention sublayer, where do Q, K and V come from?"
+    choices:
+      - "Q from the decoder's first sublayer, K and V from the encoder output"
+      - "All three from the encoder output"
+      - "All three from the decoder input"
+      - "Q from the encoder output, K and V from the decoder"
+    answer: 0
+    explain: "This is the encoder-decoder attention of weeks 44 and 45."
+  - id: q4
+    type: mcq
+    prompt: "Where does the notebook place LayerNorm in each sublayer?"
+    choices:
+      - "After adding the residual: LayerNorm(x + Sublayer(x))"
+      - "Before the sublayer: x + Sublayer(LayerNorm(x))"
+      - "Only at the end of the encoder"
+      - "Nowhere; it uses batch normalization"
+    answer: 0
+    explain: "Post-LN, as in the 2017 paper; later models mostly use pre-LN."
+  - id: q5
+    type: short
+    prompt: "How many parameters does one encoder layer have with d_model = 128 and dff = 512?"
+    answer: ["198272", "198,272"]
+    explain: "66,048 (attention) + 131,712 (FFN) + 2 × 256 (LayerNorms)."

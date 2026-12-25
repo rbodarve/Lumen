@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "tar_inp and tar_real"
+    back: "tar[:-1] is the decoder input; tar[1:] is the expected output, the next token at each position."
+  - id: c2
+    front: "Transformer learning-rate schedule"
+    back: "d_model^-0.5 · min(step^-0.5, step · warmup^-1.5): linear warm-up, then 1/√step decay."
+  - id: c3
+    front: "Masked accuracy"
+    back: "Count matches only where the target is not padding; the notebook's metric counts padding too."
+  - id: c4
+    front: "Key-value cache"
+    back: "Store each layer's keys and values for earlier positions, so a decoding step computes only the new position."
+  - id: c5
+    front: "Greedy decoding in the notebook"
+    back: "Run the model on the output so far, take the argmax at the last position, append, repeat up to 40 times."

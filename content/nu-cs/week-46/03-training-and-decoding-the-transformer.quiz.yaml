@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The target is [SOS, a, lion, EOS]. What are tar_inp and tar_real?"
+    choices:
+      - "[SOS, a, lion] and [a, lion, EOS]"
+      - "[a, lion, EOS] and [SOS, a, lion]"
+      - "[SOS, a, lion, EOS] for both"
+      - "[a, lion] and [lion, EOS]"
+    answer: 0
+    explain: "Position t of tar_inp must predict position t of tar_real, the next token."
+  - id: q2
+    type: mcq
+    prompt: "Why can the Transformer train all target positions in one forward pass?"
+    choices:
+      - "The look-ahead mask stops each position from seeing later target tokens"
+      - "It uses teacher_forcing_ratio = 1 only for even positions"
+      - "The encoder predicts the target directly"
+      - "Positional encoding hides future tokens"
+    answer: 0
+    explain: "An RNN decoder needs one sequential step per token."
+  - id: q3
+    type: mcq
+    prompt: "With d_model = 128 and warmup = 4,000, at which step is the learning rate highest?"
+    choices:
+      - "4,000"
+      - "1"
+      - "40,000"
+      - "128"
+    answer: 0
+    explain: "Linear rise until step = warmup, then 1/√step decay; peak ≈ 0.0014."
+  - id: q4
+    type: mcq
+    prompt: "What is wrong with the notebook's training accuracy?"
+    choices:
+      - "It counts padding positions, which the loss never trains"
+      - "It uses the validation set"
+      - "It ignores the end token"
+      - "It is computed before the gradient step"
+    answer: 0
+    explain: "SparseCategoricalAccuracy is called without the padding mask."
+  - id: q5
+    type: short
+    prompt: "What do libraries store so that each greedy decoding step does not recompute earlier positions?"
+    answer: ["key-value cache", "kv cache", "a key-value cache", "the kv cache", "keys and values", "cached keys and values", "kv-cache"]
+    explain: "Each layer keeps the keys and values of earlier positions."

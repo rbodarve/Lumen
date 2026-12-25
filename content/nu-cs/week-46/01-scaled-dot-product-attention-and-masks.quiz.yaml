@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A query matches the third and fourth keys equally and no others. What is the output?"
+    choices:
+      - "The mean of the third and fourth values"
+      - "The third value"
+      - "The sum of the third and fourth values"
+      - "The mean of all four values"
+    answer: 0
+    explain: "Weights (0, 0, 0.5, 0.5): the notebook's (100, 5) and (1000, 6) give (550, 5.5)."
+  - id: q2
+    type: mcq
+    prompt: "Entries of q and k have mean 0 and variance 1, with d_k = 64. What is the variance of q · k?"
+    choices:
+      - "64"
+      - "8"
+      - "1"
+      - "4,096"
+    answer: 0
+    explain: "A sum of 64 independent products of variance 1; dividing by √64 = 8 brings it back to 1."
+  - id: q3
+    type: mcq
+    prompt: "Why does the notebook add mask × −1e9 before the softmax instead of zeroing weights after it?"
+    choices:
+      - "So the remaining weights still add up to 1"
+      - "Because multiplication is slower than addition"
+      - "Because the softmax cannot output 0"
+      - "So the masked positions get negative weights"
+    answer: 0
+    explain: "Zeroing after the softmax leaves weights that sum to less than 1."
+  - id: q4
+    type: mcq
+    prompt: "In F.scaled_dot_product_attention, what does True in a boolean attn_mask mean?"
+    choices:
+      - "This position may be attended to"
+      - "This position is blocked"
+      - "This position is padding"
+      - "This position is the query"
+    answer: 0
+    explain: "The opposite of the notebook and of nn.MultiheadAttention's key_padding_mask."
+  - id: q5
+    type: short
+    prompt: "Which mask stops the decoder from seeing the words it is about to predict?"
+    answer: ["look-ahead mask", "look ahead mask", "the look-ahead mask", "look-ahead", "causal mask", "the causal mask"]
+    explain: "It blocks every key position after the query position."

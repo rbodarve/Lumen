@@ -1,0 +1,90 @@
+exercises:
+  - id: e1
+    title: Scaled dot-product attention
+    minutes: 12
+    prompt: |
+      Write `attention(q, k, v, mask=None)` with numpy for 2-D arrays: q (n_q, d), k (n_k, d), v (n_k, d_v). Use the
+      notebook's convention: `mask` broadcasts to (n_q, n_k) and 1 means blocked; add mask × −1e9 to the scaled scores.
+      Return `(output, weights)`.
+    starter: |
+      import numpy as np
+
+      def attention(q, k, v, mask=None):
+          w = q @ k.T
+          w = np.exp(w) / np.exp(w).sum(axis=-1, keepdims=True)
+          return w @ v, w
+    checks:
+      - name: "the notebook's three queries"
+        code: |
+          import numpy as np
+          K = np.array([[10, 0, 0], [0, 10, 0], [0, 0, 10], [0, 0, 10]], float)
+          V = np.array([[1, 0], [10, 0], [100, 5], [1000, 6]], float)
+          Q = np.array([[0, 10, 0], [0, 0, 10], [10, 10, 0]], float)
+          out, w = student.attention(Q, K, V)
+          assert np.allclose(out, [[10, 0], [550, 5.5], [5.5, 0]], atol=1e-3)
+          assert np.allclose(w.sum(axis=1), 1)
+      - name: "scaling and masking"
+        code: |
+          import numpy as np
+          q, k, v = np.array([[1.0, 1.0]]), np.array([[1.0, 1.0], [0.0, 0.0]]), np.array([[1.0], [0.0]])
+          _, w = student.attention(q, k, v)
+          e = np.exp(2 / np.sqrt(2))
+          assert np.allclose(w, [[e / (e + 1), 1 / (e + 1)]])
+          out, w = student.attention(q, k, v, mask=np.array([1.0, 0.0]))
+          assert np.allclose(w, [[0, 1]]) and np.allclose(out, [[0]])
+    hints:
+      - "Divide q @ k.T by np.sqrt(k.shape[-1]); subtract the row maximum before np.exp."
+    solution: |
+      ```python
+      import numpy as np
+
+      def attention(q, k, v, mask=None):
+          scores = q @ k.T / np.sqrt(k.shape[-1])
+          if mask is not None:
+              scores = scores + mask * -1e9
+          w = np.exp(scores - scores.max(axis=-1, keepdims=True))
+          w /= w.sum(axis=-1, keepdims=True)
+          return w @ v, w
+      ```
+
+  - id: e2
+    title: The three masks
+    minutes: 10
+    prompt: |
+      Write `padding_mask(seq)` (1.0 where the id is 0, else 0.0, same shape as the 1-D `seq`),
+      `look_ahead_mask(n)` (n × n, 1.0 above the diagonal) and `decoder_mask(tar)`, the element-wise maximum of the
+      look-ahead mask and the padding mask of `tar` (padding applied to the key columns).
+    starter: |
+      import numpy as np
+
+      def padding_mask(seq):
+          return (np.asarray(seq) != 0).astype(float)
+
+      def look_ahead_mask(n):
+          return np.tril(np.ones((n, n)))
+
+      def decoder_mask(tar):
+          return look_ahead_mask(len(tar))
+    checks:
+      - name: "notebook examples"
+        code: |
+          import numpy as np
+          assert np.array_equal(student.padding_mask([7, 6, 0, 0, 1]), [0, 0, 1, 1, 0])
+          assert np.array_equal(student.look_ahead_mask(3), [[0, 1, 1], [0, 0, 1], [0, 0, 0]])
+          assert np.array_equal(student.decoder_mask([5, 9, 0]), [[0, 1, 1], [0, 0, 1], [0, 0, 1]])
+    hints:
+      - "np.triu(np.ones((n, n)), k=1) is 1 strictly above the diagonal."
+      - "padding_mask(tar)[None, :] broadcasts over the rows."
+    solution: |
+      ```python
+      import numpy as np
+
+      def padding_mask(seq):
+          return (np.asarray(seq) == 0).astype(float)
+
+      def look_ahead_mask(n):
+          return np.triu(np.ones((n, n)), k=1)
+
+      def decoder_mask(tar):
+          return np.maximum(look_ahead_mask(len(tar)), padding_mask(tar)[None, :])
+      ```

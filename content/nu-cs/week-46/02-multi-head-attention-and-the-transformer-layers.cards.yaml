@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Sinusoidal positional encoding"
+    back: "PE(pos, 2i) = sin(pos / 10000^(2i/d)), PE(pos, 2i+1) = cos(same); added to the embeddings."
+  - id: c2
+    front: "Multi-head attention"
+    back: "Project Q, K, V; split d_model into h heads; attend in each; concatenate; final Dense."
+  - id: c3
+    front: "Point-wise feed-forward network"
+    back: "Dense(dff, relu) then Dense(d_model), applied to each position with the same weights."
+  - id: c4
+    front: "Post-LN vs pre-LN"
+    back: "Post-LN: LayerNorm(x + Sublayer(x)), the 2017 paper. Pre-LN: x + Sublayer(LayerNorm(x)), most later models."
+  - id: c5
+    front: "Layer normalization"
+    back: "Normalise each position's d_model values to mean 0, variance 1, then learned scale and shift; no batch dependence."
