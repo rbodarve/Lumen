@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "T568B pin order"
+    back: "1 OW, 2 O, 3 GW, 4 Bl, 5 BlW, 6 G, 7 BrW, 8 Br. T568A swaps the orange and green pairs."
+  - id: c2
+    front: "Straight-through vs crossover vs rollover"
+    back: "Straight: unlike devices (PC–switch). Crossover: like devices (PC–PC, switch–switch, PC–router). Rollover: PC serial to Cisco console. Auto-MDIX makes the first two interchangeable."
+  - id: c3
+    front: "Why twisted pair resists noise"
+    back: "Differential signalling: both wires carry the signal, one inverted. Noise hits both equally and cancels when the receiver takes the difference. The twist keeps exposure equal."
+  - id: c4
+    front: "Ping order for troubleshooting"
+    back: "127.0.0.1, own IP, default gateway, a remote IP, a name. The first failure locates the fault."
+  - id: c5
+    front: "How tracert works"
+    back: "Probes with TTL 1, 2, 3 …; the router where the TTL reaches 0 returns ICMP time exceeded, revealing its address. Three probes per hop; * means no reply."

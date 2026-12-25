@@ -1,0 +1,82 @@
+exercises:
+  - id: e1
+    title: Compress an IPv6 address
+    minutes: 25
+    prompt: |
+      Write `compress(addr)`. `addr` is a full IPv6 address with eight groups (leading zeros may or may not be
+      present). Return the RFC 5952 short form: lowercase, leading zeros dropped, and the longest run of two or more
+      zero groups replaced by `::` (the first run if two are equally long). Do not use the `ipaddress` module.
+    starter: |
+      def compress(addr):
+          groups = [g.lstrip("0") or "0" for g in addr.lower().split(":")]
+          return ":".join(groups)
+    checks:
+      - name: "Lab 8 style"
+        code: |
+          assert student.compress("2001:0db8:0001:0000:0000:0000:0000:0001") == "2001:db8:1::1"
+      - name: "Tie goes to the first run; single zeros stay"
+        code: |
+          assert student.compress("2001:db8:0:0:1:0:0:1") == "2001:db8::1:0:0:1"
+          assert student.compress("2001:db8:0:1:1:1:1:1") == "2001:db8:0:1:1:1:1:1"
+      - name: "Runs at the ends"
+        code: |
+          assert student.compress("2001:DB8:0:1:0:0:0:0") == "2001:db8:0:1::"
+          assert student.compress("0:0:0:0:0:0:0:1") == "::1"
+      - name: "Agrees with ipaddress"
+        code: |
+          import ipaddress
+          for a in ["fe80:0:0:0:0201:c9ff:fe3a:0001", "0:0:0:0:0:0:0:0", "1:0:0:2:0:0:0:3"]:
+              assert student.compress(a) == ipaddress.ip_address(a).compressed, a
+    hints:
+      - "Find the longest run of '0' groups with a simple scan that tracks the current run's start and length."
+      - "Join the groups before the run and after it with ':' and put '::' between them."
+    solution: |
+      ```python
+      def compress(addr):
+          g = [x.lstrip("0") or "0" for x in addr.lower().split(":")]
+          best_start, best_len, start = -1, 0, None
+          for i, x in enumerate(g + ["end"]):
+              if x == "0":
+                  start = i if start is None else start
+              elif start is not None:
+                  if i - start > best_len:
+                      best_start, best_len = start, i - start
+                  start = None
+          if best_len < 2:
+              return ":".join(g)
+          left = ":".join(g[:best_start])
+          right = ":".join(g[best_start + best_len:])
+          return left + "::" + right
+      ```
+  - id: e2
+    title: EUI-64 interface ID
+    minutes: 15
+    prompt: |
+      Write `eui64(mac)`. `mac` is a MAC address written with ":" or "-" separators, or in Cisco's dotted form
+      ("0050.56AB.CDEF"). Return the 64-bit interface ID as four lowercase hex groups without leading zeros,
+      joined by ":". Insert FFFE in the middle and flip bit 7 (value 0x02) of the first byte.
+    starter: |
+      def eui64(mac):
+          h = mac.replace(":", "").replace("-", "").replace(".", "").lower()
+          full = h[:6] + "fffe" + h[6:]
+          return ":".join(format(int(full[i:i + 4], 16), "x") for i in range(0, 16, 4))
+    checks:
+      - name: "Lesson example"
+        code: |
+          assert student.eui64("00:0C:29:3A:BC:01") == "20c:29ff:fe3a:bc01"
+      - name: "Cisco dotted form"
+        code: |
+          assert student.eui64("0050.56AB.CDEF") == "250:56ff:feab:cdef"
+      - name: "Bit already set gets cleared"
+        code: |
+          assert student.eui64("02-00-00-00-00-01") == "0:ff:fe00:1"
+    hints:
+      - "XOR the first byte with 0x02: `int(h[:2], 16) ^ 0x02`."
+    solution: |
+      ```python
+      def eui64(mac):
+          h = mac.replace(":", "").replace("-", "").replace(".", "").lower()
+          first = format(int(h[:2], 16) ^ 0x02, "02x")
+          full = first + h[2:6] + "fffe" + h[6:]
+          return ":".join(format(int(full[i:i + 4], 16), "x") for i in range(0, 16, 4))
+      ```

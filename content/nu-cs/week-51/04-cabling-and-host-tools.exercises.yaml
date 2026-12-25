@@ -1,0 +1,75 @@
+exercises:
+  - id: e1
+    title: Which cable?
+    minutes: 15
+    prompt: |
+      Write `cable_for(a, b)`. `a` and `b` are device names from "pc", "router", "switch", "hub", "server" and
+      "console". Return "rollover" if either end is "console"; else "straight-through" if exactly one end is a
+      switch or hub; else "crossover". Assume no auto-MDIX.
+    starter: |
+      def cable_for(a, b):
+          if a == b:
+              return "crossover"
+          return "straight-through"
+    checks:
+      - name: "Unlike devices"
+        code: |
+          assert student.cable_for("pc", "switch") == "straight-through"
+          assert student.cable_for("switch", "router") == "straight-through"
+      - name: "Like devices, including PC to router"
+        code: |
+          assert student.cable_for("pc", "pc") == "crossover"
+          assert student.cable_for("switch", "hub") == "crossover"
+          assert student.cable_for("pc", "router") == "crossover"
+          assert student.cable_for("server", "router") == "crossover"
+      - name: "Console"
+        code: |
+          assert student.cable_for("pc", "console") == "rollover"
+    hints:
+      - "Group the devices by which pins they transmit on: switches and hubs on 3 and 6, the rest on 1 and 2."
+    solution: |
+      ```python
+      def cable_for(a, b):
+          if "console" in (a, b):
+              return "rollover"
+          side = {"switch", "hub"}
+          if (a in side) != (b in side):
+              return "straight-through"
+          return "crossover"
+      ```
+  - id: e2
+    title: Read a ping sequence
+    minutes: 15
+    prompt: |
+      Write `locate_fault(results)`. `results` maps the five steps "loopback", "own_ip", "gateway", "remote_ip"
+      and "name" to True (reply) or False (no reply). Return the first failing step in that order, or "none"
+      if all succeed.
+    starter: |
+      def locate_fault(results):
+          for step, ok in results.items():
+              if not ok:
+                  return step
+          return "none"
+    checks:
+      - name: "DNS fault"
+        code: |
+          r = {"loopback": True, "own_ip": True, "gateway": True, "remote_ip": True, "name": False}
+          assert student.locate_fault(r) == "name"
+      - name: "Order matters, not dict order"
+        code: |
+          r = {"name": False, "remote_ip": False, "gateway": False, "own_ip": True, "loopback": True}
+          assert student.locate_fault(r) == "gateway"
+      - name: "All good"
+        code: |
+          r = dict.fromkeys(["loopback", "own_ip", "gateway", "remote_ip", "name"], True)
+          assert student.locate_fault(r) == "none"
+    hints:
+      - "Loop over a fixed list of step names, not over the dictionary."
+    solution: |
+      ```python
+      def locate_fault(results):
+          for step in ["loopback", "own_ip", "gateway", "remote_ip", "name"]:
+              if not results[step]:
+                  return step
+          return "none"
+      ```

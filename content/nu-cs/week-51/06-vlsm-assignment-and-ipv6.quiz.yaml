@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Room-312 has 14 PCs, and its router interface also needs an address. What is the smallest subnet?"
+    choices:
+      - "/27"
+      - "/28"
+      - "/29"
+      - "/26"
+    answer: 0
+    explain: "14 + 1 = 15 addresses. A /28 has 14 usable, so the room needs a /27 with 30 usable."
+  - id: q2
+    type: mcq
+    prompt: "What is the RFC 5952 form of 2001:0db8:0000:0000:0001:0000:0000:0001?"
+    choices:
+      - "2001:db8::1:0:0:1"
+      - "2001:db8:0:0:1::1"
+      - "2001:db8::1::1"
+      - "2001:db8:1:1"
+    answer: 0
+    explain: "Two zero runs tie at length 2; compress the first. `::` may appear only once."
+  - id: q3
+    type: mcq
+    prompt: "A student is given 2001:db8:5::/64 and must address two router LANs. What is wrong?"
+    choices:
+      - "A /64 holds only one /64 LAN; two LANs need a shorter prefix such as /56 or /48"
+      - "Nothing; the student can split it into two /65 subnets for SLAAC"
+      - "2001:db8::/32 cannot be used on routers"
+      - "IPv6 LANs must be /48"
+    answer: 0
+    explain: "SLAAC needs a 64-bit interface ID, so LANs are /64. Two LANs need two /64 prefixes."
+  - id: q4
+    type: mcq
+    prompt: "What does `ipv6 unicast-routing` do on a Cisco router?"
+    choices:
+      - "Turns on forwarding of IPv6 packets between interfaces and router advertisements"
+      - "Assigns link-local addresses"
+      - "Converts IPv4 routes to IPv6"
+      - "Enables EUI-64 on all interfaces"
+    answer: 0
+    explain: "Without it the router can have IPv6 addresses but acts as a host: it does not route IPv6."
+  - id: q5
+    type: short
+    prompt: "Which 16-bit hex value does EUI-64 insert into the middle of the MAC address?"
+    answer: ["FFFE", "fffe", "0xFFFE"]
+    explain: "The 48-bit MAC is split into two halves of 24 bits, and FFFE goes between them."

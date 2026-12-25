@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Without auto-MDIX, which cable joins a PC's Ethernet port to a router's Ethernet port?"
+    choices:
+      - "Crossover"
+      - "Straight-through"
+      - "Rollover"
+      - "Coaxial"
+    answer: 0
+    explain: "A PC and a router both transmit on pins 1 and 2, so the pairs must cross. Rollover cables are for the console port."
+  - id: q2
+    type: mcq
+    prompt: "How do T568A and T568B differ?"
+    choices:
+      - "The green and orange pairs swap places"
+      - "The blue and brown pairs swap places"
+      - "T568B reverses all eight pins"
+      - "T568A uses only four wires"
+    answer: 0
+    explain: "Pins 1, 2 and 3, 6 swap the green and orange pairs. Pins 4, 5, 7 and 8 are the same."
+  - id: q3
+    type: mcq
+    prompt: "ping 8.8.8.8 works but ping www.example.com fails. What is the likely fault?"
+    choices:
+      - "Name resolution (DNS)"
+      - "The default gateway"
+      - "The network adapter"
+      - "The TCP/IP stack"
+    answer: 0
+    explain: "Reaching a remote IP proves the stack, adapter, gateway and routing work. Only the name lookup is left."
+  - id: q4
+    type: mcq
+    prompt: "How does tracert learn the address of the third router on a path?"
+    choices:
+      - "It sends a probe with TTL 3; the third router drops it and replies with ICMP time exceeded"
+      - "It asks the DNS server for the route"
+      - "Each router appends its address to the echo reply"
+      - "It reads the router's ARP table"
+    answer: 0
+    explain: "Each router lowers the TTL by 1. The router that brings it to 0 reports back from its own address."
+  - id: q5
+    type: short
+    prompt: "What is the name for the first three bytes of a MAC address, which identify the maker? Give the abbreviation."
+    answer: ["OUI"]
+    explain: "The organisationally unique identifier is assigned to the manufacturer by the IEEE."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Assignment 7 VLSM allocation (router counted)"
+    back: "172.31.103.0/27 Room-114, .32/27 Room-279, .64/27 Room-312, .96/28 Room-407, .112/30 serial link."
+  - id: c2
+    front: "IPv6 shortening rules (RFC 5952)"
+    back: "Lowercase; drop leading zeros per group; replace the longest run of two or more zero groups with :: once; ties go to the first run."
+  - id: c3
+    front: "EUI-64 from a MAC"
+    back: "Split the MAC in half, insert FFFE, flip bit 7 of the first byte (00 → 02). 00:0C:29:3A:BC:01 → 20c:29ff:fe3a:bc01."
+  - id: c4
+    front: "Why IPv6 LANs are /64"
+    back: "SLAAC builds a 64-bit interface ID, so the prefix must leave 64 bits. A site gets a /48 or /56 to make many /64s."
+  - id: c5
+    front: "Special IPv6 ranges"
+    back: "2001:db8::/32 documentation (RFC 3849); fe80::/10 link-local, made automatically on every interface; ::1 loopback."
