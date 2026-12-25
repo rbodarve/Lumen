@@ -1,0 +1,55 @@
+exercises:
+  - id: e1
+    title: How many Trainer steps?
+    minutes: 8
+    prompt: |
+      Write `trainer_steps(n_examples, batch_size=8, epochs=3)`. One epoch has
+      ⌈n_examples / batch_size⌉ batches (the last batch may be smaller), and the optimizer steps once per batch.
+      Return the total number of optimizer steps.
+    starter: |
+      def trainer_steps(n_examples, batch_size=8, epochs=3):
+          return epochs * n_examples // batch_size
+    checks:
+      - name: "the notebook and partial batches"
+        code: |
+          assert student.trainer_steps(1000) == 375
+          assert student.trainer_steps(1001) == 378
+          assert student.trainer_steps(1000, batch_size=16, epochs=1) == 63
+    hints:
+      - "math.ceil, or -(-a // b), rounds an integer division up."
+    solution: |
+      ```python
+      import math
+
+      def trainer_steps(n_examples, batch_size=8, epochs=3):
+          batches = math.ceil(n_examples / batch_size)
+          return epochs * batches
+      ```
+
+  - id: e2
+    title: What padding to 512 costs
+    minutes: 12
+    prompt: |
+      Write `padded_tokens(lengths, batch_size, max_length=512)`. `lengths` are the token counts of the reviews in
+      loader order. Return a tuple: the number of token positions with `padding="max_length"` (every review padded
+      or cut to `max_length`), and the number with dynamic padding (each batch padded to its longest review, still
+      cut at `max_length`).
+    starter: |
+      def padded_tokens(lengths, batch_size, max_length=512):
+          return len(lengths) * max_length, sum(lengths)
+    checks:
+      - name: "fixed vs per-batch padding"
+        code: |
+          assert student.padded_tokens([100, 50, 300, 20], 2) == (2048, 800)
+          assert student.padded_tokens([600, 10, 10], 2) == (1536, 1034)
+          assert student.padded_tokens([5], 8, max_length=16) == (16, 5)
+    hints:
+      - "Cut each length at max_length first; then take the batches lengths[i:i + batch_size]."
+    solution: |
+      ```python
+      def padded_tokens(lengths, batch_size, max_length=512):
+          cut = [min(n, max_length) for n in lengths]
+          dynamic = sum(max(cut[i:i + batch_size]) * len(cut[i:i + batch_size])
+                        for i in range(0, len(cut), batch_size))
+          return len(cut) * max_length, dynamic
+      ```

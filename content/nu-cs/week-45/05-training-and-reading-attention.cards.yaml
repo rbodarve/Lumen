@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Overfitting in a training log"
+    back: "Training loss keeps falling while validation loss rises; in notebook 2 this starts after epoch 6."
+  - id: c2
+    front: "Notebook 1 vs notebook 2 on the test set"
+    back: "Perplexity 47.8 vs 25.6; BLEU 0.131 vs 0.283 (one run each)."
+  - id: c3
+    front: "BLEU formula"
+    back: "BP × (p₁·p₂·p₃·p₄)^(1/4); BP = 1 if candidates are not shorter, else exp(1 − r/c)."
+  - id: c4
+    front: "Attention map"
+    back: "One row of attention weights per output word, one column per source token; learned without alignment labels."
+  - id: c5
+    front: "Why greedy decoding can write 'a a a'"
+    back: "Each step takes the single best word and cannot undo a bad choice; nothing stops repeated attention."

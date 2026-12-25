@@ -1,0 +1,67 @@
+exercises:
+  - id: e1
+    title: Corpus BLEU from its parts
+    minutes: 10
+    prompt: |
+      Write `bleu(precisions, cand_len, ref_len)`. `precisions` holds the clipped n-gram precisions for n = 1 … 4;
+      `cand_len` and `ref_len` are the total candidate and reference lengths. Return BP × the geometric mean of the
+      precisions, where BP = 1 if cand_len >= ref_len, else exp(1 − ref_len / cand_len). Return 0.0 if any precision
+      is 0.
+    starter: |
+      def bleu(precisions, cand_len, ref_len):
+          return sum(precisions) / len(precisions)
+    checks:
+      - name: "the notebook's score"
+        code: |
+          p = [0.6118114963229776, 0.3586727243225702, 0.21587497792689386, 0.13548324617470464]
+          assert abs(student.bleu(p, 13326, 13058) - 0.2830420566177357) < 1e-9
+      - name: "brevity penalty and zero precision"
+        code: |
+          import math
+          assert abs(student.bleu([0.5] * 4, 90, 100) - 0.5 * math.exp(1 - 100 / 90)) < 1e-12
+          assert student.bleu([0.5, 0.2, 0.1, 0.0], 100, 100) == 0.0
+    hints:
+      - "Geometric mean: exp of the mean of the logs."
+    solution: |
+      ```python
+      import math
+
+      def bleu(precisions, cand_len, ref_len):
+          if min(precisions) == 0:
+              return 0.0
+          bp = 1.0 if cand_len >= ref_len else math.exp(1 - ref_len / cand_len)
+          return bp * math.exp(sum(math.log(p) for p in precisions) / len(precisions))
+      ```
+
+  - id: e2
+    title: Clipped precision on "a a a"
+    minutes: 12
+    prompt: |
+      Write `clipped_precision(candidate, reference, n)` for token lists. Count the candidate's n-grams; each counts
+      at most as often as it occurs in the reference. Return (clipped matches, number of candidate n-grams) as a
+      tuple of ints. Try it on the notebook's film sentence.
+    starter: |
+      def clipped_precision(candidate, reference, n):
+          grams = [tuple(candidate[i:i + n]) for i in range(len(candidate) - n + 1)]
+          ref = {tuple(reference[i:i + n]) for i in range(len(reference) - n + 1)}
+          return sum(g in ref for g in grams), len(grams)
+    checks:
+      - name: "repeats are clipped"
+        code: |
+          cand = "a man watches a a a .".split()
+          ref = "a man is watching a film .".split()
+          assert student.clipped_precision(cand, ref, 1) == (4, 7)
+          assert student.clipped_precision(cand, ref, 2) == (1, 6)
+          assert student.clipped_precision("the the the the".split(), "the cat".split(), 1) == (1, 4)
+    hints:
+      - "collections.Counter counts n-grams; take min(count in candidate, count in reference) for each."
+    solution: |
+      ```python
+      from collections import Counter
+
+      def clipped_precision(candidate, reference, n):
+          def grams(tokens):
+              return Counter(tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1))
+          cand, ref = grams(candidate), grams(reference)
+          return sum(min(c, ref[g]) for g, c in cand.items()), sum(cand.values())
+      ```

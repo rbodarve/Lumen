@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Fine-tuning"
+    back: "Start from pretrained weights, add a new task head, and train the whole model a little on the new task."
+  - id: c2
+    front: "BERT"
+    back: "A Transformer encoder pretrained to predict masked words; a classifier reads its [CLS] vector."
+  - id: c3
+    front: "Trainer steps"
+    back: "epochs × ⌈examples / batch size⌉; with the defaults (8, 3 epochs) and 1,000 examples: 375."
+  - id: c4
+    front: "Dynamic padding"
+    back: "Pad each batch to its longest sequence (DataCollatorWithPadding), not every sequence to max_length."
+  - id: c5
+    front: "Order of select and map"
+    back: "Select the subset first, then tokenize it: same result, far less work."

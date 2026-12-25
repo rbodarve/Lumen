@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In the bidirectional encoder, what do hidden[-2] and hidden[-1] hold?"
+    choices:
+      - "The last forward state and the last backward state of the top layer"
+      - "The last two time steps of the forward GRU"
+      - "The hidden state and the cell state"
+      - "The outputs at the last two source positions"
+    answer: 0
+    explain: "PyTorch stacks final states as forward₁, backward₁, forward₂, backward₂, …"
+  - id: q2
+    type: mcq
+    prompt: "Why can v_fc = Linear(512, 1) have no bias?"
+    choices:
+      - "A bias adds the same number to every score, and the softmax cancels it"
+      - "Biases are not allowed after tanh"
+      - "init_weights would set it to 0 anyway, so it is never trained"
+      - "The bias would make the weights negative"
+    answer: 0
+    explain: "softmax(e + c) = softmax(e) for any constant c."
+  - id: q3
+    type: mcq
+    prompt: "A padded batch goes through notebook 2's Attention module. What happens to the <pad> positions?"
+    choices:
+      - "They receive some attention weight, because nothing masks them"
+      - "They receive weight 0, because their embeddings are zero"
+      - "They are removed by pad_sequence"
+      - "CrossEntropyLoss(ignore_index=pad_index) removes them from the softmax"
+    answer: 0
+    explain: "ignore_index acts on the target tokens in the loss, not on the source positions in attention."
+  - id: q4
+    type: mcq
+    prompt: "What does fc_out read in notebook 2's decoder?"
+    choices:
+      - "The new decoder state, the weighted encoder sum and the input word's embedding"
+      - "Only the new decoder state"
+      - "Only the weighted encoder sum"
+      - "All encoder outputs, concatenated"
+    answer: 0
+    explain: "Its input size is 512 + 1,024 + 256 = 1,792."
+  - id: q5
+    type: short
+    prompt: "What kind of value does a mask write into the pad scores before the softmax?"
+    answer: ["-1e10", "-10^10", "minus 1e10", "a large negative number", "large negative number", "a very negative number", "-inf", "negative infinity"]
+    explain: "exp of a very negative score is 0, so pad weights become 0."

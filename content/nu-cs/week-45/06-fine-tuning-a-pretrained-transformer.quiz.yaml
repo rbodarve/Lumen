@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What does the warning 'newly initialized: classifier.bias, classifier.weight' mean?"
+    choices:
+      - "The new 5-class head is random and must be trained; the encoder is pretrained"
+      - "The whole model failed to load and starts from random weights"
+      - "The tokenizer does not match the model"
+      - "The model was trained on Yelp before"
+    answer: 0
+    explain: "Linear(768, 5) is added for this task: 3,845 random parameters."
+  - id: q2
+    type: mcq
+    prompt: "With default TrainingArguments and 1,000 training reviews, how many steps does trainer.train() run?"
+    choices:
+      - "375"
+      - "125"
+      - "1,000"
+      - "3,000"
+    answer: 0
+    explain: "Batch size 8, 3 epochs: 3 × ⌈1,000 / 8⌉ = 375."
+  - id: q3
+    type: mcq
+    prompt: "Why must the tokenizer be loaded from the same checkpoint as the model?"
+    choices:
+      - "Its token ids index the model's pretrained embedding table"
+      - "Otherwise the dataset cannot be downloaded"
+      - "Trainer refuses any other tokenizer"
+      - "Only it can pad to 512"
+    answer: 0
+    explain: "A different vocabulary maps the same id to a different token."
+  - id: q4
+    type: mcq
+    prompt: "What does dynamic padding change?"
+    choices:
+      - "Each batch is padded to its own longest review instead of to 512"
+      - "Reviews longer than 512 tokens are kept whole"
+      - "The padding token gets its own embedding"
+      - "Padding moves from the end to the start"
+    answer: 0
+    explain: "Short batches then cost far fewer token positions."
+  - id: q5
+    type: short
+    prompt: "Newer transformers versions renamed evaluation_strategy. What is the new argument name?"
+    answer: ["eval_strategy"]
+    explain: "The notebook's old name is no longer accepted."

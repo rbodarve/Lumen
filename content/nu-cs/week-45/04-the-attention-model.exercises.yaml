@@ -1,0 +1,89 @@
+exercises:
+  - id: e1
+    title: Additive attention with a mask
+    minutes: 15
+    prompt: |
+      Write `additive_attention(s, H, W, b, v, mask)` with numpy, as the notebook's Attention module does for one
+      sentence. `s` is the decoder state (length ds), `H` the encoder outputs (shape [T, dh]), `W` and `b` the
+      `attn_fc` weight (shape [d, ds + dh]) and bias, `v` the `v_fc` weight (length d), and `mask` a list of T booleans
+      (True = real token). Score each position with v · tanh(W @ [s ; H[j]] + b), set masked scores to -1e10, take the
+      softmax, and return `(weights, context)` where context = Σ weights[j] · H[j].
+    starter: |
+      import numpy as np
+
+      def additive_attention(s, H, W, b, v, mask):
+          T = len(H)
+          weights = np.full(T, 1 / T)
+          return weights, weights @ np.asarray(H)
+    checks:
+      - name: "scores, softmax and context"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(0)
+          s, H = rng.normal(size=2), rng.normal(size=(3, 4))
+          W, b, v = rng.normal(size=(5, 6)), rng.normal(size=5), rng.normal(size=5)
+          e = np.array([v @ np.tanh(W @ np.concatenate([s, h]) + b) for h in H])
+          ref = np.exp(e - e.max()); ref /= ref.sum()
+          w, c = student.additive_attention(s, H, W, b, v, [True] * 3)
+          assert np.allclose(w, ref) and np.allclose(c, ref @ H)
+      - name: "pads get weight 0 and change nothing"
+        code: |
+          import numpy as np
+          rng = np.random.default_rng(1)
+          s, H = rng.normal(size=2), rng.normal(size=(3, 4))
+          W, b, v = rng.normal(size=(5, 6)), rng.normal(size=5), rng.normal(size=5)
+          Hp = np.vstack([H, np.zeros((2, 4))])
+          w3, c3 = student.additive_attention(s, H, W, b, v, [True] * 3)
+          w5, c5 = student.additive_attention(s, Hp, W, b, v, [True] * 3 + [False] * 2)
+          assert np.allclose(w5[:3], w3) and np.allclose(w5[3:], 0) and np.allclose(c5, c3)
+    hints:
+      - "np.concatenate([s, H[j]]) builds [s ; h(j)]; np.where(mask, scores, -1e10) applies the mask."
+      - "Subtract the largest score before np.exp, so the softmax does not overflow."
+    solution: |
+      ```python
+      import numpy as np
+
+      def additive_attention(s, H, W, b, v, mask):
+          H = np.asarray(H)
+          scores = np.array([v @ np.tanh(W @ np.concatenate([s, h]) + b) for h in H])
+          scores = np.where(mask, scores, -1e10)
+          weights = np.exp(scores - scores.max())
+          weights /= weights.sum()
+          return weights, weights @ H
+      ```
+
+  - id: e2
+    title: Count the attention model
+    minutes: 10
+    prompt: |
+      Write `torch_gru_params(inputs, hidden)` for one direction of one PyTorch `nn.GRU` layer (three gate blocks, two
+      bias vectors each), and `attention_model_params(v_de, v_en, emb=256, hidden=512)` for notebook 2's whole model
+      (encoder, attention, decoder; see the table in the lesson).
+    starter: |
+      def torch_gru_params(inputs, hidden):
+          return 4 * (hidden * (inputs + hidden) + 2 * hidden)
+
+      def attention_model_params(v_de, v_en, emb=256, hidden=512):
+          return 0
+    checks:
+      - name: "matches PyTorch"
+        code: |
+          assert student.torch_gru_params(256, 512) == 1182720
+          assert student.torch_gru_params(1280, 512) == 2755584
+          assert student.attention_model_params(7853, 5893) == 20518405
+    hints:
+      - "The bidirectional encoder GRU is two torch_gru_params(emb, hidden)."
+      - "Linear(n_in, n_out) has n_in × n_out + n_out parameters; v_fc has no bias."
+    solution: |
+      ```python
+      def torch_gru_params(inputs, hidden):
+          return 3 * (hidden * (inputs + hidden) + 2 * hidden)
+
+      def attention_model_params(v_de, v_en, emb=256, hidden=512):
+          h2 = 2 * hidden
+          encoder = v_de * emb + 2 * torch_gru_params(emb, hidden) + h2 * hidden + hidden
+          attention = (h2 + hidden) * hidden + hidden + hidden
+          decoder = (v_en * emb + torch_gru_params(h2 + emb, hidden)
+                     + (h2 + hidden + emb) * v_en + v_en)
+          return encoder + attention + decoder
+      ```

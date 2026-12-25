@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The validation loss is lowest at epoch 6 of 10. Which weights does the notebook test?"
+    choices:
+      - "Epoch 6, the best checkpoint saved in tut3-model.pt"
+      - "Epoch 10, the last weights in memory"
+      - "The mean of all ten epochs' weights"
+      - "Epoch 1, before overfitting"
+    answer: 0
+    explain: "The model is saved only when the validation loss improves."
+  - id: q2
+    type: mcq
+    prompt: "Why can the two notebooks' results not prove that attention alone caused the gain?"
+    choices:
+      - "The models also differ in encoder direction, cell type and output layer, and each is one run"
+      - "They use different datasets"
+      - "Notebook 2 was trained for more epochs"
+      - "BLEU cannot compare two models"
+    answer: 0
+    explain: "Same data and training loop, but several model changes and one seed each."
+  - id: q3
+    type: mcq
+    prompt: "Candidates total 13,326 tokens, references 13,058. What is the brevity penalty?"
+    choices:
+      - "1"
+      - "exp(1 − 13,058/13,326)"
+      - "13,058/13,326"
+      - "0"
+    answer: 0
+    explain: "BP is below 1 only when the candidates are shorter than the references."
+  - id: q4
+    type: mcq
+    prompt: "How does the attention model learn which German word to look at?"
+    choices:
+      - "Only from the translation loss; there are no alignment labels"
+      - "From word-alignment labels in Multi30k"
+      - "From the spaCy tokenizer"
+      - "From a dictionary built into the vocabulary"
+    answer: 0
+    explain: "The map is a by-product of minimising cross-entropy."
+  - id: q5
+    type: short
+    prompt: "The candidate 'a man watches a a a .' contains 'a' four times; the reference contains it twice. How many of the four count as matches in clipped unigram precision?"
+    answer: ["2", "two"]
+    explain: "Each n-gram counts at most as often as in the reference."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Bidirectional encoder output h(j)"
+    back: "The forward and backward GRU states at position j, concatenated: 2 × 512 = 1,024 numbers."
+  - id: c2
+    front: "Additive score as one Linear layer"
+    back: "v · tanh(W [s ; h(j)] + b): a matrix on a stacked vector = W₁·s + W₂·h(j)."
+  - id: c3
+    front: "Attention mask"
+    back: "Set the scores of pad positions to a large negative number before the softmax, so their weights are 0."
+  - id: c4
+    front: "Parameters of one PyTorch GRU direction"
+    back: "3 × (h × (inputs + h) + 2h): three gate blocks, two bias vectors each."
+  - id: c5
+    front: "torch.bmm(a, enc), a [B, 1, T], enc [B, T, D]"
+    back: "A batch of matrix products: the weighted sum of encoder outputs, shape [B, 1, D]."
