@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "One-way ANOVA F statistic"
+    back: "F = (SS_between / (k - 1)) / (SS_within / (N - k)). Near 1 under H0; large when group means differ."
+  - id: c2
+    front: "Bug: stats.f_oneway(df.Method == 'A', df.Method == 'B', df.Method == 'C')"
+    back: "It tests boolean masks (group shares), not scores. Pass df.loc[df.Method == 'A', 'Score'] and so on."
+  - id: c3
+    front: "Eta squared"
+    back: "SS_between / SS_total: the share of variance explained by the factor. Exercise 5: 0.875."
+  - id: c4
+    front: "After a significant ANOVA, which pairs differ?"
+    back: "A post-hoc test such as Tukey's HSD (scipy.stats.tukey_hsd), which controls the family-wise error."
+  - id: c5
+    front: "Decision rule at alpha = 0.05"
+    back: "p < 0.05: reject H0. p >= 0.05: fail to reject H0. Report tiny p as p < 0.001, never 0.0000."

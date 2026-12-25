@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: One-way ANOVA from sums of squares
+    minutes: 20
+    prompt: |
+      Write `one_way(groups)`. `groups` is a list of lists of numbers, one list per group. Return a tuple
+      `(F, df_between, df_within, eta2)` computed from the sums of squares (do not call scipy).
+    starter: |
+      def one_way(groups):
+          means = [sum(g) / len(g) for g in groups]
+          k = len(groups)
+          return 0.0, k - 1, 0, 0.0
+    checks:
+      - name: "Exercise 5 scores"
+        code: |
+          A = [79,77,82,75,80,78,83,76,81,74,79,77,80,78,76,82,79]
+          B = [88,85,82,87,90,84,86,83,88,85,86,87,89,84,90,85,88]
+          C = [70,74,72,71,73,69,72,75,70,74,71,73,72,74,70,71]
+          F, d1, d2, eta2 = student.one_way([A, B, C])
+          assert (d1, d2) == (2, 47)
+          assert abs(F - 165.1785) < 1e-3
+          assert abs(eta2 - 0.87545) < 1e-4
+      - name: "Agrees with scipy"
+        code: |
+          from scipy import stats
+          g = [[1, 2, 3, 4], [2, 4, 6], [5, 5, 6, 7, 9]]
+          F = student.one_way(g)[0]
+          assert abs(F - stats.f_oneway(*g).statistic) < 1e-9
+      - name: "Equal means give F = 0"
+        code: |
+          F, d1, d2, eta2 = student.one_way([[1, 3], [2, 2], [0, 4]])
+          assert F == 0 and eta2 == 0 and d2 == 3
+    hints:
+      - "Grand mean over all scores; SS_between = sum of n_g * (mean_g - grand)^2; SS_within = sum of (x - mean_g)^2."
+    solution: |
+      ```python
+      def one_way(groups):
+          allx = [x for g in groups for x in g]
+          n, k = len(allx), len(groups)
+          grand = sum(allx) / n
+          means = [sum(g) / len(g) for g in groups]
+          ssb = sum(len(g) * (m - grand) ** 2 for g, m in zip(groups, means))
+          ssw = sum((x - m) ** 2 for g, m in zip(groups, means) for x in g)
+          F = (ssb / (k - 1)) / (ssw / (n - k))
+          return F, k - 1, n - k, ssb / (ssb + ssw)
+      ```
+  - id: e2
+    title: Groups from a long table, and the decision
+    minutes: 10
+    prompt: |
+      Write `anova_from_frame(df, factor, value, alpha=0.05)`. `df` is a long table with one row per student.
+      Split `value` by the levels of `factor` (sorted), run `scipy.stats.f_oneway` on the score arrays, and
+      return `(F, p, decision)` where decision is "reject H0" if p < alpha, otherwise "fail to reject H0".
+    starter: |
+      from scipy import stats
+
+      def anova_from_frame(df, factor, value, alpha=0.05):
+          groups = [df[factor] == lvl for lvl in sorted(df[factor].unique())]
+          F, p = stats.f_oneway(*groups)
+          return F, p, "reject H0" if p > alpha else "fail to reject H0"
+    checks:
+      - name: "Exercise 5"
+        code: |
+          import pandas as pd
+          A = [79,77,82,75,80,78,83,76,81,74,79,77,80,78,76,82,79]
+          B = [88,85,82,87,90,84,86,83,88,85,86,87,89,84,90,85,88]
+          C = [70,74,72,71,73,69,72,75,70,74,71,73,72,74,70,71]
+          df = pd.DataFrame({"Method": ["A"] * 17 + ["B"] * 17 + ["C"] * 16, "Score": A + B + C})
+          F, p, d = student.anova_from_frame(df, "Method", "Score")
+          assert abs(F - 165.1785) < 1e-3 and p < 1e-20 and d == "reject H0"
+      - name: "No difference"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"g": ["x", "x", "x", "y", "y", "y"], "v": [1, 2, 3, 1, 2, 3]})
+          F, p, d = student.anova_from_frame(df, "g", "v")
+          assert F == 0 and d == "fail to reject H0"
+    hints:
+      - "`df.loc[df[factor] == lvl, value]` selects the scores of one level."
+    solution: |
+      ```python
+      from scipy import stats
+
+      def anova_from_frame(df, factor, value, alpha=0.05):
+          groups = [df.loc[df[factor] == lvl, value] for lvl in sorted(df[factor].unique())]
+          F, p = stats.f_oneway(*groups)
+          return F, p, "reject H0" if p < alpha else "fail to reject H0"
+      ```

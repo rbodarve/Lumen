@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Daily new cases from a cumulative column, per country"
+    back: "df.groupby('country')['Confirmed'].diff() after sorting by date; diff must run within each country."
+  - id: c2
+    front: "When to use a log y-axis for case counts"
+    back: "When comparing growth across countries of very different size: equal slopes mean equal growth rates."
+  - id: c3
+    front: "How is Active computed in the JHU data, and what is its weakness?"
+    back: "Active = Confirmed - Deaths - Recovered. Missing or late recovery reports inflate it."
+  - id: c4
+    front: "matplotlib scatter: what does s control?"
+    back: "Marker area in points squared. s proportional to the value makes area proportional to the value."
+  - id: c5
+    front: "Why use a single date for a top-10 bar chart of cumulative cases?"
+    back: "Summing cumulative values over dates counts the same cases again every day."

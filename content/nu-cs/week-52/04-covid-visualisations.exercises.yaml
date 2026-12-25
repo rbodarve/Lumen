@@ -1,0 +1,85 @@
+exercises:
+  - id: e1
+    title: Daily new cases per country
+    minutes: 15
+    prompt: |
+      Write `daily_new(df)`. `df` has columns `Country/Region`, `Province/State` (may be NaN), `Date` (strings
+      "YYYY-MM-DD") and `Confirmed` (cumulative). Rows are in any order. Return a Series indexed by
+      (country, date) with the daily new confirmed cases per country: first sum provinces per country and date,
+      then subtract the previous date's total within the same country. A country's first date gets its own
+      total. Sort the index.
+    starter: |
+      import pandas as pd
+
+      def daily_new(df):
+          s = df.groupby(['Country/Region', 'Date'])['Confirmed'].sum()
+          return s.diff()
+    checks:
+      - name: "Diff stays within each country"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"Country/Region": ["A", "A", "A", "B", "B"],
+                             "Province/State": [None] * 5,
+                             "Date": ["2020-01-01", "2020-01-02", "2020-01-03", "2020-01-01", "2020-01-02"],
+                             "Confirmed": [1, 4, 10, 100, 130]})
+          r = student.daily_new(df)
+          assert r.tolist() == [1, 3, 6, 100, 30]
+      - name: "Provinces are summed first; order does not matter"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"Country/Region": ["C", "C", "C", "C"],
+                             "Province/State": ["x", "y", "y", "x"],
+                             "Date": ["2020-01-02", "2020-01-01", "2020-01-02", "2020-01-01"],
+                             "Confirmed": [5, 2, 7, 1]})
+          r = student.daily_new(df)
+          assert r.loc[("C", "2020-01-01")] == 3 and r.loc[("C", "2020-01-02")] == 9
+      - name: "Downward corrections stay negative"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"Country/Region": ["D"] * 3, "Province/State": [None] * 3,
+                             "Date": ["2020-01-01", "2020-01-02", "2020-01-03"], "Confirmed": [10, 8, 9]})
+          assert student.daily_new(df).tolist() == [10, -2, 1]
+    hints:
+      - "`s.groupby(level=0).diff()` restarts the difference at each country."
+      - "`fillna(s)` puts each country's first total in place of the NaN."
+    solution: |
+      ```python
+      import pandas as pd
+
+      def daily_new(df):
+          s = df.groupby(['Country/Region', 'Date'])['Confirmed'].sum().sort_index()
+          return s.groupby(level=0).diff().fillna(s).sort_index()
+      ```
+  - id: e2
+    title: Top countries on one date
+    minutes: 10
+    prompt: |
+      Write `top_countries(df, date, n)`. `df` has the columns of e1. Return a Series of the `n` largest
+      country totals of `Confirmed` on `date` (provinces summed), largest first, indexed by country.
+    starter: |
+      def top_countries(df, date, n):
+          return df.groupby('Country/Region')['Confirmed'].sum().nlargest(n)
+    checks:
+      - name: "Only the chosen date counts"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"Country/Region": ["A", "A", "B", "B", "C", "C"],
+                             "Province/State": [None] * 6,
+                             "Date": ["2020-01-01", "2020-01-02"] * 3,
+                             "Confirmed": [50, 60, 10, 70, 30, 40]})
+          r = student.top_countries(df, "2020-01-02", 2)
+          assert list(r.index) == ["B", "A"] and r.tolist() == [70, 60]
+      - name: "Provinces summed"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"Country/Region": ["X", "X", "Y"], "Province/State": ["p", "q", None],
+                             "Date": ["2020-07-27"] * 3, "Confirmed": [30, 30, 50]})
+          assert list(student.top_countries(df, "2020-07-27", 1).index) == ["X"]
+    hints:
+      - "Filter with `df[df['Date'] == date]` before grouping."
+    solution: |
+      ```python
+      def top_countries(df, date, n):
+          day = df[df['Date'] == date]
+          return day.groupby('Country/Region')['Confirmed'].sum().nlargest(n)
+      ```

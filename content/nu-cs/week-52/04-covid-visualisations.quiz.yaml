@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A line of cumulative confirmed cases keeps rising in July. What can you conclude about the spread?"
+    choices:
+      - "Little; a cumulative line rises whenever there are any new cases. Plot daily new cases instead"
+      - "The spread is accelerating"
+      - "The spread is slowing"
+      - "Recoveries are falling"
+    answer: 0
+    explain: "Only the slope of a cumulative line shows the daily rate, and daily new cases show it directly."
+  - id: q2
+    type: mcq
+    prompt: "Why must diff() run within each country rather than over the whole Confirmed column?"
+    choices:
+      - "Otherwise one country's first day is subtracted from another country's last day"
+      - "diff() only works on a single country"
+      - "It is faster per country"
+      - "Provinces would be counted twice"
+    answer: 0
+    explain: "The rows of different countries sit next to each other; groupby(...).diff() restarts at each country."
+  - id: q3
+    type: mcq
+    prompt: "Two countries differ ten-fold in case counts. Which axis compares their growth rates fairly?"
+    choices:
+      - "A log y-axis"
+      - "A linear y-axis starting at zero"
+      - "Two separate charts with different linear scales and no labels"
+      - "A pie chart"
+    answer: 0
+    explain: "On a log axis equal slopes mean equal percentage growth."
+  - id: q4
+    type: mcq
+    prompt: "In plt.scatter, s = Confirmed / 2000. A country with 4 times the cases gets a bubble with..."
+    choices:
+      - "4 times the area"
+      - "4 times the radius"
+      - "16 times the area"
+      - "2 times the area"
+    answer: 0
+    explain: "s is the marker area in points squared, so area is proportional to the count."
+  - id: q5
+    type: short
+    prompt: "Active = Confirmed - Deaths - ? (name the third column)"
+    answer: ["Recovered", "recovered"]
+    explain: "Active is derived, so missing recovery reports make it too large."

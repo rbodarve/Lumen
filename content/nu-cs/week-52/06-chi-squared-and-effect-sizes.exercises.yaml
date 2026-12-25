@@ -1,0 +1,79 @@
+exercises:
+  - id: e1
+    title: Chi-squared by hand
+    minutes: 20
+    prompt: |
+      Write `chi_square(table, yates=False)`. `table` is a list of rows of observed counts (no margins).
+      Return `(chi2, dof, expected)`, where `expected` is a list of rows. When `yates` is True and the table
+      is 2x2, shrink each |observed - expected| by 0.5 (not below 0) before squaring. Do not call scipy.
+    starter: |
+      def chi_square(table, yates=False):
+          n = sum(sum(r) for r in table)
+          expected = [[n / 4 for _ in r] for r in table]
+          return 0.0, 1, expected
+    checks:
+      - name: "Littering table, plain"
+        code: |
+          chi2, dof, exp = student.chi_square([[14, 6], [8, 12]])
+          assert dof == 1 and exp == [[11, 9], [11, 9]]
+          assert abs(chi2 - 3.636364) < 1e-5
+      - name: "Littering table, Yates"
+        code: |
+          chi2, dof, exp = student.chi_square([[14, 6], [8, 12]], yates=True)
+          assert abs(chi2 - 2.525253) < 1e-5
+      - name: "Agrees with scipy on a 2x3 table"
+        code: |
+          from scipy.stats import chi2_contingency
+          t = [[10, 20, 30], [25, 15, 20]]
+          chi2, dof, exp = student.chi_square(t)
+          ref = chi2_contingency(t)
+          assert abs(chi2 - ref.statistic) < 1e-9 and dof == ref.dof == 2
+    hints:
+      - "Row totals, column totals and n first; expected[i][j] = row[i] * col[j] / n."
+      - "Yates: use `max(0, abs(o - e) - 0.5) ** 2 / e`."
+    solution: |
+      ```python
+      def chi_square(table, yates=False):
+          rows = [sum(r) for r in table]
+          cols = [sum(c) for c in zip(*table)]
+          n = sum(rows)
+          expected = [[r * c / n for c in cols] for r in rows]
+          shrink = 0.5 if yates and len(rows) == 2 and len(cols) == 2 else 0.0
+          chi2 = sum(max(0.0, abs(o - e) - shrink) ** 2 / e
+                     for orow, erow in zip(table, expected) for o, e in zip(orow, erow))
+          return chi2, (len(rows) - 1) * (len(cols) - 1), expected
+      ```
+  - id: e2
+    title: Effect sizes for a 2x2 table
+    minutes: 10
+    prompt: |
+      Write `two_by_two(table)`. `table` is [[a, b], [c, d]] where rows are groups and the second column is
+      the outcome "yes". Return a dict with `rate_0` = b / (a + b), `rate_1` = d / (c + d),
+      `odds_ratio` = (a * d) / (b * c), and `phi` = sqrt(chi2 / n) using the chi-squared without correction.
+    starter: |
+      def two_by_two(table):
+          (a, b), (c, d) = table
+          return {"rate_0": b / a, "rate_1": d / c, "odds_ratio": (a * b) / (c * d), "phi": 0.0}
+    checks:
+      - name: "Littering table"
+        code: |
+          r = student.two_by_two([[14, 6], [8, 12]])
+          assert r["rate_0"] == 0.3 and r["rate_1"] == 0.6
+          assert r["odds_ratio"] == 3.5
+          assert abs(r["phi"] - 0.301511) < 1e-5
+      - name: "Independence gives phi 0 and OR 1"
+        code: |
+          r = student.two_by_two([[10, 10], [5, 5]])
+          assert r["odds_ratio"] == 1 and abs(r["phi"]) < 1e-12
+    hints:
+      - "For a 2x2 table, chi2 / n = (ad - bc)^2 / ((a+b)(c+d)(a+c)(b+d))."
+    solution: |
+      ```python
+      from math import sqrt
+
+      def two_by_two(table):
+          (a, b), (c, d) = table
+          phi2 = (a * d - b * c) ** 2 / ((a + b) * (c + d) * (a + c) * (b + d))
+          return {"rate_0": b / (a + b), "rate_1": d / (c + d),
+                  "odds_ratio": (a * d) / (b * c), "phi": sqrt(phi2)}
+      ```

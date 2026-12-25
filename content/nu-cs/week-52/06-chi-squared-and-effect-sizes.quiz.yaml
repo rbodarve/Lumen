@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Rows total 20 and 20; the 'Yes' column totals 18; n = 40. What is the expected count of Female-Yes?"
+    choices:
+      - "9"
+      - "6"
+      - "11"
+      - "10"
+    answer: 0
+    explain: "20 * 18 / 40 = 9."
+  - id: q2
+    type: mcq
+    prompt: "By hand you get chi-squared 3.636 for a 2x2 table; scipy's chi2_contingency gives 2.525. Why?"
+    choices:
+      - "scipy applies Yates' continuity correction to 2x2 tables by default"
+      - "scipy uses a different expected-count formula"
+      - "The hand calculation forgot one cell"
+      - "scipy uses Fisher's exact test"
+    answer: 0
+    explain: "Pass correction=False to get the uncorrected statistic."
+  - id: q3
+    type: mcq
+    prompt: "A 2x2 crosstab with margins=True is passed to chi2_contingency. What does scipy report?"
+    choices:
+      - "df = 4 and a meaningless p, because 'All' is treated as a category"
+      - "The same result as without margins"
+      - "An error"
+      - "df = 1 with a smaller p"
+    answer: 0
+    explain: "The 3x3 table has (3-1)(3-1) = 4 degrees of freedom. Here p = 0.457."
+  - id: q4
+    type: mcq
+    prompt: "Littering: 30% of women, 60% of men, p = 0.11, n = 40. Which conclusion is best?"
+    choices:
+      - "Men littered more in this sample, but the sample is too small to rule out chance"
+      - "Gender has no association with littering"
+      - "Men litter twice as often in the population"
+      - "The test proves the rates are equal"
+    answer: 0
+    explain: "Fail to reject is a statement about evidence, not proof of independence."
+  - id: q5
+    type: short
+    prompt: "Odds ratio of [[14, 6], [8, 12]] computed as (a*d)/(b*c)?"
+    answer: ["3.5"]
+    explain: "(14 * 12) / (6 * 8) = 168 / 48 = 3.5."

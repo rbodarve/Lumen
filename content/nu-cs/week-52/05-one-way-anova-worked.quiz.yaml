@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "f_oneway(df.Method == 'A', df.Method == 'B', df.Method == 'C') returned F = 0.029. What did it test?"
+    choices:
+      - "Whether the share of students in each method differs (0.34, 0.34, 0.32)"
+      - "Whether mean scores differ"
+      - "Whether variances differ"
+      - "Nothing; it raises an error"
+    answer: 0
+    explain: "Each argument is a True/False column, so the test compares the means of those indicators."
+  - id: q2
+    type: mcq
+    prompt: "With 50 students in 3 groups, what are the degrees of freedom of the F test?"
+    choices:
+      - "(2, 47)"
+      - "(3, 50)"
+      - "(2, 49)"
+      - "(3, 47)"
+    answer: 0
+    explain: "Between: k - 1 = 2. Within: N - k = 47."
+  - id: q3
+    type: mcq
+    prompt: "ANOVA gives p < 0.001 for three methods. What does it tell you?"
+    choices:
+      - "At least one method's mean differs; a post-hoc test shows which"
+      - "All three methods differ from each other"
+      - "Method B causes higher scores"
+      - "The effect is large"
+    answer: 0
+    explain: "F tests only the overall null. Tukey's HSD shows which pairs differ; eta squared shows the size."
+  - id: q4
+    type: mcq
+    prompt: "Students 1-17 got method A, 18-34 method B, 35-50 method C. Why is 'method affects scores' doubtful?"
+    choices:
+      - "They look like intact classes, not random assignment, so other class differences could explain the gap"
+      - "The groups are not exactly equal in size"
+      - "ANOVA needs at least 30 per group"
+      - "The scores are integers"
+    answer: 0
+    explain: "Causal claims need random assignment; otherwise ANOVA shows an association."
+  - id: q5
+    type: short
+    prompt: "SS_between = 1705.1 and SS_within = 242.6. What is eta squared, to 3 decimals?"
+    answer: ["0.875", ".875"]
+    explain: "1705.1 / (1705.1 + 242.6) = 0.875."

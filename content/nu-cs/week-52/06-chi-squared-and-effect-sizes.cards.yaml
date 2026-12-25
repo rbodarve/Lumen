@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Expected count of a contingency-table cell under independence"
+    back: "row total * column total / grand total."
+  - id: c2
+    front: "Why does chi2_contingency give 2.525 for a 2x2 table whose hand chi-squared is 3.636?"
+    back: "For df = 1 it applies Yates' continuity correction by default; pass correction=False for the plain statistic."
+  - id: c3
+    front: "What goes wrong if a crosstab with margins=True is passed to chi2_contingency?"
+    back: "The 'All' row and column are treated as categories: wrong df (4 instead of 1) and a meaningless p."
+  - id: c4
+    front: "Cramér's V"
+    back: "sqrt(chi2 / (n * (min(r, c) - 1))). For a 2x2 table it equals phi = sqrt(chi2 / n)."
+  - id: c5
+    front: "p = 0.11 with n = 40, rates 30% vs 60%. Correct reading?"
+    back: "Not enough evidence to rule out chance; it does not show there is no association. Report the rates and odds ratio."
