@@ -1,0 +1,77 @@
+exercises:
+  - id: e1
+    title: Gradient descent that stops
+    minutes: 12
+    prompt: |
+      Write `descend(grad, w, lr, tol=1e-3, max_steps=1000)`. It repeats w ← w − lr·grad(w) until |grad(w)| < tol
+      or until it has taken max_steps updates. Return (w, steps), where steps is the number of updates taken.
+      grad is a function of one float.
+    starter: |
+      def descend(grad, w, lr, tol=1e-3, max_steps=1000):
+          steps = 0
+          while True:
+              w = w - lr * grad(w)
+              steps += 1
+              if steps == 10:
+                  return w, steps
+    checks:
+      - name: "the lesson's quadratic"
+        code: |
+          g = lambda w: 2 * (w - 3)
+          w, n = student.descend(g, 0.0, 0.1)
+          assert n == 39 and abs(w - 2.9995015) < 1e-6
+      - name: "already converged and diverging cases"
+        code: |
+          g = lambda w: 2 * (w - 3)
+          assert student.descend(g, 3.0, 0.1) == (3.0, 0)
+          w, n = student.descend(g, 0.0, 1.1, max_steps=50)
+          assert n == 50 and w < -27000
+    hints:
+      - "Test the gradient before each update, so a w that has already converged takes 0 steps."
+      - "A while loop with two conditions: abs(grad(w)) >= tol and steps < max_steps."
+    solution: |
+      ```python
+      def descend(grad, w, lr, tol=1e-3, max_steps=1000):
+          steps = 0
+          while abs(grad(w)) >= tol and steps < max_steps:
+              w = w - lr * grad(w)
+              steps += 1
+          return w, steps
+      ```
+
+  - id: e2
+    title: Early stopping with patience
+    minutes: 8
+    prompt: |
+      Write `early_stop(val_losses, patience)`. Walk through the validation losses epoch by epoch. Track the best
+      (lowest) loss. Stop once `patience` epochs in a row fail to improve on it. Return (stop_epoch, best_epoch):
+      the epoch after which training stops and the epoch whose weights you keep. If training never stops, return
+      (last epoch, best_epoch). Epochs are counted from 0.
+    starter: |
+      def early_stop(val_losses, patience):
+          best = min(val_losses)
+          return len(val_losses) - 1, val_losses.index(best)
+    checks:
+      - name: "the lesson's example"
+        code: |
+          assert student.early_stop([0.9, 0.7, 0.6, 0.62, 0.58, 0.6, 0.61], 2) == (6, 4)
+      - name: "stops before a later, lower loss"
+        code: |
+          assert student.early_stop([0.5, 0.6, 0.7, 0.1], 2) == (2, 0)
+          assert student.early_stop([0.5, 0.4, 0.3], 1) == (2, 2)
+    hints:
+      - "Keep a counter that resets to 0 whenever the loss improves on the best so far."
+      - "The point of early stopping: it never sees losses after the stopping epoch."
+    solution: |
+      ```python
+      def early_stop(val_losses, patience):
+          best, best_epoch, wait = float("inf"), 0, 0
+          for epoch, loss in enumerate(val_losses):
+              if loss < best:
+                  best, best_epoch, wait = loss, epoch, 0
+              else:
+                  wait += 1
+                  if wait == patience:
+                      return epoch, best_epoch
+          return len(val_losses) - 1, best_epoch
+      ```

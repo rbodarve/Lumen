@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Stopping rules for gradient descent"
+    back: "Fixed steps or epochs, small gradient norm, or no validation improvement for some epochs (patience)."
+  - id: c2
+    front: "Learning-rate limit on J = (w − 3)²"
+    back: "Each step scales the error by 1 − 2η: stable for η < 1, oscillating for 0.5 < η < 1, divergent above 1."
+  - id: c3
+    front: "Mini-batch gradient"
+    back: "(1/B) Σ ∂Jₖ/∂W: an unbiased estimate of the full gradient, variance ∝ 1/B, parallel on a GPU."
+  - id: c4
+    front: "Inverted dropout"
+    back: "Zero each activation with probability p, scale survivors by 1/(1 − p); do nothing at test time."
+  - id: c5
+    front: "Early stopping"
+    back: "Stop when validation loss has not improved for `patience` epochs; keep the best epoch's weights."

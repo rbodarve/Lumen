@@ -1,0 +1,95 @@
+exercises:
+  - id: e1
+    title: The RNN step the slide meant
+    minutes: 12
+    prompt: |
+      Write `rnn_step(x, h, W_xh, W_hh)` with numpy, using the slide's shapes: W_xh is (units, input_dim), W_hh is
+      (units, units), and x and h are columns of shape (input_dim, 1) and (units, 1). Return the new hidden state,
+      tanh(W_hh h + W_xh x), as a (units, 1) column. Then write `rnn_params(input_dim, units, output_dim)`: the
+      parameter count of the slide's layer, which has W_xh, W_hh and W_hy but no biases.
+    starter: |
+      import numpy as np
+
+      def rnn_step(x, h, W_xh, W_hh):
+          return np.tanh(W_hh * h + W_xh * x)
+
+      def rnn_params(input_dim, units, output_dim):
+          return units * input_dim + units * output_dim
+    checks:
+      - name: "matrix products, not element-wise"
+        code: |
+          import numpy as np
+          W_xh = np.array([[1.0, 0.0], [0.0, 2.0], [1.0, 1.0]])
+          W_hh = np.eye(3) * 0.5
+          x = np.array([[1.0], [-1.0]])
+          h = np.array([[0.0], [0.2], [0.4]])
+          out = student.rnn_step(x, h, W_xh, W_hh)
+          assert out.shape == (3, 1)
+          assert np.allclose(out, np.tanh([[1.0], [-1.9], [0.2]]))
+      - name: "the lesson's parameter count"
+        code: |
+          assert student.rnn_params(10, 8, 5) == 184
+          assert student.rnn_params(1, 1, 1) == 3
+    hints:
+      - "Use @ (or np.dot) for both products."
+      - "W_hy has shape (output_dim, units)."
+    solution: |
+      ```python
+      import numpy as np
+
+      def rnn_step(x, h, W_xh, W_hh):
+          return np.tanh(W_hh @ h + W_xh @ x)
+
+      def rnn_params(input_dim, units, output_dim):
+          return units * input_dim + units * units + output_dim * units
+      ```
+
+  - id: e2
+    title: Clipping, and cosine vs scaled dot product
+    minutes: 10
+    prompt: |
+      Write three numpy functions. `clip_by_norm(g, max_norm)` returns g unchanged if its Euclidean norm is at most
+      max_norm, else g scaled to norm max_norm. `cosine(q, k)` returns q·k / (|q||k|). `scaled_dot(q, k)` returns
+      q·k / √d, where d is the length of q.
+    starter: |
+      import numpy as np
+
+      def clip_by_norm(g, max_norm):
+          return np.clip(np.asarray(g, float), -max_norm, max_norm)
+
+      def cosine(q, k):
+          return np.dot(q, k) / np.sqrt(len(q))
+
+      def scaled_dot(q, k):
+          return cosine(q, k)
+    checks:
+      - name: "clipping keeps the direction"
+        code: |
+          import numpy as np
+          assert np.allclose(student.clip_by_norm([3, 4], 1.0), [0.6, 0.8])
+          assert np.allclose(student.clip_by_norm([0.3, 0.4], 1.0), [0.3, 0.4])
+          assert np.allclose(student.clip_by_norm([10, 0, 0], 2.0), [2, 0, 0])
+      - name: "the lesson's two scores differ"
+        code: |
+          import numpy as np
+          assert abs(student.cosine([1, 0], [3, 0]) - 1.0) < 1e-12
+          assert abs(student.scaled_dot([1, 0], [3, 0]) - 3 / np.sqrt(2)) < 1e-12
+          assert abs(student.cosine([1, 1], [-2, -2]) + 1.0) < 1e-12
+    hints:
+      - "np.linalg.norm(g) gives the Euclidean norm."
+      - "Clipping each entry separately to [−max, max] changes the direction of (3, 4)."
+    solution: |
+      ```python
+      import numpy as np
+
+      def clip_by_norm(g, max_norm):
+          g = np.asarray(g, float)
+          n = np.linalg.norm(g)
+          return g if n <= max_norm else g * (max_norm / n)
+
+      def cosine(q, k):
+          return float(np.dot(q, k) / (np.linalg.norm(q) * np.linalg.norm(k)))
+
+      def scaled_dot(q, k):
+          return float(np.dot(q, k) / np.sqrt(len(q)))
+      ```

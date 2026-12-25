@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A perceptron has w0 = 1 and W = (3, −2). What does it output for x = (−1, 2) with a sigmoid?"
+    choices:
+      - "About 0.0025"
+      - "About 0.5"
+      - "About 0.9975"
+      - "−6"
+    answer: 0
+    explain: "z = 1 − 3 − 4 = −6, and σ(−6) ≈ 0.0025. −6 is z, not the output."
+  - id: q2
+    type: mcq
+    prompt: "Why can a deep network with only linear activations draw only straight boundaries?"
+    choices:
+      - "A product of linear maps is one linear map"
+      - "Linear layers have no biases"
+      - "Gradients vanish through linear layers"
+      - "Linear layers cannot be trained with backpropagation"
+    answer: 0
+    explain: "W2(W1x) = (W2W1)x, so depth adds nothing without a nonlinearity."
+  - id: q3
+    type: mcq
+    prompt: "What is the mean binary cross-entropy of predictions (0.1, 0.8, 0.6) for labels (1, 0, 1)?"
+    choices:
+      - "About 1.474"
+      - "About 0.938"
+      - "About 0.511"
+      - "About 4.42"
+    answer: 0
+    explain: "(−ln 0.1 − ln 0.2 − ln 0.6)/3 = 4.423/3. 4.42 is the sum before averaging."
+  - id: q4
+    type: mcq
+    prompt: "A model has one output logit. What does softmax cross-entropy return for it?"
+    choices:
+      - "Always 0, so nothing trains"
+      - "The same value as binary cross-entropy"
+      - "Always log 2"
+      - "An error in every framework"
+    answer: 0
+    explain: "Softmax over one value is 1, and −log 1 = 0. Use sigmoid (binary) cross-entropy for one probability."
+  - id: q5
+    type: short
+    prompt: "Which activation has the largest derivative of only 0.25?"
+    answer: ["sigmoid", "the sigmoid", "logistic", "sigmoid function"]
+    explain: "σ′(z) = σ(z)(1 − σ(z)) peaks at 0.25 for z = 0; tanh′ and ReLU′ reach 1."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Perceptron (MIT notation)"
+    back: "ŷ = g(w0 + XᵀW): weighted sum plus bias, then a nonlinear activation g."
+  - id: c2
+    front: "Decision boundary of one sigmoid neuron"
+    back: "The line or plane w0 + XᵀW = 0, where ŷ = 0.5. The activation does not move it."
+  - id: c3
+    front: "Why nonlinear activations"
+    back: "Stacked linear layers collapse into one linear map, so only straight boundaries are possible."
+  - id: c4
+    front: "Binary cross-entropy"
+    back: "−(1/n) Σ [y log f + (1 − y) log(1 − f)]; pair it with a sigmoid output."
+  - id: c5
+    front: "Softmax cross-entropy on one logit"
+    back: "Always 0: softmax of one value is 1. Use sigmoid cross-entropy for one probability."

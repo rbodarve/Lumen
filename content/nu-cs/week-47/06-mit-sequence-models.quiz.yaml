@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The slide updates the RNN with tf.math.tanh(self.W_hh * self.h + self.W_xh * x). What is wrong?"
+    choices:
+      - "* multiplies element by element; the update needs matrix products"
+      - "tanh should be sigmoid"
+      - "The bias is added twice"
+      - "Nothing; * is matrix multiplication in TensorFlow"
+    answer: 0
+    explain: "In TensorFlow, numpy and PyTorch, * is element-wise; use @ or tf.matmul."
+  - id: q2
+    type: mcq
+    prompt: "In a scalar picture, each backward step multiplies the gradient by 0.9. What is left after 50 steps?"
+    choices:
+      - "About 0.005"
+      - "About 0.45"
+      - "About 0.9"
+      - "About 117"
+    answer: 0
+    explain: "0.9⁵⁰ ≈ 0.0052: a vanishing gradient. 117 is 1.1⁵⁰, the exploding case."
+  - id: q3
+    type: mcq
+    prompt: "What does clipping the gradient (3, 4) to norm 1 give?"
+    choices:
+      - "(0.6, 0.8)"
+      - "(1, 1)"
+      - "(0.75, 1)"
+      - "(3, 4)"
+    answer: 0
+    explain: "|g| = 5, so g is scaled by 1/5. Clipping each entry to 1 would give (1, 1) and change the direction."
+  - id: q4
+    type: mcq
+    prompt: "Why is softmax(QKᵀ/√d_k) not cosine similarity?"
+    choices:
+      - "It divides by a constant √d_k, not by the two vector lengths"
+      - "It uses keys instead of values"
+      - "Cosine similarity cannot be negative"
+      - "It is cosine similarity; the names are interchangeable"
+    answer: 0
+    explain: "For q = (1, 0), k = (3, 0): cosine 1, scaled dot product 3/√2 ≈ 2.12."
+  - id: q5
+    type: short
+    prompt: "Which gated cell does the lecture use to track information over many time steps?"
+    answer: ["LSTM", "lstm", "long short-term memory", "Long Short-Term Memory", "long short term memory"]
+    explain: "Its additively updated cell state passes gradients through the forget gate, not through W_hh."

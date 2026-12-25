@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "RNN update (MIT slides)"
+    back: "h_t = tanh(W_hhᵀ h_{t−1} + W_xhᵀ x_t), ŷ_t = W_hyᵀ h_t; same weights at every step, matrix products."
+  - id: c2
+    front: "Why RNN gradients explode or vanish"
+    back: "The gradient to h_0 passes one factor diag(tanh′)·W_hhᵀ per step; factors > 1 explode, < 1 vanish."
+  - id: c3
+    front: "Gradient clipping by norm"
+    back: "If |g| > max_norm, g ← g · max_norm/|g|. Keeps the direction; (3, 4) → (0.6, 0.8) for max 1."
+  - id: c4
+    front: "Three fixes for vanishing gradients (MIT)"
+    back: "ReLU activations, identity initialization of W_hh, gated cells such as the LSTM."
+  - id: c5
+    front: "Scaled dot product vs cosine similarity"
+    back: "q·k/√d_k grows with vector length; cosine q·k/(|q||k|) lies in [−1, 1]. The slide's 'also known as' is wrong."

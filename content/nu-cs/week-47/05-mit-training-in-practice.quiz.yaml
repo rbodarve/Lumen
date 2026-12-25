@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Gradient descent on J(w) = (w − 3)² from w = 0. Which learning rate diverges?"
+    choices:
+      - "1.1"
+      - "0.9"
+      - "0.5"
+      - "0.1"
+    answer: 0
+    explain: "Each step multiplies the distance by 1 − 2η. For η = 1.1 that is −1.2, so |w − 3| grows. η = 0.9 oscillates but shrinks."
+  - id: q2
+    type: mcq
+    prompt: "Why is a mini-batch gradient a fair estimate of the full gradient?"
+    choices:
+      - "The loss is a mean of per-example losses, so the batch mean is unbiased"
+      - "Mini-batches always contain one example of each class"
+      - "The GPU corrects the estimate"
+      - "It is exact once B ≥ 32"
+    answer: 0
+    explain: "The expected value of (1/B) Σ ∂Jₖ/∂W is the full gradient; its variance falls as 1/B."
+  - id: q3
+    type: mcq
+    prompt: "Dropout with p = 0.5 keeps an activation of 3. What value does the next layer receive during training?"
+    choices:
+      - "6"
+      - "3"
+      - "1.5"
+      - "0"
+    answer: 0
+    explain: "Survivors are scaled by 1/(1 − p) = 2, so the expected value stays 3."
+  - id: q4
+    type: mcq
+    prompt: "Which data should early stopping use to pick the epoch?"
+    choices:
+      - "A validation set"
+      - "The test set"
+      - "The training set"
+      - "Any of them; the result is the same"
+    answer: 0
+    explain: "Choosing by test loss makes the test score optimistic. Training loss keeps falling and never signals a stop."
+  - id: q5
+    type: short
+    prompt: "What is the name of the Keras Dropout argument that the slide calls p?"
+    answer: ["rate", "rate=0.5"]
+    explain: "tf.keras.layers.Dropout(rate=0.5); PyTorch's nn.Dropout uses p."
