@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which expression is the discounted return from time t?"
+    choices:
+      - "Σ_{i≥t} γ^{i−t} r_i"
+      - "Σ_{i≥t} γ^i r_i"
+      - "Σ_{i≥t} γ r_i"
+      - "γ^t Σ_{i≥t} r_i"
+    answer: 0
+    explain: "The reward that arrives now has weight 1. The slide's γ^i is correct only for t = 0."
+  - id: q2
+    type: mcq
+    prompt: "r = 1, γ = 0.9, Q(s', ·) = (2, 5, 3), and s' is not terminal. What is the DQN target?"
+    choices:
+      - "5.5"
+      - "4.0"
+      - "9.0"
+      - "1"
+    answer: 0
+    explain: "1 + 0.9·max(2, 5, 3) = 1 + 4.5 = 5.5. The target would be 1 only if s' ended the episode."
+  - id: q3
+    type: mcq
+    prompt: "Why does DQN output one Q-value per action instead of taking the action as an input?"
+    choices:
+      - "One forward pass then gives all the Q-values to compare"
+      - "Actions cannot be fed into a network"
+      - "It makes the policy stochastic"
+      - "It removes the need for a target"
+    answer: 0
+    explain: "With the action as an input, comparing k actions needs k forward passes."
+  - id: q4
+    type: mcq
+    prompt: "Why can't plain Q-learning steer a car with a continuous steering angle?"
+    choices:
+      - "argmax over a continuous action space has no finite list to search"
+      - "Q-values cannot be negative"
+      - "Rewards in driving are continuous"
+      - "Deep networks cannot output angles"
+    answer: 0
+    explain: "Q-learning acts by max over actions. Policy gradients can output a distribution over a continuous action."
+  - id: q5
+    type: short
+    prompt: "A DQN has Q-values (20, 3, 0) for actions a1, a2, a3. Which action does the greedy policy take?"
+    answer: ["a1", "a_1", "1", "the first", "first"]
+    explain: "argmax picks the largest Q-value, 20, which belongs to a1."

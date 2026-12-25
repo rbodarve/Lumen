@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Policy-gradient (REINFORCE) loss"
+    back: "−log π(a_t|s_t)·R_t, summed over the episode. High-return actions become more likely."
+  - id: c2
+    front: "REINFORCE update for a softmax policy"
+    back: "logits ← logits + η·R·(onehot(a) − π)."
+  - id: c3
+    front: "Gaussian policy log-probability"
+    back: "log π(a) = −½ log(2πσ²) − (a − μ)²/(2σ²); ∂/∂μ = (a − μ)/σ²."
+  - id: c4
+    front: "Baseline in policy gradients"
+    back: "Subtract e.g. the average return from R_t: lower variance, same expected gradient."
+  - id: c5
+    front: "AlphaGo's three stages"
+    back: "Supervised policy from expert games, RL policy by self-play, value network by regression; moves chosen by tree search."

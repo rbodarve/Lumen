@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "GAN objective (correct form)"
+    back: "min_G max_D E[log D(x)] + E[log(1 − D(G(z)))]. The MIT slides swap the two terms."
+  - id: c2
+    front: "Optimal discriminator for a fixed G"
+    back: "D*(x) = p_data(x) / (p_data(x) + p_G(x)). At the optimum p_G = p_data, so D* = 0.5."
+  - id: c3
+    front: "Non-saturating generator loss"
+    back: "−log D(G(z)). Gradient D − 1 with respect to D's logit, large when D rejects the fakes."
+  - id: c4
+    front: "pix2pix vs CycleGAN"
+    back: "pix2pix needs paired images and judges (input, output) pairs. CycleGAN uses unpaired sets and a cycle-consistency loss."
+  - id: c5
+    front: "Latent interpolation"
+    back: "Decode points on a straight line between two z values; a good generator morphs smoothly from one image to the other."

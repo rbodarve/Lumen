@@ -1,0 +1,67 @@
+exercises:
+  - id: e1
+    title: Discounted returns for every step
+    minutes: 10
+    prompt: |
+      Write `discounted_returns(rewards, gamma)`. It returns a list with R_t = Σ_{i≥t} γ^{i−t} r_i for every
+      t of the episode. Use one backward pass: R_t = r_t + γ·R_{t+1}.
+    starter: |
+      def discounted_returns(rewards, gamma):
+          return [sum(gamma ** i * r for i, r in enumerate(rewards) if i >= t)
+                  for t in range(len(rewards))]
+    checks:
+      - name: "four rewards of 1, γ = 0.9"
+        code: |
+          out = student.discounted_returns([1, 1, 1, 1], 0.9)
+          assert all(abs(a - b) < 1e-12 for a, b in zip(out, [3.439, 2.71, 1.9, 1.0]))
+          assert len(out) == 4
+      - name: "one late reward"
+        code: |
+          out = student.discounted_returns([0, 0, 0, 10], 0.9)
+          assert all(abs(a - b) < 1e-12 for a, b in zip(out, [7.29, 8.1, 9.0, 10.0]))
+      - name: "γ = 1 sums the rest of the episode"
+        code: |
+          assert student.discounted_returns([1, 2, 3], 1.0) == [6.0, 5.0, 3.0]
+    hints:
+      - "Start from the last step with R = 0, then go backwards: R = r + gamma * R."
+    solution: |
+      ```python
+      def discounted_returns(rewards, gamma):
+          out, R = [], 0.0
+          for r in reversed(rewards):
+              R = r + gamma * R
+              out.append(R)
+          return out[::-1]
+      ```
+
+  - id: e2
+    title: The DQN target and loss
+    minutes: 10
+    prompt: |
+      Write `q_target(r, q_next, gamma, done)`: r + γ·max(q_next), or just r when `done` is True. Then write
+      `q_loss(q_pred, target)`, the squared difference. Return floats.
+    starter: |
+      def q_target(r, q_next, gamma, done):
+          return r + gamma * sum(q_next) / len(q_next)
+
+      def q_loss(q_pred, target):
+          return abs(target - q_pred)
+    checks:
+      - name: "the lesson's example"
+        code: |
+          t = student.q_target(1, [2, 5, 3], 0.9, False)
+          assert abs(t - 5.5) < 1e-12
+          assert abs(student.q_loss(4, t) - 2.25) < 1e-12
+      - name: "the last step has no next value"
+        code: |
+          assert student.q_target(1, [2, 5, 3], 0.9, True) == 1
+    hints:
+      - "The target uses the best next action, max(q_next), not the average."
+    solution: |
+      ```python
+      def q_target(r, q_next, gamma, done):
+          return float(r) if done else r + gamma * max(q_next)
+
+      def q_loss(q_pred, target):
+          return (target - q_pred) ** 2
+      ```

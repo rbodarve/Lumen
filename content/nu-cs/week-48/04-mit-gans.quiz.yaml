@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which expression does the discriminator maximize?"
+    choices:
+      - "E[log D(x)] + E[log(1 − D(G(z)))]"
+      - "E[log D(G(z))] + E[log(1 − D(x))]"
+      - "E[log D(G(z))]"
+      - "E[(D(x) − D(G(z)))²]"
+    answer: 0
+    explain: "D wants D(x) near 1 and D(G(z)) near 0. The second choice is the slides' version, with the terms swapped."
+  - id: q2
+    type: mcq
+    prompt: "At the GAN's global optimum, what does the discriminator output?"
+    choices:
+      - "0.5 for every input"
+      - "1 for real data and 0 for fakes"
+      - "0 for every input"
+      - "The data density p_data(x)"
+    answer: 0
+    explain: "When p_G = p_data, D* = p_data / (p_data + p_G) = 0.5. The value is then −log 4."
+  - id: q3
+    type: mcq
+    prompt: "Early in training D rejects fakes easily. Why train G with −log D(G(z)) instead of log(1 − D(G(z)))?"
+    choices:
+      - "Its gradient stays large when D(G(z)) is near 0"
+      - "It has a different optimum"
+      - "It makes D train faster"
+      - "It removes the need for a discriminator"
+    answer: 0
+    explain: "With respect to D's logit, the gradients are D − 1 and −D. At D = 0.01 that is −0.99 against −0.01."
+  - id: q4
+    type: mcq
+    prompt: "What lets CycleGAN learn horse → zebra without paired images?"
+    choices:
+      - "A cycle-consistency loss: F(G(x)) should give back x"
+      - "A larger discriminator"
+      - "A conditional label for each image"
+      - "Progressive growing"
+    answer: 0
+    explain: "Without it, G could map every horse to the same zebra and still fool D_Y. The slide omits this loss."
+  - id: q5
+    type: short
+    prompt: "For a fixed generator, what is the best discriminator's output where p_data = 0.6 and p_G = 0.2?"
+    answer: ["0.75", "3/4", ".75"]
+    explain: "D* = p_data / (p_data + p_G) = 0.6 / 0.8 = 0.75."

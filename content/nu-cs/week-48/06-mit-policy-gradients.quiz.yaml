@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An episode gave return R_t = −10 after action a_t. What does minimizing −log π(a_t|s_t)·R_t do?"
+    choices:
+      - "It lowers the probability of a_t in s_t"
+      - "It raises the probability of a_t in s_t"
+      - "Nothing, because the loss is already negative"
+      - "It changes only the value network"
+    answer: 0
+    explain: "With R < 0, the loss is +10·log π, which falls as π(a_t|s_t) falls."
+  - id: q2
+    type: mcq
+    prompt: "How does a policy network handle a continuous action such as speed?"
+    choices:
+      - "It outputs the parameters of a density, such as μ and σ², and samples from it"
+      - "It outputs one Q-value per possible speed"
+      - "It rounds the speed to the nearest of a few values and uses argmax"
+      - "It cannot; policy gradients need discrete actions"
+    answer: 0
+    explain: "The lecture's example is a Gaussian with μ = −1 m/s and σ² = 0.5, sampled to −0.8 m/s."
+  - id: q3
+    type: mcq
+    prompt: "Why does the lecture's driving agent train in the VISTA simulator?"
+    choices:
+      - "Each training episode runs until termination, and in a real car that means a crash"
+      - "Real cameras cannot be used with neural networks"
+      - "Policy gradients only work on simulated data"
+      - "Simulation removes the need for rewards"
+    answer: 0
+    explain: "The algorithm learns from failures. A data-driven simulator lets it fail safely."
+  - id: q4
+    type: mcq
+    prompt: "What does AlphaZero leave out compared with AlphaGo?"
+    choices:
+      - "The supervised stage on human expert games"
+      - "The value network"
+      - "Self-play"
+      - "Neural networks"
+    answer: 0
+    explain: "AlphaZero starts from random play and learns from self-play alone."
+  - id: q5
+    type: short
+    prompt: "How many board positions, legal or not, does a 2×2 Go board have?"
+    answer: ["81", "3^4"]
+    explain: "Each of the 4 points is empty, black or white: 3^4 = 81. The lecture's table says 57 of them are legal."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Discounted return R_t"
+    back: "Σ_{i≥t} γ^{i−t} r_i = r_t + γ·R_{t+1}. The MIT slide writes γ^i, correct only at t = 0."
+  - id: c2
+    front: "Q-function"
+    back: "Q(s, a) = expected return after action a in state s. Optimal policy: π*(s) = argmax_a Q(s, a)."
+  - id: c3
+    front: "DQN target and loss"
+    back: "target = r + γ·max_a' Q(s', a') (just r at the end); loss = (target − Q(s, a))²."
+  - id: c4
+    front: "Experience replay and target network"
+    back: "DQN trains on random batches of stored transitions and computes targets with a slowly updated copy of Q. The lecture omits both."
+  - id: c5
+    front: "Two limits of Q-learning"
+    back: "Needs a small discrete action set (argmax), and gives a deterministic policy."

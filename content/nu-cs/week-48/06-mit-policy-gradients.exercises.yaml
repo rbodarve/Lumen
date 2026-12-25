@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: One REINFORCE step on a softmax policy
+    minutes: 15
+    prompt: |
+      Write `reinforce_step(logits, action, R, lr)`. The policy is the softmax of `logits`. Return the new logits
+      after one gradient-descent step on the loss −log π(action)·R, as a numpy array. The gradient of that loss
+      with respect to the logits is R·(π − onehot(action)).
+    starter: |
+      import numpy as np
+
+      def reinforce_step(logits, action, R, lr):
+          logits = np.asarray(logits, float)
+          onehot = np.eye(len(logits))[action]
+          return logits + lr * R * onehot
+    checks:
+      - name: "the lesson's example"
+        code: |
+          import numpy as np
+          assert np.allclose(student.reinforce_step([0, 0], 0, 1, 1), [0.5, -0.5])
+          assert np.allclose(student.reinforce_step([0, 0], 0, -1, 1), [-0.5, 0.5])
+      - name: "three actions"
+        code: |
+          import numpy as np
+          new = student.reinforce_step([2, 0, -1], 1, 2, 0.5)
+          assert np.allclose(new, [1.156205, 0.885805, -1.04201], atol=1e-6)
+      - name: "R = 0 changes nothing"
+        code: |
+          import numpy as np
+          assert np.allclose(student.reinforce_step([1, 2, 3], 2, 0, 0.1), [1, 2, 3])
+    hints:
+      - "Compute π with a stable softmax: exp(l − max) / sum."
+      - "Gradient descent subtracts: l − lr·R·(π − onehot)."
+    solution: |
+      ```python
+      import numpy as np
+
+      def reinforce_step(logits, action, R, lr):
+          logits = np.asarray(logits, float)
+          e = np.exp(logits - logits.max())
+          pi = e / e.sum()
+          onehot = np.eye(len(logits))[action]
+          return logits - lr * R * (pi - onehot)
+      ```
+
+  - id: e2
+    title: A Gaussian policy for a continuous action
+    minutes: 10
+    prompt: |
+      Write `gaussian_log_prob(a, mu, var)`, the log-density of action a under N(mu, var), and
+      `grad_mu(a, mu, var)`, its derivative with respect to mu. Return floats.
+    starter: |
+      import math
+
+      def gaussian_log_prob(a, mu, var):
+          return -(a - mu) ** 2 / (2 * var)
+
+      def grad_mu(a, mu, var):
+          return mu - a
+    checks:
+      - name: "the lecture's policy, μ = −1, σ² = 0.5, a = −0.8"
+        code: |
+          assert abs(student.gaussian_log_prob(-0.8, -1, 0.5) - (-0.6123649)) < 1e-6
+          assert abs(student.grad_mu(-0.8, -1, 0.5) - 0.4) < 1e-12
+      - name: "a standard normal at its mean"
+        code: |
+          import math
+          assert abs(student.gaussian_log_prob(0, 0, 1) + 0.5 * math.log(2 * math.pi)) < 1e-12
+          assert student.grad_mu(0, 0, 1) == 0
+    hints:
+      - "log N(a; μ, σ²) = −½ log(2πσ²) − (a − μ)²/(2σ²)."
+    solution: |
+      ```python
+      import math
+
+      def gaussian_log_prob(a, mu, var):
+          return -0.5 * math.log(2 * math.pi * var) - (a - mu) ** 2 / (2 * var)
+
+      def grad_mu(a, mu, var):
+          return (a - mu) / var
+      ```
