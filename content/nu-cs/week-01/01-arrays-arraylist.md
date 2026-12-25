@@ -102,7 +102,7 @@ for (int i = list.size() - 1; i >= 0; i--) {
 list.removeIf(v -> v == target);
 ```
 
-Never remove with a for-each loop (`for (int v : list)`): it throws `ConcurrentModificationException`.
+Never remove with a for-each loop (`for (int v : list)`). It usually throws `ConcurrentModificationException`, and when it does not (a removal just before the last element), it silently skips an element.
 
 ## One pass: sum, average, product
 

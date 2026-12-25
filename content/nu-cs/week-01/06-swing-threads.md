@@ -107,7 +107,7 @@ Creating a thread per task is costly. An `ExecutorService` keeps a **pool** of t
 
 ```java
 try (ExecutorService pool = Executors.newFixedThreadPool(4)) {   // AutoCloseable since Java 19
-    Future<Integer> f = pool.submit(() -> slowSum());
+    Future<Long> f = pool.submit(() -> slowSum());
     System.out.println(f.get());                                  // waits for the result
 }   // close() waits for submitted tasks, then shuts the pool down
 ```

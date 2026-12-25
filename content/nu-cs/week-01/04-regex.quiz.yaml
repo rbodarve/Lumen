@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "`\"1234567\".matches(\"\\\\d{6}\")` returns false. Why?"
     choices:
-      - "\\d does not match digits"
+      - "\\d does not match digits in Java; it needs [0-9] instead"
       - "matches() needs the whole string to match, and it has 7 digits"
-      - "The quantifier means at least 6"
-      - "The backslash is wrong"
+      - "The quantifier {6} means fewer than 6 digits"
+      - "The backslash must be written four times in Java source"
     answer: 1
     explain: "matches() is anchored at both ends. find() would succeed on the first 6 digits."
 
@@ -40,6 +40,6 @@ questions:
   - id: q6
     type: mcq
     prompt: "What does `X{2,4}` mean?"
-    choices: ["2 or 4 times", "2 to 4 times, inclusive", "2 to 3 times", "at least 2 times"]
+    choices: ["exactly 2 or exactly 4 times", "2 to 4 times, inclusive", "2 to 3 times (4 excluded)", "at least 2 times, no upper limit"]
     answer: 1
     explain: "{n,m} is inclusive at both ends in Java regex."

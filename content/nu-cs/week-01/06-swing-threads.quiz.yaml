@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "A button listener runs a loop that takes 5 seconds. What does the user see?"
     choices:
-      - "The window keeps working; the loop runs in the background"
+      - "The window keeps working, because Swing runs each listener on its own thread"
       - "The window freezes for 5 seconds, because the listener runs on the event dispatch thread"
-      - "Java throws an exception after 1 second"
-      - "The loop is skipped"
+      - "Java throws an exception after 1 second, because the listener took too long"
+      - "The loop is skipped, because listeners may not contain long loops"
     answer: 1
     explain: "Listeners run on the EDT, the only thread that repaints and handles clicks. Move slow work to a SwingWorker."
 
@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "What is the difference between `t.start()` and `t.run()` on a Thread?"
     choices:
-      - "None"
+      - "There is no difference; both create a new thread and run the task on it"
       - "start() runs the task on a new thread; run() runs it on the current thread like a normal method"
-      - "run() is faster"
-      - "start() can only be called from main"
+      - "run() starts the task on a new thread; start() only prepares the thread object"
+      - "start() can only be called from main; run() can be called from any method"
     answer: 1
     explain: "Only start() creates a new thread of execution."
 

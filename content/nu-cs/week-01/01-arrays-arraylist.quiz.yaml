@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "`list` is a `List<Integer>` holding `[5, 2, 9]`. What does `list.remove(2)` do?"
     choices:
-      - "Removes the value 2, leaving [5, 9]"
+      - "Removes the value 2, which leaves the list as [5, 9]"
       - "Removes the element at index 2, leaving [5, 2]"
-      - "Throws an exception"
-      - "Removes every 2"
+      - "Throws IndexOutOfBoundsException, since 2 is a value"
+      - "Removes every element equal to 2, leaving [5, 9]"
     answer: 1
     explain: "An `int` argument picks `remove(int index)`. To remove the value 2, call `remove(Integer.valueOf(2))`."
 
@@ -27,10 +27,10 @@ questions:
     type: mcq
     prompt: "A loop walks indexes 0 to size-1 and calls `list.remove(i)` on matches, then `i++`. What goes wrong?"
     choices:
-      - "Nothing"
-      - "It throws ConcurrentModificationException"
+      - "Nothing, because size() is read again on every pass"
+      - "It throws ConcurrentModificationException at the first removal"
       - "After a removal, the next element shifts into index i and is skipped"
-      - "It removes the wrong element"
+      - "It removes the element after each match instead of the match"
     answer: 2
     explain: "Removal shifts later elements left. Loop backwards, step i back after a removal, or use removeIf."
 
@@ -47,6 +47,6 @@ questions:
       - "An array's length can change after it is created"
       - "An ArrayList can hold `int` values directly, without boxing"
       - "`List.of(15).contains((short) 15)` is false"
-      - "Removing inside a for-each loop over a list throws ConcurrentModificationException"
+      - "Removing inside a for-each loop over a list usually throws ConcurrentModificationException"
     answer: [2, 3]
     explain: "Arrays are fixed-length. ArrayLists hold objects, so ints are boxed. A Short never equals an Integer."

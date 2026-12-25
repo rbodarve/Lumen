@@ -28,10 +28,10 @@ questions:
     type: mcq
     prompt: "When does a `finally` block run?"
     choices:
-      - "Only if no exception occurred"
-      - "Only if an exception was caught"
+      - "Only when the try block finishes without an exception"
+      - "Only when a catch block has handled an exception"
       - "In all cases: success, caught exception, or uncaught exception"
-      - "Only when the program ends"
+      - "Only when the program ends, after main returns"
     answer: 2
     explain: "finally runs before control leaves the try statement, whatever the reason. That makes it the place for cleanup."
 
@@ -45,9 +45,9 @@ questions:
     type: mcq
     prompt: "A loop reads `in.nextInt()` in a try block and catches InputMismatchException, but loops forever after one bad input. Why?"
     choices:
-      - "The catch block must rethrow"
+      - "The catch block must rethrow the exception to reset the Scanner"
       - "The bad token stays in the Scanner; call in.nextLine() in the catch block"
-      - "nextInt() cannot be used in a loop"
-      - "InputMismatchException is checked"
+      - "nextInt() cannot be called again after it has thrown once"
+      - "InputMismatchException is checked and must be declared with throws"
     answer: 1
     explain: "nextInt() does not consume input it cannot parse, so every retry reads the same bad token."

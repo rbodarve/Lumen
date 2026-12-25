@@ -79,7 +79,7 @@ class Person {
 class Employee extends Person {
     private final double salary;
     Employee(String name, double salary) {
-        super(name);                 // must be the first statement: build the Person part first
+        super(name);                 // build the Person part first (see the note below)
         this.salary = salary;
     }
     @Override
@@ -87,6 +87,8 @@ class Employee extends Person {
 }
 ```
 
+- `super(...)` must run before any code that uses `this`. Before Java 25 it had to be the first statement;
+  Java 25 allows plain statements before it, such as argument checks.
 - Java has **single inheritance** of classes: one `extends`. A class can implement many **interfaces**.
 - Use inheritance only for a true **is-a** relation. An Employee *is a* Person. A Car *has an* Engine,
   so the Car keeps an Engine in a field. This is called **composition**.

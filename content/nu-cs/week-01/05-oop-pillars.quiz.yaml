@@ -18,10 +18,10 @@ questions:
     type: mcq
     prompt: "What is the main benefit of encapsulation?"
     choices:
-      - "The code runs faster"
-      - "The class can guarantee its own rules (for example speed >= 0) and change its inside without breaking callers"
-      - "It lets a class extend two parents"
-      - "It removes the need for constructors"
+      - "The code runs faster, because the JVM caches private fields"
+      - "The class keeps its own rules (speed >= 0) and can change its inside freely"
+      - "It lets a class extend two parent classes at the same time"
+      - "It removes the need for constructors, since setters do their job"
     answer: 1
     explain: "Private fields plus checking methods keep every object valid, and hide details that may change."
 
@@ -30,7 +30,7 @@ questions:
     prompt: "Which are true about `super(name);` in a subclass constructor? (choose all that apply)"
     choices:
       - "It calls the parent class's constructor"
-      - "It must be the first statement of the constructor"
+      - "It must run before any statement that uses this"
       - "It can be called from any method"
       - "It builds the parent part of the object before the child part"
     answer: [0, 1, 3]
@@ -47,9 +47,9 @@ questions:
     type: mcq
     prompt: "A Car needs an Engine. What is the better design?"
     choices:
-      - "class Car extends Engine"
-      - "class Engine extends Car"
+      - "class Car extends Engine, so Car inherits the engine methods"
+      - "class Engine extends Car, so each engine knows its car"
       - "Car has a private Engine field (composition)"
-      - "Make all Engine fields public"
+      - "Make all Engine fields public so Car can read them"
     answer: 2
     explain: "Inheritance is for is-a. A car has an engine, so composition fits."

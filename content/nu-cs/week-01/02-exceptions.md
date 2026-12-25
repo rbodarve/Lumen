@@ -25,7 +25,7 @@ array. A **syntax error** is different: the compiler finds it before the program
 
 ```java
 int a = 10, b = 0;
-System.out.println(a / b);
+System.out.println(a / b);   // inside a method divide(), called from main
 ```
 
 ```
@@ -147,8 +147,8 @@ invalid account.
 `assert condition : "message";` states something that must be true. If it is false, Java throws an `AssertionError`.
 
 - Assertions are **off** by default. Run with `java -ea Main.java` to turn them on.
-- Use them to catch your own logic errors during development, for example `assert n % 2 == 0 || n % 2 == 1`.
-  This fails for negative odd numbers, where `n % 2` is `-1`.
+- Use them to catch your own logic errors during development. They also expose wrong beliefs: `assert n % 2 == 0 || n % 2 == 1`
+  looks safe, but it fails for negative odd numbers, where `n % 2` is `-1`.
 - Never use them to check user input. They may be off in production.
 
 ## Summary
