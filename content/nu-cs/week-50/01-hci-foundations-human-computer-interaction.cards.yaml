@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "HCI (ACM definition), in three words"
+    back: "Design, evaluation and implementation of interactive computing systems for human use."
+  - id: c2
+    front: "Slip vs mistake"
+    back: "Slip: right intention, wrong action (fix with spacing, undo, confirmation). Mistake: wrong intention from a wrong understanding (fix with visibility and feedback)."
+  - id: c3
+    front: "Domain, goal, task"
+    back: "Domain: the area of work. Goal: what the user wants to achieve. Task: the steps taken to achieve it."
+  - id: c4
+    front: "Raster vs vector images"
+    back: "Raster: a grid of pixels that blurs or gets jagged when enlarged. Vector: shapes that scale cleanly, so logos are kept as vectors."
+  - id: c5
+    front: "WCAG contrast ratio"
+    back: "(L_lighter + 0.05) / (L_darker + 0.05), from 1 to 21. AA needs 4.5:1 for normal text and 3:1 for large text."

@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: WCAG contrast ratio
+    minutes: 15
+    prompt: |
+      Write `contrast_ratio(fg, bg)`. Each colour is an (r, g, b) tuple of integers from 0 to 255. Follow the
+      lesson's three steps: linearize each channel, compute relative luminance, then return
+      (L_lighter + 0.05) / (L_darker + 0.05). The result must not depend on which colour is passed first.
+    starter: |
+      def contrast_ratio(fg, bg):
+          def lum(rgb):
+              r, g, b = (c / 255 for c in rgb)
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b
+          return (lum(fg) + 0.05) / (lum(bg) + 0.05)
+    checks:
+      - name: "black and white, both orders"
+        code: |
+          import math
+          assert math.isclose(student.contrast_ratio((0, 0, 0), (255, 255, 255)), 21.0, rel_tol=1e-6)
+          assert math.isclose(student.contrast_ratio((255, 255, 255), (0, 0, 0)), 21.0, rel_tol=1e-6)
+      - name: "the AA borderline greys"
+        code: |
+          r1 = student.contrast_ratio((118, 118, 118), (255, 255, 255))
+          r2 = student.contrast_ratio((119, 119, 119), (255, 255, 255))
+          assert 4.53 < r1 < 4.55 and 4.47 < r2 < 4.49
+      - name: "red on green"
+        code: |
+          assert 1.28 < student.contrast_ratio((255, 0, 0), (0, 128, 0)) < 1.29
+    hints:
+      - "Linearize first: c′ = c/255, then c′/12.92 if c′ ≤ 0.03928, else `((c + 0.055) / 1.055) ** 2.4`."
+      - "Sort the two luminances so the lighter one is on top."
+    solution: |
+      ```python
+      def contrast_ratio(fg, bg):
+          def lin(c):
+              c /= 255
+              return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
+          def lum(rgb):
+              r, g, b = (lin(c) for c in rgb)
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+          hi, lo = sorted((lum(fg), lum(bg)), reverse=True)
+          return (hi + 0.05) / (lo + 0.05)
+      ```
+  - id: e2
+    title: Chunk a number for working memory
+    minutes: 10
+    prompt: |
+      Write `chunk(digits, sizes)`. `digits` is a string of digits (it may contain spaces or dashes, which you
+      drop). `sizes` is a list of group sizes. Return the digits joined in groups with single spaces, e.g.
+      chunk("09171234567", [4, 3, 4]) → "0917 123 4567". Any digits left over after the listed sizes form one
+      final group.
+    starter: |
+      def chunk(digits, sizes):
+          return " ".join(digits[i:i + 4] for i in range(0, len(digits), 4))
+    checks:
+      - name: "a phone number"
+        code: |
+          assert student.chunk("09171234567", [4, 3, 4]) == "0917 123 4567"
+      - name: "separators are dropped"
+        code: |
+          assert student.chunk("0917-123 4567", [4, 3, 4]) == "0917 123 4567"
+      - name: "leftover digits"
+        code: |
+          assert student.chunk("1234567890", [3, 3]) == "123 456 7890"
+    hints:
+      - "Keep only the characters for which c.isdigit() is true."
+      - "Walk through sizes with a running start index, then append whatever remains."
+    solution: |
+      ```python
+      def chunk(digits, sizes):
+          d = "".join(c for c in digits if c.isdigit())
+          groups, i = [], 0
+          for s in sizes:
+              groups.append(d[i:i + s])
+              i += s
+          if i < len(d):
+              groups.append(d[i:])
+          return " ".join(g for g in groups if g)
+      ```

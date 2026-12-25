@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Design thinking: the five phases"
+    back: "Empathize, Define, Ideate, Prototype, Test. Test results loop back to earlier phases."
+  - id: c2
+    front: "Design thinking: the four core principles"
+    back: "Empathy, collaboration, iteration, creativity."
+  - id: c3
+    front: "Point-of-view statement"
+    back: "[user] needs [need] because [insight]. It names no feature."
+  - id: c4
+    front: "Affinity grouping for the Define phase"
+    back: "Tag each observation with a pain point, group the notes by tag, and rank the tags by how many distinct users raised them."
+  - id: c5
+    front: "Nielsen–Landauer formula"
+    back: "Share of problems found = 1 − (1 − L)ⁿ. With L ≈ 0.31, five users find about 84%."

@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Rank pain points by distinct users
+    minutes: 15
+    prompt: |
+      Write `rank_pain_points(notes)`. `notes` is a list of (user, tag) pairs. Return a list of (tag, n_users)
+      tuples, where n_users counts the distinct users who raised that tag. Sort by n_users, highest first; break
+      ties by tag in alphabetical order.
+    starter: |
+      from collections import Counter
+
+      def rank_pain_points(notes):
+          counts = Counter(tag for _, tag in notes)
+          return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    checks:
+      - name: "the lesson's example"
+        code: |
+          notes = [("A", "bill is confusing")] * 3 + [("B", "forgets to read the meter"),
+                   ("C", "forgets to read the meter"), ("C", "bill is confusing"),
+                   ("D", "forgets to read the meter"), ("E", "does not know which appliance uses most")]
+          assert student.rank_pain_points(notes) == [
+              ("forgets to read the meter", 3),
+              ("bill is confusing", 2),
+              ("does not know which appliance uses most", 1),
+          ]
+      - name: "ties sort alphabetically"
+        code: |
+          assert student.rank_pain_points([("u1", "b"), ("u2", "a")]) == [("a", 1), ("b", 1)]
+    hints:
+      - "Collect a set of users per tag, then take len() of each set."
+      - "Sort with key=lambda kv: (-kv[1], kv[0])."
+    solution: |
+      ```python
+      from collections import defaultdict
+
+      def rank_pain_points(notes):
+          users = defaultdict(set)
+          for user, tag in notes:
+              users[tag].add(user)
+          return sorted(((t, len(u)) for t, u in users.items()), key=lambda kv: (-kv[1], kv[0]))
+      ```
+  - id: e2
+    title: How many test users?
+    minutes: 15
+    prompt: |
+      Write `share_found(n, L)`, which returns `1 - (1 - L) ** n`, and `users_needed(target, L)`, which returns the
+      smallest whole number of users n ≥ 1 with share_found(n, L) ≥ target.
+    starter: |
+      def share_found(n, L):
+          return n * L
+
+      def users_needed(target, L):
+          return round(target / L)
+    checks:
+      - name: "share found"
+        code: |
+          import math
+          assert math.isclose(student.share_found(5, 0.31), 0.84360, abs_tol=1e-5)
+          assert math.isclose(student.share_found(1, 0.31), 0.31)
+      - name: "users needed"
+        code: |
+          assert student.users_needed(0.80, 0.31) == 5
+          assert student.users_needed(0.95, 0.31) == 9
+          assert student.users_needed(0.90, 0.05) == 45
+    hints:
+      - "Each user misses a problem with probability 1 − L, independently."
+      - "Count n up from 1 until the share reaches the target."
+    solution: |
+      ```python
+      def share_found(n, L):
+          return 1 - (1 - L) ** n
+
+      def users_needed(target, L):
+          n = 1
+          while share_found(n, L) < target:
+              n += 1
+          return n
+      ```

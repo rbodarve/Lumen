@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "According to the deck, where does UCD's biggest cost benefit come from?"
+    choices:
+      - "Defining requirements more accurately"
+      - "Writing less code"
+      - "Shorter release cycles"
+      - "Replacing usability testing with surveys"
+    answer: 0
+    explain: "A wrong requirement is cheap to fix on paper and expensive to fix in shipped code."
+  - id: q2
+    type: mcq
+    prompt: "Why does the deck's life-cycle slide label usability testing at the testing stage 'too late'?"
+    choices:
+      - "Screens, data model and code already rest on the early guesses, so changes mean wide rework"
+      - "Users are not available at that stage"
+      - "Testing tools only work on prototypes"
+      - "The waterfall model forbids testing"
+    answer: 0
+    explain: "Test early, test often: problems found on a paper prototype cost far less to fix."
+  - id: q3
+    type: mcq
+    prompt: "Which method belongs to the deck's analysis phase?"
+    choices:
+      - "Develop a task analysis and document user performance requirements"
+      - "Create a high-fidelity detailed design"
+      - "Do ongoing heuristic evaluations during coding"
+      - "Run surveys on the released product"
+    answer: 0
+    explain: "Analysis gathers users, tasks and measurable targets. The other options belong to design, implementation and deployment."
+  - id: q4
+    type: mcq
+    prompt: "What does the keystroke-level model predict?"
+    choices:
+      - "The time an expert needs for a routine task without errors"
+      - "How satisfied novices feel"
+      - "How many errors a novice makes"
+      - "How many users a test needs"
+    answer: 0
+    explain: "KLM adds up operator times for skilled, error-free use. Novice behaviour needs real tests."
+  - id: q5
+    type: short
+    prompt: "A user answers 3 to every SUS item. What is the SUS score?"
+    answer: ["50"]
+    explain: "Each item contributes 2 (3 − 1 or 5 − 3). 10 · 2 = 20, and 20 · 2.5 = 50."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Four principles of UCD"
+    back: "Understand users and tasks; use their feedback to refine requirements and design; involve them in evaluating designs; integrate UCD with the rest of development."
+  - id: c2
+    front: "The four UCD phases"
+    back: "Analysis (users, tasks, measurable targets), design (concepts, prototypes, tests), implementation (heuristic reviews, early tests), deployment (surveys, field studies)."
+  - id: c3
+    front: "User performance requirement"
+    back: "A measurable usability target, e.g. a new user records a meter reading in under 30 seconds. Without one, a test cannot pass or fail."
+  - id: c4
+    front: "KLM operator times"
+    back: "K 0.2 s, P 1.1 s, B 0.1 s, H 0.4 s, M 1.35 s. Add them up for the task."
+  - id: c5
+    front: "SUS scoring"
+    back: "Odd items: response − 1. Even items: 5 − response. Sum × 2.5 gives 0–100. The average across studies is about 68."

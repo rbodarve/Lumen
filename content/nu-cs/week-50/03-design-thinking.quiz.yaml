@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which pair contrasts traditional design with design thinking correctly?"
+    choices:
+      - "Solution-focused and expert-driven vs problem-focused and user-centred"
+      - "Software-based vs paper-based"
+      - "Cheap vs expensive"
+      - "Team-based vs individual"
+    answer: 0
+    explain: "Traditional design is linear, solution-focused and expert-driven. Design thinking is iterative, problem-focused and user-centred."
+  - id: q2
+    type: mcq
+    prompt: "Which is a proper Define-phase problem statement?"
+    choices:
+      - "A tenant who shares one meter needs to see their own share of the bill, because they are charged for flatmates' use"
+      - "Our app needs a chart of daily usage"
+      - "Users want a better app"
+      - "Build a dashboard with five widgets"
+    answer: 0
+    explain: "A point-of-view statement names a user, a need and an insight. It names no feature."
+  - id: q3
+    type: mcq
+    prompt: "Why rank pain points by distinct users rather than by number of notes?"
+    choices:
+      - "One talkative user can produce many notes about one complaint"
+      - "Notes are harder to count"
+      - "Distinct users are always more than notes"
+      - "The deck requires alphabetical order"
+    answer: 0
+    explain: "Breadth of evidence matters: five users mentioning a problem once beat one user mentioning it ten times."
+  - id: q4
+    type: mcq
+    prompt: "With L = 0.31, five users find about 84% of problems. What does this suggest?"
+    choices:
+      - "Run several small rounds of about five users, fixing problems in between"
+      - "Five users always find every problem"
+      - "One round of 50 users is always best"
+      - "Testing is unnecessary after the prototype phase"
+    answer: 0
+    explain: "The curve flattens quickly, so later users mostly repeat known problems. Iterating finds the problems hidden behind the first ones."
+  - id: q5
+    type: short
+    prompt: "With L = 0.31, what share of problems do 3 users find? Give a percentage rounded to a whole number."
+    answer: ["67", "67%"]
+    explain: "1 − 0.69³ = 1 − 0.3285 = 0.6715 ≈ 67%."

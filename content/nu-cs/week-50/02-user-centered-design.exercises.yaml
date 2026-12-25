@@ -1,0 +1,68 @@
+exercises:
+  - id: e1
+    title: Keystroke-level model times
+    minutes: 10
+    prompt: |
+      Write `klm_time(ops)`. `ops` is a string of KLM operators from K, P, B, H and M (spaces are allowed and
+      ignored). Use K = 0.2, P = 1.1, B = 0.1, H = 0.4 and M = 1.35 seconds, and return the total time in seconds.
+      Raise ValueError for any other letter.
+    starter: |
+      def klm_time(ops):
+          times = {"K": 0.2, "P": 1.1, "B": 0.1, "H": 0.4, "M": 1.35}
+          return sum(times.get(c, 0) for c in ops)
+    checks:
+      - name: "menu vs shortcut"
+        code: |
+          import math
+          assert math.isclose(student.klm_time("HMPBBPBB"), 4.35)
+          assert math.isclose(student.klm_time("M K K"), 1.75)
+      - name: "unknown operator"
+        code: |
+          try:
+              student.klm_time("MKX")
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("expected ValueError")
+    hints:
+      - "Skip spaces, then look each letter up in the table."
+      - "Raise ValueError when a letter is not in the table."
+    solution: |
+      ```python
+      def klm_time(ops):
+          times = {"K": 0.2, "P": 1.1, "B": 0.1, "H": 0.4, "M": 1.35}
+          total = 0.0
+          for c in ops.replace(" ", ""):
+              if c not in times:
+                  raise ValueError(f"unknown operator {c!r}")
+              total += times[c]
+          return total
+      ```
+  - id: e2
+    title: Score a SUS survey
+    minutes: 15
+    prompt: |
+      Write `sus_score(responses)`. `responses` is a list of ten integers from 1 to 5, in item order 1 to 10.
+      Odd-numbered items contribute response − 1; even-numbered items contribute 5 − response. Return the sum
+      multiplied by 2.5.
+    starter: |
+      def sus_score(responses):
+          return 2.5 * sum(r - 1 for r in responses)
+    checks:
+      - name: "the lesson's examples"
+        code: |
+          assert student.sus_score([3] * 10) == 50
+          assert student.sus_score([4, 2] * 5) == 75
+          assert student.sus_score([4, 1, 5, 2, 4, 2, 5, 1, 3, 2]) == 82.5
+      - name: "the extremes"
+        code: |
+          assert student.sus_score([5, 1] * 5) == 100
+          assert student.sus_score([1, 5] * 5) == 0
+    hints:
+      - "Item 1 sits at list index 0, so the odd items are the even indices."
+      - "enumerate(responses) gives you the index for each response."
+    solution: |
+      ```python
+      def sus_score(responses):
+          return 2.5 * sum(r - 1 if i % 2 == 0 else 5 - r for i, r in enumerate(responses))
+      ```
