@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "TechFiesta forbids implicit intents. Which line follows the rule?"
+    choices:
+      - "new Intent(this, ResultActivity.class)"
+      - "new Intent(Intent.ACTION_VIEW, uri)"
+      - "new Intent(\"com.example.SHOW_RESULT\")"
+      - "new Intent(Intent.ACTION_SEND)"
+    answer: 0
+    explain: "An explicit intent names the target class; implicit intents name an action for the system to resolve."
+  - id: q2
+    type: mcq
+    prompt: "A 360 dp row has weightSum 4 and two 0dp buttons with weights 1 and 2. How wide is the empty space?"
+    choices:
+      - "90 dp"
+      - "0 dp"
+      - "120 dp"
+      - "180 dp"
+    answer: 0
+    explain: "The buttons get 90 and 180 dp; the remaining weight 1 of 4 stays empty."
+  - id: q3
+    type: mcq
+    prompt: "Which two TechFiesta criteria carry more than half the points together?"
+    choices:
+      - "Application logic (30) and UI/UX design (25)"
+      - "Exhibit presentation (10) and peer evaluation (5)"
+      - "Navigation (15) and UX quality (15)"
+      - "Peer evaluation (5) and UI/UX design (25)"
+    answer: 0
+    explain: "30 + 25 = 55 of 100."
+  - id: q4
+    type: mcq
+    prompt: "Which feature design meets 'state-based UI changes' and 'conditional navigation' at once?"
+    choices:
+      - "After five taps, the result screen switches to a summary activity instead of the usual one"
+      - "A fixed welcome message"
+      - "A larger font on the result screen"
+      - "A splash screen with a logo"
+    answer: 0
+    explain: "A counter (state) changes both what is shown and which activity opens next."
+  - id: q5
+    type: short
+    prompt: "What is the minimum number of activities a TechFiesta app must have?"
+    answer: ["3", "three"]
+    explain: "Entry, interaction and result screens."

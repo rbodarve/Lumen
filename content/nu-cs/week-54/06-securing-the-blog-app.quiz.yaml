@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "The register route uses role from the request body when present. A developer removes the admin option from the form. Is the hole closed?"
+    choices:
+      - "No; a direct request can still send role=admin"
+      - "Yes; the form no longer sends it"
+      - "Yes, if the form uses HTTPS"
+      - "Only on mobile browsers"
+    answer: 0
+    explain: "The server must set the role itself and ignore it in the body."
+  - id: q2
+    type: mcq
+    prompt: "A logged-in ordinary user calls DELETE /api/blogs/7. What should a correct server return?"
+    choices:
+      - "403 Forbidden"
+      - "401 Unauthorized"
+      - "200 and delete the post"
+      - "404 Not Found"
+    answer: 0
+    explain: "The user is authenticated but lacks the admin role."
+  - id: q3
+    type: mcq
+    prompt: "Why is SHA-256 of the password, without a salt, a poor way to store it?"
+    choices:
+      - "It is fast and unsalted, so guessing and precomputed tables work well"
+      - "It cannot be computed in JavaScript"
+      - "Its output is too long for MongoDB"
+      - "It changes every time it runs"
+    answer: 0
+    explain: "Use bcrypt, scrypt or Argon2 with a per-user salt."
+  - id: q4
+    type: mcq
+    prompt: "A comment contains <script>alert(1)</script>. The page renders it as {c.text} in React. What happens?"
+    choices:
+      - "It shows as text; React escapes it"
+      - "The script runs"
+      - "React throws an error"
+      - "The comment is deleted"
+    answer: 0
+    explain: "Escaping holds unless the code uses dangerouslySetInnerHTML."
+  - id: q5
+    type: short
+    prompt: "What is the name for copying request fields into a record without choosing which ones the client may set?"
+    answer: ["mass assignment", "mass-assignment"]
+    explain: "Fix it with an allowlist of fields."

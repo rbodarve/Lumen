@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "TechFiesta 3.0 rubric weights"
+    back: "Logic and functionality 30, UI/UX 25, navigation and pagination 15, UX quality 15, exhibit presentation 10, peer evaluation 5."
+  - id: c2
+    front: "Explicit intent with data, in Java"
+    back: "Intent i = new Intent(this, ResultActivity.class); i.putExtra(\"mood\", m); startActivity(i); read with getIntent().getStringExtra(\"mood\")."
+  - id: c3
+    front: "Width of a child with layout_width 0dp and layout_weight w"
+    back: "parent width * w / weightSum (or / sum of weights if weightSum is not set)."
+  - id: c4
+    front: "Which documentation section best supports the error-handling criterion?"
+    back: "Section 8: a test table of inputs, expected and actual outputs, including wrong inputs and rotation."
+  - id: c5
+    front: "Why avoid an immediate repeat in a random-message app?"
+    back: "Getting the same result twice in a row feels broken; pick again until it differs from the last."

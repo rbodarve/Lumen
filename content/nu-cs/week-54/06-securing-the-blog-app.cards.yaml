@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "What is mass assignment?"
+    back: "Copying request fields into a database record without choosing which ones the client may set, e.g. role=admin at register."
+  - id: c2
+    front: "401 versus 403"
+    back: "401: not authenticated (no valid login). 403: authenticated but not allowed (e.g. not an admin)."
+  - id: c3
+    front: "Where must a comment's author come from?"
+    back: "From the authenticated user on the server (req.user), never from a field in the request body."
+  - id: c4
+    front: "Why a slow salted hash for passwords, not SHA-256?"
+    back: "The salt defeats precomputed tables and makes equal passwords differ; slowness (bcrypt, scrypt, Argon2) makes mass guessing impractical."
+  - id: c5
+    front: "A route handler that never calls res.json or res.send. What does the client see?"
+    back: "No response; the request hangs until it times out."

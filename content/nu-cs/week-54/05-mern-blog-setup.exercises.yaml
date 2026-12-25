@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Check a .env file before you run it
+    minutes: 15
+    prompt: |
+      Write `env_problems(text, required)`. `text` is the content of a .env file (KEY=value lines; blank lines
+      and lines starting with # are ignored; split each line at the first "="). `required` is a list of keys.
+      Return a sorted list of problem strings: "missing KEY" for each required key that is absent or empty,
+      and "placeholder KEY" for each present key whose value contains "<" and ">" or equals
+      "yourSecretKeyHere" or "changeme".
+    starter: |
+      def env_problems(text, required):
+          keys = [line.split("=")[0] for line in text.splitlines()]
+          return [f"missing {k}" for k in required if k not in keys]
+    checks:
+      - name: "The guide's file copied unchanged"
+        code: |
+          env = "PORT=5000\nMONGO_URI=mongodb+srv://<DB_USER>:<DB_PASS>@<cluster>.mongodb.net/labblog?retryWrites=true&w=majority\nJWT_SECRET=yourSecretKeyHere\n"
+          assert student.env_problems(env, ["PORT", "MONGO_URI", "JWT_SECRET"]) == ["placeholder JWT_SECRET", "placeholder MONGO_URI"]
+      - name: "Comments, blanks, '=' inside values, missing keys"
+        code: |
+          env = "# local settings\n\nMONGO_URI=mongodb+srv://u:p@c.mongodb.net/db?w=majority\nJWT_SECRET=\n"
+          assert student.env_problems(env, ["PORT", "MONGO_URI", "JWT_SECRET"]) == ["missing JWT_SECRET", "missing PORT"]
+    hints:
+      - "`key, _, value = line.partition('=')` splits at the first '='."
+    solution: |
+      ```python
+      def env_problems(text, required):
+          env = {}
+          for line in text.splitlines():
+              line = line.strip()
+              if not line or line.startswith("#"):
+                  continue
+              key, _, value = line.partition("=")
+              env[key.strip()] = value.strip()
+          out = [f"missing {k}" for k in required if not env.get(k)]
+          for k, v in env.items():
+              if v and (("<" in v and ">" in v) or v in ("yourSecretKeyHere", "changeme")):
+                  out.append(f"placeholder {k}")
+          return sorted(out)
+      ```
+  - id: e2
+    title: Which component does a path show?
+    minutes: 15
+    prompt: |
+      Write `resolve(routes, path, logged_in)`. `routes` is a list of `(pattern, component, private)` tuples in
+      order; a pattern is an exact path such as "/home", a path with one parameter such as "/blog/:id"
+      (matches "/blog/" followed by one non-empty segment), or "*" (matches anything). Return the component of
+      the first matching route. If that route is private and `logged_in` is False, return "Login" instead.
+    starter: |
+      def resolve(routes, path, logged_in):
+          for pattern, component, private in routes:
+              if pattern == path:
+                  return component
+          return None
+    checks:
+      - name: "The lab's /dashboard falls through"
+        code: |
+          routes = [("/", "HomePage", False), ("/login", "Login", False),
+                    ("/home", "Dashboard", True), ("*", "HomePage", False)]
+          assert student.resolve(routes, "/dashboard", True) == "HomePage"
+          assert student.resolve(routes, "/home", True) == "Dashboard"
+          assert student.resolve(routes, "/home", False) == "Login"
+      - name: "Parameters"
+        code: |
+          routes = [("/blog/:id", "BlogPost", False), ("*", "NotFound", False)]
+          assert student.resolve(routes, "/blog/42", False) == "BlogPost"
+          assert student.resolve(routes, "/blog/", False) == "NotFound"
+          assert student.resolve(routes, "/blog/4/2", False) == "NotFound"
+    hints:
+      - "Split both pattern and path on '/' and compare segment by segment; a segment starting with ':' matches any non-empty segment."
+    solution: |
+      ```python
+      def _match(pattern, path):
+          if pattern == "*":
+              return True
+          p, q = pattern.split("/"), path.split("/")
+          if len(p) != len(q):
+              return False
+          return all(a == b or (a.startswith(":") and b) for a, b in zip(p, q))
+
+      def resolve(routes, path, logged_in):
+          for pattern, component, private in routes:
+              if _match(pattern, path):
+                  return "Login" if private and not logged_in else component
+          return None
+      ```

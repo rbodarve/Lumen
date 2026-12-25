@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "The four parts of MERN and their jobs"
+    back: "MongoDB stores documents; Express handles HTTP and JSON; React builds pages in the browser; Node.js runs the server JavaScript."
+  - id: c2
+    front: "The lab's Login stores the user in localStorage; PrivateRoute reads sessionStorage. Result?"
+    back: "The login is never found, so the protected page always redirects to /login. Use one storage module and key."
+  - id: c3
+    front: "Why is a React PrivateRoute not a security control?"
+    back: "It runs in the user's browser; setting the storage key in the console passes it. The server must check a token or session on every request."
+  - id: c4
+    front: "Three rules for a backend .env file"
+    back: "List it in .gitignore before the first commit; commit a .env.example; replace placeholder secrets with long random values."
+  - id: c5
+    front: "What does Atlas network access 0.0.0.0/0 mean?"
+    back: "Any IP may connect; only the database credentials stand in the way. Use it briefly in labs only."

@@ -1,0 +1,90 @@
+exercises:
+  - id: e1
+    title: Store and check passwords properly
+    minutes: 15
+    prompt: |
+      Write `hash_password(password)` and `check_password(password, stored)` with the standard library.
+      `hash_password` makes a random 16-byte salt (`os.urandom`), derives a key with
+      `hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)`, and returns the string
+      `salt.hex() + "$" + key.hex()`. `check_password` splits the stored string, recomputes the key with the
+      same salt, and compares with `hmac.compare_digest`. Do not strip spaces from the password.
+    starter: |
+      import hashlib
+
+      def hash_password(password):
+          return hashlib.sha256(password.strip().encode()).hexdigest()
+
+      def check_password(password, stored):
+          return hash_password(password) == stored
+    checks:
+      - name: "Correct password accepted, wrong one rejected"
+        code: |
+          s = student.hash_password("correct horse")
+          assert student.check_password("correct horse", s)
+          assert not student.check_password("correct hors", s)
+      - name: "Salted: same password, different stored values"
+        code: |
+          assert student.hash_password("pw") != student.hash_password("pw")
+          s = student.hash_password("pw")
+          assert "$" in s and "pw" not in s
+      - name: "Spaces are part of the password"
+        code: |
+          s = student.hash_password(" pw ")
+          assert student.check_password(" pw ", s)
+          assert not student.check_password("pw", s)
+    hints:
+      - "`salt_hex, key_hex = stored.split('$')`, then `bytes.fromhex(salt_hex)`."
+    solution: |
+      ```python
+      import hashlib, hmac, os
+
+      def _derive(password, salt):
+          return hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
+
+      def hash_password(password):
+          salt = os.urandom(16)
+          return salt.hex() + "$" + _derive(password, salt).hex()
+
+      def check_password(password, stored):
+          salt_hex, key_hex = stored.split("$")
+          key = _derive(password, bytes.fromhex(salt_hex))
+          return hmac.compare_digest(key, bytes.fromhex(key_hex))
+      ```
+  - id: e2
+    title: A register handler that ignores what it should
+    minutes: 15
+    prompt: |
+      Write `new_user(body)`. `body` is the parsed JSON of a register request (any dict). Return
+      `(400, message)` if `email` or `password` is missing or not a string, or if `email` has no "@".
+      Otherwise return `(201, record)`, where `record` has exactly the keys "email" (lower-cased, stripped),
+      "password" (unchanged) and "role" (always "user"). Any other key in `body` is ignored.
+    starter: |
+      def new_user(body):
+          record = dict(body)
+          record.setdefault("role", "user")
+          return 201, record
+    checks:
+      - name: "role in the body is ignored"
+        code: |
+          code, rec = student.new_user({"email": " A@B.com ", "password": "pw", "role": "admin", "isAdmin": True})
+          assert code == 201
+          assert rec == {"email": "a@b.com", "password": "pw", "role": "user"}
+      - name: "Missing or wrong-type fields give 400, not a crash"
+        code: |
+          assert student.new_user({"email": "a@b.com"})[0] == 400
+          assert student.new_user({"email": {"$ne": None}, "password": "x"})[0] == 400
+          assert student.new_user({"email": "nope", "password": "x"})[0] == 400
+          assert student.new_user({})[0] == 400
+    hints:
+      - "Check `isinstance(body.get('email'), str)` before calling string methods on it."
+    solution: |
+      ```python
+      def new_user(body):
+          email, password = body.get("email"), body.get("password")
+          if not isinstance(email, str) or not isinstance(password, str) or not password:
+              return 400, "email and password are required"
+          email = email.strip().lower()
+          if "@" not in email:
+              return 400, "invalid email"
+          return 201, {"email": email, "password": password, "role": "user"}
+      ```

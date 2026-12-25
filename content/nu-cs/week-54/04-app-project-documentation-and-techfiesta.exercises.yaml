@@ -1,0 +1,83 @@
+exercises:
+  - id: e1
+    title: layout_weight widths
+    minutes: 10
+    prompt: |
+      Write `weighted_widths(parent_dp, weights, weight_sum=None)`. Every child has layout_width 0dp. Return
+      the list of child widths in dp (floats): parent_dp * weight / weight_sum, where weight_sum defaults to
+      the sum of the weights. Raise `ValueError` if weight_sum is smaller than the sum of the weights.
+    starter: |
+      def weighted_widths(parent_dp, weights, weight_sum=None):
+          return [parent_dp / len(weights)] * len(weights)
+    checks:
+      - name: "Lesson example"
+        code: |
+          assert student.weighted_widths(360, [1, 2], 4) == [90.0, 180.0]
+      - name: "Default weightSum"
+        code: |
+          assert student.weighted_widths(300, [1, 1, 1]) == [100.0, 100.0, 100.0]
+          assert student.weighted_widths(400, [3, 1]) == [300.0, 100.0]
+      - name: "Too small weightSum"
+        code: |
+          try:
+              student.weighted_widths(360, [2, 2], 3)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("no ValueError")
+    hints:
+      - "`total = weight_sum if weight_sum is not None else sum(weights)`."
+    solution: |
+      ```python
+      def weighted_widths(parent_dp, weights, weight_sum=None):
+          total = sum(weights) if weight_sum is None else weight_sum
+          if total < sum(weights):
+              raise ValueError("weightSum smaller than the sum of weights")
+          return [parent_dp * w / total for w in weights]
+      ```
+  - id: e2
+    title: A reset message that never repeats twice in a row
+    minutes: 15
+    prompt: |
+      Write `next_message(messages, last, rng)`. `messages` is a list of at least two distinct strings, `last`
+      is the previous message (or None), and `rng` is a `random.Random`. Return a random message that differs
+      from `last`, using only `rng` for randomness.
+    starter: |
+      def next_message(messages, last, rng):
+          return rng.choice(messages)
+    checks:
+      - name: "Never the same twice"
+        code: |
+          import random
+          rng = random.Random(1)
+          msgs = ["Breathe in.", "Drink water.", "Stretch.", "Look outside."]
+          last = None
+          for _ in range(500):
+              m = student.next_message(msgs, last, rng)
+              assert m in msgs and m != last
+              last = m
+      - name: "Every other message can appear"
+        code: |
+          import random
+          rng = random.Random(2)
+          msgs = ["a", "b", "c"]
+          seen = {student.next_message(msgs, "a", rng) for _ in range(200)}
+          assert seen == {"b", "c"}
+      - name: "Same seed, same sequence"
+        code: |
+          import random
+          msgs = ["a", "b", "c", "d"]
+          def run(seed):
+              rng, last, out = random.Random(seed), None, []
+              for _ in range(20):
+                  last = student.next_message(msgs, last, rng)
+                  out.append(last)
+              return out
+          assert run(7) == run(7)
+    hints:
+      - "Choose from `[m for m in messages if m != last]`: one draw, no loop needed."
+    solution: |
+      ```python
+      def next_message(messages, last, rng):
+          return rng.choice([m for m in messages if m != last])
+      ```

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "After a successful login, the lab's Login.js navigates to /dashboard. App.js has no such route. What does the user see?"
+    choices:
+      - "The home page, through the '*' fallback route"
+      - "The dashboard"
+      - "A 404 error from Express"
+      - "The login page with an error"
+    answer: 0
+    explain: "The fallback route redirects unknown paths to '/'."
+  - id: q2
+    type: mcq
+    prompt: "A student hides /admin behind a PrivateRoute that checks sessionStorage. What stops a visitor from viewing admin data?"
+    choices:
+      - "Only server-side checks on the API that returns the data"
+      - "The PrivateRoute itself"
+      - "Bootstrap"
+      - "React Router's replace flag"
+    answer: 0
+    explain: "Browser checks can be bypassed in the console; the server must verify every request."
+  - id: q3
+    type: mcq
+    prompt: "A teammate pushed backend/.env to GitHub and then deleted it. What should you do?"
+    choices:
+      - "Change the database password, then add .env to .gitignore"
+      - "Nothing; the file is deleted"
+      - "Rename the file to .env.txt"
+      - "Make the repository private and keep the password"
+    answer: 0
+    explain: "The secret remains in git history; rotate it."
+  - id: q4
+    type: mcq
+    prompt: "The navbar's collapse button does nothing on a phone. The lab imports bootstrap.min.css only. Why?"
+    choices:
+      - "data-bs-toggle needs Bootstrap's JavaScript bundle"
+      - "React cannot render buttons"
+      - "The CSS file is too large"
+      - "Phones block navigation menus"
+    answer: 0
+    explain: "Import bootstrap.bundle.min.js or use React-Bootstrap components."
+  - id: q5
+    type: short
+    prompt: "Which file lists files that git must not track, such as .env?"
+    answer: [".gitignore", "gitignore"]
+    explain: "Add .env there before the first commit, and commit a .env.example instead."
