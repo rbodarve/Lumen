@@ -1,0 +1,87 @@
+exercises:
+  - id: e1
+    title: Cancellation rate by lead-time band
+    minutes: 15
+    prompt: |
+      Write `rate_by_band(df, edges)`. `df` has columns `lead_time` (days) and `is_canceled` (0 or 1).
+      `edges` is a sorted list of band edges; each band includes its left edge and excludes its right edge.
+      Return a pandas Series of cancellation rates indexed by band, in band order. Bands with no bookings
+      are left out. Use pandas.
+    starter: |
+      import pandas as pd
+
+      def rate_by_band(df, edges):
+          return df.groupby('lead_time')['is_canceled'].sum()
+    checks:
+      - name: "Three bands"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"lead_time": [0, 3, 10, 20, 40, 200],
+                             "is_canceled": [0, 0, 1, 0, 1, 1]})
+          r = student.rate_by_band(df, [0, 7, 30, 800])
+          assert [round(x, 3) for x in r.tolist()] == [0.0, 0.5, 1.0]
+      - name: "Left edge included, right edge excluded"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"lead_time": [7, 7, 6], "is_canceled": [1, 1, 0]})
+          r = student.rate_by_band(df, [0, 7, 30])
+          assert r.tolist() == [0.0, 1.0]
+      - name: "Empty band is dropped"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"lead_time": [1, 100], "is_canceled": [1, 0]})
+          r = student.rate_by_band(df, [0, 7, 30, 800])
+          assert len(r) == 2
+    hints:
+      - "`pd.cut(df['lead_time'], edges, right=False)` makes left-closed bands."
+      - "`groupby(bands, observed=True)` drops empty bands; `.mean()` of a 0/1 column is a rate."
+    solution: |
+      ```python
+      import pandas as pd
+
+      def rate_by_band(df, edges):
+          bands = pd.cut(df['lead_time'], edges, right=False)
+          return df.groupby(bands, observed=True)['is_canceled'].mean()
+      ```
+  - id: e2
+    title: Seasonal means in calendar order
+    minutes: 15
+    prompt: |
+      Write `monthly_mean(df)`. `df` has columns `arrival_date_month` (English month names), `hotel` and `adr`.
+      Return a DataFrame of mean adr with one row per month present, in calendar order (January first), and
+      one column per hotel. Months with no bookings are left out.
+    starter: |
+      import pandas as pd
+
+      def monthly_mean(df):
+          return df.pivot_table(index='arrival_date_month', columns='hotel', values='adr', aggfunc='mean')
+    checks:
+      - name: "Calendar order"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"arrival_date_month": ["August", "April", "January", "August"],
+                             "hotel": ["Resort Hotel", "City Hotel", "Resort Hotel", "City Hotel"],
+                             "adr": [180.0, 110.0, 50.0, 115.0]})
+          out = student.monthly_mean(df)
+          assert [str(m) for m in out.index] == ["January", "April", "August"]
+          assert out.loc["August", "Resort Hotel"] == 180.0
+      - name: "Means, not sums"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"arrival_date_month": ["July", "July"], "hotel": ["City Hotel"] * 2,
+                             "adr": [100.0, 120.0]})
+          assert student.monthly_mean(df).loc["July", "City Hotel"] == 110.0
+    hints:
+      - "Make the month column an ordered `pd.Categorical` with the twelve names, then pivot with `observed=True`."
+    solution: |
+      ```python
+      import pandas as pd
+
+      MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"]
+
+      def monthly_mean(df):
+          d = df.assign(arrival_date_month=pd.Categorical(df['arrival_date_month'], MONTHS, ordered=True))
+          return d.pivot_table(index='arrival_date_month', columns='hotel', values='adr',
+                               aggfunc='mean', observed=True)
+      ```

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "DHCP's four messages, in order"
+    back: "DISCOVER (broadcast), OFFER, REQUEST (broadcast), ACK. Client UDP port 68, server UDP port 67."
+  - id: c2
+    front: "IOS: keep 172.16.0.1-172.16.0.100 out of every DHCP pool"
+    back: "ip dhcp excluded-address 172.16.0.1 172.16.0.100 (a global command, not inside the pool)."
+  - id: c3
+    front: "The two lines inside an IOS DHCP pool that Lab 6S needs"
+    back: "network 172.16.0.0 255.255.0.0 and default-router 172.16.0.1."
+  - id: c4
+    front: "Show which PC got which address from an IOS DHCP server"
+    back: "show ip dhcp binding (address, client ID/MAC, lease end)."
+  - id: c5
+    front: "Serial link is 'up down' in a Packet Tracer lab. Likely cause?"
+    back: "No clock rate on the DCE end. Add clock rate 64000 there; show controllers serial 0/0/0 shows which end is DCE."

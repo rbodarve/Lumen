@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why is the DHCP DISCOVER message a broadcast?"
+    choices:
+      - "The host has no address and does not know where the server is"
+      - "Broadcasts are faster than unicasts"
+      - "DHCP servers only listen on 255.255.255.255"
+      - "The router needs to forward it to every network"
+    answer: 0
+    explain: "The client sends from 0.0.0.0 to 255.255.255.255, so any server on the LAN hears it."
+  - id: q2
+    type: mcq
+    prompt: "MAIN_OFFICE leases from 172.16.0.0/16 and excludes 172.16.0.1-172.16.0.100. How many addresses can it lease?"
+    choices:
+      - "65,434"
+      - "65,534"
+      - "65,436"
+      - "254"
+    answer: 0
+    explain: "A /16 has 65,534 usable addresses; 100 are excluded."
+  - id: q3
+    type: mcq
+    prompt: "The PCs in Lab 6S get addresses, but PC0 cannot ping PC3 in the other office. Why?"
+    choices:
+      - "Neither router has a route to the other office's LAN"
+      - "DHCP blocks pings"
+      - "The /30 link has no usable addresses"
+      - "The pools overlap"
+    answer: 0
+    explain: "Each router knows only its connected networks. A static route on each router fixes it."
+  - id: q4
+    type: mcq
+    prompt: "The lab says to secure privileged mode 'without encryption'. Which command fits?"
+    choices:
+      - "enable password <number>"
+      - "enable secret <number>"
+      - "service password-encryption"
+      - "username admin secret <number>"
+    answer: 0
+    explain: "enable secret stores a hash. enable password stays in plain text when service password-encryption is off."
+  - id: q5
+    type: short
+    prompt: "Which IOS show command lists each DHCP client's leased address?"
+    answer: ["show ip dhcp binding", "sh ip dhcp binding"]
+    explain: "It shows the address, the client ID (from the MAC) and when the lease ends."

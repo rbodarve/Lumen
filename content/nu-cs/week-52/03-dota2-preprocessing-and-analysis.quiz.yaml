@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "One weekly file has 10 extra columns. What does pd.concat(frames, join='inner') do with them?"
+    choices:
+      - "Drops them, keeping only columns that every frame has"
+      - "Keeps them and fills NaN for the other weeks"
+      - "Raises an error"
+      - "Renames them to avoid clashes"
+    answer: 0
+    explain: "inner keeps the intersection of columns; the default outer keeps the union with NaN."
+  - id: q2
+    type: mcq
+    prompt: "A hero played once has a 100% win rate. With the Beta(5, 5) shrinkage, what is its rate?"
+    choices:
+      - "6/11, about 0.545"
+      - "1.0"
+      - "0.5"
+      - "5/10"
+    answer: 0
+    explain: "(1 + 5) / (1 + 10) = 0.545. One game moves the estimate only a little from 50%."
+  - id: q3
+    type: mcq
+    prompt: "Winning games have mean KDA 4.58 and losing games 2.05 (d = 1.35). Which conclusion is justified?"
+    choices:
+      - "For this player, KDA differs strongly between wins and losses"
+      - "Raising KDA causes wins for all players"
+      - "KDA has no relation to the result"
+      - "The t-test proves KDA is the best predictor"
+    answer: 0
+    explain: "It is a large, significant difference for one player's 99 games. KDA is partly a result of winning."
+  - id: q4
+    type: mcq
+    prompt: "A weekly-average chart includes a week with one match. What should the chart show?"
+    choices:
+      - "The number of matches behind each weekly point, or a rolling mean over matches"
+      - "Nothing extra; a mean is a mean"
+      - "Only weeks with exactly 10 matches"
+      - "The median instead, which fixes small samples"
+    answer: 0
+    explain: "A mean of one or four games is mostly noise. Show n, or smooth over a fixed number of matches."
+  - id: q5
+    type: short
+    prompt: "In Dota 2 match data, below which player_slot value is a player on the Radiant side?"
+    answer: ["128"]
+    explain: "Slots 0-4 are Radiant and 128-132 are Dire."

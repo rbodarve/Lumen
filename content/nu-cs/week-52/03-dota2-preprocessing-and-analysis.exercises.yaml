@@ -1,0 +1,81 @@
+exercises:
+  - id: e1
+    title: Hero win rates that one game cannot top
+    minutes: 15
+    prompt: |
+      Write `hero_table(df, prior_games=10)`. `df` has columns `hero_name` and `win` (0 or 1), one row per match.
+      Return a DataFrame indexed by hero with columns `games`, `wins` and `shrunk`, where
+      shrunk = (wins + prior_games / 2) / (games + prior_games). Sort by `shrunk`, highest first; break ties
+      by `games`, highest first.
+    starter: |
+      import pandas as pd
+
+      def hero_table(df, prior_games=10):
+          t = df.groupby('hero_name')['win'].agg(games='count', wins='sum')
+          t['shrunk'] = t['wins'] / t['games']
+          return t.sort_values('shrunk', ascending=False)
+    checks:
+      - name: "Evidence beats one lucky game"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"hero_name": ["Tusk"] * 15 + ["Mars"],
+                             "win": [1] * 10 + [0] * 5 + [1]})
+          t = student.hero_table(df)
+          assert list(t.index) == ["Tusk", "Mars"]
+          assert round(t.loc["Tusk", "shrunk"], 3) == 0.6
+          assert round(t.loc["Mars", "shrunk"], 3) == 0.545
+          assert t.loc["Tusk", "games"] == 15 and t.loc["Tusk", "wins"] == 10
+      - name: "Prior size is a parameter"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"hero_name": ["Axe", "Axe"], "win": [1, 1]})
+          assert student.hero_table(df, prior_games=2).loc["Axe", "shrunk"] == 0.75
+      - name: "Ties go to more games"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"hero_name": ["Lion"] * 2 + ["Tiny"] * 4, "win": [1, 0, 1, 1, 0, 0]})
+          assert list(student.hero_table(df).index) == ["Tiny", "Lion"]
+    hints:
+      - "`sort_values(['shrunk', 'games'], ascending=[False, False])` sorts by two columns."
+    solution: |
+      ```python
+      import pandas as pd
+
+      def hero_table(df, prior_games=10):
+          t = df.groupby('hero_name')['win'].agg(games='count', wins='sum')
+          t['shrunk'] = (t['wins'] + prior_games / 2) / (t['games'] + prior_games)
+          return t.sort_values(['shrunk', 'games'], ascending=[False, False])
+      ```
+  - id: e2
+    title: Check the win label
+    minutes: 15
+    prompt: |
+      Write `bad_win_rows(df)`. `df` has columns `player_slot` (int), `radiant_win` (bool) and `win` (0 or 1).
+      The player is on Radiant when `player_slot` is below 128. Return the list of index labels of rows where
+      `win` does not match whether the player's side won.
+    starter: |
+      def bad_win_rows(df):
+          return list(df.index[df['win'] != df['radiant_win'].astype(int)])
+    checks:
+      - name: "Both sides correct"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"player_slot": [3, 131, 4, 128],
+                             "radiant_win": [True, True, False, False],
+                             "win": [1, 0, 0, 1]})
+          assert student.bad_win_rows(df) == []
+      - name: "Finds a copied radiant_win"
+        code: |
+          import pandas as pd
+          df = pd.DataFrame({"player_slot": [3, 131, 129],
+                             "radiant_win": [True, True, False],
+                             "win": [1, 1, 0]}, index=["a", "b", "c"])
+          assert student.bad_win_rows(df) == ["b", "c"]
+    hints:
+      - "`is_radiant = df['player_slot'] < 128`; the player's side won when `df['radiant_win'] == is_radiant`."
+    solution: |
+      ```python
+      def bad_win_rows(df):
+          side_won = df['radiant_win'] == (df['player_slot'] < 128)
+          return list(df.index[df['win'] != side_won.astype(int)])
+      ```

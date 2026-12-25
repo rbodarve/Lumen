@@ -1,0 +1,96 @@
+exercises:
+  - id: e1
+    title: Write the DHCP part of a router config
+    minutes: 15
+    prompt: |
+      Write `dhcp_config(network, gateway, last_reserved, pool)`. `network` is a string such as "172.16.0.0/16".
+      Return a list of IOS command lines, in this order:
+      `ip dhcp excluded-address <first host> <last_reserved>`, `ip dhcp pool <pool>`,
+      ` network <network address> <dotted mask>`, ` default-router <gateway>`.
+      The two pool lines start with one space. Use the `ipaddress` module.
+    starter: |
+      import ipaddress
+
+      def dhcp_config(network, gateway, last_reserved, pool):
+          net = ipaddress.ip_network(network)
+          return [
+              f"ip dhcp pool {pool}",
+              f" network {net.network_address} {net.prefixlen}",
+          ]
+    checks:
+      - name: "MAIN_OFFICE"
+        code: |
+          assert student.dhcp_config("172.16.0.0/16", "172.16.0.1", "172.16.0.100", "MAIN_LAN") == [
+              "ip dhcp excluded-address 172.16.0.1 172.16.0.100",
+              "ip dhcp pool MAIN_LAN",
+              " network 172.16.0.0 255.255.0.0",
+              " default-router 172.16.0.1",
+          ]
+      - name: "BRANCH_OFFICE"
+        code: |
+          out = student.dhcp_config("172.31.0.0/16", "172.31.0.1", "172.31.0.50", "BR")
+          assert out[0] == "ip dhcp excluded-address 172.31.0.1 172.31.0.50"
+          assert out[2] == " network 172.31.0.0 255.255.0.0"
+      - name: "A /24 LAN"
+        code: |
+          out = student.dhcp_config("192.168.10.0/24", "192.168.10.1", "192.168.10.20", "LAN10")
+          assert out[0] == "ip dhcp excluded-address 192.168.10.1 192.168.10.20"
+          assert out[2] == " network 192.168.10.0 255.255.255.0"
+          assert out[3] == " default-router 192.168.10.1"
+    hints:
+      - "`net.netmask` gives the dotted mask; `next(net.hosts())` gives the first usable host."
+    solution: |
+      ```python
+      import ipaddress
+
+      def dhcp_config(network, gateway, last_reserved, pool):
+          net = ipaddress.ip_network(network)
+          first = next(net.hosts())
+          return [
+              f"ip dhcp excluded-address {first} {last_reserved}",
+              f"ip dhcp pool {pool}",
+              f" network {net.network_address} {net.netmask}",
+              f" default-router {gateway}",
+          ]
+      ```
+  - id: e2
+    title: Which address does the server offer next?
+    minutes: 15
+    prompt: |
+      Write `next_offer(network, excluded, bound)`. `network` is a string such as "172.16.0.0/16".
+      `excluded` is a pair of address strings (first, last), inclusive. `bound` is a set of address strings
+      already leased. Return the lowest usable host address (as a string) that is neither excluded nor bound,
+      or `None` if the pool is full.
+    starter: |
+      import ipaddress
+
+      def next_offer(network, excluded, bound):
+          for h in ipaddress.ip_network(network).hosts():
+              if str(h) not in bound:
+                  return str(h)
+          return None
+    checks:
+      - name: "First PC in Lab 6S"
+        code: |
+          assert student.next_offer("172.16.0.0/16", ("172.16.0.1", "172.16.0.100"), set()) == "172.16.0.101"
+      - name: "Skips bound addresses"
+        code: |
+          b = {"172.31.0.51", "172.31.0.52"}
+          assert student.next_offer("172.31.0.0/16", ("172.31.0.1", "172.31.0.50"), b) == "172.31.0.53"
+      - name: "Full pool"
+        code: |
+          b = {"10.0.0.5", "10.0.0.6"}
+          assert student.next_offer("10.0.0.0/29", ("10.0.0.1", "10.0.0.4"), b) is None
+    hints:
+      - "Convert the excluded ends with `ipaddress.ip_address` and compare addresses directly: `lo <= h <= hi`."
+    solution: |
+      ```python
+      import ipaddress
+
+      def next_offer(network, excluded, bound):
+          lo, hi = (ipaddress.ip_address(a) for a in excluded)
+          for h in ipaddress.ip_network(network).hosts():
+              if not (lo <= h <= hi) and str(h) not in bound:
+                  return str(h)
+          return None
+      ```

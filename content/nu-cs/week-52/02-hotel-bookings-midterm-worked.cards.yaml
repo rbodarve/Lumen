@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Mean lead time 104, median 69. What does that tell you?"
+    back: "The distribution is right-skewed: a long tail of far-ahead bookings pulls the mean up. Report the median and quartiles."
+  - id: c2
+    front: "Why is df['adr'].plot() a poor choice for a distribution?"
+    back: "It draws a line through the values in row order, which has no meaning. Use a histogram or a box plot."
+  - id: c3
+    front: "Put month names in calendar order in pandas"
+    back: "pd.Categorical(col, categories=[January ... December], ordered=True); then groupby/pivot sorts by the calendar."
+  - id: c4
+    front: "Cancellation rate per group in pandas"
+    back: "df.groupby('group')['is_canceled'].mean(); the mean of a 0/1 column is the share of 1s."
+  - id: c5
+    front: "Why can't reservation_status explain is_canceled?"
+    back: "It equals 'Canceled' exactly when is_canceled is 1: it is the outcome under another name (leakage)."

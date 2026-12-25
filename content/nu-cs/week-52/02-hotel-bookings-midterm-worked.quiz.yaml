@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "lead_time has 25th percentile 18, median 69 and mean 104. Which statement is supported?"
+    choices:
+      - "Half the bookings are made more than 69 days ahead"
+      - "Most guests book on the day of arrival"
+      - "The distribution is symmetric"
+      - "The mean is the best summary of a typical booking"
+    answer: 0
+    explain: "The median splits the bookings in half. Only a quarter are booked less than 18 days ahead."
+  - id: q2
+    type: mcq
+    prompt: "adr has quartiles 69 and 126 but skew 10.5. What most likely causes the skew?"
+    choices:
+      - "A few extreme rows, such as one booking at 5400"
+      - "Most bookings are very expensive"
+      - "The data has too few rows"
+      - "Skew is always high for prices"
+    answer: 0
+    explain: "The quartiles are close, so the bulk is not very skewed. A few extreme values drive the skew statistic."
+  - id: q3
+    type: mcq
+    prompt: "A pivot by arrival_date_month lists April, August, December, February. What is wrong?"
+    choices:
+      - "The months are sorted as text, not in calendar order"
+      - "Some months are missing from the data"
+      - "pivot_table cannot group by month"
+      - "Nothing; this is the calendar order"
+    answer: 0
+    explain: "Make the column an ordered Categorical with the twelve months before grouping."
+  - id: q4
+    type: mcq
+    prompt: "Which expression gives the current cancellation rate of repeated versus first-time guests?"
+    choices:
+      - "df.groupby('is_repeated_guest')['is_canceled'].mean()"
+      - "df['previous_cancellations'] - df['previous_bookings_not_canceled']"
+      - "df.groupby('is_repeated_guest')['booking_changes'].max()"
+      - "df['is_canceled'].corr(df['is_repeated_guest'])"
+    answer: 0
+    explain: "The mean of a 0/1 column per group is that group's share of cancellations."
+  - id: q5
+    type: short
+    prompt: "What is the name of the Pearson correlation between a 0/1 variable and a numeric variable?"
+    answer: ["point-biserial", "point biserial", "point-biserial correlation"]
+    explain: "It is ordinary Pearson r computed with one binary variable."

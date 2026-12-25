@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "pd.concat of frames whose columns differ: join='outer' vs join='inner'"
+    back: "outer (default) keeps every column and fills NaN where a frame lacks it; inner keeps only the columns all frames share."
+  - id: c2
+    front: "Dota 2: is a player on Radiant or Dire?"
+    back: "player_slot below 128 is Radiant; 128 and above is Dire. The player won when radiant_win equals is_radiant."
+  - id: c3
+    front: "KDA ratio and the zero-deaths rule"
+    back: "(kills + assists) / deaths, with 0 deaths counted as 1 so a deathless game does not divide by zero."
+  - id: c4
+    front: "Shrunk win rate with a Beta(5, 5) prior"
+    back: "(wins + 5) / (games + 10). One win in one game -> 0.545; 10 of 15 -> 0.60."
+  - id: c5
+    front: "Winners have higher GPM (d = 0.58). Does gold cause wins?"
+    back: "Not shown: the winning side earns more gold because it is winning. Use early-game features to predict the result."
