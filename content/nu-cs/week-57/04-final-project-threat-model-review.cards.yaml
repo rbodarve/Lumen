@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "STRIDE threat model versus DREAD-scored scanner alerts"
+    back: "STRIDE starts from the data flow diagram and asks what could go wrong at each element. DREAD scores rate how bad a known issue is. Scoring ZAP alerts is not threat modelling."
+  - id: c2
+    front: "Two serious flaws a passive scanner cannot see"
+    back: "A register route that trusts a client-sent role, and a delete route that never checks the owner. Both need code review or a STRIDE pass."
+  - id: c3
+    front: "Rule for architecture diagrams in a threat model"
+    back: "Model the system that exists. List planned parts (payment, shipping) as future scope, not as live components."
+  - id: c4
+    front: "What a trust boundary is in a data flow diagram"
+    back: "A line between parts with different trust. Data flows cross it, and each crossing is where you ask the STRIDE questions."
+  - id: c5
+    front: "How a threat model earns points when it has no rubric row"
+    back: "Give each threat an ID and cite that ID in the secure coding, hardening and ZAP sections, which are scored."

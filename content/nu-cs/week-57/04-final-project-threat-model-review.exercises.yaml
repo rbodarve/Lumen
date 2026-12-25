@@ -1,0 +1,85 @@
+exercises:
+  - id: e1
+    title: DREAD averages and risk bands
+    minutes: 15
+    prompt: |
+      Write `dread(scores)` where `scores` is a tuple of five integers (Damage, Reproducibility, Exploitability,
+      Affected users, Discoverability), each from 0 to 10. Return a tuple `(average, band)`. The average is the mean
+      rounded to one decimal. The band is "High" if the average is 7.0 or more, "Medium" if more than 5.0, else "Low".
+      Raise ValueError if there are not exactly five scores or any score is outside 0-10.
+    starter: |
+      def dread(scores):
+          return (0.0, "Low")
+    checks:
+      - name: "Averages and bands"
+        code: |
+          assert student.dread((9, 9, 8, 9, 9)) == (8.8, "High")
+          assert student.dread((7, 7, 7, 7, 7)) == (7.0, "High")
+          assert student.dread((6, 7, 6, 7, 7)) == (6.6, "Medium")
+          assert student.dread((4, 6, 6, 5, 6)) == (5.4, "Medium")
+          assert student.dread((3, 6, 6, 4, 6)) == (5.0, "Low")
+      - name: "Bad input is rejected"
+        code: |
+          for bad in [(1, 2, 3, 4), (1, 2, 3, 4, 11), (1, 2, 3, 4, -1)]:
+              try:
+                  student.dread(bad)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError(f"no ValueError for {bad}")
+    hints:
+      - "Check the length and the range first, then compute round(sum(scores) / 5, 1)."
+    solution: |
+      ```python
+      def dread(scores):
+          if len(scores) != 5 or any(s < 0 or s > 10 for s in scores):
+              raise ValueError("need five scores from 0 to 10")
+          avg = round(sum(scores) / 5, 1)
+          if avg >= 7.0:
+              return (avg, "High")
+          if avg > 5.0:
+              return (avg, "Medium")
+          return (avg, "Low")
+      ```
+  - id: e2
+    title: STRIDE questions for every boundary crossing
+    minutes: 15
+    prompt: |
+      A data flow is a tuple `(source, target, label)`. `zones` maps each element name to a trust zone string.
+      Write `crossings(flows, zones)` that returns a list of `(label, category)` pairs: for every flow whose source
+      and target are in different zones, one pair for each of the six STRIDE categories in this order:
+      "Spoofing", "Tampering", "Repudiation", "Information disclosure", "Denial of service", "Elevation of privilege".
+      Flows inside one zone produce nothing. Keep the flows in their given order.
+    starter: |
+      STRIDE = ["Spoofing", "Tampering", "Repudiation", "Information disclosure",
+                "Denial of service", "Elevation of privilege"]
+
+      def crossings(flows, zones):
+          return []
+    checks:
+      - name: "Only boundary crossings are listed"
+        code: |
+          zones = {"browser": "untrusted", "api": "server", "auth": "server", "db": "data"}
+          flows = [("browser", "api", "login"), ("api", "auth", "verify"), ("api", "db", "query")]
+          out = student.crossings(flows, zones)
+          assert len(out) == 12
+          assert out[0] == ("login", "Spoofing") and out[5] == ("login", "Elevation of privilege")
+          assert out[6] == ("query", "Spoofing")
+          assert all(label != "verify" for label, _ in out)
+      - name: "No crossings gives an empty list"
+        code: |
+          assert student.crossings([("a", "b", "x")], {"a": "z", "b": "z"}) == []
+    hints:
+      - "Loop over flows; skip when zones[source] == zones[target]; otherwise extend with one pair per category."
+    solution: |
+      ```python
+      STRIDE = ["Spoofing", "Tampering", "Repudiation", "Information disclosure",
+                "Denial of service", "Elevation of privilege"]
+
+      def crossings(flows, zones):
+          out = []
+          for source, target, label in flows:
+              if zones[source] != zones[target]:
+                  out.extend((label, c) for c in STRIDE)
+          return out
+      ```

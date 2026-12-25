@@ -1,0 +1,77 @@
+exercises:
+  - id: e1
+    title: Total running time of a video script
+    minutes: 15
+    prompt: |
+      Script headings carry estimates such as "Opening (≈ 45 seconds)" or "Core Features (≈ 2.5 minutes)".
+      Write `total_seconds(headings)` that takes a list of heading strings and returns the total time in seconds as
+      an int. Each estimate is a number (possibly with a decimal point) followed by "second", "seconds", "minute" or
+      "minutes". Headings without an estimate count as 0.
+    starter: |
+      import re
+
+      def total_seconds(headings):
+          return 0
+    checks:
+      - name: "The eight-segment script"
+        code: |
+          hs = ["Opening (≈ 45 seconds)", "Project Overview and Purpose (≈ 1 minute)",
+                "Core Features and User Interface (≈ 2.5 minutes)",
+                "System Architecture and Threat Modeling (≈ 1.5 minutes)",
+                "Security Mitigations and Secure Coding (≈ 2 minutes)",
+                "Vulnerability Assessment Results (≈ 1 minute)",
+                "Reflections and Lessons Learned (≈ 1 minute)", "Closing (≈ 30 seconds)"]
+          assert student.total_seconds(hs) == 615
+      - name: "Headings without estimates"
+        code: |
+          assert student.total_seconds(["Intro", "Demo (≈ 1 second)"]) == 1
+          assert student.total_seconds([]) == 0
+    hints:
+      - "re.search(r'([\\d.]+)\\s*(second|minute)', h) gives the number and the unit."
+    solution: |
+      ```python
+      import re
+
+      def total_seconds(headings):
+          total = 0.0
+          for h in headings:
+              m = re.search(r"([\d.]+)\s*(second|minute)", h)
+              if m:
+                  n = float(m.group(1))
+                  total += n * 60 if m.group(2) == "minute" else n
+          return int(round(total))
+      ```
+  - id: e2
+    title: Check package.json for security middleware
+    minutes: 15
+    prompt: |
+      Write `missing_security(pkg)` where `pkg` is a parsed package.json (a dict). Only packages under
+      "dependencies" count; "devDependencies" are not installed in production. Return a sorted list of what is
+      missing: "helmet", "cors" and "express-rate-limit" each by name, plus "validation" if none of
+      "express-validator", "joi" or "zod" is present. A missing "dependencies" key means nothing is installed.
+    starter: |
+      def missing_security(pkg):
+          return []
+    checks:
+      - name: "Complete and empty manifests"
+        code: |
+          full = {"dependencies": {"express": "^5.1.0", "helmet": "^8.1.0", "cors": "^2.8.5",
+                                   "express-rate-limit": "^8.0.0", "zod": "^4.0.0"}}
+          assert student.missing_security(full) == []
+          assert student.missing_security({"name": "x"}) == ["cors", "express-rate-limit", "helmet", "validation"]
+      - name: "devDependencies do not count"
+        code: |
+          pkg = {"dependencies": {"express": "^5.1.0", "cors": "^2.8.5", "joi": "^18.0.0"},
+                 "devDependencies": {"helmet": "^8.1.0", "express-rate-limit": "^8.0.0"}}
+          assert student.missing_security(pkg) == ["express-rate-limit", "helmet"]
+    hints:
+      - "deps = pkg.get('dependencies', {}); check each name with 'in deps'."
+    solution: |
+      ```python
+      def missing_security(pkg):
+          deps = pkg.get("dependencies", {})
+          out = [name for name in ("helmet", "cors", "express-rate-limit") if name not in deps]
+          if not any(v in deps for v in ("express-validator", "joi", "zod")):
+              out.append("validation")
+          return sorted(out)
+      ```

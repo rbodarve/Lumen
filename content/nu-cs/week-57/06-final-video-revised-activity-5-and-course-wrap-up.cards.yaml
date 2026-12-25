@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Two segments the project video must show as an actual walkthrough"
+    back: "The web application design (screens) and the secure coding and server hardening implementations."
+  - id: c2
+    front: "Two-column video script"
+    back: "Left: what you say. Right: what is on screen at that moment. Every claim on the left needs evidence on the right."
+  - id: c3
+    front: "What package.json proves about Helmet"
+    back: "That it is installed. Not that app.use(helmet()) runs; show the server.js lines and a header dump for that."
+  - id: c4
+    front: "Express counterparts of Apache's 'directory listing' and 'server signature'"
+    back: "express.static does not list folders (do not add serve-index); remove the X-Powered-By header."
+  - id: c5
+    front: "The course map in four columns"
+    back: "Know what you protect, know the enemy, decide (risk and policy), build and prove (code, hardening, scans, documentation)."

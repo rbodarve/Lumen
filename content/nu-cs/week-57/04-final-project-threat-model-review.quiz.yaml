@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A threat table lists 13 ZAP alerts, each with D-R-E-A-D scores, under a heading that says STRIDE was followed. What is the main problem?"
+    choices:
+      - "It scores scanner output instead of modelling threats per element, so logic flaws are missed"
+      - "DREAD averages cannot be computed for informational alerts"
+      - "STRIDE requires exactly six rows"
+      - "ZAP alerts must never be scored"
+    answer: 0
+    explain: "Scoring is fine. Starting from the scanner limits the model to what the scanner can observe."
+  - id: q2
+    type: mcq
+    prompt: "Checkout is not implemented, but the architecture figure shows a payment gateway and a shipping service. What should the author do?"
+    choices:
+      - "Remove them from the live diagram and list them as future scope"
+      - "Keep them, since a threat model should cover every possible feature"
+      - "Add a trust boundary around the payment gateway"
+      - "Score them with DREAD"
+    answer: 0
+    explain: "A threat model describes the system that exists; planned parts go in a separate list."
+  - id: q3
+    type: mcq
+    prompt: "Which threat is a passive ZAP scan least likely to report?"
+    choices:
+      - "A user deletes another user's review because the route never checks ownership"
+      - "The Content-Security-Policy header is missing"
+      - "The server sends an X-Powered-By header"
+      - "The site is served over HTTP only"
+    answer: 0
+    explain: "Header and transport issues show in responses; a missing ownership check does not."
+  - id: q4
+    type: mcq
+    prompt: "In a data flow diagram, where do you ask the STRIDE questions?"
+    choices:
+      - "At each flow that crosses a trust boundary, and at each element"
+      - "Only at the database"
+      - "Only at the login screen"
+      - "Only where ZAP raised an alert"
+    answer: 0
+    explain: "Boundary crossings are where trust changes, so that is where attacks enter."
+  - id: q5
+    type: short
+    prompt: "Compute the DREAD average for scores 6, 6, 6, 7, 6."
+    answer: ["6.2"]
+    explain: "31 / 5 = 6.2, which the document rates Medium for the missing HSTS header."

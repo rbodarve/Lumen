@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Audit a response's security headers
+    minutes: 15
+    prompt: |
+      Write `audit(headers)` where `headers` is a dict of HTTP response headers (names may use any case). Return a
+      sorted list of problem strings:
+      "missing csp" if there is no Content-Security-Policy; "csp frame-ancestors" if a CSP exists but does not
+      contain "frame-ancestors"; "missing hsts" if there is no Strict-Transport-Security; "missing nosniff" unless
+      X-Content-Type-Options equals "nosniff" (any case); "x-powered-by present" if that header exists.
+    starter: |
+      def audit(headers):
+          return []
+    checks:
+      - name: "A hardened response has no problems"
+        code: |
+          good = {"content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+                  "Strict-Transport-Security": "max-age=31536000",
+                  "X-Content-Type-Options": "NoSniff"}
+          assert student.audit(good) == []
+      - name: "A default Express response"
+        code: |
+          bare = {"X-Powered-By": "Express", "Content-Type": "text/html"}
+          assert student.audit(bare) == ["missing csp", "missing hsts", "missing nosniff", "x-powered-by present"]
+          partial = {"Content-Security-Policy": "default-src 'self'", "X-Content-Type-Options": "nosniff",
+                     "Strict-Transport-Security": "max-age=1"}
+          assert student.audit(partial) == ["csp frame-ancestors"]
+    hints:
+      - "Build h = {k.lower(): v for k, v in headers.items()} first, then test each rule."
+    solution: |
+      ```python
+      def audit(headers):
+          h = {k.lower(): v for k, v in headers.items()}
+          out = []
+          csp = h.get("content-security-policy")
+          if csp is None:
+              out.append("missing csp")
+          elif "frame-ancestors" not in csp:
+              out.append("csp frame-ancestors")
+          if "strict-transport-security" not in h:
+              out.append("missing hsts")
+          if h.get("x-content-type-options", "").lower() != "nosniff":
+              out.append("missing nosniff")
+          if "x-powered-by" in h:
+              out.append("x-powered-by present")
+          return sorted(out)
+      ```
+  - id: e2
+    title: Diff two ZAP scans
+    minutes: 15
+    prompt: |
+      Write `diff_scans(initial, post)` where each argument is a list of alert names (duplicates possible, one per
+      affected URL). Return a dict with keys "fixed", "still_open" and "new", each a sorted list of unique names:
+      fixed = in initial but not post; still_open = in both; new = in post but not initial.
+    starter: |
+      def diff_scans(initial, post):
+          return {"fixed": [], "still_open": [], "new": []}
+    checks:
+      - name: "Three-way diff"
+        code: |
+          initial = ["CSP Header Not Set", "CSP Header Not Set", "X-Powered-By", "HTTP Only Site", "Timestamp"]
+          post = ["HTTP Only Site", "Timestamp", "CSP: Wildcard Directive"]
+          d = student.diff_scans(initial, post)
+          assert d["fixed"] == ["CSP Header Not Set", "X-Powered-By"]
+          assert d["still_open"] == ["HTTP Only Site", "Timestamp"]
+          assert d["new"] == ["CSP: Wildcard Directive"]
+      - name: "Clean rescan"
+        code: |
+          d = student.diff_scans(["A", "B"], [])
+          assert d == {"fixed": ["A", "B"], "still_open": [], "new": []}
+    hints:
+      - "Turn both lists into sets, then use -, & and -."
+    solution: |
+      ```python
+      def diff_scans(initial, post):
+          a, b = set(initial), set(post)
+          return {"fixed": sorted(a - b), "still_open": sorted(a & b), "new": sorted(b - a)}
+      ```

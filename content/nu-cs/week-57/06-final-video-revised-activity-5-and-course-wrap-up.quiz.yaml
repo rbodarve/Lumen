@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A video script says 'the post-assessment showed all medium alerts were fixed' while the screen shows a slide with bullet points. What should change?"
+    choices:
+      - "Show the second ZAP session's alert list while saying it"
+      - "Say it more confidently"
+      - "Move the sentence to the closing"
+      - "Remove the post-assessment from the video"
+    answer: 0
+    explain: "In a walkthrough, each claim needs matching evidence on screen."
+  - id: q2
+    type: mcq
+    prompt: "A student uploads only package.json for Activity 5. It lists helmet, cors and express-rate-limit. What can a grader conclude?"
+    choices:
+      - "The packages are installed; whether they are configured is unknown"
+      - "All three are configured correctly"
+      - "The server is hardened"
+      - "Nothing, because package.json is not a configuration file"
+    answer: 0
+    explain: "The rubric separates installed from configured; package.json only shows the first."
+  - id: q3
+    type: mcq
+    prompt: "What is the Express counterpart of Apache's 'server signature hidden'?"
+    choices:
+      - "Removing the X-Powered-By header"
+      - "Disabling express.static"
+      - "Setting a CORS allow-list"
+      - "Turning on HSTS"
+    answer: 0
+    explain: "X-Powered-By: Express is the signature that reveals the framework."
+  - id: q4
+    type: mcq
+    prompt: "Six rubric rows are scored 0-4 each. Which top band is consistent with that?"
+    choices:
+      - "21-24"
+      - "21-25"
+      - "20-30"
+      - "24-28"
+    answer: 0
+    explain: "The maximum is 6 x 4 = 24, so a band ending at 25 cannot be reached."
+  - id: q5
+    type: short
+    prompt: "The script's segment estimates add up to how many seconds?"
+    answer: ["615", "615 seconds"]
+    explain: "45 + 60 + 150 + 90 + 120 + 60 + 60 + 30 = 615, about 10 minutes."

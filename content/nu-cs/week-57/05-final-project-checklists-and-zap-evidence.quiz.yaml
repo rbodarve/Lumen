@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which item belongs in a secure coding checklist rather than a server hardening checklist?"
+    choices:
+      - "The review-delete route checks that the caller wrote the review"
+      - "Helmet sets a Content-Security-Policy header"
+      - "HSTS is enabled in production"
+      - "The X-Powered-By header is disabled"
+    answer: 0
+    explain: "Ownership checks are application logic; headers are configuration."
+  - id: q2
+    type: mcq
+    prompt: "ZAP still reports 'CSP Header Not Set' after Helmet was added to the Express API. What is the most likely cause?"
+    choices:
+      - "ZAP scanned pages served by a different server, such as the React dev server"
+      - "Helmet cannot set CSP headers"
+      - "CSP headers only work over HTTP"
+      - "ZAP ignores headers on JSON responses only"
+    answer: 0
+    explain: "Headers must come from the server that sends the scanned responses."
+  - id: q3
+    type: mcq
+    prompt: "ZAP flags 'Timestamp Disclosure - Unix' on a number inside the React bundle. The number is a build constant. What should the report say?"
+    choices:
+      - "False positive, accepted, with the reason"
+      - "Implemented"
+      - "Fixed by removing the bundle"
+      - "High risk, open"
+    answer: 0
+    explain: "A reviewed false positive is a valid outcome when the reason is written down."
+  - id: q4
+    type: mcq
+    prompt: "Which post-scan evidence best supports the claim that all medium alerts are gone?"
+    choices:
+      - "Before-and-after alert counts and a fixed / still open / new list from the second ZAP run"
+      - "A table of mitigations with 'Implemented' in every row"
+      - "A sentence in the video script"
+      - "The initial ZAP report"
+    answer: 0
+    explain: "Only output from the second scan shows the result."
+  - id: q5
+    type: short
+    prompt: "Name one CSP directive that does not fall back to default-src."
+    answer: ["frame-ancestors", "form-action", "base-uri"]
+    explain: "These must be set explicitly, which is what the no-fallback alert is about."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Secure coding versus server hardening"
+    back: "Secure coding is the code: validation, encoding, hashing, ownership checks, error handling. Hardening is how it runs: headers, HTTPS, CORS, rate limits, secrets, least privilege."
+  - id: c2
+    front: "CSP directives with no default-src fallback"
+    back: "frame-ancestors and form-action (also base-uri). Set them explicitly or ZAP reports a no-fallback alert."
+  - id: c3
+    front: "Why Helmet on the API may not clear ZAP header alerts"
+    back: "ZAP reports headers on the responses it scanned. If it scanned the React pages, the server that serves those pages must send the headers."
+  - id: c4
+    front: "How to record a ZAP false positive"
+    back: "Write the decision (false positive, accepted) and the reason (for example a build constant in the JS bundle), not 'Implemented'."
+  - id: c5
+    front: "Three parts of a post-scan report"
+    back: "Alert counts by risk before and after, a fixed / still open / new diff, and one piece of proof per fix (such as a header dump)."
