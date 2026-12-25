@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Predicting with a text model"
+    back: "Reuse the training tokenizer, OOV token, padding side and maxlen; never refit on new texts."
+  - id: c2
+    front: "N-gram training pairs (exercise 7)"
+    back: "Every prefix of a line, pre-padded; input = all but the last token, label = the last token."
+  - id: c3
+    front: "Tokenizer without an OOV token"
+    back: "Unknown words are dropped silently, so a prompt can lose its key word."
+  - id: c4
+    front: "Extractive question answering"
+    back: "The answer is a span of the context; the model predicts its start and end positions."
+  - id: c5
+    front: "SQuAD scoring"
+    back: "Normalize (lowercase, no punctuation, no a/an/the), then exact match and token-overlap F1."

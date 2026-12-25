@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Binary classifier: two valid heads"
+    back: "Dense(1, sigmoid) + binary_crossentropy, or Dense(2, softmax) + categorical_crossentropy on one-hot labels."
+  - id: c2
+    front: "One output + categorical cross-entropy"
+    back: "Keras rescales the row to sum to 1, so the loss is −log 1 = 0 and nothing learns."
+  - id: c3
+    front: "Class order in image_dataset_from_directory"
+    back: "Sorted folder names. Read them from train_ds.class_names instead of typing them."
+  - id: c4
+    front: "Leakage across splits"
+    back: "The same image in train and test inflates the test score. Find exact copies by hashing file bytes."
+  - id: c5
+    front: "Breast cancer labels in scikit-learn"
+    back: "0 = malignant (212), 1 = benign (357); 569 tumours, 30 features."

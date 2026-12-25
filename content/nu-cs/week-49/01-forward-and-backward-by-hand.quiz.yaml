@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "In exercise 1A, z3 = −52. What does the network output, and what gradient reaches the weights for this input?"
+    choices:
+      - "0, and no gradient, because ReLU′ is 0 for negative inputs"
+      - "−52, and a large gradient"
+      - "0, and a gradient of −52"
+      - "1, because ReLU saturates at 1"
+    answer: 0
+    explain: "max(0, −52) = 0, and ReLU's derivative is 0 there, so the chain rule multiplies every upstream gradient by 0."
+  - id: q2
+    type: mcq
+    prompt: "In exercise 1B's diagram, which weight connects hidden neuron z2 to output z3?"
+    choices:
+      - "w51"
+      - "w42"
+      - "w32"
+      - "w21"
+    answer: 0
+    explain: "The second layer numbers the hidden neurons 4 and 5: w41 is z1 → z3, w42 is z1 → z4, w51 is z2 → z3, w52 is z2 → z4."
+  - id: q3
+    type: mcq
+    prompt: "Exercise 1B's two sigmoid outputs are 0.750 and 0.957. What does that tell you?"
+    choices:
+      - "They are two independent probabilities; a softmax is needed if exactly one class is true"
+      - "The network has a bug, because probabilities must sum to 1"
+      - "The second class is certain"
+      - "The biases must be negative"
+    answer: 0
+    explain: "Sigmoids score each output separately. A softmax over (1.100, 3.109) gives 0.118 and 0.882."
+  - id: q4
+    type: mcq
+    prompt: "What is the derivative of the softplus activation ln(1 + e^z)?"
+    choices:
+      - "σ(z) = 1/(1 + e^−z)"
+      - "e^z"
+      - "1/(1 + e^z)"
+      - "ln(1 + e^z) itself"
+    answer: 0
+    explain: "d/dz ln(1 + e^z) = e^z/(1 + e^z) = σ(z)."
+  - id: q5
+    type: short
+    prompt: "In exercise 1A (x = 2), what is z2 = 12.6·x + 0.00?"
+    answer: ["25.2"]
+    explain: "12.6 · 2 = 25.2. It is positive, so h2 = 25.2 as well."

@@ -1,0 +1,83 @@
+exercises:
+  - id: e1
+    title: Why one output never learns with categorical cross-entropy
+    minutes: 15
+    prompt: |
+      Write `keras_style_cce(y_onehot, probs)`. Like Keras, it first rescales each row of `probs` to sum to 1,
+      then returns the mean over rows of −Σ y·log p, as a float. Then write `bce(y, p)`, the mean binary
+      cross-entropy for 1-D labels and probabilities.
+    starter: |
+      import numpy as np
+
+      def keras_style_cce(y_onehot, probs):
+          y, p = np.asarray(y_onehot, float), np.asarray(probs, float)
+          return float(np.mean(-np.sum(y * np.log(p), axis=1)))
+
+      def bce(y, p):
+          y, p = np.asarray(y, float), np.asarray(p, float)
+          return float(-np.mean(y * np.log(p)))
+    checks:
+      - name: "one output column: the loss is 0 whatever the predictions"
+        code: |
+          assert abs(student.keras_style_cce([[1], [0], [1]], [[0.9], [0.2], [0.4]])) < 1e-12
+      - name: "the same predictions with binary cross-entropy"
+        code: |
+          assert abs(student.bce([1, 0, 1], [0.9, 0.2, 0.4]) - 0.4149316) < 1e-6
+      - name: "two columns: categorical equals binary cross-entropy"
+        code: |
+          y2 = [[0, 1], [1, 0], [0, 1]]
+          p2 = [[0.1, 0.9], [0.8, 0.2], [0.6, 0.4]]
+          assert abs(student.keras_style_cce(y2, p2) - 0.4149316) < 1e-6
+    hints:
+      - "Rescale with p / p.sum(axis=1, keepdims=True)."
+      - "Binary cross-entropy has a (1 − y)·log(1 − p) term too."
+    solution: |
+      ```python
+      import numpy as np
+
+      def keras_style_cce(y_onehot, probs):
+          y, p = np.asarray(y_onehot, float), np.asarray(probs, float)
+          p = p / p.sum(axis=1, keepdims=True)
+          return float(np.mean(-np.sum(y * np.log(p), axis=1)))
+
+      def bce(y, p):
+          y, p = np.asarray(y, float), np.asarray(p, float)
+          return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+      ```
+
+  - id: e2
+    title: Find images that leak across splits
+    minutes: 15
+    prompt: |
+      Write `leaks(train, others)`. `train` is a list of file contents (bytes); `others` is a dict from a split
+      name to a list of file contents. Return a sorted list of (split_name, index) for every file in `others`
+      whose exact bytes also occur in `train`. Compare SHA-256 hashes from `hashlib`.
+    starter: |
+      def leaks(train, others):
+          out = []
+          for name, files in others.items():
+              for i, f in enumerate(files):
+                  if f in train[:1]:
+                      out.append((name, i))
+          return sorted(out)
+    checks:
+      - name: "one copy in validation, one in test"
+        code: |
+          train = [b"apple1", b"apple2", b"banana1"]
+          others = {"val": [b"orange1", b"apple2"], "test": [b"banana1", b"mango1"]}
+          assert student.leaks(train, others) == [("test", 0), ("val", 1)]
+      - name: "no leaks"
+        code: |
+          assert student.leaks([b"a"], {"val": [b"b"], "test": [b"c"]}) == []
+    hints:
+      - "Build a set of hashlib.sha256(f).hexdigest() for the training files once."
+    solution: |
+      ```python
+      import hashlib
+
+      def leaks(train, others):
+          seen = {hashlib.sha256(f).hexdigest() for f in train}
+          return sorted((name, i) for name, files in others.items()
+                        for i, f in enumerate(files)
+                        if hashlib.sha256(f).hexdigest() in seen)
+      ```

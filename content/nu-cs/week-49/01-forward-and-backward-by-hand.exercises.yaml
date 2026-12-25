@@ -1,0 +1,105 @@
+exercises:
+  - id: e1
+    title: One forward pass for both sheets
+    minutes: 15
+    prompt: |
+      Write `forward(x, W1, b1, W2, b2, act)` for a network with one hidden layer. x is a 1-D input, W1 has shape
+      (inputs, hidden) with W1[i][j] from input i to hidden neuron j, W2 has shape (hidden, outputs), and `act` is
+      "relu" or "sigmoid" for every neuron. Return the tuple (z_hidden, h, z_out, p) of numpy arrays.
+    starter: |
+      import numpy as np
+
+      def forward(x, W1, b1, W2, b2, act):
+          x, W1, W2 = (np.asarray(v, float) for v in (x, W1, W2))
+          z = W1 @ x + b1
+          h = z
+          zo = W2 @ h + b2
+          return z, h, zo, zo
+    checks:
+      - name: "exercise 1A (ReLU)"
+        code: |
+          import numpy as np
+          z, h, zo, p = student.forward([2], [[1.70, 12.6]], [-0.85, 0.0], [[-40.8], [2.70]], [-16], "relu")
+          assert np.allclose(z, [2.55, 25.2]) and np.allclose(h, [2.55, 25.2])
+          assert np.allclose(zo, [-52]) and np.allclose(p, [0])
+      - name: "exercise 1B (sigmoid, zero biases)"
+        code: |
+          import numpy as np
+          W1 = [[0.2, 0.7], [-0.1, -1.2], [0.4, 1.2]]
+          W2 = [[1.1, 3.1], [0.1, 1.7]]
+          z, h, zo, p = student.forward([10, 30, 20], W1, [0, 0], W2, [0, 0], "sigmoid")
+          assert np.allclose(z, [7, -5])
+          assert np.allclose(h, [0.99908895, 0.00669285])
+          assert np.allclose(zo, [1.09966713, 3.10855359])
+          assert np.allclose(p, [0.75019773, 0.9572442])
+    hints:
+      - "With W1 of shape (inputs, hidden), the hidden pre-activations are x @ W1 + b1."
+      - "Apply the activation after both layers."
+    solution: |
+      ```python
+      import numpy as np
+
+      def forward(x, W1, b1, W2, b2, act):
+          x, W1, W2 = (np.asarray(v, float) for v in (x, W1, W2))
+          f = (lambda z: np.maximum(0, z)) if act == "relu" else (lambda z: 1 / (1 + np.exp(-z)))
+          z = x @ W1 + np.asarray(b1, float)
+          h = f(z)
+          zo = h @ W2 + np.asarray(b2, float)
+          return z, h, zo, f(zo)
+      ```
+
+  - id: e2
+    title: Exercise 2's derivatives, checked
+    minutes: 15
+    prompt: |
+      Write `ex2_grads(xs, ys, w1, w2, w3, w4, b1, b2, b3)` for exercise 2's network: softplus hidden neurons,
+      a linear output p̂ = w3·h1 + w4·h2 + b3 and loss Σ (y − p̂)². Return the tuple (d loss/d w4, d loss/d b2)
+      as floats.
+    starter: |
+      import numpy as np
+
+      def ex2_grads(xs, ys, w1, w2, w3, w4, b1, b2, b3):
+          xs, ys = np.asarray(xs, float), np.asarray(ys, float)
+          h1 = np.log1p(np.exp(w1 * xs + b1))
+          h2 = np.log1p(np.exp(w2 * xs + b2))
+          p = w3 * h1 + w4 * h2 + b3
+          return float(np.sum(-2 * (ys - p) * h2)), float(np.sum(-2 * (ys - p) * w4 * h2))
+    checks:
+      - name: "the lesson's values"
+        code: |
+          dw4, db2 = student.ex2_grads([0, 0.5, 1], [0, 1, 0], 2, -1, 1.5, -0.5, 0, 0.5, 0.1)
+          assert abs(dw4 - 5.1693078) < 1e-6
+          assert abs(db2 - (-1.9206928)) < 1e-6
+      - name: "matches a numerical gradient elsewhere"
+        code: |
+          import numpy as np
+          xs, ys = [0.2, 0.9, 1.4], [1.0, -0.5, 0.3]
+          P = [0.7, 1.3, -0.4, 2.0, 0.1, -0.6, 0.2]
+          def loss(p):
+              w1, w2, w3, w4, b1, b2, b3 = p
+              x = np.array(xs)
+              ph = w3 * np.log1p(np.exp(w1 * x + b1)) + w4 * np.log1p(np.exp(w2 * x + b2)) + b3
+              return np.sum((np.array(ys) - ph) ** 2)
+          num = []
+          for k in (3, 5):
+              up, dn = list(P), list(P)
+              up[k] += 1e-6; dn[k] -= 1e-6
+              num.append((loss(up) - loss(dn)) / 2e-6)
+          dw4, db2 = student.ex2_grads(xs, ys, *P)
+          assert abs(dw4 - num[0]) < 1e-5 and abs(db2 - num[1]) < 1e-5
+    hints:
+      - "The derivative of softplus ln(1 + e^z) is the sigmoid 1/(1 + e^−z)."
+      - "d loss/d b2 = Σ −2(y − p̂)·w4·σ(w2·x + b2)."
+    solution: |
+      ```python
+      import numpy as np
+
+      def ex2_grads(xs, ys, w1, w2, w3, w4, b1, b2, b3):
+          xs, ys = np.asarray(xs, float), np.asarray(ys, float)
+          z2 = w2 * xs + b2
+          h1 = np.log1p(np.exp(w1 * xs + b1))
+          h2 = np.log1p(np.exp(z2))
+          p = w3 * h1 + w4 * h2 + b3
+          err = -2 * (ys - p)
+          return float(np.sum(err * h2)), float(np.sum(err * w4 / (1 + np.exp(-z2))))
+      ```

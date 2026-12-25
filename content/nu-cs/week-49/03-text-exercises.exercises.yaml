@@ -1,0 +1,100 @@
+exercises:
+  - id: e1
+    title: Exercise 7's n-gram pairs
+    minutes: 15
+    prompt: |
+      Write `ngram_pairs(token_lists)`. For each list of token ids, make every prefix of length 2 or more. Pre-pad
+      all prefixes with 0 to the length of the longest one. Return (X, y) as numpy arrays: X is every padded
+      prefix without its last element, y is the last element.
+    starter: |
+      import numpy as np
+
+      def ngram_pairs(token_lists):
+          seqs = [t[:i + 1] for t in token_lists for i in range(1, len(t))]
+          n = max(len(s) for s in seqs)
+          padded = np.array([s + [0] * (n - len(s)) for s in seqs])
+          return padded[:, :-1], padded[:, -1]
+    checks:
+      - name: "two short lines"
+        code: |
+          import numpy as np
+          X, y = student.ngram_pairs([[1, 2, 3], [4, 5]])
+          assert np.array_equal(X, [[0, 1], [1, 2], [0, 4]])
+          assert np.array_equal(y, [2, 3, 5])
+      - name: "a one-token line gives no pairs"
+        code: |
+          import numpy as np
+          X, y = student.ngram_pairs([[7], [5, 9, 2, 7]])
+          assert np.array_equal(X, [[0, 0, 5], [0, 5, 9], [5, 9, 2]])
+          assert np.array_equal(y, [9, 2, 7])
+    hints:
+      - "Pre-padding puts the zeros in front: [0] * (n − len(s)) + s."
+    solution: |
+      ```python
+      import numpy as np
+
+      def ngram_pairs(token_lists):
+          seqs = [t[:i + 1] for t in token_lists for i in range(1, len(t))]
+          n = max(len(s) for s in seqs)
+          padded = np.array([[0] * (n - len(s)) + s for s in seqs])
+          return padded[:, :-1], padded[:, -1]
+      ```
+
+  - id: e2
+    title: SQuAD exact match and F1
+    minutes: 15
+    prompt: |
+      Write `normalize(s)`: lowercase, remove every character in `string.punctuation`, remove the whole words
+      a, an and the, and collapse whitespace to single spaces. Then write `exact_match(pred, gold)` (1 or 0) and
+      `f1(pred, gold)`, the token-overlap F1 of the normalized strings (0.0 if they share no token).
+    starter: |
+      def normalize(s):
+          return s.lower()
+
+      def exact_match(pred, gold):
+          return int(pred == gold)
+
+      def f1(pred, gold):
+          p, g = set(normalize(pred).split()), set(normalize(gold).split())
+          return len(p & g) / max(len(g), 1)
+    checks:
+      - name: "normalization"
+        code: |
+          assert student.normalize("  The Pacific  Ocean. ") == "pacific ocean"
+          assert student.normalize("Earth's") == "earths"
+      - name: "exact match ignores case, punctuation and articles"
+        code: |
+          assert student.exact_match("Sunlight", "sunlight") == 1
+          assert student.exact_match("The Pacific Ocean.", "Pacific Ocean") == 1
+          assert student.exact_match("2009 to 2017", "from 2009 to 2017") == 0
+      - name: "F1 on the lesson's examples"
+        code: |
+          gold = "in the Himalayas on the border between Nepal and the Tibet Autonomous Region of China"
+          assert abs(student.f1("the Himalayas", gold) - 2 / 13) < 1e-12
+          assert abs(student.f1("2009 to 2017", "from 2009 to 2017") - 6 / 7) < 1e-12
+          assert student.f1("Atlantic", "Pacific Ocean") == 0.0
+    hints:
+      - "re.sub(r'\\b(a|an|the)\\b', ' ', s) removes the articles as whole words."
+      - "Count shared tokens with (Counter(p) & Counter(g)); precision divides by len(p), recall by len(g)."
+    solution: |
+      ```python
+      import re
+      import string
+      from collections import Counter
+
+      def normalize(s):
+          s = "".join(ch for ch in s.lower() if ch not in string.punctuation)
+          s = re.sub(r"\b(a|an|the)\b", " ", s)
+          return " ".join(s.split())
+
+      def exact_match(pred, gold):
+          return int(normalize(pred) == normalize(gold))
+
+      def f1(pred, gold):
+          p, g = normalize(pred).split(), normalize(gold).split()
+          common = sum((Counter(p) & Counter(g)).values())
+          if common == 0:
+              return 0.0
+          precision, recall = common / len(p), common / len(g)
+          return 2 * precision * recall / (precision + recall)
+      ```

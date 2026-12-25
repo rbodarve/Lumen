@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A model ends in Dense(1, activation='sigmoid') and is compiled with categorical_crossentropy. What happens in training?"
+    choices:
+      - "The loss stays at about 0, so the weights never change"
+      - "It trains normally"
+      - "It raises a shape error at compile time"
+      - "It trains, but twice as slowly"
+    answer: 0
+    explain: "Keras rescales each prediction row to sum to 1. One column always becomes 1, and −log 1 = 0."
+  - id: q2
+    type: mcq
+    prompt: "In scikit-learn's breast cancer data set, what does label 1 mean?"
+    choices:
+      - "Benign"
+      - "Malignant"
+      - "Missing diagnosis"
+      - "Second visit"
+    answer: 0
+    explain: "target_names is ['malignant', 'benign']: 0 is malignant (212 cases), 1 is benign (357)."
+  - id: q3
+    type: mcq
+    prompt: "You add a 'mango' folder to exercise 4 but keep class_names = ['apple', 'banana', 'orange']. What goes wrong?"
+    choices:
+      - "Mango images get label 2 and are shown as 'orange'; orange images get label 3 and raise an IndexError"
+      - "Nothing; image_dataset_from_directory ignores new folders"
+      - "Mango is added as label 3 at the end"
+      - "The model refuses to train"
+    answer: 0
+    explain: "Labels follow sorted folder names: apple, banana, mango, orange. Use train_ds.class_names and Dense(len(class_names))."
+  - id: q4
+    type: mcq
+    prompt: "Exercise 4 has 66 validation images. How much does one image change validation accuracy?"
+    choices:
+      - "About 1.5 percentage points"
+      - "About 0.15 percentage points"
+      - "About 6.6 percentage points"
+      - "It depends on the batch size"
+    answer: 0
+    explain: "1/66 ≈ 0.015. Small differences between runs are within this noise."
+  - id: q5
+    type: short
+    prompt: "How many parameters does exercise 4's CNN have with 3 classes?"
+    answer: ["36291", "36,291"]
+    explain: "Three conv blocks (896 + 9,248 + 9,248), Dense(128) on 128 inputs (16,512) and Dense(3) (387): the same model as week 43's cat and dog notebook."

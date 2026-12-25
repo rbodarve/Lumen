@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "ReLU on a regression output"
+    back: "Clips every negative prediction to 0, and ReLU′ = 0 there, so those inputs send no gradient back."
+  - id: c2
+    front: "Two sigmoid outputs vs a softmax"
+    back: "Sigmoids give independent probabilities (they need not sum to 1). A softmax gives one distribution over exclusive classes."
+  - id: c3
+    front: "Derivative of softplus ln(1 + e^z)"
+    back: "The sigmoid σ(z)."
+  - id: c4
+    front: "Exercise 2: d loss/d b2"
+    back: "Σ −2(y_i − p̂_i) · w4 · σ(w2·x_i + b2)."
+  - id: c5
+    front: "Numerical gradient check"
+    back: "(L(θ + ε) − L(θ − ε)) / 2ε for a small ε; it should match the hand-derived gradient to many digits."

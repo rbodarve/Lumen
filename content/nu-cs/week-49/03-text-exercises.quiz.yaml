@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Exercise 6 predicts sentiment for new reviews. Which tokenizer should encode them?"
+    choices:
+      - "The tokenizer fitted on the training reviews, with the same OOV token, padding and maxlen"
+      - "A new tokenizer fitted on the new reviews"
+      - "Any tokenizer, because the embedding layer adapts"
+      - "A tokenizer fitted on training and new reviews together"
+    answer: 0
+    explain: "The model learned weights for specific word ids. A different tokenizer gives the same words different ids."
+  - id: q2
+    type: mcq
+    prompt: "Exercise 7's tokenizer has no OOV token. What happens to 'mirror' in a prompt if the training text never uses it?"
+    choices:
+      - "It is silently dropped from the sequence"
+      - "It becomes token 1"
+      - "texts_to_sequences raises a KeyError"
+      - "It is replaced by the most similar known word"
+    answer: 0
+    explain: "Without an OOV token, unknown words are skipped. The local Snow White text says 'looking-glass', never 'mirror'."
+  - id: q3
+    type: mcq
+    prompt: "Why does no training pair in exercise 7 cross a line break?"
+    choices:
+      - "The corpus is split on newlines, and prefixes are built within each line"
+      - "Padding removes the line breaks"
+      - "The LSTM resets its state at each line"
+      - "The tokenizer filters newline characters into a special token"
+    answer: 0
+    explain: "corpus = data.lower().split('\\n'), then n-grams per line. The text is wrapped at about 60 characters, so sentences span lines."
+  - id: q4
+    type: mcq
+    prompt: "What does an extractive QA model fine-tuned on SQuAD predict?"
+    choices:
+      - "A start position and an end position of the answer inside the context"
+      - "A free-text answer, word by word"
+      - "One of a fixed list of answers"
+      - "Whether the question is answerable, yes or no"
+    answer: 0
+    explain: "SQuAD answers are spans of the context, so the model scores each token as a start and as an end."
+  - id: q5
+    type: short
+    prompt: "What is the SQuAD F1 of the prediction '2009 to 2017' against the answer 'from 2009 to 2017'? Give a fraction or 3 decimals."
+    answer: ["6/7", "0.857", ".857"]
+    explain: "Precision 3/3, recall 3/4: F1 = 2·1·0.75/1.75 = 6/7 ≈ 0.857."
