@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Hub vs switch vs router"
+    back: "Hub (L1): repeats to every port. Switch (L2): forwards by MAC address and splits collision domains. Router (L3): forwards by IP address and splits broadcast domains."
+  - id: c2
+    front: "OSI layers, 7 to 1"
+    back: "Application, presentation, session, transport, network, data link, physical."
+  - id: c3
+    front: "Encapsulation data units"
+    back: "Data (layers 5–7), segment (layer 4), packet (layer 3), frame (layer 2), bits (layer 1)."
+  - id: c4
+    front: "Port ranges"
+    back: "Well-known 0–1023, registered 1024–49151, dynamic (ephemeral) 49152–65535."
+  - id: c5
+    front: "Wavelength and frequency"
+    back: "λ = c / f. At 2.4 GHz, λ ≈ 12.5 cm. Lower frequencies pass obstacles more easily; higher ones need line of sight."

@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Which device splits broadcast domains?"
+    choices:
+      - "A router"
+      - "A switch"
+      - "A hub"
+      - "A repeater"
+    answer: 0
+    explain: "Switches split collision domains but forward broadcasts. Routers do not forward broadcasts by default, so each router port is its own broadcast domain."
+  - id: q2
+    type: mcq
+    prompt: "What is the data unit at OSI layer 2, and what trailer does that layer add?"
+    choices:
+      - "A frame, with a frame check sequence (FCS)"
+      - "A packet, with a TTL"
+      - "A segment, with a checksum header"
+      - "Bits, with a start bit"
+    answer: 0
+    explain: "The data link layer wraps the packet in a frame: header in front, FCS behind for error detection."
+  - id: q3
+    type: mcq
+    prompt: "The deck says the TCP/IP network access layer is independent of the underlying hardware. What is correct?"
+    choices:
+      - "It is the layer that deals with the hardware and medium; the layers above it are hardware-independent"
+      - "The deck is right"
+      - "It is the same as the OSI session layer"
+      - "It handles port numbers"
+    answer: 0
+    explain: "Network access covers OSI layers 1–2: framing, MAC addresses and the physical signal."
+  - id: q4
+    type: mcq
+    prompt: "Why does Manchester coding make clock recovery easy?"
+    choices:
+      - "Every bit has a transition in its middle, so the signal carries its own timing"
+      - "It uses three voltage levels"
+      - "It sends bits in parallel"
+      - "It has no transitions at all"
+    answer: 0
+    explain: "The guaranteed mid-bit transition lets the receiver lock onto the sender's clock, at the cost of twice the signal rate."
+  - id: q5
+    type: short
+    prompt: "Which port range does port 1720 (H.323 call signalling) belong to? Answer well-known, registered or dynamic."
+    answer: ["registered"]
+    explain: "1024–49151 is the registered range."

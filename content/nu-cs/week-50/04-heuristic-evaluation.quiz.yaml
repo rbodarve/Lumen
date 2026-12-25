@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "An app uses 'Delete' on one screen and 'Remove' on another for the same action. Which heuristic does this break?"
+    choices:
+      - "Consistency and standards"
+      - "Visibility of system status"
+      - "Help and documentation"
+      - "Aesthetic and minimalist design"
+    answer: 0
+    explain: "The same action should have the same name and look everywhere."
+  - id: q2
+    type: mcq
+    prompt: "Why do heuristic evaluators work alone before the debrief?"
+    choices:
+      - "Independent passes find different problems; merging too early narrows the list"
+      - "It is cheaper to pay one evaluator at a time"
+      - "The heuristics forbid discussion"
+      - "Only one evaluator can use the prototype at once"
+    answer: 0
+    explain: "Each evaluator catches only part of the problems. Pooling independent lists gives the widest coverage."
+  - id: q3
+    type: mcq
+    prompt: "Which is a listed con of heuristic evaluation?"
+    choices:
+      - "It depends on the evaluators' expertise and can raise false alarms"
+      - "It needs many real users"
+      - "It can only run after release"
+      - "It is more expensive than a usability test"
+    answer: 0
+    explain: "The reference names three cons: it depends on expertise, it rests on assumptions about good usability, and it raises false alarms."
+  - id: q4
+    type: mcq
+    prompt: "A card-number field checks the Luhn digit and rejects a mistyped number before it is submitted. Which heuristic is that?"
+    choices:
+      - "Error prevention"
+      - "Help and documentation"
+      - "Flexibility and efficiency of use"
+      - "Match between system and the real world"
+    answer: 0
+    explain: "Catching the error at the input stops it before it causes harm. That is prevention, not recovery."
+  - id: q5
+    type: short
+    prompt: "Three evaluators rate a problem 3, 4 and 3. What is the mean severity, to 2 decimals?"
+    answer: ["3.33"]
+    explain: "(3 + 4 + 3) / 3 = 3.33."

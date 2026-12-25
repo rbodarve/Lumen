@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "Why build the first prototype from popsicle sticks and paper?"
+    choices:
+      - "Testers comment on structure rather than polish, and the design can be rebuilt in minutes between test rounds"
+      - "It looks more professional to clients"
+      - "It can be shipped to users directly"
+      - "It removes the need for user testing"
+    answer: 0
+    explain: "Low fidelity keeps feedback on layout and flow and makes many small test rounds cheap."
+  - id: q2
+    type: mcq
+    prompt: "A 900 W air conditioner runs 8 hours a day for 30 days. How many kWh is that?"
+    choices:
+      - "216 kWh"
+      - "7.2 kWh"
+      - "21,600 kWh"
+      - "240 kWh"
+    answer: 0
+    explain: "900 × 8 × 30 / 1000 = 216 kWh."
+  - id: q3
+    type: mcq
+    prompt: "The Results screen shows 6 kWh per day and 214 kWh in total. What is the problem?"
+    choices:
+      - "214 / 6 ≈ 35.7 days, so the numbers do not agree for a month; show the period and one decimal"
+      - "Nothing; daily use is always rounded"
+      - "The total should be 6 × 7 = 42 kWh"
+      - "The cost must be wrong"
+    answer: 0
+    explain: "Over 31 days, 214 kWh is 6.9 kWh per day. A user who multiplies 6 × 30 gets 180 and loses trust in the total."
+  - id: q4
+    type: mcq
+    prompt: "The provider appears as 'Fleco' on one screen and 'Fieco' on the next. Which heuristic does this break?"
+    choices:
+      - "Consistency and standards"
+      - "Flexibility and efficiency of use"
+      - "Help and documentation"
+      - "User control and freedom"
+    answer: 0
+    explain: "The same thing must have the same name everywhere."
+  - id: q5
+    type: short
+    prompt: "A screen shows a projected cost of ₱3,364.86 for 214 kWh. What rate per kWh does that imply, to 2 decimals?"
+    answer: ["15.72", "₱15.72"]
+    explain: "3364.86 / 214 = 15.72. The screen should display the rate it used."

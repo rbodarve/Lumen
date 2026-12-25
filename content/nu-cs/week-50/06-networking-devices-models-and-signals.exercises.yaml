@@ -1,0 +1,109 @@
+exercises:
+  - id: e1
+    title: Four line codes
+    minutes: 20
+    prompt: |
+      Write `line_code(bits, scheme)`. `bits` is a list of 0s and 1s. Return a list of levels (+1, 0 or −1):
+      "nrz-l" maps 1 → +1 and 0 → −1; "nrz-i" starts at level −1 and flips the level at every 1 (the level after
+      the flip is the output for that bit); "manchester" outputs two half-bit levels per bit, 0 → [+1, −1] and
+      1 → [−1, +1] (IEEE 802.3); "ami" maps 0 → 0 and each 1 to alternating +1, −1, starting with +1.
+    starter: |
+      def line_code(bits, scheme):
+          return [1 if b else -1 for b in bits]
+    checks:
+      - name: "NRZ-L and NRZ-I"
+        code: |
+          bits = [0, 1, 0, 0, 1, 1, 1, 0]
+          assert student.line_code(bits, "nrz-l") == [-1, 1, -1, -1, 1, 1, 1, -1]
+          assert student.line_code(bits, "nrz-i") == [-1, 1, 1, 1, -1, 1, -1, -1]
+      - name: "Manchester and AMI"
+        code: |
+          bits = [0, 1, 0, 0, 1, 1, 1, 0]
+          assert student.line_code(bits, "manchester") == [1, -1, -1, 1, 1, -1, 1, -1, -1, 1, -1, 1, -1, 1, 1, -1]
+          assert student.line_code(bits, "ami") == [0, 1, 0, 0, -1, 1, -1, 0]
+      - name: "Manchester always has a mid-bit transition"
+        code: |
+          out = student.line_code([0, 0, 0, 0, 1, 1], "manchester")
+          assert all(out[i] != out[i + 1] for i in range(0, len(out), 2))
+    hints:
+      - "NRZ-I and AMI need a variable that remembers the last level used."
+      - "For Manchester, extend the output list by two values per bit."
+    solution: |
+      ```python
+      def line_code(bits, scheme):
+          out = []
+          if scheme == "nrz-l":
+              return [1 if b else -1 for b in bits]
+          if scheme == "nrz-i":
+              level = -1
+              for b in bits:
+                  if b:
+                      level = -level
+                  out.append(level)
+              return out
+          if scheme == "manchester":
+              for b in bits:
+                  out += [-1, 1] if b else [1, -1]
+              return out
+          if scheme == "ami":
+              last = -1
+              for b in bits:
+                  if b:
+                      last = -last
+                      out.append(last)
+                  else:
+                      out.append(0)
+              return out
+          raise ValueError(scheme)
+      ```
+  - id: e2
+    title: Port ranges and wavelengths
+    minutes: 10
+    prompt: |
+      Write `port_range(p)`, which returns "well-known" for 0–1023, "registered" for 1024–49151 and "dynamic" for
+      49152–65535, and raises ValueError outside 0–65535. Also write `wavelength_m(freq_hz)`, which returns the
+      wavelength in metres using c = 299_792_458 m/s.
+    starter: |
+      def port_range(p):
+          if p < 1024:
+              return "well-known"
+          return "registered"
+
+      def wavelength_m(freq_hz):
+          return freq_hz / 299_792_458
+    checks:
+      - name: "port ranges"
+        code: |
+          assert student.port_range(443) == "well-known"
+          assert student.port_range(1023) == "well-known"
+          assert student.port_range(1720) == "registered"
+          assert student.port_range(49152) == "dynamic"
+          for bad in (-1, 65536):
+              try:
+                  student.port_range(bad)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError(f"expected ValueError for {bad}")
+      - name: "Wi-Fi wavelengths"
+        code: |
+          import math
+          assert math.isclose(student.wavelength_m(2.4e9), 0.12491, abs_tol=1e-5)
+          assert math.isclose(student.wavelength_m(300e9), 0.000999, abs_tol=1e-6)
+    hints:
+      - "Check the out-of-range case first, then the three ranges in order."
+      - "λ = c / f, not f / c."
+    solution: |
+      ```python
+      def port_range(p):
+          if not 0 <= p <= 65535:
+              raise ValueError(p)
+          if p <= 1023:
+              return "well-known"
+          if p <= 49151:
+              return "registered"
+          return "dynamic"
+
+      def wavelength_m(freq_hz):
+          return 299_792_458 / freq_hz
+      ```

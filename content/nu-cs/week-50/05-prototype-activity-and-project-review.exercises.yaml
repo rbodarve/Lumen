@@ -1,0 +1,70 @@
+exercises:
+  - id: e1
+    title: Monthly electricity estimate
+    minutes: 15
+    prompt: |
+      Write `monthly_bill(appliances, rate, days)`. `appliances` is a list of (name, watts, hours_per_day) tuples.
+      Return a tuple (total_kwh, cost, shares), where total_kwh = Σ watts × hours × days / 1000,
+      cost = total_kwh × rate, and shares is a dict mapping each name to its fraction of total_kwh.
+      Round total_kwh and cost to 2 decimals; leave the shares unrounded.
+    starter: |
+      def monthly_bill(appliances, rate, days):
+          total = sum(w * h for _, w, h in appliances) / 1000
+          return round(total, 2), round(total * rate, 2), {}
+    checks:
+      - name: "the lesson's household"
+        code: |
+          import math
+          apps = [("aircon", 900, 8), ("ref", 150, 24), ("fan", 60, 10), ("laptop", 65, 6), ("bulbs", 36, 6)]
+          kwh, cost, shares = student.monthly_bill(apps, 12.0, 30)
+          assert kwh == 360.18 and cost == 4322.16
+          assert math.isclose(shares["aircon"], 216 / 360.18)
+          assert math.isclose(sum(shares.values()), 1.0)
+      - name: "a 31-day month"
+        code: |
+          kwh, cost, _ = student.monthly_bill([("tv", 100, 5)], 15.0, 31)
+          assert kwh == 15.5 and cost == 232.5
+    hints:
+      - "Multiply by days as well as hours before dividing by 1000."
+      - "Compute each appliance's kWh first; the shares are each kWh divided by the total."
+    solution: |
+      ```python
+      def monthly_bill(appliances, rate, days):
+          kwh = {name: w * h * days / 1000 for name, w, h in appliances}
+          total = sum(kwh.values())
+          shares = {name: k / total for name, k in kwh.items()}
+          return round(total, 2), round(total * rate, 2), shares
+      ```
+  - id: e2
+    title: Check a results screen
+    minutes: 15
+    prompt: |
+      Write `check_results(daily_kwh, total_kwh, cost, days)`. Return a dict with the keys
+      "implied_days" (total_kwh / daily_kwh, rounded to 1 decimal), "implied_rate" (cost / total_kwh, rounded to 2
+      decimals) and "consistent" (True when daily_kwh × days is within 5% of total_kwh).
+    starter: |
+      def check_results(daily_kwh, total_kwh, cost, days):
+          return {"implied_days": days, "implied_rate": round(cost / daily_kwh, 2), "consistent": True}
+    checks:
+      - name: "the presentation's screen"
+        code: |
+          r = student.check_results(6, 214, 3364.86, 31)
+          assert r["implied_days"] == 35.7
+          assert r["implied_rate"] == 15.72
+          assert r["consistent"] is False
+      - name: "a consistent screen"
+        code: |
+          r = student.check_results(6.9, 214, 3364.86, 31)
+          assert r["consistent"] is True and r["implied_days"] == 31.0
+    hints:
+      - "The rate is cost per kWh of the total, not of one day."
+      - "Consistent means abs(daily × days − total) ≤ 0.05 × total."
+    solution: |
+      ```python
+      def check_results(daily_kwh, total_kwh, cost, days):
+          return {
+              "implied_days": round(total_kwh / daily_kwh, 1),
+              "implied_rate": round(cost / total_kwh, 2),
+              "consistent": abs(daily_kwh * days - total_kwh) <= 0.05 * total_kwh,
+          }
+      ```

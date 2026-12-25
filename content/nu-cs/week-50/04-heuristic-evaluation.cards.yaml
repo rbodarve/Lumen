@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Nielsen's heuristics 1–5"
+    back: "Visibility of system status; match with the real world; user control and freedom; consistency and standards; error prevention."
+  - id: c2
+    front: "Nielsen's heuristics 6–10"
+    back: "Recognition rather than recall; flexibility and efficiency; aesthetic and minimalist design; help users recover from errors; help and documentation."
+  - id: c3
+    front: "Heuristic evaluation procedure"
+    back: "Know the users, pick 3–5 evaluators and 5–10 heuristics, brief them, two independent walkthroughs, then a debrief."
+  - id: c4
+    front: "Nielsen severity scale"
+    back: "0 not a problem, 1 cosmetic, 2 minor, 3 major, 4 catastrophe. Average across evaluators, then fix in order of the mean."
+  - id: c5
+    front: "Luhn check"
+    back: "From the right, double every second digit (subtract 9 if over 9) and sum all digits. Valid if the sum is divisible by 10."

@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Low-fidelity prototype"
+    back: "A cheap, throwaway version (paper, sticks, sketches). It keeps feedback on structure and makes many test rounds affordable."
+  - id: c2
+    front: "Testing a prototype: two rules"
+    back: "Give tasks, not tours. Watch where testers hesitate; don't explain the screen."
+  - id: c3
+    front: "Monthly appliance energy"
+    back: "kWh = watts × hours per day × days / 1000. Cost = kWh × effective rate."
+  - id: c4
+    front: "Results-screen consistency"
+    back: "Every number should be reproducible from the others: daily × days ≈ total, and cost / total = the rate shown."
+  - id: c5
+    front: "Document review: three consistency checks"
+    back: "Objectives vs literature (e.g. which SDG), in-text citations vs reference entries, and claims vs evidence (e.g. a usability test)."
