@@ -1,0 +1,107 @@
+exercises:
+  - id: e1
+    title: The nth subnet
+    minutes: 20
+    prompt: |
+      Write `nth_subnet(network, prefix, n)`. `network` is a dotted-decimal network address and `prefix` the
+      custom prefix. Return `(subnet_number, broadcast, first_host, last_host)` for the nth subnet (n counts from 1,
+      subnet zero included), all as dotted-decimal strings. Use integer arithmetic, not the `ipaddress` module.
+      Prefixes 31 and 32 will not be tested.
+    starter: |
+      def nth_subnet(network, prefix, n):
+          size = 2 ** (32 - prefix)
+          head, last = network.rsplit(".", 1)
+          start = int(last) + n * size
+          return (f"{head}.{start}", f"{head}.{start + size - 1}",
+                  f"{head}.{start + 1}", f"{head}.{start + size - 2}")
+    checks:
+      - name: "Workbook problem 1"
+        code: |
+          assert student.nth_subnet("192.10.10.0", 28, 4) == ("192.10.10.48", "192.10.10.63", "192.10.10.49", "192.10.10.62")
+          assert student.nth_subnet("192.10.10.0", 28, 8)[0] == "192.10.10.112"
+          assert student.nth_subnet("192.10.10.0", 28, 13)[1] == "192.10.10.207"
+          assert student.nth_subnet("192.10.10.0", 28, 9)[2:] == ("192.10.10.129", "192.10.10.142")
+      - name: "Boundary in the fourth octet, class B"
+        code: |
+          assert student.nth_subnet("165.100.0.0", 26, 1024) == ("165.100.255.192", "165.100.255.255", "165.100.255.193", "165.100.255.254")
+          assert student.nth_subnet("165.100.0.0", 26, 5)[0] == "165.100.1.0"
+      - name: "Agrees with ipaddress"
+        code: |
+          import ipaddress
+          for net, p, n in [("10.0.0.0", 23, 3), ("172.16.0.0", 20, 7), ("195.223.50.0", 25, 2)]:
+              s = ipaddress.ip_network((int(ipaddress.ip_address(net)) + (n - 1) * 2 ** (32 - p), p))
+              assert student.nth_subnet(net, p, n)[:2] == (str(s.network_address), str(s.broadcast_address))
+    hints:
+      - "Convert the network to one 32-bit integer and add `(n - 1) * size`. The carry into the next octet is then automatic."
+      - "Write a small helper that turns an integer back into four octets."
+    solution: |
+      ```python
+      def nth_subnet(network, prefix, n):
+          def to_int(a):
+              v = 0
+              for o in a.split("."):
+                  v = (v << 8) | int(o)
+              return v
+
+          def to_str(v):
+              return ".".join(str((v >> k) & 255) for k in (24, 16, 8, 0))
+
+          size = 2 ** (32 - prefix)
+          start = to_int(network) + (n - 1) * size
+          end = start + size - 1
+          return (to_str(start), to_str(end), to_str(start + 1), to_str(end - 1))
+      ```
+  - id: e2
+    title: VLSM allocation
+    minutes: 25
+    prompt: |
+      Write `vlsm(network, hosts)`. `network` is a dotted-decimal address such as "192.168.1.0" and `hosts` a list of
+      host counts. Give each count the smallest subnet with `2 ** h - 2 >= count`. Allocate the largest count first,
+      starting at `network`; each subnet starts at the next free address that is a multiple of its own size.
+      Return a list of "a.b.c.d/p" strings in allocation order (largest first). Ties keep their input order.
+    starter: |
+      def vlsm(network, hosts):
+          head = network.rsplit(".", 1)[0]
+          out, start = [], 0
+          for count in hosts:
+              h = 2
+              while 2 ** h - 2 < count:
+                  h += 1
+              out.append(f"{head}.{start}/{32 - h}")
+              start += 2 ** h
+          return out
+    checks:
+      - name: "Lesson example"
+        code: |
+          got = student.vlsm("192.168.1.0", [20, 2, 100, 50, 2])
+          assert got == ["192.168.1.0/25", "192.168.1.128/26", "192.168.1.192/27", "192.168.1.224/30", "192.168.1.228/30"], got
+      - name: "Crossing into the next octet"
+        code: |
+          got = student.vlsm("10.1.0.0", [300, 60])
+          assert got == ["10.1.0.0/23", "10.1.2.0/26"], got
+      - name: "No overlaps"
+        code: |
+          import ipaddress
+          nets = [ipaddress.ip_network(s) for s in student.vlsm("172.16.0.0", [500, 120, 30, 30, 10, 2, 2])]
+          assert all(not a.overlaps(b) for i, a in enumerate(nets) for b in nets[i + 1:])
+    hints:
+      - "`sorted(hosts, reverse=True)` is stable, so ties keep their input order."
+      - "Work with one integer address. To round `start` up to a multiple of `size`: `-(-start // size) * size`."
+    solution: |
+      ```python
+      def vlsm(network, hosts):
+          start = 0
+          for o in network.split("."):
+              start = (start << 8) | int(o)
+          out = []
+          for count in sorted(hosts, reverse=True):
+              h = 2
+              while 2 ** h - 2 < count:
+                  h += 1
+              size = 2 ** h
+              start = -(-start // size) * size
+              addr = ".".join(str((start >> k) & 255) for k in (24, 16, 8, 0))
+              out.append(f"{addr}/{32 - h}")
+              start += size
+          return out
+      ```

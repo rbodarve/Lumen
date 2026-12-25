@@ -1,0 +1,78 @@
+exercises:
+  - id: e1
+    title: Custom mask for a subnet count
+    minutes: 20
+    prompt: |
+      Write `custom_mask(default_prefix, subnets_needed)`. Return a tuple
+      `(bits_borrowed, prefix, mask, total_subnets, usable_hosts)`, where `mask` is a dotted-decimal string.
+      Borrow the fewest bits that give at least `subnets_needed` subnets (use 2^s, subnet zero allowed).
+      For 1 subnet, borrow 0 bits.
+    starter: |
+      def custom_mask(default_prefix, subnets_needed):
+          s = subnets_needed.bit_length()
+          p = default_prefix + s
+          return (s, p, "255.255.255.0", 2 ** s, 2 ** (32 - p) - 2)
+    checks:
+      - name: "Workbook problem 1"
+        code: |
+          assert student.custom_mask(24, 14) == (4, 28, "255.255.255.240", 16, 14)
+      - name: "Exact powers of two"
+        code: |
+          assert student.custom_mask(24, 2) == (1, 25, "255.255.255.128", 2, 126)
+          assert student.custom_mask(24, 8)[:2] == (3, 27)
+          assert student.custom_mask(16, 1)[:2] == (0, 16)
+      - name: "Classes B and A"
+        code: |
+          assert student.custom_mask(16, 1000) == (10, 26, "255.255.255.192", 1024, 62)
+          assert student.custom_mask(8, 126) == (7, 15, "255.254.0.0", 128, 131070)
+    hints:
+      - "Increase s from 0 until `2 ** s >= subnets_needed`. `bit_length` alone is wrong for exact powers of two."
+      - "Build the mask as a 32-bit integer, then print its four octets."
+    solution: |
+      ```python
+      def custom_mask(default_prefix, subnets_needed):
+          s = 0
+          while 2 ** s < subnets_needed:
+              s += 1
+          p = default_prefix + s
+          m = (0xFFFFFFFF << (32 - p)) & 0xFFFFFFFF
+          mask = ".".join(str((m >> k) & 255) for k in (24, 16, 8, 0))
+          return (s, p, mask, 2 ** s, 2 ** (32 - p) - 2)
+      ```
+  - id: e2
+    title: Prefix for a host count
+    minutes: 15
+    prompt: |
+      Write `prefix_for_hosts(hosts)`. Return the longest prefix (smallest subnet) whose usable host count,
+      `2 ** h - 2`, is at least `hosts`. Assume 1 ≤ hosts ≤ 16,777,214.
+    starter: |
+      def prefix_for_hosts(hosts):
+          h = 1
+          while 2 ** h < hosts:
+              h += 1
+          return 32 - h
+    checks:
+      - name: "Small counts"
+        code: |
+          assert student.prefix_for_hosts(2) == 30
+          assert student.prefix_for_hosts(25) == 27
+          assert student.prefix_for_hosts(50) == 26
+      - name: "The minus two matters"
+        code: |
+          assert student.prefix_for_hosts(30) == 27
+          assert student.prefix_for_hosts(31) == 26
+          assert student.prefix_for_hosts(62) == 26
+          assert student.prefix_for_hosts(64) == 25
+      - name: "Large count"
+        code: |
+          assert student.prefix_for_hosts(131070) == 15
+    hints:
+      - "The network and broadcast addresses take two of the `2 ** h` addresses."
+    solution: |
+      ```python
+      def prefix_for_hosts(hosts):
+          h = 2
+          while 2 ** h - 2 < hosts:
+              h += 1
+          return 32 - h
+      ```

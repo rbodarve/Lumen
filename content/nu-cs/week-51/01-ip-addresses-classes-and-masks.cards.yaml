@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "IPv4 classes by first octet"
+    back: "A 1–126 (/8), B 128–191 (/16), C 192–223 (/24), D 224–239 multicast, E 240–255 experimental. 127 is loopback, 0 is 'this network'."
+  - id: c2
+    front: "RFC 1918 private ranges"
+    back: "10.0.0.0/8, 172.16.0.0/12 (172.16–172.31), 192.168.0.0/16. Not routed on the public internet; used behind NAT."
+  - id: c3
+    front: "How to find the network address"
+    back: "AND the address with the mask, bit by bit. Mask ones keep the address bit; zeros clear it."
+  - id: c4
+    front: "Network vs broadcast address"
+    back: "Network: host bits all 0. Broadcast: host bits all 1. Neither can be given to a host, so h host bits give 2^h − 2 usable addresses."
+  - id: c5
+    front: "Classful vs CIDR"
+    back: "Classful: the leading bits fix the mask (A /8, B /16, C /24). CIDR (1993): any prefix length, so 200.10.10.175/22 is a legal host in 200.10.8.0/22."

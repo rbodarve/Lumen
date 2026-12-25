@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Subnet and host formulas"
+    back: "Borrow s bits, leave h host bits: 2^s subnets, 2^h addresses each, 2^h − 2 usable hosts."
+  - id: c2
+    front: "Mask octet values as bits are borrowed"
+    back: "128, 192, 224, 240, 248, 252, 254, 255: the running sum of 128, 64, 32, 16, 8, 4, 2, 1."
+  - id: c3
+    front: "How to pick a mask for N subnets"
+    back: "Smallest s with 2^s ≥ N; custom prefix = default + s; then check 2^h − 2 still covers the hosts."
+  - id: c4
+    front: "How to pick a mask for H hosts"
+    back: "Smallest h with 2^h − 2 ≥ H; prefix = 32 − h. 30 hosts → /27, 31 hosts → /26."
+  - id: c5
+    front: "2^s vs 2^s − 2 subnets"
+    back: "2^s − 2 drops subnet zero and the all-ones subnet, a rule from classful routing (RIP v1) that sends no masks. Classless protocols and modern IOS use all 2^s."

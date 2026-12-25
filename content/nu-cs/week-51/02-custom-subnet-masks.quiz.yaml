@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "A class C network needs 6 subnets of 30 hosts each. Which mask works?"
+    choices:
+      - "255.255.255.224"
+      - "255.255.255.192"
+      - "255.255.255.240"
+      - "255.255.255.248"
+    answer: 0
+    explain: "Borrow 3 bits: 8 subnets. 5 host bits remain: 32 addresses, 30 usable. /26 gives only 4 subnets; /28 gives only 14 hosts."
+  - id: q2
+    type: mcq
+    prompt: "165.100.0.0 needs 1000 subnets. How many bits must you borrow?"
+    choices:
+      - "10"
+      - "9"
+      - "8"
+      - "11"
+    answer: 0
+    explain: "2^9 = 512 is too few; 2^10 = 1024 covers 1000."
+  - id: q3
+    type: mcq
+    prompt: "Why did classful rules ban subnet zero?"
+    choices:
+      - "Classful routing protocols send no mask, so subnet zero looked the same as the whole network"
+      - "Subnet zero cannot hold any hosts"
+      - "Address 0 is reserved for loopback"
+      - "Switches drop frames to subnet zero"
+    answer: 0
+    explain: "Without a mask, 192.10.10.0/28 and 192.10.10.0/24 share one number. Classless protocols send the mask, so the ban no longer applies."
+  - id: q4
+    type: mcq
+    prompt: "What is the smallest subnet that holds 31 hosts?"
+    choices:
+      - "/26"
+      - "/27"
+      - "/25"
+      - "/28"
+    answer: 0
+    explain: "/27 has 32 addresses but only 30 usable. /26 has 62 usable."
+  - id: q5
+    type: short
+    prompt: "How many usable hosts does each subnet have when a class A network is split with mask 255.254.0.0? Give the number without commas."
+    answer: ["131070"]
+    explain: "/15 leaves 17 host bits: 2^17 − 2 = 131,070."

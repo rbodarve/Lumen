@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "What is 192.100.10.33 AND 255.255.255.240?"
+    choices:
+      - "192.100.10.32"
+      - "192.100.10.0"
+      - "192.100.10.33"
+      - "192.100.10.48"
+    answer: 0
+    explain: "33 is 00100001. The mask keeps the top four bits of the last octet, 0010, which is 32."
+  - id: q2
+    type: mcq
+    prompt: "Which address is in an RFC 1918 private range?"
+    choices:
+      - "172.20.5.1"
+      - "172.32.0.1"
+      - "192.169.1.1"
+      - "11.0.0.1"
+    answer: 0
+    explain: "The 172 private block is 172.16.0.0 to 172.31.255.255. 172.32.0.1, 192.169.1.1 and 11.0.0.1 are public."
+  - id: q3
+    type: mcq
+    prompt: "Why is 135.70.191.255 with mask 255.255.254.0 not a usable host address?"
+    choices:
+      - "It is the broadcast address of 135.70.190.0/23"
+      - "It is the network address of 135.70.191.0/24"
+      - "Class B addresses cannot end in 255"
+      - "The mask is not a valid class B mask"
+    answer: 0
+    explain: "/23 leaves 9 host bits. The network is 135.70.190.0 and its last address, 135.70.191.255, has all host bits set."
+  - id: q4
+    type: mcq
+    prompt: "What replaced classful addressing in 1993?"
+    choices:
+      - "CIDR, where the prefix length alone sets the network part"
+      - "IPv6"
+      - "NAT"
+      - "DHCP"
+    answer: 0
+    explain: "Classless Inter-Domain Routing lets a mask end at any bit. NAT and private ranges came later to save addresses; IPv6 is a different protocol."
+  - id: q5
+    type: short
+    prompt: "Write 255.255.255.224 as a prefix length (for example /24)."
+    answer: ["/27", "27"]
+    explain: "224 is 11100000: three ones in the last octet, plus 24 in the first three."

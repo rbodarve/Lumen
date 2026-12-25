@@ -1,0 +1,46 @@
+questions:
+  - id: q1
+    type: mcq
+    prompt: "192.10.10.0 is split with mask 255.255.255.240. What is the broadcast address of the 13th subnet?"
+    choices:
+      - "192.10.10.207"
+      - "192.10.10.192"
+      - "192.10.10.208"
+      - "192.10.10.223"
+    answer: 0
+    explain: "Block size 16. The 13th subnet starts at 12 × 16 = 192 and ends one below 208."
+  - id: q2
+    type: mcq
+    prompt: "What is the block size for mask 255.255.255.224?"
+    choices:
+      - "32"
+      - "224"
+      - "30"
+      - "8"
+    answer: 0
+    explain: "256 − 224 = 32. Of those 32 addresses, 30 are usable."
+  - id: q3
+    type: mcq
+    prompt: "In a fixed-mask design, why does each router-to-router serial link count as a subnet?"
+    choices:
+      - "The two router interfaces on the link need addresses in a network of their own"
+      - "Serial links carry broadcasts for every LAN"
+      - "Serial links need class A addresses"
+      - "The workbook adds them for the growth margin"
+    answer: 0
+    explain: "A router interface belongs to exactly one subnet. The link joins two interfaces that need a shared subnet."
+  - id: q4
+    type: mcq
+    prompt: "In VLSM, why allocate the largest subnet first?"
+    choices:
+      - "Large blocks must start at large multiples; placing them first keeps every block aligned without gaps or overlaps"
+      - "Routing protocols require subnets in size order"
+      - "The largest subnet must hold the network address"
+      - "Smaller subnets cannot use subnet zero"
+    answer: 0
+    explain: "A /25 must start at .0 or .128. If small blocks came first, they could sit where the /25 has to go."
+  - id: q5
+    type: short
+    prompt: "165.100.0.0 is split into /26 subnets. What is the subnet number of the 5th subnet?"
+    answer: ["165.100.1.0"]
+    explain: "(5 − 1) × 64 = 256, which carries one into the third octet."

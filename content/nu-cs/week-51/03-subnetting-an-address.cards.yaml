@@ -1,0 +1,16 @@
+cards:
+  - id: c1
+    front: "Block size from a mask"
+    back: "256 minus the mask octet where the boundary falls. 255.255.255.240 → 16; 255.255.255.192 → 64."
+  - id: c2
+    front: "Subnet number, broadcast, assignable range"
+    back: "Subnet number: first address of the block. Broadcast: last address. Assignable: everything in between."
+  - id: c3
+    front: "Start of the nth subnet"
+    back: "Network address + (n − 1) × block size, with carries into the next octet like an odometer."
+  - id: c4
+    front: "Steps for a fixed-mask network design"
+    back: "Count LANs and serial links; add growth to subnets and to the largest LAN; pick one mask that covers both; assign largest first."
+  - id: c5
+    front: "VLSM rule"
+    back: "Each subnet gets its own prefix. Allocate largest first and start each block at a multiple of its own size. Point-to-point links: /30, or /31 under RFC 3021."

@@ -1,0 +1,90 @@
+exercises:
+  - id: e1
+    title: Network address by ANDing
+    minutes: 15
+    prompt: |
+      Write `network_address(addr, prefix)`. `addr` is a dotted-decimal string such as "192.100.10.33" and `prefix`
+      is the mask length (0–32). Return the network address as a dotted-decimal string. Do it with integer bit
+      operations, not the `ipaddress` module.
+    starter: |
+      def network_address(addr, prefix):
+          octets = addr.split(".")
+          return ".".join(octets[:3] + ["0"])
+    checks:
+      - name: "Default /24 mask"
+        code: |
+          assert student.network_address("192.100.10.33", 24) == "192.100.10.0"
+      - name: "Mask inside an octet"
+        code: |
+          assert student.network_address("192.100.10.33", 28) == "192.100.10.32"
+          assert student.network_address("135.70.191.255", 23) == "135.70.190.0"
+          assert student.network_address("93.0.128.1", 19) == "93.0.128.0"
+      - name: "Agrees with ipaddress"
+        code: |
+          import ipaddress
+          for a, p in [("10.20.30.40", 12), ("172.31.200.7", 20), ("8.8.8.8", 32), ("200.10.10.175", 22)]:
+              want = str(ipaddress.ip_network(f"{a}/{p}", strict=False).network_address)
+              assert student.network_address(a, p) == want, (a, p)
+    hints:
+      - "Turn the four octets into one 32-bit integer: shift the running value left by 8 and add the next octet."
+      - "The mask is `(0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF`."
+    solution: |
+      ```python
+      def network_address(addr, prefix):
+          n = 0
+          for o in addr.split("."):
+              n = (n << 8) | int(o)
+          mask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF
+          n &= mask
+          return ".".join(str((n >> s) & 255) for s in (24, 16, 8, 0))
+      ```
+  - id: e2
+    title: Is this address usable?
+    minutes: 20
+    prompt: |
+      Write `check_host(addr, prefix)`. Return one of these strings:
+      "reserved" if the first octet is 0, 127, or 224 and above; else "network" if the address is its network's
+      network address; else "broadcast" if all host bits are 1; else "host". Use CIDR rules: any prefix is allowed
+      for any class. Prefixes 31 and 32 will not be tested.
+    starter: |
+      def check_host(addr, prefix):
+          first = int(addr.split(".")[0])
+          if first == 0 or first == 127 or first >= 224:
+              return "reserved"
+          return "host"
+    checks:
+      - name: "Reserved first octets"
+        code: |
+          assert student.check_host("0.230.190.192", 8) == "reserved"
+          assert student.check_host("127.100.100.10", 8) == "reserved"
+          assert student.check_host("245.150.190.10", 24) == "reserved"
+      - name: "Network and broadcast"
+        code: |
+          assert student.check_host("200.10.10.128", 27) == "network"
+          assert student.check_host("135.70.191.255", 23) == "broadcast"
+          assert student.check_host("135.70.255.255", 19) == "broadcast"
+      - name: "Usable hosts"
+        code: |
+          assert student.check_host("165.100.255.189", 26) == "host"
+          assert student.check_host("93.0.128.1", 19) == "host"
+          assert student.check_host("200.10.10.175", 22) == "host"
+    hints:
+      - "Build the 32-bit integer and the mask as in exercise 1. The host part is `n & ~mask & 0xFFFFFFFF`."
+      - "Network: host part is 0. Broadcast: host part equals `~mask & 0xFFFFFFFF`."
+    solution: |
+      ```python
+      def check_host(addr, prefix):
+          octets = [int(o) for o in addr.split(".")]
+          if octets[0] == 0 or octets[0] == 127 or octets[0] >= 224:
+              return "reserved"
+          n = 0
+          for o in octets:
+              n = (n << 8) | o
+          host_mask = 0xFFFFFFFF >> prefix
+          host = n & host_mask
+          if host == 0:
+              return "network"
+          if host == host_mask:
+              return "broadcast"
+          return "host"
+      ```
