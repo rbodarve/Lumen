@@ -23,7 +23,7 @@ STYLE = """
 #picker QLabel#name { font-size: 22px; }
 #gear { color: white; background: transparent; border: none; border-radius: 8px; font: 34px "Segoe UI Symbol"; padding: 4px 10px; }
 #gear:hover, #gear:focus { background: rgba(255, 255, 255, 0.12); }
-#picker QLabel#progress { font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+#picker QLabel#progress { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
 """
 
 
@@ -108,6 +108,7 @@ class CurriculumPicker(QWidget):
         tile = QPushButton(objectName="tile")
         tile.setCursor(Qt.CursorShape.PointingHandCursor)
         tile.setFixedWidth(280)
+        tile.setAutoDefault(True)  # Enter opens the focused tile, as Space does (Qt buttons outside dialogs ignore Enter)
         tile.clicked.connect(lambda: self.on_choose(cid))
         lay = QVBoxLayout(tile)
         lay.setContentsMargins(16, 20, 16, 20)

@@ -211,3 +211,42 @@ def test_settings_labels_use_the_theme_text_colour(app):
     themes.apply_qt(app, "system")
     assert colours and set(colours.values()) == {themes.THEMES["metallic"][2]["text"]}, colours
     assert clock == "#ffffff"
+
+
+def _contrast(fg, bg):
+    from PySide6.QtGui import QColor
+
+    def lum(c):
+        ch = [v / 255 for v in (c.red(), c.green(), c.blue())]
+        ch = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in ch]
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+    a, b = sorted((lum(QColor(fg)), lum(QColor(bg))), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+def test_picker_progress_text_is_readable_on_every_theme():
+    import re
+
+    from PySide6.QtGui import QColor
+
+    from lumen.ui import picker
+    alpha = float(re.search(r"#picker QLabel#progress \{[^}]*rgba\(255, 255, 255, ([\d.]+)\)", picker.STYLE).group(1))
+    for name in themes.CHOICES:
+        for stop in themes.gradient(name):
+            bg = QColor(stop)
+            fg = QColor(*(round(alpha * 255 + (1 - alpha) * v) for v in (bg.red(), bg.green(), bg.blue())))
+            assert _contrast(fg, bg) >= 4.5, (name, stop, round(_contrast(fg, bg), 2))
+
+
+def test_enter_opens_the_focused_tile(app):
+    from PySide6.QtCore import QEvent, Qt
+    from PySide6.QtGui import QKeyEvent
+
+    from lumen.ui.picker import CurriculumPicker
+    chosen = []
+    p = CurriculumPicker(chosen.append)
+    tile = p.tiles.itemAt(0).widget()
+    for key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+        app.sendEvent(tile, QKeyEvent(QEvent.Type.KeyPress, key, Qt.KeyboardModifier.NoModifier))
+    assert len(chosen) == 2
+    p.close()
