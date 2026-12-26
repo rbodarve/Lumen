@@ -61,12 +61,13 @@ df["memory"] = df["model_name"].str.extract(r"(\d+)(?=GB)").astype(float)
 ```
 
 The pattern reads: one or more digits, followed by "GB" (the lookahead `(?=GB)` checks for "GB" without capturing it). On the toy
-name "Iphone Pro Max 16GB Titanium" it returns 16.
+name "Iphone Pro Max 16GB Titanium" it returns 16. The notebook calls this number the phone's RAM.
 
 The real phone data writes memory as RAM/storage, as in "Galaxy A52 4/128GB Black". There the pattern returns **128**: the storage,
 not the RAM, because only the digits right before "GB" match. Always check an extractor against a column you already trust. In the
 phone table, the extracted value equals the existing `memory_size` column in 904 of the 908 names where it finds a match, so
-`memory_size` is storage. To get both parts:
+`memory_size` is storage. The other four are worth a look. Two are "4/128GB" phones that the table lists as 64, one is a 64 that the table
+lists as 128, and one is "6GB/256GB", where the pattern stops at the first match and returns the RAM. To get both parts:
 
 ```python
 df[["ram", "storage"]] = df["model_name"].str.extract(r"(\d+)/(\d+)GB").astype(float)
@@ -85,10 +86,11 @@ df["phone_age"] = current_year - release_year
 
 This makes the feature change every New Year: run the same notebook in 2024 and in 2026 and every phone_age differs by two. The model
 itself barely notices (a shift is absorbed by the intercept, or removed by min-max scaling), but saved results, plots and any rule such
-as "age > 5" silently change. Use a fixed reference date, such as the date the data was collected, and write it down:
+as "age > 5" silently change. Use a fixed reference date, such as the date the data was collected, and write it down. The phone file does not state
+its collection date, so the latest release year is a sensible stand-in:
 
 ```python
-REFERENCE_YEAR = 2024   # year the price data was collected
+REFERENCE_YEAR = 2021   # latest release year in the data
 ```
 
 Other useful date features: month or day of week (for seasonal effects), and the time since an event. The release years in the phone

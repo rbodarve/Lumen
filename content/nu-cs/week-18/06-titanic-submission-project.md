@@ -19,7 +19,8 @@ verified: false
 
 ## Three files
 
-Exercise 6 uses the Kaggle Titanic files that week 12 met:
+Exercise 6 uses the Kaggle Titanic files that week 12 met. (The download links in the notebook no longer work. Get the three files from
+Kaggle's Titanic competition page.)
 
 | file | rows | has Survived? | role |
 |:--|--:|:--|:--|
@@ -29,7 +30,8 @@ Exercise 6 uses the Kaggle Titanic files that week 12 met:
 
 The test file has no labels. You cannot score yourself on it; the competition scores the uploaded predictions. The sample file's
 `Survived` column is the rule "every woman survives, every man dies". It is a *baseline* to beat, not the answer key. The solved
-notebook's logistic regression agrees with that baseline on 94% of the test passengers, so most of what it learned is "sex".
+notebook's logistic regression agrees with that baseline on 94% of the test passengers, so most of what it learned is "sex". On the notebook's 179 validation
+passengers, that one-line rule scores 0.777 and the model 0.799: a gain of 4 passengers.
 
 ## The solved workflow, and what to tighten
 
@@ -43,7 +45,7 @@ It runs and produces a file. Four details are worth fixing.
 
 1. **Test gaps filled with the test mean.** The training ages average 29.70 and the test ages 30.27. The model learned with 29.70 as
    "unknown age", so the test file should use 29.70 too. Learn every fill value, encoding and scaling on the training data, and apply it
-   unchanged to the test file (lesson 1).
+   unchanged to the test file (lesson 1). Here the slip is harmless: both fills give the same 418 predictions. The habit still matters.
 2. **Columns that match by luck.** `get_dummies` runs separately on each file. Here both files contain every port and class, so the
    columns happen to agree. Remove the Queenstown passengers from the test file and `predict` stops with
    `ValueError: The feature names should match those that were passed during fit`. `reindex(columns=train_columns, fill_value=False)`
@@ -55,7 +57,8 @@ It runs and produces a file. Four details are worth fixing.
    assumption.
 
 The solved notebook's logistic regression also prints a `ConvergenceWarning`: age (0–80) sits beside 0/1 dummies and `lbfgs` runs out of
-iterations. Scaling age (lesson 3) or raising `max_iter` removes it.
+iterations. Scaling age (lesson 3) cuts the work from 169 iterations to 19. Raising `max_iter` above the default 100 also removes the warning. The
+validation accuracy does not change.
 
 A dropped detail that does no harm: `df.dropna()` after `get_dummies` removes nothing. The two training passengers without a port get
 all-zero port columns, not NaN.

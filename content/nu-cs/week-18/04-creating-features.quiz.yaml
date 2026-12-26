@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "The target is y = x1 · x2 + noise. Why does adding the column x1·x2 help a linear model so much?"
     choices:
-      - "It scales the features"
+      - "It puts the two features on the same scale, so that their weights are comparable"
       - "A weighted sum of x1 and x2 cannot express a product; with the product as an input it can"
-      - "It removes noise"
-      - "It reduces the number of rows needed"
+      - "It averages out the noise in the two inputs"
+      - "It reduces the number of rows that the model needs"
     answer: 1
     explain: "Cross-validated R² went from 0.844 to 0.993."
 
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "What is the problem with phone_age = datetime.now().year − release_year?"
     choices:
-      - "It is always negative"
+      - "It is negative for every phone that was released in the current year"
       - "The feature changes every calendar year, so results and rules silently change"
-      - "It cannot be scaled"
-      - "Trees cannot use it"
+      - "It cannot be scaled, because the year is an integer"
+      - "Trees cannot split on a feature built from dates"
     answer: 1
     explain: "Use a fixed, documented reference date."
 

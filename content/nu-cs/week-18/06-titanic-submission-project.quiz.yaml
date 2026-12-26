@@ -21,10 +21,10 @@ questions:
     type: mcq
     prompt: "If the test file has no Queenstown passengers, what happens when get_dummies runs on each file separately?"
     choices:
-      - "Nothing; predict still works"
+      - "Nothing: predict matches the columns by position, so it still returns results"
       - "The test frame lacks Embarked_Q and predict raises a ValueError about feature names"
-      - "Queenstown passengers are invented"
-      - "The model retrains"
+      - "get_dummies adds an empty Embarked_Q column automatically"
+      - "The model silently refits on the smaller set of columns"
     answer: 1
     explain: "Align with reindex(columns=train_columns, fill_value=False) or use a fitted OneHotEncoder."
 
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "The project specification lets you compare existing algorithms. What must a project that proposes a new algorithm add?"
     choices:
-      - "Nothing more"
+      - "A formal proof that the new algorithm converges"
       - "A comparison with at least one other approach"
-      - "A toy dataset"
-      - "A video"
+      - "A toy dataset as a first test"
+      - "A video demonstration"
     answer: 1
     explain: "It also needs at least two figures and at least three references."
 

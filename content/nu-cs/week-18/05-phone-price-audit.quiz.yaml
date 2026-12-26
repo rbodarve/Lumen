@@ -1,34 +1,34 @@
 questions:
   - id: q1
     type: mcq
-    prompt: "Why are 74 of the notebook's 94 'Red' phones mislabelled?"
+    prompt: "Why are 73 of the notebook's 94 'Red' phones mislabelled?"
     choices:
-      - "The CSV has wrong colours"
+      - "The CSV file lists the wrong colours for them"
       - "'red' is a substring of 'Redmi', and Red is checked first"
-      - "Red is the most common colour"
-      - "The regex ignores case"
+      - "Red is the most common colour, so it is the default"
+      - "The extractor compares names in lower case"
     answer: 1
-    explain: "Whole-word matching finds 21 red phones."
+    explain: "Whole-word matching finds 21 (and one of those is a black \"Red Magic\")."
 
   - id: q2
     type: mcq
     prompt: "The notebook fits MinMaxScaler on all phones before splitting. What does that change for linear regression?"
     choices:
-      - "Its predictions get much better"
+      - "Its predictions get much better, because it has already seen the range of the test rows"
       - "Nothing in predictions: a linear model can undo per-column rescaling, but the habit is still a leak"
-      - "It stops converging"
-      - "It removes outliers"
+      - "It stops converging, because the test range is different"
+      - "It removes the outliers from the training rows"
     answer: 1
     explain: "For KNN the leaked scaling changes the distances."
 
   - id: q3
     type: mcq
-    prompt: "The notebook reports a test MSE of 0.00883. Why is it hard to interpret?"
+    prompt: "A clean rerun of the notebook gives a test MSE of 0.00883. Why is it hard to interpret?"
     choices:
-      - "It is computed on the training set"
+      - "It is computed on the training set, so it is far too optimistic"
       - "The target was min-max scaled, so the error is in fractions of the price range"
-      - "MSE cannot be used for regression"
-      - "It is a percentage"
+      - "MSE can be used only for classification, not for regression"
+      - "It is a percentage, not a squared error"
     answer: 1
     explain: "Keep the target in its own units, or use TransformedTargetRegressor."
 
@@ -36,10 +36,10 @@ questions:
     type: mcq
     prompt: "What is wrong with choosing k by the lowest test MSE and then reporting that MSE?"
     choices:
-      - "Nothing"
+      - "Nothing, because the test phones were not used for fitting"
       - "The test set chose the model, so its score is optimistic"
-      - "KNN needs an odd k"
-      - "MSE favours small k"
+      - "KNN needs an odd k, and the search allows even values"
+      - "MSE always favours small values of k"
     answer: 1
     explain: "Choose k by cross-validation on the training rows."
 

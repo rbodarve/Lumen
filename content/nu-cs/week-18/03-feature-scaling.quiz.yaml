@@ -15,7 +15,11 @@ questions:
   - id: q3
     type: mcq
     prompt: "99 values in 0–40 plus one 100. Which scaler keeps the typical values in roughly −1 to 1 and is least moved by the outlier?"
-    choices: ["Min-max", "Z-score", "Robust (median and IQR)", "None of them"]
+    choices:
+      - "Min-max (minimum and maximum)"
+      - "Z-score (mean and SD)"
+      - "Robust (median and IQR)"
+      - "None of them"
     answer: 2
     explain: "Robust: typical values −1.00 to 0.98; the outlier lands at 3.95."
 
@@ -23,10 +27,10 @@ questions:
     type: mcq
     prompt: "Does z-score scaling make an outlier harmless?"
     choices:
-      - "Yes, the deck says it avoids the outlier issue"
+      - "Yes: the deck says that it avoids the outlier issue completely"
       - "No: the outlier still inflates the mean and SD and lands far out (5.6 here)"
-      - "Yes, because the mean is robust"
-      - "Only for trees"
+      - "Yes, because the mean is hardly moved by one extreme value"
+      - "Only when the model is a decision tree"
     answer: 1
     explain: "It reduces the problem; robust scaling is the scaler designed for outliers."
 
@@ -34,10 +38,10 @@ questions:
     type: mcq
     prompt: "Why does a decision tree not need scaling?"
     choices:
-      - "Trees ignore numeric features"
+      - "Trees ignore the numeric features and split only on the categories"
       - "A split only compares x with a threshold, and rescaling keeps the order of values"
-      - "Trees scale internally"
-      - "Trees use the median"
+      - "Trees standardise every feature internally before splitting"
+      - "Trees use the median, which is not affected by scale"
     answer: 1
     explain: "On wine, the tree scored 0.888 with and without scaling."
 

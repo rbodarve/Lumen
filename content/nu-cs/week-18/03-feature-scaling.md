@@ -64,7 +64,7 @@ phones before splitting (lesson 5).
 
 ## Which models care
 
-The wine data (13 features on very different ranges), 5-fold cross-validation:
+The wine data (13 features on very different ranges), 5-fold cross-validation (`cv=5`, so the folds differ from week 16's shuffled ones):
 
 | model | raw features | standardised |
 |:--|--:|--:|

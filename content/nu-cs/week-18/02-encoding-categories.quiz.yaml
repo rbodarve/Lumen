@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "What does one-hot encoding tell a model about the categories?"
     choices:
-      - "That they have an order"
+      - "That they have an order, from first to last"
       - "Nothing about order: every pair is equally different"
-      - "Their average target value"
-      - "Their frequency"
+      - "Their average target value in the training rows"
+      - "How often each one appears"
     answer: 1
     explain: "That is why it is the safe default for nominal categories."
 
@@ -14,9 +14,9 @@ questions:
     type: mcq
     prompt: "The notebook codes damage as cracked screen = 0, dent = 1, water = 2. What does a linear model wrongly assume?"
     choices:
-      - "That the classes are balanced"
-      - "That dent lies halfway between the others and water is twice a dent"
-      - "That damage is missing"
+      - "That all three kinds of damage are equally common"
+      - "That dent is halfway, and water is twice a dent"
+      - "That a higher code means the value is missing"
       - "Nothing; integer codes are always safe"
     answer: 1
     explain: "Integer codes are read as amounts."
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "How does TargetEncoder avoid the leak during fit_transform?"
     choices:
-      - "It ignores rare categories"
+      - "It ignores the categories that appear only once or twice"
       - "It encodes each fold with means computed on the other folds"
-      - "It uses the test set"
-      - "It one-hot encodes first"
+      - "It computes the means on the test rows instead"
+      - "It one-hot encodes the categories first"
     answer: 1
     explain: "Cross-fitting: no row sees its own label. It also shrinks rare-level means towards the overall mean."
 

@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "What is the difference between feature selection and feature engineering?"
     choices:
-      - "They are the same thing"
+      - "They are two names for the same preprocessing step"
       - "Selection keeps the useful columns; engineering creates or changes columns"
-      - "Selection creates columns; engineering removes them"
-      - "Selection is for text; engineering is for numbers"
+      - "Selection creates new columns; engineering removes the old ones"
+      - "Selection is for text columns; engineering is for numbers"
     answer: 1
     explain: "Both aim to give the model the signal in a usable form."
 
@@ -26,7 +26,11 @@ questions:
   - id: q4
     type: mcq
     prompt: "From which rows should an imputer learn its fill values?"
-    choices: ["All rows", "The test rows", "The training rows only", "Any random half"]
+    choices:
+      - "All rows, before splitting"
+      - "The test rows only"
+      - "The training rows only"
+      - "Any random half of the rows"
     answer: 2
     explain: "Then apply the same values to validation, test and future rows."
 

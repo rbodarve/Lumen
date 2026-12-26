@@ -13,7 +13,7 @@ cards:
     back: "Right row count (418), exact header (PassengerId, Survived), 0/1 integers, IDs taken from test.csv."
   - id: c5
     front: "Solved model vs gender baseline"
-    back: "Validation accuracy 0.799; agrees with 'women survive' on 94% of test passengers."
+    back: "Validation accuracy 0.799 against 0.777 for 'women survive'; agrees with 'women survive' on 94% of test passengers."
   - id: c6
     front: "Course project requirements"
     back: "Real data; compare with at least one other approach; notebook; ACM paper; ≥ 2 figures; ≥ 3 references; 5 rubric criteria × 20 points."

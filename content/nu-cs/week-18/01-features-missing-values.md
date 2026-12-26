@@ -53,8 +53,8 @@ The notebook's toy table has one missing age and one missing salary:
 | mode (most frequent) | any of the four (all tie) | any of the four | categories |
 | interpolation | 32.5 (between 30 and 35) | 60 000 (between 55 000 and 65 000) | ordered rows, such as time series |
 
-On this tiny table mean and median agree. On a skewed price column they do not: one luxury phone pulls the mean up, but barely moves the
-median. Interpolation only makes sense when neighbouring rows are related. In a shuffled table of phones, "the row above" is random.
+On this tiny table mean and median agree. On a skewed price column they do not. The 1 224 phone prices of lesson 5 have
+mean 7 941 and median 4 728: a few luxury phones pull the mean up, but barely move the median. Interpolation only makes sense when neighbouring rows are related. In a shuffled table of phones, "the row above" is random.
 
 The notebook uses scikit-learn's `SimpleImputer`:
 
