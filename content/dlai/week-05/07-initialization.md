@@ -73,7 +73,7 @@ deviation) of the last activations. The inputs have the spread 1.
 | Weights | Spread after 50 layers |
 |---|---|
 | `* 0.01` | $10^{-47}$: the signal is gone |
-| Xavier, $\text{Var} = 1/n$ | $6 \times 10^{-8}$: halved 50 times |
+| Xavier, $\text{Var} = 1/n$ | $6 \times 10^{-8}$: the variance halved 50 times |
 | He, $\text{Var} = 2/n$ | 2.1: still alive |
 | `* 1.0` | $10^{53}$: overflow is near |
 

@@ -25,11 +25,12 @@ exercises:
       - "Collect, per group, the number of pedestrians and the number detected, for example with two dictionaries."
     solution: |
       ```python
+      from collections import Counter
+
+
       def group_audit(detected, groups):
-          seen, found = {}, {}
-          for d, g in zip(detected, groups):
-              seen[g] = seen.get(g, 0) + 1
-              found[g] = found.get(g, 0) + d
+          seen = Counter(groups)
+          found = Counter(g for d, g in zip(detected, groups) if d)
           rates = {g: found[g] / seen[g] for g in seen}
           return rates, max(rates.values()) - min(rates.values())
       ```

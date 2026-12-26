@@ -14,9 +14,7 @@ exercises:
           if not labels:
               return 0.0
           p = sum(labels) / len(labels)
-          if p in (0, 1):
-              return 0.0
-          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+          return -sum(q * math.log2(q) for q in (p, 1 - p) if q)    # 0 log 0 = 0: a pure node scores 0
 
 
       def best_threshold(x, y):
@@ -54,19 +52,17 @@ exercises:
           if not labels:
               return 0.0
           p = sum(labels) / len(labels)
-          if p in (0, 1):
-              return 0.0
-          return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+          return -sum(q * math.log2(q) for q in (p, 1 - p) if q)    # 0 log 0 = 0: a pure node scores 0
 
 
       def best_threshold(x, y):
           values = sorted(set(x))
-          best = (None, 0.0)
+          best, parent = (None, 0.0), entropy(y)
           for lo, hi in zip(values, values[1:]):
               t = (lo + hi) / 2
               left = [b for a, b in zip(x, y) if a <= t]
               right = [b for a, b in zip(x, y) if a > t]
-              g = entropy(y) - (len(left) * entropy(left) + len(right) * entropy(right)) / len(y)
+              g = parent - (len(left) * entropy(left) + len(right) * entropy(right)) / len(y)
               if best[0] is None or g > best[1]:
                   best = (t, g)
           return best

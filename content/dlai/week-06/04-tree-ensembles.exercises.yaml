@@ -18,7 +18,6 @@ exercises:
     checks:
       - name: "sizes and ranges"
         code: |
-          import numpy as np
           sample, oob = student.bootstrap(50, 0)
           assert len(sample) == 50 and sample.min() >= 0 and sample.max() < 50
           assert set(sample) | set(oob) == set(range(50)) and not set(sample) & set(oob)

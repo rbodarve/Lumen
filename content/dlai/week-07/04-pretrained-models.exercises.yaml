@@ -76,10 +76,8 @@ exercises:
     solution: |
       ```python
       def mlm_example(tokens, positions):
-          inputs = list(tokens)
+          inputs = ["[MASK]" if i in positions else t for i, t in enumerate(tokens)]
           targets = {p: tokens[p] for p in positions}
-          for p in positions:
-              inputs[p] = "[MASK]"
           return inputs, targets
       ```
       BERT computes the loss only at the masked positions: the model must rebuild `right` and `of` from the context on both sides.

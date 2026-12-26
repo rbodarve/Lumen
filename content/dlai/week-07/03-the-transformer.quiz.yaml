@@ -51,7 +51,7 @@ questions:
 
   - id: q6
     type: mcq
-    prompt: "In a decoder block with d_model = 512 and a feed-forward inner size of 2048, which part has the most weights?"
+    prompt: "In a GPT-style (decoder-only) block with d_model = 512 and a feed-forward inner size of 2048, which part has the most weights?"
     choices:
       - "The layer normalizations"
       - "The positional encoding"

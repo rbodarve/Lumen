@@ -80,11 +80,13 @@ exercises:
       ```python
       def cascade(query, models, scorer, threshold):
           total = 0
-          for i, (fn, cost) in enumerate(models):
+          for fn, cost in models[:-1]:
               answer = fn(query)
               total += cost
-              if i == len(models) - 1 or scorer(query, answer) >= threshold:
+              if scorer(query, answer) >= threshold:
                   return answer, total
+          fn, cost = models[-1]                    # the last model always answers
+          return fn(query), total + cost
       ```
       A hard query costs more than calling the big model directly (31 against 30). A cascade pays off only when most queries stop
       early; check the share of easy queries on real traffic before you build one.

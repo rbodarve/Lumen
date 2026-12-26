@@ -76,8 +76,8 @@ exercises:
       - name: "plain average"
         code: |
           import numpy as np
-          base = np.zeros(4)
-          assert np.allclose(student.merge_average(base, [np.array([1., 0, 0, 0]), np.array([0., 0, 3, 0])]), [0.5, 0, 1.5, 0])
+          base = np.ones(4)
+          assert np.allclose(student.merge_average(base, [np.array([2., 1, 1, 1]), np.array([1., 1, 4, 1])]), [1.5, 1, 2.5, 1])
       - name: "non-overlapping changes survive in full"
         code: |
           import numpy as np
@@ -99,7 +99,7 @@ exercises:
       import numpy as np
 
       def merge_average(base, finetuned):
-          return np.mean(finetuned, axis=0)
+          return base + np.mean([f - base for f in finetuned], axis=0)   # = the plain average, as task vectors
 
       def merge_sparse(base, finetuned, keep):
           merged = base.copy()
