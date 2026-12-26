@@ -36,3 +36,6 @@ dist/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Project notes (design, progress, plans): kept local
+/docs/
