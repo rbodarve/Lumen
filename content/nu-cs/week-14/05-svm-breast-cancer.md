@@ -40,7 +40,8 @@ On its split (171 test tumours):
 | Recall (benign) | 0.963 |
 
 A small slip first: the notebook's comment says "print the names of the 13 features", but `cancer.feature_names` has **30**. Comments
-copied from another dataset are common. Check them against `X.shape`.
+copied from another dataset are common. Check them against `X.shape`. The comment above
+`precision_score` is also wrong: it repeats the definition of recall. Precision is the share of *predicted* positives that are correct.
 
 ## The missing scaler
 
@@ -58,11 +59,12 @@ On the same split:
 Two lessons:
 
 1. **Accuracy.** Scaling lifts the linear SVM from 96.5% to 98.8%, and the RBF SVM from 92.4% to 98.2%. Unscaled, the RBF kernel's
-   distances are dominated by the area features, so it effectively ignores the other 28 measurements.
-2. **Speed.** The unscaled linear SVM took about 200 times longer to train. Its solver must work through a badly conditioned problem,
+   distances are dominated by the area features, so it effectively ignores the other 28 measurements. An RBF SVM on
+   "mean area" and "worst area" alone scores 92.3% in cross-validation, no worse than the unscaled model on all 30 (91.2%).
+2. **Speed.** The unscaled linear SVM took hundreds of times longer to train. Its solver must work through a badly conditioned problem,
    the same reason week 10's gradient descent crawled on raw pie data. On larger data, that difference is minutes against hours.
 
-(Times are from one run on this machine; the ratio is what matters.)
+(Times are from one run on one machine. The ratio varies: about 200 in this run and about 600 in another.)
 
 ## Cross-validation instead of one split
 

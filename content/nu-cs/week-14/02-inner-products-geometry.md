@@ -59,7 +59,8 @@ examples:
 - **Euclidean space:** ⟨x, y⟩ = xᵀy.
 - **Matrices:** multiply corresponding entries and add. For A = [[2, −1, 3], [5, 0, 4]] and B = [[1, 3, 8], [0, 1, −2]], ⟨A, B⟩ =
   2 − 3 + 24 + 0 + 0 − 8 = **15**. It is the ordinary dot product of the matrices flattened into vectors (`(A * B).sum()`).
-- **Polynomials:** evaluate both at fixed points and take the dot product of the values.
+- **Polynomials:** evaluate both at fixed points and take the dot product of the values. Use more points than the degree, or a
+  nonzero polynomial could get length 0.
 
 This generality is the seed of the **kernel trick** in lesson 4. An SVM only ever uses inner products between data points. Replace
 the dot product with another valid inner product, computed in a richer feature space, and the same algorithm draws curved

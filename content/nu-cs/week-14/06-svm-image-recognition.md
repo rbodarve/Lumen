@@ -44,8 +44,9 @@ correct. Inside a pipeline, it happens automatically and also inside cross-valid
 
 ## Step 2: PCA to compress
 
-1 850 correlated pixel values are many features for a few hundred training faces. **Principal component analysis (PCA)** finds the
-directions of greatest variance and keeps the top few. The in-depth notebook keeps 150 components of the faces ("eigenfaces"). For
+1 850 correlated pixel values are many features for fewer than 1 000 training faces. **Principal component analysis (PCA)** finds the
+directions of greatest variance and keeps the top few. The in-depth notebook uses larger images
+(62 × 47 = 2 914 pixels) and keeps 150 components of the faces ("eigenfaces"). For
 the digits, 28 components already keep 95% of the pixel variance:
 
 ```python
@@ -80,8 +81,10 @@ grid.score(X_te, y_te)     # 0.980
 
 The search fits 4 × 6 × 5 = 120 models; here it took about 10 seconds.
 
-**Look at where the winner sits.** C = 50 is the **largest** value in the grid. The true optimum may lie beyond it, so the grid is too
-narrow. Extend it (e.g. 50, 100, 500) and search again. A best value on the edge of a grid is a warning sign, not an answer.
+**Look at where the winner sits.** C = 50 is the **largest** value in the grid. The true optimum may lie beyond it, so extend
+the grid (e.g. 50, 100, 500, 1000) and search again. Here the wider search returns the same winner, C = 50 and γ = 0.01, so the edge
+was harmless. You only know that because you checked. The in-depth notebook gives the same advice; its own winner (C = 5, γ = 0.001)
+fell inside the grid.
 
 ## Step 4: compare with the plain model
 
@@ -93,9 +96,10 @@ Before celebrating 98.0%, try the simplest thing:
 | `SVC(kernel="linear")` on raw pixels | 98.2% |
 | Scaler + PCA(30, whitened) + tuned RBF SVC | 98.0% |
 
-The default RBF SVM beats the elaborate pipeline. The digits' pixels already share one scale (0-16), so standardising adds little.
-Here PCA discarded a little useful detail, and the grid was too narrow. On the LFW faces, with 1 850 pixels and few samples, PCA earns
-its place. On 64 digit pixels, it does not.
+The gap is only 3 images of 450, so check it with cross-validation on the training set: 98.3% for the default RBF SVM, 97.4% for the
+tuned pipeline. The default model wins there too. The digits' pixels already share one scale (0-16), and here standardising hurts: a
+scaler plus a default `SVC()` drops to about 97%, probably because it blows up edge pixels that are almost always 0. PCA has more to offer on faces, with
+thousands of pixels and few samples. On 64 digit pixels, it does not earn its place.
 
 The general lesson is the one from week 12's Titanic baselines: **always score a plain default model first.** Complexity has to
 earn its place in cross-validation.
@@ -109,8 +113,10 @@ The personal notebook's workflow is the realistic one:
 3. Flatten them, split, and fit `SVC(gamma="scale")`.
 4. Test on photos the model has never seen.
 
-Two cautions:
+Three cautions:
 
+- **Tiny test sets.** The notebook has 10 photos, so its test set is 2 photos. It reports 100% accuracy. Then it tries two new photos, and
+  the prediction for one of them appears to be wrong (the file name points to the other person). Two test photos prove nothing.
 - **Leakage through near-duplicates.** Burst photos of the same moment in both train and test inflate accuracy, the same issue as
   week 13's duplicate SMS messages. Split by session or day.
 - **Privacy.** Face data is personal data. Collect it only with consent, keep it out of shared repositories, and delete it when the

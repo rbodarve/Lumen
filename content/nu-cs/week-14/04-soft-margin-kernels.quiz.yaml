@@ -12,8 +12,12 @@ questions:
 
   - id: q2
     type: mcq
-    prompt: "Why does a linear SVM reach only 70% on the concentric rings?"
-    choices: ["C is too small", "No straight line separates a ring from its centre", "The data is not scaled", "There are too few points"]
+    prompt: "Why does a linear SVM reach only 68% on the concentric rings?"
+    choices:
+      - "C is too small, so the margin is too wide"
+      - "No straight line separates a ring from its centre"
+      - "The data is not scaled to unit variance"
+      - "There are too few points"
     answer: 1
     explain: "A feature like exp(−‖x‖²) or an RBF kernel is needed."
 
@@ -38,7 +42,7 @@ questions:
     type: mcq
     prompt: "A very large gamma tends to…"
     choices:
-      - "make every point influence the whole space"
+      - "make every point influence the whole space (underfit)"
       - "let the boundary wrap tightly around individual points (overfit)"
       - "make the model linear"
       - "remove all support vectors"
@@ -48,6 +52,10 @@ questions:
   - id: q6
     type: mcq
     prompt: "Why scale features before an RBF SVM?"
-    choices: ["The RBF kernel depends on distances, which a wide-range feature dominates", "SVC rejects unscaled data", "It reduces the number of classes", "It is required for linear kernels only"]
+    choices:
+      - "The RBF kernel depends on distances, which a wide-range feature dominates"
+      - "SVC raises an error when features have very different ranges"
+      - "It reduces the number of classes"
+      - "It is required for linear kernels only"
     answer: 0
     explain: "‖x − z‖² is dominated by large-valued features otherwise."

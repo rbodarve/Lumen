@@ -16,4 +16,4 @@ cards:
     back: "URLs before punctuation; lowercase before stop words; vectorise last, fit on training text."
   - id: c6
     front: "CountVectorizer(preprocessor=f)"
-    back: "Applies your cleaning function f to every document at fit and transform time."
+    back: "Applies your cleaning function f to every document at fit and transform time; it replaces the built-in lowercasing."

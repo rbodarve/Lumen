@@ -52,7 +52,6 @@ they become "cat sat", "cat sat hat" and "cat hat". Counting gives:
 | cat hat | 1 | 1 | 0 |
 
 Column totals: cat 3, sat 2, hat 2. `CountVectorizer` orders the columns alphabetically, which is why "hat" comes before "sat".
-(The slide labels its second row "cat sat", but its counts belong to "cat sat hat".)
 
 ## When cleaning destroys signal
 
@@ -89,7 +88,7 @@ preprocess("The cat sat in the hat! www.cats.example")      # 'cat sat hat'
 ```
 
 Pass it to scikit-learn as `CountVectorizer(preprocessor=preprocess)`, so the same cleaning is applied at training and at prediction
-time.
+time. Your function replaces the built-in lowercasing step, so it must lowercase the text itself, as this one does.
 
 ## The old Naive Bayes slides
 

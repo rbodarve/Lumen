@@ -8,7 +8,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "What does flattening images into vectors lose?"
-    choices: ["The pixel values", "The relative positions of pixels", "The labels", "Nothing"]
+    choices:
+      - "The brightness of each pixel"
+      - "The relative positions of pixels"
+      - "The labels of the images"
+      - "Nothing"
     answer: 1
     explain: "A shifted image becomes a very different vector to an SVM."
 
@@ -16,7 +20,7 @@ questions:
     type: mcq
     prompt: "A grid search returns C = 50, the largest value tried. What should you do?"
     choices:
-      - "Accept it; it is the optimum"
+      - "Accept it; cross-validation proves it is the optimum"
       - "Extend the grid beyond 50 and search again"
       - "Use the smallest C instead"
       - "Remove C from the grid"
@@ -36,7 +40,7 @@ questions:
       - "Always score a plain default model first"
       - "PCA always improves SVMs"
       - "Complexity must earn its place in cross-validation"
-      - "The digits' pixels already share one scale, so scaling adds little"
+      - "The digits' pixels already share one scale, so scaling is not needed"
     answer: [0, 2, 3]
     explain: "PCA helps more with many correlated pixels and few samples, as with faces."
 
@@ -45,7 +49,7 @@ questions:
     prompt: "Why split personal photos by session or day rather than randomly?"
     choices:
       - "Near-duplicate burst photos in train and test inflate accuracy"
-      - "SVC requires it"
+      - "SVC requires each class to come from a single session"
       - "It balances the classes"
       - "Random splits are slower"
     answer: 0

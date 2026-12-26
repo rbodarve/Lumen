@@ -32,21 +32,23 @@ Each slack ξᵢ measures how far point i falls short of its margin. **C** sets 
   a hard margin.
 - **Small C:** violations are cheap, so the margin widens and more points sit inside it.
 
-On 100 overlapping blob points (`cluster_std=0.8`):
+On 100 blob points that lie closer together but are still separable (`cluster_std=0.8`):
 
 | C | Margin width | Support vectors | Training accuracy |
 |---|---|---|---|
 | 10 | 0.47 | 4 | 100% |
 | 0.1 | 2.04 | 20 | 100% |
 
-With small C, every point inside the margin becomes a support vector, so the boundary averages over more points and is steadier.
+The support vectors are the points on or inside the margin. A small C gives more of them, so the boundary averages over more points
+and is steadier.
 Like ridge's λ in week 8 and logistic regression's C in week 11, C is a regularisation knob. The convention matches logistic
 regression: smaller C means stronger regularisation. Tune it with cross-validation.
 
 ## When no line works
 
 The notebook's next dataset is two concentric rings (`make_circles(100, factor=.1, noise=.1)`): one class in the middle, the other
-around it. No straight line separates them. A linear SVM reaches only 70% training accuracy.
+around it. No straight line separates them. A linear SVM reaches only 68% training accuracy
+(with `random_state=0`; the notebook sets no seed).
 
 Now add one feature, a bump centred at the origin:
 
@@ -89,7 +91,7 @@ Other built-in kernels: `"poly"` (polynomial features of a chosen degree) and `"
 - **Large γ:** narrow bumps. Each support vector influences only its neighbourhood, so the boundary can wrap tightly around single
   points (overfit).
 
-On a 70/30 split of the rings:
+On a 70/30 split of the rings (70 training points, `random_state=0`, default C = 1):
 
 | gamma | Train accuracy | Test accuracy | Support vectors |
 |---|---|---|---|
@@ -98,7 +100,7 @@ On a 70/30 split of the rings:
 | 10 | 100% | 100% | 36 |
 | 100 | 100% | 100% | 57 |
 
-γ = 0.1 is too smooth to bend around the inner ring. The rings are so cleanly separated that large γ still scores perfectly, but the
+With C = 1, γ = 0.1 is too smooth to bend around the inner ring. (With C = 100 it scores 100%, so the two settings interact.) The rings are so cleanly separated that large γ still scores perfectly, but the
 rising support-vector count shows the boundary growing more complicated: more points are needed to describe it. On noisier data,
 that complexity turns into overfitting.
 

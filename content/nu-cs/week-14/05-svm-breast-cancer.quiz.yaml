@@ -14,11 +14,11 @@ questions:
 
   - id: q3
     type: mcq
-    prompt: "Why did the unscaled linear SVM train about 200 times slower?"
+    prompt: "Why did the unscaled linear SVM train hundreds of times slower?"
     choices:
       - "It had more support vectors only by chance"
       - "Wildly different feature ranges make the optimisation badly conditioned"
-      - "Linear kernels are always slower than RBF"
+      - "Linear kernels are always slower than RBF kernels on wide data"
       - "The test set was larger"
     answer: 1
     explain: "The same reason gradient descent crawled on raw pie data in week 10."
@@ -37,13 +37,21 @@ questions:
   - id: q5
     type: mcq
     prompt: "With labels malignant = 0 and benign = 1, which metric guards against calling a malignant tumour benign?"
-    choices: ["Recall for benign", "Precision for benign (or recall for malignant)", "Accuracy only", "Specificity for benign"]
+    choices:
+      - "Recall for benign (or precision for malignant)"
+      - "Precision for benign (or recall for malignant)"
+      - "Accuracy only"
+      - "Precision for malignant only"
     answer: 1
     explain: "Malignant predicted as benign is a false positive for class 1."
 
   - id: q6
     type: mcq
     prompt: "What should accompany any reported precision or recall?"
-    choices: ["The random seed", "Which class is the positive class", "The kernel name", "The number of features"]
+    choices:
+      - "The random seed of the split"
+      - "Which class is the positive class"
+      - "The kernel name"
+      - "The number of features"
     answer: 1
     explain: "scikit-learn defaults to pos_label=1, which here is benign."

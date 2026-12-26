@@ -16,4 +16,4 @@ cards:
     back: "3 support vectors; margin ≈ 1.397; adding far points leaves the fit unchanged."
   - id: c6
     front: "SVC probabilities"
-    back: "Not native; need probability=True (extra internal cross-validation)."
+    back: "Not native; need probability=True (extra internal cross-validation), or CalibratedClassifierCV(SVC(), ensemble=False) from scikit-learn 1.9."

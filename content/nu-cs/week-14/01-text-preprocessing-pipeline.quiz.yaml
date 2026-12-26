@@ -35,11 +35,11 @@ questions:
     prompt: "Why remove URLs before stripping punctuation?"
     choices:
       - "Otherwise the URL breaks into separate word tokens first"
-      - "URLs are uppercase"
+      - "URLs are uppercase, so lowercasing would miss them"
       - "It is faster"
       - "Punctuation removal deletes URLs anyway"
     answer: 0
-    explain: "'www.youtube.com' would become 'www', 'youtube', 'com'."
+    explain: "'www.youtube.com' would become 'www', 'youtube', 'com' (or 'wwwyoutubecom'), which a URL pattern no longer matches."
 
   - id: q6
     type: mcq

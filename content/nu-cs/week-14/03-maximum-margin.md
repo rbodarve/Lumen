@@ -57,10 +57,10 @@ model.support_vectors_             # three points
 ## Support vectors
 
 Only **three** of the 50 points touch the margin: (0.44, 3.12), (2.34, 3.43) and (2.06, 1.97). They are the **support vectors**.
-Their decision scores are exactly −1, −1 and +1:
+Their decision scores are −1, −1 and +1, up to the solver's small tolerance:
 
 ```python
-model.decision_function(model.support_vectors_)    # [-1., -1., 1.]
+model.decision_function(model.support_vectors_)    # ≈ [-1., -1., 1.]
 ```
 
 The boundary is determined entirely by these points. The other 47 lie strictly outside the margin, with constraints that are
@@ -69,8 +69,9 @@ The boundary is determined entirely by these points. The other 47 lie strictly o
 ## Points far away do not matter
 
 The notebook demonstrates this by fitting on the first 60 and then the first 120 points of a 200-point blob dataset. Both fits give
-the same model: w ≈ (0.592, −1.805), b ≈ 4.36, with three support vectors. The 60 extra points all landed outside the margin, so they
-changed nothing.
+the same model: w ≈ (0.592, −1.805), b ≈ 4.36, with three support vectors. The 60 extra points all landed outside the margin, on their
+correct side, so they changed nothing. A new point inside the margin does change the model: with all 200 points, w becomes
+(0.587, −2.226).
 
 Contrast this with logistic regression and least squares, where every point contributes to the fit, and a far-away outlier can still
 tug on the boundary (week 11 showed that effect for linear regression on 0/1 labels).
@@ -97,3 +98,4 @@ The notebook's summary, paraphrased:
 - **Costly for large n:** training scales between O(n²) and O(n³) in the number of samples. For hundreds of thousands of rows, SVMs
   become slow.
 - **No native probabilities:** `predict_proba` requires `probability=True`, which adds an internal cross-validation step.
+  scikit-learn 1.9 deprecates that option and 1.11 removes it. The replacement is `CalibratedClassifierCV(SVC(), ensemble=False)`.
