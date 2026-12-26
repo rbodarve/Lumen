@@ -24,8 +24,8 @@ questions:
     type: multi
     prompt: "Why might logistic regression beat Gaussian NB on Iris (97.3% vs 95.3%)?"
     choices:
-      - "Petal length and width are strongly correlated (0.963)"
-      - "Gaussian NB counts correlated evidence twice"
+      - "Some features are strongly correlated within a species (up to 0.86)"
+      - "Gaussian NB over-counts correlated evidence"
       - "Logistic regression does not assume independent features"
       - "Gaussian NB cannot handle three classes"
     answer: [0, 1, 2]

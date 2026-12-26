@@ -77,10 +77,12 @@ The notebook's tweet example lowercases, removes stop words, links, email addres
 lemmatises. A few cautions:
 
 1. **Order matters.** Remove links *before* splitting on punctuation, or "https://win.example" becomes the tokens "https", "win" and
-   "example".
+   "example". The second spam notebook makes a form of this mistake. It deletes punctuation first, so its later search for `https://` never
+   finds a link.
 2. **Some "noise" is signal.** In SMS spam, numbers, "£" and "www" are strong spam clues. A cleaner that strips all digits throws
-   them away. Lesson 5 shows that the top spam words include "150p" and "www".
-3. **The tweet dataset is downloaded** from the Hugging Face hub (`hf://` path), so that example does not run offline.
+   them away, and both spam notebooks do that. Lesson 5 shows that the top spam words include "150p" and "www".
+3. **The tweet dataset is downloaded** from the Hugging Face hub (`hf://` path), so that example does not run offline. Its last
+   `CountVectorizer` cell also fits `data1` (the ten proverbs) instead of the cleaned tweets.
 
 ## n-grams: a little word order back
 

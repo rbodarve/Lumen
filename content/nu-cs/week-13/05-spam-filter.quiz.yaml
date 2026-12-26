@@ -8,7 +8,7 @@ questions:
       - "The vocabulary size"
       - "The random seed"
     answer: 1
-    explain: "Notebook 1's settings had precision 1.0 but recall 0.757."
+    explain: "Notebook 1's settings on the raw text had precision 1.0 but recall 0.757."
 
   - id: q2
     type: mcq
@@ -16,7 +16,7 @@ questions:
     choices:
       - "To make the file smaller"
       - "Copies in both train and test let the model be tested on memorised messages"
-      - "MultinomialNB cannot handle duplicates"
+      - "MultinomialNB cannot handle duplicates, because it counts each word once"
       - "To balance the classes"
     answer: 1
     explain: "169 of 1 672 test messages also appeared in training."

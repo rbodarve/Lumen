@@ -8,7 +8,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "In Bayes' theorem for classification, which term is the same for every class?"
-    choices: ["The prior", "The likelihood", "The evidence P(features)", "The posterior"]
+    choices:
+      - "The prior P(class)"
+      - "The likelihood P(features | class)"
+      - "The evidence P(features)"
+      - "The posterior P(class | features)"
     answer: 2
     explain: "So it can be dropped when comparing classes."
 
@@ -23,8 +27,8 @@ questions:
     prompt: "What is the base-rate fallacy?"
     choices:
       - "Ignoring the prior and confusing P(B | A) with P(A | B)"
-      - "Using too small a sample"
-      - "Rounding probabilities"
+      - "Using too small a sample, so rare outcomes never appear"
+      - "Rounding probabilities too early"
       - "Using odds instead of probabilities"
     answer: 0
     explain: "The 90% sensitivity is not the 15% posterior."
@@ -45,8 +49,8 @@ questions:
     prompt: "What is the prior in a spam filter?"
     choices:
       - "P(spam) before reading the message"
-      - "P(words | spam)"
-      - "P(spam | words)"
+      - "P(words | spam) for the message's words"
+      - "P(spam | words) after reading it"
       - "The number of words"
     answer: 0
     explain: "Often estimated as the share of spam in the training data."

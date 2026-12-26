@@ -23,7 +23,7 @@ This lesson works through Gaussian NB by hand, then maps each type to the data i
 ## Gaussian Naive Bayes
 
 The assumption: within each class, every feature follows its own normal (Gaussian) distribution, independently of the other
-features. Training is just computing, per class and per feature, a **mean** and a **variance**. The notebook calls it "the easiest
+features. Training is just computing, per class and per feature, a **mean** and a **variance**. The notebook calls it "perhaps the easiest
 naive Bayes classifier to understand".
 
 For Iris, `GaussianNB().fit(X, y)` learns, for setosa:
@@ -53,9 +53,11 @@ boundary (week 11). Neither shape is always better.
 
 ## The independence assumption on Iris
 
-Petal length and petal width correlate at 0.963 across the dataset. Gaussian NB treats them as independent within each class, so
-it counts the same "big petal" evidence twice. With 5-fold cross-validation, Gaussian NB scores 95.3% on Iris against 97.3% for
-logistic regression. That gap is the typical cost of the naive assumption with few, correlated features.
+Petal length and petal width correlate at 0.963 across the dataset. But the naive assumption is about correlation **within each
+class**, and much of the 0.963 only reflects that the species differ in size. Within one species the correlation is smaller, but not
+zero: 0.79 for the petal pair in versicolor, and 0.86 for sepal and petal length in virginica. Gaussian NB ignores this, so it partly
+counts the same "big flower" evidence twice. With 5-fold cross-validation, Gaussian NB scores 95.3% on Iris against 97.3% for
+logistic regression. The gap is in the direction you would expect, but it is only 3 flowers of 150, so do not read much into it.
 
 ## The types
 
@@ -71,8 +73,8 @@ Bernoulli NB differs from multinomial in one useful way: it also counts the **ab
 texts, where "this message does not contain 'meeting'" says something. scikit-learn also offers `ComplementNB`, a multinomial variant
 that often works better on imbalanced text classes, and `CategoricalNB` for categorical features.
 
-Match the model to the features. `MultinomialNB` on negative numbers raises an error, and `GaussianNB` on sparse word counts fits a
-normal curve to data that is mostly zeros.
+Match the model to the features. `MultinomialNB` on negative numbers raises an error, and `GaussianNB` rejects a sparse matrix. If you
+convert the word counts with `.toarray()`, it fits a normal curve to data that is mostly zeros.
 
 ## Naive Bayes or logistic regression?
 

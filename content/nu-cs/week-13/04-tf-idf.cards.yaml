@@ -4,7 +4,7 @@ cards:
     back: "Weight = how often a word occurs in this document × how rare it is across documents."
   - id: c2
     front: "Notebook IDF"
-    back: "ln(n / df); a word in every document gets 0."
+    back: "log10(n / df); a word in every document gets 0."
   - id: c3
     front: "scikit-learn default IDF"
     back: "ln((1 + n) / (1 + df)) + 1; a word in every document gets 1."

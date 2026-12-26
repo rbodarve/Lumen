@@ -12,14 +12,15 @@ objectives:
 sources:
   - {id: nu-ccmaclrl, scope: "6 - Naive Bayes/implementation/Spam_Filter_using_Naive_Bayes.ipynb (load, clean, split, TF-IDF features, MultinomialNB, accuracy, confusion matrix)"}
   - {id: nu-ccmaclrl, scope: "6 - Naive Bayes/implementation/Spam_Filter_using_the_Multinomial_Naive_Bayes_algorithm.ipynb (EDA, duplicates, split, preprocessing, alpha=0.1, balanced accuracy, precision, recall)"}
-  - {id: nu-ccmaclrl, scope: "6 - Naive Bayes/implementation/spam.csv"}
+  - {id: nu-ccmaclrl, scope: "6 - Naive Bayes/implementation/spam.csv (downloaded by both notebooks from the course's GitHub repository)"}
 verified: false
 ---
 # A spam filter with MultinomialNB: duplicates, alpha, the right metrics and what the model learned
 
 Both course spam notebooks use the same file, `spam.csv`: 5 572 SMS messages labelled ham (4 825) or spam (747). The notebooks
-download it from GitHub, but the course folder has a local copy. This lesson builds the filter, compares the two notebooks' choices,
-and finds a data problem only the second notebook handles.
+download it from the course's GitHub repository. Lumen's library does not include the file, so download it once if you want to run the
+code offline. This lesson builds the filter, compares the two notebooks' choices, and finds a data problem that the second notebook
+spots but does not fix.
 
 ## Loading
 
@@ -45,7 +46,7 @@ from sklearn.naive_bayes import MultinomialNB
 model = make_pipeline(TfidfVectorizer(stop_words="english", max_df=0.5), MultinomialNB())
 ```
 
-On its split, the test results are:
+On its split, with the raw message text as input, the test results are:
 
 | Features | Accuracy | Spam precision | Spam recall |
 |---|---|---|---|
@@ -53,7 +54,10 @@ On its split, the test results are:
 | TF-IDF, stop words removed (notebook 1) | 96.8% | 1.000 | 0.757 |
 | Plain counts (`CountVectorizer()`) | 98.3% | 0.957 | 0.913 |
 
-Accuracy alone hides the story. Notebook 1's settings never flag a real message as spam (precision 1.0), but they let a quarter of the
+The notebook first strips non-letters, removes stop words and stems. With that cleaning it reports 97.2% for TF-IDF (precision 0.994,
+recall 0.789) and 98.5% for counts (precision 0.962, recall 0.922). The pattern is the same.
+
+Accuracy alone hides the story. In the table, notebook 1's settings never flag a real message as spam (precision 1.0), but they let a quarter of the
 spam through. Counts catch 91% of spam at the cost of 9 false alarms in 1 454 real messages.
 
 Which matters more? A real message lost in the spam folder (false positive) usually costs more than one spam reaching the inbox.
@@ -65,18 +69,23 @@ The second notebook checks for duplicates first, and finds many. In the full fil
 one, typically chain messages and bulk spam. With the first notebook's random split, **169 of the 1 672 test messages** also appear
 word for word in the training set. The model is partly tested on messages it has already memorised.
 
-Drop duplicates **before** splitting:
+The second notebook builds a deduplicated frame, `df_no_dup`, but then splits the original `df`. So its duplicates stay in: 167 of its
+1 672 test messages also appear in its training set. It has a second slip. It cleans and stems the training text, but passes the test
+text to the vectorizer uncleaned. A training stem such as "crazi" can then never match "crazy" in a test message. A pipeline prevents
+this, because it applies the same steps to both.
+
+Drop duplicates **before** splitting, and split the frame you deduplicated:
 
 ```python
 dd = df.drop_duplicates(subset="text")      # 5 169 messages remain
 ```
 
-On the deduplicated data (70/30, `random_state=0`, as in the second notebook) with counts:
+On the deduplicated data (70/30, with the second notebook's `random_state=0`) and counts of the raw text:
 
 | alpha | Accuracy | Spam precision | Spam recall |
 |---|---|---|---|
 | 1.0 (default) | 98.3% | 0.974 | 0.900 |
-| 0.1 (notebook 2) | 98.5% | 0.965 | 0.919 |
+| 0.1 (notebook 2's value) | 98.5% | 0.965 | 0.919 |
 | 0.01 | 98.4% | 0.965 | 0.914 |
 
 The 5-fold cross-validated accuracy with alpha 1.0 is 98.4%. Here deduplication barely changed the score, but on other datasets
@@ -103,7 +112,8 @@ numbers and "www" survive only because the default tokeniser keeps them. Lesson 
 
 ## Overconfident probabilities
 
-The model is certain about almost everything. For 91.7% of test messages, P(spam) is below 0.01 or above 0.99. "Free entry! Win a
+The model is certain about almost everything. For 91.7% of test messages (1 422), P(spam) is below 0.01 or above 0.99. If those
+probabilities were right, fewer than 1 of the 1 422 decisions would be wrong. In fact 11 are. "Free entry! Win a
 prize now, call" gets 1.0000, and "Are we still on for lunch today?" gets 0.0001. That is the naive independence assumption at work:
 each correlated spam word is counted as separate evidence, so the evidence is over-counted. Use Naive Bayes' **ranking** and its class
 decisions. Do not read its probabilities as calibrated risks.

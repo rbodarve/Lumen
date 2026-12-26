@@ -9,7 +9,7 @@ questions:
     type: mcq
     prompt: "Why does Naive Bayes give 'Dear Friend' and 'Friend Dear' the same score?"
     choices:
-      - "It sorts words alphabetically"
+      - "It sorts the words alphabetically before looking up their scores"
       - "It multiplies per-word probabilities, ignoring order (bag of words)"
       - "Both messages are normal"
       - "Smoothing removes order"
@@ -20,7 +20,7 @@ questions:
     type: mcq
     prompt: "Without smoothing, why is 'Lunch Money Money Money' classified as normal?"
     choices:
-      - "Money is a normal word"
+      - "'Money' is more common in normal emails than in spam"
       - "P(Lunch | spam) = 0 makes the whole spam score 0"
       - "The prior for normal is larger"
       - "The message is too short"
@@ -50,7 +50,7 @@ questions:
     choices:
       - "Classification needs only the ranking of class scores to be right"
       - "It uses gradient descent"
-      - "Its probabilities are always calibrated"
+      - "Its probabilities are always calibrated, so errors cancel"
       - "It uses word order"
     answer: 0
     explain: "Distorted probabilities can still pick the right class."
