@@ -16,4 +16,4 @@ cards:
     back: "Variety: trees trained on different rows and features make different errors, which cancel in the vote."
   - id: c6
     front: "Fruit forest votes for (red, not round, 5)"
-    back: "apple 92, orange 6, cherry 2 out of 100 trees."
+    back: "apple 97, cherry 2, orange 1 out of 100 trees. In the deck's three trees: apple 2, cherry 1."

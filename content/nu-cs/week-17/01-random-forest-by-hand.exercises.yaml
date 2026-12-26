@@ -17,9 +17,9 @@ exercises:
         code: |
           import numpy as np
           rng = np.random.default_rng(0)
-          b = [student.bootstrap(7, rng).tolist() for _ in range(3)]
-          assert b == [[5, 4, 3, 1, 2, 0, 0], [0, 1, 5, 4, 6, 3, 4], [6, 5, 4, 3, 3, 6, 1]]
-          assert [student.out_of_bag(r, 7) for r in b] == [[6], [2], [0, 2]]
+          b = [student.bootstrap(10, rng).tolist() for _ in range(3)]
+          assert b == [[8, 6, 5, 2, 3, 0, 0, 0, 1, 8], [6, 9, 5, 6, 9, 7, 6, 5, 5, 9], [2, 8, 6, 0, 3, 8, 5, 0, 7, 7]]
+          assert [student.out_of_bag(r, 10) for r in b] == [[4, 7, 9], [0, 1, 2, 3, 4, 8], [1, 4, 9]]
     hints:
       - "`sorted(set(range(n)) - set(rows))`, converting NumPy ints with `int()` if needed."
     solution: |
@@ -55,8 +55,8 @@ exercises:
       - name: "the fruits"
         code: |
           import numpy as np
-          X = np.array([[1, 1, 1], [1, 0, 5], [0, 1, 6], [0, 1, 7], [1, 0, 7], [1, 0, 8], [1, 0, 9]])
-          y = np.array(["cherry", "apple", "orange", "orange", "apple", "apple", "apple"])
+          X = np.array([[1, 1, 1]] * 4 + [[1, 0, 5], [0, 1, 6], [0, 1, 7], [1, 0, 7], [1, 0, 8], [1, 0, 9]])
+          y = np.array(["cherry"] * 4 + ["apple", "orange", "orange", "apple", "apple", "apple"])
           v = student.forest_votes(X, y, np.array([1, 0, 5]))
           assert sum(v.values()) == 100
           assert student.forest_predict(v) == "apple" and v["apple"] >= 80

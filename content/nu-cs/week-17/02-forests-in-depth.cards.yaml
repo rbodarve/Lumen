@@ -4,7 +4,7 @@ cards:
     back: "Two trees disagree on 12.0% of the area; two forests on 6.4%. Disagreement is variance made visible."
   - id: c2
     front: "BaggingClassifier(max_samples=0.8)"
-    back: "Each tree trains on a bootstrap of 80% of the rows; predictions are combined by vote."
+    back: "Each tree trains on 0.8·N draws with replacement (about 55% of the distinct rows); predictions are combined by vote."
   - id: c3
     front: "Blobs, 5-fold CV"
     back: "Tree 0.893; bagging 0.923; random forest 0.920."

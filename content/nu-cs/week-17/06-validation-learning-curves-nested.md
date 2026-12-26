@@ -44,7 +44,7 @@ Read it like the deck's picture:
 - **Sweet spot: depth 3–5.** Validation peaks at depth 5 here.
 
 Do not read too much into the exact peak. Depths 3 to 8 all score between 0.926 and 0.938: a gap of one or two misclassified tumours
-in a fold of about 114 rows. With different folds the winner can move. The next section shows it moving to depth 4.
+in a fold of about 114 rows. The scores also vary by 0.02 to 0.03 from fold to fold. With different folds the winner can move. The next section shows it moving to depth 4.
 
 `sklearn.model_selection.validation_curve` builds the same table in one call.
 

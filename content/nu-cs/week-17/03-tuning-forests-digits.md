@@ -31,8 +31,8 @@ model = RandomForestClassifier(n_estimators=1000, random_state=0).fit(Xtrain, yt
 ```
 
 The default split holds out 25%: 450 test images. The notebook sets no `random_state` for the forest; with seed 0 the 1 000-tree
-forest reaches **97.8%** test accuracy and trains in about 3 seconds on one core. Week 14's tuned SVM reached 98.0%
-on its own split, so the two are in the same range.
+forest reaches **97.8%** test accuracy and trains in about 3 seconds on one core. On its own 450 test images, week 14's tuned SVM
+reached 98.0% and a default `SVC()` 98.7%, so all three are in the same range.
 
 ## Reading the report, and a swapped call
 
@@ -52,7 +52,7 @@ On this forest:
 | 8 | 0.978 | **0.938** | precision 0.938, recall 0.978 |
 
 The correct reading: the forest misses about 6% of real eights (lowest recall of all ten digits), while almost everything it calls an
-eight is one. The swapped report would put the weakness on the wrong side. The notebook's confusion matrix, `confusion_matrix(ytest,
+eight is one. The swapped report, which is what the notebook's saved output shows, puts the weakness on the wrong side. The notebook's confusion matrix, `confusion_matrix(ytest,
 ypred)`, has the arguments in the right order; its heatmap then transposes the matrix (`mat.T`) and labels the axes to match. Week 12
 met the same argument-order trap.
 
@@ -67,7 +67,7 @@ Test accuracy against the number of trees (same split, seed 0):
 | 100 | 0.976 |
 | 1 000 | 0.978 |
 
-One tree is a weak 78%. Ten trees jump to 94%. After 100 the curve is nearly flat: the extra 900 trees add 0.2 points and ten times the
+One tree is a weak 78%. Ten trees jump to 94%. After 100 the curve is nearly flat: the extra 900 trees add 0.2 points (one image of 450) and ten times the
 training time. More trees never hurt accuracy in expectation; they only cost time and memory. A practical rule is to raise
 `n_estimators` until the out-of-bag or validation score stops moving.
 
@@ -80,6 +80,7 @@ training images only) and by test score:
 |:--|--:|--:|--:|
 | "sqrt" (default) | 8 | 0.971 | 0.982 |
 | "log2" | 6 | 0.971 | 0.978 |
+| 0.3 | 19 | 0.968 | 0.969 |
 | 0.5 | 32 | 0.961 | 0.967 |
 | None (all = bagging) | 64 | 0.936 | 0.956 |
 
@@ -87,7 +88,7 @@ Using all 64 features turns the forest into plain bagging, and it is the worst s
 most trees choose the same strong pixels near the root and make similar mistakes. Restricting each node to 8 random pixels forces
 variety. This is the decorrelation that the blobs (two features) could not show.
 
-The OOB scores rank the four settings in the same order as the test set ("sqrt" and "log2" tie on OOB). That is the point of
+The OOB scores rank the five settings in the same order as the test set ("sqrt" and "log2" tie on OOB). That is the point of
 OOB: it lets you tune without
 touching the test images.
 

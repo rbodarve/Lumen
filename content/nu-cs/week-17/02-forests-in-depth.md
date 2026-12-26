@@ -16,8 +16,9 @@ verified: false
 # Forests in depth: overfitting trees, bagging and forest regression
 
 The course's "In Depth: Decision Trees and Random Forests" notebook (from Jake VanderPlas's *Python Data Science Handbook*) makes the
-case for forests with pictures. Its plotting helper (`helpers_05_08`) lives in an online appendix, so its figures do not run offline.
-This lesson replaces the pictures with numbers you can reproduce.
+case for forests with pictures. Three of its figures are web images, and its two interactive plots need a helper file (`helpers_05_08`)
+from an online appendix. Its first cell also fails today: Matplotlib 3.8 removed the style name `seaborn-whitegrid`
+(use `seaborn-v0_8-whitegrid`). This lesson replaces the pictures with numbers you can reproduce.
 
 ## One tree on four blobs
 
@@ -60,7 +61,9 @@ bag = BaggingClassifier(DecisionTreeClassifier(), n_estimators=100, max_samples=
 forest = RandomForestClassifier(n_estimators=100, random_state=0)
 ```
 
-`max_samples=0.8` gives each tree a bootstrap of 80% of the rows. Five-fold stratified cross-validation on the blobs:
+`max_samples=0.8` gives each tree 240 draws from the 300 rows. The draws are with replacement by default, so a tree sees only about 55%
+of the distinct rows, not the 80% that the notebook's text suggests. The notebook also says that in a random forest all the data
+contributes to every tree. scikit-learn's default forest bootstraps too, so each tree misses about 37% of the rows. Five-fold stratified cross-validation on the blobs:
 
 | model | accuracy |
 |:--|:--|
@@ -110,7 +113,7 @@ predictions outside the training range, a model with a functional form (a linear
 
 ## Common mistakes
 
-- Running the notebook's `visualize_classifier` without the helper file. Plot with `DecisionBoundaryDisplay.from_estimator`
-  from `sklearn.inspection` instead.
+- Writing your own boundary-plotting function, as the notebook does with `visualize_classifier`.
+  `DecisionBoundaryDisplay.from_estimator` from `sklearn.inspection` does it in one line.
 - Expecting feature sampling to help with two features.
 - Using a forest to forecast beyond the range of the training data.

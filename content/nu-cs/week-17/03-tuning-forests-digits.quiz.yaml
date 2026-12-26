@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "On the digits forest, digit 8 has precision 0.978 and recall 0.938. What does that mean?"
     choices:
-      - "The forest calls many non-eights an eight"
+      - "The forest calls many other digits an eight, but it finds almost all real eights"
       - "The forest misses about 6% of real eights; almost everything it calls an eight is one"
-      - "The forest is overfitting eights"
-      - "Eights are the most common class"
+      - "The forest overfits eights: it does better on training than on test"
+      - "Eights are the most common class in the test set"
     answer: 1
     explain: "Recall divides by true counts; precision divides by predicted counts."
 
@@ -42,10 +42,10 @@ questions:
     type: mcq
     prompt: "Which max_features setting turns a random forest into plain bagging?"
     choices:
-      - "\"sqrt\""
-      - "\"log2\""
+      - "\"sqrt\" (8 of 64 features)"
+      - "\"log2\" (6 of 64 features)"
       - "None (all features)"
-      - "0.5"
+      - "0.5 (32 of 64 features)"
     answer: 2
     explain: "With every feature available, trees pick the same strong pixels and their errors correlate. On the digits it scored 0.936 OOB, the worst."
 

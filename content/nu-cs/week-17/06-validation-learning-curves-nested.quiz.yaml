@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "A tree with unlimited depth scores 1.000 train and 0.926 validation. A depth-1 stump scores 0.927 and 0.896. Which is which?"
     choices:
-      - "Both underfit"
+      - "Both underfit (high bias), because neither reaches 0.95 on validation"
       - "Unlimited depth overfits (high variance); the stump underfits (high bias)"
-      - "Unlimited depth underfits; the stump overfits"
-      - "Both are at the sweet spot"
+      - "Unlimited depth underfits (high bias); the stump overfits (high variance)"
+      - "Both are at the sweet spot, because the validation scores are close"
     answer: 1
     explain: "A big train/validation gap means variance; two low, close scores mean bias."
 
@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "Why is GridSearchCV's best_score_ in general an optimistic estimate?"
     choices:
-      - "It is computed on the training folds"
+      - "It is computed on the same training folds that each model was fitted on"
       - "It is the maximum of several noisy scores, so it tends to pick one that got lucky"
-      - "It ignores the last fold"
-      - "It uses the test set"
+      - "It ignores the last fold, so it is based on fewer rows"
+      - "It is computed on the held-out test set"
     answer: 1
     explain: "The more settings you try, the larger this selection bias can be."
 
@@ -42,10 +42,10 @@ questions:
     type: mcq
     prompt: "In nested cross-validation, what does the inner loop do?"
     choices:
-      - "Scores the final model on the test set"
+      - "Scores the final model once on the held-out test set"
       - "Tunes the hyperparameters on each outer training part"
-      - "Shuffles the data"
-      - "Refits on all data"
+      - "Shuffles the data again before each outer fold"
+      - "Refits the best model on all of the data"
     answer: 1
     explain: "The outer loop then scores each tuned model on a fold the inner search never saw."
 

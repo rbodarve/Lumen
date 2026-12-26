@@ -16,10 +16,10 @@ questions:
     type: mcq
     prompt: "Iris is sorted by class. Why does KFold(3) without shuffling score 0 with a linear SVM?"
     choices:
-      - "Three folds are too few for any model"
+      - "Three folds are too few for any model to learn from"
       - "Each test fold is one whole class that the model never saw in training"
-      - "The SVM needs scaled data"
-      - "KFold drops the last fold"
+      - "The linear SVM fails because the features are not scaled"
+      - "KFold drops the last fold when the data is sorted"
     answer: 1
     explain: "A model cannot predict a class absent from its training data."
 
@@ -27,10 +27,10 @@ questions:
     type: mcq
     prompt: "What does cv=5 mean for a classifier in cross_val_score?"
     choices:
-      - "KFold(5) in order"
-      - "KFold(5, shuffle=True)"
+      - "KFold(5) in order: each fold is one consecutive block"
+      - "KFold(5, shuffle=True) with a random seed"
       - "StratifiedKFold(5): each fold keeps the class proportions"
-      - "Five random 80/20 splits"
+      - "Five random 80/20 splits that may overlap"
     answer: 2
     explain: "For a regressor it means plain KFold(5) without shuffling."
 
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "The notebook passes random_state=42 to SVC(kernel='linear'). What effect does it have?"
     choices:
-      - "It fixes the train/test split"
-      - "It fixes the folds"
+      - "It fixes the train/test split, so the scores repeat"
+      - "It fixes the five folds that cross_val_score uses"
       - "None: SVC uses it only when probability=True"
-      - "It makes the SVM converge faster"
+      - "It makes the SVM converge to a better solution"
     answer: 2
     explain: "Seeds that do nothing give false confidence in reproducibility."
 

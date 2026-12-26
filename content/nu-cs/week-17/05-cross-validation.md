@@ -40,7 +40,7 @@ the other k − 1 folds train a fresh model. The k scores are then summarised, u
 ```
 
 Every row is tested exactly once and trains the model in the other k − 1 rounds. The deck's fruit example uses five blocks of the
-fruit table; its illustrative round accuracies of 95, 100, 90, 90 and 100% average to **95%**. The deck notes that there is no rule for
+fruit table; its illustrative round accuracies of 95, 100, 90, 90 and 100% average to **95%**. (They are invented numbers: with two test fruits per round, only 0, 50 or 100% is possible.) The deck notes that there is no rule for
 k: two blocks give two-fold cross-validation. In practice 5 or 10 are the usual choices.
 
 The notebook's call:
@@ -64,11 +64,15 @@ Iris is stored sorted by class: 50 setosa, then 50 versicolor, then 50 virginica
 |:--|:--|--:|
 | `KFold(5)` (in order) | 1, 1, 0.867, 1, 0.867 | 0.947 |
 | `KFold(3)` (in order) | 0, 0, 0 | **0.000** |
-| `KFold(5, shuffle=True, random_state=0)` | | 0.98 |
+| `KFold(5, shuffle=True, random_state=0)` | 1, 0.967, 1, 1, 0.933 | 0.98 |
 | `cv=5` (stratified, the default for classifiers) | 0.967, 1, 0.967, 0.967, 1 | 0.98 |
 
 With three ordered folds, each test fold is one whole class that the model never saw in training. It cannot predict a class it was
 never shown, so every prediction is wrong. With five ordered folds, the damage is smaller but still real: 0.947 instead of 0.98.
+
+The deck's own two-fold example falls into this trap. Its table is sorted too: rows 0–3 are cherries. Train on the first five fruits
+and the model never sees an orange. Train on the last five and it never sees a cherry. A linear SVM scores 0.6 and 0.2 on the two
+halves.
 
 `cv=5` was safe because, for a classifier, scikit-learn turns an integer `cv` into **StratifiedKFold**: each fold keeps the class
 proportions of the whole set (here 10 rows of each class per fold). For a regressor the same integer means plain `KFold`

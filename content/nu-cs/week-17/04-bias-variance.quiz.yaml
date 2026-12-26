@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "In the deck's terms, why does the straight line have high bias?"
     choices:
-      - "It fits the training set perfectly"
+      - "It fits the training set perfectly, so it follows the noise as well as the arc"
       - "It cannot bend to follow the arc of the true relationship, however well it is fitted"
       - "Its test error differs a lot from its training error"
-      - "It uses too many features"
+      - "It uses more features than the data can support"
     answer: 1
     explain: "Bias is the inability to capture the true relationship."
 
@@ -14,29 +14,29 @@ questions:
     type: mcq
     prompt: "Formally, what is a model's variance at an input x?"
     choices:
-      - "The noise in the data at x"
+      - "The amount of random noise in the measured targets of the rows near x"
       - "How much its predictions at x spread when it is retrained on different training sets"
-      - "The gap between its prediction and the truth"
-      - "Its training error"
+      - "The gap between its average prediction and the truth at x"
+      - "Its error on the training points that lie nearest to x"
     answer: 1
     explain: "The deck's train-vs-test gap is a symptom of this spread."
 
   - id: q3
     type: short
-    prompt: "In the simulation, degree 3 has bias² 0.001, variance 0.055 and noise 0.25. What is the expected test MSE? Give 3 decimals."
-    answer: ["0.306"]
-    explain: "bias² + variance + noise; the measured test MSE was 0.304."
+    prompt: "In the simulation, degree 2 has bias² 0.003, variance 0.028 and noise 0.25. What is the expected test MSE? Give 3 decimals."
+    answer: ["0.281"]
+    explain: "bias² + variance + noise; the measured test MSE was 0.280."
 
   - id: q4
     type: mcq
-    prompt: "Training MSE falls from 0.854 (degree 1) to 0.152 (degree 7). What does that tell you about the best degree?"
+    prompt: "Training MSE falls from 1.074 (degree 1) to 0.087 (degree 12). What does that tell you about the best degree?"
     choices:
-      - "Degree 7 is best"
+      - "Degree 12 is best, because it has the lowest error of all the degrees"
       - "Nothing: training error always falls with flexibility; use test or validation error"
-      - "Degree 1 is best"
-      - "The data has no noise"
+      - "Degree 1 is best, because it cannot overfit the training data"
+      - "The data has no noise, because the error is almost zero"
     answer: 1
-    explain: "Test error is lowest at degree 3."
+    explain: "Test error is lowest at degree 2."
 
   - id: q5
     type: multi
@@ -49,9 +49,9 @@ questions:
     type: mcq
     prompt: "Will a million training points fix a straight line's bias on the arc?"
     choices:
-      - "Yes, more data fixes everything"
+      - "Yes: with enough data, any model converges to the truth"
       - "No: more data lowers variance, but a line still cannot bend"
-      - "Only with feature scaling"
-      - "Only on the test set"
+      - "Yes, but only if the features are scaled first"
+      - "Only on the test set, not on the training set"
     answer: 1
     explain: "Fix bias with a more flexible model or better features."
