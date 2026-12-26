@@ -69,7 +69,7 @@ R² stay **exactly the same**. So why scale?
   "how much does area matter vs bedrooms" on a common footing. Raw coefficients depend on units (m² vs number of rooms).
 - **Regularisation** (ridge, lasso) penalises coefficient size, so unscaled columns are penalised unequally (lesson w08-05).
 - **Gradient descent** converges much faster on scaled features (lesson w07-06).
-- **Distance-based models** such as KNN and k-means need it (week 6-7).
+- **Distance-based models** such as KNN and k-means need it (weeks 6-7).
 
 ## Everything in one pipeline
 
@@ -90,8 +90,8 @@ prep = ColumnTransformer([
 model = make_pipeline(prep, LinearRegression()).fit(X_train, y_train)
 ```
 
-Now the raw DataFrame goes in, and new houses are prepared exactly like the training data, including categories handled by the fitted
-encoder.
+Now the raw DataFrame goes in, and new houses are prepared exactly like the training data, with the same dummy columns.
+A category that was not in the training data raises an error, unless you set `OneHotEncoder(handle_unknown="ignore")`.
 
 ## Summary
 

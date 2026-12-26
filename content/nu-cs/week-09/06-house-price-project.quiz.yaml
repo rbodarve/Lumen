@@ -3,17 +3,21 @@ questions:
     type: mcq
     prompt: "Why split off the test set before exploring the data?"
     choices:
-      - "It makes plots faster"
-      - "So no decision (outlier bounds, features, model choice) is influenced by the test data, keeping the test score honest"
-      - "scikit-learn requires it"
-      - "The test set must be explored separately"
+      - "It makes the plots faster to draw"
+      - "So that no decision is influenced by the test data, which keeps the test score honest"
+      - "scikit-learn refuses to split data that was already plotted"
+      - "So that the test set can be explored separately with its own outlier bounds"
     answer: 1
     explain: "Every peek makes the final estimate a little optimistic."
 
   - id: q2
     type: mcq
     prompt: "Three models have CV RMSE 0.1835, 0.1835 and 0.1834 (± 0.010). What should you conclude?"
-    choices: ["Lasso is clearly best", "They are equivalent within noise; choose the simplest or most stable", "OLS is overfitting", "Use training R² to break the tie"]
+    choices:
+      - "Lasso is clearly best, because its RMSE is the lowest"
+      - "They are equivalent within noise; choose the simplest or most stable"
+      - "OLS is overfitting, because its RMSE is above that of lasso"
+      - "Use training R² to break the tie"
     answer: 1
     explain: "Differences far below the spread mean nothing."
 
@@ -26,7 +30,11 @@ questions:
   - id: q4
     type: mcq
     prompt: "What does `final[0].get_feature_names_out()` give in a make_pipeline(ColumnTransformer, Ridge) model?"
-    choices: ["The original column names", "The names of the transformed columns, e.g. num__area and cat__airconditioning_yes", "The coefficients", "The test predictions"]
+    choices:
+      - "The names of the original DataFrame columns, such as area and airconditioning"
+      - "The names of the transformed columns, e.g. num__area and cat__airconditioning_yes"
+      - "The coefficients, sorted by size"
+      - "The test predictions"
     answer: 1
     explain: "Use them to label coef_."
 
@@ -34,12 +42,12 @@ questions:
     type: mcq
     prompt: "Which statement about the air-conditioning coefficient is justified?"
     choices:
-      - "Installing air conditioning raises a house's price by 15%"
-      - "In this data, houses with air conditioning are priced about 15% higher than comparable houses without, holding the other features fixed"
+      - "Installing air conditioning would raise the price of a given house by about 15%"
+      - "In this data, houses with it are priced about 15% higher than comparable houses without it"
       - "Air conditioning causes higher prices"
       - "Air conditioning is the most important feature"
     answer: 1
-    explain: "Regression on observational data shows associations."
+    explain: "Regression on observational data shows associations, here with the other features held fixed."
 
   - id: q6
     type: mcq

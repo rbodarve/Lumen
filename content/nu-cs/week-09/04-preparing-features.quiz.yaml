@@ -29,7 +29,11 @@ questions:
   - id: q5
     type: mcq
     prompt: "After get_dummies and concat, `fit` fails with \"could not convert string to float: 'furnished'\". What was forgotten?"
-    choices: ["Scaling", "Dropping the original text column", "drop_first", "Splitting the data"]
+    choices:
+      - "Scaling the numeric columns"
+      - "Dropping the original text column"
+      - "Setting drop_first=True"
+      - "Splitting the data before encoding"
     answer: 1
     explain: "The notebook drops the categorical columns after creating the dummies."
 
@@ -39,7 +43,7 @@ questions:
     choices:
       - "Raw coefficients depend on units; standardised ones are effects per standard deviation"
       - "It makes all coefficients positive"
-      - "It removes multicollinearity"
-      - "It raises R²"
+      - "It removes multicollinearity, so each coefficient becomes independent"
+      - "It raises R², so the coefficients become more reliable"
     answer: 0
     explain: "Then 'area vs bedrooms' is compared on a common footing."

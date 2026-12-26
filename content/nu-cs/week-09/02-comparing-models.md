@@ -49,8 +49,8 @@ of the two deserves the credit.
 
 ## The trap: judging models on their training data
 
-The notebook tests each model "using the same input data" it was trained on. On training data, a model with more predictors can never have
-a lower R² (lesson w08-06). So this comparison always favours the biggest model, even when the extra predictor (here, gas price) is
+The notebook tests each model "using the same input data" it was trained on. On training data, adding a predictor to a model can never
+lower its R² (lesson w08-06). So this comparison always favours the biggest model, even when the extra predictor (here, gas price) is
 useless. Better measures:
 
 - **Adjusted R²** penalises extra predictors. It is cheap and works on training data.
@@ -80,6 +80,7 @@ On simulated delivery data (60 trips; travel time depends on miles and deliverie
 | gas | 0.008 | 1.246 |
 | miles, deliveries | 0.926 | **0.341** |
 | miles, gas | 0.919 | 0.353 |
+| deliveries, gas | 0.843 | 0.509 |
 | miles, deliveries, gas | **0.926** (highest) | 0.343 |
 
 Training R² ranks the three-predictor model first, although gas is pure noise. Cross-validation ranks miles + deliveries first. Miles

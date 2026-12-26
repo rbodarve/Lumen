@@ -8,7 +8,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "You call `sm.OLS(y, df[[\"miles\"]]).fit()` without add_constant. What happens?"
-    choices: ["An error", "The model is forced through the origin (no intercept)", "statsmodels adds an intercept anyway", "It fits a quadratic"]
+    choices:
+      - "It raises an error about a missing constant"
+      - "The model is forced through the origin (no intercept)"
+      - "statsmodels adds an intercept anyway, named const"
+      - "It fits a quadratic"
     answer: 1
     explain: "statsmodels uses exactly the columns you give it."
 
@@ -28,9 +32,9 @@ questions:
     prompt: "Why does comparing models by training R² always favour the model with the most predictors?"
     choices:
       - "Training R² never falls when predictors are added"
-      - "Bigger models are always better"
-      - "R² ignores the intercept"
-      - "It doesn't"
+      - "More predictors always give better predictions on new data"
+      - "R² ignores the intercept, which bigger models need"
+      - "R² adds a bonus for each predictor"
     answer: 0
     explain: "Use adjusted R² or cross-validated error."
 
@@ -44,6 +48,10 @@ questions:
   - id: q6
     type: mcq
     prompt: "Two models have CV RMSE 0.341 (two predictors) and 0.350 (one predictor). Which principle helps decide?"
-    choices: ["Always take the lowest number", "Prefer the simpler model when scores are within noise", "Take the one with more predictors", "Use training R² instead"]
+    choices:
+      - "Always take the lowest number"
+      - "Prefer the simpler model when scores are within noise"
+      - "Take the one with more predictors, as it uses more data"
+      - "Use training R² to decide instead"
     answer: 1
     explain: "Fewer predictors are cheaper, easier to explain and less fragile."

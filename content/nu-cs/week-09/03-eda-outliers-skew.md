@@ -61,7 +61,8 @@ It applies the rule to price, then to area. The rule is a convention, not a law.
 | a genuine but rare case (a mansion) | keep it if the model must handle such cases; otherwise remove it and **state** that the model covers only the normal range |
 | a heavy-tailed variable | transform it (below) instead of deleting the tail |
 
-Two cautions. Removing rows changes what the model has seen, so it will be unreliable for houses like the removed ones. And filter with
+Two cautions. Removing rows changes what the model has seen, so it will be unreliable for houses like the removed ones. If you filter
+the test set too, the test score describes only houses inside the bounds, so say that in the report. And filter with
 statistics from the **training** data only. Computing quartiles on the full dataset before splitting is a mild form of leakage (lesson
 w06-06).
 
@@ -80,6 +81,8 @@ price_pred = np.expm1(model.predict(X_test))      # back to pesos
 - On the log scale the distribution is far more symmetric, and errors become **relative**. A coefficient now means "a one-unit change in x
   multiplies the price by about $e^{w}$". For small w, that is about a $100w$ % change.
 - **Always convert predictions back** before reporting RMSE in pesos. An RMSE computed on log-prices is not comparable with one computed on prices.
+- The converted prediction estimates the **median** price for such houses, not the mean. For a right-skewed price the mean is higher, so
+  a sum of many predictions comes out too low.
 
 ## Categorical predictors: grouped box plots
 

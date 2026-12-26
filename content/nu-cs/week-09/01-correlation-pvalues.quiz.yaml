@@ -8,11 +8,11 @@ questions:
 
   - id: q2
     type: mcq
-    prompt: "pearsonr returns r = 0.03 and p = 0.002 for 10 000 points. What is the best reading?"
+    prompt: "pearsonr returns r = 0.03 and p = 0.003 for 10 000 points. What is the best reading?"
     choices:
-      - "A strong, important relation"
+      - "A strong relation, because p is far below 0.05"
       - "Very unlikely to be pure chance, but far too weak to help prediction"
-      - "There is a 0.2% chance the relation is real"
+      - "A 0.3% chance that the relation is real, so it should be ignored"
       - "The data is wrong"
     answer: 1
     explain: "Significance and strength are different things."
@@ -21,10 +21,10 @@ questions:
     type: mcq
     prompt: "What does the p-value from pearsonr measure?"
     choices:
-      - "The probability that the correlation is real"
+      - "The probability that the correlation in the population is real, from 0 to 1"
       - "How likely a correlation at least this strong would be if the true correlation were 0"
       - "The strength of the relation"
-      - "The slope of the regression line"
+      - "The slope of the regression line, after removing units"
     answer: 1
     explain: "It assumes no relation and asks how surprising the data is."
 
@@ -38,12 +38,12 @@ questions:
     type: mcq
     prompt: "Miles travelled and number of deliveries correlate at r = 0.9. Why does this matter for a model of travel time?"
     choices:
-      - "It doesn't"
-      - "They carry overlapping information; using both causes multicollinearity and unstable coefficients"
-      - "One of them must be wrong"
-      - "It proves miles cause deliveries"
+      - "It does not matter; predictors only need to correlate with the target"
+      - "They carry overlapping information, so using both makes the coefficients unstable"
+      - "One of the two columns must have been recorded wrongly and should be checked"
+      - "It proves that more miles cause more deliveries"
     answer: 1
-    explain: "The notebook calls this out as multicollinearity."
+    explain: "This is multicollinearity; the notebook points it out."
 
   - id: q6
     type: mcq

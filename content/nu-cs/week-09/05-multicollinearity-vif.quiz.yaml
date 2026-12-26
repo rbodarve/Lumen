@@ -8,7 +8,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "What does multicollinearity mostly harm?"
-    choices: ["Predictions on similar data", "Interpretation of individual coefficients", "The intercept only", "Training speed only"]
+    choices:
+      - "Predictions on similar new data"
+      - "Interpretation of individual coefficients"
+      - "The intercept only"
+      - "The fit on the training data itself"
     answer: 1
     explain: "Coefficients become unstable and their standard errors grow."
 
@@ -17,9 +21,9 @@ questions:
     prompt: "Why can VIF find problems a correlation heat map misses?"
     choices:
       - "VIF uses more decimal places"
-      - "A predictor can be explained by a combination of several others while no single pair is strongly correlated"
-      - "Heat maps ignore the target"
-      - "VIF works on categorical data"
+      - "Several predictors together can explain one, even if no single pair is strongly correlated"
+      - "VIF uses the target, while a heat map of the predictors ignores it completely"
+      - "VIF also works on categorical data without encoding"
     answer: 1
     explain: "The heat map shows pairs only."
 

@@ -8,7 +8,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "A house's area is recorded as 1 m². What should you do?"
-    choices: ["Keep it; it is real data", "Treat it as a data-entry error: fix or remove it", "Log-transform it", "Double it"]
+    choices:
+      - "Keep it; the model should learn from rare houses too"
+      - "Treat it as a data-entry error: fix or remove it"
+      - "Log-transform the whole column to pull it closer"
+      - "Replace it with the largest area"
     answer: 1
     explain: "Impossible values are errors, not rare cases."
 
@@ -16,10 +20,10 @@ questions:
     type: mcq
     prompt: "Why model log(price) instead of price for right-skewed prices?"
     choices:
-      - "Logs are faster to compute"
-      - "It makes the distribution more symmetric and errors relative, so expensive houses do not dominate the SSE"
-      - "It removes outliers"
-      - "scikit-learn requires it"
+      - "Logs make the closed-form calculation faster"
+      - "It makes prices more symmetric and errors relative, so expensive houses do not dominate"
+      - "It removes every outlier, so the IQR rule is no longer needed for the price"
+      - "scikit-learn requires a target that is close to normal"
     answer: 1
     explain: "It often also removes the funnel in the residual plot."
 
@@ -27,9 +31,9 @@ questions:
     type: mcq
     prompt: "You trained on log1p(price). How do you report RMSE in pesos?"
     choices:
-      - "Compute RMSE on the log predictions"
+      - "Compute RMSE on the log predictions, then apply expm1 to that number"
       - "Convert predictions with expm1, then compute RMSE against the true prices"
-      - "Multiply the log RMSE by 1 000"
+      - "Multiply the RMSE of the log predictions by 1 000"
       - "It cannot be done"
     answer: 1
     explain: "Errors on the log scale are not comparable with errors in pesos."
@@ -37,7 +41,11 @@ questions:
   - id: q5
     type: mcq
     prompt: "In a box plot, what does the box itself show?"
-    choices: ["The full range", "The middle 50% of values, from Q1 to Q3", "Mean ± one standard deviation", "The outliers"]
+    choices:
+      - "The full range, from minimum to maximum"
+      - "The middle 50% of values, from Q1 to Q3"
+      - "Mean ± one standard deviation"
+      - "The outliers"
     answer: 1
     explain: "The line inside is the median."
 
@@ -45,9 +53,9 @@ questions:
     type: mcq
     prompt: "Why compute the IQR bounds on the training data only?"
     choices:
-      - "It is faster"
+      - "It is faster, and the bounds come out the same"
       - "Using the full dataset lets test-set statistics influence training: a mild leakage"
-      - "The test set has no outliers"
-      - "Quantiles need at least 1 000 rows"
+      - "The test set cannot contain outliers"
+      - "The test set is too small for its quartiles to be computed reliably at all"
     answer: 1
     explain: "Every preprocessing statistic should come from training data."
