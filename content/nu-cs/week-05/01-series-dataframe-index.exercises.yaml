@@ -42,9 +42,6 @@ exercises:
       - "`stock[stock < limit].index.tolist()`."
     solution: |
       ```python
-      import pandas as pd
-
-
       def total_stock(a, b):
           return a.add(b, fill_value=0).astype(int)
 
@@ -97,9 +94,6 @@ exercises:
       - "`out = df.copy()` first, then add the column to `out`."
     solution: |
       ```python
-      import pandas as pd
-
-
       def oldest_name(df):
           return df.loc[df["age"].idxmax(), "name"]
 

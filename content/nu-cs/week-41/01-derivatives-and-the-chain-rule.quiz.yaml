@@ -38,7 +38,7 @@ questions:
       - "f′·g − f·g′"
       - "(f′·g − f·g′) / g²"
     answer: 0
-    explain: "The product rule; the last option is the quotient rule."
+    explain: "The product rule. (f′·g − f·g′) / g² is the quotient rule."
   - id: q5
     type: short
     prompt: "For y = weight², what is dy/dweight at weight = 3?"

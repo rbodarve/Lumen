@@ -44,8 +44,6 @@ exercises:
       - "`fillna(s)` puts each country's first total in place of the NaN."
     solution: |
       ```python
-      import pandas as pd
-
       def daily_new(df):
           s = df.groupby(['Country/Region', 'Date'])['Confirmed'].sum().sort_index()
           return s.groupby(level=0).diff().fillna(s).sort_index()

@@ -75,7 +75,6 @@ exercises:
     checks:
       - name: "toy-data model b = 5.00, w = −3.98"
         code: |
-          import numpy as np
           assert abs(student.boundary(4.99842, -3.98384) - 1.25467) < 1e-4
           assert abs(student.prob(4.99842, -3.98384, student.boundary(4.99842, -3.98384)) - 0.5) < 1e-9
           assert abs(student.prob(0, 1, 2) - 0.880797) < 1e-6

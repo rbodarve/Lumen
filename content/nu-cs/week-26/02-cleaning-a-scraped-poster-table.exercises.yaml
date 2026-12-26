@@ -24,7 +24,7 @@ exercises:
           assert list(out.index) == [0, 1, 2, 4]
       - name: "the input is not changed"
         code: |
-          import numpy as np, pandas as pd
+          import pandas as pd
           df = pd.DataFrame({"Slug": list("ab"), "Poster": ["x.jpg", "X.jpg"]})
           student.dedupe_posters(df)
           assert len(df) == 2

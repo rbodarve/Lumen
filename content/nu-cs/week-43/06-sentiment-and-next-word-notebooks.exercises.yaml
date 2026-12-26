@@ -17,7 +17,6 @@ exercises:
     checks:
       - name: "prefixes, pre-padded"
         code: |
-          import numpy as np
           xs, labels = student.make_pairs([[5, 9, 2, 7], [4, 6]])
           assert xs.tolist() == [[0, 0, 5], [0, 5, 9], [5, 9, 2], [0, 0, 4]]
           assert labels.tolist() == [9, 2, 7, 6]

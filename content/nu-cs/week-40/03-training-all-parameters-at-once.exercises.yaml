@@ -29,7 +29,6 @@ exercises:
     checks:
       - name: "seed 4 fits the three points"
         code: |
-          import numpy as np
           p, ssr = student.train(4)
           assert ssr < 1e-3, ssr
           assert abs(ssr - ((student.Y - student.forward(p, student.X)) ** 2).sum()) < 1e-9

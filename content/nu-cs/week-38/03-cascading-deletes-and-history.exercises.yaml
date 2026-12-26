@@ -106,12 +106,15 @@ exercises:
       - "Keep a work list of (table, id) pairs; for each, find CASCADE children whose parent matches."
     solution: |
       ```python
+      from collections import Counter
+
+
       def cascade_count(fks, start):
-          counts = {}
+          counts = Counter()
           todo = [start]
           while todo:
               table, rid = todo.pop()
-              counts[table] = counts.get(table, 0) + 1
+              counts[table] += 1
               for child, parent, rule in fks:
                   if parent == table and rule == "CASCADE":
                       todo += [(child["table"], cid) for cid, pid in child["rows"] if pid == rid]

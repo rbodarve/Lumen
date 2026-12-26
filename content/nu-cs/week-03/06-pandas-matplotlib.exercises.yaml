@@ -54,9 +54,6 @@ exercises:
       - "`{k: float(v) for k, v in df.groupby(\"dept\")[\"pay\"].sum().items()}`."
     solution: |
       ```python
-      import pandas as pd
-
-
       def clean(df):
           out = df.copy()
           out["hours"] = out["hours"].fillna(out["hours"].median())

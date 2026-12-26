@@ -39,8 +39,6 @@ exercises:
       - "`sort_values(['shrunk', 'games'], ascending=[False, False])` sorts by two columns."
     solution: |
       ```python
-      import pandas as pd
-
       def hero_table(df, prior_games=10):
           t = df.groupby('hero_name')['win'].agg(games='count', wins='sum')
           t['shrunk'] = (t['wins'] + prior_games / 2) / (t['games'] + prior_games)

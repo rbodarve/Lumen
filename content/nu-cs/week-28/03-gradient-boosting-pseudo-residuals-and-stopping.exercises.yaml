@@ -20,7 +20,6 @@ exercises:
           assert np.allclose(student.pseudo_residuals(y, F, "squared"), y - y.mean())
       - name: "absolute error gives signs"
         code: |
-          import numpy as np
           r = student.pseudo_residuals([1, 5, 3], [3, 3, 3], "absolute")
           assert list(r) == [-1, 1, 0]
       - name: "log loss gives label minus probability"

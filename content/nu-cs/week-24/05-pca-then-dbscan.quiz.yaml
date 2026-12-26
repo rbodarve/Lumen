@@ -36,7 +36,7 @@ questions:
       - "A point with at least min_samples neighbours within eps"
       - "The point that is the farthest from its cluster centre"
     answer: 0
-    explain: "That is noise. The second choice describes a border point, the third a core point."
+    explain: "That is noise. A point within eps of a core point but not core itself is a border point. A point with at least min_samples neighbours is a core point."
 
   - id: q5
     type: mcq

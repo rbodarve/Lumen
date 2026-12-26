@@ -33,6 +33,7 @@ exercises:
     solution: |
       ```python
       import itertools
+      from collections import Counter
 
 
       def run_schedule(schedule, start=0):
@@ -49,7 +50,7 @@ exercises:
 
       def count_outcomes():
           ops = ["read", "add", "write"]
-          counts = {}
+          counts = Counter()
           for pos in itertools.combinations(range(6), 3):
               sched, ia, ib = [], 0, 0
               for i in range(6):
@@ -59,8 +60,7 @@ exercises:
                   else:
                       sched.append(("B", ops[ib]))
                       ib += 1
-              v = run_schedule(sched)
-              counts[v] = counts.get(v, 0) + 1
+              counts[run_schedule(sched)] += 1
           return counts
       ```
 

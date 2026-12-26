@@ -85,9 +85,6 @@ exercises:
       - "`fill = title.map(medians).fillna(overall)`; `out[\"Age\"] = out[\"Age\"].fillna(fill)`."
     solution: |
       ```python
-      import pandas as pd
-
-
       def impute_age_by_title(train, test):
           def title(df):
               return df["Name"].str.extract(r",\s*([^.]+)\.")[0]

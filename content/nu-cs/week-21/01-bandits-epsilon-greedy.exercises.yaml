@@ -17,7 +17,6 @@ exercises:
     checks:
       - name: "greedy locks in"
         code: |
-          import numpy as np
           p = [0.10, 0.50, 0.60, 0.80, 0.30, 0.20, 0.75, 0.40, 0.55, 0.35]
           Q, n, reg = student.eps_greedy_run(p, 2000, 0.0, 0.0, 0)
           assert n[0] == 2000 and abs(reg - 1400.0) < 1e-9

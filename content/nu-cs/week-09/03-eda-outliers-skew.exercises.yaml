@@ -38,9 +38,6 @@ exercises:
       - "Build one mask function `lambda d: d[col].between(low, high)` and apply it to both frames."
     solution: |
       ```python
-      import pandas as pd
-
-
       def iqr_bounds(s):
           q1, q3 = s.quantile(0.25), s.quantile(0.75)
           iqr = q3 - q1

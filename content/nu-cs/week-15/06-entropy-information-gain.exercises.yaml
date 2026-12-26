@@ -51,7 +51,7 @@ exercises:
 
       def entropy(labels):
           n = len(labels)
-          return -sum(c / n * log2(c / n) for c in Counter(labels).values()) if n else 0.0
+          return -sum(c / n * log2(c / n) for c in Counter(labels).values())
 
 
       def info_gain(rows, i):

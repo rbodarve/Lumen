@@ -23,12 +23,7 @@ exercises:
     solution: |
       ```python
       def cite(authors, year, page=None):
-          if len(authors) == 1:
-              who = authors[0]
-          elif len(authors) == 2:
-              who = f"{authors[0]} & {authors[1]}"
-          else:
-              who = f"{authors[0]} et al."
+          who = " & ".join(authors) if len(authors) <= 2 else f"{authors[0]} et al."
           end = f", p. {page}" if page is not None else ""
           return f"({who}, {year}{end})"
       ```

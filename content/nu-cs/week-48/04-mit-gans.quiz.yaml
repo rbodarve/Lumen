@@ -8,7 +8,7 @@ questions:
       - "E[log D(G(z))]"
       - "E[(D(x) − D(G(z)))²]"
     answer: 0
-    explain: "D wants D(x) near 1 and D(G(z)) near 0. The second choice is the slides' version, with the terms swapped."
+    explain: "D wants D(x) near 1 and D(G(z)) near 0. E[log D(G(z))] + E[log(1 − D(x))] is the slides' version, with the terms swapped."
   - id: q2
     type: mcq
     prompt: "At the GAN's global optimum, what does the discriminator output?"

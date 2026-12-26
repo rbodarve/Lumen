@@ -53,7 +53,6 @@ exercises:
     checks:
       - name: "never uses its own label"
         code: |
-          import numpy as np
           cats = ["a"] * 6 + ["b"] * 4 + ["z"]
           y = [1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1]
           e = student.target_encode_oof(cats, y, k=11)

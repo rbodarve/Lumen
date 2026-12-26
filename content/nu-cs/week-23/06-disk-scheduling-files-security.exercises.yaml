@@ -54,11 +54,7 @@ exercises:
 
 
       def movement(head, order):
-          total, pos = 0, head
-          for r in order:
-              total += abs(r - pos)
-              pos = r
-          return total
+          return sum(abs(b - a) for a, b in zip([head, *order], order))
       ```
 
   - id: e2

@@ -22,7 +22,7 @@ exercises:
           assert np.isnan(tr["a"].iloc[2]) and np.isnan(te["a"].iloc[0])
       - name: "mode for categories"
         code: |
-          import numpy as np, pandas as pd
+          import pandas as pd
           tr = pd.DataFrame({"c": ["S", "S", "C", None]})
           te = pd.DataFrame({"c": [None, "Q"]})
           a, b = student.fill_missing(tr, te, "c", "mode")

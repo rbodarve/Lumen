@@ -81,9 +81,8 @@ exercises:
           for _ in range(iters):
               node = root
               while not node.untried and node.children:
-                  parent = node
-                  node = max(parent.children, key=lambda ch: ch.wins / ch.visits
-                             + math.sqrt(2) * math.sqrt(math.log(parent.visits) / ch.visits))
+                  node = max(node.children, key=lambda ch: ch.wins / ch.visits
+                             + math.sqrt(2) * math.sqrt(math.log(node.visits) / ch.visits))
               if node.untried:
                   k = node.untried.pop(rng.randrange(len(node.untried)))
                   child = Node(node.n - k, node, k)
@@ -94,11 +93,10 @@ exercises:
               while pile > 0:
                   pile -= rng.choice([k for k in (1, 2, 3) if k <= pile])
                   mover_wins = 1 - mover_wins
-              r = mover_wins
               while node is not None:
                   node.visits += 1
-                  node.wins += r
-                  r = 1 - r
+                  node.wins += mover_wins
+                  mover_wins = 1 - mover_wins
                   node = node.parent
           return max(root.children, key=lambda ch: ch.visits).move
       ```

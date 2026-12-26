@@ -73,8 +73,6 @@ exercises:
       - "Multiply by the mask, divide by (1 − p), and return `a` unchanged when not training."
     solution: |
       ```python
-      import numpy as np
-
       def dropout(a, p, training, rng):
           if not training:
               return a

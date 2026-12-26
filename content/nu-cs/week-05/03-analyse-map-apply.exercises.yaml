@@ -32,9 +32,6 @@ exercises:
       - "Convert NumPy numbers with `int(...)` and `float(...)`."
     solution: |
       ```python
-      import pandas as pd
-
-
       def quality_report(df, label):
           na = df.isna().sum()
           return {

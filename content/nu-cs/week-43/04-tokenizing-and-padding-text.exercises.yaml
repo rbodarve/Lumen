@@ -40,6 +40,8 @@ exercises:
       - "sorted(counts, key=counts.get, reverse=True) is stable, so ties keep their dictionary order."
     solution: |
       ```python
+      from collections import Counter
+
       FILTERS = '!"#$%&()*+,-./:;<=>?@[\\]^_`{|}~\t\n'
       TABLE = str.maketrans(FILTERS, " " * len(FILTERS))
 
@@ -47,10 +49,7 @@ exercises:
           return text.lower().translate(TABLE).split()
 
       def fit(texts, oov=None):
-          counts = {}
-          for t in texts:
-              for w in words_of(t):
-                  counts[w] = counts.get(w, 0) + 1
+          counts = Counter(w for t in texts for w in words_of(t))
           words = sorted(counts, key=counts.get, reverse=True)
           if oov:
               words = [oov] + words

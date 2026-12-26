@@ -68,10 +68,8 @@ exercises:
 
       def ieee_ref(n, authors, title, journal, vol, no, pages, year):
           a = [_short(x) for x in authors]
-          if len(a) == 1:
-              names = a[0]
-          elif len(a) == 2:
-              names = a[0] + " and " + a[1]
+          if len(a) <= 2:
+              names = " and ".join(a)
           else:
               names = ", ".join(a[:-1]) + ", and " + a[-1]
           return f'[{n}] {names}, "{title}," {journal}, vol. {vol}, no. {no}, pp. {pages}, {year}.'

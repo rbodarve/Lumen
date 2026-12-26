@@ -37,9 +37,6 @@ exercises:
       - "`out[c] = out[c].fillna(out[c].mode()[0])` for each mode column."
     solution: |
       ```python
-      import pandas as pd
-
-
       def impute(df, mode_cols, median_cols):
           out = df.copy()
           for c in mode_cols:
