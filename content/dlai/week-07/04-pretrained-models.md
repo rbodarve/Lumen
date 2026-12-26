@@ -46,7 +46,7 @@ sources:
   - {id: tb-bert-is-back, scope: "Training data, batch size, steps, and dropping NSP can matter more than architecture changes."}
 verified: false
 ---
-# Pretrained language models: ELMo, GPT, BERT and T5
+# Pretrained language models: ELMo, GPT, BERT, T5, and the research around them
 
 Lessons 1 to 3 built the parts. This lesson shows how four famous models put them together, and what each one learns before it is
 used. All four are **pretrained**: first trained on a lot of unlabelled text, then adapted to a task. Then it places them in 2026, and

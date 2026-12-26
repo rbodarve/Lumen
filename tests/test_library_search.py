@@ -87,12 +87,13 @@ def test_plain_text_strips_markdown_for_snippets():
           "Attention takes a **weighted average**, with `weights` from the content.\n"
           "| $T$ | Resulting distribution |\n|---|---|\n| 0.7 | balanced |\n"
           "- a bullet\n"
-          "See [the post](https://example.com/x).\n")
+          "See [the post](https://example.com/x).\n"
+          "[![PRs Welcome](https://img.shields.io/b.svg)](./CONTRIBUTING.md)\n")
     out = plain_text(md)
-    for noise in ("##", "**", "`", "|---|", "$", "](http"):
+    for noise in ("##", "**", "`", "|---|", "$", "](", "!["):
         assert noise not in out, f"{noise!r} survived: {out!r}"
     # the words themselves must remain, or search would stop matching them
-    for word in ("problem", "weighted", "average", "weights", "balanced", "bullet", "the post"):
+    for word in ("problem", "weighted", "average", "weights", "balanced", "bullet", "the post", "PRs Welcome"):
         assert word in out, f"{word!r} was lost: {out!r}"
 
 
@@ -143,3 +144,19 @@ trailer <</Root 1 0 R>>
     spec.loader.exec_module(build)
     text = build.pdf_text(pdf)
     assert "Naïve" in text and "θ" in text
+
+
+def test_source_snippets_have_no_markdown(course, tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "ROOT", tmp_path)
+    monkeypatch.setattr(paths, "SOURCES", tmp_path / "sources")
+    rid = next(iter(course.resources))
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "a.txt").write_text(
+        "=== PAGE 1 ===\nThe **zebrafish** model is shown in [the figure](fig.png) with `code` and more words here.\n",
+        encoding="utf-8")
+    (tmp_path / "sources" / "index.yaml").write_text(f"{rid}: {{text: sources/a.txt}}\n", encoding="utf-8")
+    si = SearchIndex(tmp_path / "s.db")
+    assert si.index_sources(course) == 1
+    text = si.search("zebrafish")[0]["snippet"].replace("\x02", "").replace("\x03", "")
+    assert "**" not in text and "](" not in text and "`" not in text, text
+    si.close()

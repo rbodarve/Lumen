@@ -2484,7 +2484,7 @@ resources:
     role: further_reading
     format: web article
     url: https://www.deeplearning.ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets
-    local_file: library/deeplearning-ai/the-batch/researchers-increasingly-fine-tune-models-on-synthetic-data-but-generated-datasets-may-not-be-sufficiently-diverse-new-work-used-agentic-workflows-to-produce-diverse-synthetic-datasets.pdf   # save with your browser's "Print to PDF"
+    local_file: library/deeplearning-ai/the-batch/agentinstruct-diverse-synthetic-fine-tuning-data.pdf   # save with your browser's "Print to PDF"
     published: '2024-07-31'
     cost: free
     downloaded: true

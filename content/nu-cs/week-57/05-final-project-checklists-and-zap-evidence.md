@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 13/Documentation_OldStoreCollection_Final.pdf (Chapter 4 secure coding checklist; Chapter 5 server hardening checklist; Chapter 6.1 initial ZAP report with 13 alerts; Chapter 6.2 post report); Week 13/Course Project Specification (secure coding, server hardening and vulnerability assessment requirements)"}
 verified: false
 ---
-# Final project review, part 2: checklists and evidence
+# Final project review, part 2: checklists, headers and proof from a rescan
 
 Chapters 4 to 6 of the Old Store Collection document hold the scored work: secure coding, server hardening and the two ZAP reports. Every row in all three tables says "Implemented". This lesson asks what a reader can verify.
 

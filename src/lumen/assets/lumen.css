@@ -9,7 +9,7 @@
   .highlight, .highlight pre, .highlight code { color: #1f2328; }
 }
 html { background: var(--bg); }
-body { margin: 0; color: var(--fg); font: 16px/1.65 "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif; }
+body { margin: 0; color: var(--fg); font: 16px/1.65 "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif; overflow-wrap: break-word; }  /* a long path or URL wraps instead of widening the page */
 article { max-width: 46rem; margin: 0 auto; padding: 1.5rem 2rem 4rem; }
 .compact article { padding: .6rem 2rem .4rem; }
 h1, h2, h3 { line-height: 1.25; margin: 1.6em 0 .5em; }
@@ -18,12 +18,13 @@ h2 { font-size: 1.4rem; border-bottom: 1px solid var(--line); padding-bottom: .2
 .compact h2 { margin-top: .5em; }
 h3 { font-size: 1.15rem; }
 a { color: var(--accent); }
-code { font-family: "Cascadia Code", "DejaVu Sans Mono", monospace; font-size: .9em; background: var(--soft); padding: .1em .3em; border-radius: 4px; }
+code { font-family: "Cascadia Code", "DejaVu Sans Mono", monospace; font-size: .9em; background: var(--soft); padding: .1em .3em; border-radius: 4px; overflow-wrap: anywhere; }
 .highlight { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: .6em .9em; overflow-x: auto; }
 .highlight pre { margin: 0; background: none; }  /* the generic pre rule below would paint it dark in dark mode */
 .highlight code { background: none; padding: 0; }
 table { border-collapse: collapse; margin: 1em 0; }
-th, td { border: 1px solid var(--line); padding: .35em .7em; text-align: left; }
+th, td { border: 1px solid var(--line); padding: .35em .7em; text-align: left; overflow-wrap: anywhere; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }  /* a wide equation scrolls in its own box, not the page */
 th { background: var(--soft); }
 blockquote { margin: 1em 0; padding: .2em 1em; border-left: 4px solid var(--line); color: var(--muted); }
 .math.display { overflow-x: auto; margin: 1em 0; }

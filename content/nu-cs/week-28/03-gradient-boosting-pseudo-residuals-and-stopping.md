@@ -14,7 +14,7 @@ sources:
   - {id: nu-ccadmacl, scope: "Course Materials/2.5 - Boosting Algorithms/activity_2025-03-20.pdf (pen-and-paper exercise: ten students, 4-leaf trees, learning rate 0.1 for three rounds, then 0.5 or more)"}
 verified: false
 ---
-# Gradient boosting: why residuals are "pseudo", and when to stop
+# Gradient boosting: why residuals are 'pseudo', and when to stop
 
 Week 24 worked through gradient boosting for regression by hand. This week's deck walks the same algorithm on a six-person table (height, favourite colour, gender, weight), and the pen-and-paper activity is the ten-student version you already solved. This lesson adds two things the deck states without explaining: what "pseudo" means, and how to decide when to stop.
 

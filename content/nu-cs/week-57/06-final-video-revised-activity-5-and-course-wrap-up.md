@@ -14,7 +14,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 13/Script_OldStoreCollection_Video.txt (eight timed segments, opening to closing); Week 13/Course Project Specification (presentation requirements, submission requirements); Week 11/Self-Paced Activity 5 Security Hardening, revised copy (tasks 1-4, package.json upload, rubric rows: installed security dependencies, NodeJS + Express configuration, password protection, authorization and authentication, error reporting and logging, reporting and documentation; total score bands)"}
 verified: false
 ---
-# The project video, the revised Activity 5, and the course map
+# The project video, the MERN version of Activity 5, and the course in one map
 
 ## 1. The video script against the specification
 

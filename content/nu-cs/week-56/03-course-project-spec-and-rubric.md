@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 9/CTINASSL AY 2025-2026 Course Project Specification and Rubrics.pdf (project requirement: SME web application with secure coding and server hardening; documentation sections 1-7; video presentation; course project rubrics with five components scored 0-4 and bands; peer and self evaluation rubric); Week 6/Reference_CTINASSL_FinalOutputFormat.pdf; Week 6/Proof_OTE_Midterm_2025-12-12.pdf (proof of the online term exam, no content)"}
 verified: false
 ---
-# The security course project
+# The security course project: what to build, what to document, and how it is scored
 
 ## The brief
 

@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 5/Module 1 Introduction to Information Security.pdf, Lesson 1 (what is security, layers of security, C.I.A. triangle and critical characteristics of information, components of an information system, balancing security and access, bottom-up and top-down approaches, art, science and social science); Lesson 2 (business need, data and information, information asset, four functions); lesson summary and references"}
 verified: false
 ---
-# What information security protects
+# What information security protects: C.I.A., the expanded list, and the parts of a system
 
 Module 1 opens the Information Assurance course. It follows the first chapter of Whitman and Mattord's *Principles of Information Security* closely; the module cites the 3rd edition, and the textbook has had several newer editions since. This lesson orders the definitions into a working vocabulary and adds the distinctions you need to apply them.
 

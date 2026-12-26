@@ -13,7 +13,7 @@ sources:
   - {id: python-tutorial-312, scope: "Section 3.1 (Python as a calculator)", page: 13}
 verified: true
 ---
-# Welcome
+# Welcome: how this course works
 
 Over the next 12 weeks (plus a buffer week) you'll go from your first line of Python to building and
 evaluating AI applications. This short lesson shows how to use Lumen; the real work starts in lesson 1.

@@ -14,7 +14,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 5/Module 2 Legal, Ethical, and Professiona Issues in Information Security.pdf, Lesson 1 (law and ethics, liability, due care and due diligence, jurisdiction, policy versus law and the five criteria, types of law, U.S. laws: CFAA, PATRIOT Act, Computer Security Act, privacy, identity theft, export and espionage, copyright, SOX, FOIA; international: U.K., Australia, Council of Europe Convention on Cybercrime, WTO TRIPS, DMCA); Lesson 2 (ethics, cultural differences, education, deterring unethical behaviour, IAB RFC 1087, CEI, (ISC)2, ACM, SANS, ISACA); lesson summary"}
 verified: false
 ---
-# Law, ethics and professional codes
+# Law, ethics and professional codes: what binds a security professional
 
 ## The vocabulary
 

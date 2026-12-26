@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 9/Seatwork Activity - Cryptography and Steganography.pdf (task 1 cipher decoding with CyberChef or dCode, three ciphers with joke clues; task 2 steganography detection and extraction on a supplied JPEG; activity rubric, four criteria, 16 points, bands); Week 7/filler activity on cryptography (symmetric and asymmetric encryption)"}
 verified: false
 ---
-# The cryptography and steganography seatwork
+# The cryptography and steganography seatwork: three classical ciphers, one hidden file
 
 The seatwork has two tasks: decode three ciphers, each with a joke as a clue, and find and extract a file hidden in a JPEG. Pages 2 and 3 are images; the ciphertexts below were read from them. This lesson works through all three ciphers and the method for the image. The point is less the answers than the reasoning: every classical cipher here is broken by a method you can run in a few lines of Python.
 

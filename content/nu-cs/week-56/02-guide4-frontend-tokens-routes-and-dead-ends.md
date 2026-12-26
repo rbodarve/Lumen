@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 6/Guide 4 - Blog Web Application.pdf (frontend: AdminPost.js, AppNavbar.js and LogoutModal.js, BlogPost.js, commentSection.js, HomePage.js, Login.js, Register.js, SinglePostView.js; pages/admin AdminDashboard.js, AdminPostEdit.js, AdminPostList.js, CreatePostPage.js; App.js with UserWrapper and AdminWrapper; Postman steps: create admin, login, create post with Bearer token); Week 6/Reference_CTINASSL_FinalOutputFormat.pdf"}
 verified: false
 ---
-# Guide 4 frontend: tokens, refreshes and dead ends
+# Guide 4 frontend: where the token lives, why a refresh logs you out, and buttons with no backend
 
 ## Where the token lives
 

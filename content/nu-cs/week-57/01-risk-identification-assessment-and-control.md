@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 11/Module 4 Risk Management.pdf, Lesson 1 (know yourself and the enemy, communities of interest, asset identification and attributes, inventory and categorisation, data classification, valuation, weighted factor analysis, threat assessment, vulnerabilities, loss frequency, loss magnitude, risk calculation examples A and B, residual risk and appetite, ranked worksheet, five control strategies, justification, SLE, ARO, ALE, CBA formula); Lesson 2 (qualitative versus quantitative, DREAD 1-3 scale, EF/SLE/ARO/ALE laptop example, benchmarking, best practices, baselining, feasibility studies); Lesson 3 (frameworks: ISO 27000, NIST SP 800-53, 800-171, CSF, SP 1800, COBIT, CIS Controls, HITRUST, GDPR, COSO)"}
 verified: false
 ---
-# Risk management: identify, assess, control
+# Risk management: identify, assess, control, and the arithmetic behind it
 
 Module 4 follows the textbook's risk chapter, framed by Sun Tzu: know yourself (your assets and their weaknesses) and know the enemy (the threats). Risk management has three steps:
 

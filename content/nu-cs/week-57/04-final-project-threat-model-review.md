@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 13/Documentation_OldStoreCollection_Final.pdf (Chapter 1 description and purpose; Chapter 2 screens 2.1-2.16; Chapter 3 threat model design table, architecture figure, trust boundary figure, threats identified figure with DREAD columns, mitigation plan table); Week 13/Course Project Specification (required sections, rubric rows)"}
 verified: false
 ---
-# Final project review, part 1: the threat model
+# Final project review, part 1: the threat model of a MERN bookshop
 
 The final project for this course is a web application plus a document with seven required sections (week 56, lesson 03). This lesson and the next one review one finished example: Old Store Collection, a solo MERN project that sells rare and antique books. The document is 17 pages long. The review is not about the grade. It asks a narrower question: does each claim in the document rest on evidence?
 

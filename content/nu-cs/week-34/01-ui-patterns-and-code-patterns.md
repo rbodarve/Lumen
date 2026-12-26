@@ -13,7 +13,7 @@ sources:
   - {id: nu-ccsfen2l, scope: "Week 11/Design Patterns Applied.pdf (five patterns: grid system, sticky header, big menu, product filtering, search bar); Week 14/Loop-Project-Documentation-Soft-Eng-2.pdf (Design Patterns Applied section, scope and limitations, recommendations for future work); Week 8/Reliable Programming.pdf (design patterns, Observer); syllabus (CO1, week 3)"}
 verified: false
 ---
-# UI patterns and code patterns: what "design patterns applied" should show
+# UI patterns and code patterns: what 'design patterns applied' should show
 
 The Week 11 folder holds one page that the team later pasted into its final documentation: "Design Patterns Applied". It lists five patterns: a grid layout, a sticky header, a big drop-down menu, product filtering and a search bar. Each is a sensible choice for a shop. None of them is what course outcome 1 asks for.
 

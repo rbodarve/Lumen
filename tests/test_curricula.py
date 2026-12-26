@@ -79,3 +79,18 @@ def test_cached_course_notices_a_renamed_file(tmp_path, courses):
     wrong.rename(quiz)
     after = load_course_cached(tmp_path)
     assert sum(len(l.questions) for l in after.lessons) > sum(len(l.questions) for l in before.lessons)
+
+
+def test_lesson_heading_matches_its_title(courses):
+    """The course map, search and tooltips show the title; a page heading that differs looks like a different lesson."""
+    import re
+    bad = [(cid, l.id, m.group(1)) for cid, c in courses.items() for l in c.lessons
+           if (m := re.search(r"^# (.+)$", l.body, re.M)) and m.group(1).strip() != l.title]
+    assert not bad, bad
+
+
+def test_local_file_paths_stay_short(courses):
+    """Windows paths stop working at 260 characters; 180 leaves room for a project folder up to ~75 characters."""
+    long = [(cid, rid, len(r["local_file"])) for cid, c in courses.items() for rid, r in c.resources.items()
+            if len(r.get("local_file") or "") > 180]
+    assert not long, long

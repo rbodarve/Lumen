@@ -27,7 +27,9 @@ def plain_text(md: str) -> str:
     "the weights computed from the content itself" instead of "**weights** | $\\alpha$ | ## Heading".
     """
     t = re.sub(r"```[a-zA-Z]*\n(.*?)```", r"\1", md, flags=re.S)   # keep the code, drop the fences
-    t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)               # links and images -> their text
+    link = re.compile(r"!?\[([^\[\]]*)\]\([^)]*\)")
+    while link.search(t):                                          # links and images -> their text; repeat for a
+        t = link.sub(r"\1", t)                                   # badge link wrapping an image: [![x](img)](url)
     t = re.sub(r"^\s{0,3}#{1,6}\s*", "", t, flags=re.M)            # headings
     t = re.sub(r"^\s*[-*+]\s+", "", t, flags=re.M)                 # bullet markers
     t = re.sub(r"^\s*\|?[-: |]{6,}\|?\s*$", " ", t, flags=re.M)    # table rules and horizontal rules
@@ -83,7 +85,7 @@ class SearchIndex:
         idx_file = paths.SOURCES / "index.yaml"
         if not idx_file.exists():
             return 0
-        stamp = str(idx_file.stat().st_mtime_ns)
+        stamp = str(idx_file.stat().st_mtime_ns) + hashlib.sha256((inspect.getsource(plain_text) + inspect.getsource(SearchIndex._flush)).encode()).hexdigest()[:12]  # code change -> rebuild
         if not force and self._meta("sources_stamp") == stamp:
             return 0
         index = yaml.safe_load(idx_file.read_text(encoding="utf-8")) or {}
@@ -115,7 +117,7 @@ class SearchIndex:
         text = "\n".join(buf).strip()
         if len(text.split()) < 5:
             return 0
-        self.conn.execute("INSERT INTO docs VALUES ('source', ?, ?, ?, ?)", (rid, loc, title, text))
+        self.conn.execute("INSERT INTO docs VALUES ('source', ?, ?, ?, ?)", (rid, loc, title, plain_text(text)))
         return 1
 
     def search(self, query: str, limit: int = 60) -> list[dict]:

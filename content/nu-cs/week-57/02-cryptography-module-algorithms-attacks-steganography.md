@@ -14,7 +14,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 11/Module 5 Cryptography and Steganography.pdf, Lesson 1 (cryptology terms, history and export controls); Lesson 2 (bit stream and block ciphers, substitution, Vigenère square example SECURITY, transposition, Caesar block, rail fence and columnar examples, Vernam one-time pad, book or running-key cipher, hash functions, SHS and FIPS 180-4, CyberChef, dCode); Lesson 3 (symmetric and asymmetric encryption, key size, PKI, digital signatures, certificates, hybrid systems and Diffie-Hellman, six attack types, prevention, Windows SAM and John the Ripper demo); Lesson 4 (steganography history, text, image, audio, video and network techniques, tools, appended archive demo, JPHide, stegdetect); seatwork"}
 verified: false
 ---
-# Module 5: ciphers, hashes, public keys, attacks and steganography
+# Module 5: ciphers, hashes, public keys, attacks and steganography, with corrections
 
 Module 5 is the reading behind the seatwork of week 56 (lesson 04). This lesson keeps what is sound, recomputes the worked examples, and corrects the parts that are wrong or out of date.
 

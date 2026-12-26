@@ -45,3 +45,25 @@ def test_wrapped_sentences_and_existing_lists_stay_as_they_are():
     assert "<li>" not in markdown_to_html("They don't add up to\n1. Divide each by the sum.")
     assert "<p>" not in markdown_to_html("- a\n  more\n- b\n    - c")  # no blank line inside: the list stays tight
     assert "<li>" not in markdown_to_html("```text\nx\n- y\n```")
+
+
+def test_long_code_tables_and_math_do_not_scroll_the_page_sideways(app):
+    from lumen.ui.common import show_html, web_view
+    from qt_helpers import wait_for
+    long_path = "C:\\Users\\someone\\projects\\python\\lumen\\work\\week-01\\w01-01-programs-and-chatbots__e1.py"
+    md = (f"Your file: `{long_path}`\n\n- see {long_path.replace(chr(92), '/')}\n\n| Resource | Part |\n|---|---|\n| A | {'Course Materials/' * 3 + 'x' * 60} |\n\n"
+          "$$" + " + ".join(f"a_{{{i}}} x_{{{i}}}" for i in range(40)) + "$$\n")
+    view = web_view()
+    view.resize(500, 400)
+    view.show()
+    done = []
+    view.loadFinished.connect(done.append)
+    show_html(view, page(markdown_to_html(md), title="t"))
+    assert wait_for(lambda: done)
+    wait_for(lambda: False, 300)  # KaTeX renders after load
+    box = {}
+    view.page().runJavaScript("document.documentElement.scrollWidth - document.documentElement.clientWidth", 0,
+                              lambda r: box.setdefault("r", r))
+    assert wait_for(lambda: "r" in box)
+    assert box["r"] <= 1, f"page scrolls sideways by {box['r']}px"
+    view.close()

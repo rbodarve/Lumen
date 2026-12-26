@@ -13,7 +13,7 @@ sources:
   - {id: nu-ctinassl, scope: "Week 5/Module 1 Introduction to Information Security.pdf, Lesson 3 (cybercrime and types of cybercriminals; threats versus attacks, threat agent, exploit, vulnerability; threat categories: intellectual property, quality of service, espionage or trespass with hacker types, forces of nature, human error, extortion, sabotage, software attacks, hardware and software failures, obsolescence); lesson summary list of twelve categories"}
 verified: false
 ---
-# Threats, vulnerabilities and attacks
+# Threats, vulnerabilities and attacks: the vocabulary and the twelve categories
 
 ## Six words, one sentence
 
