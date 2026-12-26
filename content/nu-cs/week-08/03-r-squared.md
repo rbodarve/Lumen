@@ -72,5 +72,5 @@ $r \approx 0.775$ and $r^2 = 0.6$. The sign of $r$ gives the direction of the re
 
 - SST = total variation of y; SSE = unexplained; SSR = explained. On training data (least squares with intercept), SST = SSR + SSE.
 - R² = 1 − SSE/SST: the fraction of variation explained. Jeepney: 1 − 2.4/6 = 0.6.
-- R² ≤ 0 means no better than predicting the mean; negative test R² signals trouble.
+- R² = 0 means no better than predicting the mean; a negative R² means worse, and on test data it signals trouble.
 - In simple regression, R² = r². R² does not prove the model is correct, general or causal.

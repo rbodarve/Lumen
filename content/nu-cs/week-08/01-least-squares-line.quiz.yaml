@@ -29,10 +29,10 @@ questions:
     type: mcq
     prompt: "How are the closed-form formulas for m and b derived?"
     choices:
-      - "By trying many lines"
+      - "By trying many candidate lines and keeping the one with the smallest SSE"
       - "By setting the partial derivatives of the SSE with respect to m and b to zero"
-      - "By gradient descent"
-      - "By averaging the points"
+      - "By running gradient descent until m and b stop changing"
+      - "By averaging the slopes between every pair of points"
     answer: 1
     explain: "This gives the two normal equations."
 
@@ -40,9 +40,9 @@ questions:
     type: mcq
     prompt: "Why is gradient descent still worth learning if linear regression has a closed form?"
     choices:
-      - "The closed form is wrong"
+      - "The closed form gives only an approximation, which gradient descent then refines"
       - "Most other models, such as logistic regression and neural networks, have no closed form"
-      - "Gradient descent is always faster"
-      - "The closed form only works for 5 points"
+      - "Gradient descent is always faster than the closed form, even for a few points"
+      - "The closed form only works when the line passes through the origin"
     answer: 1
     explain: "Gradient descent is the general tool."

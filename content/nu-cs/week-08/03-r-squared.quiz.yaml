@@ -9,10 +9,10 @@ questions:
     type: mcq
     prompt: "What does SST measure?"
     choices:
-      - "The error of the regression line"
+      - "The error of the regression line: the variation the model leaves unexplained"
       - "The total variation of y around its mean: the error of always predicting ȳ"
-      - "The variation explained by the model"
-      - "The number of points"
+      - "The variation explained by the model: how far the predictions lie from ȳ"
+      - "The spread of the predictor x around its own mean"
     answer: 1
     explain: "SST is the baseline that R² compares against."
 
@@ -36,7 +36,11 @@ questions:
   - id: q5
     type: mcq
     prompt: "A straight line fits curved data with R² = 0.92. What should you still check?"
-    choices: ["Nothing; 0.92 is excellent", "The residual plot for a systematic pattern", "The number of epochs", "Whether R² is below 1"]
+    choices:
+      - "Nothing; an R² above 0.9 proves the form is right"
+      - "The residual plot for a systematic pattern"
+      - "Whether the number of epochs was large enough"
+      - "Whether the slope is positive"
     answer: 1
     explain: "A high R² does not prove the model's form is right."
 

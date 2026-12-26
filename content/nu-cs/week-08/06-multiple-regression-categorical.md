@@ -18,7 +18,7 @@ verified: false
 
 The company-profit notebooks predict a start-up's **profit** from its spending on R&D, administration and marketing, plus the
 **state** where it operates. That is several numeric predictors and one categorical predictor: the typical shape of real tabular data.
-Next week covers the matrix mathematics of multiple regression. This lesson covers how to use it and how to read it.
+Week 10 covers the matrix mathematics of multiple regression. This lesson covers how to use it and how to read it.
 
 ## The model
 
@@ -82,7 +82,7 @@ Adding a column can only keep SSE the same or lower it: in the worst case, the m
 falls, **even if the new column is pure noise**. Two remedies:
 
 - **Adjusted R²** penalises the number of predictors $p$:
-  $\;R^2_{adj} = 1 - (1 - R^2)\dfrac{n - 1}{n - p - 1}$. It rises only if a new predictor improves the fit by more than chance would.
+  $\;R^2_{adj} = 1 - (1 - R^2)\dfrac{n - 1}{n - p - 1}$. It rises only if a new predictor improves the fit by more than a pure-noise column would on average.
 - **Test R²** (or cross-validation) judges the model on data it did not train on, which handles the issue directly.
 
 With 50 companies and 5 predictors, a training R² of 0.95 becomes an adjusted R² of about 0.944. With 15 predictors, the same R² would

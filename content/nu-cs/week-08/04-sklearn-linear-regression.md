@@ -56,8 +56,8 @@ model.coef_, model.intercept_          # [0.046] and 7.47 (the true values used 
 exist before `fit` is called.
 
 **Interpretation in units**: a slope of 0.05 means each extra thousand spent on TV goes with about 0.05 thousand (50) more units sold,
-on average. The intercept of about 7 is the predicted sales with no TV ads. Here 0 lies inside the data range, so it is a meaningful
-estimate.
+on average. The intercept of about 7 is the predicted sales with no TV ads. Here the smallest spend is close to 0 (about 0.8), so it is a
+meaningful estimate.
 
 ## Evaluate on the test set
 
@@ -72,8 +72,8 @@ root_mean_squared_error(y_test, baseline)                  # the number to beat
 # model: RMSE 2.56, R² 0.76;  baseline: RMSE 5.23
 ```
 
-Always compare with the **mean-only baseline**. A model whose RMSE is barely below the baseline's has learned little, whatever its
-R² looks like. The baseline uses the *training* mean, because the test targets are unknown at prediction time.
+Always compare with the **mean-only baseline**. A model whose RMSE is barely below the baseline's has learned little, and its test
+R² is close to 0 or even negative. The baseline uses the *training* mean, because the test targets are unknown at prediction time.
 
 ## Draw the line and the residuals
 
@@ -97,6 +97,6 @@ uncertainty for large budgets.
 
 - `X` must be 2-D, `(n_samples, n_features)`: use `df[["col"]]` or `x.reshape(-1, 1)`; `y` is 1-D.
 - `LinearRegression().fit(X_train, y_train)`; learned values end in `_`: `coef_`, `intercept_`.
-- Interpret the slope in the problem's units; trust the intercept only when x = 0 is within the data.
+- Interpret the slope in the problem's units; trust the intercept only when x = 0 is within or close to the data.
 - Evaluate with test RMSE and R², and compare with the training-mean baseline.
 - Plot the line and the residuals; a funnel means the error grows with x.

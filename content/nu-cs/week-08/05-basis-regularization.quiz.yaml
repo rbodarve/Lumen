@@ -2,7 +2,11 @@ questions:
   - id: q1
     type: mcq
     prompt: "Why is ŷ = w₀ + w₁x + w₂x² still called linear regression?"
-    choices: ["Because x² is small", "It is linear in the parameters w, so least squares still applies", "It is not; it is nonlinear regression", "Because the plot is a line"]
+    choices:
+      - "The x² term is small enough to ignore for most inputs"
+      - "It is linear in the parameters w, so least squares still applies"
+      - "It is not; any model with x² needs nonlinear regression"
+      - "Its plot against x is a straight line"
     answer: 1
     explain: "x² is just another column of the feature matrix."
 
@@ -29,7 +33,11 @@ questions:
   - id: q5
     type: mcq
     prompt: "What happens as alpha becomes very large in Ridge?"
-    choices: ["The model overfits more", "All coefficients are pushed towards 0, so the model underfits", "The intercept grows", "Nothing changes"]
+    choices:
+      - "The coefficients grow without limit, so the model overfits"
+      - "All coefficients are pushed towards 0, so the model underfits"
+      - "Some coefficients become exactly 0 and the rest stay unchanged"
+      - "Nothing changes; alpha only affects training speed"
     answer: 1
     explain: "alpha = 0 is plain least squares; very large alpha flattens the model."
 
@@ -37,9 +45,9 @@ questions:
     type: mcq
     prompt: "Why put a StandardScaler between PolynomialFeatures and Ridge?"
     choices:
-      - "Ridge requires positive features"
-      - "So the penalty treats all columns fairly; otherwise columns with huge values like x¹⁵ are barely penalised"
-      - "To remove the intercept"
-      - "To speed up prediction only"
+      - "Ridge only accepts features with values between 0 and 1"
+      - "So the penalty treats all columns fairly, whatever the size of their values"
+      - "To remove the intercept, which Ridge would otherwise penalise"
+      - "To make the polynomial columns uncorrelated, which Ridge requires"
     answer: 1
-    explain: "The penalty depends on coefficient size, which depends on feature scale."
+    explain: "The penalty depends on coefficient size, which depends on feature scale. Unscaled, a column with huge values like x¹⁵ is barely penalised."

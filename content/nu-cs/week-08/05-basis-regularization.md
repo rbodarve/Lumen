@@ -64,9 +64,10 @@ Measured on one such dataset (30 training points, 200 test points, noise standar
 |---|---|---|---|---|---|---|
 | training MSE | 0.26 | 0.22 | 0.056 | 0.040 | 0.031 | 0.015 |
 | test MSE | 0.55 | 0.47 | 0.19 | 0.15 | 0.17 | 0.55 |
-| largest \|coefficient\| | <1 | 3.8 | 26 | 6 200 | 2.5 × 10⁸ | 4.2 × 10¹¹ |
+| largest \|coefficient\| | <1 | 3.8 | 25 | 6 200 | 2.5 × 10⁸ | 4.2 × 10¹¹ |
 
-The gap between training and test error is the signature of overfitting. The additional topics at the end of this subject treat this
+The gap between training and test error is the signature of overfitting. With only 30 training points there is some gap even for a line
+(test error about 2 times the training error). At degree 20 the test error is about 38 times the training error. The additional topics at the end of this subject treat this
 **bias-variance trade-off** in depth.
 
 ## Regularisation: penalise large coefficients

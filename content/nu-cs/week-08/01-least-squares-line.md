@@ -24,6 +24,8 @@ a formula that gives the best slope and intercept directly. The course slides co
 - The **independent variable** $x$ (the predictor, the feature) is what we use to predict: the fuel price.
 - The **dependent variable** $y$ (the response, the target) is what we predict: the jeepney fare.
 
+The course's TV advertising notebook (lesson 4) swaps these two names in its introduction. The definitions above are the correct ones.
+
 | Type | Predictors | Example from the slides |
 |---|---|---|
 | **simple** linear regression | one | crop yield from rainfall |
@@ -66,7 +68,7 @@ $$\frac{\partial}{\partial b}: \sum (y_i - m x_i - b) = 0 \qquad \frac{\partial}
 These are two linear equations in two unknowns (the **normal equations**). Solving them gives the formulas above. Gradient descent
 searches for the same point step by step. The closed form jumps there in one calculation.
 
-Why learn gradient descent at all, then? The closed form exists for linear regression with squared error, and next week extends it
+Why learn gradient descent at all, then? The closed form exists for linear regression with squared error, and week 10 extends it
 to many features with matrices. Most other models (logistic regression, neural networks) have **no** closed form, so the iterative
 method is the general tool.
 

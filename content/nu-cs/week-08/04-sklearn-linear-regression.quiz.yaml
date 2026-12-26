@@ -3,17 +3,21 @@ questions:
     type: mcq
     prompt: "Why does `LinearRegression().fit(df[\"TV\"], y)` fail?"
     choices:
-      - "TV is not numeric"
+      - "The TV column is not numeric, so it must be one-hot encoded first"
       - "X must be 2-D (n_samples, n_features); df[\"TV\"] is a 1-D Series"
-      - "y must be 2-D"
-      - "LinearRegression needs scaled data"
+      - "y must be 2-D (n_samples, 1); a 1-D Series is not allowed"
+      - "LinearRegression needs features scaled by StandardScaler first"
     answer: 1
     explain: "Use df[[\"TV\"]] or x.reshape(-1, 1)."
 
   - id: q2
     type: mcq
     prompt: "What does the trailing underscore in `coef_` signal?"
-    choices: ["A private attribute", "A value learned during fit", "A deprecated name", "A NumPy array"]
+    choices:
+      - "A private attribute"
+      - "A value learned during fit"
+      - "A setting chosen before fit"
+      - "A deprecated name"
     answer: 1
     explain: "Such attributes exist only after fit."
 
@@ -22,9 +26,9 @@ questions:
     prompt: "coef_ = [0.046] with TV spend and sales both in thousands. What does it mean?"
     choices:
       - "Each extra thousand of TV spend goes with about 46 more units sold, on average"
-      - "Sales are 4.6% of spend"
-      - "TV explains 4.6% of sales"
-      - "The intercept is 0.046"
+      - "Sales are 4.6% of TV spend, on average"
+      - "TV spend explains 4.6% of the variation in sales across the markets"
+      - "Markets with no TV spend sell about 46 units"
     answer: 0
     explain: "0.046 thousand units per thousand spent."
 
@@ -45,9 +49,9 @@ questions:
     type: mcq
     prompt: "The residual plot widens like a funnel as predicted sales grow. What does it mean?"
     choices:
-      - "The model is perfect"
+      - "The relation is curved, so a straight line is the wrong shape for this data"
       - "Errors are larger for larger values; predictions for big spenders are less precise"
-      - "The slope is negative"
-      - "The data has no outliers"
+      - "The slope is negative for the markets that spend the most"
+      - "The model is equally precise everywhere, so nothing needs to change"
     answer: 1
     explain: "Consider modelling log(y) or reporting wider uncertainty at large values."

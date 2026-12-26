@@ -21,17 +21,21 @@ questions:
     type: mcq
     prompt: "What causes the dummy variable trap?"
     choices:
-      - "Too many rows"
+      - "The category codes 0, 1, 2 give the states an order they do not have"
       - "All dummy columns together sum to 1, duplicating the intercept's constant column"
-      - "Dummies are not numeric"
-      - "Missing values"
+      - "The dummy columns are on a different scale from the spending columns"
+      - "Some states have too few rows to estimate a coefficient"
     answer: 1
     explain: "Perfect collinearity: one column is redundant."
 
   - id: q4
     type: mcq
     prompt: "You add a column of random noise as a predictor. What happens to the training R²?"
-    choices: ["It falls", "It stays the same or rises", "It becomes negative", "It becomes exactly 1"]
+    choices:
+      - "It falls by a small amount"
+      - "It stays the same or rises"
+      - "It becomes negative"
+      - "It becomes exactly 1"
     answer: 1
     explain: "The model can always give the new column weight 0."
 
@@ -45,9 +49,9 @@ questions:
     type: mcq
     prompt: "California is the dropped state. state_Florida has coefficient −1 500. What does it mean?"
     choices:
-      - "Florida companies lose 1 500"
+      - "Florida companies are predicted to make a loss of 1 500 when they spend nothing"
       - "Florida companies are predicted to earn 1 500 less than comparable California companies"
-      - "Florida has 1 500 fewer companies"
-      - "California's coefficient is +1 500"
+      - "Florida has 1 500 fewer companies in the data than California"
+      - "California companies are predicted to earn 1 500 less than Florida companies"
     answer: 1
     explain: "Dummy coefficients are relative to the reference category."

@@ -28,7 +28,11 @@ questions:
   - id: q5
     type: mcq
     prompt: "A residual plot shows a U-shaped curve. What does this suggest?"
-    choices: ["A good fit", "The relation is not linear; try polynomial features", "Too few epochs", "The intercept is zero"]
+    choices:
+      - "The line is a good fit; the errors are random"
+      - "The relation is not linear; try polynomial features"
+      - "The training ran for too few epochs"
+      - "The intercept should be fixed at zero"
     answer: 1
     explain: "A straight line leaves systematic curvature in the residuals."
 
