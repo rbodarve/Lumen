@@ -32,7 +32,6 @@ exercises:
       - "`sum(p.numel() for p in model.parameters() if p.requires_grad)`"
     solution: |
       ```python
-      import torch
       from torch import nn
 
 

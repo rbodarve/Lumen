@@ -113,7 +113,6 @@ exercises:
       - "Round up: `((value + multiple_of - 1) // multiple_of) * multiple_of`."
     solution: |
       ```python
-      import torch
       from torch import nn
       import torch.nn.functional as F
 

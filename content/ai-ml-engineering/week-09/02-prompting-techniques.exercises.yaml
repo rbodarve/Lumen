@@ -108,6 +108,9 @@ exercises:
       - "For balanced mode, group the sorted examples by label, then take one from each group in turn."
     solution: |
       ```python
+      from itertools import chain, zip_longest
+
+
       def jaccard(a, b):
           A, B = set(a.lower().split()), set(b.lower().split())
           union = A | B
@@ -123,14 +126,8 @@ exercises:
           groups = {}
           for ex in ordered:                       # keeps the similarity order inside each label
               groups.setdefault(ex[1], []).append(ex)
-          out = []
-          while len(out) < k and any(groups.values()):
-              for label in list(groups):
-                  if groups[label] and len(out) < k:
-                      out.append(groups[label].pop(0))
-                  if not groups[label]:
-                      del groups[label]
-          return out
+          rounds = zip_longest(*groups.values())   # one example per label per round
+          return [ex for ex in chain.from_iterable(rounds) if ex is not None][:k]
       ```
 
       Dynamic selection is retrieval (lesson 5) applied to examples. The balanced variant stops a common

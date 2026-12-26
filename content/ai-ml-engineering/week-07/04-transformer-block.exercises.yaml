@@ -54,7 +54,6 @@ exercises:
       - "After attention: `o.transpose(1, 2).reshape(B, T, D)` before `self.out`."
     solution: |
       ```python
-      import torch
       from torch import nn
       import torch.nn.functional as F
 
@@ -120,7 +119,6 @@ exercises:
       - "forward: `x = x + self.attn(self.ln1(x))` then `return x + self.mlp(self.ln2(x))`."
     solution: |
       ```python
-      import torch
       from torch import nn
       import torch.nn.functional as F
 

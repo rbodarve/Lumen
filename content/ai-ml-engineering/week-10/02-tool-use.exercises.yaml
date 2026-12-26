@@ -51,14 +51,17 @@ exercises:
           assert schema["required"] == ["city"], f"got {schema.get('required')}"
       - name: "specs are sorted by name"
         code: |
+          from pydantic import BaseModel
+          class C(BaseModel):
+              x: int
+          for name in ("zeta", "alpha"):             # registered out of order on purpose
+              student.tool(name, "Test tool.", C)(lambda x: x)
           names = [s["name"] for s in student.tool_specs()]
           assert names == sorted(names), f"got {names}"
     hints:
       - "Store a small dict or dataclass per tool: `REGISTRY[name] = {\"fn\": fn, \"description\": ..., \"args_model\": ...}`."
     solution: |
       ```python
-      from pydantic import BaseModel, Field
-
       REGISTRY = {}
 
 

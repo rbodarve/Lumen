@@ -143,12 +143,12 @@ exercises:
       - "Total variation distance = 0.5 × Σ |p_ref - p_cur| over `set(reference) | set(current)`."
     solution: |
       ```python
+      from collections import Counter
+
+
       def _shares(items, bins):
           total = len(items)
-          counts = {b: 0 for b in bins}
-          for item in items:
-              if item in counts:
-                  counts[item] += 1
+          counts = Counter(items)
           return {b: (counts[b] / total if total else 0.0) for b in bins}
 
 

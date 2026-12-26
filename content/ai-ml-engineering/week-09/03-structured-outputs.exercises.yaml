@@ -61,7 +61,7 @@ exercises:
     solution: |
       ```python
       from typing import Literal
-      from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
+      from pydantic import BaseModel, Field, field_validator, model_validator
 
 
       class Ticket(BaseModel):

@@ -33,7 +33,6 @@ exercises:
       - "`(t - t.mean(dim=0)) / t.std(dim=0, unbiased=False)`"
     solution: |
       ```python
-      import numpy as np
       import torch
 
 
@@ -74,7 +73,6 @@ exercises:
       - "`p = torch.tensor(point, requires_grad=True)`, then `f(p).backward()` and `p.grad.numpy()`."
     solution: |
       ```python
-      import numpy as np
       import torch
 
 
@@ -126,7 +124,6 @@ exercises:
       - "Labels must be int64: `torch.tensor(y, dtype=torch.long)`."
     solution: |
       ```python
-      import numpy as np
       import torch
       import torch.nn.functional as F
 

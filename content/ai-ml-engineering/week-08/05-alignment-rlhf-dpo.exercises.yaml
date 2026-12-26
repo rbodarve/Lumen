@@ -104,7 +104,6 @@ exercises:
       - "`logits = beta * ((policy_logp_w - ref_logp_w) - (policy_logp_l - ref_logp_l))`, then `-F.logsigmoid(logits).mean()`."
     solution: |
       ```python
-      import torch
       import torch.nn.functional as F
 
 

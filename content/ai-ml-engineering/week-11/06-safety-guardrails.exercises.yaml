@@ -100,8 +100,8 @@ exercises:
       - `"external-link"` when a Markdown link `[...](url)` points at a host not in `allowed_link_hosts`
         (a link that is part of an image doesn't count twice)
 
-      Parse the host the way a browser would: `//host/x` and `HTTPS://host/x` are external too. Relative paths such as
-      `/docs/a.png` are fine.
+      Parse the host the way a browser would: `//host/x`, `HTTPS://host/x` and the bracketed form `<https://host/x>`
+      are external too. Relative paths such as `/docs/a.png` are fine.
 
       Then `safe_to_render(text, **kwargs)` returning `(ok, issues)` with `ok` true only when there are no issues.
     starter: |
@@ -135,7 +135,8 @@ exercises:
       - name: "tricks that hide the attacker's host"
         code: |
           for url in ("//attacker.test/x.png", "HTTPS://attacker.test/x?d=1", "https://attacker.test?.example.com/x",
-                      "https://example.com@attacker.test/x", "https://example.com.attacker.test/x", "/\\attacker.test/x"):
+                      "https://example.com@attacker.test/x", "https://example.com.attacker.test/x", "/\\attacker.test/x",
+                      "<https://attacker.test/x>"):
               assert "external-image" in student.scan_output(f"![]({url})"), f"let {url} through"
           for url in ("/docs/a.png", "https://example.com/a.png", "https://cdn.example.com/a.png"):
               assert student.scan_output(f"![]({url})") == [], f"blocked {url}"
@@ -160,7 +161,10 @@ exercises:
 
 
       def _external(url, allowed):
-          url = re.sub(r"^[\\/]{2,}", "//", url.strip())          # browsers read "/\host" as "//host"
+          url = url.strip()
+          if url.startswith("<"):                                  # Markdown allows (<url>) as a link target
+              url = url[1:].split(">", 1)[0]
+          url = re.sub(r"^[\\/]{2,}", "//", url)                  # browsers read "/\host" as "//host"
           try:
               parts = urlsplit(url)
               host = parts.hostname or ""

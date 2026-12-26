@@ -53,10 +53,10 @@ exercises:
     solution: |
       ```python
       def judge_scores(pairs):
-          expert_fail = [(e, j) for e, j in pairs if e == "fail"]
-          expert_pass = [(e, j) for e, j in pairs if e == "pass"]
-          tpr = sum(1 for _, j in expert_fail if j == "fail") / len(expert_fail) if expert_fail else 0.0
-          tnr = sum(1 for _, j in expert_pass if j == "pass") / len(expert_pass) if expert_pass else 0.0
+          on_fail = [j for e, j in pairs if e == "fail"]      # the judge's verdicts where the expert said fail
+          on_pass = [j for e, j in pairs if e == "pass"]
+          tpr = on_fail.count("fail") / len(on_fail) if on_fail else 0.0
+          tnr = on_pass.count("pass") / len(on_pass) if on_pass else 0.0
           agreement = sum(1 for e, j in pairs if e == j) / len(pairs) if pairs else 0.0
           return {"tpr": tpr, "tnr": tnr, "agreement": agreement, "n": len(pairs)}
 

@@ -341,7 +341,7 @@ exercises:
       @torch.no_grad()
       def greedy(model, prompt, n_new, chars, stoi):
           model.eval()
-          idx = torch.tensor([[stoi[c] for c in prompt]])
+          idx = encode(prompt, stoi)[None]
           for _ in range(n_new):
               nxt = model(idx[:, -model.ctx:])[:, -1].argmax(dim=-1, keepdim=True)
               idx = torch.cat([idx, nxt], dim=1)

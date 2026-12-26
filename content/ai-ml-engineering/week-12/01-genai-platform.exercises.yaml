@@ -200,6 +200,8 @@ exercises:
     solution: |
       ```python
       import math
+      from collections import defaultdict
+      from statistics import mean
 
 
       def _percentile(values, p):
@@ -215,12 +217,11 @@ exercises:
               return {"n": 0, "total_p50": 0.0, "total_p95": 0.0, "by_stage": [], "slowest_stage": None}
 
           totals = [sum(s["ms"] for s in t["stages"]) for t in traces]
-          sums, counts = {}, {}
+          ms_by_stage = defaultdict(list)
           for trace in traces:
               for stage in trace["stages"]:
-                  sums[stage["stage"]] = sums.get(stage["stage"], 0) + stage["ms"]
-                  counts[stage["stage"]] = counts.get(stage["stage"], 0) + 1
-          by_stage = sorted(((name, sums[name] / counts[name]) for name in sums),
+                  ms_by_stage[stage["stage"]].append(stage["ms"])
+          by_stage = sorted(((name, mean(ms)) for name, ms in ms_by_stage.items()),
                             key=lambda pair: (-pair[1], pair[0]))
           return {
               "n": len(traces),

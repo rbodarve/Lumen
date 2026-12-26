@@ -44,19 +44,17 @@ exercises:
           assert out["failures"] == 0 and out["counts"] == [] and out["pass_rate"] == 0.0
           assert student.pareto([], 0.8) == []
     hints:
-      - "Count with a dict, then `sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))`."
+      - "Count with `collections.Counter`, then `sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))` (most_common breaks ties by insertion order, not by name)."
       - "For pareto, accumulate until `running / total >= share`."
     solution: |
       ```python
+      from collections import Counter
+
+
       def tally(labelled):
-          counts = {}
-          failures = 0
-          for trace in labelled:
-              if trace["passed"]:
-                  continue
-              failures += 1
-              for mode in trace["modes"]:
-                  counts[mode] = counts.get(mode, 0) + 1
+          failing = [t for t in labelled if not t["passed"]]
+          counts = Counter(mode for t in failing for mode in t["modes"])
+          failures = len(failing)
           pass_rate = sum(t["passed"] for t in labelled) / len(labelled) if labelled else 0.0
           ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
           return {"pass_rate": pass_rate, "failures": failures, "counts": ordered}

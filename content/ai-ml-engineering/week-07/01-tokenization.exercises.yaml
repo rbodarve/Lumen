@@ -42,8 +42,7 @@ exercises:
       def pair_counts(seqs):
           counts = Counter()
           for seq in seqs:
-              for pair in zip(seq, seq[1:]):
-                  counts[pair] += 1
+              counts.update(zip(seq, seq[1:]))
           return counts
 
 
@@ -98,8 +97,7 @@ exercises:
       def pair_counts(seqs):
           counts = Counter()
           for seq in seqs:
-              for pair in zip(seq, seq[1:]):
-                  counts[pair] += 1
+              counts.update(zip(seq, seq[1:]))
           return counts
 
 

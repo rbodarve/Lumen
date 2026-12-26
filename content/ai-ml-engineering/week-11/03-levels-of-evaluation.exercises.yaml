@@ -253,10 +253,7 @@ exercises:
       ```python
       def online_metrics(sessions):
           n = len(sessions)
-          if not n:
-              return {"n": 0, "thumbs_down_rate": 0.0, "rephrase_rate": 0.0, "edit_rate": 0.0,
-                      "escalation_rate": 0.0, "resolution_rate": 0.0, "dissatisfaction_rate": 0.0}
-          share = lambda predicate: sum(1 for s in sessions if predicate(s)) / n
+          share = lambda predicate: sum(1 for s in sessions if predicate(s)) / n if n else 0.0
           return {
               "n": n,
               "thumbs_down_rate": share(lambda s: s["thumbs"] == "down"),
@@ -269,13 +266,16 @@ exercises:
           }
 
 
+      HIGHER_IS_BETTER = {"resolution_rate"}
+
+
       def alert(current, baseline, tolerance=0.05):
           moved = []
           for name, base in baseline.items():
               if name not in current:
                   continue
-              delta = current[name] - base
-              bad = (base - current[name]) if name == "resolution_rate" else delta
+              sign = -1 if name in HIGHER_IS_BETTER else 1
+              bad = sign * (current[name] - base)
               if bad > tolerance:
                   moved.append(name)
           return sorted(moved)

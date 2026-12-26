@@ -123,18 +123,22 @@ exercises:
           msgs = [{"role": "user", "content": f"m{i}"} for i in range(10)]
           out = student.compact(msgs, keep_last=2, summarise=lambda texts: f"{len(texts)} older messages")
           assert out[0]["content"] == "8 older messages", f"got {out[0]}"
+      - name: "keep_last=0 compacts everything"
+        code: |
+          msgs = [{"role": "user", "content": "hi"}, {"role": "tool", "content": "raw"}]
+          out = student.compact(msgs, keep_last=0)
+          assert out == [{"role": "system", "content": "Earlier: hi"}], f"got {out}"
     hints:
-      - "Split with `older, tail = messages[:-keep_last], messages[-keep_last:]` (careful when keep_last >= len)."
+      - "Split at `cut = max(len(messages) - keep_last, 0)`: `messages[:-keep_last]` goes wrong when keep_last is 0."
       - "Collect the texts you drop so the summariser can see them."
     solution: |
       ```python
       def compact(messages, keep_last=6, summarise=None):
-          if len(messages) <= keep_last:
-              return list(messages)
           if summarise is None:
               summarise = lambda texts: "Earlier: " + "; ".join(texts)
 
-          older, tail = messages[:-keep_last], messages[-keep_last:]
+          cut = max(len(messages) - keep_last, 0)
+          older, tail = messages[:cut], messages[cut:]
           kept, dropped = [], []
           for m in older:
               if m.get("kind") in ("decision", "open"):
