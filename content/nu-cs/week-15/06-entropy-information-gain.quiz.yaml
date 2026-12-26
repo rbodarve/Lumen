@@ -42,7 +42,7 @@ questions:
     choices:
       - "Gain cannot exceed 0.5"
       - "It makes 14 pure leaves that say nothing about a new day; gain favours many-valued attributes"
-      - "Day numbers are continuous"
+      - "Day numbers are continuous, and information gain is only defined for categories"
       - "Entropy is undefined for unique values"
     answer: 1
-    explain: "C4.5's gain ratio divides by the attribute's own entropy to counter this bias."
+    explain: "C4.5's gain ratio divides by the attribute's own entropy, which reduces the bias. Here the day number would still win, so drop ID columns yourself."

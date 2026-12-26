@@ -3,7 +3,7 @@ questions:
     type: mcq
     prompt: "Why does the SVM math deck switch from y = mx + b to the general form ax + by + c = 0?"
     choices:
-      - "The general form is faster to compute"
+      - "The general form needs fewer operations, so prediction is faster"
       - "A vertical line has infinite slope, so y = mx + b cannot describe it"
       - "The general form always has integer coefficients"
       - "scikit-learn requires it"
@@ -27,7 +27,7 @@ questions:
     type: mcq
     prompt: "You multiply a line's general form by −1. What changes?"
     choices:
-      - "The line moves"
+      - "The line moves to the other side of the origin"
       - "Nothing changes, not even the signs"
       - "The line stays put, but every point's sign flips"
       - "The line rotates by 90°"
@@ -47,7 +47,7 @@ questions:
     choices:
       - "It cannot draw vertical lines"
       - "It needs separable data, and one outlier can become a support vector that drags the boundary"
-      - "It always overfits"
+      - "It always overfits, because it uses every training point to place the boundary"
       - "It only works with two features"
     answer: 1
     explain: "The soft margin relaxes the constraint and charges a hinge-loss price for violations."

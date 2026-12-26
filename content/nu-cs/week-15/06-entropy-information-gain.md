@@ -109,8 +109,10 @@ def gain(rows, i):                  # rows are tuples; the label is the last ite
 ## A bias to know about
 
 Information gain favours attributes with many values. A "day number" column with 14 unique values would split the table into 14
-pure leaves and get the maximum gain, 0.940, while predicting nothing about a new day. Quinlan's C4.5 fixes this with the **gain
-ratio**, which divides the gain by the entropy of the attribute's own value distribution. The deck notes that
+pure leaves and get the maximum gain, 0.940, while predicting nothing about a new day. Quinlan's C4.5 counters this with the **gain
+ratio**, which divides the gain by the entropy of the attribute's own value distribution. It reduces the bias but does not remove it. Here
+the day number gets 0.940 / log₂ 14 = 0.247, and outlook gets 0.247 / 1.577 = 0.156. The day number still wins, so drop ID columns
+yourself. The deck notes that
 Quinlan proposed the gain ratio after ID3.
 
 scikit-learn's trees (`criterion="entropy"` or `"gini"`) are binary. A three-valued attribute such as outlook becomes yes/no tests on

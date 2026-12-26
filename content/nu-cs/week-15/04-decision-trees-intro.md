@@ -16,7 +16,7 @@ verified: false
 ---
 # Decision trees: structure, decision boundaries and top-down induction
 
-Every model so far in this unit draws a smooth boundary: a line, a hyperplane, or an RBF surface. A **decision tree** asks a chain of
+The classifiers of the last few weeks draw one smooth boundary: a line, a hyperplane, or an RBF surface. A **decision tree** asks a chain of
 simple questions instead, such as "is humidity high?". The course has two decks on trees: Eric Eaton's lecture slides (`02_DecisionTrees`)
 and the department's "Decision Trees – Math" deck. This lesson covers the ideas; lessons 5 and 6 do the arithmetic.
 

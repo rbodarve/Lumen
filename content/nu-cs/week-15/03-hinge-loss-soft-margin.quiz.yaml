@@ -40,7 +40,7 @@ questions:
     type: mcq
     prompt: "Why does subgradient descent need far more steps than SVC to reach the optimum here?"
     choices:
-      - "It uses the wrong loss"
+      - "It minimises a different loss, so it can only approach the SVC answer by chance"
       - "The hinge loss has a corner, and fixed-step subgradient methods converge slowly, especially for b"
       - "It cannot handle two features"
       - "It ignores C"

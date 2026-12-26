@@ -52,6 +52,10 @@ w·x + b + 1 = 0. The constants differ by 2, so
 
 A wide street means a short weight vector. Week 14 lesson 2 reached the same result from point-to-plane distances.
 
+The deck's own example has eight animals: alligators (1, 4), (2, 5), (3, 5), (3, 4) and crocodiles (6, 1), (4, 0), (5, 2), (5, 1). It
+gives w = (−0.5, 0.5) and b = 0.5, so the margin is 2/√0.5 ≈ 2.828. `SVC` finds the same answer, with support vectors (3, 4) and
+(5, 2).
+
 ## The optimisation problem
 
 Maximising 2/‖w‖ is the same as minimising ‖w‖, and the square is easier to differentiate. The hard-margin SVM is
@@ -72,10 +76,10 @@ from sklearn.svm import SVC
 X = np.array([[3, 7], [4, 8], [2, 6], [9, 3], [9, 2], [7, 2]], float)
 y = np.array([1, 1, 1, -1, -1, -1])
 m = SVC(kernel="linear", C=1e6).fit(X, y)
-print(m.coef_, m.intercept_)       # [[-0.2222  0.2222]] [0.1111]
+print(m.coef_, m.intercept_)       # ≈ [[-0.2222  0.2222]] [0.1111]
 ```
 
-The numbers are w = (−2/9, 2/9) and b = 1/9. Multiply by 9 to get integer coefficients:
+The exact solution is w = (−2/9, 2/9) and b = 1/9; the solver stops within a small tolerance of it. Multiply by 9 to get integer coefficients:
 
   boundary −2x₁ + 2x₂ + 1 = 0, kerbs −2x₁ + 2x₂ + 1 = ±9.
 
@@ -104,12 +108,12 @@ A point with αᵢ = 0 contributes nothing to w. Those with αᵢ > 0 are the su
 ```python
 print(m.support_vectors_)    # [[7. 2.] [4. 8.] [2. 6.]]
 print(m.dual_coef_)          # [[-0.0494  0.0124  0.0371]]
-print(m.dual_coef_ @ m.support_vectors_)   # [[-0.2222  0.2222]]  = w
+print(m.dual_coef_ @ m.support_vectors_)   # ≈ [[-0.2222  0.2222]]  = w
 ```
 
 The three α·y values sum to zero, and their weighted sum of points rebuilds w exactly. Notice that (3, 7) is **not** listed, although
 it lies on the kerb with score exactly +1. Two alligators already fix the kerb's position; a third point on the same line is not needed,
-so the solver gives it α = 0. "Lies on the margin" and "is a support vector" usually coincide, but not always.
+so the solver gives it α = 0. (The best w is unique, but the α values need not be: another solver could share the weight differently.) "Lies on the margin" and "is a support vector" usually coincide, but not always.
 
 The dual also explains kernels. The data enters the dual only through dot products xᵢ·xⱼ, and a kernel replaces those (week 14 lesson 4).
 

@@ -24,7 +24,7 @@ questions:
     type: mcq
     prompt: "Why can no decision stump learn XOR of two binary features?"
     choices:
-      - "Stumps only work on continuous features"
+      - "Stumps only work on continuous features, not on binary ones"
       - "Neither feature alone carries any information about the label"
       - "XOR needs a regression tree"
       - "Stumps cannot have two leaves"

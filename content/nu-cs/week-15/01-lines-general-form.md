@@ -22,7 +22,7 @@ as an equation. This lesson covers the first step: how to write a line so that i
 
 ## The crocodile and alligator data
 
-The intro deck uses six animals, each described by two measurements (the deck plots snout width against size):
+The intro deck uses six animals, each described by two measurements (x₁ is size, x₂ is snout width):
 
 | x₁ | x₂ | class |
 |---:|---:|:--|
@@ -33,7 +33,8 @@ The intro deck uses six animals, each described by two measurements (the deck pl
 | 9 | 2 | crocodile |
 | 7 | 2 | crocodile |
 
-The deck draws three lines that all separate the classes. Line 1 runs close to the alligators; a new alligator slightly below the
+The deck's plots show a different set of eight animals; lesson 2 uses it. On those plots the deck draws three lines that all separate
+the classes. They separate these six animals too. Line 1 runs close to the alligators; a new alligator slightly below the
 others falls on the crocodile side. Line 3 runs close to the crocodiles and has the mirror problem. Line 2 runs through the middle and
 classifies both kinds of new points correctly. That is the whole idea of an SVM: **choose the separating line with the most room on
 both sides**. The room is the **margin**; the training points that touch its edges are the **support vectors**.
@@ -108,6 +109,9 @@ The intro deck ends with the two kinds of SVM. A **hard-margin** SVM demands tha
 outside the margin. It works only for linearly separable data. One mislabelled or unusual point can become a support vector and drag
 the boundary towards it. A **soft-margin** SVM allows some points inside the margin, or even on the wrong side, for a price. Lesson 3
 writes that price down: the hinge loss.
+
+The deck also calls the hard margin "linear SVM" and the soft margin "non-linear SVM". Do not copy that. Both draw a straight boundary
+here. Only a kernel makes the boundary curved (week 14 lesson 4).
 
 ## Common mistakes
 

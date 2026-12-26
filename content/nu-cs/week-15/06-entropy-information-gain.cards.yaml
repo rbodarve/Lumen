@@ -16,4 +16,4 @@ cards:
     back: "Same shape on different scales (50/50: 0.5 vs 1); they usually pick the same split. scikit-learn defaults to Gini."
   - id: c6
     front: "Gain ratio"
-    back: "C4.5's fix for gain's bias towards many-valued attributes: gain divided by the attribute's own entropy."
+    back: "C4.5's correction for gain's bias towards many-valued attributes: gain divided by the attribute's own entropy. It reduces the bias; still drop ID columns."

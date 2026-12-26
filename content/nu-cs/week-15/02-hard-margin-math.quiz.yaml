@@ -16,7 +16,7 @@ questions:
     type: mcq
     prompt: "Why does the SVM minimise ½‖w‖²?"
     choices:
-      - "To make the predictions smoother"
+      - "Because a shorter w makes the predictions smoother near the boundary"
       - "Because the margin is 2/‖w‖, so a shorter w means a wider street"
       - "To make w sparse"
       - "To speed up training"
@@ -43,6 +43,10 @@ questions:
   - id: q6
     type: mcq
     prompt: "The hard-margin SVM problem is a quadratic programme. What does that guarantee?"
-    choices: ["A closed-form answer", "A single global minimum, with no bad local minima", "Zero test error", "Exactly two support vectors"]
+    choices:
+      - "A closed-form answer that needs no iteration"
+      - "A single global minimum, with no bad local minima"
+      - "Zero test error"
+      - "Exactly two support vectors"
     answer: 1
     explain: "A convex quadratic objective with linear constraints has one optimum."

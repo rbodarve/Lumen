@@ -1,9 +1,9 @@
 questions:
   - id: q1
     type: short
-    prompt: "A node holds 4 apples, 2 oranges and 1 cherry. What is its Gini impurity? Give 3 decimals."
-    answer: ["0.571"]
-    explain: "1 − (16 + 4 + 1)/49 = 28/49 ≈ 0.571."
+    prompt: "A node holds 4 apples, 2 oranges and 4 cherries. What is its Gini impurity? Give 2 decimals."
+    answer: ["0.64", "0.640"]
+    explain: "1 − (16 + 4 + 16)/100 = 0.64."
 
   - id: q2
     type: mcq
@@ -14,9 +14,9 @@ questions:
 
   - id: q3
     type: short
-    prompt: "\"Is it round?\" sends 1 cherry and 2 oranges left and 4 apples right. What is the weighted Gini of the split? Give 3 decimals."
-    answer: ["0.190", "0.19"]
-    explain: "Left 0.444 × 3/7 + right 0 × 4/7 ≈ 0.190."
+    prompt: "\"Is it round?\" sends 4 cherries and 2 oranges left and 4 apples right. What is the weighted Gini of the split? Give 3 decimals."
+    answer: ["0.267"]
+    explain: "Left 0.444 × 6/10 + right 0 × 4/10 = 4/15 ≈ 0.267."
 
   - id: q4
     type: mcq
@@ -24,7 +24,7 @@ questions:
     choices:
       - "Gini ignores numeric features"
       - "No fruit has a diameter between 1 and 3, so both send the same fruits left"
-      - "Both thresholds are below the mean"
+      - "Both thresholds are below the mean diameter, so Gini treats them alike"
       - "It is a rounding coincidence"
     answer: 1
     explain: "Only midpoints between neighbouring sorted values need testing."
@@ -34,11 +34,11 @@ questions:
     prompt: "Which question does the deck put at the root of the fruit tree?"
     choices: ["Is it red?", "Is it round?", "Diameter ≤ 1?", "Diameter ≤ 7.5?"]
     answer: 1
-    explain: "Lowest weighted Gini: round 0.190, red 0.229, best diameter 0.381."
+    explain: "Its weighted Gini is 0.267, against 0.400 for red. Diameter ≤ 1 ties with it at exactly 4/15; the deck's \"lowest\" comes from rounding."
 
   - id: q6
     type: mcq
-    prompt: "scikit-learn's tree uses \"diameter ≤ 3.5\" at the second level. What does it predict for a round, non-red fruit of diameter 2?"
+    prompt: "The lesson's scikit-learn tree (random_state=0) uses \"diameter ≤ 3.5\" at the second level. What does it predict for a round, non-red fruit of diameter 2?"
     choices: ["orange", "cherry", "apple", "it cannot decide"]
     answer: 1
     explain: "round → diameter 2 ≤ 3.5 → cherry. The deck's tree (red? no) says orange: tied splits can disagree on new data."

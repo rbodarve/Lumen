@@ -10,7 +10,7 @@ cards:
     back: "Midpoints between neighbouring sorted unique values; any other value repeats one of those splits."
   - id: c4
     front: "Fruit tree root"
-    back: "\"Round?\" (weighted Gini 0.190) beats red (0.229) and diameter ≤ 1 (0.381)."
+    back: "\"Round?\" (weighted Gini 4/15 ≈ 0.267) beats red (0.400) but ties with diameter ≤ 1; the deck picks round."
   - id: c5
     front: "Where is the second split scored?"
     back: "On the examples that reach that node only, never on the whole data set."

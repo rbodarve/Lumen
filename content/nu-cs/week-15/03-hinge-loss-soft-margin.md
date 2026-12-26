@@ -26,15 +26,22 @@ For a point with label y ∈ {+1, −1} and score f(x) = w·x + b:
   hinge(x, y) = max(0, 1 − y·f(x)).
 
 The quantity y·f(x) is positive when the point is on its correct side, and at least 1 when it is also outside the margin. The deck
-walks through three cases:
+works through three points with w = (−0.5, 0.5) and b = 0.5. The table shows them with two more cases:
 
 | case | example y, f(x) | y·f(x) | hinge |
 |:--|:--|--:|--:|
-| correct, outside the margin | −1, −2.5 | 2.5 | 0 |
-| correct, but inside the margin | +1, 0.3 | 0.3 | 0.7 |
+| correct, outside the margin (deck point 1, at (5, 1)) | −1, −1.5 | 1.5 | 0 |
+| correct, but inside the margin (deck point 3, at (3, 2.5)) | +1, 0.25 | 0.25 | 0.75 |
 | on the margin | +1, 1.0 | 1.0 | 0 |
 | misclassified | −1, 0.4 | −0.4 | 1.4 |
-| badly misclassified | +1, −1.5 | −1.5 | 2.5 |
+| badly misclassified (deck point 2, at (6, 2)) | +1, −1.5 | −1.5 | 2.5 |
+
+**The deck's numbers differ, because its sign for b changes.** Its boundary slides use w·x + b with b = 0.5. Its hinge slides use
+w·x − b with the same b = 0.5, which is a different line. So it gets 0, 1.75 and 3.5 for points 1, 3 and 2. The 1.75 contradicts the
+slide's own text: a correctly classified point inside the margin must cost less than 1. Either sign convention works, but keep one.
+
+The deck also says that the hinge loss penalises a misclassified point more when it is *closer* to the boundary. It is the other way
+round: the loss grows with the distance on the wrong side.
 
 Correct points beyond the kerb cost nothing. A point inside the street costs a little, even when it is classified correctly. A
 misclassified point costs more than 1, and the cost grows linearly with how far it is on the wrong side. Compare log loss from week 11:
@@ -43,12 +50,16 @@ why only the support vectors shape an SVM.
 
 ## The soft-margin objective
 
-The deck's soft-margin equation adds the hinge losses to the hard-margin objective:
+The soft-margin SVM adds the hinge losses to the hard-margin objective:
 
   minimise ½‖w‖² + C Σᵢ max(0, 1 − yᵢ(w·xᵢ + b)).
 
 The first term wants a wide street. The second wants few violations. **C** sets the exchange rate. A large C makes violations
 expensive and approaches the hard margin. A small C buys a wider street at the cost of some points inside it.
+
+The deck writes the objective as (1/n) Σ hinge + C‖w‖². There C multiplies the *other* term, so it works in the opposite direction: a
+large C gives a wide street. The two forms agree when C_deck = 1/(2n·C). This lesson uses scikit-learn's form. Check which form a
+source uses before you read its advice on C.
 
 ## One outlier
 

@@ -15,17 +15,17 @@ exercises:
     checks:
       - name: "node values"
         code: |
-          fruit = ["cherry", "apple", "orange", "orange", "apple", "apple", "apple"]
-          assert abs(student.gini(fruit) - 28 / 49) < 1e-9
+          fruit = ["cherry"] * 4 + ["apple", "orange", "orange", "apple", "apple", "apple"]
+          assert abs(student.gini(fruit) - 0.64) < 1e-9
           assert student.gini(["a", "a"]) == 0
           assert abs(student.gini(["a", "b"]) - 0.5) < 1e-9
           assert student.gini([]) == 0
       - name: "split values"
         code: |
-          r = student.split_gini(["cherry", "orange", "orange"], ["apple"] * 4)
-          assert abs(r - 4 / 21) < 1e-9
-          r2 = student.split_gini(["cherry", "apple", "apple", "apple", "apple"], ["orange", "orange"])
-          assert abs(r2 - 0.32 * 5 / 7) < 1e-9
+          r = student.split_gini(["cherry"] * 4 + ["orange"] * 2, ["apple"] * 4)
+          assert abs(r - 4 / 15) < 1e-9
+          r2 = student.split_gini(["cherry"] * 4 + ["apple"] * 4, ["orange", "orange"])
+          assert abs(r2 - 0.4) < 1e-9
     hints:
       - "`collections.Counter(labels).values()` gives the class counts."
       - "Weight each side by len(side) / (len(left) + len(right))."
@@ -59,13 +59,13 @@ exercises:
     checks:
       - name: "the fruit diameters"
         code: |
-          d = [1, 5, 6, 7, 7, 8, 9]
-          lab = ["cherry", "apple", "orange", "orange", "apple", "apple", "apple"]
+          d = [1, 1, 1, 1, 5, 6, 7, 7, 8, 9]
+          lab = ["cherry"] * 4 + ["apple", "orange", "orange", "apple", "apple", "apple"]
           t, g = student.best_threshold(d, lab)
-          assert t == 3.0 and abs(g - 8 / 21) < 1e-9
+          assert t == 3.0 and abs(g - 4 / 15) < 1e-9
       - name: "only the round fruits"
         code: |
-          t, g = student.best_threshold([1, 6, 7], ["cherry", "orange", "orange"])
+          t, g = student.best_threshold([1, 1, 1, 1, 6, 7], ["cherry"] * 4 + ["orange"] * 2)
           assert t == 3.5 and g == 0
       - name: "a clean two-class split"
         code: |
