@@ -17,12 +17,12 @@ verified: false
 # Reading a logistic model: odds ratios, p-values and pseudo-R² on the Titanic
 
 The Titanic passenger list is the classic first logistic-regression project, and the course has three notebooks on it. The data:
-891 passengers from the Kaggle training file (in the course's Week 8 folder), with survival (1 = survived), class, sex, age and
+891 passengers from the Kaggle training file `train.csv`, with survival (1 = survived), class, sex, age and
 more. Only 38.4% survived. This lesson fits the small model from the course's "Titanic (Logistic Regression)" notebook and reads it
 like a statistician.
 
-One practical note: the notebooks load the data with `seaborn.load_dataset("titanic")`, which downloads it. Offline, read the CSV
-instead. Its column names are capitalised (`Survived`, `Pclass`, `Sex`, `Age`).
+One practical note: the notebooks load the data with `seaborn.load_dataset("titanic")`, which downloads it. Lumen's library does not
+include the file. To run the code offline, download `train.csv` from Kaggle's Titanic competition once, then read that CSV. Its column names are capitalised (`Survived`, `Pclass`, `Sex`, `Age`).
 
 ## The model
 
@@ -45,7 +45,8 @@ model = sm.Logit(d["Survived"], sm.add_constant(X)).fit()
 | Pclass_2 | −1.310 | 0.270 | < 0.001 |
 | Pclass_3 | −2.581 | 0.076 | < 0.001 |
 
-The reference passenger is a **female in first class**, because those categories were dropped.
+The reference passenger is a **female in first class**, because those categories were dropped. The constant's odds, 43.7, belong to such
+a passenger at age 0, so do not read them as a typical first-class woman's odds.
 
 ## Reading the odds ratios
 

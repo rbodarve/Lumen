@@ -18,7 +18,7 @@ questions:
     choices:
       - "One-hot is always faster"
       - "So each class gets its own effect instead of forcing equal steps 1→2 and 2→3"
-      - "Because Pclass has missing values"
+      - "Because Pclass has missing values, which numbers cannot represent"
       - "LogisticRegression rejects integers"
     answer: 1
     explain: "A numeric Pclass assumes a linear trend across classes."
@@ -38,7 +38,7 @@ questions:
     type: mcq
     prompt: "The 'women survive' rule scores 77.7% and the pipeline 79.3%. What does that suggest?"
     choices:
-      - "The model is useless"
+      - "The model is useless, because a rule with no fitting matches it"
       - "Most of the model's accuracy comes from sex; always report such baselines"
       - "The test set is too large"
       - "Logistic regression cannot use sex"
@@ -49,7 +49,7 @@ questions:
     type: mcq
     prompt: "What did class_weight='balanced' do on the Titanic test split?"
     choices:
-      - "Raised accuracy and recall"
+      - "Raised both accuracy and recall, because the classes became equal"
       - "Lowered accuracy by about 1 point and raised survivor recall from 0.638 to 0.739"
       - "Changed nothing"
       - "Removed the minority class"

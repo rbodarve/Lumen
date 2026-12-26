@@ -4,7 +4,7 @@ cards:
     back: "Regression with least squares vs classification with maximum likelihood."
   - id: c2
     front: "Generalised linear model"
-    back: "Linear score z = b + w·x through a link: identity (linear) or logit (logistic)."
+    back: "link(prediction) = z = b + w·x, with the identity link (linear) or the logit link (logistic)."
   - id: c3
     front: "Shared gradient form"
     back: "Xᵀ(y − prediction): prediction Xθ (linear) or σ(Xθ) (logistic)."

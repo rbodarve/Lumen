@@ -46,7 +46,7 @@ questions:
     choices:
       - "It makes the model nonlinear"
       - "The missing rows are not random, so the remaining sample can be biased"
-      - "statsmodels cannot handle 714 rows"
+      - "statsmodels cannot fit a model with only 714 passengers left"
       - "Age is not a useful predictor"
     answer: 1
     explain: "Age is missing much more often for some groups of passengers."

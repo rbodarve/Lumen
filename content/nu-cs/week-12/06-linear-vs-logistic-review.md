@@ -42,11 +42,11 @@ One wording fix: the slides say the estimation methods are used for "estimation 
 
 ## One family
 
-The two models are closer than the table suggests. Both are **generalised linear models**: a linear score `z = b + w·x` passed
-through a link.
+The two models are closer than the table suggests. Both are **generalised linear models**: a linear score `z = b + w·x` tied
+to the prediction by a **link function**: link(prediction) = z.
 
 - Linear regression: the prediction is z itself (identity link). Noise is assumed normal.
-- Logistic regression: the prediction is σ(z) (logit link). Labels are assumed Bernoulli (0/1).
+- Logistic regression: the prediction is σ(z), because logit(prediction) = z (logit link). Labels are assumed Bernoulli (0/1).
 
 And their gradients have the same form:
 
@@ -95,7 +95,8 @@ Each item below is a pitfall from a course notebook. Earlier lessons covered eac
 
 **Code**
 13. Test hand-written models attribute by attribute against scikit-learn (week 10's swapped `coef_`).
-14. Use current APIs: `penalty=None`, `.astype(int)`, `ConfusionMatrixDisplay` (weeks 11-12).
+14. Replace removed APIs: `penalty='none'`, `np.int`, `plot_confusion_matrix`. Use `penalty=None` (`C=np.inf` from scikit-learn 1.8),
+    `int` and `ConfusionMatrixDisplay` (weeks 11-12).
 
 Next week the course moves on to Naive Bayes, a probabilistic classifier built on conditional probability rather than a linear
 score.

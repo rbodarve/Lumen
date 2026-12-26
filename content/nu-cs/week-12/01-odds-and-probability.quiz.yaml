@@ -28,7 +28,7 @@ questions:
     choices:
       - "Log-odds are always positive"
       - "They make 'in favour' and 'against' symmetric around 0 and span the whole real line"
-      - "They equal the probability"
+      - "They equal the probability when the event is rare, so no conversion is needed"
       - "They remove the need for a sigmoid"
     answer: 1
     explain: "ln(6) = 1.79 and ln(1/6) = −1.79."

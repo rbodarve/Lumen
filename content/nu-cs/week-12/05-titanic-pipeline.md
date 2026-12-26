@@ -17,7 +17,7 @@ verified: false
 # The Titanic model end to end: a preprocessing pipeline, honest scores and the confusion-matrix argument order
 
 Lesson 4 decided how to fill each gap. Now we put the decisions into one scikit-learn object, keep all 891 passengers, and evaluate
-the result against sensible baselines. Along the way we fix two API issues in the course notebooks.
+the result against sensible baselines. Along the way we fix a swapped-argument mistake in one course notebook.
 
 ## The notebook's small model first
 
@@ -90,7 +90,8 @@ have swapped places. With the correct order: 17 survivors were predicted to die 
 survive (false positives). Read the transposed version naively and you would conclude the opposite. `accuracy_score` is symmetric,
 so its argument order does not matter, which is how the habit forms.
 
-To draw the matrix, the notebook calls `plot_confusion_matrix`. That function was removed in scikit-learn 1.2. Use
+To draw the matrix, use `ConfusionMatrixDisplay`. The small-model notebook does this in code, but its text still names the old
+`plot_confusion_matrix`, which was removed in scikit-learn 1.2.
 
 ```python
 from sklearn.metrics import ConfusionMatrixDisplay

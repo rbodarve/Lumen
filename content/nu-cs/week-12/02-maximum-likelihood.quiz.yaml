@@ -5,7 +5,7 @@ questions:
     choices:
       - "The line has no slope"
       - "Observed labels map to ±∞, so every residual is infinite"
-      - "The log-odds axis is bounded"
+      - "The log-odds axis is bounded, so lines do not fit on it"
       - "There are too few points"
     answer: 1
     explain: "logit(1) = +∞ and logit(0) = −∞."
@@ -44,7 +44,7 @@ questions:
     type: mcq
     prompt: "How does MLE relate to week 11's log loss?"
     choices:
-      - "They pick different parameters"
+      - "They pick different parameters, except when classes are balanced"
       - "Log loss = −(log-likelihood)/n, so maximising one minimises the other"
       - "Log loss is only for multiclass"
       - "MLE uses squared error"

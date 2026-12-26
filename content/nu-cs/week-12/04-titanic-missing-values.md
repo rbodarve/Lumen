@@ -35,8 +35,9 @@ Before choosing a fix, ask **why** each value is missing.
 | Embarked | 2 | Two isolated gaps | Any reasonable fill works |
 
 Cabin is missing for 18.5% of first-class passengers, 91.3% of second class and 97.6% of third class. So "has a cabin number" is
-almost a proxy for class. Filling Cabin with a made-up value hides that signal. The first notebook's choice is sensible: replace
-missing with the letter "N" and keep only the deck letter. "Unknown" then becomes a category of its own.
+almost a proxy for class. Filling Cabin with a made-up value hides that signal. The first notebook starts sensibly: it replaces
+missing with the letter "N" and keeps only the deck letter. "Unknown" is then a category of its own. But a few lines later it replaces
+every "N" with a deck guessed from the fare (`cabin_estimator`), which throws that signal away. Stop at the "N".
 
 ## The options
 

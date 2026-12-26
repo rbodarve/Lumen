@@ -5,7 +5,7 @@ questions:
     choices:
       - "Cabin is useless; drop it without thought"
       - "Whether Cabin is missing carries information, so keep 'missing' as a category"
-      - "Fill Cabin with the mode"
+      - "Fill Cabin with the mode, because most passengers shared one deck"
       - "Drop all rows with a missing Cabin"
     answer: 1
     explain: "The gap itself is almost a proxy for class."
@@ -13,7 +13,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "Which fill is best for a boy (title 'Master') with a missing age?"
-    choices: ["The overall median, 28", "The mean, 29.7", "The median age of 'Master' passengers, 3.5", "0"]
+    choices:
+      - "The overall median age of all passengers, 28"
+      - "The mean, 29.7"
+      - "The median age of 'Master' passengers, 3.5"
+      - "0"
     answer: 2
     explain: "Group-wise imputation uses information in another column."
 
@@ -50,7 +54,7 @@ questions:
     prompt: "Why is the median usually better than the mode for raw (unbinned) age?"
     choices:
       - "The mode of a continuous column is just the most repeated value, not a summary"
-      - "The median is always larger"
+      - "The median is always larger, so older passengers are better represented"
       - "pandas cannot compute the mode"
       - "The mode leaks test data"
     answer: 0

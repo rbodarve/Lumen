@@ -27,7 +27,11 @@ questions:
   - id: q4
     type: mcq
     prompt: "Under which assumption is least squares the maximum-likelihood estimate?"
-    choices: ["Bernoulli labels", "Normally distributed noise", "No intercept", "Balanced classes"]
+    choices:
+      - "Bernoulli (0/1) labels"
+      - "Normally distributed noise"
+      - "No intercept"
+      - "Balanced classes"
     answer: 1
     explain: "With normal noise, maximising likelihood equals minimising squared error."
 
