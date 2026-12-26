@@ -22,7 +22,7 @@ your methodology section should be able to reproduce your numbers. Everything el
 
 | part | answer these | example sentence |
 |:--|:--|:--|
-| A. Data collection | source, size, collector, date, features, classes | "1 016 phones from the course's phones_data.csv, 9 features" |
+| A. Data collection | source, size, collector, date, features, classes | "1 224 phones from the course's phones_data.csv, released 2013–2021" |
 | B. Pre-processing | cleaning, missing values, encoding, scaling | "Rows missing a used feature were dropped (208 of 1 224)" |
 | C. Experimental setup | tools and versions, hardware, split, hyperparameters | "scikit-learn 1.7.2; 80/20 split, random_state = 42" |
 | D. Algorithm | which models and why | "k-NN, because price should resemble that of similar phones" |
@@ -48,7 +48,7 @@ Draw the split early in the figure. Where the split sits shows the reader whethe
 Write these down while you work, not afterwards:
 
 - **Versions.** Library defaults change. `LogisticRegression`'s penalty argument and scikit-learn's plotting helpers both changed in
-  recent versions (week 11). Print them in the notebook:
+  recent versions (weeks 11 and 12). Print them in the notebook:
 
   ```python
   import sys, numpy, pandas, sklearn

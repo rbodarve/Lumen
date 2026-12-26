@@ -7,7 +7,7 @@ cards:
     back: "ROC AUC: submit probabilities of loan_status = 1."
   - id: c3
     front: "Labels vs probabilities for AUC"
-    back: "Same forest: 0.834 with 0/1 labels, 0.943 with predict_proba."
+    back: "Same forest: 0.854 with 0/1 labels, 0.939 with predict_proba."
   - id: c4
     front: "predict_proba(X)[:, 1]"
     back: "Probability of the positive class (the second column, class 1)."
@@ -16,4 +16,4 @@ cards:
     back: "Choose by CV → refit on all training rows → same pipeline on test file → probabilities → sample's header and row count."
   - id: c6
     front: "Accuracy vs AUC winners"
-    back: "Can differ: SVM best accuracy (0.952), forest best AUC (0.957). Fix the metric first."
+    back: "Can differ: on the loan data the SVM is second by accuracy (0.943), logistic regression second by AUC (0.901). Fix the metric first."

@@ -2,7 +2,11 @@ questions:
   - id: q1
     type: mcq
     prompt: "Each person was photographed in a different room and the photos were not cropped. What may the SVM learn?"
-    choices: ["Faces", "Rooms and lighting", "Nothing", "Ages"]
+    choices:
+      - "The people's faces"
+      - "Rooms and lighting"
+      - "Nothing useful"
+      - "Their ages"
     answer: 1
     explain: "Crop the face, and photograph each person in several places and lights."
 
@@ -10,10 +14,10 @@ questions:
     type: mcq
     prompt: "Why does a random split over burst-mode photos overstate accuracy?"
     choices:
-      - "Burst photos are blurry"
-      - "Near-identical twins land in training and testing, so the model is tested on photos it has practically seen"
+      - "Burst photos are too blurry to use"
+      - "Near-twins land in both training and test"
       - "Random splits are always pessimistic"
-      - "SVMs cannot use burst photos"
+      - "SVMs cannot learn from burst photos"
     answer: 1
     explain: "Split by session with GroupKFold."
 
@@ -27,10 +31,10 @@ questions:
     type: mcq
     prompt: "What does a closed-set classifier do with a stranger's face?"
     choices:
-      - "Says 'unknown'"
+      - "Says the face is unknown"
       - "Names one of the known people"
-      - "Crashes"
-      - "Returns no output"
+      - "Raises an error and stops"
+      - "Returns no output at all"
     answer: 1
     explain: "A threshold on the highest probability gives an 'unknown' answer."
 
@@ -38,10 +42,10 @@ questions:
     type: mcq
     prompt: "Raising the probability threshold from 0.7 to 0.9 had which effect?"
     choices:
-      - "More strangers rejected (70% → 91%) but more known images rejected too (accepted 98.5% → 90.4%)"
-      - "No effect"
-      - "Fewer strangers rejected"
-      - "All known images accepted"
+      - "More strangers and more known faces rejected"
+      - "No change in either acceptance rate"
+      - "Fewer strangers and fewer known faces rejected"
+      - "All known images accepted, fewer strangers"
     answer: 0
     explain: "Choose the threshold by which mistake costs more."
 

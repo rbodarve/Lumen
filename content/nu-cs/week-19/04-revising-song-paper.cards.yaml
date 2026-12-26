@@ -3,14 +3,14 @@ cards:
     front: "Undersampling a regression target"
     back: "Shifts the training distribution and the predictions; it helps only on test sets whose average lies in that direction."
   - id: c2
-    front: "Simulation of the song paper"
-    back: "No undersampling: RMSE 23.63 / 20.87; undersampled: 24.05 / 20.35 (18% / 9% low-popularity test sets). Same reversal as the paper."
+    front: "Rerun of the song paper"
+    back: "RFR-N 23.64 on Standard Tracks, RFR-M 22.94 on Top Tracks: the paper's reversal. Undersampling raised the mean prediction from 39.7 to 43.1."
   - id: c3
-    front: "Mean baseline in the simulation"
-    back: "RMSE 26.0 and 24.2: the forest beats the trivial predictor by only a few points."
+    front: "Mean baseline in the rerun"
+    back: "RMSE 23.12 on Standard Tracks: better than every model. On Top Tracks the forest wins, mostly on the 1 026 songs also in training."
   - id: c4
     front: "Four pre-submission questions"
-    back: "Baseline in every table? Improvement on every test set? Every abstract technique has a result? Right words?"
+    back: "Baseline in every table, and beaten? Improvement on every test set? Every abstract technique has a result? Right words? Test rows not in training?"
   - id: c5
     front: "Cross-validation"
     back: "Estimates performance; does not improve it."

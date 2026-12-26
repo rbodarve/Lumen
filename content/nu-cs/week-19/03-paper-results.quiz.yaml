@@ -1,18 +1,18 @@
 questions:
   - id: q1
     type: short
-    prompt: "With 14.4% positives, what accuracy does always predicting the majority class reach? Give 3 decimals."
-    answer: ["0.856"]
+    prompt: "With 14.2% positives, what accuracy does always predicting the majority class reach? Give 3 decimals."
+    answer: ["0.858"]
     explain: "That is why every results table needs a baseline row."
 
   - id: q2
     type: mcq
-    prompt: "In the example table, the SVM has the best accuracy and the random forest the best ROC AUC. What follows?"
+    prompt: "In the example table, the SVM is second by accuracy and logistic regression second by ROC AUC. What follows?"
     choices:
-      - "Report whichever looks better"
-      - "The chosen metric decides the winner, so fix the metric before looking at results"
-      - "Average the two metrics"
-      - "The table is wrong"
+      - "Report whichever ranking looks better"
+      - "Fix the metric before looking at results"
+      - "Average the two metrics into one score"
+      - "The table must contain an error"
     answer: 1
     explain: "The loan competition uses ROC AUC."
 
@@ -20,10 +20,10 @@ questions:
     type: mcq
     prompt: "Why is a paired t-test over CV folds only approximate?"
     choices:
-      - "It needs at least 100 folds"
-      - "Folds share training rows, so the scores are not independent and the test tends to be too optimistic"
-      - "It only works for regression"
-      - "It ignores the mean"
+      - "It needs at least 100 folds to be valid"
+      - "Folds share rows, so scores are dependent"
+      - "It only works for regression scores"
+      - "It ignores the mean of the differences"
     answer: 1
     explain: "Report it with that caveat, together with the fold-by-fold wins."
 
@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "You tried 12 configurations and report the best test score. What is the problem?"
     choices:
-      - "None"
+      - "Nothing; the best test score is fine"
       - "The maximum of 12 noisy scores is optimistic"
-      - "Test scores cannot be reported"
-      - "12 is too few"
+      - "Test scores must never be reported"
+      - "12 configurations are too few to try"
     answer: 1
     explain: "Choose by CV, then test only the chosen configuration; report all configurations."
 
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "Why must every model be scored on the same folds?"
     choices:
-      - "To save time"
-      - "So differences come from the models, not from the splits"
+      - "To save computing time"
+      - "So differences come from the models"
       - "Because cross_val_score requires it"
-      - "To get higher scores"
+      - "To get higher scores for every model"
     answer: 1
     explain: "It also makes a fold-by-fold comparison possible."

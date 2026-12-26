@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "In which order is it usually easiest to write a paper's sections?"
     choices:
-      - "Abstract first, then in reading order"
-      - "Methodology and results first, then introduction and conclusion, abstract last"
-      - "References first"
-      - "Conclusion first"
+      - "Abstract first, then each section in reading order"
+      - "Method and results, then intro and conclusion, abstract last"
+      - "References first, then each section in reading order"
+      - "Conclusion first, then work backwards to the abstract"
     answer: 1
     explain: "Method and results are facts you already have; the abstract summarises everything."
 
@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "Which abstract result sentence is most useful?"
     choices:
-      - "The model achieved good accuracy."
-      - "The model achieved an RMSE of 24.3."
-      - "The model achieved an RMSE of 24.3, against 26.0 for predicting the mean."
-      - "The model was very accurate in our tests."
+      - "The model achieved good accuracy on the data."
+      - "The model achieved an accuracy of 0.950."
+      - "Accuracy 0.950, against 0.858 for the majority class."
+      - "The model was very accurate in all our tests."
     answer: 2
     explain: "A number needs a comparison to mean anything."
 
@@ -25,10 +25,10 @@ questions:
     type: mcq
     prompt: "How should an introduction end?"
     choices:
-      - "With the history of the field"
-      - "With a precise problem statement or research questions that the paper then answers"
-      - "With the results table"
-      - "With the references"
+      - "With the history of the field and its key figures"
+      - "With precise research questions the paper answers"
+      - "With the full results table and the main numbers"
+      - "With the list of references used in the paper"
     answer: 1
     explain: "The Spotify paper ends its introduction with three numbered research questions."
 
@@ -36,10 +36,10 @@ questions:
     type: mcq
     prompt: "What does the paper guide really ask of the related-work section?"
     choices:
-      - "One summary paragraph per paper"
-      - "How each study relates to yours, the state of the art, and the gap you fill"
-      - "Only papers that agree with you"
-      - "As many references as possible"
+      - "One summary paragraph for each paper you read"
+      - "How each study relates to yours, and the gap"
+      - "Only the papers whose findings agree with yours"
+      - "As many references as you can possibly find"
     answer: 1
     explain: "Compare, then name the gap."
 

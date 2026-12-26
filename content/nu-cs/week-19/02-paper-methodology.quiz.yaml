@@ -21,10 +21,10 @@ questions:
     type: mcq
     prompt: "Why should the framework figure show where the data is split?"
     choices:
-      - "It looks better"
-      - "It shows whether any statistic could leak from test to training"
-      - "IEEE requires it"
-      - "It reduces the page count"
+      - "It makes the figure look more professional"
+      - "It shows whether test statistics could leak"
+      - "IEEE requires a split in every figure"
+      - "It reduces the number of pages needed"
     answer: 1
     explain: "Preprocessing fitted before the split is a leak."
 
@@ -33,16 +33,20 @@ questions:
     prompt: "Which is a proper justification?"
     choices:
       - "We used a random forest because it is accurate."
-      - "We report RMSE and MAE because RMSE weights large misses and MAE shows the typical miss; R² alone would hide the error in points."
-      - "We used Python because it is popular."
-      - "We used RMSE because everyone does."
+      - "RMSE for large misses, MAE for typical ones; not R² alone."
+      - "We used Python because it is popular with everyone."
+      - "We used RMSE because every paper we read used it."
     answer: 1
     explain: "A reason plus a rejected alternative."
 
   - id: q5
     type: mcq
     prompt: "Where does the claim 'undersampling improved accuracy' belong?"
-    choices: ["Methodology", "Results and discussion", "Abstract only", "Nowhere"]
+    choices:
+      - "Methodology section"
+      - "Results and discussion"
+      - "Only the abstract"
+      - "Nowhere in the paper"
     answer: 1
     explain: "Whether a technique helped is a result."
 
@@ -50,9 +54,9 @@ questions:
     type: mcq
     prompt: "A draft spends a paragraph on what regression is and one line on hyperparameters. What should change?"
     choices:
-      - "Nothing"
-      - "Cite a source for the basics and spend the words on your own choices and settings"
-      - "Remove the hyperparameters"
-      - "Add more textbook explanation"
+      - "Nothing; the balance is about right"
+      - "Cite the basics, spend words on your own choices"
+      - "Remove the hyperparameters entirely"
+      - "Add more textbook explanation of regression"
     answer: 1
     explain: "Describe, do not teach."

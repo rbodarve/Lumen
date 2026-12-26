@@ -44,17 +44,17 @@ should still know what you did and what you found. A four-sentence pattern works
 
 1. **Problem:** what you predict, from what, and why it matters.
 2. **Method:** the models, the data and the key design choice.
-3. **Result:** the main number, *with its comparison* ("RMSE 24.3 against 26.0 for predicting the mean").
+3. **Result:** the main number, *with its comparison* ("accuracy 0.950 against 0.858 for always predicting the majority class").
 4. **Meaning:** what the result implies, including its limit.
 
-A number without a comparison tells the reader nothing. Is an RMSE of 24 on a 0–100 scale good? Only a baseline can say (lesson 4).
+A number without a comparison tells the reader nothing. Is an RMSE of 24 on a 0–100 scale good? Only a baseline can say. In lesson 4, a constant prediction does better.
 
 Index terms (keywords) come right after: 4–6 terms a search engine should match, such as "random forest, song popularity, Spotify".
-The guide's own template still lists the placeholder terms "component, formatting, style". Replace them.
+The guide's own template still lists the placeholder terms "component, formatting, style, styling, insert". Replace them.
 
 ## The introduction
 
-The guide's questions form a funnel from broad to narrow:
+The guide asks for at least five sentences. Its questions form a funnel from broad to narrow:
 
 ```
 broad context and why it matters (with a number or trend)
@@ -66,8 +66,8 @@ broad context and why it matters (with a number or trend)
 
 End the introduction with something precise enough to test. The published Spotify paper in the course folder does this well. Its
 introduction closes with three numbered research questions: how well audio features predict popularity, how popular and less popular
-songs differ, and which ten features matter most for the best classifier. Every later section answers one of them. Compare that with an
-aim such as "to determine the development of song popularity prediction", which no experiment can confirm or refute.
+songs differ, and which ten features matter most for the best classifier. Every later section answers one of them. Compare that with the aim in
+lesson 4's project paper, "to determine the development of the song popularity prediction", which no experiment can confirm or refute.
 
 ## Related work
 
@@ -77,7 +77,7 @@ study relates to yours*: does it inform, contrast with or complement your work?
 
 The Spotify paper's review shows the comparative style. It reports what earlier studies found *as numbers*: one study with about 1 000
 Spotify songs explained only 20.2% of the variance in popularity (R² = 0.202), and another reached 72.8% accuracy classifying popular
-versus unpopular songs in Indonesia. It then notes that the important features differ between countries. That sets up its gap: the
+versus unpopular songs in Indonesia, from only 200 songs. It then notes that the important features differ between countries. That sets up its gap: the
 Indonesian market needs its own analysis. Write your review so that the last paragraph names the gap your paper fills.
 
 ## References

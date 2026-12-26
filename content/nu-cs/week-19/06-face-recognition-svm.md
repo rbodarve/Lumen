@@ -54,7 +54,11 @@ model = make_pipeline(StandardScaler(), PCA(n_components=50, whiten=True, random
                       SVC(kernel="rbf", class_weight="balanced", probability=True, random_state=0))
 ```
 
-With a few dozen photos per person, PCA must have fewer components than training rows. Tune `C` and `gamma` by cross-validation
+`probability=True` works in the course's scikit-learn, but version 1.9 deprecates it and 1.11 removes it (week 14). The replacement is
+`CalibratedClassifierCV(SVC(...), ensemble=False)`, which also has `predict_proba`.
+
+PCA cannot have more components than training rows. With 20 photos each of three people, a 5-fold training part has 48 rows, so
+`n_components=50` fails; use about 20. Tune `C` and `gamma` by cross-validation
 (week 14), not on the test photos.
 
 ## Trap 1: near-duplicate photos

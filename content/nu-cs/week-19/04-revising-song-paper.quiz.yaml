@@ -3,39 +3,43 @@ questions:
     type: mcq
     prompt: "In a regression task, what does removing many low-target training rows do?"
     choices:
-      - "Balances the classes"
-      - "Shifts the training target distribution up, so the model predicts higher values"
-      - "Removes noise only"
-      - "Nothing"
+      - "It balances the classes in the data"
+      - "It shifts the predictions upwards"
+      - "It removes only the noisy rows"
+      - "It has no effect on a regression"
     answer: 1
-    explain: "In the simulation the mean prediction rose from 41.4 to 46.3."
+    explain: "In the rerun, the forest's mean prediction on Standard Tracks rose from 39.7 to 43.1."
 
   - id: q2
     type: mcq
     prompt: "Why did undersampling win on Top Tracks but lose on Standard Tracks?"
     choices:
-      - "It learned better features"
-      - "Top Tracks has fewer low songs, so predictions shifted upwards fit it better; Standard Tracks matches the training distribution"
-      - "Random chance only"
-      - "Top Tracks is larger"
+      - "It learned better features from fewer rows"
+      - "Its predictions moved towards Top Tracks' mean"
+      - "Random chance in the forest's bootstrap"
+      - "Top Tracks is the larger of the two test sets"
     answer: 1
     explain: "The best training distribution depends on the test distribution."
 
   - id: q3
     type: mcq
     prompt: "What does the paper need before it can call an RMSE of 24.30 good?"
-    choices: ["A larger font", "A baseline such as predicting the mean", "More references", "A deeper tree"]
+    choices:
+      - "Larger fonts in the results tables"
+      - "A baseline such as predicting the mean"
+      - "More references in the related work"
+      - "A deeper tree in the random forest"
     answer: 1
-    explain: "In the simulation, predicting the mean already gave RMSE 26.0."
+    explain: "In the rerun, predicting the training mean gave RMSE 23.12 on Standard Tracks, better than every model."
 
   - id: q4
     type: mcq
     prompt: "The paper says KFold is used 'to reduce variance and improve model accuracy'. What is the correct statement?"
     choices:
-      - "Cross-validation improves accuracy"
-      - "Cross-validation estimates accuracy; it does not improve it"
-      - "Cross-validation reduces the data"
-      - "Cross-validation is only for classification"
+      - "Cross-validation improves the model's accuracy"
+      - "It estimates accuracy; it does not improve it"
+      - "Cross-validation reduces the training data"
+      - "Cross-validation works only for classification"
     answer: 1
     explain: "It can be used to choose hyperparameters, which should then be reported."
 
@@ -43,10 +47,10 @@ questions:
     type: mcq
     prompt: "Undersampling and RFE are called 'feature extraction techniques'. What are they?"
     choices:
-      - "Both extract features"
+      - "Both extract new features from the columns"
       - "Undersampling removes rows; RFE selects columns"
-      - "Both remove rows"
-      - "Both scale features"
+      - "Both remove rows from the training data"
+      - "Both scale the features to the same range"
     answer: 1
     explain: "Use the right words: rows vs features."
 
@@ -54,9 +58,9 @@ questions:
     type: mcq
     prompt: "DTR-M: RMSE 38.77, MAE 26.34. DTR-S: RMSE 34.15, MAE 27.48. What does that mean?"
     choices:
-      - "A typo"
-      - "DTR-M's typical miss is smaller, but it makes some very large errors"
-      - "DTR-M is better on every song"
+      - "A typo in one of the paper's two tables"
+      - "Smaller typical miss, but some very large errors"
+      - "DTR-M is better than DTR-S on every song"
       - "MAE is always larger than RMSE"
     answer: 1
     explain: "RMSE weights large errors heavily; MAE shows the typical miss."
