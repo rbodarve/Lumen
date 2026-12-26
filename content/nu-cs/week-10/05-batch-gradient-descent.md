@@ -62,7 +62,7 @@ next to the exact answer:
 | lr 0.001, 100 000 epochs | −23.26 | 79.63 | 275.74 | 1 813 |
 | Normal equation (exact) | −24.98 | 74.13 | 306.53 | 1 802 |
 
-After 2 000 epochs, the price coefficient is almost zero. Read naively, the model says price does not matter. The loss curve still
+After 2 000 epochs, the price coefficient is almost zero. Read naively, the model says price does not matter. The loss curve
 looks flat, because the MSE dropped from about 163 000 to 2 829 and further gains look tiny on that scale. Reaching within 1% of the
 best MSE takes 88 722 epochs at this learning rate. Different random seeds give nearly the same numbers, so this is not bad luck.
 
@@ -73,8 +73,8 @@ eigenvalues of `XᵀX/n` (with the ones column). For the raw pie data they are a
 5 200 times steeper one way than another.
 
 - The learning rate must be small enough for the **steepest** direction, or the steps overshoot and grow. Gradient descent on this
-  loss converges only if `lr < 1/λ_max`, which is about 1/57.9 ≈ 0.0173. In a check, lr 0.017 converged and lr 0.0175 blew up to
-  10⁷³.
+  loss converges only if `lr < 1/λ_max`, which is about 1/57.9 ≈ 0.0173. In a check, lr 0.017 converged and lr 0.0175 made the
+  weights grow without limit.
 - With that small step, progress along the **flattest** direction is crawling. That direction is almost entirely the intercept
   (its eigenvector is about −0.98 on b). So after 2 000 epochs the intercept is still 31.63 instead of 306.53, and the slopes have
   bent to make up the difference.

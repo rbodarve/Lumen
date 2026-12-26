@@ -14,7 +14,7 @@ questions:
     type: mcq
     prompt: "Why prefer np.linalg.lstsq(X, y) over inv(XᵀX) @ Xᵀy?"
     choices:
-      - "lstsq gives a different, better-fitting model"
+      - "lstsq fits a different model with a lower error on the training rows"
       - "lstsq avoids forming XᵀX, whose condition number is the square of X's"
       - "inv cannot handle more than two features"
       - "lstsq does not need the ones column"

@@ -70,6 +70,7 @@ The notebook stores θ in one private array and exposes it like this (paraphrase
 def coef_(self):
     return self.__thetas[0]          # this is the intercept
 
+@property
 def intercept_(self):
     return self.__thetas[1:]         # these are the slopes
 ```
@@ -78,9 +79,9 @@ Two problems:
 
 1. **The names are swapped.** θ[0] is the intercept, because the ones column comes first. So the notebook's `coef_` prints
    −63.43, and `intercept_` would return the three slopes. Its `predict` still works, because it uses the full θ internally.
-   That is why the bug survived: the only output that looked checked was the prediction.
-2. **`intercept_` is a plain method,** not a property. `lr.intercept_` therefore prints a bound-method object, not numbers. You
-   would need `lr.intercept_()`, which breaks the scikit-learn convention.
+   That is why the bug is easy to miss: the predictions are right.
+2. **`fit` returns nothing.** The notebook's `fit` ends without `return self`, so it returns `None`. A chained call such as
+   `LinearRegression().fit(X, y).predict(X)` then fails with an `AttributeError`.
 
 The notebook also catches an exception just to raise it again (`except Exception as e: raise e`). That adds nothing; leave the
 `try` out.
@@ -97,7 +98,7 @@ assert np.allclose(mine.coef_, ref.coef_)
 assert np.allclose(mine.predict(X), ref.predict(X))
 ```
 
-Test each public attribute, not just the end result. Here the predictions agreed while two of three attributes were wrong.
+Test each public attribute, not just the end result. Here the predictions agreed while both `coef_` and `intercept_` were wrong.
 
 ## About `__thetas` and `@property`
 

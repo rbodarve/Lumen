@@ -18,7 +18,7 @@ questions:
     choices:
       - "To avoid dividing by zero"
       - "So the intercept b is multiplied by 1 in every row"
-      - "To make XᵀX symmetric"
+      - "To make XᵀX symmetric, so it can be inverted"
       - "To normalise the features"
     answer: 1
     explain: "Row i of Xθ is then b + m₁xᵢ₁ + …"

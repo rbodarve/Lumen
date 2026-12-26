@@ -3,7 +3,7 @@ questions:
     type: mcq
     prompt: "Why should fit() return self?"
     choices:
-      - "It is required for predict() to work"
+      - "predict() can only read the weights from a returned self"
       - "So calls can chain, e.g. Model().fit(X, y).predict(X_new)"
       - "It frees memory"
       - "It makes the attributes read-only"
@@ -19,7 +19,7 @@ questions:
 
   - id: q3
     type: mcq
-    prompt: "intercept_ is defined as a plain method without @property. What does lr.intercept_ show?"
+    prompt: "Suppose intercept_ is defined as a plain method without @property. What does lr.intercept_ show?"
     choices: ["The slopes", "The intercept", "A bound-method object", "An AttributeError"]
     answer: 2
     explain: "Without @property, the attribute is the method itself; you would have to call it."
@@ -39,7 +39,7 @@ questions:
     type: mcq
     prompt: "What does a double leading underscore (self.__thetas) do in Python?"
     choices:
-      - "Makes the attribute truly private"
+      - "Makes the attribute private, so outside code cannot read it"
       - "Mangles the name to _ClassName__thetas to avoid subclass clashes"
       - "Makes it read-only"
       - "Deletes it after fit"

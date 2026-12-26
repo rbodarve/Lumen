@@ -13,7 +13,7 @@ questions:
       - "Price does not affect sales"
       - "Gradient descent has not converged; the exact coefficient is −24.98"
       - "The normal equation is wrong"
-      - "The learning rate is too large"
+      - "The learning rate is too large, so the steps overshoot"
     answer: 1
     explain: "It needs about 88 722 epochs at that rate to get within 1% of the best MSE."
 
@@ -38,7 +38,7 @@ questions:
     type: mcq
     prompt: "After standardising, the converged intercept is 399.33. Why?"
     choices:
-      - "It is the original intercept times the std"
+      - "It is the original intercept of 306.53 multiplied by the std of price"
       - "It equals the mean of y, because the scaled features average zero"
       - "It is a coincidence"
       - "It is the largest y value"

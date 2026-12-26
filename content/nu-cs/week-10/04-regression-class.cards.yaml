@@ -7,7 +7,7 @@ cards:
     back: "Marks a value learned during fit; it does not exist before fit."
   - id: c3
     front: "Bug in the course's regression class"
-    back: "coef_ returned θ[0] (the intercept) and intercept_ the slopes; intercept_ also lacked @property."
+    back: "coef_ returned θ[0] (the intercept) and intercept_ the slopes; fit also did not return self."
   - id: c4
     front: "Testing a hand-written model"
     back: "Compare every public attribute and the predictions with a reference implementation."

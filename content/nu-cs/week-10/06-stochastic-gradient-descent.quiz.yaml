@@ -9,7 +9,7 @@ questions:
     type: mcq
     prompt: "Why does SGD with a constant learning rate keep jittering near the minimum?"
     choices:
-      - "Its gradient is biased"
+      - "Its gradient is biased, so it aims at the wrong point"
       - "Each single-row gradient is a noisy estimate of the full gradient"
       - "It skips the intercept"
       - "It uses the normal equation"
@@ -20,8 +20,8 @@ questions:
     type: mcq
     prompt: "The notebook logs the loss of the last sampled row each epoch. What is wrong with that?"
     choices:
-      - "Nothing; it equals the full MSE"
-      - "One row's error varies hugely (78 to 9 163 here), so the curve is mostly noise"
+      - "Nothing; the last row's error equals the full MSE once training settles"
+      - "One row's error varies hugely (79 to 9 246 here), so the curve is mostly noise"
       - "It makes training slower"
       - "It changes the gradient"
     answer: 1

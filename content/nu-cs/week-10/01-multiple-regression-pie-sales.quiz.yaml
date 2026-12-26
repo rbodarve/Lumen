@@ -20,8 +20,8 @@ questions:
     type: mcq
     prompt: "The F-test p-value is 0.012. What does it tell you?"
     choices:
-      - "The model predicts new weeks with 98.8% accuracy"
-      - "Price and advertising together explain more than the mean-only model would by chance"
+      - "There is a 98.8% chance that the model predicts new weeks correctly"
+      - "An F this large would be rare if price and advertising had no effect"
       - "Each predictor is significant on its own"
       - "The residuals are normally distributed"
     answer: 1
@@ -45,7 +45,7 @@ questions:
       - "Because R² is above 0.5"
       - "Because price and advertising are almost uncorrelated (r = 0.03)"
       - "Because there are only 15 rows"
-      - "Because statsmodels and scikit-learn agree"
+      - "Because both slopes are significant, and significant slopes do not change"
     answer: 1
     explain: "When predictors are nearly uncorrelated, adding one barely changes the other's slope."
 

@@ -27,7 +27,7 @@ notebook's version.
 |---|---|---|---|
 | Batch | all n | 1 | exact |
 | Stochastic | 1 | n | noisy estimate |
-| Mini-batch | B (e.g. 32) | n / B | less noisy estimate |
+| Mini-batch | B (e.g. 32) | n / B, rounded up | less noisy estimate |
 
 The single-row gradient is an **unbiased** estimate of the full one: on average over rows, it points the same way. It is just
 noisy. SGD therefore zig-zags toward the minimum and never quite settles with a constant learning rate. It keeps jittering around
@@ -56,7 +56,7 @@ is 1 802.22. That residual wobble is the SGD noise.
 ## Trap 1: logging the loss of one row
 
 The notebook records, once per epoch, the loss of **the last sampled row**. One row's squared error says little about the model.
-For the fitted pie model, single-row squared errors range from about 78 to 9 163. A loss curve built from them is mostly noise,
+For the fitted pie model, single-row squared errors range from about 79 to 9 246. A loss curve built from them is mostly noise,
 whatever the model is doing. Log the MSE over **all** rows (or a fixed validation set) at the end of each epoch, as `full_mse` does
 above.
 
@@ -85,7 +85,7 @@ The price coefficient is **positive**: the opposite sign of the true −24.98. T
 1. Lesson 5's narrow valley. Raw features make progress along the intercept-price direction crawl.
 2. **Early stopping.** `max_iter=2000` is only an upper limit. By default `SGDRegressor` stops when the training loss has not
    improved by `tol=1e-3` for 5 epochs in a row. Its `n_iter_` attribute shows it stopped after 147-216 epochs, deep in the slow
-   phase.
+   phase. (This rule is on by default; `tol=None` turns it off. The separate option `early_stopping=True` watches a validation set instead.)
 
 On standardised features, the same call with `eta0=0.01` stops after 45 epochs at price −28.34, advertising 35.00, intercept
 398.81, close to the exact scaled answer. With the default learning-rate schedule (`"invscaling"`, which shrinks the step over
