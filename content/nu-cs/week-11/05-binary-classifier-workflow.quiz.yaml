@@ -5,7 +5,7 @@ questions:
     choices:
       - "model.predict(X_test)"
       - "model.predict_proba(X_test)[:, 1]"
-      - "model.coef_"
+      - "model.score(X_test, y_test)"
       - "y_test twice"
     answer: 1
     explain: "AUC measures ranking, so it needs scores; labels gave 0.9875 instead of 0.9981."
@@ -44,7 +44,7 @@ questions:
     choices:
       - "Sorts the rows by label"
       - "Keeps the class proportions the same in train and test"
-      - "Balances the classes to 50/50"
+      - "Balances the two classes to 50/50 in both parts"
       - "Removes duplicates"
     answer: 1
     explain: "Important with imbalanced labels (212 vs 357 here)."
@@ -52,6 +52,10 @@ questions:
   - id: q6
     type: mcq
     prompt: "Where should the decision threshold be chosen?"
-    choices: ["On the test set", "On validation data or by cross-validation", "Always 0.5", "From the AUC"]
+    choices:
+      - "On the test set, after the final fit"
+      - "On validation data or by cross-validation"
+      - "Always 0.5"
+      - "From the AUC"
     answer: 1
     explain: "Choosing on the test set makes the test score optimistic."

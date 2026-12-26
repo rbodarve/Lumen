@@ -31,7 +31,7 @@ Fit ordinary linear regression to the labels (with a fixed random seed) and two 
 2. **Outliers move the boundary.** Add one easy class-0 point far away, at x = 15. The line tilts to reach it, and the point where
    it crosses 0.5 moves from x ≈ 1.32 to x ≈ 1.53. The new point was never in doubt, yet it changed decisions in the overlap.
 
-Logistic regression fitted to the same data puts its boundary at x ≈ 1.255 before and after the outlier. The two values differ only
+Logistic regression fitted to the same data (without a penalty, see lesson 3) puts its boundary at x ≈ 1.255 before and after the outlier. The two values differ only
 in the fourth decimal.
 
 ## The sigmoid
@@ -85,8 +85,9 @@ Because σ(z) = 0.5 exactly when z = 0, the **decision boundary** is where the l
 - Two features: the line b + w₁x₁ + w₂x₂ = 0.
 - p features: a flat hyperplane.
 
-On the toy data, scikit-learn fits b ≈ 5.00 and w ≈ −3.98. The boundary is at x = 5.00 / 3.98 ≈ 1.255, inside the overlap
+On the toy data, scikit-learn without a penalty (`penalty=None`, lesson 3) fits b ≈ 5.00 and w ≈ −3.98. The boundary is at x = 5.00 / 3.98 ≈ 1.255, inside the overlap
 region as expected. The negative w means larger x lowers the chance of class 1, which matches how the data was made.
+With its default penalty, scikit-learn gives smaller numbers (b ≈ 2.78, w ≈ −2.14) and a boundary at x ≈ 1.296.
 
 So logistic regression is a **linear classifier**: its boundary is straight, even though its probability curve is S-shaped. Week 7's
 KNN, by contrast, can draw curved boundaries.

@@ -34,7 +34,7 @@ With a fixed train/test split (80/20, pixels divided by 16 as in the notebook), 
 for 95.6% of test images.
 
 OvR is simple and works with any binary classifier. Its weakness: the ten models are trained separately, so their probabilities
-are not coordinated. On the test images, the ten "yes" probabilities for one image summed to anything from 0.19 to 1.56.
+are not coordinated. On the test images, the ten "yes" probabilities for one image summed to anything from 0.19 to 1.55.
 
 ## The accuracy trap in the binary models
 
@@ -72,6 +72,9 @@ e = np.exp(z - z.max()); e / e.sum() # [0.090, 0.245, 0.665]
 
 Subtracting a constant from every score leaves softmax unchanged, because it cancels in the fraction. It keeps every exponent at or
 below 0.
+
+The notebook's comment writes `np.max(logits, axis=1)`. For a [N, C] array that gives shape [N], which does not broadcast row by row.
+Add `keepdims=True` to get [N, 1].
 
 scikit-learn's `LogisticRegression` uses softmax automatically when y has more than two classes (with the default lbfgs solver). On the
 same 80/20 split it scores **96.4%**, slightly above hand-built OvR. Its `coef_` has shape (10, 64): one row of 64 pixel weights per

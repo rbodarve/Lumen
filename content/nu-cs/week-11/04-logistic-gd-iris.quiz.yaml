@@ -9,7 +9,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "What happens to .astype(np.int) in NumPy 2.x?"
-    choices: ["It works with a warning", "It raises AttributeError: np.int was removed", "It converts to int8", "It converts to float"]
+    choices:
+      - "It works, but prints a DeprecationWarning"
+      - "It raises AttributeError: np.int was removed"
+      - "It converts to int8"
+      - "It converts to float"
     answer: 1
     explain: "Removed in NumPy 1.24; use the built-in int."
 
@@ -17,7 +21,7 @@ questions:
     type: mcq
     prompt: "Unpenalised logistic regression on perfectly separable data…"
     choices:
-      - "converges to a finite θ quickly"
+      - "converges to a finite θ after a few hundred steps"
       - "keeps increasing ‖θ‖ while the loss creeps towards 0"
       - "gets stuck at 50% accuracy"
       - "raises an error"
@@ -39,7 +43,7 @@ questions:
     type: mcq
     prompt: "Why is a linear model poor at separating versicolor from the other two species?"
     choices:
-      - "Versicolor has too few flowers"
+      - "Versicolor has fewer flowers than the other two, so the model ignores it"
       - "Versicolor lies between the other two species, so one straight boundary cannot isolate it"
       - "Its features are categorical"
       - "The sigmoid cannot output values near 1"

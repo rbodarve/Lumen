@@ -12,7 +12,7 @@ questions:
       - "Nothing; 96% is excellent"
       - "Recall for the 8 class, because always saying 'not 8' already scores 89.2%"
       - "The intercept"
-      - "The number of iterations"
+      - "Whether more iterations help, because 96.4% means it has not converged"
     answer: 1
     explain: "Its recall was 0.667: it missed a third of the eights."
 
@@ -22,7 +22,7 @@ questions:
     choices:
       - "To change the predicted class"
       - "To avoid overflow; softmax is unchanged by subtracting a constant"
-      - "To make the probabilities sum to 1"
+      - "To make the probabilities sum to 1, which fails otherwise"
       - "To apply regularisation"
     answer: 1
     explain: "e^1000 overflows to inf and gives nan; shifted exponents stay ≤ 0."

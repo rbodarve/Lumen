@@ -19,7 +19,7 @@ The course's ad-click notebook is a full project. It predicts whether a site vis
 internet usage. Then it scores the model with a confusion matrix, precision, recall, F1 and ROC AUC. Its data file is a Kaggle
 download that is not in the course folder. This lesson runs the same workflow on a dataset that ships with scikit-learn:
 **breast cancer Wisconsin** (569 tumours, 30 numeric measurements, labels malignant = 0 and benign = 1). Every step transfers to the
-ad-click data unchanged.
+ad-click data, once its text columns are dropped or encoded.
 
 ## 1. Split, scale and fit in one pipeline
 

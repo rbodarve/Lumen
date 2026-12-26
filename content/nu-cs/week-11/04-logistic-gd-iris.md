@@ -102,7 +102,7 @@ always exists, even for separable data. On setosa:
 | `penalty=None` | 9.4 (stops at its own tolerance) | 100% |
 
 All four classify the training data perfectly. Only the penalised ones have a well-defined answer; the size of the unpenalised
-weights depends on when the solver gives up. Tune C with cross-validation, as week 8 tuned ridge's λ.
+weights depends on when the solver gives up. Tune C with cross-validation, as week 8 did for ridge's α.
 
 ## Practical rules
 

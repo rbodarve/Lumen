@@ -8,7 +8,7 @@ objectives:
   - write the likelihood of 0/1 labels under a logistic model and take its log
   - explain why log loss, not squared error, is the cost for logistic regression
   - derive the gradient (y − p)·x and run gradient ascent like the course's notebook
-  - fit the same model with scikit-learn's current API (penalty=None)
+  - fit the same model with scikit-learn (penalty=None in the course environment)
 sources:
   - {id: nu-ccmaclrl, scope: "5 - Logistic Regression/implementation/Logistic Regression.ipynb (likelihood, log-likelihood, partial derivatives, gradient ascent loop, built-in solution)"}
   - {id: nu-ccmaclrl, scope: "5 - Logistic Regression/implementation/Gradient Descent for Logistics Regression.ipynb (−log(h(x)) and −log(1 − h(x)) plots, cost function)"}
@@ -62,7 +62,7 @@ A confident correct prediction costs almost nothing. A confident wrong one costs
 That is exactly the pressure a classifier needs.
 
 **Why not squared error?** Put the sigmoid inside `(y − p)²` and the cost surface is no longer convex in b and w: it has flat
-plateaus where gradient descent stalls. Log loss with a sigmoid is convex, so there is one minimum and gradient methods find it.
+plateaus where gradient descent stalls. Log loss with a sigmoid is convex: it has no false local minima to get stuck in.
 Also, squared error caps the penalty for a confidently wrong prediction at 1.
 
 ## The gradient
@@ -115,6 +115,9 @@ That string was removed in scikit-learn 1.4. In the course environment (1.7.2) i
 ```python
 LogisticRegression(penalty=None)
 ```
+
+Newer versions change this again. `penalty` is deprecated from scikit-learn 1.8 and removed in 1.10. The replacement given in the
+1.8 release notes is `LogisticRegression(C=np.inf)`, which also works in 1.7.2.
 
 Why ask for no penalty at all? By default scikit-learn adds L2 regularisation with strength `C=1.0`, the same idea as ridge in week
 8. To compare with a hand-written, unpenalised loop, switch it off. For real models, keep a penalty; lesson 4 shows why.

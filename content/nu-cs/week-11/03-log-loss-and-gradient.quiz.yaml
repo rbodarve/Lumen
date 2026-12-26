@@ -11,7 +11,7 @@ questions:
     choices:
       - "It changes the best parameters"
       - "It turns a product into a sum, avoids underflow, and keeps the same maximiser"
-      - "It makes the model linear"
+      - "It makes the model linear in its weights, so a closed form exists"
       - "It removes the sigmoid"
     answer: 1
     explain: "ln is increasing, so the argmax is unchanged."

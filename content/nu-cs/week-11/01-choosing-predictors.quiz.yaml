@@ -43,7 +43,7 @@ questions:
     choices:
       - "The model's predictions are determined by a set of coefficients"
       - "The model has no parameters"
-      - "The model stores all training rows"
+      - "The model keeps its training rows and compares new ones to them"
       - "The model needs a learning rate"
     answer: 0
     explain: "Linear regression is fully described by θ."

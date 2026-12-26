@@ -15,5 +15,5 @@ cards:
     front: "Closed form for logistic regression?"
     back: "None: p sits inside an exponential; fit iteratively."
   - id: c6
-    front: "No penalty in scikit-learn ≥ 1.4"
-    back: "LogisticRegression(penalty=None); the default is L2 with C = 1.0."
+    front: "Logistic regression with no penalty in scikit-learn"
+    back: "penalty=None (1.7.2, the course environment); C=np.inf from 1.8. The default is L2 with C = 1.0."
