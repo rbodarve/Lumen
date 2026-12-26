@@ -17,7 +17,8 @@ verified: false
 
 The course's last notebook in this unit predicts whether a loan application is approved, using `loanstatus.csv` and a
 `RandomForestClassifier`. Lesson 5 explains how a random forest works. This lesson treats the notebook as code to review: it runs
-without errors, its score looks reasonable, and one line silently corrupts the data.
+without errors, its score looks reasonable, and one line silently corrupts the data. (The notebook downloads the CSV from the course's
+GitHub page. Lumen does not include it.)
 
 ## The data
 
@@ -75,6 +76,9 @@ Every missing value in all seven columns becomes **342.0**. After the call:
 place thresholds around any value. But the column the notebook's own importance
 plot ranks first now contains a value that means nothing.
 
+There is a second mistake in the same call. `.mode()` returns a Series, not a number, because several values can tie. Even alone,
+`{np.nan: df['Gender'].mode()}` leaves the gaps unfilled in pandas 2.3. You need `.mode()[0]`.
+
 The fix is one `fillna` per column:
 
 ```python
@@ -98,14 +102,25 @@ matters for KNN, SVMs and regularised linear models, not for trees.
 With the notebook's split (`test_size=0.3, random_state=0`, 185 test rows) and its data as given:
 
 - The notebook creates `RandomForestClassifier(criterion='gini')` without a seed. Over ten seeds, test accuracy ranged from 0.768
-  to 0.795 (mean 0.780). A reported score from one run is one draw from that range.
+  to 0.795 (mean 0.780). A reported score from one run is one draw from that range. The notebook's saved run shows 0.77.
 - Training accuracy is 1.000: fully grown trees memorise. The notebook's comment says "Evaluating on Training set", but the code
   evaluates on the test set, which is the right choice.
 - With seed 0: accuracy 0.795. Approved loans: precision 0.82, recall 0.92. Refused loans: precision 0.69, recall **0.47**. The model
   misses more than half of the refusals.
 
 Now a baseline that needs no model at all: **approve if Credit_History = 1, otherwise refuse.** On the same test rows it scores
-**0.789** (the 342s count as "not 1"). The 100-tree forest adds less than one percentage point over a single rule.
+**0.789** (the 342s count as "not 1"). Seed 0 gives the forest's best score of the ten, and it beats the rule by one loan. The average forest
+(0.780) loses to the rule.
+
+Now repair the imputation and run both again:
+
+| data | forest, mean of 10 seeds (range) | one-rule baseline |
+|:--|--:|--:|
+| 342.0 in every gap | 0.780 (0.768–0.795) | 0.789 |
+| mode and median fill | 0.790 (0.773–0.805) | **0.827** |
+
+The fix helps the rule most. It now approves the applicants with no credit record, and in this file 74% of those were approved. With
+clean data, one line of logic beats every one of the ten forests. A forest that loses to one rule has not earned its place.
 
 ## Feature importances
 
@@ -117,7 +132,10 @@ CoapplicantIncome (0.11). Two cautions:
 - They describe the model, not the world. They say Credit_History drives this forest's decisions, which the one-rule baseline
   confirms. They do not say why loans are approved.
 
-`sklearn.inspection.permutation_importance` on held-out data is the more reliable check.
+`sklearn.inspection.permutation_importance` on held-out data is the more reliable check. It shuffles one feature at a time and measures
+the drop in score. On the test rows, shuffling Credit_History costs 0.149 of accuracy. Every other feature costs less than 0.01, and
+shuffling ApplicantIncome or LoanAmount costs nothing. The incomes ranked high above because they offer many thresholds, not because
+they predict.
 
 ## Common mistakes
 

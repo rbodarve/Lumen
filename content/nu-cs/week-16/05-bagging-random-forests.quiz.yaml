@@ -16,10 +16,10 @@ questions:
     type: mcq
     prompt: "What does a random forest add to bagged trees?"
     choices:
-      - "Boosting of hard examples"
+      - "Boosting: later trees focus on the examples earlier trees got wrong"
       - "At each node, the split is chosen from a random subset of the features"
-      - "Pruning of every tree"
-      - "Feature scaling"
+      - "Pruning of every tree with cross-validation"
+      - "Scaling of the features before each split"
     answer: 1
     explain: "It decorrelates the trees, so averaging removes more variance."
 
@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "What is the out-of-bag score?"
     choices:
-      - "The training accuracy of the forest"
+      - "The training accuracy of the forest, averaged over all trees"
       - "Accuracy on each row using only the trees that did not train on it"
-      - "The test accuracy on a held-out split"
-      - "The accuracy of the worst tree"
+      - "The test accuracy on a separate held-out split"
+      - "The accuracy of the worst tree in the forest"
     answer: 1
     explain: "A free validation estimate; set oob_score=True."
 
@@ -44,9 +44,9 @@ questions:
     type: mcq
     prompt: "Across 20 training sets, the prediction variance was 0.088 for one tree and 0.022 for a 100-tree forest. What does that show?"
     choices:
-      - "The forest has higher bias"
+      - "The forest has higher bias, so it mostly ignores its training sample"
       - "The forest's predictions depend much less on the particular training sample"
-      - "The forest is four times more accurate"
-      - "Trees cannot be averaged"
+      - "The forest is four times more accurate than the single tree"
+      - "Probabilities from trees cannot be averaged"
     answer: 1
     explain: "Test accuracy rose only from 0.885 to 0.895; stability rose much more."

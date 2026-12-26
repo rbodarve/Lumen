@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "All five models score 100% on the notebook's iris test split. What should you conclude?"
     choices:
-      - "All five are equally good"
-      - "Iris is solved"
+      - "All five are equally good, on iris and on similar data"
+      - "Iris is solved, so no further evaluation is needed at all"
       - "30 test rows are too few to separate the models; use cross-validation"
-      - "The models are overfitting"
+      - "The models are overfitting the training rows"
     answer: 2
     explain: "Cross-validated, they range from 0.933 to 0.960 with overlapping spreads."
 
@@ -27,31 +27,31 @@ questions:
     type: mcq
     prompt: "Why does scaling leave the decision tree's scores unchanged?"
     choices:
-      - "Trees scale internally"
+      - "Trees standardise every feature internally before they choose a split, so it runs twice"
       - "A split is a threshold on one feature; rescaling moves the threshold but not which rows go where"
-      - "Trees ignore numeric features"
-      - "The scaler is skipped for trees"
+      - "Trees use only the class labels to choose splits, not the feature values"
+      - "The pipeline skips the scaler when the final model is a tree"
     answer: 1
     explain: "The same is true for random forests."
 
   - id: q5
     type: mcq
-    prompt: "The notebook replaces the breast-cancer file's \"?\" values with −999999. What is the main problem?"
+    prompt: "The notebook replaces the breast-cancer file's \"?\" values with −999999. Why does its default SVC then score only 0.679?"
     choices:
-      - "Nothing; it marks missing values clearly"
-      - "The huge fake value dominates distances and distorts every model that uses magnitudes"
-      - "It changes the label column"
-      - "It removes the rows"
+      - "SVC skips every row that has a negative value"
+      - "The fake values inflate the variance, so γ becomes tiny and it predicts one class"
+      - "The replacement changes the label column, so the classes are swapped"
+      - "SVC cannot handle more than two features"
     answer: 1
-    explain: "Impute instead, as in week 12."
+    explain: "0.679 is the majority-class baseline: it predicts benign for all 140 test rows. With median imputation it scores 0.971."
 
   - id: q6
     type: mcq
     prompt: "In a fair comparison, where should the StandardScaler go?"
     choices:
-      - "Fitted once on all data before splitting"
+      - "Fitted once on all the data, before the folds are made"
       - "Inside a pipeline, so each fold fits it on that fold's training rows"
-      - "Only on the test set"
+      - "Fitted on the test rows of each fold, then applied to training"
       - "Nowhere; scaling is optional for all models"
     answer: 1
     explain: "Fitting on all rows leaks test information into training."

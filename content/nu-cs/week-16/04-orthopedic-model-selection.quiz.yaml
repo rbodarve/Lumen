@@ -9,10 +9,10 @@ questions:
     type: mcq
     prompt: "The notebook tried more than 50 values of k on the test set and kept the best. What is wrong with its reported score?"
     choices:
-      - "Nothing, as long as k is odd"
+      - "Nothing, as long as k is odd and below the square root of n"
       - "It is optimistic: the test set was used to choose k, so it fits that set's noise"
-      - "It is pessimistic"
-      - "KNN has no hyperparameters"
+      - "It is pessimistic: the test set is smaller than the training set"
+      - "KNN has no hyperparameters, so the search does nothing"
     answer: 1
     explain: "The leaky search gives 0.882; an honest CV search on training data gives 0.849 on test."
 
@@ -20,28 +20,28 @@ questions:
     type: mcq
     prompt: "Over seeds 0–19, the notebook's decision tree scores between 0.753 and 0.796 on the same split. What does this show?"
     choices:
-      - "The tree is broken"
+      - "The tree is broken; a correct tree always gives one score per split"
       - "A single seed's score is partly luck; the spread can exceed gaps between models"
-      - "Seeds only matter for random forests"
-      - "The test set is too large"
+      - "Seeds matter only for random forests, so this is a bug"
+      - "The test set is too large for a single tree"
     answer: 1
     explain: "When splits tie, the seed decides which one is used."
 
   - id: q4
     type: mcq
-    prompt: "Under 10-fold CV, where does the notebook's winning random forest rank among the seven candidates?"
+    prompt: "In the lesson's 10-fold CV table, where does the notebook's winning random forest rank among the seven candidates?"
     choices: ["First", "Second", "Fifth", "Last"]
     answer: 2
-    explain: "0.813 ± 0.054, behind KNN, SVM, logistic regression and scaled KNN."
+    explain: "0.813 ± 0.054, behind KNN, SVM, logistic regression and scaled KNN. With two other fold shuffles it came fourth."
 
   - id: q5
     type: mcq
     prompt: "Why does scaling lower KNN's accuracy on this dataset?"
     choices:
-      - "Scaling always hurts KNN"
+      - "Scaling always hurts KNN, because distances only make sense in the original measurement units"
       - "Unscaled, the widest-spread feature dominates distances, and it is also the most predictive single feature"
-      - "The scaler leaked test data"
-      - "KNN cannot use scaled data"
+      - "The scaler was fitted on the test rows, which leaked data and lowered the score"
+      - "KNN cannot use standardised data"
     answer: 1
     explain: "Degree of spondylolisthesis: std 37.6; alone it scores 0.774. Cross-validation, not habit, decides."
 

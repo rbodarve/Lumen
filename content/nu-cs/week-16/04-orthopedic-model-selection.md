@@ -31,10 +31,11 @@ One test row is worth 1.1 percentage points.
 
 ## The notebook's table and a rerun
 
-The notebook's markdown commentary reports these scores. Running its exact code on the course's CSV with scikit-learn 1.7 gives
-different numbers:
+The notebook's markdown commentary reports these scores. The outputs saved under its own code cells say something else, and a rerun on
+the course's CSV with scikit-learn 1.7 confirms the outputs. (The notebook downloads the CSV from the course's GitHub page. Lumen does
+not include it.)
 
-| model | notebook's text | rerun |
+| model | notebook's text | saved output and rerun |
 |:--|--:|--:|
 | KNN (k = 22) | 81% | 0.871 |
 | Logistic regression | 74% | 0.871 |
@@ -43,10 +44,10 @@ different numbers:
 | Decision tree | 78% | 0.785 |
 | Random forest (50 trees) | 87% | 0.871 |
 
-Only naive Bayes, the tree and the forest roughly match. The rest may come from an older library version or an earlier draft of the
-notebook; the saved text cannot tell us which. The lesson is a practical one: numbers written in prose go stale, and re-running the
-code is the only way to know what it does today. In the rerun, the forest's "best score" is a three-way tie with KNN and logistic
-regression.
+Only naive Bayes, the tree and the forest match. The text was probably written for an earlier run and never updated. Its final ranking
+puts logistic regression last, while the output just above that ranking puts it in a three-way tie for first with KNN and the forest.
+Numbers written in prose go stale, so trust the output, and re-run the code to know what it does today. A rerun from top to bottom also
+stops early: the cells call `plot_confusionMatrix`, which the notebook never defines.
 
 ## Tuning on the test set
 
@@ -75,9 +76,13 @@ The notebook fixes `DecisionTreeClassifier(random_state=1)`. A tree's seed matte
 one. Over seeds 0–19, the same tree on the same split scores between **0.753 and 0.796**: a 4-point range from the seed alone, larger
 than several gaps in the league table.
 
+The forest is not immune. Over seeds 0–19 with 50 trees, it scores between **0.806 and 0.871** on this split. The notebook's
+`random_state=1` gives 0.871, the top of that range. The forest's "win" needed a lucky seed.
+
 ## Ranking by cross-validation
 
-Ten-fold stratified cross-validation on all 310 rows, with scaling where it belongs:
+Ten-fold stratified cross-validation on all 310 rows (`shuffle=True, random_state=0`; tree and forest use `random_state=1`), with
+scaling where it belongs:
 
 | model | mean ± std |
 |:--|:--|
@@ -86,13 +91,19 @@ Ten-fold stratified cross-validation on all 310 rows, with scaling where it belo
 | Logistic regression, scaled | 0.852 ± 0.033 |
 | KNN (k = 22), scaled | 0.819 ± 0.060 |
 | Random forest (50 trees) | 0.813 ± 0.054 |
-| Decision tree | 0.787 ± 0.065 |
+| Decision tree | 0.784 ± 0.065 |
 | Naive Bayes | 0.781 ± 0.069 |
 
 The forest falls from first place to fifth. KNN, SVM and logistic regression share the top within a fraction of their spread; nothing
-here is a clear winner. Scaling *hurts* KNN on this dataset (0.855 → 0.819): degree of spondylolisthesis has by far the widest spread
-(standard deviation 37.6, against 10â19 for the others), so in raw units it dominates the distance. It is also the most useful single
-feature: KNN on it alone scores 0.774, against 0.64â0.70 for each of the others. Here the accident of units helps. Scaling is a default, not a law; cross-validation decides.
+here is a clear winner.
+
+Even this table depends on how the rows are shuffled into folds. Repeat it with fold seeds 1 and 2, and the forest scores 0.832 and
+0.848: fourth place both times, close behind the leaders. Raw KNN stays at 0.845 to 0.855 and logistic regression at 0.852. So repeat the
+cross-validation with several shuffles (`RepeatedStratifiedKFold`) before you rank models that are this close.
+
+Scaling *hurts* KNN on this dataset (0.855 → 0.819): degree of spondylolisthesis has by far the widest spread
+(standard deviation 37.6, against 10–19 for the others), so in raw units it dominates the distance. It is also the most useful single
+feature: KNN on it alone scores 0.774, against 0.64–0.70 for each of the others. Here the accident of units helps. Scaling is a default, not a law; cross-validation decides.
 
 ## What to report
 

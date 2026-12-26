@@ -10,7 +10,7 @@ cards:
     back: "Unnecessary: per-feature monotone rescaling keeps the same splits and predictions."
   - id: c4
     front: "Loan model vs baseline"
-    back: "Forest 0.795 (seeds: 0.768–0.795); rule \"Credit_History = 1 → approve\" 0.789; always-approve 0.724 on the test rows."
+    back: "Forest 0.795 (seeds: 0.768–0.795); rule \"Credit_History = 1 → approve\" 0.789; always-approve 0.724. With imputation fixed: forest mean 0.790, rule 0.827."
   - id: c5
     front: "Unseeded random forest"
     back: "Scores vary between runs; report the spread over seeds or folds."

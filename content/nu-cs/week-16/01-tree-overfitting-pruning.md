@@ -43,13 +43,15 @@ keep trees small. It is not a good idea, and XOR shows why.
 
 At the root, splitting on a leaves two children that are each half 0 and half 1, exactly like the parent. The gain is 0. The same
 holds for b. Rule 3 stops at once and predicts a constant: 50% accuracy. Without rule 3 the tree splits on a anyway, then on b in each
-child, and reaches 100% at depth 2 (scikit-learn's tree does exactly this). An attribute can be useless alone and decisive in
+child, and reaches 100% at depth 2 (scikit-learn's tree does exactly this). In scikit-learn, rule 3 is the `min_impurity_decrease`
+parameter. Set it to even 0.000001 and the XOR tree stays a single leaf. An attribute can be useless alone and decisive in
 combination. The lecture's conclusion: grow the tree, then **prune** it afterwards.
 
 ## Trees overfit
 
 The lecture puts it bluntly: standard decision trees have no learning bias. With no label noise, a fully grown tree always reaches
-**zero training error**: it can keep splitting until each leaf holds one example. That flexibility means high variance. A slightly
+**zero training error**: it can keep splitting until each leaf holds one example. (Precisely:
+zero error needs only that no two identical inputs carry different labels.) That flexibility means high variance. A slightly
 different training set gives a very different tree.
 
 Here is a depth sweep on noisy "two moons" data (`make_moons(400, noise=0.3, random_state=0)`: 400 points, half for training, half for
@@ -65,8 +67,9 @@ testing):
 | 8 | 26 | 0.980 | 0.880 |
 | none (grows to depth 12) | 31 | **1.000** | 0.885 |
 
-Training accuracy climbs all the way to 1.0. Test accuracy peaks at depth 3 and then drifts down. The extra 23 leaves of the full tree
-mostly memorise noise. The test differences here are small, a few points on 200 test examples, so in practice you would choose the
+These points are noisy, but no two share a position, so training accuracy climbs all the way to 1.0. Test accuracy peaks at depth 3 and then drifts down. The extra 23 leaves of the full tree
+mostly memorise noise. The lecture's own plot has the same shape: test accuracy peaks near 0.75 for a tree of 10 to 20 nodes, then
+falls below 0.70 while training accuracy keeps rising. The test differences here are small, a few points on 200 test examples, so in practice you would choose the
 depth by cross-validation rather than one split.
 
 ## Three ways to keep trees simple
@@ -89,7 +92,10 @@ Too large a minimum underfits, just as too small a depth does.
 **Pruning after growing** (`ccp_alpha`). Grow the full tree, then cut back branches whose extra accuracy does not pay for their size.
 Cost-complexity pruning minimises
 
-  training error + α · (number of leaves).
+  training cost + α · (number of leaves).
+
+The textbook cost is the training error. scikit-learn uses the total impurity of the leaves (Gini by default), weighted by their share
+of the samples.
 
 Each value of α gives one subtree; `cost_complexity_pruning_path` lists the 15 values at which this tree changes.
 
@@ -110,6 +116,9 @@ from sklearn.tree import DecisionTreeClassifier
 search = GridSearchCV(DecisionTreeClassifier(random_state=0),
                       {"max_depth": [2, 3, 4, 6, 8, None], "min_samples_leaf": [1, 5, 10]}, cv=5)
 ```
+
+On the 200 training points this search picks `max_depth=2` (cross-validated accuracy 0.855, test accuracy 0.880). Depth 3 has the same
+cross-validated score. So the "best" depth 3 of the first table was partly luck of the test set.
 
 The fourth strategy on the lecture's list is different in kind: instead of making one tree simpler, average many trees. That is the
 **random forest**, lesson 5.

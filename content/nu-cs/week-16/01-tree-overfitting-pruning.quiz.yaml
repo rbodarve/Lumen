@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "Why does the rule \"stop when every attribute's gain is small\" fail on y = a XOR b?"
     choices:
-      - "XOR has too many rows"
+      - "XOR has only four rows, too few for the gain to be reliable"
       - "Both attributes have zero gain at the root, yet a depth-2 tree is perfect"
-      - "XOR needs a regression tree"
-      - "Information gain is undefined for binary features"
+      - "XOR needs a regression tree, because its output is a number"
+      - "Information gain is undefined when both features are binary"
     answer: 1
     explain: "Each attribute is useless alone and decisive together."
 
@@ -39,20 +39,20 @@ questions:
     type: mcq
     prompt: "Cost-complexity pruning chooses the subtree that minimises…"
     choices:
-      - "the number of leaves only"
-      - "training error + α · (number of leaves)"
-      - "test error"
-      - "depth × α"
+      - "the number of leaves, for a fixed training error"
+      - "training cost + α · (number of leaves)"
+      - "test error + α · (depth of the tree)"
+      - "validation error only"
     answer: 1
-    explain: "Larger α prunes harder; α = 0 keeps the full tree."
+    explain: "Larger α prunes harder; α = 0 keeps the full tree. scikit-learn measures the cost by leaf impurity."
 
   - id: q6
     type: mcq
     prompt: "Raising min_samples_leaf from 1 to 20 on the moons data…"
     choices:
-      - "always improves test accuracy"
+      - "raised test accuracy, because larger leaves always generalise better"
       - "cut leaves from 31 to 9 and lowered test accuracy to 0.81: too simple"
-      - "has no effect on a tree"
-      - "increases the number of leaves"
+      - "changed nothing, because the full tree is already pure"
+      - "increased the number of leaves and the training accuracy"
     answer: 1
     explain: "Limits that are too strict underfit, just as depth 1 did."

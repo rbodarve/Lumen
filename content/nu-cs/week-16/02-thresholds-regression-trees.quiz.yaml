@@ -15,10 +15,10 @@ questions:
     type: mcq
     prompt: "Why does the lecture call \"one branch for each numeric value\" hopeless?"
     choices:
-      - "It is slow to compute"
+      - "Sorting that many values at every node is too slow to be practical"
       - "It puts nearly every record in its own leaf, shattering the data and overfitting"
-      - "It needs scaling"
-      - "Entropy is undefined for numbers"
+      - "The branches would need feature scaling first"
+      - "Entropy is undefined for numeric features"
     answer: 1
     explain: "It also has no branch for a value never seen in training."
 
@@ -36,7 +36,11 @@ questions:
   - id: q5
     type: mcq
     prompt: "What does a regression-tree leaf predict?"
-    choices: ["The median of all targets", "The mean target of its training rows", "A linear fit", "The most common target"]
+    choices:
+      - "The median target of all training rows"
+      - "The mean target of its training rows"
+      - "A linear fit to its training rows"
+      - "The most common target in the leaf"
     answer: 1
     explain: "With squared-error impurity, the mean minimises the leaf's SSE."
 

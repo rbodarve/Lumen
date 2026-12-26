@@ -31,16 +31,13 @@ It is a good recap, and a good warning: its one-split scores say less than they 
 ## The notebook's loop
 
 The notebook reads iris, breast cancer and wine from the UCI repository's web addresses. Lumen works offline, so this lesson uses
-the copies built into scikit-learn (`load_iris`, `load_breast_cancer`, `load_wine`). Iris and wine are the same data. The breast-cancer
+the copies built into scikit-learn (`load_iris`, `load_breast_cancer`, `load_wine`). The wine data is the same. Iris is the
+same except for two flowers, whose values scikit-learn corrected. The breast-cancer
 file the notebook downloads is the **original** Wisconsin set (9 cell features, with "?" for missing values), while scikit-learn ships
 the **diagnostic** set (30 features from images). So that row of results is not comparable with the notebook's.
 
-The notebook also handles the original file's "?" values by replacing them with −999999. That is not a missing-value strategy. The
-fake value is about 100 000 times larger than the largest real cell score (10), so it dominates every distance KNN and the SVM compute, and a
-tree can isolate it with a single split. Week 12's imputation methods are the right tool.
-
 For each dataset the notebook makes one split (`test_size=0.2, random_state=42`), fits each model with default settings, and prints
-the test accuracy. Running that loop:
+the test accuracy. Running that loop on scikit-learn's copies:
 
 | dataset (test rows) | LR | NB | SVM | KNN | DT |
 |:--|--:|--:|--:|--:|--:|
@@ -50,6 +47,28 @@ the test accuracy. Running that loop:
 
 (Logistic regression needs `max_iter` raised from its default of 100 to converge on the unscaled breast-cancer and wine data; this
 table uses 10 000.)
+
+## Two loading bugs in the notebook
+
+The notebook's own saved scores look different:
+
+| dataset (test rows) | LR | NB | SVM | KNN | DT |
+|:--|--:|--:|--:|--:|--:|
+| breast cancer, original (140) | 0.893 | 0.921 | **0.679** | 0.986 | 0.950 |
+| wine (36) | 0.917 | 0.944 | **0.583** | 0.833 | 0.944 |
+
+Part of the gap comes from how the files were loaded.
+
+**A fake number for missing values.** The original breast-cancer file has 16 "?" values. The notebook replaces them with −999999. Real
+cell scores run from 1 to 10. The default `SVC` sets its kernel width from the variance of the whole table
+(γ = 1 / (features · variance)). Sixteen huge values inflate that variance, γ shrinks to about 5 · 10⁻¹¹, and all points look alike to the kernel.
+The SVM then predicts "benign" for all 140 test rows. Its 0.679 is exactly the majority-class baseline. With median imputation (week 12)
+the same SVM scores 0.971. KNN hardly notices, because the distance between two complete rows is unchanged.
+
+**A missing column name.** `wine.data` has 14 columns: the label and 13 features. The notebook lists only 13 names and forgets
+`alcohol`. With `index_col=False`, pandas warns and drops the last column, which is `proline`. Every remaining feature also carries its
+neighbour's name: the column called `malic_acid` holds alcohol. The models train on 12 mislabelled features, and no error stops them.
+Read the ParserWarning, and compare `df.shape` with the dataset's description.
 
 ## What one split cannot tell you
 
@@ -82,9 +101,9 @@ each model inside a pipeline, and cross-validate again:
 SVM on wine jumps from 0.657 to 0.983, and KNN from 0.663 to 0.961. Logistic regression gains too, because its regularisation penalty
 treats all coefficients alike. The decision tree does not change at all: its splits are thresholds on one feature, so rescaling a
 feature moves the threshold, not the split (lesson 6 shows the same for forests). Naive Bayes on wine is unchanged too; on breast
-cancer it moves slightly, from 0.939 to 0.930.
+cancer it moves slightly, from 0.939 to 0.930, because scikit-learn adds a small term to every variance that depends on the largest one.
 
-The notebook feeds raw features to all five models, so its comparison is biased against SVM and KNN.
+The notebook feeds raw features to all five models, so on wine its comparison is biased against SVM and KNN.
 
 ## The fair recipe
 
@@ -108,4 +127,6 @@ for name, model in models:         # models: a list of (name, classifier) pairs
 
 - Declaring a winner from one small test split.
 - Comparing distance-based models on unscaled features.
+- Marking missing values with a huge fake number.
+- Ignoring a loading warning.
 - Comparing results across "the same" dataset when the versions differ, as with the two breast-cancer sets.

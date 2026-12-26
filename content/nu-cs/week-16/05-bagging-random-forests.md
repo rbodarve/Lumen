@@ -80,13 +80,13 @@ On lesson 1's moons data (200 training points, 200 test points):
 | random forest, 100 trees | 0.895 |
 | random forest's OOB estimate (training data only) | 0.885 |
 
-The accuracy gain is modest here. The variance gain is larger. Train on 20 different moons samples of 200 points each, and record the
-predicted probability of class 1 at 50 fixed points along a line through the data. Averaged over those points, the variance of the
+The accuracy gain is modest here: 2 more correct points of 200. The variance gain is larger. Train on 20 different moons samples of 200 points each, and record the
+predicted probability of class 1 at 50 fixed points along a line through the data (x from −1.5 to 2.5, y = 0.25). Averaged over those points, the variance of the
 prediction across training sets is **0.088** for a single tree and **0.022** for a 100-tree forest: four times smaller. The forest's
 answer depends much less on which training set it happened to get.
 
 On the breast-cancer data with 200 trees, OOB accuracy is 0.965 with m = √30 (5 features per split) and 0.958 with all 30 features
-(bagging). The random feature subsets help a little.
+(bagging). That is 4 rows of 569, so on this data the random feature subsets help a little at most.
 
 ```python
 from sklearn.ensemble import RandomForestClassifier

@@ -13,7 +13,7 @@ cards:
     back: "Pre-pruning limits: maximum tree depth; minimum examples each child must keep after a split."
   - id: c5
     front: "Cost-complexity pruning"
-    back: "Choose the subtree minimising training error + α·(leaves); scikit-learn's ccp_alpha."
+    back: "Choose the subtree minimising training cost + α·(leaves); scikit-learn's ccp_alpha, with leaf impurity as the cost."
   - id: c6
     front: "Choosing tree size"
     back: "By cross-validation on the training data, never by training accuracy or the test set."

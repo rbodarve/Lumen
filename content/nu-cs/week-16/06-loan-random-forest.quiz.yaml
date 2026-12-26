@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "The notebook calls df[cols].replace({np.nan: mode1, np.nan: mode2, …, np.nan: mean_term}). What reaches replace?"
     choices:
-      - "All seven fill values, applied column by column"
+      - "All seven fill values, each one applied to its own column in order"
       - "Only the last pair, {nan: 342.0}, because a dict keeps one value per key"
-      - "An error, because the keys repeat"
-      - "Only the first pair"
+      - "Nothing: Python raises an error because the keys repeat"
+      - "Only the first pair, because later duplicates are ignored"
     answer: 1
     explain: "Repeated keys silently overwrite. Every missing value in all seven columns became 342.0."
 
@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "After the buggy imputation, df.isnull().sum() shows all zeros. What does that prove?"
     choices:
-      - "The imputation is correct"
+      - "The imputation is correct in every one of the seven columns"
       - "Only that no NaN remains; the filled values still need checking"
-      - "That the modes were used"
-      - "That the data is ready for a linear model"
+      - "Each gap was filled with its own column's mode"
+      - "The data is ready for a linear model"
     answer: 1
     explain: "Credit_History contained 50 values of 342.0 that passed this check."
 
@@ -25,9 +25,9 @@ questions:
     type: mcq
     prompt: "Why did standardising the features leave the random forest's predictions unchanged?"
     choices:
-      - "The scaler was fitted on the test set"
+      - "The scaler was fitted on the test set as well, so the scaled and raw values ended up the same"
       - "Trees compare each feature with a threshold, and a monotone per-feature rescaling keeps the same splits"
-      - "Random forests scale features internally"
+      - "Random forests standardise all features internally before training"
       - "It was a coincidence of the seed"
     answer: 1
     explain: "Scaling matters for KNN, SVMs and regularised linear models, not trees."
@@ -36,16 +36,16 @@ questions:
     type: short
     prompt: "The rule \"approve if Credit_History = 1\" scores what test accuracy on the notebook's split? Give 3 decimals."
     answer: ["0.789"]
-    explain: "The forest with seed 0 scores 0.795: under one point better."
+    explain: "The forest averages 0.780 over ten seeds; only its best seeds (up to 0.795) pass the rule. With the imputation fixed, the rule scores 0.827 and beats all ten."
 
   - id: q5
     type: mcq
     prompt: "The forest's recall for refused loans is 0.47. What does that mean?"
     choices:
-      - "47% of predicted refusals are correct"
+      - "47% of the loans it predicted as refused were really refused"
       - "The model catches fewer than half of the loans that were actually refused"
-      - "47% of all loans are refused"
-      - "Accuracy is 47%"
+      - "47% of all loans in the test set are refused"
+      - "The model's accuracy on the test set is 47%"
     answer: 1
     explain: "Recall = caught refusals / all actual refusals."
 

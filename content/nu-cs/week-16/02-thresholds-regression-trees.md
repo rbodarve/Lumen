@@ -81,7 +81,8 @@ A small example: x = 1…8 with targets 5, 6, 5, 7, 20, 22, 21, 23.
 | 6.5 | 316.8 |
 | 7.5 | 403.4 |
 
-The best split is x ≤ 4.5, the jump in the data. Its leaves predict 5.75 and 21.5. `DecisionTreeRegressor(max_depth=1)` finds the same
+The best split is x ≤ 4.5, the jump in the data. (scikit-learn sends x ≤ t to the left, the lecture sends x < t. At a midpoint no
+record equals t, so the two rules agree on the training data.) Its leaves predict 5.75 and 21.5. `DecisionTreeRegressor(max_depth=1)` finds the same
 threshold and the same two values. A deeper regression tree is a **step function**: piecewise constant, with jumps at the thresholds.
 It cannot extrapolate. For x = 100, this stump still predicts 21.5.
 
