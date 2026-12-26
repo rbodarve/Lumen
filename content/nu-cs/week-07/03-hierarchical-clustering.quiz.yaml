@@ -3,17 +3,21 @@ questions:
     type: mcq
     prompt: "Why can't clustering simply minimise total dissimilarity with no constraint?"
     choices:
-      - "It would take too long"
-      - "Putting each example in its own cluster gives dissimilarity 0, which is useless"
-      - "Dissimilarity cannot be computed"
-      - "It always gives one cluster"
+      - It would take too long, even for small datasets
+      - Each example in its own cluster gives dissimilarity 0
+      - Dissimilarity can only be computed for two clusters
+      - With no constraint it always gives one big cluster
     answer: 1
     explain: "A constraint such as a fixed number of clusters is needed."
 
   - id: q2
     type: mcq
     prompt: "Single linkage defines the distance between two clusters as:"
-    choices: ["the shortest distance between their members", "the greatest distance", "the mean pairwise distance", "the distance between their centres"]
+    choices:
+      - the shortest distance between their members
+      - the greatest distance between their members
+      - the mean distance over all pairs of members
+      - the distance between their two centres
     answer: 0
     explain: "Complete uses the greatest, average the mean."
 

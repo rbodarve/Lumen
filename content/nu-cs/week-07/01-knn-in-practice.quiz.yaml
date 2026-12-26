@@ -8,7 +8,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "A training set has 400 examples. What starting value of k does the √n rule suggest for a two-class problem?"
-    choices: ["19 or 21", "200", "4", "400"]
+    choices:
+      - 19 or 21
+      - 200 (n / 2)
+      - 4 (about log₂ 20)
+      - 399 (n − 1)
     answer: 0
     explain: "√400 = 20; make it odd to avoid ties."
 
@@ -16,17 +20,21 @@ questions:
     type: mcq
     prompt: "Why is KNN called a lazy learner?"
     choices:
-      - "It uses few features"
-      - "It does no work at training time and all the work at prediction time"
-      - "It always predicts the majority class"
-      - "It converges slowly"
+      - It uses few features, so it learns less than other models
+      - It does no work at training time and all the work at prediction time
+      - It falls back to the majority class whenever it is unsure
+      - It converges slowly, needing many passes over the data
     answer: 1
     explain: "Training only stores the data."
 
   - id: q4
     type: mcq
     prompt: "What does `weights=\"distance\"` change in KNeighborsClassifier?"
-    choices: ["It scales the features", "Nearer neighbours get larger votes (1/d)", "It picks k automatically", "It uses Manhattan distance"]
+    choices:
+      - It scales each feature by its distance range
+      - Nearer neighbours get larger votes (1/d)
+      - It picks k automatically from the distances
+      - It switches to Manhattan distance between points
     answer: 1
     explain: "Close neighbours count more than distant ones."
 
@@ -34,10 +42,10 @@ questions:
     type: mcq
     prompt: "A KNN regressor is trained on houses of 50-200 m². What does it predict for a 400 m² house?"
     choices:
-      - "About twice the price of a 200 m² house"
-      - "Roughly the average price of the largest houses it has seen"
-      - "An error"
-      - "Zero"
+      - About twice the price of a 200 m² house, by proportion
+      - Roughly the average price of the largest houses it has seen
+      - An error, because 400 m² is outside the training range
+      - Zero, because no neighbour is closer than 200 m²
     answer: 1
     explain: "KNN averages neighbours, so it cannot extrapolate beyond the training targets."
 

@@ -2,7 +2,11 @@ questions:
   - id: q1
     type: mcq
     prompt: "In ŷ = mx + b for fare vs fuel price, what does m mean?"
-    choices: ["The fare when fuel is free", "The change in predicted fare per unit increase in fuel price", "The average fare", "The error"]
+    choices:
+      - The predicted fare when the fuel price is zero
+      - The change in predicted fare per unit of fuel price
+      - The average fare over all the data points
+      - The mean squared error of the fitted line
     answer: 1
     explain: "m is the slope; b is the intercept."
 
@@ -10,10 +14,10 @@ questions:
     type: mcq
     prompt: "The notebook computes D_m = (-2/n)·Σ x(y − ŷ). Why the minus sign?"
     choices:
-      - "To make the loss negative"
-      - "The error is written as y − ŷ, and the derivative of −ŷ with respect to m is −x"
-      - "It is a typo"
-      - "Gradient descent needs negative gradients"
+      - To make the loss negative, so that it can be minimised
+      - The error is written y − ŷ, and ∂(−ŷ)/∂m is −x
+      - It is a typo in the notebook; the sign has no effect
+      - Gradient descent needs every gradient to be negative
     answer: 1
     explain: "It is the chain rule applied to (y − (mx + b))²."
 
@@ -21,10 +25,10 @@ questions:
     type: mcq
     prompt: "The notebook's run (L = 0.0001, 1 000 epochs) gives m ≈ 1.00, b ≈ 0.34, but the best fit is m = 0.6, b = 2.2. What happened?"
     choices:
-      - "The gradient formulas are wrong"
-      - "Training stopped long before convergence because the steps were tiny"
-      - "The learning rate was too large"
-      - "The data has no linear trend"
+      - The gradient formulas in the notebook have the wrong sign
+      - Training stopped long before convergence because the steps were tiny
+      - The learning rate was too large, so every step overshot
+      - The data has no linear trend, so no line fits it well
     answer: 1
     explain: "A larger L or many more epochs reaches the best fit."
 
@@ -38,10 +42,10 @@ questions:
     type: mcq
     prompt: "Why does b converge more slowly than m in this run?"
     choices:
-      - "b has no gradient"
-      - "m's gradient is multiplied by x, so it is larger and m moves faster"
-      - "b is updated less often"
-      - "b starts at a larger value"
+      - b has no gradient of its own; it only follows m's changes
+      - m's gradient is multiplied by x, so it is larger and m moves faster
+      - b is updated only every tenth epoch in the notebook loop
+      - b starts at a larger value, so it has further to travel
     answer: 1
     explain: "b's input is effectively 1, while x goes up to 5."
 
@@ -49,9 +53,9 @@ questions:
     type: mcq
     prompt: "Which quick check reveals that a gradient-descent fit has not converged?"
     choices:
-      - "The fitted line looks roughly right on a plot"
-      - "Compare with a closed-form fit such as np.polyfit, or check that the cost curve has flattened"
-      - "Print m only"
-      - "Increase the number of data points"
+      - Plot the fitted line and see that it looks roughly right
+      - Compare with np.polyfit, or check that the cost curve is flat
+      - Print m after training and check that it is positive
+      - Add more data points and check that the fit stays the same
     answer: 1
     explain: "A plausible-looking line can still be far from the minimum."

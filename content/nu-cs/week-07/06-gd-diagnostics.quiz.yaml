@@ -17,10 +17,10 @@ questions:
     type: mcq
     prompt: "Why plot the cost curve with a log-scale y axis?"
     choices:
-      - "It makes the cost negative"
-      - "On a linear axis the early drop hides slow later progress, so an unconverged curve looks flat"
-      - "It is required by matplotlib"
-      - "It removes noise"
+      - It makes the cost negative, which is easier to read
+      - On a linear axis the early drop hides slow later progress
+      - matplotlib needs it for any curve with many points
+      - It removes the noise between neighbouring epochs
     answer: 1
     explain: "Lesson w04-06 introduced set_yscale(\"log\") for this."
 
@@ -39,10 +39,10 @@ questions:
     type: mcq
     prompt: "Why does standardising x speed up gradient descent for linear regression?"
     choices:
-      - "It reduces the number of data points"
-      - "It turns long, narrow cost contours into rounder ones, so the gradient points nearer the minimum"
-      - "It removes the intercept"
-      - "It changes the minimum"
+      - It reduces the number of data points
+      - It makes long, narrow cost contours rounder
+      - It removes the intercept from the model
+      - It moves the minimum closer to the start
     answer: 1
     explain: "Elongated valleys cause zig-zagging."
 

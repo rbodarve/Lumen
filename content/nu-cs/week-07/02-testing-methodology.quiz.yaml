@@ -8,7 +8,11 @@ questions:
   - id: q2
     type: mcq
     prompt: "Why does leave-one-out give the same result on every run?"
-    choices: ["It uses a fixed seed", "There is no random choice: every example is held out exactly once", "It averages over seeds", "It ignores the labels"]
+    choices:
+      - It always uses the same fixed seed, 0, for every split
+      - 'There is no random choice: every example is held out exactly once'
+      - It averages over many seeds, so the noise cancels out
+      - It ignores the labels, so nothing can change between runs
     answer: 1
     explain: "The splits are fully determined by the data."
 
@@ -22,7 +26,11 @@ questions:
   - id: q4
     type: mcq
     prompt: "Model A scores 0.91 ± 0.03 and model B 0.92 ± 0.03 over 20 random splits. What should you conclude?"
-    choices: ["B is clearly better", "The difference is within the noise; they perform about the same", "A is better", "Both are overfitting"]
+    choices:
+      - B is clearly better, because 0.92 is above 0.91
+      - The difference is within the noise; they perform about the same
+      - A is better, because a lower mean means less overfitting
+      - Both are overfitting, since the spread is not zero
     answer: 1
     explain: "A 0.01 difference is far smaller than the spread."
 
