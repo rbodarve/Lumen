@@ -24,7 +24,7 @@ questions:
     prompt: "Which problems does the deck's Customer example have? Select all that apply."
     choices:
       - "Its zips have 4 digits but the stated domain says 5"
-      - "Two of its emails contain two @ signs"
+      - "All three of its emails contain two @ signs"
       - "All customers share one phone number"
       - "Its CustomerID values repeat"
     answer: [0, 1, 2]

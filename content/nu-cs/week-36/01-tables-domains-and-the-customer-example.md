@@ -57,7 +57,7 @@ The email check counts the `@` signs by deleting them and comparing lengths. It 
 
 **The phone column.** All three customers have the same phone number. That may be a placeholder. In a real table it would be a warning sign: either the data are fake, or three customers share one number and the column cannot identify anyone.
 
-**The emails.** Two of the sample emails contain two `@` signs. One has an `@` in the middle of the local part; the other has two in a row. Neither can receive mail. The one-`@` CHECK above rejects both.
+**The emails.** The deck's slides on keys show the Customer table again, with an Email column. All three sample emails contain two `@` signs. One has a second `@` inside the domain (`mail@national-u...`); the other two have `@@`. None can receive mail. The one-`@` CHECK above rejects all three.
 
 **Marital status.** The deck's domain for marital status lists married, single and divorced. That leaves out widowed and separated people, and annulment, which is the common legal route in the Philippines. A domain that is too small forces wrong data in: the clerk picks the nearest wrong option. When the list may grow, a small lookup table with a foreign key is easier to extend than a CHECK list.
 
@@ -74,4 +74,4 @@ A CHECK constraint stops a bad row at insert time. During design, it helps to ru
 - A relation has unique column names, one domain per column, one value per cell and no duplicate rows.
 - A domain is a business rule about values. A data type is only its rough outline.
 - Codes made of digits are text.
-- The deck's own example violates its zip domain, has malformed emails and has an incomplete status list.
+- The deck's own example violates its zip domain, has three malformed emails and has an incomplete status list.
