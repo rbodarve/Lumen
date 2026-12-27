@@ -21,7 +21,7 @@ Three of this week's sources discuss keys. The Relational Model deck works throu
 
 ## The StudentsEnrolled walk-through
 
-The deck's table has three columns: StudentID, SubjectID and Room. Each row says that a student is enrolled in a subject that meets in a room. The deck asks of four column sets: is it a key, and is it a candidate key?
+The deck's table has three columns: StudentID, SubjectID and Room. Each row says that a student is enrolled in a subject that meets in a room. The deck asks of three column sets: is it a key, and is it a candidate key?
 
 | Columns | Key? | Candidate key? | Why |
 |---|---|---|---|
@@ -51,7 +51,7 @@ The ERD deck gives three rules for a primary key:
 
 Rule 3 is the **entity integrity** rule that Lecture 05 names: no part of a primary key may be null, because a null cannot identify anything. The relational model requires it. SQLite enforces it fully only for an INTEGER PRIMARY KEY. For a TEXT primary key, a long-standing SQLite quirk accepts NULLs unless you add NOT NULL yourself.
 
-Rule 2 is the reason names, addresses and phone numbers fail. The deck says this well: people share names, move house and change numbers.
+Rules 1 and 2 are the reason names, addresses and phone numbers fail. The deck says this well: people share names and addresses (rule 1), move house and change numbers (rule 2).
 
 Lecture 05 adds "simplicity" and "irreducibility". Irreducibility is just the candidate-key condition again. It also lists **applicability** (prefer a natural, business identifier) next to a recommendation to use auto-incrementing surrogate keys. These pull in opposite directions. The usual answer is to use both: an INTEGER surrogate as the primary key that other tables reference, plus a UNIQUE constraint on the natural identifier, so that duplicates are still caught.
 
@@ -63,7 +63,7 @@ Lecture 05 adds "simplicity" and "irreducibility". Irreducibility is just the ca
 
 ## Foreign keys and nulls
 
-The deck's foreign-key rules are correct. A foreign key does not have to be unique: one customer appears on many orders. A table may have several foreign keys. A foreign key may be null, which the deck uses to say "this product is not in any category yet". Whether that null is allowed is a business decision. If every product must have a category, declare the column NOT NULL.
+The deck's foreign-key rules are correct. A foreign key does not have to be unique: one customer appears on many orders. A table may have several foreign keys. A foreign key may be null: the Relational Model deck shows a Nike Air Force 1 row with a null CategoryID, a product that is in no category. Whether that null is allowed is a business decision. If every product must have a category, declare the column NOT NULL.
 
 ## Summary
 
