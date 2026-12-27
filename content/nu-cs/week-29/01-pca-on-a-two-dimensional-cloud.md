@@ -22,7 +22,7 @@ The "PCA In Depth" notebook in the course materials starts with the smallest use
 The notebook makes the cloud by multiplying 200 standard normal pairs by a random 2 × 2 matrix. Multiplying by a matrix stretches and shears the round cloud into a tilted ellipse. Then it fits `PCA(n_components=2)` and prints two attributes:
 
 - `components_`: one row per principal axis. Each row is a unit vector in the original feature space. For the notebook's seed the first row is about (0.944, 0.329): the long axis of the ellipse points mostly along x, tilted upward.
-- `explained_variance_`: the variance of the data along each axis. For the same seed it is about 0.763 and 0.019. Their shares, `explained_variance_ratio_`, are 0.976 and 0.024.
+- `explained_variance_`: the variance of the data along each axis. For the same seed it is about 0.763 and 0.018. Their shares, `explained_variance_ratio_`, are 0.976 and 0.024.
 
 The rows are sorted by variance, largest first. The rows are also orthogonal: their dot product is zero. That is why the second axis, (−0.329, 0.944), is the first axis turned by 90 degrees.
 

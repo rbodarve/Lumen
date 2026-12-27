@@ -36,7 +36,7 @@ A simulation with four correlated colour columns and a rating-year pair (5,000 r
 
 | r(rating, year) | Weights of the first pair component | Its eigenvalue |
 |---|---|---|
-| −0.05 | (0.707, −0.707) | 1.07 |
+| −0.05 | (0.707, −0.707) | 1.06 |
 | −0.90 | (0.707, −0.707) | 1.90 |
 | +0.30 | (0.707, 0.707) | 1.31 |
 

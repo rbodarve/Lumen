@@ -13,7 +13,7 @@ questions:
     type: mcq
     prompt: "In the simulation, r = -0.05 and r = -0.90 both give weights (0.707, -0.707). Where does the difference show?"
     choices:
-      - "In the eigenvalue: about 1.07 against 1.90"
+      - "In the eigenvalue: about 1.06 against 1.90"
       - "In the sign of the second weight of the pair"
       - "In the weights of the four colour columns on that component"
       - "Nowhere: PCA cannot tell the two cases apart"

@@ -39,9 +39,9 @@ The final table gives eight rows (factors) and five columns (PC1 to PC5), every 
 
 **Orthogonality.** Any two weight columns have a dot product of zero. A column with only positive entries can never be orthogonal to another column with only positive entries, because every product in the dot product is positive. The deck's PC1 and PC2 columns have a dot product of 0.126. In real PCA output, every column after the first has mixed signs.
 
-## Claim 4: "cigarettes, cholesterol and sugar have high values on PC1"
+## Claim 4: six factors "have high values" on PC1
 
-Rank the PC1 column of the deck's own final table: blood pressure 0.18, heart rate 0.17, BMI 0.16, cholesterol 0.14, cigarettes 0.13, sugar 0.12, height 0.05, weight 0.05. The three factors the text names are fourth, fifth and sixth. The text and the table disagree; one of them was changed without the other. (Earlier slides show the same table with rows misaligned, which makes such slips easy.)
+Rank the PC1 column of the deck's own final table: blood pressure 0.18, heart rate 0.17, BMI 0.16, cholesterol 0.14, cigarettes 0.13, sugar 0.12, height 0.05, weight 0.05. The deck's text names all six of the higher factors and says height and weight contribute little. Here the text and the table agree. The problem is the word "high". The six weights lie between 0.12 and 0.18, so no factor stands out, and claim 3 showed that the table is not real PCA output. On a real component, "high" only means something relative to the other weights in the same column. (Earlier slides show the same table with rows misaligned, so check the final version before you quote a number.)
 
 When you rank features on a real component, rank by absolute value. A weight of −0.6 matters as much as +0.6; the sign only says which end of the axis the feature pushes towards.
 

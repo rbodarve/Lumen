@@ -43,7 +43,7 @@ The weights change in the third decimal, and one tiny weight changes sign (lesso
 | Davies-Bouldin | 1.149 | 0.996 | 13.3% |
 | Calinski-Harabasz | 18,346 | 18,008 | 1.8% |
 
-The small changes in PCA fit one explanation: the pipeline draws 50,000 of the available rows at random with no fixed seed, so each run uses a different sample. That alone would also move the cluster scores a little. It does not obviously explain a 13% change in Davies-Bouldin next to a 0.6% change in silhouette. Something else may have changed between runs (a feature, a scaling step, the number of components), and neither draft says what.
+The small changes in PCA fit one explanation: the pipeline draws 50,000 of the available rows at random with no fixed seed, so each run uses a different sample. That alone would also move the cluster scores a little. It does not obviously explain a 13% change in Davies-Bouldin next to a 0.6% change in silhouette. Something else may have changed between runs (a feature, a scaling step, the number of components), and neither draft says what. The earliest draft does not even agree with itself: its conclusion quotes a Davies-Bouldin index of 1.003 and a Calinski-Harabasz index of 18,306, while its own table gives 1.149 and 18,346.
 
 ## Numbers that did not change
 
@@ -57,11 +57,11 @@ The data section reports 99,536 downloaded posters and a metadata table of 59,27
 
 The earliest draft drops DBSCAN because it found a single cluster, and concludes that the feature data are densely packed and homogeneous. The settings were eps from 0.3 to 1.0 and min_samples 5, chosen from the look of a PC1-PC2 scatter plot.
 
-One cluster does not imply homogeneous data. With tens of thousands of points, even sparse regions between groups hold enough points to form a chain of core points, and DBSCAN joins everything the chain reaches. A simulation shows it: two Gaussian blobs in three dimensions, 10,000 points each, centres 6 standard deviations apart. With min_samples 5 and eps from 0.5 to 1.0, DBSCAN returns one cluster. Only at 8 standard deviations apart does it return two. A clearly two-group dataset passed the draft's test for homogeneity.
+One cluster does not imply homogeneous data. With tens of thousands of points, even sparse regions between groups hold enough points to form a chain of core points, and DBSCAN joins everything the chain reaches. A simulation shows it: two standard Gaussian blobs in three dimensions, 10,000 points each (`np.random.default_rng(0)`), centres 6 standard deviations apart. With min_samples 5 and eps 0.5, 0.7 or 1.0, DBSCAN puts at least 19,747 of the 20,000 points in one cluster; at eps 0.5 it adds two specks of 6 and 3 points. Only at 8 standard deviations apart does it return two large clusters at every one of these eps values. A clearly two-group dataset passed the draft's test for homogeneity.
 
 The draft also groups the Gaussian mixture model with DBSCAN as "density-based". A Gaussian mixture is usually classed as a distribution-based (model-based) method: it fits a sum of Gaussian shapes. Its weak scores are evidence about how well Gaussian shapes fit the data, not about density.
 
-The same caution holds for the winning score. Week 26 noted that silhouette often prefers two clusters on data without clusters. For scale: k-means with two clusters on a single stretched Gaussian, with no groups at all, scores a silhouette of about 0.34, higher than the paper's 0.322.
+The same caution holds for the winning score. Week 26 noted that silhouette often prefers two clusters on data without clusters. For scale: k-means with two clusters on a single Gaussian with the same three variances as the paper's components (6 × 0.5443, 6 × 0.1747 and 6 × 0.1580; 5,000 points, `default_rng(0)`), with no groups at all, scores a silhouette of 0.335, higher than the paper's 0.322.
 
 ## What would make the drafts comparable
 
