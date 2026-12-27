@@ -57,7 +57,7 @@ Three readings to check:
 2. **A silhouette of 0.21 is weak.** Week 29 showed that splitting a single Gaussian with no groups at all scores about 0.34. "Well separated" needs a much higher value or a baseline.
 3. **Label encoding plus scaling invents an order.** Codes 0, 1, 2… for item categories become distances after standardizing, so "Electronics" ends up closer to "Food" than to "Toys" for no reason except the alphabet. One-hot encoding avoids that.
 
-The dataset also has "Total Spent", which is Quantity times Price per Unit. A column derived from two others adds no information but can tilt the PCA, as BMI did in the lifespan deck. The paper also still contains a "(TO BE CONTINUE)" placeholder in its literature review.
+The dataset also has "Total Spent". The paper does not define it, but the name suggests Quantity times Price per Unit. If so, it is a column derived from two others: it adds no information but can tilt the PCA, as BMI did in the lifespan deck. The paper also still contains a "(TO BE CONTINUE)" placeholder in its literature review.
 
 ```python
 def dominates(a, b):

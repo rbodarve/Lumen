@@ -51,7 +51,7 @@ With those two details, the result matches scikit-learn's `DBSCAN` exactly for c
 
 The lecture's last slides show its own example clustered with MinPts = 4 at ε = 9.92 and ε = 9.75: a tiny change in ε changes the result a lot, and neither value finds all the visible groups. The reason is varying density. A dense cluster needs a small ε to stay separate from a neighbour; a sparse cluster needs a large ε to hold together.
 
-A simulation makes it concrete: two dense blobs (spread 0.3) two units apart, and one sparse blob (spread 1.5) far away, 300 points each. With min_samples 5:
+A simulation makes it concrete: two dense blobs (spread 0.3) centred at (0, 0) and (2, 0), and one sparse blob (spread 1.5) at (10, 0), 300 points each, drawn with `np.random.default_rng(0)`. With min_samples 5:
 
 | eps | Clusters found | Noise |
 |---|---|---|

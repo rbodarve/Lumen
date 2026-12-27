@@ -29,8 +29,8 @@ Most films have more than one genre. The paper "separates" labels: a poster with
 
 Then the rows are split at random, 70% training and 30% validation. Two problems follow:
 
-1. **The same image lands on both sides.** In a simulation with 2.16 genres per poster on average, about 73% of validation rows have an identical image somewhere in the training rows. The validation score then partly measures memory of training images.
-2. **The labels contradict each other.** The model sees one image with two different targets. A model that outputs one class per image can be right on at most one of those rows. In the same simulation, the best possible accuracy over all rows is about 46%, even for a perfect model.
+1. **The same image lands on both sides.** A validation row from a poster with g genres has its image in training unless all g − 1 sibling rows also went to validation, which happens with probability 0.3^(g − 1). IMDb lists at most three genres per film; with an average of 2.16, every mix of one, two and three genres gives 73% to 75% of validation rows an identical image somewhere in the training rows. The validation score then partly measures memory of training images.
+2. **The labels contradict each other.** The model sees one image with two different targets. A model that outputs one class per image can be right on at most one of those rows. So the best possible accuracy over all rows is one row per poster: 34,985 / 75,485 = 46%, even for a perfect model.
 
 The fix is to split by poster, not by row, and to keep the problem multi-label: one sigmoid per genre, as lesson 03 showed. Splitting by a group key is what scikit-learn's `GroupShuffleSplit` and `GroupKFold` do.
 
@@ -44,7 +44,7 @@ More important is what SMOTE does to images. It creates a new sample on the stra
 
 ## Step 3: the scores and chance level
 
-Validation and testing tables report macro accuracy, precision, recall and F1. The best test model reaches 32% accuracy, 27% precision, 25% recall and 25% F1. Several other models score 17% to 18% on all four.
+Validation and testing tables report macro accuracy, precision, recall and F1. The best test model reaches 32% accuracy, 27% precision, 25% recall and 25% F1. In the validation summary (Table 4.7), four of the six models score 17% to 18% on all four metrics, and in testing the two CNN models stay between 15% and 22%.
 
 With six classes, a model that guesses uniformly at random scores about 1/6, or 17%, on macro recall. The 17% to 18% models are at chance. The best model is above chance, but far from useful. The paper's discussion is frank that most models struggled, which is to its credit; the abstract's "effectiveness of the proposed approach in accurately classifying film genres" is not supported.
 

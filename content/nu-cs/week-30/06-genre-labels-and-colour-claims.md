@@ -44,7 +44,7 @@ The thesis studies four genres with five hand-picked films each: 20 posters in t
 | Action | close to science fiction, warmer, earthy colours, fire and explosions |
 | 3D animation | bright, dominated by blue, nature colours |
 
-The author is clear that there is "no exact science" here. Twenty chosen posters cannot establish a pattern for a genre: the choice of films, the choice of one poster per film, and the reading of each poster are all the author's. That is fine for a design thesis. For a machine learning paper, these are hypotheses that an automatic measurement on thousands of posters can test.
+The author is clear that the use of colour in genre posters is "not an exact science". Twenty chosen posters cannot establish a pattern for a genre: the choice of films, the choice of one poster per film, and the reading of each poster are all the author's. That is fine for a design thesis. For a machine learning paper, these are hypotheses that an automatic measurement on thousands of posters can test.
 
 ## From claim to measurement
 
