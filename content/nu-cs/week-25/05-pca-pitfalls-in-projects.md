@@ -45,7 +45,8 @@ If the question is "do posters with similar colours have similar ratings?", the 
 
 ## 5. Default eps in many dimensions
 
-Both poster notebooks run `DBSCAN(eps=0.5, min_samples=5)` on standardised data with many columns. In d standardised dimensions, typical distances between points grow roughly like $\sqrt{d}$, so with tens of columns, almost no point has five neighbours within 0.5. The result is nearly all noise (label −1). Choose eps from a k-distance plot on the actual input (week 24).
+`finalAnalysis` runs `DBSCAN(eps=0.5, min_samples=5)`, in its comparison plot and again in `analyze_clusters`, on standardised data
+with many columns (`imdbtempanalysis` uses only k-means). In d standardised dimensions, typical distances between points grow roughly like $\sqrt{d}$, so with tens of columns, almost no point has five neighbours within 0.5. The result is nearly all noise (label −1). Choose eps from a k-distance plot on the actual input (week 24).
 
 ## 6. Words that matter in a report
 

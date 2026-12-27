@@ -94,5 +94,5 @@ exercises:
           return float(D.min(axis=1).mean())
       ```
       With 300 points, the typical nearest neighbour is closer than 0.5 in 2 dimensions but farther in 10, and far beyond it
-      in 50. With the poster notebooks' tens of standardised columns, `DBSCAN(eps=0.5)` finds almost no core points. Pick eps
+      in 50. With `finalAnalysis`'s tens of standardised columns, `DBSCAN(eps=0.5)` finds almost no core points. Pick eps
       from a k-distance plot of the data you actually cluster.

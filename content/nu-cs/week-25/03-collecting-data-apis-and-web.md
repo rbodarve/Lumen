@@ -43,7 +43,8 @@ The filters are explicit and sensible: at least 10 minutes of play, 10 human pla
 
 ## 4. Make the sample reproducible
 
-The poster notebooks pick `random.sample(all_images, 1000)` with no seed, then fetch each title's IMDb page and **silently drop** every title whose page lacks a rating, a date or a genre. Two problems follow:
+The poster notebooks pick a random sample with `random.sample` and no seed (1,000 posters in `finalAnalysis`, 200 in
+`imdbtempanalysis`), then fetch each title's IMDb page and **silently drop** every title whose page lacks a rating, a date or a genre. Two problems follow:
 
 - Every run analyses a different sample, so the results cannot be repeated. Sort the file list and pass a seed: `random.Random(42).sample(sorted(all_images), n)`.
 - Dropping incomplete titles is a filter that nobody chose on purpose. If newer or less popular shows are more often incomplete, the sample shifts toward older, popular ones. Count the drops and report them.
