@@ -15,7 +15,7 @@ verified: false
 ---
 # Functional dependencies and anomalies
 
-Lecture 06 opens with a definition: normalization reduces redundancy and removes insertion, update and deletion anomalies. It then lists the normal forms from 1NF to 6NF. What it never defines is the idea that all of them are built on: the **functional dependency**. Without it, the rules for 2NF and 3NF read like a list of slogans. This lesson supplies the missing idea first.
+Lecture 06 opens with a definition: normalization reduces redundancy and removes insertion, update and deletion anomalies. It then lists the normal forms from 1NF to 6NF. Its rules use the words "functionally dependent" and "transitive dependency", but it never defines the idea that all of them are built on: the **functional dependency**. Without it, the rules for 2NF and 3NF read like a list of slogans. This lesson supplies the missing idea first.
 
 ## Functional dependencies
 
@@ -80,7 +80,7 @@ Two smaller points:
 - It says normalization works "by examining new data types used in the table". Data types play no part. Normalization looks only at dependencies.
 - It lists "you cannot start building the database before knowing what the user needs" as a disadvantage of normalization. That is true of any design method. It is not a cost of normalization.
 
-The lecture's real disadvantage is correct: a highly normalized design needs more joins, which can cost time on large reads. Some systems deliberately store derived or repeated data for speed. That is called **denormalization**, and it is a decision taken after normalizing, not instead of it.
+The lecture's performance point is fair: it says performance degrades at the higher normal forms. The reason is joins. A more normalized design splits data over more tables, and every read that needs them together pays for a join. Some systems deliberately store derived or repeated data for speed. That is called **denormalization**, and it is a decision taken after normalizing, not instead of it.
 
 ## Summary
 
