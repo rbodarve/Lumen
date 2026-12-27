@@ -28,7 +28,7 @@ questions:
       - "SQLite replaces the second NULL with an empty string"
       - "The UNIQUE constraint is dropped automatically"
     answer: 0
-    explain: "Only SQL Server limits a UNIQUE column to one NULL."
+    explain: "Of the common systems, SQL Server is the one that limits a UNIQUE column to one NULL."
   - id: q4
     type: mcq
     prompt: "Why is email a weak primary key?"
