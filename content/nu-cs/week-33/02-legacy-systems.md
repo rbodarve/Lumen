@@ -46,7 +46,7 @@ business policies and rules      constraints on how the business operates
 business processes               work that relies on the system
 application software             several programs
 application data                 often critical business information
-support software                 operating system, utilities, database
+support software                 operating systems and utilities
 system hardware                  possibly a mainframe
 ```
 

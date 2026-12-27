@@ -40,7 +40,7 @@ exercises:
           return 2 <= len(s) <= 40 and NAME.fullmatch(s) is not None
       ```
       The starter is the deck's Program 8.3. It rejects "Peña" and accepts "Ana" followed by a newline. It also
-      accepts "A-". Deciding whether spaces are allowed ("Dela Cruz") is a rule change, so the team should make it
+      accepts "A-" and rejects "D'Arcy-O'Neil". Deciding whether spaces are allowed ("Dela Cruz") is a rule change, so the team should make it
       on purpose.
 
   - id: e2
