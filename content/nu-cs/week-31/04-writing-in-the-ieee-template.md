@@ -44,12 +44,12 @@ The drafts break several of these. One draft shows the adjusted Rand index as "F
 
 ## Figures and tables
 
-The template asks for figure captions below figures and table heads above tables, and the abbreviation "Fig. 1" even at the start of a sentence. Two LaTeX details from the HOWTO matter:
+The template asks for figure captions below figures and table heads above tables, and the abbreviation "Fig. 1" even at the start of a sentence. Two LaTeX details matter:
 
-- **Put `\label` after `\caption`.** A label placed before the caption refers to the section counter instead, so "Table \ref{...}" prints the wrong number.
+- **Put `\label` after `\caption`.** The template warns that a label placed before the caption picks up the last counter that was cross-referenced (often the section), so "Table \ref{...}" prints the wrong number.
 - **Let LaTeX number the tables.** IEEEtran numbers tables with Roman numerals (TABLE I, TABLE II). A draft that types "Table 1" by hand in the text, next to an automatic "TABLE I" head, gets out of step the first time a table is added or moved. Some drafts mix both styles.
 
-Figures and tables must be readable in print: axis labels with units, a legend, and fonts no smaller than the body text allows. The review's low rating for graphics and tables (lesson 02) is the reader's side of the same rule.
+Figures and tables must be readable in print. The template asks for 8-point figure labels, axes labelled with words rather than symbols, and units in parentheses. The review's low rating for graphics and tables (lesson 02) is the reader's side of the same rule.
 
 ## Words the template warns about
 
@@ -57,7 +57,7 @@ The template's list of common mistakes includes "principal" versus "principle". 
 
 ## Citations
 
-Cite with `\cite{key}`, and put several keys in one command, `\cite{a,b,c}`, so IEEEtran prints [1]–[3]. Use BibTeX with the `IEEEtran.bst` style instead of typing references by hand; it formats authors, titles and venues consistently and orders them by first citation.
+Cite with `\cite{key}`, and put several keys in one command, `\cite{a,b,c}`, so that, with `\usepackage{cite}` (as the HOWTO advises), adjacent numbers are sorted and printed as [1]–[3]. Use BibTeX with the `IEEEtran.bst` style instead of typing references by hand; it formats authors, titles and venues consistently and orders them by first citation.
 
 ## Double-blind submission
 

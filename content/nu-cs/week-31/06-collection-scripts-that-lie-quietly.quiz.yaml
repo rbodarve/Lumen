@@ -13,12 +13,12 @@ questions:
     type: mcq
     prompt: "A curl call inside the paging loop fails. What does the notebook then do?"
     choices:
+      - "Reads an emptied file, crashes and loses every earlier round"
       - "Re-reads the old file and adds the same matches again"
-      - "Raises an error and stops the loop at once"
-      - "Skips the round and moves the cursor forward"
-      - "Retries the request after a short delay"
+      - "Skips the round and moves the cursor forward to the next"
+      - "Retries the request after a short delay, then carries on"
     answer: 0
-    explain: "os.system's return code is never checked, and the cursor does not move."
+    explain: "The > redirect empties the file before curl runs, so json.load fails; the matches live only in memory until the loop ends."
   - id: q3
     type: mcq
     prompt: "Why does the pattern '\">(.*)</a>' risk capturing too much?"

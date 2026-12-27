@@ -39,8 +39,8 @@ exercises:
     hints:
       - "Compare every document's title, author list and affiliation with the published version."
     solution: |
-      1. Find the title of the published version and use exactly that in the application, in the research project
-         title field (or a matching project title) and in the paper title field.
+      1. Find the title of the published version and use exactly that in the paper title field. The research
+         project title may differ.
       2. Check that the similarity report, if required, was run on the final text; rerun it if the title or text
          changed afterwards.
       3. Compare the author list and order with the published paper, including any non-university author.

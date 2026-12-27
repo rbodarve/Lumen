@@ -7,7 +7,7 @@ cards:
     back: "Check status and response type, sleep between calls, stop on an empty page or a cursor that does not move."
   - id: c3
     front: "os.system('curl ... > file')"
-    back: "Ignores failures unless you check the return code; a stale file is read again."
+    back: "The redirect empties the file before curl runs; a failure surfaces later as a JSON error, and the return code is ignored."
   - id: c4
     front: "Greedy regex on HTML"
     back: "(.*) runs to the last match; use (.*?) or an HTML parser."

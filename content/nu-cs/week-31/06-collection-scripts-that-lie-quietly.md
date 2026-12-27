@@ -17,7 +17,7 @@ verified: false
 ---
 # Collection scripts that fail quietly: Dota matches, IMDb episodes and social media posts
 
-The scratch-code folder holds three data-collection notebooks that did not make it into the paper: a Dota 2 match downloader, an IMDb episode-ratings scraper and a Facebook post scraper. Weeks 25 and 26 covered the project's own scrapers and the habit of failing loudly. These three add new failure modes: a line that looks like it removes duplicates and does not, a loop that keeps going on stale data, markup-dependent regular expressions, and a question that is not technical at all.
+The scratch-code folder holds three data-collection notebooks that did not make it into the paper: a Dota 2 match downloader, an IMDb episode-ratings scraper and a Facebook post scraper. Weeks 25 and 26 covered the project's own scrapers and the habit of failing loudly. These three add new failure modes: a line that looks like it removes duplicates and does not, a loop that fails late and takes all its data with it, markup-dependent regular expressions, and a question that is not technical at all.
 
 ## The Dota downloader
 
@@ -31,15 +31,16 @@ After the loop, the notebook runs:
 
 `pd.DataFrame(df)` builds a new, temporary DataFrame. `inplace=True` removes the duplicates from that temporary object, which is thrown away at the end of the line. The next line builds a fresh DataFrame from the original list, with every duplicate still there. `inplace=True` modifies the object it is called on; it cannot reach back into the list the object came from. The fix is to assign: `df = pd.DataFrame(df).drop_duplicates(subset=[0], keep="last")`.
 
-### A loop that keeps going on stale data
+### A loop that fails late and loses everything
 
-Each round runs `curl ... > publicMatches.json` through `os.system` and then reads the file. Three things can go wrong, and the code checks none of them:
+Each round runs `curl ... > publicMatches.json` through `os.system` and then reads the file. Four things can go wrong, and the code checks none of them:
 
-1. **curl fails** (no network, curl missing). `os.system` returns an error code that nobody reads, the old file is still on disk, and the loop adds the same 100 matches again. The cursor does not change, so every remaining round repeats it.
-2. **The API rate-limits the request.** The response is an error object instead of a list. Iterating over a dictionary yields its keys, so `extractMatchInfo` crashes on a string, or worse, a partly written file is parsed.
-3. **No delay between requests.** 300 rapid requests are exactly what rate limits exist to stop.
+1. **curl fails** (no network, curl missing). The shell opens the file for writing before curl starts, so the file is emptied first. A failed curl leaves an empty file, in bash and in Windows `cmd` alike, and `json.load` raises an error. That failure is loud, but it comes late: every match collected so far exists only in the list `df`, which is saved after the loop. A failure in round 250 loses the 249 rounds before it.
+2. **The API rate-limits the request.** The response is an error object instead of a list. Iterating over a dictionary yields its keys, so `extractMatchInfo` receives a string and crashes, with the same loss.
+3. **A page comes back empty.** The cursor does not move, and every remaining round repeats the same useless request.
+4. **No delay between requests.** 300 rapid requests are exactly what rate limits exist to stop.
 
-Combined with the deduplication that does nothing, failure 1 silently fills the dataset with copies. Use `requests` with a timeout, check the status code and the type of the response, sleep between calls, and stop when a page is empty or the cursor fails to move.
+The deduplication bug does no harm in this run only because pages fetched with `less_than_match_id` do not overlap; the first change that lets them overlap would expose it. Use `requests` with a timeout, check the status code and the type of the response, sleep between calls, stop when a page is empty or the cursor fails to move, and save each page as it arrives.
 
 Two smaller points: a comment says the code looks for game mode 2, but no line filters on it; and `datetime.fromtimestamp` converts start times to the local time zone of whichever machine runs the notebook.
 
@@ -57,12 +58,12 @@ The stop rule is clever: when asked for a season past the last one, the site sho
 
 ## The Facebook scraper
 
-The third notebook uses a third-party library to collect posts from public pages: text, time, location, likes, comments, shares and links. Two technical slips first: the argument named `posts_per_page` is passed as the library's `pages` parameter, which counts result pages, not posts; and the two-second delay runs between pages, not between requests.
+The third notebook uses a third-party library to collect posts from public pages: text, time, location, likes, comments, shares and links. Two technical slips first: the argument named `posts_per_page` is passed as the library's `pages` parameter, which counts result pages, not posts; and the two-second delay runs once per Facebook page scraped, not between the many requests `get_posts` makes for one page. A third slip makes failures quiet: `except Exception` prints a message and moves on, so a page that fails simply has no posts in the table.
 
 The larger issues are not technical:
 
 - **Platform terms.** Major social media platforms forbid automated collection without permission in their terms of service. Their official research access programmes exist for that purpose.
-- **Personal data.** Post text and location can identify people, including people who commented or were tagged, not just page owners. Privacy laws such as the Philippines' Data Privacy Act of 2012 apply to collecting and storing such data, and a university project would need ethics review.
+- **Personal data.** Post text and location can identify people, including people named or tagged in a post, not just page owners. (The `comments` field is a count, so commenters themselves are not collected.) Privacy laws such as the Philippines' Data Privacy Act of 2012 apply to collecting and storing such data, and a university project would need ethics review.
 - **Need.** None of the paper's questions about TV posters requires social media posts. Data you do not need is data you should not collect.
 
 A short rule for any scraper: check the terms, collect only the fields the question needs, avoid personal data or get approval for it, rate-limit, and store what you collected with the date and the code version.

@@ -16,7 +16,7 @@ verified: false
 ---
 # Similarity reports and submission checklists: reading the paperwork
 
-Two documents in the submission folder are not about machine learning at all, yet both decide whether a paper goes forward. One is a similarity report from a commercial text-matching service, run on a 2,092-word version of the paper. The other is the university's checklist for authors who apply for a research incentive after publication. This lesson reads both the way an author should before submitting.
+Two documents in the submission folder are not about machine learning at all, yet both decide whether a paper goes forward. One is a similarity report from a commercial text-matching service, run on a 2,092-word version of the paper. The other is the university's checklist for authors who apply for a research incentive, such as a conference subsidy (requested at least a month before the registration deadline) or a publication incentive. This lesson reads both the way an author should before submitting.
 
 ## What a similarity report measures
 
@@ -28,7 +28,7 @@ The service compares the submission with web pages, published papers and earlier
   - 2 matches with quotation marks but no citation, 1%;
   - none that are quoted and cited, and none flagged as missing quotation marks.
 - **Source types**: internet 11%, publications 3%, submitted student works 13%. These overlap, which is why they add up to more than 16%: one sentence can match a web page and a student paper at once.
-- **Top sources**: a long list in which no single source exceeds 2%. Most are student papers from other universities, a few are thesis repositories and open-access journals, and one is the journal that published one of the poster papers the study cites.
+- **Top sources**: 21 sources, none above 2%. About half (10 of 21) are student submissions, one of them from the authors' own university in 2020. A few are thesis repositories and open-access journals, and one (journal.esrgroups.org) hosts the journal that published one of the poster papers the study cites.
 
 ## Reading the numbers
 
@@ -58,11 +58,11 @@ For this course's own lessons the same rule holds: Lumen's lessons cite the cour
 
 The university's checklist for research incentive applications is a list of conditions an application must meet before anyone reads it. Several are easy to fail with a paper that went through many drafts:
 
-- **The title must be the same everywhere.** The title of the research project and the title of the paper in the application must match the published paper. The drafts in this folder carry at least three titles (week 29). Settle the final title before any paperwork.
-- **The author list and its order must match the paper,** including authors from outside the university.
+- **The paper title must match the actual paper.** The research project title may differ, but the paper title in the application must be the paper's own. The drafts in this folder carry at least three titles (week 29). Settle the final title before any paperwork.
+- **The full author list must match the paper,** including authors from outside the university. For coursework and thesis output, which this paper is, the order must match too.
 - **The requesting author must be an author and not a student.** Student and part-time authors must list the university as their only affiliation, and student authors need at least one eligible faculty co-author.
-- **The affiliation must be written in the official form** (the checklist gives the exact string), or the paper may not be counted for the institution.
+- **The affiliation should be written in the official form** (the checklist gives the exact string). Variants are accepted only if the index links them to the university's profile.
 - **Funding must be acknowledged** in the manuscript if the work was internally funded.
-- **Every signature and endorsement must be present.** Incomplete submissions are not processed.
+- **Every signature and endorsement must be present.** Incomplete submissions are not processed unless the Dean or Academic Director signs a justification.
 
 None of this is hard. All of it is cheaper to get right before submission than after publication, when a title or affiliation cannot be changed.

@@ -100,5 +100,5 @@ exercises:
               add(page)
           return ids
       ```
-      The starter keeps calling and appending whatever comes back. When a request fails and the old page is read
-      again, it adds the same matches every round.
+      The starter keeps calling and appending whatever comes back. When the API returns the same page again (a
+      stale cache, or a cursor that does not move), it adds the same matches every round.

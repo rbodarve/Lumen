@@ -23,7 +23,7 @@ The presentations folder holds a finals pitch deck with three candidate projects
 |---|---|---|---|---|
 | A | Which roles do Dota 2 heroes play, given the facet picked? | OpenDota matches since the patch that added facets | normalize, PCA by explained variance, k-means | Rand index, "adjusted rank index" |
 | B | Sentiment of the descriptions of IMDb's top 250 TV shows | the top 250 list as of 30 January 2025 | NLTK, latent Dirichlet allocation | coherence, topic diversity, coverage, stability, perplexity |
-| C | Groups of players in the 2023-2024 PBA Commissioners Cup | per-game player statistics from a basketball statistics site | normalize, PCA, DBSCAN | Rand index, adjusted Rand index |
+| C | Groups of players in the 2023-2024 PBA Commissioners Cup | per-game player statistics from a basketball statistics site | normalize, PCA, DBSCAN | Rand index, "adjusted rank index" |
 
 ## External metrics need labels
 
@@ -34,13 +34,13 @@ The Rand index (RI) and the adjusted Rand index (ARI) compare two labelings of t
 
 If no labels exist, external metrics cannot be computed, and the project must use internal ones (silhouette, Davies-Bouldin) or a qualitative check of what each cluster contains.
 
-The deck calls the second metric the "adjusted rank index". It is the adjusted Rand index, named after William Rand. Small naming slips in a pitch make reviewers wonder what else is loose.
+Pitches A and C both call the second metric the "adjusted rank index". It is the adjusted Rand index, named after William Rand. Small naming slips in a pitch make reviewers wonder what else is loose.
 
 ## Why only the adjusted index
 
 The Rand index counts pairs of items. For every pair, the two labelings either agree (both put the pair together, or both put it apart) or disagree. RI is the share of pairs on which they agree.
 
-The catch: with several clusters, most pairs are apart in both labelings by chance. For two independent random labelings with k equal clusters, a pair agrees with probability (1/k)² + (1 − 1/k)². That is 0.50 for k = 2, 0.68 for k = 5 and 0.82 for k = 10. A simulation with 1,000 items confirms these values, and the ARI of the same random labelings is 0.00.
+The catch: with several clusters, most pairs are apart in both labelings by chance. For two independent random labelings with k equal clusters, a pair agrees with probability (1/k)² + (1 − 1/k)². That is 0.50 for k = 2, 0.68 for k = 5 and 0.82 for k = 10. A simulation confirms these values: 1,000 items, two labelings drawn uniformly with `numpy.random.default_rng(0)`, gives Rand indices of 0.500, 0.679 and 0.820, and an ARI of 0.00 for all three.
 
 The ARI subtracts the agreement expected by chance and rescales, so random labelings score about 0 and identical labelings score 1. Report the ARI; reporting the RI alone invites a reader to mistake 0.8 for success.
 
