@@ -10,7 +10,7 @@ cards:
     back: "Angle of the first eigenvector of the object's pixel coordinates; the eigenvalue ratio says how elongated it is."
   - id: c4
     front: "Equal eigenvalues of pixel coordinates"
-    back: "The object is round or square; its PCA orientation is arbitrary."
+    back: "The object spreads equally in every direction (a disc, a square, an equilateral triangle); its PCA orientation is arbitrary."
   - id: c5
     front: "Image coordinates and angles"
     back: "Rows grow downwards: use y = -row, and report angles from 0 to 180 degrees."

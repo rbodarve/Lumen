@@ -17,7 +17,7 @@ verified: false
 ---
 # Answering a peer review: from reviewer comments to a revision plan
 
-The paper was submitted to a student-research conference as its earliest draft, "Genre Prediction of Television Show Posters: An Unsupervised Learning Approach…". The folder holds the review report. Reading a review is a skill of its own: the comments are short, the reviewer's real concern is often one level deeper than the words, and the response decides whether the second round goes well. This lesson works through the report and checks the later drafts against it.
+The paper was submitted to MLMI 2025 (the name on the review form) as its earliest draft, "Genre Prediction of Television Show Posters: An Unsupervised Learning Approach…". The folder holds the review report. Reading a review is a skill of its own: the comments are short, the reviewer's real concern is often one level deeper than the words, and the response decides whether the second round goes well. This lesson works through the report and checks the later drafts against it.
 
 ## The form and the decision
 
@@ -56,11 +56,11 @@ Comparing the later drafts in the folder with the comments:
 |---|---|
 | 1. References and drawbacks | Partly: a related-literature section now cites CNN and deep-network studies on posters, with a short gaps paragraph |
 | 2. Example posters | Not addressed: no figure shows a poster |
-| 3. Table 1 | The genre table is gone; Table I is now explained variance |
-| 4. Algorithm differences | Still one sentence per method |
-| 5. Objective and output | Partly: one title says "attributes" instead of "genre prediction", but the abstract still aims to "predict genres" and "Genre Prediction" remains an index term |
+| 3. Table 1 | Only in the "Attributes" draft, whose Table I is now explained variance; the "Genres" draft and "Using Clustering and PCA to Predict TV Show" keep the same four-column genre table |
+| 4. Algorithm differences | Still a sentence or two per method plus its parameters |
+| 5. Objective and output | Partly: the "Attributes" draft says it aims to "analyze genres" and indexes "Genre Analysis"; the other IEEE drafts still aim to "analyze and predict genres" with "Genre Prediction" as an index term |
 
-A response letter would have to explain items 2, 4 and 5.
+A response letter would have to explain items 2 and 4, and say which draft settles items 3 and 5.
 
 ## Comment 5 and the code
 

@@ -27,7 +27,7 @@ A colour image of M × N pixels has three planes, R, G and B. Flatten each plane
 
 The usual grey conversion is a fixed weighted sum, I = w₁R + w₂G + w₃B, with weights chosen for human perception (a common choice is 0.299, 0.587 and 0.114). The paper's alternative is the first principal component: the weighting of R, G and B, with unit length, along which this image's pixels vary the most. That gives the grey image with the most contrast for this image.
 
-For the paper's example image the eigenvalues are 0.6103, 0.3231 and 0.0418. They sum to 0.9752, not 1, so they are variances (of pixel values scaled to the range 0 to 1), not shares. As shares, the first component holds about 63% of the colour variance and the first two about 96%.
+For the paper's example image the eigenvalues are 0.6103, 0.3231 and 0.0418. They sum to 0.9752, not 1, so they are not shares. They are not variances of pixel values in the range 0 to 1 either: such a channel has a variance of at most 0.25, so three channels give at most 0.75. The paper does not state the scale. Only the ratios can be read. As shares, the first component holds about 63% of the colour variance and the first two about 96%.
 
 Three properties matter in practice:
 
@@ -50,7 +50,7 @@ Two details bite in code:
 - **Image rows grow downwards.** If you use the row index as y, angles come out mirrored. Use y = −row, or say explicitly that angles are measured clockwise.
 - **The angle is known only up to 180 degrees.** v and −v describe the same axis, so report angles in the range 0 to 180.
 
-And one limit: if the object is as wide as it is long, the two eigenvalues are equal and every direction is a principal axis. A square or a disc has equal eigenvalues (the synthetic square gives 520.08 twice), so the "orientation" PCA returns is arbitrary. Check the eigenvalue ratio before you trust an angle.
+And one limit: if the object is as wide as it is long, the two eigenvalues are equal and every direction is a principal axis. A square or a disc has equal eigenvalues (a synthetic 79 × 79 pixel square gives 520.08 twice), so the "orientation" PCA returns is arbitrary. Check the eigenvalue ratio before you trust an angle.
 
 ```python
 import numpy as np

@@ -34,8 +34,8 @@ exercises:
     hints:
       - "Name the assumption of each method and what it means for this data, not its textbook definition."
     solution: |
-      Comment 4: "It would be better if the authors write the difference between the proposed clustering
-      algorithms."
+      Comment 4: "It would be better if the authors write the different between the proposed clustering
+      algorithms" [sic].
 
       Response: We agree. Section III-D now compares the five methods by their assumptions. K-means and Ward
       linkage assume compact, roughly round clusters of similar size. DBSCAN finds dense regions of any shape and
