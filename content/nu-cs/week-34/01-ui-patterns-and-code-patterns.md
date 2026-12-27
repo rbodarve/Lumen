@@ -62,9 +62,9 @@ Adding GCash means adding one class. The checkout function, and its tests, stay 
 
 ## Observer: one cart, several views
 
-The documentation describes a cart page whose total updates when items are selected, removed or changed in quantity. Bug 010 ("checked items in the cart display the wrong sum") and bug 009 (cart not cleared after checkout) both come from views of the cart that fell out of step with the cart itself.
+The documentation describes a cart page whose total updates when items are selected, removed or changed in quantity. Several parts of the screen show the cart's state: the total, the header's cart badge, the checkout button. If each computes that state on its own, they can disagree. (The bug table shows two cart bugs of a different kind. Bug 010, "checked items in the cart displays wrong sum", was fixed in the backend computation, and bug 009, cart items not removed after checkout, by clearing the cart in the database. Both were server-side errors, which Observer does not prevent.)
 
-**Observer** fixes that at the root. The cart (the subject) keeps a list of observers. Whenever it changes, it calls each one with the new state. The total, the header's cart badge and the checkout button all subscribe. None of them computes the cart's state on its own, so none can disagree with it.
+**Observer** removes the risk of disagreeing views at the root. The cart (the subject) keeps a list of observers. Whenever it changes, it calls each one with the new state. The total, the header's cart badge and the checkout button all subscribe. None of them computes the cart's state on its own, so none can disagree with it.
 
 ```python
 class Cart:

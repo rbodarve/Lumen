@@ -109,5 +109,5 @@ exercises:
               for fn in self._observers:
                   fn(total)
       ```
-      The starter keeps a running total. Changing a quantity adds instead of replacing, which is the same kind of
-      error as the team's bug 010 (wrong sum for checked items).
+      The starter keeps a running total. Changing a quantity adds instead of replacing, which gives the same
+      symptom as the team's bug 010 (wrong sum for checked items), which was fixed in the backend.
