@@ -22,7 +22,7 @@ Two short decks open the course's unsupervised part. Weeks 24 and 25 already use
 
 Without labels there is no right answer to learn. A clustering method finds groups that are **similar under a distance you chose**. The deck's example with three groups (with wings, two legs, four legs) shows the idea and its limit: the same animals could just as well be grouped by size, diet or colour. Which grouping you get depends on the features and the distance, not on the data alone.
 
-The deck also says that clustering "can help in dimensionality reduction", because "irrelevant clusters can be identified and removed". That mixes up rows and columns. Clustering groups **rows** (customers, posters). Dimensionality reduction shrinks the number of **columns** (PCA, week 24). There is a method that clusters columns, `FeatureAgglomeration` in scikit-learn, which merges similar features; that is the legitimate version of the idea.
+The deck also says that clustering "can help in dimensionality reduction", because "irrelevant clusters can be identified easier and removed". That mixes up rows and columns. Clustering groups **rows** (customers, posters). Dimensionality reduction shrinks the number of **columns** (PCA, week 24). There is a method that clusters columns, `FeatureAgglomeration` in scikit-learn, which merges similar features; that is the legitimate version of the idea.
 
 ## A table of categories
 
@@ -42,11 +42,11 @@ Each round can only lower the WCSS or keep it the same, so the loop always stops
 
 ## Where the centres start
 
-The deck picks K random data points as starting centres. That can go badly. Take four well-separated round groups and run k-means 30 times with random starts and one run each. In 10 of the 30 runs, the final WCSS is more than 1.5 times the best one: two centres started in one group and stayed there, so another two groups were forced to share a centre.
+The deck picks K random data points as starting centres. That can go badly. Take four round groups, `make_blobs(n_samples=300, centers=4, cluster_std=0.6, random_state=0)`, and run `KMeans(4, init="random", n_init=1, random_state=s)` for s = 0 to 29. In 8 of the 30 runs, the final WCSS is more than 1.5 times the best one: two centres started in one group and stayed there, so another two groups were forced to share a centre.
 
 Two fixes, both built into scikit-learn:
 
-- **k-means++** chooses each new starting centre with probability proportional to its squared distance from the centres already chosen, so the starts spread out. With k-means++, none of the same 30 runs went bad.
+- **k-means++** chooses each new starting centre with probability proportional to its squared distance from the centres already chosen, so the starts spread out. With `init="k-means++"` and the same 30 seeds, none went bad. The exact count depends on the data: 200 tighter points give 13 bad runs, 400 points give 6.
 - **Restarts**: `n_init` runs k-means several times and keeps the run with the lowest WCSS.
 
 `KMeans` uses `init="k-means++"` by default. Note that its default `n_init="auto"` means **one** run when k-means++ is used. For small data, ask for more: `KMeans(4, n_init=10, random_state=0)`. Restarts are cheap insurance.

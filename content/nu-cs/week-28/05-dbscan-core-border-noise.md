@@ -28,7 +28,7 @@ Two settings: a **radius** (scikit-learn: `eps`) and a **minimum count** (`min_s
 5. Repeat from step 3 until every core point has a cluster.
 6. Non-core points that are not close to any core point are **noise** (outliers).
 
-The non-core points that join a cluster are usually called **border points**. The deck's point that "non-core points can only join a cluster, they cannot extend it" is the key idea. It is what stops a thin chain of points from merging two dense groups.
+The non-core points that join a cluster are usually called **border points**. The deck makes the key point: a non-core point is added to a cluster, but it is not used to extend the cluster any further. It is what stops a thin chain of points from merging two dense groups.
 
 ## Does a point count itself?
 

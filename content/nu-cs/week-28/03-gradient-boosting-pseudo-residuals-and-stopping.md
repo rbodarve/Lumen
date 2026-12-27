@@ -28,7 +28,7 @@ A small tree is fitted to these residuals using height, colour and gender. Each 
 
 ## What "pseudo" means
 
-The deck says the term "pseudo-residual" comes from linear regression, where the difference between observed and predicted values is called a residual. That explains "residual". It does not explain "pseudo".
+The deck says the term "pseudo-residual" comes from linear regression, where the difference between observed and predicted values is called a residual. It adds that "pseudo" is a reminder that this is gradient boosting, not linear regression. That explains "residual", but it does not say why the word "pseudo" fits.
 
 Gradient boosting minimises a loss L(y, F) by **gradient descent in function space**. Each round, it fits a tree to the **negative gradient** of the loss with respect to the current predictions:
 
@@ -43,7 +43,7 @@ They play the role of residuals without being residuals; hence "pseudo". This is
 
 ## When to stop
 
-The deck stops "when we reach the maximum number of trees, or when adding trees no longer improves the fit". The second condition needs care. On the **training** data, adding trees almost always improves the fit: boosting will keep driving residuals toward zero, which ends in overfitting. Improvement must be measured on data the trees were not fitted to.
+The deck stops at the maximum number of trees, or when more trees no longer reduce the residuals significantly. The second condition needs care. On the **training** data, adding trees almost always improves the fit: boosting will keep driving residuals toward zero, which ends in overfitting. Improvement must be measured on data the trees were not fitted to.
 
 scikit-learn does this for you:
 
