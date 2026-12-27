@@ -63,7 +63,9 @@ Step 6 clusters the two components with k-means (k = 3). Against the true specie
 
 ## Two small bugs in the other notebooks
 
-**The midterm's first cells.** The COM221 copy of the midterm starts with a conversion of `title.episode.tsv` to CSV, row by row with the `csv` module. Then it removes duplicates on `parentTconst` and keeps only a column called `seriesID`. That column does not exist in this file, so the cell fails with `KeyError`. It also writes back to `output_file.csv`, the file it just read, so a half-run leaves the data changed. Two lessons:
+**The midterm's first cells.** The COM221 copy of the midterm starts with a conversion of `title.episode.tsv` to CSV, row by row with the `csv` module. Then it removes duplicates on `parentTconst` and keeps only a column called `seriesID`. That column does not exist in this file, so the cell fails with `KeyError` before it writes anything. Fix the name, and a second
+problem appears: the cell writes its result back to `output_file.csv`, the file it just read. Run it twice and the second run works on
+the already-reduced table. Two lessons:
 
 1. `pd.read_csv("title.episode.tsv", sep="\t")` reads the file directly. The conversion step is not needed.
 2. Write results to a new file name. Then a failed cell cannot damage your input.

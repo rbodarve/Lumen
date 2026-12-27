@@ -21,7 +21,8 @@ verified: false
 
 One-way ANOVA tests whether the mean rating is the same in every cluster. With thousands of posters, almost any difference becomes "significant".
 
-A simulation makes this concrete. Take two groups of 25 000 ratings with standard deviation 1, whose means differ by 0.05 points. ANOVA gives F = 34.0 and p ≈ 5 × 10⁻⁹. The difference is real, and it is also tiny: nobody could see it on a poster.
+A simulation makes this concrete. Take two groups of 25 000 ratings with standard deviation 1, whose means differ by 0.05 points. With `np.random.default_rng(1)`, ANOVA gives F = 34.0 and p ≈ 5 × 10⁻⁹. (Other seeds give F
+between about 13 and 34, so p between about 3 × 10⁻⁴ and 5 × 10⁻⁹: always "significant".) The difference is real, and it is also tiny: nobody could see it on a poster.
 
 So report an **effect size** next to the p-value. For ANOVA, the usual one is **eta squared**, the share of the total variance that the clusters explain:
 
