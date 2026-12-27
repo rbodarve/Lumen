@@ -62,7 +62,8 @@ A state is **Markov** if the future depends only on the present state, not on ho
 
 > P(next state | current state) = P(next state | the whole history).
 
-A chess board position is Markov: how the pieces got there does not matter for the next move. A single frame of a video game is not,
+A chess position is almost Markov: how the pieces got there mostly does not matter for the next move. Strictly, the state must
+also record castling rights, en-passant chances and repeated positions, because the board alone does not show them. A single frame of a video game is not,
 because it does not show which way the ball is moving; stacking the last few frames makes it closer to Markov. When the agent sees the
 full environment state, the problem is a Markov decision process (lesson 4). When it sees only part (a poker player cannot see the other
 hands), it is *partially observable* and must build its own state from the history.
@@ -85,7 +86,7 @@ These give the main kinds of agents:
 | model-free | no model of the environment |
 | model-based | a model, used to plan |
 
-## Two pairs of problems
+## Three pairs of problems
 
 - **Learning vs planning.** In learning, the environment is unknown and the agent improves by interacting. In planning, a model is
   known and the agent computes a better policy without acting (lesson 5).

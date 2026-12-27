@@ -39,6 +39,10 @@ questions:
   - id: q6
     type: mcq
     prompt: "Why is v = (I − γP)⁻¹R not used for large problems?"
-    choices: ["It is approximate", "It costs about n³ operations", "It needs γ = 1", "It ignores rewards"]
+    choices:
+      - "It gives only an approximate answer"
+      - "It costs about n³ operations"
+      - "It works only when γ equals 1"
+      - "It ignores the terminal states"
     answer: 1
     explain: "Dynamic programming and sampling methods scale better."

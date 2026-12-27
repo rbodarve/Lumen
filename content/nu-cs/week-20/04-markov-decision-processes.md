@@ -80,7 +80,8 @@ For the student, with γ = 1:
 | Class 3 | 10 | **study 10**, pub 9.4 |
 
 Once q* is known, the optimal policy is simply: in each state take the action with the largest q*. Here: quit Facebook, study in every
-class. Going to the Pub from Class 3 is worth 9.4, close but worse than studying (10). There is always at least one deterministic optimal
+class. Going to the Pub from Class 3 is worth 9.4, close but worse than studying (10). Silver's slide prints 8.4 for this q*, but
+1 + 0.2 · 6 + 0.4 · 8 + 0.4 · 10 = 9.4; the slide drops the Pub's +1 reward. There is always at least one deterministic optimal
 policy in an MDP.
 
 ## Why the optimality equation is harder

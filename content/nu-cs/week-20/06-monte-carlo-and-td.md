@@ -46,14 +46,14 @@ rest:
 > V(s) ← V(s) + α ( R + γ V(s') − V(s) )
 
 R + γV(s') is the **TD target**; the difference to V(s) is the **TD error**. Updating a guess towards another guess is called
-**bootstrapping**. Silver's driving example: you predict 30 minutes home; after leaving late and hitting traffic, you revise the
-prediction at each landmark, long before you arrive. MC would wait until you are home.
+**bootstrapping**. Silver's driving example: you predict 30 minutes home; it is raining when you reach the car, and later you are stuck
+behind a truck, so you revise the prediction at each landmark (40, 35, 40, 43 minutes in total), long before you arrive. MC would wait until you are home.
 
 ## The random walk
 
 Silver's comparison: five states A–E in a row, start in the middle, step left or right with equal probability; the episode ends off either
 end, with reward 1 only off the right end. The true values are 1/6, 2/6, 3/6, 4/6 and 5/6. Starting all estimates at 0.5, after 100
-episodes (RMS error averaged over 100 runs):
+episodes (RMS error averaged over 100 runs; a different random seed moves each number by up to about 0.005):
 
 | method | α | RMS error after 100 episodes |
 |:--|--:|--:|

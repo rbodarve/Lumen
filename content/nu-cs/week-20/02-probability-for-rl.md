@@ -63,7 +63,7 @@ The expected value of a discrete random variable is its probability-weighted ave
 
 For the three tosses: 0 · 1/8 + 1 · 3/8 + 2 · 3/8 + 3 · 1/8 = 12/8 = 1.5 heads. For one fair die: (1 + 2 + ... + 6) / 6 = 3.5.
 
-The expectation is a long-run average. Rolling a die with a fixed seed, the mean of the first 10 rolls was 2.8, of the first 100 3.62,
+The expectation is a long-run average. Rolling a die with NumPy (`np.random.default_rng(0).integers(1, 7, 10_000)`), the mean of the first 10 rolls was 2.8, of the first 100 3.62,
 and of 10 000 rolls 3.5045. The module makes the same point with coins: a few tosses rarely give exactly 50% heads; many tosses get close.
 This is the **law of large numbers**, and it is the basis of Monte Carlo methods (lesson 6): average many sampled returns and you approach
 the expected return.

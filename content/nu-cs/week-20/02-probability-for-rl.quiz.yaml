@@ -34,6 +34,10 @@ questions:
   - id: q6
     type: mcq
     prompt: "In RL, what is the value v(s)?"
-    choices: ["The next reward", "The expected return given the start state s", "The most likely action", "The number of visits to s"]
+    choices:
+      - "The expected next reward given the state s"
+      - "The expected return given the start state s"
+      - "The return of the latest episode from s"
+      - "The highest return ever seen from state s"
     answer: 1
     explain: "Every value is a conditional expectation of a random return."

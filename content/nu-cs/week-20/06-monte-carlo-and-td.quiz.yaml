@@ -2,7 +2,11 @@ questions:
   - id: q1
     type: mcq
     prompt: "What does Monte Carlo prediction average?"
-    choices: ["Rewards", "Returns observed after visits to the state", "TD errors", "Transition probabilities"]
+    choices:
+      - "Immediate rewards received in the state"
+      - "Returns observed after visits to the state"
+      - "TD errors measured after each step"
+      - "Estimated values of the next states"
     answer: 1
     explain: "By the law of large numbers the average approaches v_π(s)."
 
@@ -12,22 +16,26 @@ questions:
     choices:
       - "V(s) ← V(s) + α(G − V(s))"
       - "V(s) ← V(s) + α(R + γV(s') − V(s))"
-      - "V(s) ← max_a q(s, a)"
-      - "V(s) ← R"
+      - "V(s) ← V(s) + α(R + γV(s) − V(s'))"
+      - "V(s) ← V(s) + (1/k)(R − V(s))"
     answer: 1
     explain: "R + γV(s') is the TD target."
 
   - id: q3
     type: mcq
     prompt: "What is bootstrapping?"
-    choices: ["Resampling the data", "Updating an estimate towards another estimate", "Averaging complete returns", "Exploring"]
+    choices:
+      - "Resampling the episodes with replacement"
+      - "Updating an estimate towards another estimate"
+      - "Averaging the complete returns of episodes"
+      - "Starting every estimate at the same value"
     answer: 1
     explain: "TD and DP bootstrap; MC does not."
 
   - id: q4
     type: mcq
     prompt: "Which method needs complete episodes?"
-    choices: ["TD(0)", "Monte Carlo", "Both", "Neither"]
+    choices: ["TD(0)", "Monte Carlo", "Both TD(0) and MC", "Neither of them"]
     answer: 1
     explain: "The return is known only when the episode ends."
 
@@ -41,9 +49,9 @@ questions:
     type: mcq
     prompt: "On the random walk, why did TD reach a lower error than MC?"
     choices:
-      - "TD uses the model"
+      - "TD is given the transition probabilities, so its target needs no sampling at all"
       - "TD's target depends on one transition, so it has much lower variance than a full random return"
-      - "MC is biased"
-      - "TD used more episodes"
+      - "MC's constant-α target is biased, so its estimates settle away from the true values"
+      - "TD runs more episodes in the same budget because it does not wait for episodes to end"
     answer: 1
     explain: "Best TD 0.038 vs best MC 0.083 after 100 episodes."

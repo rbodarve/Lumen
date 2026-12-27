@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "What does the reward hypothesis state?"
     choices:
-      - "Rewards must be positive"
+      - "Every goal can be described as maximising the expected next reward"
       - "Every goal can be described as maximising expected cumulative reward"
-      - "The next reward is all that matters"
-      - "Rewards equal labels"
+      - "Every goal needs a positive reward at each step of an episode"
+      - "Every reward is a label that names the correct action"
     answer: 1
     explain: "Total reward, so a worse reward now can be worth it."
 
@@ -21,10 +21,10 @@ questions:
     type: mcq
     prompt: "Why is a single video-game frame usually not a Markov state?"
     choices:
-      - "It is too large"
+      - "It has too many pixels for the agent to store as a state"
       - "It does not show motion, such as which way the ball is moving"
-      - "It contains rewards"
-      - "Frames are always Markov"
+      - "It shows the score, and a state must not contain rewards"
+      - "It depends on the actions the agent took in earlier steps"
     answer: 1
     explain: "Stacking recent frames brings it closer to Markov."
 
@@ -47,8 +47,8 @@ questions:
     prompt: "What is the difference between prediction and control?"
     choices:
       - "Prediction evaluates a given policy; control finds the best policy"
-      - "Prediction is supervised; control is unsupervised"
-      - "Prediction needs a model; control does not"
-      - "There is no difference"
+      - "Prediction is supervised learning; control is unsupervised learning"
+      - "Prediction needs a model of the environment; control does not"
+      - "Prediction forecasts the next state; control picks the next action"
     answer: 0
     explain: "Lesson 6 covers model-free prediction; control follows in week 21."

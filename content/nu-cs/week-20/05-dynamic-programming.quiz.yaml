@@ -2,7 +2,11 @@ questions:
   - id: q1
     type: mcq
     prompt: "What does dynamic programming need that model-free methods do not?"
-    choices: ["A reward", "A known model: transitions and rewards", "A neural network", "A discount of 1"]
+    choices:
+      - "A reward signal at each step"
+      - "A known model: transitions and rewards"
+      - "Sampled episodes from the environment"
+      - "A discount factor equal to 1"
     answer: 1
     explain: "DP is planning with a known model."
 
@@ -23,10 +27,10 @@ questions:
     type: mcq
     prompt: "Why does policy iteration terminate?"
     choices:
-      - "It stops after 100 rounds"
+      - "Each evaluation is run until the value change is below a set tolerance"
       - "Each round is at least as good, and there are finitely many deterministic policies"
-      - "The values reach zero"
-      - "It uses value iteration"
+      - "The discount shrinks every value toward zero, so the updates become tiny"
+      - "Each greedy step changes the policy in exactly one state, so it runs out"
     answer: 1
     explain: "It ends at an optimal policy."
 
