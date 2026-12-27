@@ -68,7 +68,7 @@ The game-store tables are a useful audit exercise beyond normal forms:
 
 - **IDs with leading zeros.** Game 097, seller 004 and transaction 078 lose their zeros in an integer column. Either store them as text or treat them as plain numbers from the start (97, 4, 78).
 - **Passwords in plain text.** The Customer table stores passwords as typed. A real system stores only a salted hash, computed by a password-hashing function such as bcrypt or Argon2.
-- **SellerInfo with a GameID.** In the first versions, each seller row holds one game, so a seller can sell only one game. The 3NF version adds a GamesSeller junction table, which fixes this. That is a relationship repair, not a normal-form step, but it is the most valuable change in the exercise.
+- **SellerInfo with a GameID.** In the unnormalized and 1NF versions, each seller row holds one game, so a seller can sell only one game. The 2NF version adds a GamesSeller junction table, which fixes this. That is a relationship repair, not a normal-form step, but it is the most valuable change in the exercise.
 - **Transaction.Amount equal to Game.Price.** This looks redundant. It is a snapshot of the price paid, as week 36 explained for order lines, so it should stay.
 - **The Date column holds only a year.** A transaction table needs a full date and time.
 

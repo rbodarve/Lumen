@@ -15,7 +15,7 @@ verified: false
 ---
 # BCNF and the higher normal forms
 
-Lecture 06 treats the forms beyond 3NF twice: once briefly in 6.2, and again with definitions and examples in 6.5. The definitions in 6.5 are correct. Both of its examples reach the wrong verdict, and one of its key points says the opposite of the truth. This lesson uses the closure tool from lesson 01 to check every claim.
+Lecture 06 treats the forms beyond 3NF twice: once briefly in 6.2, and again with definitions and examples in 6.5. The definitions in 6.5 are correct. Its BCNF example reaches the wrong verdict, its 4NF example is trivial and illustrates nothing, and one of its key points says the opposite of the truth. This lesson uses the closure tool from lesson 01 to check every claim.
 
 ## BCNF
 
