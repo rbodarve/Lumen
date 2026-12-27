@@ -18,7 +18,7 @@ questions:
       - "In the page margin next to the table"
       - "Only in the list of tables at the front"
     answer: 0
-    explain: "Figure captions go below the figure."
+    explain: "APA 7 treats figures the same way; the course instruction puts figure captions below."
   - id: q3
     type: mcq
     prompt: "A source has three authors: Pressman, Maxim and Lowe (2015). How is it cited in APA 7?"

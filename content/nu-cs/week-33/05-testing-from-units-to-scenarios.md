@@ -25,7 +25,7 @@ A test runs the program on chosen inputs and compares what it does with what you
 
 Functional testing is staged: units first, then larger and larger integrations, then the whole system. For a unit, pick inputs from **equivalence partitions**, which are sets of inputs the code should treat the same way. Include **incorrectness partitions** too, inputs that should be rejected.
 
-The deck's 14 unit tests for `namecheck` cover the obvious partitions: too short, too long, a digit, spaces, a leading hyphen or quote, a double hyphen. Lesson 04 found three more that no test covers: accented letters, a trailing newline and a trailing hyphen. The real code fails on all three. That is the value of listing partitions from the *rules*, not from the code: the code's author tests what the code was written to do.
+The deck's 14 unit tests for `namecheck` cover the obvious partitions: too short, too long, a digit, spaces, a leading hyphen or quote, a double hyphen, a quoted string. Lesson 04 found partitions that no test covers: accented letters, a trailing newline, a trailing hyphen, and a real name with two apostrophes (the only two-apostrophe test is the malicious "Thisis'maliciouscode'"). The real code fails on all four. One test checks nothing: `test_shortname` runs `assertTrue('Sx')` without calling `namecheck`, so it passes whatever the code does. That is the value of listing partitions from the *rules*, not from the code: the code's author tests what the code was written to do.
 
 One of the deck's tests is named `test_thiswillfail`. It asserts that "O Reilly" is accepted, and it fails on purpose to show what a failure looks like. In a real suite, a test that is known to fail should be fixed, marked as an expected failure, or deleted. Otherwise people learn to ignore red results.
 
@@ -42,7 +42,7 @@ A feature is usually built from several units, sometimes by different developers
 
 System testing uses **scenarios**: stories of real use. From a scenario you derive **end-to-end pathways**, sequences of actions from the start of a task to its end, and you run them on each new version. **Release testing** goes one step further: it runs in the real operating environment and decides whether the system is good enough to ship.
 
-The team's scenario follows one shopper. She logs in, searches for a gaming mouse, compares options and adds one to the cart. Then she filters the collectibles section for one brand, adds a figure, checks out, gets a confirmation and follows the order until it arrives. From it the team derived eight pathways.
+The team's scenario follows one shopper, who logs in, searches for a gaming mouse, compares options and adds one to the cart, then filters the collectibles section for one brand, adds a figure, checks out, gets a confirmation and follows the order until it arrives. From it the team derived eight pathways.
 
 **What works.** The pathways go beyond the happy path. Several stop part-way ("searches and quits"), one removes items from the cart, and one cancels an order before shipping.
 

@@ -1,7 +1,7 @@
 cards:
   - id: c1
     front: "APA table vs figure labels"
-    back: "Table: number and italic title above. Figure: number and caption below."
+    back: "Table and figure: bold number and italic title above. (The course instruction puts figure captions below.)"
   - id: c2
     front: "APA 7 citation, three or more authors"
     back: "(First author et al., Year) from the first citation."

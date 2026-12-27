@@ -57,7 +57,7 @@ Its `namecheck` uses the pattern `^[a-zA-Z][a-zA-Z-']{1,39}$` and then rejects a
 | "A-" | accepted | doubtful: ends with a separator |
 | "D'Arcy-O'Neil" | rejected | allowed: letters with hyphen and apostrophes |
 
-The first gap comes from `[a-zA-Z]`, which covers only unaccented letters. That matters a lot for Filipino names with ñ. The second comes from `$`, which in Python's `re` also matches just before a final newline. `re.fullmatch` avoids that. The fourth comes from the extra check `'.*'`, meant to stop quoted strings, which rejects every name with two apostrophes. The rules also leave out spaces, so a surname like "Dela Cruz" is rejected. That may be the intended rule, but the team should decide it on purpose.
+The first gap comes from `[a-zA-Z]`, which covers only unaccented letters. That matters a lot for Filipino names with ñ. The second comes from `$`, which in Python's `re` also matches just before a final newline. `re.fullmatch` avoids that. The fourth comes from the extra check `'.*'`, which the code adds on purpose to stop quoted strings such as malicious code. It also rejects every real name with two apostrophes, which the deck's rules allow. The rules also leave out spaces, so a surname like "Dela Cruz" is rejected. That may be the intended rule, but the team should decide it on purpose.
 
 **Number checking** goes beyond the range. A meter reading should be at least the previous reading and close to the user's normal consumption. A check like that also limits the damage an intruder can do with stolen credentials.
 

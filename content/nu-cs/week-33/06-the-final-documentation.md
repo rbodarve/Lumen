@@ -47,12 +47,13 @@ The instruction asks for APA 7th edition:
 - tables with a number and an italic title *above*, figures with a number and a caption *below*, and every table and figure mentioned in the text;
 - appendices on new pages, lettered A, B, C, and mentioned in the text.
 
-Two of its examples do not match APA 7 as published:
+Three of its rules and examples do not match APA 7 as published:
 
 - **Level 3 headings.** The instruction describes them as indented, bold, sentence case and ending with a period. That was the APA 6 style. APA 7 makes level 3 flush left, bold italic and title case, and moves the indented run-in style to level 4.
 - **"Retrieved from".** APA 7 drops "Retrieved from" before a URL for most online sources.
+- **Figure captions.** The instruction puts a figure's caption below it. APA 7 puts figures in the same form as tables: the bold number and the italic title above the figure, and only notes below.
 
-Teams should follow the instruction where it is explicit, because the instructor grades against it, and ask the instructor about the two differences. A team that uses citation software set to APA 7 will otherwise produce headings that disagree with the instruction.
+Teams should follow the instruction where it is explicit, because the instructor grades against it, and ask the instructor about the three differences. A team that uses citation software set to APA 7 will otherwise produce headings that disagree with the instruction.
 
 APA's author rules also matter: one author gives (Sommerville, 2020), two give (Farley & Sommerville, 2020), and three or more give (Pressman et al., 2015) from the first citation onward.
 
