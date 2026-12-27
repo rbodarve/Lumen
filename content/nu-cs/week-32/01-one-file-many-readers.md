@@ -24,7 +24,7 @@ Two scripts write a file named `combined_data.csv`, with different columns:
 | Writer | Columns |
 |---|---|
 | `anal2.py` | imdb_id, r_mean, g_mean, b_mean, w_mean, rating, year |
-| `super.py` | the same seven, then PC1, PC2, … and a cluster column |
+| `super.py` | the same seven, then PC1, PC2, …, a second imdb_id (it rides along inside the PCA table) and a cluster column; the genre columns go to a separate genres_data.csv |
 
 `super.py`'s `save_combined_data` also reads a global variable `df` that is not one of its parameters, so it works only when called from the script's own main block.
 
@@ -33,11 +33,11 @@ Two scripts write a file named `combined_data.csv`, with different columns:
 | Reader | Assumes |
 |---|---|
 | `poster-genre-predictor.py` | drops imdb_id and passes the rest to the saved scaler, so exactly the six raw columns, in order |
-| `poster-genre-predictor_v2.py` | the first three columns are "the first 3 PCA components", and a `cluster` column exists |
+| `poster-genre-predictor_v2.py` | the first three columns are "the first 3 PCA components", a `cluster` column exists, and so do `genre_` columns |
 | `model-training.py` | it can drop imdb_id, title and genres (with `errors='ignore'`) and has a `genres` column to train on |
 | `tv-poster-analyzer.py` | every column except imdb_id and title is a numeric feature for nearest neighbours |
 
-No layout satisfies all four. With `anal2.py`'s file, version 2 fails at the missing `cluster` column, and `model-training.py` fails at the missing `genres` column. With `super.py`'s file, the first predictor sends PCs and the cluster column into a scaler fitted on six columns and fails. Even version 2 is wrong with `super.py`'s file: its first three columns are imdb_id, r_mean and g_mean, not principal components.
+No layout satisfies all four, and neither writer gives `model-training.py` its `genres` column. With `anal2.py`'s file, version 2 fails at the missing `cluster` column. With `super.py`'s file, the first predictor sends PCs, the second id (read back as `imdb_id.1`) and the cluster column into a scaler fitted on six columns and fails. Version 2 gets further with `super.py`'s file but still fails. It first finds no `genre_` columns, so the cluster's genre list comes out empty without complaint. Then its "first 3 PCA components" turn out to be imdb_id, r_mean and g_mean, and the neighbour search fails on the id strings.
 
 ## Who writes scaler.pkl
 

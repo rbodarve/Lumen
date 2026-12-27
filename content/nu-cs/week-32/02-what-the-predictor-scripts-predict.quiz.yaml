@@ -3,12 +3,12 @@ questions:
     type: mcq
     prompt: "The first predictor maps cluster 1 to Comedy, Family and Animation in a hand-written table. What is wrong?"
     choices:
-      - "No data produced it; it is a guess shown as a prediction"
+      - "No code derives it; it is a guess shown as a prediction"
       - "Python dictionaries cannot hold lists of strings as values"
       - "Three genres per cluster is too many for k-means"
       - "The table should be sorted alphabetically"
     answer: 0
-    explain: "The saved model has two clusters, and genre alignment was weak (purity 0.337)."
+    explain: "It looks like the paper's heatmap reading with clusters 0 and 1 swapped, plus an invented cluster 2; alignment was weak (purity 0.337)."
   - id: q2
     type: mcq
     prompt: "A classifier is trained on genre strings such as 'Drama, Crime'. What does each distinct string become?"

@@ -25,9 +25,9 @@ The first predictor maps clusters to genres with a table written into the code:
 - cluster 1: Comedy, Family, Animation
 - cluster 2: Action, Adventure, Sci-Fi
 
-Nothing in the data produced this table. The saved clustering model has two clusters (k-means with k = 2 won by silhouette), so cluster 2 never occurs, and the table's three neat genre families do not appear in the paper's own results, where purity was 0.337 and NMI 0.019. The output "Predicted genres: Comedy, Family, Animation" is a guess about what clusters might mean, printed as if the model had learned it.
+No code derives this table. It resembles the paper's reading of its heatmap (cluster 0 leans to comedy, animation, family and romance; cluster 1 to drama, documentary and crime), but with clusters 0 and 1 swapped. Cluster 2 is invented: in the paper's run k-means with k = 2 won by silhouette, so a cluster 2 never occurs. Cluster numbers are also arbitrary, so any refit can swap them again. And the leanings are weak: purity was 0.337 and NMI 0.019. The output "Predicted genres: Comedy, Family, Animation" is a guess about what clusters might mean, printed as if the model had learned it.
 
-Version 2 fixes the idea: `get_cluster_genres` looks up, for the predicted cluster, the genres that more than 20% of its reference posters carry, and returns the top three. That is data-driven. It still needs the cluster labels in the reference file (lesson 01), and with clusters this weakly related to genre, the same few common genres (Drama, Comedy) top every cluster. Reporting the share next to each genre, as version 2 does in its "genre probabilities", is the honest way to show it.
+Version 2 fixes the idea: `get_cluster_genres` looks up, for the predicted cluster, the genres that more than 20% of its reference posters carry, and returns the top three. That is data-driven. It still needs the cluster labels in the reference file (lesson 01), and with clusters this weakly related to genre the lists overlap: in the paper both clusters "focus on" comedy and drama, one leaning to each. Reporting the share next to each genre, as version 2 does in its "genre probabilities", is the honest way to show it.
 
 ## A label made of several genres
 
@@ -55,7 +55,7 @@ Call it what it is ("similarity to known posters") or calibrate it: hold out lab
 
 - `KNeighborsClassifier` is fitted with labels `range(len(reference))` only so that `kneighbors` can be called. `NearestNeighbors` is the class for that, and it can be fitted once at start-up instead of on every prediction.
 - The visualisation labels the axes "PC1 (Color Brightness)" and "PC2 (Year/Rating)". Those readings come from one fitted PCA; a refit can reorder or flip components (week 29).
-- The Streamlit text uses `**bold**` markers inside a matplotlib text box, which matplotlib does not render.
+- The summary panel of `visualize_prediction` puts `**bold**` markers inside a matplotlib text box, which prints the asterisks. (The Streamlit page uses the same markers in `st.write`, where they do render as bold.)
 
 ```python
 from sklearn.preprocessing import MultiLabelBinarizer
