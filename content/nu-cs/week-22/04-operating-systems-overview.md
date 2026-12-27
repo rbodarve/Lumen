@@ -52,7 +52,9 @@ The lecture lists six:
 
 ## Components
 
-- **Kernel:** the core that manages CPU, memory and devices. Linux uses a large *monolithic* kernel with loadable modules; Windows and macOS use layered designs.
+- **Kernel:** the core that manages CPU, memory and devices. Linux uses a large *monolithic* kernel with loadable modules. The lecture calls Windows and macOS "layered"; more precisely,
+  both have *hybrid* kernels: Windows NT puts a microkernel-style core and most services in one kernel space, and macOS's XNU joins the
+  Mach microkernel with BSD code.
 - **Device drivers:** translate the kernel's general requests into commands for one specific device.
 - **File system:** organises files and folders on a disk. Examples are FAT32, exFAT, NTFS, HFS+ and ext4.
 - **User interface:** a command line (CLI) or a graphical interface (GUI).

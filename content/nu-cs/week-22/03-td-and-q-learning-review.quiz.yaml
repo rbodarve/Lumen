@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "The module's slide says the behaviour policy is the one the agent is trying to learn. Is that right?"
     choices:
-      - "Yes"
+      - "Yes: the behaviour policy is learned, the target policy picks the actions"
       - "No: that is the target policy; the behaviour policy generates the actions"
-      - "Only for SARSA"
-      - "Only with a model"
+      - "Only for SARSA, where the behaviour and target policies are different"
+      - "Only for Q-learning, where the agent learns the policy it follows"
     answer: 1
     explain: "The slide swaps the two definitions."
 

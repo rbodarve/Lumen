@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "What does Shannon's 10¹²⁰ estimate for chess count?"
     choices:
-      - "Legal board positions"
+      - "Legal board positions in chess"
       - "Possible games (move sequences)"
-      - "Atoms in the universe"
-      - "Openings"
+      - "Atoms in the observable universe"
+      - "Positions reachable in 40 moves"
     answer: 1
     explain: "Legal positions are estimated at roughly 10⁴⁴–10⁴⁷; the slide labels 10¹²⁰ as positions."
 
@@ -24,7 +24,7 @@ questions:
   - id: q3
     type: short
     prompt: "UCT with c = 1: a child has 3 wins in 4 visits; its parent has 20 visits. Give its score to 2 decimals."
-    answer: ["1.62", "1.6"]
+    answer: ["1.62"]
     explain: "0.75 + sqrt(ln 20 / 4) = 0.75 + 0.865 = 1.62."
 
   - id: q4

@@ -51,12 +51,13 @@ Value iteration is a different algorithm. It sweeps **every** state, uses the kn
 
 ## No discount, so "will I win?" replaces "how soon?"
 
-The update has no γ. A state that eventually leads to WIN drifts towards +1, however long the path. I re-ran the notebook's logic (seed 0; the notebook seeds nothing, so your numbers will differ):
+The update has no γ. A state that eventually leads to WIN drifts towards +1, however long the path. I re-ran the notebook's own code with `np.random.seed(0)` added at the top (the notebook seeds nothing, so without that line your numbers
+will differ):
 
 | after | row 0 | row 1 | row 2 |
 |---|---|---|---|
-| 3 episodes | 0.027, 0.104, 0.36, 1 | 0.007, —, 0, −1 | −0.001, −0.006, −0.04, −0.2 |
-| 50 episodes | 0.943, 0.947, 0.957, 1 | 0.885, —, 0.641, −1 | 0.842, 0.163, 0.077, −0.2 |
+| 3 episodes | 0.026, 0.104, 0.36, 1 | 0.008, —, 0, −1 | 0.001, −0.008, −0.04, −0.2 |
+| 50 episodes | 0.909, 0.954, 0.982, 1 | 0.867, —, 0.341, −1 | 0.788, 0.572, 0.192, −0.2 |
 
 For comparison, real value iteration with γ = 0.9 gives values that shrink with distance from the goal:
 
@@ -68,10 +69,11 @@ For comparison, real value iteration with γ = 0.9 gives values that shrink with
 
 ## The trap this creates
 
-Values update only at the end of an episode. During an episode, greedy moves follow a frozen table. After 500 episodes, my replica had V(1, 0) = 0.939, a little more than its neighbours (0, 0) = 0.937 and (2, 0) = 0.938. From (1, 0), the best-looking "move" was to bump into the wall and stay put.
+Values update only at the end of an episode. During an episode, greedy moves follow a frozen table. In the same seeded run, before episode 458 the table had V(1, 0) = 0.992, a little more than its neighbours (0, 0) = 0.990 and (2, 0) = 0.983. From (1, 0), the best-looking "move" was to bump into the wall and stay put.
 
 - Only a random exploratory step could escape, and the next greedy step led straight back.
-- Most episodes were short (median 8 steps), but one lasted 3 773 steps.
+- Episode 458 lasted 8 296 steps, 6 819 of them in (1, 0).
+- Most episodes were short (median 7 steps), but 41 of the 500 took more than 100 steps.
 - A discount fixes this: with γ < 1, standing still can never look better than moving closer to the goal.
 
 ## Two quirks in `chooseAction`
@@ -96,7 +98,7 @@ The `init_reward` array at the top is never used either: the line that would use
 The larger board writes its lose states like this:
 
 ```python
-LOSE_STATE = (14, 0), (0, 11), (5, 5)   # shortened; the notebook lists 12
+LOSE_STATE = (14, 0), (0, 11), (5, 7)   # shortened; the notebook lists 12
 print((14, 0) == LOSE_STATE)   # False: compares a pair with a tuple of pairs
 print((14, 0) in LOSE_STATE)   # True
 ```

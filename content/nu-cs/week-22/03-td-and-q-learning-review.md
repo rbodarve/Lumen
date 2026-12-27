@@ -61,7 +61,7 @@ target = r + (0 if done else gamma * Q[next_state].max())
 Q[state][action] += alpha * (target - Q[state][action])
 ```
 
-The greedy values maxₐ Q(s, a) that I got (seed 0):
+The greedy values maxₐ Q(s, a) from exercise e2's code (seed 0):
 
 | | row 0 | row 1 | row 2 |
 |---|---|---|---|

@@ -32,10 +32,10 @@ questions:
     type: mcq
     prompt: "Which statement about FCFS is true?"
     choices:
-      - "It is preemptive"
-      - "It can starve long jobs"
+      - "It is preemptive, so a long job is paused when its time slice ends"
+      - "It can starve long jobs, because short jobs keep jumping the queue"
       - "It never starves a process, but short jobs can wait behind long ones"
-      - "It always minimises average waiting time"
+      - "It minimises average waiting time when all jobs arrive at the same time"
     answer: 2
     explain: "Every process is eventually served in order; averages suffer from convoys."
 

@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "In the bounded buffer, why must a producer wait on `empty` before `mutex`?"
     choices:
-      - "It is faster"
+      - "Taking `empty` first is faster, because the mutex is then held for less time on average"
       - "Otherwise a producer could sleep holding the mutex on a full buffer, and no consumer could enter: deadlock"
-      - "Semaphores must be taken alphabetically"
-      - "To let readers in"
+      - "Otherwise two producers could both write into the same free slot, and one item would be lost"
+      - "Otherwise `full` could go above N, so consumers would remove items that do not exist"
     answer: 1
     explain: "Holding the lock while blocked prevents the very action that would unblock you."
 
@@ -42,10 +42,10 @@ questions:
     type: mcq
     prompt: "In most textbooks, which processes need synchronisation?"
     choices:
-      - "Independent processes"
+      - "Independent processes that run alone"
       - "Cooperating processes that share data"
-      - "Only kernel processes"
-      - "Only CPU-bound processes"
+      - "Kernel processes, never user processes"
+      - "CPU-bound processes, not I/O-bound ones"
     answer: 1
     explain: "Independent processes share nothing."
 
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "When is a spinlock a good choice?"
     choices:
-      - "For long waits on a single-core machine"
+      - "For long waits on a single-core machine, where nothing else can run"
       - "For very short waits, typically in the kernel on multicore machines"
-      - "For readers only"
-      - "For network I/O"
+      - "For waits on disk or network I/O, which finish in a few cycles"
+      - "For readers only, since spinning never blocks a writer"
     answer: 1
     explain: "Busy-waiting wastes CPU; it only pays off when the wait is shorter than a context switch."

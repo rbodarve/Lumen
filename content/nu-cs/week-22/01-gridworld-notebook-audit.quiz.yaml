@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "The notebook calls its agent 'value iteration'. What does the agent actually do?"
     choices:
-      - "Sweeps all states with the model and a max over actions"
+      - "Sweeps every state with the known model and takes a max over the four actions"
       - "Moves each visited state's value towards the next state's value, backwards along each finished episode"
-      - "Solves the Bellman equation as a linear system"
-      - "Runs Q-learning"
+      - "Solves the Bellman expectation equation for all twelve states as one linear system"
+      - "Updates an action value after every step towards the reward plus the best next action value"
     answer: 1
     explain: "No model and no sweep: a model-free, constant-step-size backward update."
 
@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "Why do almost all values drift towards +1 under the notebook's update?"
     choices:
-      - "The learning rate is too small"
+      - "The learning rate of 0.2 is too large for the board"
       - "There is no discount, so path length does not reduce value"
-      - "The wall gives +1"
-      - "The values are rounded"
+      - "The terminal values are reset to +1 after every episode"
+      - "Rounding to 3 decimals pushes the values upwards"
     answer: 1
     explain: "Without γ, a value answers 'will I win?' rather than 'how soon?'."
 

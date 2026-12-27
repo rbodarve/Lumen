@@ -70,7 +70,7 @@ Rules: a pile of n stones. Players take 1, 2 or 3 stones in turn. Whoever takes 
 
 The exact solution is known. If n is a multiple of 4, the player to move loses against perfect play. Otherwise, take n mod 4 stones and leave a multiple of 4.
 
-I ran a plain UCT (c = √2, random rollouts, seed 0). Each cell is the chosen move, with its visit count and win rate:
+I ran a plain UCT (exercise e2's code: c = √2, random rollouts, seed 0). Each cell is the chosen move, with its visit count and win rate:
 
 | pile | best move | 50 iterations | 300 iterations | 2 000 iterations |
 |---|---|---|---|---|
@@ -81,7 +81,8 @@ I ran a plain UCT (c = √2, random rollouts, seed 0). Each cell is the chosen m
 
 What this shows:
 
-- **Random rollouts are weak evidence.** From a pile of 10 (a winning position), random play wins for the mover 50.3% of the time. From 8 (a lost position), it still wins 46.3% of the time. Single rollouts hardly tell good from bad.
+- **Random rollouts are weak evidence.** From a pile of 10 (a winning position), random play wins for the mover 50.7% of the time. From 8 (a lost position), it still wins 46.1% of the time (exact
+probabilities, computed by recursion over the pile sizes). Single rollouts hardly tell good from bad.
 - **The tree sharpens the signal.** As nodes deepen, selection stops playing randomly near the root, and win rates drift towards the true values.
 - **Bigger positions need more iterations.** The pile of 13 needed 2 000 iterations to find the right move.
 
