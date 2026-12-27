@@ -34,7 +34,9 @@ k = int(np.argmax(np.cumsum(ratios) >= 0.90)) + 1   # components for 90% of the 
 
 A scree plot is the bar chart of the ratios. A steep drop followed by a flat tail means a few components carry the structure. A flat plot means PCA cannot compress the data much.
 
-The fraud data is a case of the flat plot. According to the dataset's public description, its columns V1 to V28 are already the principal components of hidden original features, published that way to protect privacy. Only Time and Amount are raw. Principal components are uncorrelated, so after standardising, 28 of the 30 columns are uncorrelated with each other and have variance 1. PCA has almost nothing left to find: expect ratios near 1/30 each and a nearly flat scree plot. Keeping 10 components then means discarding about two thirds of the variance.
+The fraud data is a case of the flat plot. According to the dataset's public description, its columns V1 to V28 are already the principal components of hidden original features, published that way to protect privacy. Only Time and Amount are raw. Principal components are uncorrelated, so after standardising, 28 of the 30 columns are uncorrelated with each other and have variance 1. PCA has almost nothing left to find. The notebook's saved output shows it: PC1 explains 6.5% and PC2 5.6%, because Time and
+Amount correlate with some of the V columns, and every later component explains exactly 1/30 = 3.33%. The scree plot is flat after two
+bars. Keeping 10 components keeps 38.8% of the variance and discards 61%.
 
 ## Loadings
 

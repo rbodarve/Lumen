@@ -58,4 +58,4 @@ questions:
       - "Sorting loadings by signed value can hide strong negative loadings"
       - "PCA with 10 components keeps almost all of the variance here"
     answer: [0, 1, 2]
-    explain: "With about 1/30 of the variance per component, 10 components keep only about a third."
+    explain: "PC1 6.5%, PC2 5.6%, then exactly 1/30 each: 10 components keep 38.8% of the variance."
