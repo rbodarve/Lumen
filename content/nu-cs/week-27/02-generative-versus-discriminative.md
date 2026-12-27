@@ -63,7 +63,7 @@ The **likelihood** of the parameters is the probability the model gives to the o
 
 $$\text{log loss} = -\frac{1}{n}\sum_i \big[y_i \log \hat p_i + (1 - y_i)\log(1 - \hat p_i)\big].$$
 
-So minimising log loss *is* maximum likelihood. The same holds for regression: if you assume the targets have Gaussian noise around the prediction, the negative log-likelihood is the squared error plus a constant. That is why mean squared error is the default regression loss.
+So minimising log loss *is* maximum likelihood. The same holds for regression: if you assume the targets have Gaussian noise around the prediction, the negative log-likelihood is the squared error divided by 2σ², plus a constant. For a fixed σ, minimising it is minimising the squared error. That is why mean squared error is the default regression loss.
 
 ```python
 from sklearn.naive_bayes import GaussianNB

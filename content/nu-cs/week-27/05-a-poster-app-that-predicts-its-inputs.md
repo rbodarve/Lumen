@@ -32,21 +32,21 @@ When you pick a poster, it computes the four colour means. It needs six inputs f
 
 The six features of the PCA were r, g, b, w, **rating** and **year**. Week 26 lesson 06 showed what PCA made of them: PC1 is colour, while PC2 and PC3 are almost pure rating and year. So "predict rating from PC1 to PC3" means "predict rating from a mix that contains rating". This is **target leakage**.
 
-A simulation built like the project's data shows how strong the effect is. We use four correlated colour columns, plus rating and year that have no link to colour. The explained variance ratios come out as 0.625, 0.172 and 0.161, close to the paper's. A forest that predicts rating from PC1 to PC3 reaches a **test** MAE of 0.022 rating points. Always guessing the mean gives 0.787. A forest that uses colour only gets 0.834, slightly **worse** than the mean, as it should: in this simulation colour carries no information about rating.
+A simulation built like the project's data shows how strong the effect is. We draw 3 000 rows with `np.random.default_rng(0)`: four colour columns that share one common signal, plus rating (mean 7, sd 1) and year (mean 2010, sd 12) that have no link to colour. Every forest has 100 trees with `random_state=42`, and the test set is 20% (`train_test_split(..., test_size=0.2, random_state=42)`). The explained variance ratios come out as 0.625, 0.169 and 0.164, close to the paper's. A forest that predicts rating from PC1 to PC3 reaches a **test** MAE of 0.031 rating points. Always guessing the mean gives 0.783. A forest that uses colour only gets 0.831, slightly **worse** than the mean, as it should: in this simulation colour carries no information about rating.
 
 So the app's low error measures how well a forest can undo PCA. It says nothing about posters.
 
 ## 2. An error on the training rows
 
-`train_test_split` is imported and never used. The forests are scored on the rows they learned from. A random forest can nearly memorise its training data. In the colour-only simulation, the training MAE is 0.313, while the test MAE is 0.834. The training number is far too good, and it would have looked like success.
+`train_test_split` is imported and never used. The forests are scored on the rows they learned from. A random forest can nearly memorise its training data. In the colour-only simulation, the training MAE is 0.304, while the test MAE is 0.831. The training number is far too good, and it would have looked like success.
 
-Any error you report must come from rows the model never saw, and it must be compared with a **baseline**: the mean for regression, the most common class for classification. "MAE 0.31" means nothing alone. "MAE 0.83, against 0.79 for the mean" tells the truth at once.
+Any error you report must come from rows the model never saw, and it must be compared with a **baseline**: the mean for regression, the most common class for classification. "MAE 0.30" means nothing alone. "MAE 0.83, against 0.78 for the mean" tells the truth at once.
 
 ## 3. A placeholder of zero
 
-A new poster has no known rating or year, so the app writes 0 for both. The scaler then turns year 0 into (0 − mean) / standard deviation. With a mean near 2010 and a standard deviation near 12 (as in the simulation), that is about **−167 standard deviations**. In the simulation, the poster's PC2 and PC3 become about 112 and −122, while real posters lie within a few units of 0.
+A new poster has no known rating or year, so the app writes 0 for both. The scaler then turns year 0 into (0 − mean) / standard deviation. With a mean near 2010 and a standard deviation near 12 (as in the simulation), that is about **−167 standard deviations**. In the simulation, the poster's PC2 and PC3 become about −117 and −124, while real posters lie within a few units of 0.
 
-A random forest does not extrapolate. For any input far outside the training data, it returns the average of whatever leaf the extreme value falls into. In the simulation, the placeholder poster gets a rating of 7.94: a value set by an edge leaf, not by the poster's colours.
+A random forest does not extrapolate. For any input far outside the training data, it returns the average of whatever leaf the extreme value falls into. In the simulation, the placeholder poster gets a rating of 7.46: a value set by an edge leaf, not by the poster's colours.
 
 The app then feeds that prediction back in and predicts again. That cannot fix the problem: the second prediction depends on the first, and the first was nonsense. It only makes the output look more considered.
 
@@ -54,7 +54,7 @@ The honest design is simple. If rating and year are unknown for new posters, the
 
 ## 4. The genre "prediction"
 
-The genre line shows the three most common genres in the poster's cluster, each with its share in the cluster. With two clusters, there are only two possible answers. And because the clusters barely relate to genre (NMI 0.019), both answers are nearly the overall genre shares. A label like "Predicted genres" promises more than the method gives. "Most common genres among posters with similar colours" is accurate.
+The genre line shows the three most common genres in the poster's cluster, each with its share in the cluster. With two clusters, there are only two possible answers. And because the clusters barely relate to genre (NMI 0.019 in the paper's Table III), both answers are nearly the overall genre shares. A label like "Predicted genres" promises more than the method gives. "Most common genres among posters with similar colours" is accurate.
 
 ## 5. Training at every start
 
