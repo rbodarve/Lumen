@@ -23,7 +23,7 @@ Information Management starts the third subject of this block. Its first lecture
 
 **Information** is data that has been processed (organised, summarised, analysed) and put in a context, so that it is useful for a decision. The day's average temperature, the summary "warm and dry", and a rain forecast are information.
 
-The course manual adds a chain: a DBMS helps turn data into information, information into knowledge, and knowledge into action. The weather example shows the whole chain: readings (data), averages and trends (information), "this month is drier than usual" (knowledge), "water the garden" (action).
+The course manual adds a chain: a DBMS helps turn data into information, information into knowledge, and knowledge into action (the manual's third step reads "Knowledge of the action", which presumably means this). The manual's weather example covers the first step; extended to the whole chain, it reads: readings (data), averages and trends (information), "this month is drier than usual" (knowledge), "water the garden" (action).
 
 The same item can be either, depending on use. A receipt is information to the shopper, who reads the total, and data to the shop's analyst, who adds up a million receipts.
 
@@ -38,13 +38,13 @@ Relational databases (lesson 05) are built for structured data. Much of the worl
 
 ## Information must follow from the data
 
-The deck's own example is a table of daily expenses on food and transport. It shows three days in November 2024, with food at 15, 20 and 18 pesos. Next to it are "information" statements: on average you spend 100 pesos on food; 40% of your allowance goes to food; you can save 50 pesos by walking. A chart then shows monthly spending for January to April.
+The deck's own example is daily expenses on food and transport "for the year 2024". Its table shows three sample rows, 19 to 21 November, with food at 15, 20 and 18 pesos, and "…" for the rest. Next to it are "information" statements: on average you spend 100 pesos on food; 40% of your allowance goes to food; you can save 50 pesos by walking. A chart then shows monthly spending for January to April.
 
 As a lesson about the idea, this works. As information derived from the data shown, it does not hold up:
 
-- the three food values average about 17.7 pesos a day, not 100. The figure of 100 would need a different period (perhaps a week) that the table never states;
+- daily food values of 15 to 20 pesos cannot average 100 pesos a day (the three rows shown average about 17.7). The figure of 100 needs a longer period, perhaps a week, that the statement never names;
 - the allowance is not in the table, so "40% of your allowance" cannot be computed from it;
-- the chart's months do not match the table's November dates.
+- the chart's months (January to April) come from rows the slide does not show, so a reader cannot check them against the table.
 
 This is the test to apply to any report: can each statement be computed from the data it cites, with the period and the units stated? "Average daily food spending, 19 to 21 November 2024: 17.7 pesos" passes. "On average you spend 100 pesos on food" does not, until it says per what.
 
