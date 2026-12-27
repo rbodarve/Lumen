@@ -51,20 +51,23 @@ Three feature choices show the range:
 ## One task, three feature sets
 
 A random walk on 19 states, starting in the middle, with reward −1 off the left end and +1 off the right end. The true values rise in a
-straight line from −0.9 to 0.9. Gradient Monte Carlo for 3 000 episodes, RMS error averaged over 10 runs:
+straight line from −0.9 to 0.9. Gradient Monte Carlo (exercise e1's code) for 3 000 episodes with α = 0.0005, RMS error averaged over
+10 runs (seeds 0–9):
 
 | features | weights | RMS error |
 |:--|--:|--:|
-| table (one-hot over 19 states) | 19 | 0.087 |
-| aggregation into 5 groups | 5 | 0.178 |
-| linear: bias + position | 2 | 0.119 |
+| table (one-hot over 19 states) | 19 | 0.078 |
+| aggregation into 5 groups | 5 | 0.141 |
+| linear: bias + position (s − 9)/9 | 2 | 0.167 |
 
-The aggregated weights came out near −0.74, −0.40, 0.04, 0.52 and 0.76: a staircase, roughly the average true value of each group. No
-amount of training removes that error, because 5 numbers cannot draw a sloping line through 19 states. This is the *approximation error*.
+The best that 5 groups can do is a staircase: each weight at its group's average true value (−0.75, −0.35, 0.05, 0.45, 0.80). Even that
+staircase has an RMS error of 0.108. No amount of training removes it, because 5 numbers cannot draw a sloping line through 19 states. This
+is the *approximation error*.
 
-The linear features can represent the true values *exactly* (weights 0 and 0.9). Their remaining error (in one run the learned weights were −0.08 and
-0.94; the bias weight in particular wandered from run to run) is *estimation noise*: a constant step size keeps the weights jittering around
-the right answer. A decaying step size would shrink it.
+The linear features can represent the true values *exactly* (weights 0 and 0.9), yet their error is the largest in the table. In the seed-0
+run the learned weights were 0.40 and 0.90: the slope is right, but the bias has wandered far from 0. This is *estimation noise*. Every
+step updates the same two weights towards a noisy ±1 return, and a constant step size keeps them jittering. With α = 0.0001 the linear
+error falls to 0.066, while aggregation never gets below 0.108. A decaying step size would shrink the noise further.
 Choosing features is choosing which errors are possible at all; choosing the step size and the amount of data decides how close you get.
 
 ## When approximation goes wrong

@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "What is regret?"
     choices:
-      - "The number of bad arms"
+      - "The total over pulls of (best arm's reward − chosen arm's reward)"
       - "The total over pulls of (best arm's value − chosen arm's value)"
-      - "The variance of the rewards"
-      - "The number of explorations"
+      - "The number of pulls spent on arms other than the best one"
+      - "The total over pulls of (1 − the reward received)"
     answer: 1
     explain: "Minimising regret equals maximising expected total reward."
 
@@ -27,10 +27,10 @@ questions:
     type: mcq
     prompt: "Why does ε-greedy with fixed ε still have regret that grows without end?"
     choices:
-      - "Its estimates never converge"
+      - "Its sample-mean estimates never converge to the true arm values"
       - "It keeps exploring a fraction ε of the time, even after finding the best arm"
-      - "It never explores"
-      - "It forgets old rewards"
+      - "It breaks ties towards the first arm and then locks onto that arm"
+      - "Its incremental mean forgets old rewards, so its estimates keep drifting"
     answer: 1
     explain: "Linear regret, with a small slope."
 
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "How do optimistic initial values make greedy play explore?"
     choices:
-      - "They add random noise"
+      - "They add random noise to the estimates, so a different arm wins each step"
       - "Untried arms look excellent, so each gets tried until real rewards pull its estimate down"
-      - "They raise ε"
-      - "They change the rewards"
+      - "They start ε at 1 and lower it as the estimates become more accurate"
+      - "They add a bonus to each reward, which shrinks as the arm is pulled"
     answer: 1
     explain: "Lowest regret in the table, but no guarantee of finding the best arm."
 

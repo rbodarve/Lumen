@@ -4,9 +4,9 @@ questions:
     prompt: "How does the Q-learning target differ from SARSA's?"
     choices:
       - "It uses max over next actions instead of the next action taken"
-      - "It has no reward"
-      - "It uses the full return"
-      - "It uses the model"
+      - "It uses the average Q over next actions, weighted by ε-greedy"
+      - "It uses the full return of the episode instead of one step"
+      - "It uses the max over the current state's actions, not the next"
     answer: 0
     explain: "R + γ max_a' Q(S', a')."
 
@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "Why is Q-learning off-policy?"
     choices:
-      - "It never acts"
+      - "It learns only from data stored offline and never acts while it learns"
       - "It learns the greedy (target) policy while following the ε-greedy (behaviour) policy"
-      - "It needs a second agent"
-      - "It ignores rewards"
+      - "It learns the ε-greedy (behaviour) policy while following the greedy (target) one"
+      - "It updates its Q values after each episode ends, not after each step"
     answer: 1
     explain: "Its target assumes greedy action from S′ on."
 
@@ -31,10 +31,10 @@ questions:
     type: mcq
     prompt: "Why does SARSA earn more reward per episode during training on the cliff?"
     choices:
-      - "It finds a shorter path"
+      - "It finds the shorter path along the cliff edge sooner"
       - "Its values include the ε-greedy slips, so it avoids the cliff edge"
-      - "It uses a larger α"
-      - "It does not explore"
+      - "Its greedy choice of A′ makes each update less noisy"
+      - "It stops exploring once it has reached the goal once"
     answer: 1
     explain: "−26.3 vs −53.2 per episode in the last 100 episodes."
 

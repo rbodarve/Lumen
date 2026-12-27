@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "Why do large problems need value function approximation?"
     choices:
-      - "Tables are slow to read"
+      - "Table lookups are too slow once the table has more than a few thousand entries"
       - "There are too many states to store, and most are never visited, so nothing would be learned about them"
-      - "Rewards are continuous"
-      - "Approximation is always more accurate"
+      - "Rewards in large problems are continuous, and a table can only hold discrete rewards"
+      - "Approximation is always more accurate than a table, given enough episodes to learn from"
     answer: 1
     explain: "Similar states share what is learned."
 
@@ -21,30 +21,34 @@ questions:
     type: mcq
     prompt: "Why is TD with approximation called semi-gradient?"
     choices:
-      - "It uses half the gradient"
+      - "It scales the gradient by one half to keep the updates stable"
       - "Its target depends on w, but the update ignores that dependence"
-      - "It updates every second step"
-      - "It uses Monte Carlo returns"
+      - "It updates only every second step, so it uses half the data"
+      - "It uses the Monte Carlo return, which is only half a TD target"
     answer: 1
     explain: "Gradient MC uses the return, which does not depend on w."
 
   - id: q4
     type: mcq
     prompt: "Five aggregated groups learned a staircase on the 19-state walk. What error is that?"
-    choices: ["Estimation noise", "Approximation error that more training cannot remove", "A bug", "Exploration error"]
+    choices:
+      - "Estimation noise that a decaying step size would remove"
+      - "Approximation error that more training cannot remove"
+      - "Bias from bootstrapping on the next state's estimate"
+      - "Too few episodes, so the far states were rarely visited"
     answer: 1
     explain: "5 numbers cannot draw a sloping line through 19 states."
 
   - id: q5
     type: mcq
-    prompt: "The bias + position features can represent the true values exactly, yet RMS error was 0.119. Why?"
+    prompt: "The bias + position features can represent the true values exactly, yet RMS error was 0.167. Why?"
     choices:
-      - "Approximation error"
+      - "Approximation error from having only two weights"
       - "Estimation noise from a constant step size"
-      - "The true values are not linear"
-      - "Too many features"
+      - "The true values rise in a curve, not a straight line"
+      - "The position feature is not scaled to [−1, 1]"
     answer: 1
-    explain: "A decaying step size would shrink it."
+    explain: "With α = 0.0001 the error falls to 0.066; a decaying step size would shrink it further."
 
   - id: q6
     type: multi

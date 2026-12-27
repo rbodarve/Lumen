@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "Why does model-free control estimate Q(s, a) instead of V(s)?"
     choices:
-      - "Q is smaller"
+      - "Q has fewer entries than V, so it needs fewer samples to learn"
       - "Acting greedily on V needs the model; on Q it is just arg max over actions"
-      - "V cannot be estimated without a model"
-      - "Q is always exact"
+      - "V cannot be estimated from sampled episodes without a model"
+      - "Q includes exploration, while V can only describe a greedy policy"
     answer: 1
     explain: "From V you must know where each action leads."
 
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "What is generalised policy iteration in Monte Carlo control?"
     choices:
-      - "Evaluate to convergence, then improve"
+      - "Evaluate the policy to convergence, then improve it once"
       - "Improve the policy a little after each episode, without full evaluation"
-      - "Value iteration with a model"
-      - "Random search"
+      - "Run value iteration on a model learned from the episodes"
+      - "Keep the policy fixed and average returns over all episodes"
     answer: 1
     explain: "Evaluation and improvement interleave."

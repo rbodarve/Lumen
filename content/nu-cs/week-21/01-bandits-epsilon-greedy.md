@@ -61,7 +61,8 @@ Silver calls this linear regret.
 ## ε-greedy
 
 With probability ε pick a random arm, otherwise the greedy one. Every arm keeps being tried, so the estimates eventually become right and
-the greedy choice becomes the best arm. In the run shown, ε = 0.1 pulled the best arm 86% of the time. The price is permanent: even when
+the greedy choice becomes the best arm. Over the 100 runs, ε = 0.1 pulled the best arm 57% of the time (86% in the seed-0 run alone). In 32 runs the
+0.75 arm got the most pulls, because 2 000 pulls are few for telling 0.8 from 0.75. The price is permanent: even when
 it knows the best arm, ε-greedy still explores 10% of the time, so its regret keeps growing in a straight line, just a shallow one. ε =
 0.01 explores too little to find the best arm quickly.
 

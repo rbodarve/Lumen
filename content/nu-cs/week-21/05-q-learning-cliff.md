@@ -38,12 +38,12 @@ generated the data.
 
 Silver's example: a 4 × 12 grid. Start in the bottom-left corner, goal in the bottom-right. The ten squares between them on the bottom row
 are a cliff: stepping in costs −100 and sends you back to the start. Every other step costs −1. Both agents use ε = 0.1, α = 0.5, γ = 1 and
-500 episodes; results over 20 runs:
+500 episodes; results over 20 runs (exercise e1's code, seeds 0–19):
 
 | | SARSA | Q-learning |
 |:--|:--|:--|
 | average reward per episode, last 100 episodes (while exploring) | **−26.3** | −53.2 |
-| greedy route after training | 17 steps along the top row (14 of 20 runs) | 13 steps along the cliff edge (20 of 20 runs) |
+| greedy route after training | 17 steps along the top row (14 of 20 runs; 19 steps in 1, loops in 5) | 13 steps along the cliff edge (20 of 20 runs) |
 
 ```
 row 0  . . . . . . . . . . . .    ← SARSA's route: up to the top, across, down

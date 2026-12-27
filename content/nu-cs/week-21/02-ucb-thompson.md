@@ -68,8 +68,8 @@ The ten-arm bandit from lesson 1, 2 000 pulls, regret averaged over 100 runs:
 | Bayesian UCB, c = 3 | 16.2 | **31.1** | **50.5** |
 | Thompson sampling | 16.8 | 35.7 | 55.5 |
 
-The two Bayesian methods have the lowest regret after 500 and after 2 000 pulls, less than half of ε-greedy's. In the first run they pulled
-the best arm 92–93% of the time.
+The two Bayesian methods have the lowest regret after 500 and after 2 000 pulls; after 2 000 it is less than half of ε-greedy's. Over the
+100 runs they pulled the best arm about 78% of the time (92–93% in the seed-0 run alone).
 
 UCB1 does worse than ε-greedy here, and that is not a contradiction. Its Hoeffding bound holds for *any* rewards in [0, 1], so for these
 arms it is very wide, and it keeps re-checking arms whose means are close to the best (0.75, 0.60, 0.55). Its guarantee is about the long

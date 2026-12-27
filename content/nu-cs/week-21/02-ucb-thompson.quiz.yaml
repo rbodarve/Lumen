@@ -2,7 +2,7 @@ questions:
   - id: q1
     type: mcq
     prompt: "According to the Lai and Robbins lower bound, how must regret grow at best?"
-    choices: ["Not at all", "Logarithmically in T", "Linearly in T", "Quadratically"]
+    choices: ["Not at all in T", "Logarithmically in T", "Linearly in T", "Like the square root of T"]
     answer: 1
     explain: "Greedy and fixed-ε methods grow linearly."
 
@@ -10,10 +10,10 @@ questions:
     type: mcq
     prompt: "Why can an arm have a high UCB1 score?"
     choices:
-      - "Only because its estimate is high"
+      - "Only its estimate is high; the bonus is the same for every arm"
       - "Its estimate is high, or it has been tried rarely so its bonus is large"
-      - "Because it was tried most"
-      - "At random"
+      - "It has been tried most often, so its bound is the most trusted"
+      - "A random draw from its posterior happened to come out high"
     answer: 1
     explain: "Optimism in the face of uncertainty."
 
@@ -27,10 +27,10 @@ questions:
     type: mcq
     prompt: "How does Thompson sampling choose an arm?"
     choices:
-      - "Highest mean"
-      - "Highest mean + c·SD"
+      - "Take the arm with the highest posterior mean"
+      - "Take the arm with the highest posterior mean + c·SD"
       - "Draw one sample from each arm's posterior and take the largest"
-      - "Uniformly at random"
+      - "Draw an arm with probability proportional to its mean"
     answer: 2
     explain: "Each arm is chosen with the probability that it is best."
 
@@ -38,10 +38,10 @@ questions:
     type: mcq
     prompt: "UCB1 had higher regret than ε-greedy after 2 000 pulls. Why is that not a contradiction?"
     choices:
-      - "UCB1 is broken"
+      - "The course's UCB1 adds 1 to N(a) in the bonus, which removes its log-regret guarantee entirely"
       - "Its bound is wide for these arms; its advantage (log vs linear regret) shows over longer horizons"
-      - "ε-greedy has a guarantee"
-      - "The arms were Gaussian"
+      - "ε-greedy with a fixed ε = 0.1 also has logarithmic regret, so either one can win at any horizon"
+      - "Hoeffding's bound holds only for Gaussian rewards, and these ten arms give Bernoulli rewards"
     answer: 1
     explain: "The horizon matters as much as the algorithm."
 

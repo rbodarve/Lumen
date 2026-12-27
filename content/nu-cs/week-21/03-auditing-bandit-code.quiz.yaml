@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "The code seeds with np.random.seed(int(time.time())). What is the consequence?"
     choices:
-      - "Results are reproducible"
+      - "Every run uses the same seed, so all reports show identical curves"
       - "Each run uses a different seed, so nobody can rerun the exact experiment"
-      - "The bandit becomes deterministic"
-      - "Nothing"
+      - "Each solver gets its own independent generator for its draws"
+      - "The arm probabilities are fixed, and only the rewards change per run"
     answer: 1
     explain: "Take a seed argument and use np.random.default_rng(seed)."
 
@@ -15,9 +15,9 @@ questions:
     prompt: "Why do the solvers not have independent luck?"
     choices:
       - "They all reseed and draw from numpy's one global generator"
-      - "They use the same arm"
-      - "They share counts"
-      - "They are run in parallel"
+      - "They all pull the same arm at each step"
+      - "They share one counts list in the Solver base class"
+      - "They run in parallel threads and race for each reward"
     answer: 0
     explain: "Separate generators per bandit and per solver remove the coupling."
 
@@ -25,10 +25,10 @@ questions:
     type: mcq
     prompt: "main.py labels EpsilonGreedy(b, 0) 'Full-exploitation'. What is it really?"
     choices:
-      - "Plain greedy"
+      - "Plain greedy, because ε = 0 means it never explores"
       - "Optimistic greedy, because estimates start at init_proba = 1.0"
-      - "Random play"
-      - "UCB1"
+      - "Random play, because ε = 0 is read as 'always explore'"
+      - "UCB1 with a zero bonus, so it matches the label"
     answer: 1
     explain: "Plain greedy needs init_proba = 0."
 
@@ -42,16 +42,20 @@ questions:
     type: mcq
     prompt: "Why give every algorithm the same 100 seeds?"
     choices:
-      - "It is faster"
+      - "The algorithms then make the same choices, so only rewards differ"
       - "The comparison becomes paired: run k of every algorithm faces the same seed"
-      - "To make results identical"
-      - "Seeds do not matter"
+      - "Fewer runs are needed, because every seed gives the same curve"
+      - "It removes all randomness, so the spread of the curves is zero"
     answer: 1
     explain: "Then report mean ± spread of the regret curves."
 
   - id: q6
     type: mcq
     prompt: "The plot says 'Actions sorted by θ'. What does the code actually plot?"
-    choices: ["Sorted arms", "Arms in their original order", "Only the best arm", "Nothing"]
+    choices:
+      - "Arms sorted by true θ"
+      - "Arms in their original order"
+      - "Arms sorted by estimate"
+      - "Arms sorted by pull count"
     answer: 1
     explain: "sorted_indices is computed but never used."

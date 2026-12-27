@@ -10,7 +10,7 @@ cards:
     back: "One-hot features: one weight per state."
   - id: c4
     front: "19-state walk, gradient MC, 3 000 episodes"
-    back: "Table 0.087 (19 weights); 5-group aggregation 0.178 (5); bias + position 0.119 (2)."
+    back: "α = 0.0005, seeds 0–9: table 0.078 (19 weights); 5-group aggregation 0.141 (5, floor 0.108); bias + position 0.167 (2, all noise: 0.066 at α = 0.0001)."
   - id: c5
     front: "Approximation error vs estimation noise"
     back: "What the features cannot represent vs jitter from finite data and step size."
