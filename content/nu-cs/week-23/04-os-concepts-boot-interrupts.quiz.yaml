@@ -14,10 +14,10 @@ questions:
     type: mcq
     prompt: "What makes a real-time OS 'deterministic'?"
     choices:
-      - "It never crashes"
+      - "Its average response time is lower than a general-purpose OS's"
       - "Its worst-case response time can be calculated in advance"
-      - "It uses one CPU"
-      - "It has no interrupts"
+      - "It runs one task at a time, so its order of work is fixed"
+      - "It polls its devices instead of using interrupts"
     answer: 1
     explain: "Deadlines matter more than averages."
 
@@ -25,10 +25,10 @@ questions:
     type: mcq
     prompt: "In the boot procedure, what does the firmware do right before the OS is loaded into RAM?"
     choices:
-      - "Starts user services"
+      - "Starts the OS services and processes"
       - "Locates the OS (via the bootloader)"
-      - "Formats the disk"
-      - "Logs the user in"
+      - "Switches the CPU into user mode"
+      - "Copies the OS onto the hard disk"
     answer: 1
     explain: "Steps: power, CPU start, firmware routines, locate OS, load OS into RAM, start services."
 
@@ -36,10 +36,10 @@ questions:
     type: mcq
     prompt: "How does a user-mode program ask for a kernel service?"
     choices:
-      - "By calling a privileged instruction directly"
+      - "By running the privileged instruction itself in user mode"
       - "Through a system call, using a trap (software interrupt)"
-      - "By polling the kernel"
-      - "By editing the BIOS"
+      - "By raising a non-maskable interrupt on an IRQ line"
+      - "By polling the kernel until it offers the service"
     answer: 1
     explain: "The trap switches the CPU into kernel mode at a controlled entry point."
 
@@ -53,9 +53,9 @@ questions:
     type: mcq
     prompt: "Which is a typical cause of a non-maskable interrupt?"
     choices:
-      - "A key press"
+      - "A key press on the keyboard"
       - "A memory error or watchdog timeout"
-      - "A finished disk read"
-      - "A system call"
+      - "A disk read that has finished"
+      - "A system call from a program"
     answer: 1
     explain: "Divide-by-zero, listed in the module, is usually a CPU exception instead."

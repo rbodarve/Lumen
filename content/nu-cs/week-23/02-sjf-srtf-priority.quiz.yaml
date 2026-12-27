@@ -15,10 +15,10 @@ questions:
     type: mcq
     prompt: "Under SRTF, which process's wait grew compared with non-preemptive SJF?"
     choices:
-      - "P1"
-      - "P2"
+      - "P1, the shortest job"
+      - "P2, the first preempter"
       - "P4, the longest job"
-      - "None"
+      - "P5, the last to arrive"
     answer: 2
     explain: "From 0 to 10: shorter arrivals kept preempting it."
 
@@ -32,10 +32,10 @@ questions:
     type: mcq
     prompt: "What does aging do?"
     choices:
-      - "Lowers the priority of old processes"
+      - "Lowers the priority of a process the longer it has run, to favour new jobs"
       - "Raises a waiting process's priority over time to prevent starvation"
-      - "Kills processes that run too long"
-      - "Predicts burst lengths"
+      - "Ends any process that has stayed in the ready queue for too long"
+      - "Predicts each burst from a decaying average of the process's past bursts"
     answer: 1
     explain: "Eventually every waiting process reaches the top."
 

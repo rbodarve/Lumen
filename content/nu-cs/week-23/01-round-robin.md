@@ -69,10 +69,15 @@ I ran the same five processes with different quanta:
 |---|---|---|---|
 | 1 | 19 | 8.6 | 12.6 |
 | 2 | 11 | 9.4 | 13.4 |
+| 3 | 7 | 7.8 | 11.8 |
 | 4 | 7 | 9.8 | 13.8 |
+| 5 | 5 | 8.2 | 12.2 |
 | 6 or more | 4 | 7.0 | 11.0 |
 
 The patterns:
+
+- **No smooth trend in the averages:** waiting time goes 8.6, 9.4, 7.8, 9.8, 8.2, 7.0 as q grows. It depends on exactly which bursts a
+  quantum cuts, so try several values instead of assuming that a bigger or smaller q is always better.
 
 - **Large q:** once q is at least the longest burst, RR becomes FCFS. Here FCFS has the lowest average waiting time, but in general a long job at the front can block everyone again.
 - **Small q:** response time improves, but the number of switches grows fast. Each switch costs real time (saving and loading registers, cache effects), and the table above counts that cost as zero.

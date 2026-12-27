@@ -32,10 +32,10 @@ questions:
     type: mcq
     prompt: "What is Belady's anomaly?"
     choices:
-      - "LRU needs hardware support"
+      - "More frames can cause more page faults under LRU"
       - "More frames can cause more page faults under FIFO"
-      - "Optimal cannot be implemented"
-      - "Thrashing lowers CPU use"
+      - "Optimal needs the future, so it cannot be built"
+      - "Too few frames make the CPU wait on the disk"
     answer: 1
     explain: "1 2 3 4 1 2 5 1 2 3 4 5: 9 faults with 3 frames, 10 with 4."
 

@@ -25,10 +25,10 @@ questions:
     type: mcq
     prompt: "A resource-allocation graph has a cycle, and one resource in the cycle has two instances. What can you conclude?"
     choices:
-      - "There is definitely a deadlock"
+      - "There is definitely a deadlock now"
       - "A deadlock is possible but not certain"
-      - "There is no deadlock"
-      - "The graph is invalid"
+      - "There cannot be a deadlock at all"
+      - "Only the two-instance resource is stuck"
     answer: 1
     explain: "With one instance per resource, a cycle would mean deadlock."
 
@@ -42,10 +42,10 @@ questions:
     type: mcq
     prompt: "P2 requests (1, 1, 0) and the resources are free. What does the Banker's algorithm do?"
     choices:
-      - "Grants it, because the resources exist"
+      - "Grants it, because the requested resources are available"
       - "Makes P2 wait, because the resulting state would be unsafe"
-      - "Aborts P2"
-      - "Preempts P0"
+      - "Rejects it, because the request is more than P2's need"
+      - "Grants it, then preempts P0 if a deadlock appears"
     answer: 1
     explain: "After granting, no process's need fits the remaining (1, 0, 1)."
 
@@ -54,8 +54,8 @@ questions:
     prompt: "What does avoidance need that prevention does not?"
     choices:
       - "Each process's maximum demand in advance"
-      - "A wait-for graph"
-      - "Preemptible resources"
-      - "A single resource type"
+      - "A wait-for graph of the current processes"
+      - "Resources that can be taken back at any time"
+      - "A single instance of every resource type"
     answer: 0
     explain: "Safety checks compare needs (max − allocation) against what is available."
