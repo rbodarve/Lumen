@@ -72,17 +72,17 @@ The **product backlog** is the ordered list of everything not yet done: features
 
 A PBI's effort can be estimated in person-hours or person-days. That is effort, not calendar time: two people may finish an eight-person-hour item in one afternoon. More often, teams use **story points**: they agree on the points for one baseline task and estimate every other item relative to it (larger, smaller, more complex).
 
-**Velocity** is how many points a team completes in one sprint. It is measured, not chosen: after a few sprints, the team's recent average is its velocity. Points are only comparable within one team, so comparing two teams' velocities says nothing.
+**Velocity** is, in the deck's words, an estimate of how much work a team can do in one sprint. The deck does not say how to get it; common practice is to measure it: after a few sprints, the average of the points the team actually completed is its velocity. Points are only comparable within one team, so comparing two teams' velocities says nothing.
 
 ## Sprints
 
-A sprint is a timebox of one to four weeks. It has three activities:
+A sprint is a timebox of one to four weeks (some slides of the deck say two to four). It has three activities:
 
 - **planning** (at most a day): agree a sprint goal, pick PBIs from the top of the backlog until their estimates fill the velocity, and break them into a sprint backlog of tasks;
 - **execution**: the work itself, with a short daily scrum where each member reports progress and problems;
 - **review**: the team reviews the increment and, separately, its own process.
 
-The timebox is fixed. If the team cannot finish everything, the sprint is not extended; unfinished items go back to the product backlog. They also do not count toward that sprint's velocity, which keeps the next plan honest.
+The timebox is fixed. If the team cannot finish everything, the sprint is not extended; unfinished items go back to the product backlog. In common practice (the deck does not say this) they also earn no points toward that sprint's velocity, which keeps the next plan honest.
 
 ```python
 def plan_sprint(backlog, velocity):

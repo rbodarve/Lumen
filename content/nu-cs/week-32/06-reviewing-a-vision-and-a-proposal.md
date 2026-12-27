@@ -26,13 +26,13 @@ The statement follows Moore's template in order, which is a good start. Each slo
 | FOR | gamers, tech enthusiasts and collectors | clear, though three groups with different needs |
 | WHO | need an easy, reliable way to browse, filter, search and buy online | a need, stated well |
 | THE … is a | a specialised online platform | fine |
-| THAT | search, filters, recommendations, payment options, a cart, product descriptions, order tracking | a feature list, not a benefit |
+| THAT | "a seamless shopping experience", then search, filters, recommendations, payment options, a cart, product descriptions, order tracking | a vague benefit buried in a feature list |
 | UNLIKE | generic marketplaces, which are said to lack tailored features | names real alternatives; the claim is not supported |
 | OUR PRODUCT | high-quality products, browsing for tech-savvy users, exclusive limited editions | mostly about the shop's stock, not the software |
 
 Three problems follow.
 
-**THAT should be one reason to buy.** Every e-commerce site has search, filters, a cart and payment. Listing them says what the team plans to build, which belongs in the backlog (lesson 05), not why a customer would switch. A benefit sounds like "finds the right part for your setup in under a minute" or "never sells you a peripheral that does not fit your console". Compare the iLearn example in the deck: one benefit, teachers configure the environment themselves.
+**THAT should be one reason to buy.** "A seamless shopping experience" is what every shop promises, and every e-commerce site has search, filters, a cart and payment. Listing them says what the team plans to build, which belongs in the backlog (lesson 05), not why a customer would switch. A benefit sounds like "finds the right part for your setup in under a minute" or "never sells you a peripheral that does not fit your console". Compare the iLearn example in the deck: one benefit, teachers configure the environment themselves.
 
 **UNLIKE makes a claim nobody checked.** The large marketplaces do have category filters and brand stores for gaming products. The claim may still be true in some way, but a vision should state the gap precisely (for example, no compatibility check between consoles and accessories) so that the team can test it with users.
 

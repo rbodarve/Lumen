@@ -18,7 +18,7 @@ questions:
       - "It removes the mean, which holds most of the image information"
       - "It changes the number of images in the data set"
     answer: 0
-    explain: "In the simulation, PC1's share fell from 0.952 to 0.338 with the same structure."
+    explain: "In the simulation, PC1's share fell from 0.889 to 0.358 with the same structure."
   - id: q3
     type: mcq
     prompt: "labels_dict.get(f\"train_data/{x}\", np.nan) returns NaN for every image. What happened?"

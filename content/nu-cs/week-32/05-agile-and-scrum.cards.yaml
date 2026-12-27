@@ -10,7 +10,7 @@ cards:
     back: "Relative effort, set against a baseline task the team agrees on."
   - id: c4
     front: "Velocity"
-    back: "Points completed per sprint, measured as a recent average."
+    back: "The deck: an estimate of the work a team can do in one sprint. In practice: the recent average of points completed."
   - id: c5
     front: "Unfinished sprint items"
     back: "Return to the product backlog; no extension and no velocity credit."
