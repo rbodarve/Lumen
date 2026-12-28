@@ -42,7 +42,7 @@ questions:
   - id: q5
     type: short
     prompt: "Above what learning rate does this example diverge? Give a decimal to three places."
-    answer: ["0.444", "0.44", "4/9", "0.4444"]
+    answer: ["0.444", "4/9", "0.4444"]
     explain: "2 / C″ = 2 / 4.5."
   - id: q6
     type: mcq

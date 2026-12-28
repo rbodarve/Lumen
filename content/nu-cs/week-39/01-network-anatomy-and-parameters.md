@@ -50,7 +50,7 @@ A fully connected layer from n inputs to m units has n·m weights and m biases: 
 total         = 101,770
 ```
 
-The deck's small diagram has 6 weights and 3 biases, 9 parameters. It then compares GPT models: GPT-1 with 117 million, GPT-2 with 1.5 billion, GPT-3 with 175 billion. Those figures come from the published papers. Its "GPT-4: 1 trillion" is a rumour: OpenAI has not published GPT-4's size. When a slide quotes a number, check whether a primary source exists.
+The deck's small diagram has 6 weights and 3 biases, 9 parameters. It then compares GPT models: GPT-1 with 117 million, GPT-2 with 1.5 billion, GPT-3 with 175 billion. Those figures come from published papers. GPT-1's own paper gives no count, though: the 117 million comes from the GPT-2 paper, which lists a model of the original GPT's size. Its "GPT-4: 1 trillion" is a rumour: OpenAI has not published GPT-4's size. When a slide quotes a number, check whether a primary source exists.
 
 ## The forward pass as matrices
 
@@ -65,7 +65,7 @@ One matrix product computes every unit for every example at once. This is the "v
 
 ## The brain analogy
 
-The second deck opens with neurons, synapses and a 2012 comparison of computers with the brain. The analogy explains the name. It does not explain how artificial networks work: a unit is a weighted sum and a fixed curve, trained by gradient descent, which biological neurons do not do. Both decks say this in passing ("not nearly as complex"). Treat the biology as history, not as a design guide.
+The second deck opens with neurons, synapses and a 2012 comparison of computers with the brain. The analogy explains the name. It does not explain how artificial networks work: a unit is a weighted sum and a fixed curve, trained by gradient descent, which biological neurons do not do. The second deck says this in passing: artificial networks are "not nearly as complex or intricate as the actual brain structure". The first deck only says the design is "inspired by the human brain". Treat the biology as history, not as a design guide.
 
 ## Summary
 

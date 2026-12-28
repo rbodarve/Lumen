@@ -53,4 +53,4 @@ questions:
       - "A typo for GPT-3's 175 billion parameters"
       - "The size of GPT-4's training data, not the model"
     answer: 0
-    explain: "GPT-1 to GPT-3 sizes come from their papers; GPT-4's does not."
+    explain: "GPT-1 to GPT-3 sizes come from published papers; GPT-4's does not."

@@ -15,7 +15,7 @@ verified: false
 ---
 # Gradient descent on one weight
 
-The first deck ends with the smallest possible network: one input, one weight, no bias, no activation. The input is x = 1.5, the target is y = 0.5, and the weight starts at w = 0.8. The deck shows the loss curve and a table of weights falling from 0.8 towards 0.3333. With one weight, every step of training can be done by hand, which makes this the right place to understand what the libraries do millions of times a second.
+The first deck ends with the smallest possible network: one input, one weight, no bias, no activation. The input is x = 1.5, the target is y = 0.5, and the weight starts at w = 0.8. The deck shows a loss curve and a table of weights falling from 0.8 towards 0.3333. With one weight, every step of training can be done by hand, which makes this the right place to understand what the libraries do millions of times a second.
 
 ## The pieces
 
@@ -24,7 +24,9 @@ The first deck ends with the smallest possible network: one input, one weight, n
 - **Gradient**: the derivative of the loss with respect to the weight, by the chain rule: dC/dw = 2(ŷ − y)·x. At the start, 2 × 0.7 × 1.5 = 2.1.
 - **Update**: w ← w − η·dC/dw, with learning rate η.
 
-The deck's table matches η = 0.1: 0.8 − 0.1 × 2.1 = 0.59. The next steps give 0.4745, 0.410975, 0.37603625 and 0.3568199375, exactly as in the deck. (One column of the deck's table prints 0.3760325, a dropped digit.)
+The deck writes the update as w′ = w − 0.1·(4.5w − 1.5), so η = 0.1, and 4.5w − 1.5 is the same gradient multiplied out. Then 0.8 − 0.1 × 2.1 = 0.59. The next steps give 0.4745, 0.410975, 0.37603625 and 0.3568199375, exactly as in the deck's table. (One column of the table prints 0.3760325, a dropped digit.)
+
+The deck's loss plot is only a sketch. Its curve reads about 0.8 at w = 0 and 1.6 at w = 1, where C is 0.25 and 1. Its dots do not sit at the table's weights either. Trust the formula and the table, not the picture.
 
 The loss is a parabola in w with its minimum where 1.5w = 0.5, at w = 1/3. That is the 0.3333 the table approaches.
 
@@ -36,7 +38,7 @@ Write the distance from the optimum as e = w − 1/3. Then ŷ − y = 1.5w − 0
 e_new = e − η · 2 · 1.5e · 1.5 = (1 − 4.5η) · e
 ```
 
-With η = 0.1 the factor is 0.55: each step removes 45% of the remaining distance. Check: 0.8 − 1/3 = 0.4667, and 0.59 − 1/3 = 0.2567 = 0.55 × 0.4667. After 20 steps the distance is 0.55²⁰ ≈ 0.00006 of where it started.
+With η = 0.1 the factor is 0.55: each step removes 45% of the remaining distance. Check: 0.8 − 1/3 = 0.4667, and 0.59 − 1/3 = 0.2567 = 0.55 × 0.4667. After 20 steps the distance is 0.55²⁰ ≈ 0.0000064 of where it started.
 
 This is the general picture for a quadratic loss. The factor is 1 − η·C″, where C″ = 2x² = 4.5 is the curvature of the loss.
 

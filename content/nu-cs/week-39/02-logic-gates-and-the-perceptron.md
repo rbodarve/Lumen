@@ -42,7 +42,7 @@ The deck's fix combines gates in two layers. A hidden layer computes AND and NOR
 h₁ = AND(x₁, x₂)        h₂ = NOR(x₁, x₂)        y = OR(h₁, h₂)
 ```
 
-y is 1 when both inputs are 1 or both are 0. That is **XNOR**. XOR is its negation; for example, change the output unit to NOR. Either way, the point stands: a hidden layer creates new features (h₁, h₂) in which the problem becomes linearly separable. That is the whole idea of deep learning in miniature.
+y is 1 when both inputs are 1 or both are 0. That is **XNOR**. The slide labels the network "XOR", but its own picture marks quadrants I and III as positive, where the two inputs agree, and the output unit is labelled "I or III". XOR is its negation; for example, change the output unit to NOR. Either way, the point stands: a hidden layer creates new features (h₁, h₂) in which the problem becomes linearly separable. That is the whole idea of deep learning in miniature.
 
 ## The perceptron learning rule
 
@@ -52,7 +52,7 @@ The deck also gives the **perceptron** rule, for a unit with a hard step output 
 - output 0 but target 1: add the input vector to the weights;
 - output 1 but target 0: subtract the input vector.
 
-The **perceptron convergence theorem** says that if some set of weights classifies all training examples correctly (the data are linearly separable), the rule finds such weights in a finite number of updates. On AND it converges in a few passes. On XOR it never stops updating, because no solution exists. The limits of single-layer perceptrons, set out in Minsky and Papert's 1969 book, contributed to a long drop in interest in neural networks, which the deck's "popularity diminished" slide alludes to.
+The **perceptron convergence theorem** says that if some set of weights classifies all training examples correctly (the data are linearly separable), the rule finds such weights in a finite number of updates. The deck credits the theorem to "Minicksy & Papert, 1969". The usual proof is Novikoff's, from 1962; Minsky and Papert's book is known for the limits below. On AND, starting from zero weights, it converges in a few passes (six, in the order 00, 01, 10, 11). On XOR it never stops updating, because no solution exists. The limits of single-layer perceptrons, set out in Minsky and Papert's 1969 book, contributed to a long drop in interest in neural networks, which the deck's "popularity diminished" slide alludes to.
 
 ## Backpropagation does not wait for mistakes
 
