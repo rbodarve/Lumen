@@ -17,3 +17,6 @@ cards:
   - id: c6
     front: "Non-maximum suppression"
     back: "Keep the most confident box; drop boxes overlapping it above an IoU threshold."
+  - id: c7
+    front: "The deck's normalised dog box (0.48, 0.40, 0.57, 0.54)"
+    back: "YOLO format, centre x, centre y, width, height; the corners divided by 620 would be (0.195, 0.139, 0.769, 0.679)."

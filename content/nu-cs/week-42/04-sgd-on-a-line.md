@@ -27,13 +27,17 @@ dSSE/d(intercept) = Σ −2(height − predicted)          = −1.6
 dSSE/d(slope)     = Σ −2(height − predicted)·weight   = −0.8
 ```
 
-Both are negative, so both parameters go up at first. With learning rate 0.01 the first step gives intercept 0.016 and slope 1.008. The slope then turns and falls: after 100 steps the line is 0.653 + 0.767·weight, and after 1,000 steps it is 0.949 + 0.641·weight, the least-squares line. Each step used all three examples.
+Both are negative, so both parameters go up at first. The deck computes these two numbers, and its slides have three slips on the way. The intercept-derivative slide still writes 0.64 for the slope, copied from week 41, although the slope is now free; the next slides use the slope correctly. One update slide writes "Old Intercept × Step Size" for "−". And the slope update is labelled "New Intercept = 1 − (−0.008) = 1.008". Despite its title, the deck never takes a stochastic step: every update uses all three people. With learning rate 0.01 the first step gives intercept 0.016 and slope 1.008. The slope then turns and falls: after 100 steps the line is 0.653 + 0.767·weight, and after 1,000 steps it is 0.949 + 0.641·weight, the least-squares line. Each step used all three examples.
 
 ## The same fit, one example at a time
 
-SGD takes one person per update, in a new random order each epoch, three updates per epoch. With learning rate 0.01 and 3,000 epochs, the line ends at 0.936 + 0.641·weight. Over the last 100 epochs the intercept still moves with a standard deviation of 0.002 and the slope of 0.005: the line keeps jittering around the minimum, because each single-example gradient points somewhere slightly different.
+SGD takes one person per update, in a new random order each epoch (NumPy `default_rng(0)`), three updates per epoch. With learning rate 0.01 and 3,000 epochs, the line ends at 0.936 + 0.641·weight. Over the last 100 epochs the intercept still moves with a standard deviation of 0.002 and the slope of 0.005: the line keeps jittering around the minimum, because each single-example gradient points somewhere slightly different.
 
 With learning rate 0.05 the jitter is much larger: the slope wanders with a standard deviation of 0.09, and the last value, 0.570, is far from 0.641. The size of the jitter grows with the learning rate. That is why SGD in practice lowers the learning rate over time (week 41, lesson 06).
+
+## The second deck
+
+The SGD deck starts from the dosage network instead. It sums three terms for d loss/d w₁: 0, +0.043 and −0.805. Their sum is −0.76, but the slide prints 0.76; the sign matters, because it decides whether w₁ goes up or down. Its later formulas for SGD and mini-batch also mix the indices, for example a residual y₁ − p̂₅₀₀₀ that pairs one example's label with another's prediction. Each term in a gradient sum uses one example's label, prediction and input together.
 
 ## When SGD pays off
 

@@ -25,13 +25,17 @@ Boxes are usually drawn by hand; this is **annotation**. The deck notes that a p
 
 ## Normalised coordinates
 
-For training, the deck divides x by the image width and y by the image height, so every coordinate lies in [0, 1]:
+For training, coordinates are divided by the image size: x by the width and y by the height, so every value lies in [0, 1]:
 
 ```text
 x_norm = x / width        y_norm = y / height
 ```
 
 This makes targets independent of image size and keeps them on the same scale as other outputs. To draw a predicted box, multiply back by the width and height of the image you are drawing on.
+
+The deck's example mixes two formats. Its dog box has corners (121, 86) and (477, 421) on a 620 × 620 image. Divided by 620, those corners are (0.195, 0.139, 0.769, 0.679). The deck instead shows (0.48, 0.40, 0.57, 0.54), still labelled as the corners. Those numbers are the YOLO format: centre x (121 + 477)/2/620 = 0.482, centre y 0.409, width 356/620 = 0.574 and height 335/620 = 0.540. Read them as centre and size, and they draw the right box; read them as corners, as the labels say, and they draw a different one. The deck's annotation tool, cvat.ai, can export either format, so check which one you have.
+
+The deck's L2 losses over three epochs (0.1003, 0.0096, 0.0000157) come from unrounded targets. From the two-decimal values it displays, the sums of squared differences are 0.1009, 0.0102 and 0.000108.
 
 ## Two heads, two losses
 

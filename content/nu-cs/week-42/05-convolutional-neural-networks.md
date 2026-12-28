@@ -36,16 +36,18 @@ A **filter** (or **kernel**) is a small grid of weights, usually 3×3. It starts
 
 A 6×6 image and a 3×3 filter give (6 − 3)/1 + 1 = 4 positions per direction, so a 4×4 feature map. Then ReLU sets the negative values to 0.
 
-**Example.** Use a diagonal filter with ones on its main diagonal and zeros elsewhere, and a bias of −2. A patch that contains a full diagonal line scores 3 − 2 = 1; anything less scores 0 or below. On an X, the feature map after ReLU has 1s along its main diagonal, where the X's down-sloping stroke matches the filter, and 0s elsewhere; the other stroke slopes the wrong way for this filter. On an O, only two corners of the map are 1, where short sloping parts of the ring match.
+**The deck's example.** The trained filter has ones on its anti-diagonal (top right to bottom left) and zeros elsewhere, and the bias is −2. A patch that contains a full up-sloping line scores 3 − 2 = 1; anything less scores 0 or below. The deck applies it to the **O**. Its top-left patch scores 3, so the first feature-map value is 1, and the full map is (1, −1, −2, −1 / −1, −2, −1, −2 / −2, −1, −2, −1 / −1, −2, −1, 1). After ReLU, only the top-left and bottom-right corners are 1: there, short up-sloping parts of the ring match the filter. On the X, the same filter gives 1s along the map's anti-diagonal, where the X's up-sloping stroke matches.
 
 ## Max pooling and flattening
 
-Max pooling splits the feature map into non-overlapping 2×2 blocks and keeps the largest value of each. The 4×4 map becomes 2×2. With the diagonal filter above, the X pools to (1, 0, 0, 1) and the O to (0, 1, 1, 0). Flatten these four numbers into a column, and a small fully connected network can tell the letters apart easily.
+Max pooling splits the feature map into non-overlapping 2×2 blocks and keeps the largest value of each. The 4×4 map becomes 2×2. With the deck's filter, the O pools to (1, 0, 0, 1) and the X to (0, 1, 1, 0). Flatten these four numbers into a column and feed them to the deck's small classifier: one ReLU unit with weights −0.8, −0.07, 0.2, 0.17 and bias 0.97, then two outputs. For the O the unit gives 0.34, and the outputs are 0.998 for O and 0.002 for X, the deck's rounded 1 and 0. For the X the unit gives 1.10, and the outputs flip to −0.01 for O and 1.01 for X.
+
+The exercises use the mirror-image filter, with ones on the main diagonal. It swaps the two pooled patterns: the X gives (1, 0, 0, 1) and the O gives (0, 1, 1, 0). A classifier trained with one filter would have to be retrained for the other.
 
 ## Two corrections and the key idea
 
 - **"Apply another filter" for pooling.** Pooling has no weights; it only takes a maximum. Calling it a filter suggests it is learned. It is not.
-- **The name.** The deck says the dot product "gives CNNs their name". The operation deep-learning libraries compute, sliding a filter without flipping it, is strictly a cross-correlation. Mathematical convolution flips the filter first. Because the filter is learned, the difference does not matter in practice, but the term is borrowed.
+- **The name.** The deck says the dot product is "what gives Convolutional Neural Network their name". The operation deep-learning libraries compute, sliding a filter without flipping it, is strictly a cross-correlation. Mathematical convolution flips the filter first. Because the filter is learned, the difference does not matter in practice, but the term is borrowed.
 
 The deck never names the idea that makes CNNs scale: **weight sharing**. The same 9 weights and 1 bias are used at every position. A 3×3 filter has 10 parameters whether the image is 6×6 or 1,000×1,000. And because the same filter scans everywhere, a pattern is detected wherever it appears; pooling then makes the result tolerant to small shifts.
 
