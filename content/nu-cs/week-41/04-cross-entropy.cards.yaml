@@ -7,7 +7,7 @@ cards:
     back: "−Σ_c y_c log p_c; with one-hot y only the true class remains."
   - id: c3
     front: "Deck's total cross entropy"
-    back: "Printed 1.75 (rounded terms); exact 1.76."
+    back: "Printed 1.75 (rounded terms); 1.76 from the two-decimal probabilities; 1.77 from the exact outputs."
   - id: c4
     front: "Cross entropy vs squared error"
     back: "CE grows without limit for confident mistakes; squared error saturates below 1."

@@ -39,15 +39,17 @@ The deck's cost example (10,000 examples × 10 features = 100,000 operations per
 
 ## Three corrections
 
-**"One sample is chosen at random for each epoch."** In SGD one sample is used for each **iteration**. An epoch still visits all n samples, usually in a new random order each epoch. One sample per epoch would mean n times fewer updates than SGD actually makes.
+**"Only one sample from the dataset is chosen at random for each epoch."** In SGD one sample is used for each **iteration**. An epoch still visits all n samples, usually in a new random order each epoch. One sample per epoch would mean n times fewer updates than SGD actually makes.
 
-**"Faster convergence."** SGD usually reaches a good region in fewer **epochs**, because it updates more often. It does not converge in fewer iterations, and with a fixed learning rate it never settles exactly: the noise keeps it bouncing around the minimum (lesson 06 measures this). Practical training lowers the learning rate over time to settle.
+**"Faster convergence due to frequent updates."** SGD usually reaches a good region in fewer **epochs**, because it updates more often. It does not converge in fewer iterations, and with a fixed learning rate it never settles exactly: the noise keeps it bouncing around the minimum (lesson 06 measures this). Practical training lowers the learning rate over time to settle.
 
-**"Batch GD needs memory to hold the entire dataset."** Storing the dataset is the same for all three; you can stream it from disk in every case. What batch size changes is the **working memory** for one step: the activations of B examples that backpropagation must keep. On a GPU with 4 GB, that is usually what limits B.
+**Batch GD "Requires more memory to hold the entire dataset in memory."** Storing the dataset is the same for all three; you can stream it from disk in every case. What batch size changes is the **working memory** for one step: the activations of B examples that backpropagation must keep. On a GPU with 4 GB, that is usually what limits B.
+
+The deck's last table also blurs two columns. Its SGD column says SGD "Uses a single random sample or a small batch of samples at each iteration". A small batch is the mini-batch column. Keep the names strict: SGD in the deck's sense uses B = 1. (Libraries name their optimiser `SGD` whatever the batch size, which adds to the confusion.)
 
 ## Why the noise falls with √B
 
-A mini-batch gradient is the mean of B per-example gradients. If those have standard deviation σ, the mean has standard deviation σ/√B. So four times the batch halves the noise. On a synthetic regression in lesson 06, the spread of one gradient component is 5.98 at B = 1, 2.98 at B = 4, 1.55 at B = 16 and 0.77 at B = 64, very close to halving each time. Beyond some size, a bigger batch costs more per step but barely reduces the noise that matters, which is one reason batch sizes of 32 to 512 are common.
+A mini-batch gradient is the mean of B per-example gradients. If those have standard deviation σ, the mean has standard deviation σ/√B. So four times the batch halves the noise. Take lesson 06's synthetic regression at zero weights and draw 20,000 random batches without replacement. The spread of the first gradient component is 6.12 at B = 1, 3.06 at B = 4, 1.53 at B = 16 and 0.74 at B = 64, very close to halving each time. Beyond some size, a bigger batch costs more per step but barely reduces the noise that matters, which is one reason batch sizes of 32 to 512 are common.
 
 ## Summary
 

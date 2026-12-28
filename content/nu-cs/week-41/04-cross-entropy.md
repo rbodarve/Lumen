@@ -33,7 +33,9 @@ The deck's three examples:
 | 0.50 | 0.37 | Cat | 0.52 | 0.65 |
 | 1.00 | 0.54 | Rabbit | 0.58 | 0.54 |
 
-The total is the sum. The deck prints 1.75, which is the sum of the rounded values; from the unrounded logarithms it is 1.76. The log is the natural log.
+The total is the sum. The deck prints 1.75, the sum of its rounded per-example values. From its two-decimal probabilities the sum is 1.76. From the network's unrounded outputs it is 1.77. The log is the natural log.
+
+Unlike the activation deck's softmax example, these scores follow from the drawn weights. The two ReLU units compute z₁ = −2.5·tail + 0.6·ear + 1.6 and z₂ = −1.5·tail + 0.4·ear + 0.7. The outputs are dog = −0.1·z₁ + 1.5·z₂, cat = 2.4·z₁ − 5.2·z₂ and rabbit = −2.2·z₁ + 3.7·z₂ + 1. For the cat example (0.50, 0.37) this gives 0.09, 0.86 and 0.10, as the deck prints. The deck's opening slides show the same input with the scores 1.43, −0.4 and 0.23, copied from the activation deck; those do not follow from the network.
 
 ## Why only the true class?
 
@@ -61,7 +63,7 @@ PyTorch's `nn.CrossEntropyLoss` does this and expects raw logits, not probabilit
 ## Summary
 
 - Cross entropy per example = −log of the probability given to the true class.
-- The deck's total, 1.75, is rounded; the exact value is 1.76.
+- The deck's total, 1.75, adds rounded terms; the network's exact outputs give 1.77.
 - Squared error saturates for confident mistakes; cross entropy does not.
 - Softmax plus cross entropy has gradient p − y with respect to the logits.
 - Compute from logits with log-sum-exp; PyTorch's loss expects logits.
