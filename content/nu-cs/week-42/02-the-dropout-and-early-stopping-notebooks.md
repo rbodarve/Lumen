@@ -26,7 +26,7 @@ Small things, but a reader who trusts the comments learns the wrong lesson. Keep
 
 ## The early-stopping callback does nothing
 
-The callback watches `val_loss`. Because `fit` has no validation data, Keras never computes `val_loss`. Keras then warns that early stopping is "conditioned on metric `val_loss` which is not available" and carries on. Running the same pattern in Keras 3.13 confirms it: the logged metrics are only `accuracy` and `loss`, and the callback never stops training.
+The callback watches `val_loss`. Because `fit` has no validation data, Keras never computes `val_loss`. Keras then warns that early stopping is "conditioned on metric `val_loss` which is not available" and carries on. The notebook's own saved output shows that warning, then runs all five epochs to a test accuracy of 0.9768. Running the same pattern in Keras 3.13 confirms it: the logged metrics are only `accuracy` and `loss`, and the callback never stops training.
 
 Even with validation data, the settings could hardly act: with patience 3 and only 5 epochs, training can stop at the earliest after epoch 4. Early stopping matters when you allow many epochs and let the callback choose.
 

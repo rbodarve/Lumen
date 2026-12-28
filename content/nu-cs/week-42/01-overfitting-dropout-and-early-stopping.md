@@ -36,6 +36,8 @@ In training curves, overfitting shows up as a gap that opens over the epochs: tr
 
 A dropout layer sets a random fraction of its inputs to zero at each training step; the fraction is the **dropout rate**. Each step trains a different thinned network, so no unit can rely on a particular other unit being present. The effect is like averaging many smaller networks, which reduces overfitting.
 
+The deck says that "in every iteration, you will work on a smaller neural network than the previous one". The network is not smaller than the previous one; it is a different random subnetwork of about the same size. Its animation also steps the mask by "Epoch: 0, 1, 2", but the deck's own text is right that the mask changes at each training step, that is, each batch.
+
 Two details the deck leaves out (week 39, lesson 05 covers them): dropout is active only during training, and the kept values are scaled up by 1/(1 − rate) so that their expected sum does not change. At evaluation time, all units are used without scaling.
 
 ## Early stopping
@@ -46,7 +48,7 @@ Early stopping watches a held-out score each epoch and stops when it stops impro
 - **Patience**: how many epochs without improvement to tolerate, because validation loss is noisy.
 - **Restore the best weights**: return the weights from the best epoch, not the last one.
 
-The deck's figure labels the watched curve "test loss". It must be a **validation** set split off from the training data. If you stop on the test set, the test set has helped choose the model, and its score is no longer an honest estimate of performance on new data.
+The deck's text says to stop when "the performance on the validation set is getting worse". Its figures label the same curve "Testing" and "Test Loss" (and its last two plots are blank apart from the labels). The text is right. The watched set must be a **validation** set split off from the training data. If you stop on the test set, the test set has helped choose the model, and its score is no longer an honest estimate of performance on new data.
 
 ## Summary
 

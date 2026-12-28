@@ -3,7 +3,7 @@ questions:
     type: mcq
     prompt: "The notebook calls fit(x_train, y_train, epochs=5, callbacks=[EarlyStopping(monitor='val_loss')]). What happens?"
     choices:
-      - "Keras warns val_loss is missing; training runs all 5 epochs"
+      - "Keras warns about val_loss and runs all 5 epochs"
       - "Keras stops after epoch 3 because patience is 3"
       - "Keras uses the training loss instead of val_loss"
       - "Keras raises an error and refuses to train"

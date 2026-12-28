@@ -42,9 +42,9 @@ The rest of the notebook is fine. `momentum=0.0` gives plain SGD, and `batch_siz
 
 The notebook splits 150 flowers 75/25, one-hot encodes the labels, and trains a 4 → 3 → 3 network for 100 epochs with batch size 1. Three points:
 
-- **"Add an input layer"** labels `Dense(3, activation='sigmoid', input_shape=(4,))`. That line creates the **hidden** layer of 3 units; `input_shape` only declares the size of the input. The input layer has no weights.
+- **"Add an input layer"** labels `Dense(3, activation='sigmoid', input_shape=(4,))`. That line creates the **hidden** layer of 3 units; `input_shape` only declares the size of the input. The input layer has no weights. The notebook's own `model.get_config()` output shows this: it lists an `InputLayer` with shape (None, 4) before the first `Dense`.
 - **`np.round(model.predict(X_test))`** turns probabilities into 0/1 vectors. If no class has probability above 0.5, for example (0.45, 0.40, 0.15), the row becomes all zeros: no prediction at all. Use `argmax` along the class axis, which always picks exactly one class.
-- **"Give validation data"** appears again in the markdown, but `fit` gets none. With 38 test flowers, every test flower moves the accuracy by 2.6 percentage points, so a single run's score is a rough estimate.
+- **"Give validation data"** appears again in the markdown, but `fit` gets none. With 38 test flowers, every test flower moves the accuracy by 2.6 percentage points, so a single run's score is a rough estimate. The saved run reports test accuracy 1.0, all 38 right; another split or seed can easily lose one or two.
 
 ## Summary
 
