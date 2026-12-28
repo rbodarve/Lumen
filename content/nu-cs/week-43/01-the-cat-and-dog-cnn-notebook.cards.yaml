@@ -17,3 +17,6 @@ cards:
   - id: c6
     front: "Why put Rescaling inside the model"
     back: "The saved model takes raw pixels, so scaling cannot be forgotten at prediction time."
+  - id: c7
+    front: "The cat and dog notebook's saved run"
+    back: "Validation 0.495-0.545 for ten epochs, test 0.53: chance level; only 202 training images at 32x32."

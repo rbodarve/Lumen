@@ -15,7 +15,7 @@ verified: false
 ---
 # The Convolutions notebook, checked
 
-The notebook starts from a dense network on Fashion-MNIST: 28×28 grey images of clothes in 10 classes. It then puts two convolution and pooling blocks in front of the same dense layers. Its text reports about 87% test accuracy for the dense model and about 91% for the CNN.
+The notebook starts from a dense network on Fashion-MNIST: 28×28 grey images of clothes in 10 classes. It then puts two convolution and pooling blocks in front of the same dense layers. Its text reports about 87% test accuracy for the dense model and about 91% for the CNN; the saved runs give 0.8744 and 0.9089. The outputs come from TensorFlow 1.12, which logs accuracy as `acc`.
 
 ## A filter you can read
 
@@ -46,7 +46,7 @@ The shapes in the CNN go 28 → 26 → 13 → 11 → 5, so Flatten gives 5 × 5 
 
 1. **Which numbers to change.** Exercise 1 says "change the 32s to 16 or 64". The model that was run uses 64 filters in both layers. Only the step-by-step text uses 32 and then 64.
 2. **What pooling removes.** The text says 2×2 pooling reduces the image "by 25%". It keeps one value out of four, so it reduces the image *to* 25%, which is by 75%.
-3. **The shoe images.** The text says the test images at index 0, 23 and 28 are all shoes. The code plots images 0, 7 and 26. Print `test_labels[[0, 7, 26]]` before you trust the plot to show three shoes.
+3. **The shoe images.** The text says the test images at index 0, 23 and 28 are all shoes. The code plots images 0, 7 and 26. The notebook's own printout of the first 100 labels shows images 7 and 26 are class 6, shirts; only image 0 is a shoe (class 9). Set the indexes to 0, 23 and 28 to compare three shoes, as the text intends.
 4. **The last code cell.** It loads `tf.keras.datasets.mnist`, the handwritten digits, not Fashion-MNIST. Its accuracy cannot be compared with the numbers above.
 5. **"Remove the final convolution."** That last cell already has only one convolution. With one block, Flatten gives 13 × 13 × 32 = 5,408 values, and the model has 693,962 parameters, almost three times as many as the two-block CNN. Fewer convolutions can mean more parameters, because less pooling leaves a larger input for the dense layer.
 

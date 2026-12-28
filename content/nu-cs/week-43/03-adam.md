@@ -16,7 +16,7 @@ verified: false
 ---
 # Adam, the update rule behind optimizer="adam"
 
-Every notebook so far compiles with `optimizer="adam"`. The Adam deck explains what that string means. Its formula slides are images, so this lesson writes the rule out. Adam was published by Kingma and Ba in 2015.
+Every notebook so far compiles with `optimizer="adam"`. The Adam deck explains what that string means. Its formula slides show only the bias correction and the final update; the slide that introduces the two running averages ends with "similar to momentum:" and no formula. This lesson writes out all four lines. Adam was published by Kingma and Ba in 2015.
 
 ## From SGD to Adam
 
@@ -46,7 +46,7 @@ Without the correction, the first step is not smaller but larger: 0.1/√0.001 �
 
 ## Why per-parameter steps help
 
-Take the loss f = ½(100x² + y²), which is steep in x and flat in y. SGD diverges in x if η > 2/100 = 0.02. At η = 0.019, y shrinks by only 1.9% per step, and after 100 steps f is still 0.011. Adam divides each gradient by its own running size, so x and y move at similar speeds. With η = 0.1, Adam reaches f ≈ 0.0004 after 100 steps.
+Take the loss f = ½(100x² + y²), which is steep in x and flat in y. Plain gradient descent on this loss diverges in x if η > 2/100 = 0.02. At η = 0.019, y shrinks by only 1.9% per step, and after 100 steps f is still 0.011. Adam divides each gradient by its own running size, so x and y move at similar speeds. With η = 0.1, Adam reaches f ≈ 0.0004 after 100 steps.
 
 ## Three claims to correct
 
