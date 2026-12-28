@@ -20,3 +20,6 @@ cards:
   - id: c7
     front: "Final project rubric weights"
     back: "Functionality 30, UI 20, database design 30, documentation 20."
+  - id: c8
+    front: "Column definition after a FOREIGN KEY line"
+    back: "Syntax error; all columns come before the table constraints."

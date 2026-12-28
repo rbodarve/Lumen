@@ -22,12 +22,14 @@ Weeks 5 to 11 of the course lead to a final project: a database with a working C
 
 ## Part 1: the game-store script does not run
 
-The team's plan lists CRUD operations for users, games, transactions and sellers, then gives five CREATE TABLE statements. Fed to SQLite, the first statement already fails. The errors, in the order SQLite would report them:
+The team's plan lists CRUD operations for users, games, transactions and sellers, then gives five CREATE TABLE statements. Fed to SQLite, the first statement already fails. SQLite stops at the first error in each statement. Fixing one error at a time, statement by statement, you meet these kinds:
 
 1. **Missing commas.** Column definitions must be separated by commas. After the first column of Users, every definition in the script lacks one. For Users, SQLite reports `near "Email": syntax error`. The error points one column late: SQLite allows a type name of several words, so it reads `BOOLEAN Username VARCHAR(50)` as one long type for UserType, and only fails at Email.
-2. **A foreign key on a column that does not exist.** `FOREIGN KEY (GameID) REFERENCES Games(GameID)` appears in Playstore and SellerInfo, but neither table declares a GameID column. SQLite: `unknown column "GameID" in foreign key definition`. The column must be declared first, then constrained.
-3. **A reserved word as a table name.** `CREATE TABLE Transaction` is a syntax error, because TRANSACTION is an SQL keyword. Name it `Transactions` or `Purchase`, or quote it.
-4. **A period in a column name.** `ContactNo. DOUBLE` fails at the period.
+2. **A type in parentheses.** Games declares `DatePublished (DateTime)`. SQLite reports `near "(": syntax error`. Write the type without parentheses: `DatePublished DATETIME`.
+3. **A foreign key on a column that does not exist.** `FOREIGN KEY (GameID) REFERENCES Games(GameID)` appears in Playstore and SellerInfo, but neither table declares a GameID column. Transaction has the same flaw four times: UserID, GameID, SellerID and PlaystoreID are constrained but never declared. SQLite: `unknown column "GameID" in foreign key definition`. The column must be declared first, then constrained.
+4. **Columns after a table constraint.** A FOREIGN KEY line is a table constraint, and all column definitions must come before the first one. Declare GameID in Playstore and SQLite still fails, now with `near "TotalGames": syntax error`. Transaction (Date, Amount) and SellerInfo (SellerName, ContactNo.) have the same order.
+5. **A reserved word as a table name.** `CREATE TABLE Transaction` is a syntax error, because TRANSACTION is an SQL keyword. Name it `Transactions` or `Purchase`, or quote it.
+6. **A period in a column name.** `ContactNo. DOUBLE` fails at the period.
 
 One error does **not** stop SQLite, which is worse. `Game Name VARCHAR(50)` is accepted: SQLite reads a column called `Game` whose type is the text "Name VARCHAR(50)". The table is created, with the wrong column name, and no warning. Use `GameName` or `game_name`; never put spaces in names.
 
@@ -57,11 +59,11 @@ In SQLite, each `IS NOT NULL` test gives 1 or 0, so the sum counts the filled co
 
 **UpdatedAt.** `DEFAULT CURRENT_TIMESTAMP` fills the column on insert only. After an UPDATE, UpdatedAt keeps its old value. Keeping it current needs a trigger or the application.
 
-**Expiring roles.** UserRoles has an ExpiresAt column and the primary key (UserID, RoleID). When a role expires, it cannot be granted again: the old row still holds the key. This is the library-loan problem from week 36 in a new place. Either delete expired rows (and lose history), or give each grant its own ID.
+**Expiring roles.** UserRoles has an ExpiresAt column and the primary key (UserID, RoleID). When a role expires, it cannot be granted again: the old row still holds the key. This is the library-loan problem from week 36 in a new place. Either delete expired rows (and lose history), or give each grant its own ID. RolePermissions has the same shape: ExpiresAt with the key (RoleID, PermissionID).
 
-**Role cycles.** ParentRoleID references Roles, so roles form a tree. Nothing stops role 1 having parent 2 while role 2 has parent 1. Code that walks up the hierarchy then loops forever. A recursive query with a depth limit, or a check on every update, is needed.
+**Role cycles.** ParentRoleID references Roles, so roles form a tree. Nothing stops role 1 having parent 2 while role 2 has parent 1. Code that walks up the hierarchy then loops forever. A recursive query with a depth limit, or a check on every update, is needed. Resources have the same risk through ParentResourceID.
 
-**Redundant indexes.** The script creates an index on UserAttributeValues(UserID, AttributeID), which is already the primary key, so SQLite already has that index. It also indexes UserRoles(UserID) and RolePermissions(RoleID). Each is the first column of a composite primary key. SQLite can already search the key's index by its first column, so these indexes cost writes and space for no gain. Week 35's library model had the same redundant ISBN index.
+**Redundant indexes.** The script creates an index on UserAttributeValues(UserID, AttributeID), which is already the primary key, so SQLite already has that index. The index on RoleAttributeValues(RoleID, AttributeID) repeats its primary key in the same way. It also indexes UserRoles(UserID) and RolePermissions(RoleID). Each is the first column of a composite primary key. SQLite can already search the key's index by its first column, so these indexes cost writes and space for no gain. Week 35's library model had the same redundant ISBN index.
 
 ## Part 3: the documentation and the rubric
 
@@ -76,7 +78,7 @@ The final-project documentation outline has eight sections. The lessons map to t
 
 The outline lists RIGHT JOIN among the joins to show. SQLite has supported RIGHT and FULL OUTER JOIN since version 3.39 (2022); older tutorials say it does not.
 
-The rubric weights functionality at 30%, user interface at 20%, database design at 30% and documentation at 20%. Database design and documentation together are half the grade, and both are about the schema. The week 5 data-model prompts ask the same questions in their physical-model part: data types, indexes, constraints and normalization. A schema reviewed as in parts 1 and 2 answers all of them.
+The rubric weights functionality at 30%, user interface at 20%, database design at 30% and documentation at 20%. Database design and documentation together are half the grade. Database design is all about the schema, and so are sections 2 and 3 of the documentation. The week 5 data-model prompts ask the same questions in their physical-model part: data types, indexes, constraints and normalization. A schema reviewed as in parts 1 and 2 answers all of them.
 
 One week 5 prompt is worth questioning: "a course must have at least one enrolled student". As a mandatory participation, it means a new course cannot be created until a student enrols, and a student cannot enrol in a course that does not exist yet. Most real systems make that end optional.
 

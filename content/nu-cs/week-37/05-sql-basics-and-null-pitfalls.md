@@ -31,7 +31,7 @@ The lecture's warning about UPDATE is right and worth repeating for DELETE: with
 
 ## NULL is not a value
 
-The lecture says a NULL field is "one that has been left blank during record creation". A NULL can also come from an UPDATE, a LEFT JOIN, or an aggregate over no rows. What matters is how it behaves. Any comparison with NULL gives **unknown**, and WHERE keeps only rows where the condition is true:
+The lecture says a NULL field is "one that has been left blank during record creation". Its own previous sentence adds that an UPDATE can leave a field NULL too. A NULL can also come from a LEFT JOIN, or from an aggregate over no rows. What matters is how it behaves. Any comparison with NULL gives **unknown**, and WHERE keeps only rows where the condition is true:
 
 - `WHERE address = NULL` returns no rows, ever. Use `IS NULL`. The lecture says this correctly.
 - `WHERE country <> 'Spain'` skips rows whose country is NULL. They are not "not Spain"; they are unknown.
@@ -66,7 +66,7 @@ The lecture says SQL requires single quotes around text and that most systems al
 
 ## Dialects
 
-The lecture mentions a "not less than" operator, `!<`. It exists in SQL Server, not in standard SQL; SQLite rejects it as an unrecognized token. Write `NOT (a < b)` or `a >= b`. Likewise, `CREATE DATABASE` and `ALTER DATABASE` appear in its command list, but SQLite has no such commands: a database is a file. When a tutorial's example fails, the first question is which DBMS it was written for.
+The lecture mentions a "not less than" operator, `!<`. It exists in SQL Server, not in standard SQL; SQLite rejects it as an unrecognized token. Write `NOT (a < b)` or `a >= b`. The slide also mixes up its examples. Under "NOT Less Than" it shows `WHERE NOT CustomerID > 50`, which is "not greater than", and then says `!<` "would give you the same result". It would not: `!<` keeps IDs of 50 and above, the example keeps IDs of 50 and below. Under "NOT Greater Than" the slide repeats the NOT IN example. Likewise, `CREATE DATABASE` and `ALTER DATABASE` appear in its command list, but SQLite has no such commands: a database is a file. When a tutorial's example fails, the first question is which DBMS it was written for.
 
 ## Summary
 
