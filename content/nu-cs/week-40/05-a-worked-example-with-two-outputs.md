@@ -42,7 +42,7 @@ output 1:  1.1·0.999 + 0.1·0.0067   = 1.0997 → σ = 0.750
 output 2:  3.1·0.999 + 1.7·0.0067   = 3.1086 → σ = 0.957
 ```
 
-The deck prints 3.1047 for output 2's weighted sum. That value is what you get with 1.1 instead of 1.7 as the second weight: the weight from output 1's row was reused. Because hidden 2's output is only 0.0067, the slip changes the sum by 0.004 and the sigmoid output not at all at three decimals. It is a good reminder to recompute a hand example from the weight table, not from the previous slide.
+The deck prints 3.1047 for output 2's weighted sum. Its own expression on the slide is 3.1 × 0.999 + 1.7 × 0.0067, which equals 3.1083 (3.1086 with unrounded hidden outputs). The weights are right; the addition is off by 0.004. Because the error is so small, the sigmoid output is still 0.957 at three decimals. (Output 1's printed 1.0996 is fine: it is 1.0997 rounded from 0.999 and 0.0067.) It is a good reminder to recompute a hand example from the weight table, not from the previous slide.
 
 ## Backward pass
 
@@ -75,7 +75,7 @@ The saturation comes from the inputs. Values like 10, 30 and 20 with weights nea
 ## Summary
 
 - Forward: hidden sums 7 and −5, outputs 0.750 and 0.957.
-- The deck's 3.1047 reuses weight 1.1 instead of 1.7; the effect is negligible here.
+- The deck's 3.1047 is an addition slip (its own expression gives 3.1083); the effect is negligible here.
 - Output δ = 2(a − t)·a(1 − a); weight gradient = δ_receiver × a_sender.
 - Hidden δ = (Wᵀ δ_out) ⊙ σ′(z_hidden).
 - Saturated hidden units pass almost no gradient; scale the inputs.

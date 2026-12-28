@@ -10,12 +10,12 @@ objectives:
   - check the dosage network's hand-derived slopes with PyTorch autograd
   - build a tiny scalar autograd and know its limits
 sources:
-  - {id: nu-ccdeplrl, scope: "2 - Training Neural Networks/Backpropagation/ (all four decks: chain rule, working backwards from the last parameter; backpropagation-slides.pdf has no extractable text)"}
+  - {id: nu-ccdeplrl, scope: "2 - Training Neural Networks/Backpropagation/ (all four decks: chain rule, working backwards from the last parameter; backpropagation-slides.pdf, nine handwritten image-only slides, read from the rendered pages)"}
 verified: false
 ---
 # From hand derivatives to autograd
 
-The four decks this week derive every slope by hand. That is the right way to learn the idea and the wrong way to train a real network: a modern model has millions of parameters and dozens of layer types. Frameworks such as PyTorch do the same calculation automatically. This lesson shows that the automatic version is the same chain rule, organised as a graph. (A fifth file in the folder, the backpropagation slides PDF, has no text that could be extracted, so it is not covered.)
+The four decks this week derive every slope by hand. That is the right way to learn the idea and the wrong way to train a real network: a modern model has millions of parameters and dozens of layer types. Frameworks such as PyTorch do the same calculation automatically. This lesson shows that the automatic version is the same chain rule, organised as a graph.
 
 ## Computations are graphs
 
@@ -25,6 +25,8 @@ Any forward pass is a chain of small operations: multiply, add, softplus, square
 w1, x ──(·)──(+ b1)──(softplus)── h1 ──(· w3)──┐
 w2, x ──(·)──(+ b2)──(softplus)── h2 ──(· w4)──┴──(+ b3)── ŷ ──(y − ŷ)──(²)──(Σ)── SSR
 ```
+
+The fifth file in the folder, `backpropagation-slides.pdf`, is nine handwritten slides with no extractable text, so only the rendered pages show them. They teach this lesson's method on the smallest case. The recipe is three steps: forward pass, local gradients, backward pass. The worked example is ŷ = w·x with Loss = (ŷ − y)², drawn as the graph w, x → (·) → ŷ → (− y) → s → (²) → Loss. With w = 1, x = 1 and y = 2, the forward pass gives ŷ = 1, s = −1 and Loss = 1. The local derivatives are ∂ŷ/∂w = x, ∂s/∂ŷ = 1 and ∂Loss/∂s = 2s. Walking backwards gives −2, then −2, then ∂Loss/∂w = −2 · x = −2. Directly, 2(wx − y)x = −2, so the walk agrees.
 
 ## Reverse mode
 
@@ -47,7 +49,7 @@ ssr.backward()
 print(p.grad)   # tensor([7.3389, 10.3472, 1.9870, 11.0317, -16.1087, -6.9463, -15.6551])
 ```
 
-`requires_grad=True` tells PyTorch to record the graph during the forward pass. `backward()` walks it in reverse. The seven numbers match the hand-derived slopes of lesson 02 (w3 differs in the fourth decimal because PyTorch uses 32-bit floats).
+`requires_grad=True` tells PyTorch to record the graph during the forward pass. `backward()` walks it in reverse. The seven numbers match the hand-derived slopes of lesson 02 (in 64-bit floats w3 is −16.1088; PyTorch defaults to 32-bit floats, so the fourth decimal differs).
 
 Two habits matter in a training loop. Gradients **accumulate** in `.grad`, so call `optimizer.zero_grad()` each step. And use `torch.no_grad()` for evaluation, so no graph is recorded.
 
@@ -59,6 +61,6 @@ The exercise asks you to build the core of this yourself: a `Value` class that s
 
 - A forward pass is a graph of simple operations, each with a local derivative.
 - Reverse mode: start with 1 at the loss, multiply by local derivatives backwards, add where paths join.
-- Its cost does not grow with the number of parameters; that is why it is used.
-- PyTorch autograd reproduces the hand-derived dosage slopes exactly.
+- Its cost is a small constant multiple of one forward pass, whatever the number of parameters; that is why it is used.
+- PyTorch autograd reproduces the hand-derived dosage slopes, up to float rounding.
 - Zero the gradients each step; disable the graph for evaluation.

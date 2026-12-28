@@ -17,3 +17,6 @@ cards:
   - id: c6
     front: "torch.no_grad()"
     back: "Turns off graph recording, for evaluation and inference."
+  - id: c7
+    front: "Handwritten slides: ŷ = w·x, Loss = (ŷ − y)², w = 1, x = 1, y = 2"
+    back: "Forward: ŷ = 1, s = −1, Loss = 1. Backward: −2, −2, then ∂Loss/∂w = −2."

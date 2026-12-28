@@ -13,12 +13,12 @@ questions:
     type: mcq
     prompt: "The deck prints 3.1047 for output 2's sum instead of 3.1086. What went wrong?"
     choices:
+      - "The right weights were used but added up wrongly"
       - "The weight 1.1 was used where 1.7 belongs"
       - "The sigmoid was applied twice to hidden 1"
       - "Input 30 was used instead of the hidden output"
-      - "A bias of −0.004 was added by mistake"
     answer: 0
-    explain: "3.1·0.999 + 1.1·0.0067 = 3.1045."
+    explain: "The slide shows 3.1·0.999 + 1.7·0.0067, which is 3.1083, not 3.1047."
   - id: q3
     type: mcq
     prompt: "What is the delta of a sigmoid output unit with cost (a − t)²?"

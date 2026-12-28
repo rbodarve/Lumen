@@ -28,6 +28,8 @@ w ──▶ z ──▶ a ──▶ C₀
        = a_prev · σ′(z) · 2(a − y)
 ```
 
+The deck writes the middle factor as ∂a₃/∂z₃ = σ(z₃), and so its result as a₂ × σ(z₃) × 2(a₃ − y). The prime is missing. The derivative of a = σ(z) is σ′(z) = σ(z)(1 − σ(z)), not σ(z) itself.
+
 Each factor has a meaning:
 
 - **2(a − y)**: how wrong the output is, and in which direction.
@@ -42,7 +44,7 @@ The deck notes that this gradient is for one training example only. The cost of 
 
 ## What backpropagation is, exactly
 
-The deck gives two definitions. The first says backpropagation "adjusts the weights by analysing the error rate from the previous iteration". The second says it "computes the gradients of a loss function with respect to the weights", which an optimiser such as gradient descent then uses. The second is the precise one. Three corrections to the first:
+The deck gives two definitions. The first calls backpropagation "the process of adjusting the weights of a neural network by analyzing the error rate from the previous iteration". The second says it "computes the gradients of a loss function with respect to the weights", which an optimiser such as gradient descent then uses. The second is the precise one. Three corrections to the first:
 
 - Backpropagation adjusts nothing. It computes gradients. The **optimiser** adjusts the weights. Swapping gradient descent for Adam changes the update, not backpropagation.
 - It uses the error of the **current** forward pass, at the current weights, not of a previous iteration.
