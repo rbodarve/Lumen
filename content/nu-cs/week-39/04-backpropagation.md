@@ -35,7 +35,7 @@ Define the error of a unit as δ = ∂L/∂z, the derivative of the loss with re
 δ2 = a2 − y
 ```
 
-This is the same p − y that softmax with cross-entropy gave in week 38. The σ′ factor from the chain rule cancels against the denominators of the log loss, which is one reason this loss is paired with this output.
+This is the same p − y that softmax with cross-entropy gave in week 38. Watch the sign on the deck's slides. They define δ as the derivative of cost(xᵢ) = yᵢ log h(xᵢ) + (1 − yᵢ) log(1 − h(xᵢ)), with no minus sign in front. The derivative of that expression is y − a. The deck's δ = a − y is the derivative of the loss, which is the negative of that expression. The σ′ factor from the chain rule cancels against the denominators of the log loss, which is one reason this loss is paired with this output.
 
 ## Passing the error back
 
@@ -45,7 +45,7 @@ A hidden unit j affects the loss only through z2, via the weight W2[j]. By the c
 δ1 = (W2ᵀ δ2) ⊙ g′(z1)
 ```
 
-Read it as the deck's intuition made exact. W2ᵀ δ2 sends each output error back along the connections, weighted by their strength. The element-wise product ⊙ with g′(z1) scales each unit's share by how sensitive it was: a saturated sigmoid unit (g′ near 0) receives almost no blame. That is where vanishing gradients (week 38) come from. For more layers, repeat the same step downwards.
+Read it as the deck's intuition made exact. The intuition slides write δ₂⁽³⁾ = Θ₁₂⁽³⁾ × δ₁⁽⁴⁾ without the g′ factor. The gradient-computation slide adds it as ".* g′(z⁽³⁾)". The deck's Θ⁽ˡ⁾ maps layer l to layer l+1, so its Θ⁽³⁾ᵀ δ⁽⁴⁾ is this lesson's W2ᵀ δ2. W2ᵀ δ2 sends each output error back along the connections, weighted by their strength. The element-wise product ⊙ with g′(z1) scales each unit's share by how sensitive it was: a saturated sigmoid unit (g′ near 0) receives almost no blame. That is where vanishing gradients (week 38) come from. For more layers, repeat the same step downwards.
 
 ## From errors to weight gradients
 
@@ -64,7 +64,7 @@ There is a naive alternative: nudge each weight by a small h, rerun the forward 
 
 Backpropagation gets all of them with one forward pass and one backward pass of similar cost, because every δ is reused by all the weights feeding that unit. This saving, from millions of passes to two, is what made training large networks possible. It is a special case of **reverse-mode automatic differentiation**, which PyTorch runs when you call `loss.backward()`.
 
-The naive method is still useful, as a **gradient check**: compute a few gradients both ways and compare. If backpropagation code has a bug, the two disagree. The exercise does exactly this.
+The naive method is still useful, as a **gradient check**: compute a few gradients both ways and compare. The deck's gradient-checking slides use the same central difference, then say to turn the check off before training, because it is slow. If backpropagation code has a bug, the two disagree. The exercise does exactly this.
 
 ## Not convex
 

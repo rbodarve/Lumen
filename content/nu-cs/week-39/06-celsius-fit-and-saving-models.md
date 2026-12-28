@@ -28,7 +28,7 @@ The model is `Dense(units=1, input_shape=[1])`: one weight and one bias, so ŷ =
 w = 1.7979,  b = 31.9525
 ```
 
-The notebook trains for 500 epochs with Adam at learning rate 0.1 and reaches values close to these. It describes this as training on 3,500 examples; it is really 7 examples, each seen 500 times. Repeating data is not the same as having more of it. The notebook concedes that a plain Python function would be simpler, but that would not be machine learning: the point is to watch a model find a rule from examples. As engineering, it is a reminder to try the simplest method first. A neural network earns its cost when no closed form exists.
+The notebook trains for 500 epochs with Adam at learning rate 0.1 and reaches values close to these. Its summary says "We trained it with 3500 examples (7 pairs, over 500 epochs)". The parenthesis is the honest part: there are 7 examples, each seen 500 times. Repeating data is not the same as having more of it. The notebook concedes that a plain Python function would be simpler, but that would not be machine learning: the point is to watch a model find a rule from examples. As engineering, it is a reminder to try the simplest method first. A neural network earns its cost when no closed form exists.
 
 ## Why 500 epochs?
 

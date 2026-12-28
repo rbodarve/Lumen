@@ -45,7 +45,7 @@ The TensorFlow deck says TensorFlow was released by Google Brain in 2015, which 
 
 ## Evaluate on what?
 
-The notebook evaluates on the test set, with the comment that this is "usually" done on a validation set. The distinction matters. If you look at test accuracy, change the model, and look again, the test set has become part of model selection and no longer estimates performance on new data. The usual practice: hold out part of the training data as a validation set for all decisions (Keras: `validation_split=0.1` in `fit`), and touch the test set once at the end.
+The notebook evaluates on the test set. Its comment says evaluation is done "usually on a validation set or test set", as if the two were interchangeable. They are not. If you look at test accuracy, change the model, and look again, the test set has become part of model selection and no longer estimates performance on new data. The usual practice: hold out part of the training data as a validation set for all decisions (Keras: `validation_split=0.1` in `fit`), and touch the test set once at the end.
 
 ## The same model in PyTorch
 
