@@ -17,3 +17,6 @@ cards:
   - id: c6
     front: "Chain rule and backpropagation"
     back: "The slope of the loss for a weight is the product of local slopes from that weight to the loss."
+  - id: c7
+    front: "The deck: \"A straight line has a slope of 0\""
+    back: "True only for a horizontal line; y = 2x is straight with slope 2."

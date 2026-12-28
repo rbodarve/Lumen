@@ -19,7 +19,7 @@ The gradient descent deck fits a line to three people's weight and height. It fi
 
 ## The setup
 
-The deck's data points appear in its figures. The values (0.5, 1.4), (2.3, 1.9) and (2.9, 3.2), as (weight, height), reproduce every number it prints, so this lesson uses them. The line is height = intercept + 0.64·weight, and the loss is the sum of squared errors (SSE).
+The deck states its three data points in the SSE slides: (0.5, 1.4), (2.3, 1.9) and (2.9, 3.2), as (weight, height). They reproduce every number it prints. The line is height = intercept + 0.64·weight, and the loss is the sum of squared errors (SSE).
 
 ## The slope of the loss
 
@@ -46,6 +46,8 @@ step  intercept   slope of SSE   step size
 
 After six steps the intercept is about 0.95, as the deck says. The step sizes shrink by the same factor each time, 0.4, because the SSE is a parabola in the intercept.
 
+The deck's slides print the new intercepts as 0.57, 0.8, 0.8 again, 0.92, 0.94 and 0.95. The exact values are 0.570, 0.799, 0.890, 0.926, 0.941 and 0.947. So the deck repeats 0.8 where 0.89 belongs, and it rounds 0.926 down to 0.92. Its claim of "6 steps" to 0.95 is right. The deck also captions the first slope as "5.7"; its formula box shows the correct −5.7.
+
 ## Correction 1: why the steps shrink
 
 The deck says gradient descent "only performs a few calculations" when it is far from the optimum and "increases the number of calculations" when it is close. That is not what happens. Every step costs the same: one pass over the data to compute the slope. What changes is the **size** of each step. Step size = learning rate × slope, and the slope of a smooth loss approaches zero near the minimum, so steps shrink by themselves. The learning rate stays fixed. The deck's later slides describe this correctly.
@@ -56,7 +58,7 @@ The deck says that in practice the minimum step size is 0.001 or smaller and the
 
 ## The part the deck promises
 
-The deck's outline promises intercept and slope together, but its slides end after the intercept. The extension needs one more derivative:
+An early slide promises to use gradient descent to find "the Intercept and the Slope", but the slides end after the intercept. The extension needs one more derivative:
 
 ```text
 dSSE/d(slope) = Σ −2·(heightᵢ − predictedᵢ)·weightᵢ

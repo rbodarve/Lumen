@@ -20,7 +20,9 @@ Week 41 steps back to the prerequisites of backpropagation: derivatives, gradien
 
 ## What a derivative is
 
-The deck starts from a curve and the straight line that touches it at one point, the tangent line. The derivative at that point is the slope of the tangent: how fast the output changes per unit change of the input, right there.
+The derivatives deck calls a derivative a function that gives the slope, and starts from the flat line f(x) = 1, whose slope is 0. The chain rule deck adds the picture that matters for curves: the tangent line, the straight line that touches the curve at one point. The derivative at that point is the slope of the tangent: how fast the output changes per unit change of the input, right there.
+
+One slide says "A straight line has a slope of 0". That holds only for a horizontal line. The line y = 2x is straight and has slope 2, as the chain rule deck's height line shows.
 
 You can estimate it without any rules. Take a small step h each way and measure the rise:
 
@@ -47,7 +49,9 @@ The deck lists eight rules. With c a constant and f, g functions of x:
 
 The power rule also covers roots, which the deck calls radical functions: √x = x^½, so its derivative is ½·x^−½. Together with the sum rule, it differentiates any polynomial term by term.
 
-The chain rule deck's first example fits a parabola to blood pressure as a function of weight. For the simple form y = weight², the power rule gives dy/dweight = 2·weight. The slope grows with weight: one extra kilogram matters more for a heavy person than a light one, under this model.
+The deck's first chain-rule example, d/dx (5x + 3)⁴, writes "Let f(x) = [5x+3]⁴". That names the whole composite f. The rule needs the outer function alone, f(u) = u⁴, so that f′(g(x)) = 4(5x + 3)³. The deck's answer, 20(5x + 3)³, is right.
+
+The chain rule deck's first example fits a parabola to blood pressure as a function of weight, with the equation blood pressure = weight². The power rule gives d(blood pressure)/d(weight) = 2·weight. The plotted curve is a sketch, not this equation: at weight 0.8 it shows about 0.3, but 0.8² = 0.64. The slope grows with weight: one extra kilogram matters more for a heavy person than a light one, under this model.
 
 ## The chain rule as a chain of rates
 
@@ -63,7 +67,7 @@ How fast does shoe size change with weight? Each extra unit of weight adds dH/dW
 dS/dW = dS/dH · dH/dW
 ```
 
-The deck's height line has slope 2. If the shoe-size line had slope 0.25, one unit of weight would add 2 · 0.25 = 0.5 of a shoe size. That product is the whole chain rule. When the links are curves instead of lines, each slope is evaluated at the current point.
+The deck reads both slopes off its lines: dH/dW = 2 and dS/dH = 1/4. So one unit of weight adds 1/4 · 2 = 1/2 of a shoe size, the deck's final answer. That product is the whole chain rule. When the links are curves instead of lines, each slope is evaluated at the current point.
 
 ## Why backpropagation needs it
 
