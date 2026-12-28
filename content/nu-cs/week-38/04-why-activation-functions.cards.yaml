@@ -17,3 +17,6 @@ cards:
   - id: c6
     front: "'Activation decides whether a neuron fires'"
     back: "A metaphor; sigmoid and tanh are graded curves."
+  - id: c7
+    front: "The deck's 'When to use TanH?' slide"
+    back: "A copy of the sigmoid slide; tanh outputs (−1, 1), not a probability."

@@ -25,7 +25,7 @@ The deck says an activation function "calculates the output of the node based on
 z = w1*x1 + w2*x2 + ... + wn*xn + b
 ```
 
-Then it applies the **activation function** g to that one number: the output is a = g(z). The weights belong to the first step. The activation function never sees the inputs or the weights separately; it sees only z. In PyTorch the two steps are two separate modules, for example `nn.Linear(3, 4)` followed by `nn.ReLU()`.
+Then it applies the **activation function** g to that one number: the output is a = g(z). The weights belong to the first step. The activation function never sees the inputs or the weights separately; it sees only z. The deck's own diagrams keep the steps apart: each hidden node first gets z1 = w11·x1 + b11, then h1 = σ(z1). In PyTorch the two steps are two separate modules, for example `nn.Linear(3, 4)` followed by `nn.ReLU()`.
 
 ## Why not leave the activation out?
 
@@ -48,7 +48,7 @@ That is the deck's "non-linear transformation" point, made precise. A non-linear
 | sigmoid | σ(z) = 1 / (1 + e^(−z)) | (0, 1) |
 | tanh | (e^z − e^(−z)) / (e^z + e^(−z)) | (−1, 1) |
 
-The deck calls tanh "basically a scaled and shifted sigmoid". That is exactly true:
+The deck calls tanh "basically a scaled and shifted sigmoid", and writes it as 2 / (1 + e^(−2x)) − 1. That is exactly true:
 
 ```text
 tanh(z) = 2·σ(2z) − 1
@@ -70,6 +70,12 @@ The deck mixes hidden-layer and output-layer advice in one list. They are separa
 
 - **Hidden layers**: the activation's job is non-linearity and good gradients. ReLU or a relative.
 - **Output layer**: the activation's job is to put the output in the range the task needs. Sigmoid for one probability (binary or multi-label), softmax for one distribution over classes (lesson 06), and **no activation** for regression, where the output can be any real number.
+
+Three slides need correcting here:
+
+- The "When to use TanH?" slide repeats the sigmoid slide word for word: "used in the last layer for binary classification problems". That fits sigmoid, not tanh. A tanh output lies between −1 and 1, so it is not a probability.
+- The sigmoid slide says it "outputs a probability". It outputs a number between 0 and 1. That number acts as a probability only when training makes it one, for example with a cross-entropy loss.
+- The deck's ReLU worked example applies ReLU at the output node as well: p̂ = max(0, z3). With input 0, the hidden values are h1 = max(0, −0.85) = 0 and h2 = max(0, 0) = 0, so z3 = −16 and p̂ = 0. An output ReLU suits a target that cannot be negative. But every input with z3 < 0 then predicts exactly 0, and the gradient there is zero (lesson 05).
 
 ## Summary
 

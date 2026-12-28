@@ -42,7 +42,7 @@ questions:
   - id: q5
     type: short
     prompt: "Write tanh'(z) in terms of tanh(z)."
-    answer: ["1 - tanh(z)^2", "1 - tanh(z)**2", "1 − tanh(z)²", "1-tanh(z)^2", "1 - tanh^2(z)"]
+    answer: ["1 - tanh(z)^2", "1 - tanh(z)**2", "1 − tanh(z)²", "1-tanh(z)^2", "1 - tanh^2(z)", "1 - tanh(z)²", "1-tanh(z)**2", "1 - tanh²(z)", "1 − tanh²(z)"]
     explain: "Its maximum is 1, at z = 0."
   - id: q6
     type: mcq

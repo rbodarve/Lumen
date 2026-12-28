@@ -36,7 +36,7 @@ questions:
       - "None; the output can be any real number"
       - "Sigmoid, to give a probability of the price"
       - "Softmax, to spread the price over classes"
-      - "ReLU, as the deck recommends for all layers"
+      - "ReLU, the deck's default for hidden layers"
     answer: 0
     explain: "Output activations match the target's range; regression needs no squashing."
   - id: q5

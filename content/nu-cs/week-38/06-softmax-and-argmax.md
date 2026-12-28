@@ -15,7 +15,9 @@ verified: false
 ---
 # Softmax, argmax and output probabilities
 
-The second half of the deck works through a small network with three output classes. Its raw outputs "have a broad range of values that is hard to interpret", so they go to "either an ArgMax layer or a SoftMax layer" before a prediction is made. The worked numbers did not survive in the source text, but the idea is clear, and it is the right question: what should the last layer do with raw scores?
+The second half of the deck works through a small network with three output classes. Its raw outputs "have a broad range of values that is hard to interpret", so they go to "either an ArgMax layer or a SoftMax layer" before a prediction is made. That is the right question: what should the last layer do with raw scores?
+
+The deck's example network has two inputs (0.5 and 0.37), two ReLU hidden units and three outputs. Its raw outputs are dog 1.43, cat −0.4 and rabbit 0.23. Recomputing them from the weights printed on the slides does not give these values, so treat the three scores as given. The deck's softmax of them is 0.69, 0.10 and 0.21. The exact values are 0.684, 0.110 and 0.206, so two of the deck's numbers are rounded the wrong way. The deck's point stands: softmax keeps the order of the scores, and its outputs add up to 1.
 
 ## Logits
 
@@ -25,7 +27,7 @@ The raw outputs of the last linear layer are called **logits**. For three classe
 
 **Argmax** returns the index of the largest logit: here, cat. Written as a vector, it puts 1 at the winner and 0 elsewhere. That is how a trained classifier makes its final prediction.
 
-The deck then says something like "the final output values of cat and rabbit [go] to 0, which we will do when performing backpropagation". Argmax cannot be used in training. Its output does not change at all when a logit changes slightly (unless two logits tie), so its derivative is zero almost everywhere. Backpropagation through argmax delivers no gradient. Training needs a smooth function of the logits.
+In the deck's example, argmax sets dog to 1 and "the final output values of Cat and Rabbit to 0". The deck then names the catch correctly: "we cannot use it to optimize the weights and biases", which is done by backpropagation. Here is why. Its output does not change at all when a logit changes slightly (unless two logits tie), so its derivative is zero almost everywhere. Backpropagation through argmax delivers no gradient. Training needs a smooth function of the logits.
 
 ## Softmax
 

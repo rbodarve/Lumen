@@ -15,7 +15,7 @@ verified: false
 ---
 # Activation gradients: vanishing and dying
 
-The deck gives one rule of thumb: if unsure, use ReLU in hidden layers. It says sigmoid is "sometimes used in hidden layers" and leaves "when to use tanh" blank. The reasons behind the rule are all about gradients. Training by backpropagation multiplies one derivative per layer, so the size of each activation's derivative decides whether the signal survives the trip back through a deep network.
+The deck gives one rule of thumb: if unsure, use ReLU in hidden layers. It says sigmoid is "sometimes used in hidden layers". Its "When to use TanH?" slide only repeats the sigmoid slide (lesson 04). The reasons behind the rule are all about gradients. Training by backpropagation multiplies one derivative per layer, so the size of each activation's derivative decides whether the signal survives the trip back through a deep network.
 
 ## The three derivatives
 
@@ -65,7 +65,7 @@ Its derivative is never zero, so a unit can always recover. Smooth variants such
 
 ## So, when tanh?
 
-The deck leaves this blank. A fair answer: tanh is still the standard choice inside **recurrent** networks such as LSTMs and GRUs, where a bounded, zero-centred value suits the hidden state. It is also a reasonable output activation when the target lies in (−1, 1). For ordinary feed-forward hidden layers, ReLU or a relative is preferred.
+The deck's answer, "the last layer for binary classification", is copied from the sigmoid slide. A fair answer: tanh is still the standard choice inside **recurrent** networks such as LSTMs and GRUs, where a bounded, zero-centred value suits the hidden state. It is also a reasonable output activation when the target lies in (−1, 1). For ordinary feed-forward hidden layers, ReLU or a relative is preferred.
 
 ## Checking derivatives numerically
 
