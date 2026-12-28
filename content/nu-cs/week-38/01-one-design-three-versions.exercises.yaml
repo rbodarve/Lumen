@@ -8,7 +8,7 @@ exercises:
 
       - `"tables_added"`, `"tables_removed"`: sorted lists of table names;
       - `"columns"`: a dict, for each table present in both versions whose columns differ, mapping the table name to
-        `{"added": [...], "removed": [...]}` with sorted lists. Compare names case-insensitively, as MySQL does, and
+        `{"added": [...], "removed": [...]}` with sorted lists. Compare names case-insensitively (MySQL does so for column names, and for table names on Windows), and
         report them in lower case.
     starter: |
       def schema_diff(old, new):

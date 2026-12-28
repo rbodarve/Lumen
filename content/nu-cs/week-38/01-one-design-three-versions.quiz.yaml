@@ -24,7 +24,7 @@ questions:
     prompt: "Which improvements does the built schema (version 2) make over version 1? Select all that apply."
     choices:
       - "Transactions reference games by GameID"
-      - "Passwords are stored as hashes"
+      - "Password columns are now passwordHash"
       - "The redundant SellerID on transactions is gone"
       - "Category and Developer are kept on games"
     answer: [0, 1, 2]
@@ -38,7 +38,7 @@ questions:
       - "MySQL renames columns when it creates a table"
       - "The description refers to a password hint"
     answer: 0
-    explain: "Several descriptions belong to the row above."
+    explain: "Each description belongs to the row above or to a dropped column."
   - id: q5
     type: short
     prompt: "What is the name for keeping the schema in one place and generating documentation from it?"

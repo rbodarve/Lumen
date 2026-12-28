@@ -29,10 +29,11 @@ Section 3.1 is MySQL: backticks around names, `AUTO_INCREMENT`, `UNIQUE KEY name
 | `KEY sellerID (sellerID)` | `CREATE INDEX ... ON gamesinfo(sellerID)` |
 | `decimal(10,2)` | accepted, stored as a number |
 
-The port turns up two errors in the schema itself, before any CRUD runs:
+The port turns up three errors in the schema itself, before any CRUD runs:
 
 - sellerinfo declares `UNIQUE KEY contactNumber (contactNumber)`, but its column is called ContactInfo. MySQL rejects this as an unknown column. Section 3.2.1 calls the column ContactNumber, VARCHAR(15), so the table and its description disagree too.
 - sellerinfo's column lines have stray closing backticks (`` SellerID` int ``), which MySQL also rejects. This may be a copy-and-paste error from the PDF; it is still what the document says.
+- gamesinfo's foreign key line ends with leftover text from an older version: ``ON DELETE CASCADE`sellerinfo` (`SellerID`)``. MySQL rejects the extra tokens as a syntax error.
 
 ## The statements, one by one
 
@@ -48,7 +49,7 @@ With the schema repaired, here is what happens to the statements in section 4:
 | simple SELECTs, the DELETEs, `UPDATE gamesinfo SET Price ...` | run | |
 | the joins, subqueries and aggregates in section 5 | run | they use the version 2 names |
 
-Six of the CRUD statements fail. They were written for an earlier design with a UserType flag and plain columns named Password, GameName and Genre. Section 5 was written later, against the real schema, and works. The pattern is lesson 01's version drift, now measurable.
+Six of the CRUD statements fail. Every failing column (UserType, Password, GameName, Genre, PurchaseDate, TotalAmount) belongs to the in-between schema in the other final file, `InfoMgtFinal.pdf` (lesson 01). Section 5 uses the revised names and works. That file's own section 5 also uses the revised names, so neither file's statements match its own schema. The pattern is lesson 01's version drift, now measurable.
 
 ## Passwords and hashes
 
