@@ -53,7 +53,7 @@ dSSR/dw1 = Σ  dSSR/dŷ · dŷ/dh1 · dh1/dz1 · dz1/dw1
          = Σ  −2(y − ŷ) ·  w3   · σ(z1)   ·   x
 ```
 
-The deck reaches dh1/dz1 with the rules for the natural log and the exponential: the derivative of log(1 + eᶻ) is eᶻ/(1 + eᶻ). That fraction is the sigmoid σ(z). So softplus's slope is the sigmoid, always between 0 and 1.
+The deck reaches dh1/dz1 with the rules for the natural log and the exponential: the derivative of log(1 + eᶻ) is eᶻ/(1 + eᶻ). That fraction is the sigmoid σ(z). So softplus's slope is the sigmoid, always between 0 and 1. The deck's middle step has a slip: it writes 1/(1 + eᶻ) × (1 + eᶻ), which equals 1. The chain rule multiplies by the derivative of the inside, eᶻ, not by the inside itself. The deck's final answer, eᶻ/(1 + eᶻ), is still right.
 
 For the bias b1, the last factor dz1/db1 is 1 instead of x. The second unit's w2 and b2 follow the same pattern with w4 and z2.
 

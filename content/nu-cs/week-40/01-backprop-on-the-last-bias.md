@@ -55,7 +55,7 @@ The second factor is 1 because b3 is added straight to ŷ. With b3 = 0 the slope
 
 ## Step size and repetition
 
-The deck's step size is slope × learning rate. With learning rate 0.1 the step is −1.57, and the new bias is 0 − (−1.57) = 1.57. The predictions become about −1.04, −0.04 and −1.05, and the new slope is −6.26. The steps shrink as the slope flattens near the bottom. The deck stops when the step size is very close to zero; a fixed maximum number of steps is the usual second stop rule.
+The deck's step size is slope × learning rate. With learning rate 0.1 the step is −1.57, and the new bias is 0 − (−1.57) = 1.57. The predictions become about −1.04, −0.04 and −1.05. The deck prints −1.03, −0.03 and −1.04, again from rounded values. The new slope is −6.26, and the next bias is 1.57 + 0.626 ≈ 2.19, as on the deck. The steps shrink as the slope flattens near the bottom. The deck stops when the step size is very close to zero; a fixed maximum number of steps is the usual second stop rule.
 
 Each step removes 60% of the remaining distance, so after about a dozen steps b3 settles at 2.61.
 
