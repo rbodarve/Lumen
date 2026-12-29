@@ -33,14 +33,14 @@ questions:
     type: mcq
     prompt: "POST /api/comments with postId 'abc' (not a valid ObjectId). What happens with Guide 4's code in development?"
     choices:
-      - "Mongoose throws; Express's default handler returns an HTML error with a stack trace"
-      - "A 404 JSON message"
+      - "An HTML error page with a stack trace"
+      - "A 404 JSON message: post not found"
       - "The comment is saved under 'abc'"
-      - "A 401"
+      - "A 401 response asking for a login"
     answer: 0
     explain: "Validate the ID first, as getPostById does."
   - id: q5
     type: short
     prompt: "Which npm package does commentController.js import that the guide's package.json does not list?"
     answer: ["express-async-handler"]
-    explain: "The server fails at startup until it is installed or removed."
+    explain: "The guide installs it in the front-end folder; Node finds it there by searching parent folders, but the backend alone fails at startup."

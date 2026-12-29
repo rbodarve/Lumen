@@ -13,4 +13,4 @@ cards:
     back: "Anyone who reads the code can sign tokens the server accepts. Refuse to start without a real secret instead."
   - id: c5
     front: "Guide 4 imports express-async-handler. What happens with the guide's package.json?"
-    back: "It is not listed, so the server fails at startup with a module-not-found error."
+    back: "It is not listed. It works only because the guide installs it in the parent myblog folder; the backend alone fails at startup with a module-not-found error."

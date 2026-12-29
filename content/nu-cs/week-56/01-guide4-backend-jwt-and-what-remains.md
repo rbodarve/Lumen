@@ -65,7 +65,7 @@ Fixes, in order of value:
 
 ## Code that breaks or misbehaves
 
-- **Missing dependency.** `commentController.js` imports `express-async-handler`, but the guide's `package.json` lists only cors, dotenv, express, jsonwebtoken and mongoose. Copied as written, the server stops at startup with a module-not-found error. Either `npm install express-async-handler` or drop it (Express 5 forwards async errors itself). The `dev` script also uses `nodemon`, which is not listed.
+- **A dependency in the wrong folder.** `commentController.js` imports `express-async-handler`. The guide's first step installs it in `myblog/`, the front-end folder, not in `backend/`, and the backend `package.json` lists only cors, dotenv, express, jsonwebtoken and mongoose. It still works on the student's machine: Node searches `node_modules` in every parent folder, and `backend/` sits inside `myblog/`. Copy the backend anywhere else, or deploy it alone, and it stops at startup with a module-not-found error. Install it in `backend/` so `package.json` records it, or drop it (Express 5 forwards async errors itself). The `dev` script also uses `nodemon`, which is not listed.
 - **Author from the body.** `createPost` reads `author` from `req.body`, so an admin can publish under any name. Use `req.user.username`.
 - **Unchecked post IDs.** `createComment` never checks that `postId` is a valid ID of an existing post. An invalid ID makes Mongoose throw a cast error; with no error handler, Express's default handler answers with an HTML error page that includes the stack trace unless `NODE_ENV=production`. A valid but unknown ID creates a comment on a post that does not exist. `getPostById` shows the right pattern (`mongoose.Types.ObjectId.isValid`, then 404).
 - **Error details.** Every 500 response includes `err.message`.
@@ -78,4 +78,4 @@ Fixes, in order of value:
 - A JWT is signed, not encrypted; the HMAC secret is the whole of its security.
 - Guide 4 moves authorisation to the server: `protect` loads the user from the database, `admin` checks the stored role, comments use `req.user`.
 - Still open: self-registered admins, a published fallback secret, plaintext passwords returned to admins, 30-day unrevocable tokens.
-- Startup and logic bugs: missing `express-async-handler`, author from the body, unchecked post IDs, error details in responses.
+- Fragile setup and logic bugs: `express-async-handler` installed in the front-end folder, author from the body, unchecked post IDs, error details in responses.
