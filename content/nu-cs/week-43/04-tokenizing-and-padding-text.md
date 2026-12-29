@@ -36,7 +36,7 @@ For the notebook's six sentences, the index starts `<OOV>: 1, your: 2, ice: 3, c
 
 - "dog" and "dogs" get different numbers, and so do "ice cream" and "icecream".
 - The apostrophe is not removed, so "isn't" is one word.
-- `num_words=100` does not shorten `word_index`. It only makes `texts_to_sequences` drop words ranked 100 or lower.
+- `num_words=100` does not shorten `word_index`. It only changes `texts_to_sequences`: a word with index 100 or higher becomes the OOV number 1, or is dropped if there is no OOV token.
 
 **Index 0 is never a word.** It is kept for padding. That is why the next-word notebook uses `len(word_index) + 1` as the vocabulary size.
 

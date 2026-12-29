@@ -48,6 +48,14 @@ An average does not change when the words are shuffled. "not good, bad" and "not
 1. **The split is by position.** The first 80% of rows train, the last 20% test, with no shuffling. If the file is ordered, for example Amazon reviews first and Yelp reviews last, the test set comes from a different source. Look at `dataset.head()` and `dataset.tail()`, or shuffle with a fixed seed first.
 2. **The tokenizer is fitted on the training sentences only.** That is correct. Test words it has not seen become OOV, as they would in use.
 
+## What the saved runs show
+
+The notebooks keep their outputs from one run, so you can read the results without the CSV.
+
+**Notebook 04 learned nothing.** From epoch 3 on, training accuracy stays at 0.5229 and validation accuracy at 0.4110. All ten invented reviews get the same score, 0.51732725. The output no longer depends on the input, so the model calls every review positive. Its accuracies are therefore the share of positive labels: 52% in the training rows and 41% in the test rows. Those two shares differ, which is direct evidence that the split by position (item 1 above) gives a test set unlike the training set.
+
+**Notebook 05 learned, then overfitted.** After 30 epochs, training accuracy is 0.908 and validation accuracy 0.742. Over epochs 26 to 30, the training loss falls from 0.26 to 0.24, while the validation loss rises from 0.49 to 0.51. "Everything was cold" and "Everything was green" get the same score to 8 digits, 0.63538325. So their padded inputs must be identical: "cold" and "green" both fell outside the 500-word vocabulary and became OOV.
+
 ## Next-word training pairs
 
 Notebook 06 turns each line into all its prefixes. A line with token numbers [5, 9, 2, 7] gives three examples:

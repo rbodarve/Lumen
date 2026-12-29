@@ -34,9 +34,9 @@ questions:
     prompt: "Why does np.argmax(model.predict(x), verbose=0) fail?"
     choices:
       - "argmax has no verbose argument"
-      - "predict returns a list"
-      - "verbose must be True"
-      - "argmax needs an axis"
+      - "predict returns a Python list"
+      - "verbose must be a boolean value"
+      - "argmax needs an explicit axis"
     answer: 0
     explain: "verbose belongs inside predict(...)."
   - id: q5

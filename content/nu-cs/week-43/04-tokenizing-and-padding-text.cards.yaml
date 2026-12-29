@@ -13,7 +13,7 @@ cards:
     back: "padding='pre' and truncating='pre'; length = longest sequence if no maxlen."
   - id: c5
     front: "Effect of num_words"
-    back: "Sequences keep only the top-ranked words; word_index still lists all words."
+    back: "In sequences, words with index >= num_words become OOV (1), or are dropped without an OOV token; word_index still lists all words."
   - id: c6
     front: "Current Keras replacement for Tokenizer"
     back: "The TextVectorization layer; Keras 3 has no keras.preprocessing.text."

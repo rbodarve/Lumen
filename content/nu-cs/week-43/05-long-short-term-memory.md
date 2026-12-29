@@ -16,7 +16,7 @@ verified: false
 ---
 # Long short-term memory, gate by gate
 
-Both LSTM decks explain the unit in words and pictures. Their equations are images, and the slides on backpropagation through time and RNN limits carry only headings. This lesson writes the unit out in equations and links them to the decks' words.
+Both LSTM decks explain the unit in words and computation diagrams; neither writes the equations. The older deck's slides on backpropagation through time and RNN limits show an unrolled RNN with its weights W_s and W_x, but no explanation. This lesson writes the unit out in equations and links them to the decks' words.
 
 ## Two memories
 
@@ -51,7 +51,14 @@ o = σ(W_o·[h, x] + b_o)        output gate
 h(t) = o·tanh(c(t))            new short-term memory
 ```
 
-The decks' numbers follow these lines. The input stage adds i·g = 0.97 to the kept long-term memory, and the result is 2.96, so the kept part was 1.99. The output stage multiplies o = 0.99 by tanh(c) = 0.99, so the new short-term memory is about 0.98. Note that tanh(2.96) ≈ 0.995, which rounds to 0.99.
+The new deck's worked step follows these lines. Its figures print every weight and bias, with c = 2, h = 1 and x = 1. Recomputed from those weights:
+
+- forget: f = σ(5.95) = 0.997, so the kept memory is 1.99.
+- input: i = σ(4.27) = 0.986 and g = tanh(2.03) = 0.966, so i·g = 0.95.
+- new long-term memory: c = 1.99 + 0.95 = 2.95.
+- output: o = σ(4.78) = 0.992 and tanh(2.95) = 0.995, so h = 0.986.
+
+The deck shows i as "1", adds 0.97 and gets 2.96. It then multiplies the rounded 0.99 by 0.99 and gets 0.98. Both slips come from rounding in the middle of the step. The exact values are 2.95 and 0.99.
 
 **Example.** Set every weight and bias to 0, and start from c = 2 and h = 0. Then f = i = o = σ(0) = 0.5 and g = tanh(0) = 0. The new c is 0.5 × 2 + 0.5 × 0 = 1, and h = 0.5 × tanh(1) ≈ 0.381.
 
