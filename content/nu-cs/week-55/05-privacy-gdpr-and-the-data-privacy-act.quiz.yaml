@@ -13,19 +13,19 @@ questions:
     type: mcq
     prompt: "A data set has names removed but keeps ZIP code, birth date and sex. Why is it not anonymous?"
     choices:
-      - "Those fields together single out most people and can be joined with other data"
-      - "ZIP codes are encrypted"
+      - "Together they single out most people"
+      - "ZIP codes are stored encrypted"
       - "Birth dates are not personal data"
-      - "It is anonymous"
+      - "It is anonymous once names go"
     answer: 0
     explain: "Sweeney estimated about 87% of the U.S. population is unique on those three."
   - id: q3
     type: mcq
     prompt: "Which enforcement tool is most characteristic of the GDPR, compared with the DPA?"
     choices:
-      - "Administrative fines up to 4% of worldwide annual turnover"
-      - "Criminal imprisonment for listed offences"
-      - "No penalties"
+      - "Fines up to 4% of worldwide turnover"
+      - "Prison terms for listed offences"
+      - "No penalties, only warnings"
       - "Mandatory encryption of all data"
     answer: 0
     explain: "The DPA relies more on criminal penalties and NPC orders."

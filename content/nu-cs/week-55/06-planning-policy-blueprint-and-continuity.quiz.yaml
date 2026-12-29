@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Why do many organisations now prefer zero trust over a perimeter model?"
     choices:
-      - "Insiders, cloud services and remote work make location a poor basis for trust"
-      - "Firewalls are illegal"
+      - "Insiders, cloud and remote work undo location"
+      - "Firewalls are now illegal in many countries"
       - "Zero trust needs no authentication"
-      - "Perimeters are too cheap"
+      - "Perimeters are too cheap to be trusted"
     answer: 0
     explain: "Every request is authenticated and authorised, wherever it comes from."
   - id: q5

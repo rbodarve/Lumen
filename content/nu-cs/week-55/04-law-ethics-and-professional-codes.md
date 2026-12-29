@@ -37,7 +37,7 @@ Types of law: **civil** law settles disputes between people and organisations; *
 
 ## The laws you will actually work under
 
-The module surveys U.S., U.K. and Australian laws; its source is a U.S. textbook. For a professional in the Philippines, the core laws are local and the module does not name them:
+The module surveys U.S., U.K. and Australian laws; its source is a U.S. textbook. For a professional in the Philippines, the core laws are local. The module names only the Data Privacy Act, in its privacy section (lesson 05); the other three are not mentioned:
 
 | Law | What it covers |
 |---|---|
