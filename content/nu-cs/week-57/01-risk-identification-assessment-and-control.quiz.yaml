@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Who certifies an organisation against ISO/IEC 27001?"
     choices:
-      - "An accredited independent certification body"
-      - "ISO itself"
-      - "NIST"
-      - "The organisation's own IT staff"
+      - "An accredited, independent certification body"
+      - "ISO itself, through its central office"
+      - "NIST, through its CSF assessment"
+      - "The organisation's own IT security staff"
     answer: 0
     explain: "ISO writes standards; accredited bodies audit and certify."
   - id: q5

@@ -3,40 +3,40 @@ questions:
     type: mcq
     prompt: "Two messages were encrypted with the same one-time pad key. What does subtracting the ciphertexts give?"
     choices:
-      - "The difference of the two plaintexts, with the key cancelled"
-      - "The key"
-      - "Random noise"
-      - "Nothing useful"
+      - "The difference of the two plaintexts; the key cancels"
+      - "The key itself, letter by letter, ready to reuse"
+      - "Random noise, because the key was truly random"
+      - "Nothing useful unless the key length is known"
     answer: 0
     explain: "c1 - c2 = (p1 + k) - (p2 + k) = p1 - p2."
   - id: q2
     type: mcq
     prompt: "What does an HMAC provide?"
     choices:
-      - "Integrity and authenticity for holders of the shared key"
-      - "Confidentiality of the message"
-      - "Access control on the digest"
-      - "Compression"
+      - "Integrity and authenticity for holders of the key"
+      - "Confidentiality of the message against eavesdroppers"
+      - "Access control: only chosen recipients read the digest"
+      - "Compression of the message before it is sent"
     answer: 0
     explain: "It does not hide the message."
   - id: q3
     type: mcq
     prompt: "An attacker can get chosen ciphertexts decrypted and learns from the padding errors. Which attack model, and a famous example?"
     choices:
-      - "Chosen-ciphertext; Bleichenbacher's attack on RSA PKCS#1 v1.5"
-      - "Ciphertext-only; frequency analysis"
-      - "Known-plaintext; linear cryptanalysis"
-      - "Brute force"
+      - "Chosen-ciphertext; Bleichenbacher's RSA padding attack"
+      - "Ciphertext-only; frequency analysis of the padding"
+      - "Known-plaintext; linear cryptanalysis of RSA"
+      - "Brute force over every possible RSA key"
     answer: 0
     explain: "The attacker submits ciphertexts and observes the system's reaction."
   - id: q4
     type: mcq
     prompt: "stegdetect reports nothing for an image. What can you conclude?"
     choices:
-      - "None of its tests for specific tools fired; data may still be hidden"
-      - "The image certainly contains nothing"
-      - "The image is encrypted"
-      - "The image is a PNG"
+      - "Its tests for specific tools did not fire; data may be hidden"
+      - "The image certainly contains no hidden data at all"
+      - "The image is encrypted, so stegdetect cannot read it"
+      - "The image is a PNG, so no tool could hide data in it"
     answer: 0
     explain: "Detectors only find what they test for."
   - id: q5
