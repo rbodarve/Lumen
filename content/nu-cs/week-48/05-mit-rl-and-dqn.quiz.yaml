@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "Why does DQN output one Q-value per action instead of taking the action as an input?"
     choices:
-      - "One forward pass then gives all the Q-values to compare"
-      - "Actions cannot be fed into a network"
-      - "It makes the policy stochastic"
-      - "It removes the need for a target"
+      - "One forward pass gives every Q-value to compare"
+      - "Actions cannot be fed into a network as inputs"
+      - "It makes the learned policy stochastic"
+      - "It removes the need for a target value"
     answer: 0
     explain: "With the action as an input, comparing k actions needs k forward passes."
   - id: q4
     type: mcq
     prompt: "Why can't plain Q-learning steer a car with a continuous steering angle?"
     choices:
-      - "argmax over a continuous action space has no finite list to search"
-      - "Q-values cannot be negative"
-      - "Rewards in driving are continuous"
-      - "Deep networks cannot output angles"
+      - "argmax needs a finite list of actions to search"
+      - "Q-values cannot be negative for steering"
+      - "Rewards in driving are continuous, not discrete"
+      - "Deep networks cannot output angles in radians"
     answer: 0
     explain: "Q-learning acts by max over actions. Policy gradients can output a distribution over a continuous action."
   - id: q5

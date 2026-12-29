@@ -36,7 +36,7 @@ The total reward from time t is R_t = Σ_{i=t}^∞ r_i. Future rewards are usual
 
 R_t = r_t + γ·r_{t+1} + γ²·r_{t+2} + … = Σ_{i=t}^∞ γ^{i−t} r_i.
 
-The lecture's discount slide writes γ^i instead of γ^{i−t}. That is correct only for t = 0. For later t, every term gets an extra factor γ^t. With four rewards of 1 and γ = 0.9, the correct return from t = 2 is 1 + 0.9 = 1.9. The slide's version gives 0.81 + 0.729 = 1.539. The very next slide uses the correct expansion, so the slides contradict each other. The reward that arrives now always has weight 1.
+The lecture's discount slide writes γ^i instead of γ^{i−t}. That is correct only for t = 0. For later t, every term gets an extra factor γ^t. With four rewards of 1 and γ = 0.9, the correct return from t = 2 is 1 + 0.9 = 1.9. The slide's version gives 0.81 + 0.729 = 1.539. The expansion slide repeats the slip (γ^t r_t + γ^{t+1} r_{t+1} + …), but the Q-function slide right after it writes the correct r_t + γ·r_{t+1} + γ²·r_{t+2} + …, so the slides contradict each other. The reward that arrives now always has weight 1.
 
 The slide also says 0 < γ < 1. For episodes with a fixed end, γ = 1 is fine; γ < 1 is needed only to keep infinite sums finite.
 

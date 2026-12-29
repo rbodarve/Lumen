@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "Why does the lecture's driving agent train in the VISTA simulator?"
     choices:
-      - "Each training episode runs until termination, and in a real car that means a crash"
-      - "Real cameras cannot be used with neural networks"
-      - "Policy gradients only work on simulated data"
-      - "Simulation removes the need for rewards"
+      - "Episodes run until termination: in a real car, a crash"
+      - "Real camera images are too noisy for neural networks"
+      - "Policy gradients only converge on simulated data"
+      - "Simulation removes the need to define a reward"
     answer: 0
     explain: "The algorithm learns from failures. A data-driven simulator lets it fail safely."
   - id: q4
     type: mcq
     prompt: "What does AlphaZero leave out compared with AlphaGo?"
     choices:
-      - "The supervised stage on human expert games"
-      - "The value network"
-      - "Self-play"
-      - "Neural networks"
+      - "Learning from human expert games"
+      - "The value network that judges positions"
+      - "Self-play against earlier versions"
+      - "Neural networks; it uses only tree search"
     answer: 0
     explain: "AlphaZero starts from random play and learns from self-play alone."
   - id: q5

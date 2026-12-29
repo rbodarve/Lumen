@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "What lets CycleGAN learn horse → zebra without paired images?"
     choices:
-      - "A cycle-consistency loss: F(G(x)) should give back x"
-      - "A larger discriminator"
-      - "A conditional label for each image"
-      - "Progressive growing"
+      - "A cycle loss: F(G(x)) should give back x"
+      - "A larger discriminator on the zebra side"
+      - "A conditional label for each horse photo"
+      - "Progressive growing from 4×4 to 1024×1024"
     answer: 0
     explain: "Without it, G could map every horse to the same zebra and still fool D_Y. The slide omits this loss."
   - id: q5
