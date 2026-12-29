@@ -103,7 +103,7 @@ All gradients above match a numerical check, (L(w + h) − L(w − h)) / 2h with
 
 ## The project draft and the rubric
 
-The week 9 draft proposes a violence detector that runs a ResNet-50 on each frame and feeds the frame features to an LSTM. It plans to use the Hockey Fight and Violent-Flows datasets, with 30 frames per clip at 224×224 pixels. Training would use binary cross-entropy and Adam at learning rate 0.0001, with batch 16, dropout and early stopping. The draft has no results yet, and its citations are still "[?]" placeholders.
+The week 9 draft proposes a violence detector that runs a ResNet-50 on each frame and feeds the frame features to an LSTM. It plans to use the Hockey Fight and Violent-Flows datasets, with 30 frames per clip at 224×224 pixels. Training would use binary cross-entropy and Adam at learning rate 0.0001, with batch 16, dropout and early stopping. The draft has no results yet, although its abstract already says the method "demonstrates promising accuracy". Its citations are still "[?]" placeholders.
 
 The rubric asks for more than a model. The project must use TensorFlow, include a prototype app, and come with a paper in IEEE format. The paper needs at least 5–6 pages, 2 figures and 3 references. Its "Completeness" criterion lists what the paper must report:
 

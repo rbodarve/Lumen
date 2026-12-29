@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "A network reaches 100% training accuracy on labels that were replaced at random. What does this show?"
     choices:
-      - "The network can memorize any labelling, so training accuracy alone says nothing about generalization"
-      - "The random labels contained a hidden pattern"
-      - "The network is too small for the task"
-      - "Test accuracy will also be 100%"
+      - "It can memorize any labels, so training accuracy proves nothing"
+      - "The random labels still held a hidden real pattern after all"
+      - "The network is too small for the real task"
+      - "Test accuracy will also be 100% on new images"
     answer: 0
     explain: "In Zhang et al.'s experiment, test accuracy falls toward chance while training accuracy stays at 100%. Only held-out data shows learning."
   - id: q2
@@ -33,7 +33,7 @@ questions:
     type: mcq
     prompt: "What is a large language model trained to do?"
     choices:
-      - "Predict the next token given the tokens before it, with a cross-entropy loss"
+      - "Predict each next token, with a cross-entropy loss"
       - "Classify whole documents into labelled topics"
       - "Reconstruct its input through a bottleneck"
       - "Remove noise from a corrupted sentence in T steps"

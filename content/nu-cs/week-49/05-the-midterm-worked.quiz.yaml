@@ -13,10 +13,10 @@ questions:
     type: mcq
     prompt: "The bias b2 feeds both output neurons. What is ∂L/∂b2?"
     choices:
-      - "δ3 + δ4, the sum of both output δs"
-      - "δ3 only"
-      - "The mean of δ3 and δ4"
-      - "δ3·δ4"
+      - "δ3 + δ4, the sum of both δs"
+      - "δ3 only, from the first output"
+      - "(δ3 + δ4)/2, the mean of both δs"
+      - "δ3·δ4, the product of both δs"
     answer: 0
     explain: "A parameter used in two places collects a gradient from each use. Here: 0.274850 + (−0.079278) = 0.195572."
   - id: q3
@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Why are the input-layer gradients (∂L/∂w1 = 0.000895) so much smaller than the output-layer ones (∂L/∂w5 = 0.163)?"
     choices:
-      - "Each σ′ is at most 0.25 and the inputs are small, so the chain rule multiplies by small factors"
+      - "Each σ′ is at most 0.25 and the inputs are small"
       - "The learning rate is applied twice to the input layer"
-      - "The input layer has fewer weights"
-      - "Biases absorb most of the gradient"
+      - "The input layer has fewer weights than the output"
+      - "The shared biases absorb most of the gradient"
     answer: 0
     explain: "The gradient passes through another σ′ ≤ 0.25 and is then multiplied by x1 = 0.05. This is vanishing gradients on a small scale."
   - id: q5

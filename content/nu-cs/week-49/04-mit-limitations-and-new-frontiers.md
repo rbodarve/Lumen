@@ -19,7 +19,7 @@ The last MIT lecture has two halves. The first half lists what deep networks can
 
 ## Power and its two caveats
 
-The lecture opens with the universal approximation theorem (p.10, Hornik et al. 1989). A feedforward network with one hidden layer can approximate any continuous function to any precision. The slide adds two caveats at once:
+The lecture opens with the universal approximation theorem (p.11, Hornik et al. 1989). A feedforward network with one hidden layer can approximate any continuous function to any precision. The slide adds two caveats at once:
 
 1. The number of hidden units needed may be infeasibly large.
 2. The theorem says nothing about generalization. A network that fits the training points can still fail between and beyond them.
@@ -51,7 +51,7 @@ Page 33 shows a temple photo classified "temple, 97%". After a small, invisible 
 
 The last slide frame says "fix your weights θ", while the formula above it writes W. Both letters mean the same weights.
 
-The slide's rule is a plain gradient-ascent step. The method it cites (Goodfellow et al., 2014) is the **fast gradient sign method (FGSM)**: x_adv = x + ε·sign(∂J/∂x). Taking the sign moves every input value by exactly ε. The perturbation is therefore bounded per pixel, which is what keeps it invisible. A plain gradient step can move one pixel a lot and others hardly at all.
+The slide's rule is a plain gradient-ascent step. The slide cites "Goodfellow+ NIPS 2014", which is the venue of the GAN paper (week 48, lesson 4); the adversarial method comes from Goodfellow, Shlens and Szegedy (ICLR 2015). It is the **fast gradient sign method (FGSM)**: x_adv = x + ε·sign(∂J/∂x). Taking the sign moves every input value by exactly ε. The perturbation is therefore bounded per pixel, which is what keeps it invisible. A plain gradient step can move one pixel a lot and others hardly at all.
 
 **Worked example.** Take logistic regression with w = (2, −1), b = 0, input x = (0.5, 0.5) and true label y = 1.
 

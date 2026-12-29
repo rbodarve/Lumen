@@ -85,6 +85,7 @@ The paper should report n, and ideally a mean and spread over three seeds.
 ## Claims that the paper's own text contradicts
 
 - **"Identical settings."** The methodology says all variants were trained "under identical settings" for a fair comparison. Table I shows they were not. Batch size is 16, 8, 4 and 8. Epochs are 50, 30, 20 and 30. The base model uses 224×224 input and L2 = 0.0005; the others use 128×128 and L2 = 0.001.
+- **Epochs.** Table I lists 50, 30, 20 and 30 epochs, but the x-axes of Figs. 2–6 end after about 8 to 13 epochs. The paper never mentions early stopping, so a reader cannot tell how long each model actually trained.
 - **Base model input size.** Table I trains the base model at 224×224, but the app feeds 128×128 frames. If the deployed base model sees smaller frames than it was trained on, its accuracy on the phone is unknown.
 - **The abstract describes the wrong project.** The abstract and index terms still describe a CNN + LSTM evaluated "on benchmark datasets", which is the draft's plan. The objectives promise the Hockey Fight and Violent-Flows datasets and comparisons with handcrafted-feature baselines. The experiments use one Kaggle dataset, MobileNetV2 heads and no baseline of that kind.
 
@@ -97,7 +98,7 @@ Compare with the checklist in lesson 5:
 | class distribution and exploratory analysis | no |
 | how the data were split; a test set | no; validation only |
 | parameter count of each model | no |
-| precision, recall, F1, confusion matrix | no; accuracy and loss only |
+| final precision, recall, F1, confusion matrix | no; Figs. 4–6 plot precision and recall per epoch, but Table II reports only accuracy and loss |
 | training curves | yes (v3 onwards) |
 | effect of each technique (dropout, L2, early stopping) | no ablation |
 | prototype | yes; but no measured speed (FPS) or model size |
