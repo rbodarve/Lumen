@@ -23,10 +23,10 @@ questions:
     type: mcq
     prompt: "The deck says a Transformer needs a constant number of steps for any sentence. What still grows with the length N?"
     choices:
-      - "The work per layer (about N²) and the steps to generate N tokens"
-      - "Nothing; everything is constant"
-      - "Only the number of layers"
-      - "The size of the vocabulary"
+      - "Work per layer (N²) and steps to generate N tokens"
+      - "Nothing; every cost stays constant in N"
+      - "Only the number of layers, which grows with N"
+      - "The size of the vocabulary, as N words are added"
     answer: 0
     explain: "Constant sequential steps for reading; not constant cost, and not for generation."
   - id: q4

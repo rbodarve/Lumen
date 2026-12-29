@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Why did the original paper choose sinusoidal positions over learned ones?"
     choices:
-      - "Similar results, and they may extend to longer sentences than seen in training"
-      - "Learned embeddings failed to train"
-      - "Sinusoids gave much higher BLEU"
-      - "Learned embeddings need a GPU"
+      - "Similar results; may extend to longer inputs"
+      - "Learned embeddings failed to train at all"
+      - "Sinusoids gave a much higher BLEU score"
+      - "Learned embeddings need a GPU to train"
     answer: 0
     explain: "The paper reports nearly identical results for both."
   - id: q5

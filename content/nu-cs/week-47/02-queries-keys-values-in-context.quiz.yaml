@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "What goes wrong if W_Q = W_K = identity?"
     choices:
-      - "Scores become symmetric, and tokens tend to match themselves strongly"
-      - "The softmax no longer sums to 1"
-      - "The model cannot be trained"
-      - "Nothing; it is the standard choice"
+      - "Scores turn symmetric; tokens favour themselves"
+      - "The softmax weights no longer sum to 1"
+      - "The model cannot be trained by gradients"
+      - "Nothing; identity is the standard choice"
     answer: 0
     explain: "x · y ≤ |x|·|y|, so only a longer vector can outscore x · x."
   - id: q4
     type: mcq
     prompt: "What does a contextual representation mean?"
     choices:
-      - "A word's vector depends on the other words in its sentence"
-      - "A word has one fixed vector"
-      - "The vector holds the word's position"
-      - "The vector is the one-hot encoding"
+      - "Its vector depends on the other words"
+      - "A word has one fixed vector in all sentences"
+      - "The vector holds only the word's position"
+      - "The vector is the word's one-hot encoding"
     answer: 0
     explain: "Week 44's embeddings were static; self-attention makes them contextual."
   - id: q5
