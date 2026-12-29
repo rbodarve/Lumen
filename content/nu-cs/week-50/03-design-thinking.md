@@ -29,6 +29,8 @@ The deck names four core principles: **empathy, collaboration, iteration and cre
 
 Problem-focused is the key change. Traditional design starts from a solution ("we will build a dashboard") and refines it. Design thinking first asks whether the problem has been understood correctly.
 
+The deck's own definition slide calls design thinking "a solution-based approach", which seems to clash with this table. The two slides use "solution" in different senses. The definition means that design thinking aims at a workable solution. The table means that traditional design starts from a solution fixed in advance.
+
 ## The five phases
 
 ```

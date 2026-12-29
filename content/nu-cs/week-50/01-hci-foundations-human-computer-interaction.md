@@ -140,7 +140,7 @@ WCAG level AA asks for at least **4.5** for normal text and 3 for large text.
 | blue #0000FF on white | 8.59 | yes |
 | grey #767676 on white | 4.54 | yes |
 | grey #777777 on white | 4.48 | no, by a hair |
-| pure red on green #008000 | 1.29 | no |
+| pure red on green #008000 | 1.28 | no |
 
 The red-on-green row explains the deck's colour-blindness warning. The two colours differ in hue but have almost the same luminance. A reader who cannot tell red from green sees almost no difference. Never let colour be the only signal. Add an icon, a word or a shape.
 

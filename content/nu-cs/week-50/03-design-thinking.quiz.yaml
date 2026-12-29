@@ -3,40 +3,40 @@ questions:
     type: mcq
     prompt: "Which pair contrasts traditional design with design thinking correctly?"
     choices:
-      - "Solution-focused and expert-driven vs problem-focused and user-centred"
-      - "Software-based vs paper-based"
-      - "Cheap vs expensive"
-      - "Team-based vs individual"
+      - "Solution-focused, expert-driven vs problem-focused, user-centred"
+      - "Software-based and digital vs paper-based and manual"
+      - "Cheap and fast vs expensive and slow, in every project"
+      - "Team-based and creative vs individual and analytical"
     answer: 0
     explain: "Traditional design is linear, solution-focused and expert-driven. Design thinking is iterative, problem-focused and user-centred."
   - id: q2
     type: mcq
     prompt: "Which is a proper Define-phase problem statement?"
     choices:
-      - "A tenant who shares one meter needs to see their own share of the bill, because they are charged for flatmates' use"
-      - "Our app needs a chart of daily usage"
-      - "Users want a better app"
-      - "Build a dashboard with five widgets"
+      - "A tenant sharing a meter needs their own share, as they pay for others"
+      - "Our app needs a chart of daily electricity usage per home"
+      - "Users want a better and faster app for their electricity"
+      - "Build a dashboard with five widgets for tenants and owners"
     answer: 0
     explain: "A point-of-view statement names a user, a need and an insight. It names no feature."
   - id: q3
     type: mcq
     prompt: "Why rank pain points by distinct users rather than by number of notes?"
     choices:
-      - "One talkative user can produce many notes about one complaint"
-      - "Notes are harder to count"
-      - "Distinct users are always more than notes"
-      - "The deck requires alphabetical order"
+      - "One talkative user can write many notes on one complaint"
+      - "Notes are harder to count than users in a big study"
+      - "Distinct users always outnumber the notes they write"
+      - "The deck requires sorting the tags in alphabetical order"
     answer: 0
     explain: "Breadth of evidence matters: five users mentioning a problem once beat one user mentioning it ten times."
   - id: q4
     type: mcq
     prompt: "With L = 0.31, five users find about 84% of problems. What does this suggest?"
     choices:
-      - "Run several small rounds of about five users, fixing problems in between"
-      - "Five users always find every problem"
-      - "One round of 50 users is always best"
-      - "Testing is unnecessary after the prototype phase"
+      - "Run small rounds of about five users, fixing problems between"
+      - "Five users always find every problem in any product"
+      - "One single round of 50 users is always the best plan"
+      - "Testing is unnecessary once the prototype phase is over"
     answer: 0
     explain: "The curve flattens quickly, so later users mostly repeat known problems. Iterating finds the problems hidden behind the first ones."
   - id: q5

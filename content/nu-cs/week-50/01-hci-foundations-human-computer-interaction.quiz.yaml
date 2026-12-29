@@ -13,30 +13,30 @@ questions:
     type: mcq
     prompt: "Why does the lesson say 'recognition beats recall'?"
     choices:
-      - "Working memory holds only a few items, so showing options is easier than making people remember them"
-      - "Long-term memory is too small to hold commands"
-      - "Sensory memory lasts for hours"
-      - "Users prefer typing commands to clicking"
+      - "Working memory holds few items; seeing beats remembering"
+      - "Long-term memory is too small to hold all commands"
+      - "Sensory memory lasts for hours, so recall is slow"
+      - "Users prefer typing commands to clicking on options"
     answer: 0
     explain: "Working memory is small and short-lived. A visible menu asks the user to recognize, not to recall."
   - id: q3
     type: mcq
     prompt: "In the interaction model, which is the task?"
     choices:
-      - "Reading the meter and entering the value in the app"
-      - "Home electricity use"
-      - "Lowering the monthly bill"
-      - "The phone's screen"
+      - "Reading the meter and entering the value"
+      - "Home electricity use as an area of work"
+      - "Lowering the monthly electricity bill"
+      - "The phone screen that shows the app"
     answer: 0
     explain: "Domain = home electricity use, goal = lower the bill, task = the steps taken to get there."
   - id: q4
     type: mcq
     prompt: "Pure red on #008000 green has a contrast ratio of about 1.3. What does that mean for a red/green status indicator?"
     choices:
-      - "Readers who cannot tell red from green see almost no difference; add an icon or a word"
-      - "It passes WCAG AA, so it is fine"
-      - "Red and green have very different luminance"
-      - "Only large text is affected"
+      - "Red-green colour-blind readers see no difference; add an icon"
+      - "It passes WCAG AA, so it is fine for all readers"
+      - "Red and green have very different luminance values"
+      - "Only large text is affected; small icons are fine"
     answer: 0
     explain: "The colours differ in hue but barely in luminance. Colour must never be the only signal."
   - id: q5
