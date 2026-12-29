@@ -13,30 +13,30 @@ questions:
     type: mcq
     prompt: "The draft deck showed seven charts and a findings slide. What was its main weakness?"
     choices:
-      - "No numbers supported the stated findings"
-      - "Too many tables"
+      - "No test results backed the findings"
+      - "Too many tables of summary numbers"
       - "It used non-parametric tests"
-      - "It had a limitations slide"
+      - "It spent a slide on limitations"
     answer: 0
     explain: "The final deck added means, U statistics and effect sizes."
   - id: q3
     type: mcq
     prompt: "RQ4 compared CV 42.73% (KDA) with 23.55% (GPM). What may the slide claim?"
     choices:
-      - "KDA varied more than GPM in these data; no test was run"
+      - "KDA varied more than GPM here; untested"
       - "H0 was rejected at alpha = 0.05"
-      - "KDA causes variability in GPM"
-      - "GPM is more important than KDA"
+      - "KDA causes the variability in GPM"
+      - "GPM matters more to winning than KDA"
     answer: 0
     explain: "Rejecting H0 needs a test or interval, such as a bootstrap CI of the CV ratio."
   - id: q4
     type: mcq
     prompt: "A bootstrap 95% CI for CV(KDA)/CV(GPM) runs from 1.6 to 2.9. What does it suggest?"
     choices:
-      - "KDA's relative variability is reliably higher than GPM's"
-      - "The two are equally variable"
+      - "KDA's relative spread is reliably higher"
+      - "The two metrics are equally variable"
       - "The CI is invalid because it excludes 1"
-      - "KDA is less variable"
+      - "KDA is the less variable of the two"
     answer: 0
     explain: "The whole interval lies above 1."
   - id: q5

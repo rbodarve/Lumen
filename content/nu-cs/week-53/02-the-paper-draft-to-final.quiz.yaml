@@ -3,9 +3,9 @@ questions:
     type: mcq
     prompt: "The abstract reports win-KDA correlation r = 0.564 next to Cohen's d = 1.351 (51 wins, 48 losses). What does a reviewer conclude?"
     choices:
-      - "The r is the same comparison as d in another unit, not separate evidence"
-      - "The two numbers contradict each other"
-      - "r = 0.564 is evidence of causation"
+      - "r restates d in another unit; no new evidence"
+      - "The two numbers contradict one another"
+      - "r = 0.564 is evidence of a causal effect"
       - "d must be wrong because it is larger than 1"
     answer: 0
     explain: "d = 1.351 converts to a point-biserial r of 0.564 with these group sizes."
@@ -13,7 +13,7 @@ questions:
     type: mcq
     prompt: "Why did the final version switch to Mann-Whitney U and Spearman correlation?"
     choices:
-      - "KDA is right-skewed, so rank-based methods fit better"
+      - "KDA is right-skewed, so ranks fit better"
       - "t-tests cannot handle 99 observations"
       - "Spearman always gives larger correlations"
       - "IEEE format requires non-parametric tests"
@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "The methods say the participant gave informed consent, but the code picked the first public player passing a filter. What should change?"
     choices:
-      - "The methods must describe what the code did, and the consent claim must be justified or removed"
+      - "Describe what the code did; justify or drop consent"
       - "Nothing; consent statements are standard text"
       - "Delete the retrieval code from the submission"
-      - "Add more players"
+      - "Add more players until consent is likely"
     answer: 0
     explain: "A methods section is a factual record of how the data were obtained."
   - id: q4
     type: mcq
     prompt: "Dropping the one-match week lowers the GPM CV from 23.55% to 17.16%, but KDA still varies most. How should the paper use this?"
     choices:
-      - "Report it as a robustness check that supports the ranking"
-      - "Hide it, because the numbers changed"
+      - "Report it as a robustness check of the ranking"
+      - "Hide it, because the numbers have changed"
       - "Replace all results with the new numbers without comment"
-      - "Conclude that CV is meaningless"
+      - "Conclude that CV is a meaningless measure"
     answer: 0
     explain: "A conclusion that survives reasonable changes in the analysis is stronger; say so."
   - id: q5

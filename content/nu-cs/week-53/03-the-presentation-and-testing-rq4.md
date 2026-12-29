@@ -21,11 +21,11 @@ verified: false
 |---|---|---|
 | Opening | "Study introduction" bullets | Dota 2 and the MOBA genre |
 | Questions | objectives as bullets | four research questions, each with full H₀ and H₁ |
-| Methods | one slide | six slides: participant, variables, tools, definitions, cleaning, analysis |
-| Results | seven charts, no numbers | tables of means, U tests and effect sizes, charts per question |
+| Methods | one slide | five slides: participant and variables, data logging and tools, definitions, cleaning, analysis |
+| Results | seven charts; only the heatmap shows numbers, and no test results | tables of means, U tests and effect sizes, charts per question |
 | Findings | "KDA is the strongest differentiator" | "null hypothesis rejected" for all four questions |
 
-The final deck fixes the draft's biggest gap: the draft showed charts and stated findings but gave no numbers to support them. The final deck adds the evidence. It also adds a lot of paper text, and that creates new problems.
+The final deck fixes the draft's biggest gap: the draft showed charts and stated findings but gave no test results to support them. The final deck adds the evidence. It also adds a lot of paper text, and that creates new problems.
 
 ## One message per slide
 
@@ -33,7 +33,7 @@ A slide is read in a few seconds while someone talks. Three habits help:
 
 1. **Assertion titles.** Replace a topic title with the finding. "RQ1: Does combat efficiency (KDA) significantly differ between wins and losses?" becomes **"Wins have 2.2 times the KDA of losses (4.58 vs 2.05)"** (4.58 / 2.05 = 2.23 [ran]). The audience gets the answer even if it misses the chart.
 2. **The few numbers that matter, large.** Slide 14 shows two tables as dark screenshots from a notebook, with small grey text. Retype the key row in the slide's own font: KDA, U = 2153.5, p < 0.001, r = 0.76.
-3. **Methods in one slide.** Six slides of variables, tool versions and definitions read like the paper. Keep one slide (data, n = 99, tests used) and put the rest in a backup slide for questions.
+3. **Methods in one slide.** Five slides of variables, tool versions and definitions read like the paper. Keep one slide (data, n = 99, tests used) and put the rest in a backup slide for questions.
 
 The full H₀/H₁ text for four questions fills a slide nobody can read aloud. State each question once; the hypotheses can go in the paper.
 

@@ -50,7 +50,7 @@ The numbers are internally consistent. That is worth knowing before raising othe
 
 ## Where the parts disagree
 
-1. **The abstract was not updated.** The final paper's methods and results use Mann-Whitney and Spearman. Its abstract still reports t-tests and Pearson r = 0.564. A reader of the abstract alone gets the old analysis. Rewrite the abstract last, from the final results.
+1. **The abstract was not updated.** The final paper's methods and results use Mann-Whitney and Spearman. Its abstract still reports t-tests and Pearson r = 0.564. A reader of the abstract alone gets the old analysis. The conclusion has the same leftover in a worse form: it calls 0.564, 0.280 and 0.262 Spearman ρ values. The results section gives the real Spearman values, ρ = 0.66, 0.29 and 0.26, and these follow from the paper's own U values (0.657, 0.285 and 0.264 [ran]). So the conclusion reports the old Pearson numbers under a new label. Rewrite the abstract and the conclusion last, from the final results.
 2. **"One week" remains.** Objective 1 in the draft and the related-work paragraph in both versions speak of "a week of match data". The data cover 12 weeks.
 3. **The participant.** Both versions say the participant "provided informed consent" and was anonymised. The retrieval code (lesson 01) selected the first stranger from public matches who met a playtime rule, and printed the profile. The methods must describe what the code did. If consent was obtained after selection, say how. If not, remove the claim and describe the data as public match records with the player anonymised in all materials.
 4. **The limitations assume a student.** "Academic workload, stress and fatigue" fits a known participant, not an anonymous player chosen by a script.

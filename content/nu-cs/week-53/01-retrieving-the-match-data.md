@@ -79,7 +79,7 @@ For a reproducible project, also save:
 
 Two more issues:
 
-- **The player is identified in the code.** The account ID is typed into a cell, and the profile URL is printed. The paper says the player was anonymised. Code handed in with a paper is part of the paper: replace the ID with a placeholder, or keep it in a private file.
+- **The player is identified in the saved outputs.** The search finds the account ID, then prints it and the profile URL, and the ID names the output folder and files. The preprocessing notebook shows it about 30 more times. The paper says the player was anonymised. Code handed in with a paper is part of the paper: clear the outputs, or replace the ID with a placeholder before you hand it in.
 - **The `.py` exports are not scripts.** `Datasci_Analysis.py` and `datasci_preprocessing.py` are notebook exports. They keep the `In[81]` markers, call `display()` 17 and 8 times, and the preprocessing file imports `google.colab`. Run as `python file.py`, they stop with an error. Move the steps into functions in a real module, or hand in the notebooks.
 
 ## Summary
@@ -87,4 +87,4 @@ Two more issues:
 - Rate-limit politely, but cap retries, set a timeout, and separate errors from rejections.
 - The player was chosen for steady weekly playtime, then studied for consistency: selection on the outcome. Write the selection into the methods.
 - 83 days give 12 study weeks; calendar weeks give 13 groups because the start is a Sunday. Use one definition and UTC.
-- Save raw JSON and a search log; keep account IDs out of submitted code.
+- Save raw JSON and a search log; keep account IDs out of submitted code and its outputs.
