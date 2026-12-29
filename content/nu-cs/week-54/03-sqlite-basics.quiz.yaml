@@ -3,9 +3,9 @@ questions:
     type: mcq
     prompt: "Why does the slides' CREATE TABLE TEACHERS fail?"
     choices:
-      - "There is a comma after the last column definition"
+      - "A comma follows the last column"
       - "INT is not a valid SQLite type"
-      - "Table names must be lowercase"
+      - "Table names must be in lowercase"
       - "PRIMARY KEY needs AUTOINCREMENT"
     answer: 0
     explain: "SQLite reports near \")\": syntax error."
@@ -13,10 +13,10 @@ questions:
     type: mcq
     prompt: "A column is declared ID INT. You insert the text 'abc' into it (no STRICT). What happens?"
     choices:
-      - "SQLite stores the text; the declared type is only an affinity"
-      - "SQLite raises a type error"
-      - "SQLite stores 0"
-      - "SQLite stores NULL"
+      - "It stores the text; INT is only an affinity"
+      - "SQLite raises a type mismatch error"
+      - "SQLite converts it and stores 0"
+      - "SQLite silently stores NULL instead"
     answer: 0
     explain: "Type affinity converts when it can ('7' becomes 7) and otherwise keeps the value; STRICT tables reject it."
   - id: q3

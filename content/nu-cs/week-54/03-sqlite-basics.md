@@ -100,7 +100,7 @@ An app searches teachers by a name the user typed. Building the SQL by joining s
 sql = f"SELECT * FROM teachers WHERE name = '{name}'"
 ```
 
-If the user types `x' OR '1'='1`, the query returns every row: 7 rows instead of 0 in the test [ran]. This is SQL injection. With a parameter, the value is never read as SQL:
+If the user types `x' OR '1'='1`, the query returns every row: all 5 rows of the TEACHERS table instead of 0 [ran]. This is SQL injection. With a parameter, the value is never read as SQL:
 
 ```python
 conn.execute("SELECT * FROM teachers WHERE name = ?", (name,))   # 0 rows [ran]

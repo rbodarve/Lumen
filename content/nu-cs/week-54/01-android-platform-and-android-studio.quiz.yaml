@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Which statement about current Android development is accurate?"
     choices:
-      - "Kotlin is Google's preferred language, but Java apps with XML layouts still work"
-      - "Java is no longer supported on Android"
+      - "Kotlin is preferred; Java with XML still works"
+      - "Java is no longer supported for new apps"
       - "XML layouts were removed in Android 14"
-      - "Android Studio only supports Groovy build files"
+      - "Android Studio accepts only Groovy build files"
     answer: 0
     explain: "Kotlin has been preferred since 2019; Compose is the modern UI toolkit; Java and XML remain supported."
   - id: q5
