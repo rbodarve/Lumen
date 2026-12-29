@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "The paper reads feature weights 'rather than the accuracy of the classification'. What is the risk?"
     choices:
-      - "If the models predict no better than chance, the weights describe noise"
+      - "A chance-level model has weights that are noise"
       - "Accuracy is not defined for logistic regression"
       - "Weights are always more reliable than accuracy"
-      - "There is no risk with 138 students"
+      - "There is no risk with 138 students in the data"
     answer: 0
     explain: "Report cross-validated accuracy or AUC first; only a model that predicts deserves interpretation."
   - id: q2
@@ -23,10 +23,10 @@ questions:
     type: mcq
     prompt: "188 students started and 138 finished. Why does a reviewer care?"
     choices:
-      - "If those who left differ, the results describe only the completers"
-      - "138 is too small for any analysis"
-      - "Attrition makes GPA undefined"
-      - "It does not matter for prediction"
+      - "If leavers differ, results fit only completers"
+      - "138 is too small for any kind of analysis"
+      - "Attrition makes the GPA label undefined"
+      - "It does not matter for prediction tasks"
     answer: 0
     explain: "26.6% attrition can bias the sample, for example toward less stressed students."
   - id: q4

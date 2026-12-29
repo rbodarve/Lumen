@@ -25,7 +25,7 @@ The study has a real business question, data collected for it, and a clear recom
 
 - **A one-paragraph abstract on slide 3.** Question, data, methods, findings and implication in five sentences. The audience knows the story before the charts.
 - **Objectives that map to tests.** "Determine whether mean profit differs significantly among dish categories" leads straight to the ANOVA slide.
-- **A results slide that states the decision.** "F = 57.27, p < 0.001. Reject H₀ → mean profits significantly differ across categories", followed by the ranking: fish highest, then vegetable and soup, pork, and chicken lowest.
+- **A results slide that states the decision.** "F = 57.27, p < 0.001. Reject H₀ → mean profits significantly differ across categories", followed by a ranking: fish highest, then vegetable and soup, pork, and chicken lowest. The ranking slide leaves out beef, which slide 14 puts third (mean profit: fish 365, vegetable 251, beef 240, soup 110, pork 63, chicken −22). Check a summary slide against its own chart.
 - **A synthesis slide** that turns results into actions: prioritise fish and vegetable dishes, control chicken, keep soup.
 - **Charts sorted by value with labels on the bars.** Slide 15 ranks mean waste rate by dish type, from chicken (0.149, about 15%) to soup (0).
 
@@ -66,7 +66,7 @@ A small wording point: the slides write H₁ as "significant linear correlation 
 
 The abstract says a "moderate negative correlation between waste rate and profit confirms that overproduction reduces earnings". Slide 20 shows the scatter: waste rate against profit, coloured by dish type, with r = −0.34.
 
-The colours tell a second story. The chicken points sit together at high waste (about 0.2 to 0.25) and low or negative profit. Fish points stay high in profit across waste rates from 0 to about 0.15. Much of the overall negative slope may come from the gap **between** chicken and the other dishes, not from waste lowering profit **within** a dish.
+The colours tell a second story. The chicken points sit together at high waste (about 0.15 to 0.22) and low or negative profit. Fish points stay high in profit across waste rates from 0 to about 0.15. Much of the overall negative slope may come from the gap **between** chicken and the other dishes, not from waste lowering profit **within** a dish.
 
 Two checks separate the two stories:
 

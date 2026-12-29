@@ -3,29 +3,29 @@ questions:
     type: mcq
     prompt: "Waste rate = unsold / prepared, and prepared is 10-15. Waste rate and unsold have r = 0.995. What is this?"
     choices:
-      - "A correlation that holds by construction, not a finding"
+      - "A correlation built in by construction"
       - "Strong evidence that unsold food causes waste"
       - "Evidence of multicollinearity in profit"
-      - "A sign of data entry errors"
+      - "A sign of errors in the data entry"
     answer: 0
     explain: "One variable is computed from the other with an almost constant denominator."
   - id: q2
     type: mcq
     prompt: "A heatmap of 10 variables shows several p < 0.05. What is wrong with 'multiple significant correlations → reject H0'?"
     choices:
-      - "There are 45 tests and no single H0; about 2 would pass by chance, so adjust p-values"
+      - "45 tests, no single H0; ~2 pass by chance"
       - "Heatmaps cannot show correlations"
-      - "p < 0.05 is too strict"
-      - "Pearson r cannot be negative"
+      - "p < 0.05 is too strict a threshold"
+      - "Pearson r can never be negative"
     answer: 0
     explain: "State hypotheses per pair and correct for multiple testing, for example with Holm."
   - id: q3
     type: mcq
     prompt: "Pooled r(waste, profit) = -0.34, but within each dish type r is near 0. Best reading?"
     choices:
-      - "The pooled correlation mostly reflects differences between dish types"
+      - "The pooled r mostly reflects dish-type gaps"
       - "Waste strongly lowers profit within every dish"
-      - "The within-group values are wrong"
+      - "The within-group values must be wrong"
       - "Pooled and within correlations must always agree"
     answer: 0
     explain: "A group with high waste and low profit can create a pooled slope that is absent inside groups."
@@ -33,9 +33,9 @@ questions:
     type: mcq
     prompt: "Which part of the sample deck is worth copying?"
     choices:
-      - "The ANOVA slide that states F, p and the decision, then ranks the categories"
+      - "The ANOVA slide with F, p and the decision"
       - "The 'Home / Profile / Our Contact' labels"
-      - "The heatmap conclusion"
+      - "The heatmap's reject-H0 conclusion"
       - "Listing profit vs margin as a driver"
     answer: 0
     explain: "It gives the statistic, the decision and what it means for the business."
