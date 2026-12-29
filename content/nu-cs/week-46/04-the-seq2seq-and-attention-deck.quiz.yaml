@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "Which score did week 45's notebook 2 use?"
     choices:
-      - "The MLP (additive) score, w₂ᵀ tanh(W₁[h ; s])"
-      - "The dot product"
-      - "The bilinear score"
-      - "The scaled dot product"
+      - "The MLP (additive) score"
+      - "The plain dot product of the two states"
+      - "The bilinear score with a learned matrix"
+      - "The scaled dot product of the Transformer"
     answer: 0
     explain: "attn_fc on the concatenation, tanh, then v_fc."
   - id: q4
     type: mcq
     prompt: "In the deck's map, 'European Economic Area' → 'zone économique européenne' gives which pattern?"
     choices:
-      - "An anti-diagonal block, because French reverses the order"
-      - "A perfect diagonal"
-      - "One column holding all the weight"
-      - "Uniform weights"
+      - "An anti-diagonal block: French reverses the order"
+      - "A perfect diagonal: the order is the same"
+      - "One column holding all the weight for all three"
+      - "Uniform weights over the three source words"
     answer: 0
     explain: "Attention follows the reordering without alignment labels."
   - id: q5

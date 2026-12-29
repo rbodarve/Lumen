@@ -45,7 +45,7 @@ LSTM layer 2, 2 units ─▶ context ──────▶ LSTM layer 2, 2 units
 
 The decoder's first input is <EOS>. The deck says this follows the original paper: Sutskever et al. end each input sentence with <EOS> and then start producing the output, so <EOS> doubles as the start signal. Week 45's notebook used a separate `<sos>` token instead; both work.
 
-The top layer's output goes through `Linear(2, 4)` and a softmax. On the deck's numbers, the first scores (−0.9, 6.0, −2, −0.2) give "Tara" a probability of 0.997. "Tara" becomes the next input. The next scores (−2, 0.2, −2, 6.5) give <EOS> 0.998, so decoding stops. In general the decoder stops at <EOS> or at a maximum length, as in week 45's `max_output_length=25`.
+The top layer's output goes through `Linear(2, 4)` and a softmax. On the deck's numbers, the first scores (−0.9, 6.0, −2, −0.2) give "Tara" a probability of 0.997. (The slide's softmax row shows 1 under both "Tara" and <EOS>; with these scores <EOS> gets 0.002.) "Tara" becomes the next input. The next scores (−2, 0.2, −2, 6.5) give <EOS> 0.998, so decoding stops. In general the decoder stops at <EOS> or at a maximum length, as in week 45's `max_output_length=25`.
 
 ## Counting the parameters
 

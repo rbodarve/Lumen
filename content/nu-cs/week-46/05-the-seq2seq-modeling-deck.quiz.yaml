@@ -13,7 +13,7 @@ questions:
     type: mcq
     prompt: "What is the context vector in the deck's two-layer encoder?"
     choices:
-      - "The final long- and short-term memories (c and h) of both layers"
+      - "The final c and h of both layers"
       - "The embedding of the last input token"
       - "The output of the fully connected layer"
       - "Only the top layer's short-term memory"
@@ -23,9 +23,9 @@ questions:
     type: mcq
     prompt: "Why does the deck's decoder start with <EOS>?"
     choices:
-      - "Sutskever et al. end each input with <EOS> and then start the output"
+      - "The paper ends each input with <EOS>, then decodes"
       - "Because <EOS> has the largest embedding"
-      - "To make the output shorter"
+      - "To make the Tagalog output shorter than the input"
       - "Because Tagalog sentences start with <EOS>"
     answer: 0
     explain: "Week 45's notebook uses a separate <sos> token instead."
@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Which part holds most of Sutskever et al.'s 384 million parameters?"
     choices:
-      - "The two embedding tables, 240 million"
-      - "The eight LSTM layers"
-      - "The output layer"
-      - "The attention layer"
+      - "The two embedding tables"
+      - "The eight LSTM layers, encoder and decoder"
+      - "The output layer over 80,000 words"
+      - "The attention layer between the two"
     answer: 0
     explain: "(160,000 + 80,000) × 1,000; the LSTMs hold 64 million and the output layer 80 million."
   - id: q5
