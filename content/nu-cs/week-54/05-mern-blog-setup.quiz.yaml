@@ -3,9 +3,9 @@ questions:
     type: mcq
     prompt: "After a successful login, the lab's Login.js navigates to /dashboard. App.js has no such route. What does the user see?"
     choices:
-      - "The home page, through the '*' fallback route"
-      - "The dashboard"
-      - "A 404 error from Express"
+      - "The home page, via the '*' route"
+      - "The dashboard, as intended"
+      - "A 404 error page from Express"
       - "The login page with an error"
     answer: 0
     explain: "The fallback route redirects unknown paths to '/'."
@@ -13,9 +13,9 @@ questions:
     type: mcq
     prompt: "A student hides /admin behind a PrivateRoute that checks sessionStorage. What stops a visitor from viewing admin data?"
     choices:
-      - "Only server-side checks on the API that returns the data"
-      - "The PrivateRoute itself"
-      - "Bootstrap"
+      - "Only server checks on the data API"
+      - "The PrivateRoute component itself"
+      - "Bootstrap's navbar collapse"
       - "React Router's replace flag"
     answer: 0
     explain: "Browser checks can be bypassed in the console; the server must verify every request."
@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "The navbar's collapse button does nothing on a phone. The lab imports bootstrap.min.css only. Why?"
     choices:
-      - "data-bs-toggle needs Bootstrap's JavaScript bundle"
-      - "React cannot render buttons"
-      - "The CSS file is too large"
-      - "Phones block navigation menus"
+      - "data-bs-toggle needs Bootstrap's JS"
+      - "React cannot render toggle buttons"
+      - "The CSS file is too large to load"
+      - "Phones block collapsing navigation menus"
     answer: 0
     explain: "Import bootstrap.bundle.min.js or use React-Bootstrap components."
   - id: q5

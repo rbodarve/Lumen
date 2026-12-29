@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Which feature design meets 'state-based UI changes' and 'conditional navigation' at once?"
     choices:
-      - "After five taps, the result screen switches to a summary activity instead of the usual one"
-      - "A fixed welcome message"
+      - "After five taps, go to a summary activity"
+      - "A fixed welcome message on every start"
       - "A larger font on the result screen"
-      - "A splash screen with a logo"
+      - "A splash screen that shows the logo"
     answer: 0
     explain: "A counter (state) changes both what is shown and which activity opens next."
   - id: q5

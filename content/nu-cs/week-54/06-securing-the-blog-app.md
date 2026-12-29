@@ -31,7 +31,7 @@ This class of bug is called **mass assignment**: the server copies fields from t
 
 ## 2. Admin pages are protected only in the browser
 
-The admin dashboard and the blog-management page check `user.role === "admin"` on the user object in `sessionStorage`. As lesson 05 showed, that is a value the user can edit. Worse, the blog routes that create, edit and delete posts do not check anything, so anyone can call them directly.
+The admin dashboard and the blog-management page check `user.role === "admin"` on the user object in `sessionStorage`. As lesson 05 showed, that is a value the user can edit. Worse, the blog route that creates posts checks nothing, so anyone can call it directly. (Guide 3 has no edit or delete routes yet; when you add them, they need the same protection.)
 
 The fix has two parts:
 
@@ -77,7 +77,7 @@ Being able to tell runnable code from a sketch is part of the skill. Before copy
 ## 6. Smaller leaks
 
 - **Error details**: 500 responses send `err.message` to the client, which can reveal database and file details. Log the error on the server; send a generic message.
-- **CORS**: `cors()` with no options lets pages on any site call the API from a logged-in user's browser. Set `origin` to your front end's address.
+- **CORS**: the week 4 backend calls `cors()` with no options, which lets pages on any site call the API. Guide 3 fixes this with `origin: "http://localhost:3000"`; keep an origin allowlist when you deploy, with your real front-end address.
 - **Brute force**: nothing limits login attempts. A rate limiter (for example `express-rate-limit` on `/api/auth`) slows password guessing.
 - **Query injection**: Mongoose accepts objects such as `{"$ne": null}` in a query field. Check that `email` and `password` are strings, or turn on `mongoose.set("sanitizeFilter", true)`.
 
@@ -90,4 +90,4 @@ Being able to tell runnable code from a sketch is part of the skill. Before copy
 | comment author from the body | author = authenticated user |
 | plain-text passwords, trimmed | bcrypt/scrypt/Argon2; compare in constant time; never trim |
 | placeholder handlers | every handler validates input and sends a response |
-| err.message, open CORS, no rate limit | generic errors, origin allowlist, rate limiter |
+| err.message, open CORS (week 4), no rate limit | generic errors, origin allowlist (Guide 3 adds one), rate limiter |

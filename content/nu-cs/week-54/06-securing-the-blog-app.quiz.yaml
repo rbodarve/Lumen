@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "The register route uses role from the request body when present. A developer removes the admin option from the form. Is the hole closed?"
     choices:
-      - "No; a direct request can still send role=admin"
+      - "No; a direct request can send role=admin"
       - "Yes; the form no longer sends it"
-      - "Yes, if the form uses HTTPS"
-      - "Only on mobile browsers"
+      - "Yes, as long as the form uses HTTPS"
+      - "Only for users on mobile browsers"
     answer: 0
     explain: "The server must set the role itself and ignore it in the body."
   - id: q2
@@ -23,10 +23,10 @@ questions:
     type: mcq
     prompt: "Why is SHA-256 of the password, without a salt, a poor way to store it?"
     choices:
-      - "It is fast and unsalted, so guessing and precomputed tables work well"
+      - "Fast and unsalted: guessing and tables work"
       - "It cannot be computed in JavaScript"
       - "Its output is too long for MongoDB"
-      - "It changes every time it runs"
+      - "It gives a new output every time it runs"
     answer: 0
     explain: "Use bcrypt, scrypt or Argon2 with a per-user salt."
   - id: q4
@@ -34,9 +34,9 @@ questions:
     prompt: "A comment contains <script>alert(1)</script>. The page renders it as {c.text} in React. What happens?"
     choices:
       - "It shows as text; React escapes it"
-      - "The script runs"
-      - "React throws an error"
-      - "The comment is deleted"
+      - "The script runs when the page loads"
+      - "React throws a rendering error"
+      - "The comment is deleted by React"
     answer: 0
     explain: "Escaping holds unless the code uses dangerouslySetInnerHTML."
   - id: q5
