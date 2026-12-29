@@ -46,7 +46,7 @@ The weights are recomputed at every output step, so each output word can look at
 | Dot product | s · h | Luong et al., 2015 |
 | Scaled dot product | s · h / √d | Transformers (Vaswani et al., 2017) |
 
-The deck credits Bahdanau and then computes its similarity scores as numbers on the slides, without naming the formula. The dot product is the simplest and the one transformers use. Bahdanau's paper used a small network, the additive score. Transformers divide by √d, where d is the vector length: without it, long vectors give large scores, and the softmax puts almost all weight on one position.
+The deck credits Bahdanau but never names its score formula. Its figures multiply and add, so its scores are dot products, Luong's score. The first decoder step has state (0.91, 0.38) and encoder outputs (−0.76, 0.75) and (0.01, −0.01). The scores are −0.76·0.91 + 0.75·0.38 = −0.41 and 0.005 ≈ 0.01, and the softmax gives the deck's 0.4 and 0.6. (At the next step, the second score is −0.017, which the deck writes as −0.01.) The dot product is the simplest score and the one transformers use. Bahdanau's paper used a small network, the additive score. Transformers divide by √d, where d is the vector length: without it, long vectors give large scores, and the softmax puts almost all weight on one position.
 
 ## A correction and a cost
 

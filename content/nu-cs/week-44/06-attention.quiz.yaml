@@ -14,19 +14,19 @@ questions:
     prompt: "Which score did Bahdanau et al. use in the original attention paper?"
     choices:
       - "An additive score with a small network"
-      - "The scaled dot product"
-      - "The plain dot product"
-      - "Euclidean distance"
+      - "The scaled dot product, as in transformers"
+      - "The plain dot product of the two states"
+      - "The Euclidean distance between the states"
     answer: 0
     explain: "vᵀ tanh(W₁·s + W₂·h); dot products came with Luong et al. and transformers."
   - id: q3
     type: mcq
     prompt: "Why do transformers divide dot-product scores by √d?"
     choices:
-      - "Long vectors give large scores that saturate the softmax"
-      - "To make the weights add up to 1"
-      - "To save memory"
-      - "Because d is the sentence length"
+      - "Large d gives large scores that saturate the softmax"
+      - "To make the attention weights add up to 1"
+      - "To save memory when the vectors are long"
+      - "Because d is the length of the input sentence"
     answer: 0
     explain: "Large scores put almost all weight on one position and shrink gradients."
   - id: q4

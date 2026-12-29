@@ -35,7 +35,9 @@ A one-hot vector times a matrix picks out one row: if word k is 1, then one-hot 
 
 ## Why Brownie and Snowy move together
 
-Brownie and Snowy have the same training target: both must predict "is". Their rows of W are used only for that. Backpropagation pushes both rows toward whatever vector makes the output layer predict "is". In a small run of this network with five random starts, the cosine similarity of Brownie and Snowy ended between 0.98 and 1.00 every time. Their starting cosines ranged from −1.0 to 0.88.
+Brownie and Snowy have the same training target: both must predict "is". Their rows of W are used only for that. Backpropagation pushes both rows toward whatever vector makes the output layer predict "is". A small run of this network shows the effect. It uses exercise 2's setup: no biases, starting weights with standard deviation 0.5, 2,000 steps at learning rate 0.5, and five random starts. The cosine similarity of Brownie and Snowy started between −1.00 and 0.88, and ended between 0.98 and 1.00 every time.
+
+The starting scale matters. With standard deviation 1 and learning rate 0.1, the same five starts end between 0.85 and 1.00 after 5,000 steps, and only 0.87 to 1.00 after 50,000. The two rows get almost the same gradient, so they grow in the same direction, but part of their random starting difference stays. Small starting weights leave less of that difference.
 
 This is the **distributional hypothesis**: words that appear in similar contexts get similar vectors. Word2vec (2013) uses the same idea, with a cheaper training objective, on billions of words.
 

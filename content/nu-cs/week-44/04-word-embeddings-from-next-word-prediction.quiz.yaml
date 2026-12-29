@@ -34,9 +34,9 @@ questions:
     prompt: "What activation do the deck's two hidden units use?"
     choices:
       - "Identity (none)"
-      - "ReLU"
-      - "Sigmoid"
-      - "Softmax"
+      - "ReLU (rectified)"
+      - "Sigmoid (logistic)"
+      - "Softmax over units"
     answer: 0
     explain: "They only add their inputs; the softmax comes at the output."
   - id: q5
