@@ -13,9 +13,9 @@ questions:
     type: mcq
     prompt: "Why do heuristic evaluators work alone before the debrief?"
     choices:
-      - "Independent passes find different problems; merging too early narrows the list"
+      - "Independent passes find different problems before merging"
       - "It is cheaper to pay one evaluator at a time"
-      - "The heuristics forbid discussion"
+      - "The ten heuristics forbid any discussion"
       - "Only one evaluator can use the prototype at once"
     answer: 0
     explain: "Each evaluator catches only part of the problems. Pooling independent lists gives the widest coverage."
@@ -23,9 +23,9 @@ questions:
     type: mcq
     prompt: "Which is a listed con of heuristic evaluation?"
     choices:
-      - "It depends on the evaluators' expertise and can raise false alarms"
-      - "It needs many real users"
-      - "It can only run after release"
+      - "It depends on evaluator expertise and raises false alarms"
+      - "It needs many real users to find problems"
+      - "It can only run after the product is released"
       - "It is more expensive than a usability test"
     answer: 0
     explain: "The reference names three cons: it depends on expertise, it rests on assumptions about good usability, and it raises false alarms."

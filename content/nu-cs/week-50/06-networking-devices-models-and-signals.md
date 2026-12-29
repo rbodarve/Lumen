@@ -151,7 +151,7 @@ What each scheme buys:
 
 The deck's line-coding slides have two problems:
 
-- **Polar encoding:** the deck says it comes in "four types" but lists two.
+- **Polar encoding:** the deck says it comes in "four types", but its list names only two, NRZ and RZ. Manchester and differential Manchester follow on later slides as the other two, so the list itself is incomplete.
 - **Manchester:** the deck says it "changes phase when a different bit is encountered". That misstates the rule. The transition always happens in the middle of every bit, and its direction encodes the bit.
 
 **Transmission modes.** Parallel transmission sends a whole group of bits at once over several wires: fast over short distances, but costly in wires. Serial transmission sends one bit at a time. In asynchronous serial transmission, each byte is framed by a start bit (0) and one or more stop bits (1). The deck says timing is unimportant there, but timing still matters within each byte. Synchronous serial transmission sends continuous blocks and relies on a shared clock.
