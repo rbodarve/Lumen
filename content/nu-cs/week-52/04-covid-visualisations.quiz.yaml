@@ -3,30 +3,30 @@ questions:
     type: mcq
     prompt: "A line of cumulative confirmed cases keeps rising in July. What can you conclude about the spread?"
     choices:
-      - "Little; a cumulative line rises whenever there are any new cases. Plot daily new cases instead"
-      - "The spread is accelerating"
-      - "The spread is slowing"
-      - "Recoveries are falling"
+      - "Little: it rises with any new cases at all"
+      - "The spread must still be accelerating"
+      - "The spread must already be slowing"
+      - "Recoveries must be falling behind"
     answer: 0
     explain: "Only the slope of a cumulative line shows the daily rate, and daily new cases show it directly."
   - id: q2
     type: mcq
     prompt: "Why must diff() run within each country rather than over the whole Confirmed column?"
     choices:
-      - "Otherwise one country's first day is subtracted from another country's last day"
-      - "diff() only works on a single country"
-      - "It is faster per country"
-      - "Provinces would be counted twice"
+      - "Else it subtracts across a country boundary"
+      - "diff() only works on one country at a time"
+      - "It runs much faster when split per country"
+      - "Provinces would be counted twice over"
     answer: 0
     explain: "The rows of different countries sit next to each other; groupby(...).diff() restarts at each country."
   - id: q3
     type: mcq
     prompt: "Two countries differ ten-fold in case counts. Which axis compares their growth rates fairly?"
     choices:
-      - "A log y-axis"
+      - "A log y-axis, labelled as log"
       - "A linear y-axis starting at zero"
-      - "Two separate charts with different linear scales and no labels"
-      - "A pie chart"
+      - "Two charts with unlabelled linear scales"
+      - "A pie chart of the final totals"
     answer: 0
     explain: "On a log axis equal slopes mean equal percentage growth."
   - id: q4

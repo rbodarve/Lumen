@@ -13,30 +13,30 @@ questions:
     type: mcq
     prompt: "By hand you get chi-squared 3.636 for a 2x2 table; scipy's chi2_contingency gives 2.525. Why?"
     choices:
-      - "scipy applies Yates' continuity correction to 2x2 tables by default"
+      - "scipy applies Yates' correction to 2x2 tables"
       - "scipy uses a different expected-count formula"
-      - "The hand calculation forgot one cell"
-      - "scipy uses Fisher's exact test"
+      - "The hand calculation forgot one of the cells"
+      - "scipy runs Fisher's exact test on 2x2 tables"
     answer: 0
     explain: "Pass correction=False to get the uncorrected statistic."
   - id: q3
     type: mcq
     prompt: "A 2x2 crosstab with margins=True is passed to chi2_contingency. What does scipy report?"
     choices:
-      - "df = 4 and a meaningless p, because 'All' is treated as a category"
-      - "The same result as without margins"
-      - "An error"
-      - "df = 1 with a smaller p"
+      - "df = 4: 'All' counts as one more category"
+      - "The same result as it gives without margins"
+      - "An error, because totals are not counts"
+      - "df = 1 with a smaller p-value than before"
     answer: 0
     explain: "The 3x3 table has (3-1)(3-1) = 4 degrees of freedom. Here p = 0.457."
   - id: q4
     type: mcq
     prompt: "Littering: 30% of women, 60% of men, p = 0.11, n = 40. Which conclusion is best?"
     choices:
-      - "Men littered more in this sample, but the sample is too small to rule out chance"
+      - "Men littered more, but chance is not ruled out"
       - "Gender has no association with littering"
       - "Men litter twice as often in the population"
-      - "The test proves the rates are equal"
+      - "The test proves the two rates are equal"
     answer: 0
     explain: "Fail to reject is a statement about evidence, not proof of independence."
   - id: q5

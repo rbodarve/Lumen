@@ -70,7 +70,7 @@ if p_value < alpha:
 
 ## "Fail to reject" is not "no association"
 
-The conclusion "there is no association between gender and littering" says too much. The data show 30% versus 60%: men littered twice as often in this sample. The test says only that 40 people are too few to rule out chance as the reason.
+Both notebooks word the result carefully: "no statistically significant evidence" of an association. That is right. The easy slip is to shorten it to "there is no association", which says too much. And neither notebook reports how large the gap is. The data show 30% versus 60%: men littered twice as often in this sample. The test says only that 40 people are too few to rule out chance as the reason.
 
 Report the size of the association with the test:
 

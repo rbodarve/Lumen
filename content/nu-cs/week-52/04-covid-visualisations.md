@@ -26,7 +26,7 @@ The draft notebook holds the empty template. The worked notebook answers all sev
 ## Three facts about the columns
 
 1. **Confirmed, Deaths and Recovered are cumulative.** Each value is the total so far. A cumulative line can only rise or stay flat, so it always "looks bad", and it hides when the spread slowed.
-2. **Active is derived:** Active = Confirmed − Deaths − Recovered. The last Philippine row checks out: 74,390 − 1,871 − 24,383 = 48,136 [ran]. So Active is only as good as Recovered. Countries reported recoveries late, irregularly or not at all, and then Active grows even when people have recovered.
+2. **Active is derived:** Active = Confirmed − Deaths − Recovered. The Philippine row for 2020-07-23 checks out: 74,390 − 1,871 − 24,383 = 48,136 [ran]. So Active is only as good as Recovered. Countries reported recoveries late, irregularly or not at all, and then Active grows even when people have recovered.
 3. **Country totals need a sum.** A country with provinces has several rows per date. The worked code groups by Date and Country/Region before plotting, which is right.
 
 ## Tasks 1-3: lines over time

@@ -94,7 +94,7 @@ All three pairs differ [ran]. Running three separate t-tests at α = 0.05 would 
 One-way ANOVA assumes independent observations, roughly normal scores within each group, and equal variances.
 
 - Levene's test for equal variances: p = 0.35 [ran]. No evidence against equal variances.
-- Shapiro-Wilk per group: p = 0.91, 0.75, 0.52 [ran]. No evidence against normality. With n ≈ 17 per group, these tests have little power, so a box plot is just as important.
+- Shapiro-Wilk per group: p = 0.91, 0.75, 0.51 [ran]. No evidence against normality. With n ≈ 17 per group, these tests have little power, so a box plot is just as important.
 - If the variances clearly differed, a Welch-type test would be safer. SciPy's `stats.alexandergovern(a, b, c)` gives 81.1, p = 2.4 × 10⁻¹⁸ here [ran]: the same conclusion.
 
 ## Does the method cause the difference?
