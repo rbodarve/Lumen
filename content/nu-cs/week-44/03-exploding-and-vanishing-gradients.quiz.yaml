@@ -24,9 +24,9 @@ questions:
     prompt: "Why is vanishing more common than exploding in tanh RNNs?"
     choices:
       - "Each step also multiplies by tanh′, which is at most 1"
-      - "tanh outputs are always positive"
-      - "Keras clips gradients by default"
-      - "Weights are always initialised below 0.5"
+      - "tanh outputs are always positive, so the steps add up"
+      - "Keras clips every gradient to norm 1 by default"
+      - "Recurrent weights are always initialised below 0.5"
     answer: 0
     explain: "1 − h² ≤ 1, and it is near 0 for saturated units."
   - id: q4

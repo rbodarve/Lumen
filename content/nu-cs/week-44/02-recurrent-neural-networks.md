@@ -47,7 +47,7 @@ A `SimpleRNN` layer with u units on d inputs therefore has u × d + u × u + u p
 
 1. **"Uses input and the previous output."** The decks' table says this. An Elman RNN, the standard form, feeds back its hidden state, not its output. The two are the same only when the output is h itself.
 2. **"Just as feed-forward networks, inputs and outputs can be many-to-many, many-to-one and one-to-many."** These patterns describe sequences, and they are what RNNs add. A feed-forward network maps one fixed-size input to one fixed-size output.
-3. **"A CNN needs an image of a fixed size, no bigger, no smaller."** The convolution and pooling layers accept any size. Only the `Flatten` + `Dense` part fixes the size; global pooling removes that limit.
+3. **The CNN "made a prediction using an image that has a fixed size, no bigger, no smaller."** That is true of the lecture's network, but not of CNNs in general. The convolution and pooling layers accept any size. Only the `Flatten` + `Dense` part fixes the size; global pooling removes that limit.
 4. **A copying slip.** The adobo example ends with "you cannot put the engine on a car before you've built the body", copied from the car example above it.
 
 The new deck also says RNNs are "not used very often". Plain RNNs are rare, but their gated forms, LSTM and GRU, are still in use. Transformers have replaced them in most language tasks.

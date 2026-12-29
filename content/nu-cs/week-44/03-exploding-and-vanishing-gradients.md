@@ -16,7 +16,7 @@ verified: false
 ---
 # Exploding and vanishing gradients in RNNs
 
-The new RNN deck ends with the main weakness of plain RNNs. Every unrolled step multiplies by the same feedback weight. With a weight of 2, the first input is amplified 8 times over the deck's three unrolls. Over 50 days of stock data that becomes 2⁵⁰ ≈ 1.1 × 10¹⁵. With a weight of 0.5, it shrinks to 0.5⁵⁰ ≈ 8.9 × 10⁻¹⁶.
+The new RNN deck ends with the main weakness of plain RNNs. Every unrolled step multiplies by the same feedback weight. With a weight of 2, the first input is amplified 8 times in the deck's figure: four copies of the cell, joined by three ×2 links, give 2³. The deck then writes 2⁵⁰ for 50 days of stock data. By its own figure, 50 days have 49 links, so the factor is 2⁴⁹ ≈ 5.6 × 10¹⁴. With a weight of 0.5, it shrinks to 0.5⁴⁹ ≈ 1.8 × 10⁻¹⁵. The off-by-one does not change the point: the factor grows or shrinks exponentially with the length.
 
 ## Where the power comes from
 
@@ -41,7 +41,7 @@ A saturated unit, with h near ±1, multiplies by nearly 0. So in practice vanish
 
 ## What vanishing costs
 
-The deck says a small gradient makes "steps that are too small". The real cost is worse. The older deck's examples need long-range links: "My mom gave me a ___ on my birthday because she knew that I wanted to go biking with my friends." To learn that "biking" predicts "bicycle", the gradient must reach back across about ten words. With w = 0.5, ten steps scale it by 0.5¹⁰ ≈ 0.001, while the last word's own gradient is not scaled at all. The model learns the short links and effectively never sees the long one. Training longer does not fix this, because the long-range signal is buried under the short-range signal.
+The deck says a small gradient makes "steps that are too small". The real cost is worse. The older deck's examples need long-range links: "My mom gave me a ___ on my birthday because she knew that I wanted to go biking with my friends." The gap ("bicycle") depends on "biking", which comes 12 words *after* it. A left-to-right RNN cannot use "biking" to fill the gap at all. A bidirectional RNN (week 43) reads it in its backward pass, and the gradient that links the two words crosses those 12 steps. With w = 0.5, they scale it by 0.5¹² ≈ 0.0002, while the gradient from the neighbouring words is barely scaled. The model learns the short links and effectively never sees the long one. Training longer does not fix this, because the long-range signal is buried under the short-range signal.
 
 ## The fixes
 

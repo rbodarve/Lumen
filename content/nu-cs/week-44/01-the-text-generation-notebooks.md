@@ -47,7 +47,16 @@ The bidirectional LSTM in notebook 07 outputs 2 × 150 = 300 values, so the outp
 2. **`model.predict_classes`** no longer exists. Use `np.argmax(model.predict(token_list, verbose=0), axis=-1)`.
 3. **`plot_graphs(history, 'acc')`** raises a KeyError, as in week 43: the key is `'accuracy'`.
 
-Smaller points: `print(model)` prints the object's address, not the summary, which is commented out. `print(model.summary())` in the second notebook prints the summary and then `None`, because `summary()` returns nothing. The commented `EarlyStopping` watches `val_loss`, but `fit` gets no validation data, so it could not work if uncommented.
+Smaller points: `print(model)` prints the object's address, not the summary, which is commented out. `print(model.summary())` in the second notebook prints the summary and then `None`, because `summary()` returns nothing. Its saved summary also lists every layer as "0 (unbuilt)" with 0 parameters in total: the model has no `Input`, so Keras 3 builds the layers only at the first `fit`. The commented `EarlyStopping` watches `val_loss`, but `fit` gets no validation data, so it could not work if uncommented.
+
+## What the saved runs show
+
+Both notebooks keep the outputs of one run.
+
+- **Notebook 07 (2019, old Keras).** V = 2,690 and there are 12,038 training prefixes, each 15 words long after padding. The model therefore has 401 × 2,690 + 301,200 = 1,379,890 parameters, over 100 per training example. The log key is `'acc'`, which old Keras used; that is why `plot_graphs(history, 'acc')` worked then. After 100 epochs at learning rate 0.01, training accuracy is 0.72, and the loss jumps between 1.09 and 1.21 over the last five epochs.
+- **Cinderella (2025, Keras 3).** The text file has 14,025 bytes. Each epoch runs 77 batches of 32, so there are about 2,450 training prefixes for more than 3.7 million parameters. Training accuracy reaches about 0.96 and then falls to 0.87 in the last epochs, while the loss rises from 0.19 to 0.49. Without validation data and a checkpoint, the run keeps the final, worse weights.
+
+Neither 100-word sample loops, but the Cinderella text stutters: "tears tears", "whose whose".
 
 ## Greedy decoding and its fix
 
