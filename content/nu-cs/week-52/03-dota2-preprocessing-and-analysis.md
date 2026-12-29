@@ -26,16 +26,16 @@ The data identifies a real person (account ID, display name). This lesson uses o
 | Step | Rows x columns | What happened |
 |---|---|---|
 | read 12 weekly CSVs | 103 rows | a `week` column is added from each file name |
-| check columns | | week_7 has extra columns (tower_kills, roshan_kills, damage_taken and more) |
+| check columns | | week_6 and week_7 have extra columns (tower_kills, roshan_kills, damage_taken and more) |
 | concat with `join='inner'` | 103 x 66 | keep only the columns that all weeks share |
-| drop empty columns | 103 x 65 | `name` and `last_login` are 100% missing |
+| drop empty columns | 103 x 65 | `name` and `last_login` are 100% missing (a readable start time was added just before, so 66 + 1 − 2) |
 | drop sparse columns | 103 x 61 | `party_id`, `party_size`, `permanent_buffs`, `region` are 57.3% missing |
 | drop rows without `kills_per_min` | 99 x 61 | 4 rows, 3.88% |
 | add names, drop IDs | 99 rows | hero and item names from the API; account ID and display name dropped |
 
 Good choices in this pipeline:
 
-- **It checks the columns before it combines them.** A plain `concat` would fill week_7's extra columns with NaN for the other 11 weeks. The inner join is a clear decision, and the notebook prints it.
+- **It checks the columns before it combines them.** A plain `concat` would fill the extra columns of weeks 6 and 7 with NaN for the other 10 weeks. The inner join is a clear decision, and the notebook prints it.
 - **It drops identity columns.** The account ID and display name do not help the analysis, and they identify a person.
 
 Gaps to close:
@@ -93,7 +93,7 @@ The player used 37 heroes, and 18 of them only once. A hero played once has a wi
 Two fixes:
 
 1. **A minimum count.** Rank only heroes with at least 5 games. Seven heroes qualify; Tusk (15 games) and Legion Commander (12) lead.
-2. **Shrinkage.** Pull each rate toward 50% as if every hero started with 10 extra games, 5 won: rate = (wins + 5) / (games + 10). One win in one game becomes 6/11 = 0.545. Ten wins in 15 games becomes 15/25 = 0.60 [ran]. The hero with real evidence now ranks above the lucky one. This is the mean of a Beta(5, 5) prior updated with the hero's games.
+2. **Shrinkage.** Pull each rate toward 50% as if every hero started with 10 extra games, 5 won: rate = (wins + 5) / (games + 10). One win in one game becomes 6/11 = 0.545. Legion Commander, 9 wins in 12 games (75%), becomes 14/22 = 0.636; Tusk, 8 wins in 15 (53.3%), becomes 13/25 = 0.52 [ran]. Legion Commander now ranks above the one-game heroes. Tusk, close to 50% over 15 games, ranks just below them. This is the mean of a Beta(5, 5) prior updated with the hero's games.
 
 ## Summary
 

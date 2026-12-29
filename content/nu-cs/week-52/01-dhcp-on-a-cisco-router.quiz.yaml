@@ -3,9 +3,9 @@ questions:
     type: mcq
     prompt: "Why is the DHCP DISCOVER message a broadcast?"
     choices:
-      - "The host has no address and does not know where the server is"
-      - "Broadcasts are faster than unicasts"
-      - "DHCP servers only listen on 255.255.255.255"
+      - "The host has no address and no server to aim at"
+      - "Broadcasts reach the server faster than unicasts"
+      - "DHCP servers listen only on 255.255.255.255"
       - "The router needs to forward it to every network"
     answer: 0
     explain: "The client sends from 0.0.0.0 to 255.255.255.255, so any server on the LAN hears it."
@@ -23,10 +23,10 @@ questions:
     type: mcq
     prompt: "The PCs in Lab 6S get addresses, but PC0 cannot ping PC3 in the other office. Why?"
     choices:
-      - "Neither router has a route to the other office's LAN"
-      - "DHCP blocks pings"
+      - "No router has a route to the other LAN"
+      - "DHCP-leased hosts cannot answer pings"
       - "The /30 link has no usable addresses"
-      - "The pools overlap"
+      - "The two DHCP pools overlap each other"
     answer: 0
     explain: "Each router knows only its connected networks. A static route on each router fixes it."
   - id: q4

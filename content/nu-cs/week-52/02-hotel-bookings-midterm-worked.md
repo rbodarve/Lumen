@@ -58,7 +58,7 @@ bands = pd.cut(df['lead_time'], [0, 7, 30, 90, 180, 800], right=False)
 df.groupby(bands, observed=True)['is_canceled'].mean()
 ```
 
-The question is about the cancellation rate as lead time grows. Comparing mean lead time between canceled and kept bookings turns the question around. Both views agree here, but only the second one answers the question as asked.
+The exam's instructions ask how lead time differs between canceled and kept bookings, so the group means do what was asked. The headline question, though, is about the cancellation rate as lead time grows, and the rate by band answers it directly. Both views agree here; give both.
 
 ## Q3: seasonality and months in the wrong order
 

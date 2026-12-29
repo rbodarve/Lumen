@@ -14,18 +14,18 @@ questions:
     prompt: "A hero played once has a 100% win rate. With the Beta(5, 5) shrinkage, what is its rate?"
     choices:
       - "6/11, about 0.545"
-      - "1.0"
-      - "0.5"
-      - "5/10"
+      - "1/1, exactly 1.000"
+      - "5/10, exactly 0.500"
+      - "6/10, exactly 0.600"
     answer: 0
     explain: "(1 + 5) / (1 + 10) = 0.545. One game moves the estimate only a little from 50%."
   - id: q3
     type: mcq
     prompt: "Winning games have mean KDA 4.58 and losing games 2.05 (d = 1.35). Which conclusion is justified?"
     choices:
-      - "For this player, KDA differs strongly between wins and losses"
+      - "For this player, KDA differs a lot by result"
       - "Raising KDA causes wins for all players"
-      - "KDA has no relation to the result"
+      - "KDA has no relation to the match result"
       - "The t-test proves KDA is the best predictor"
     answer: 0
     explain: "It is a large, significant difference for one player's 99 games. KDA is partly a result of winning."
@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "A weekly-average chart includes a week with one match. What should the chart show?"
     choices:
-      - "The number of matches behind each weekly point, or a rolling mean over matches"
-      - "Nothing extra; a mean is a mean"
-      - "Only weeks with exactly 10 matches"
-      - "The median instead, which fixes small samples"
+      - "Each week's match count, or a rolling mean"
+      - "Nothing extra; a mean is always a mean"
+      - "Only the weeks with exactly 10 matches"
+      - "The median, which fixes small samples"
     answer: 0
     explain: "A mean of one or four games is mostly noise. Show n, or smooth over a fixed number of matches."
   - id: q5

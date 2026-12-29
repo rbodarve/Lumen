@@ -13,19 +13,19 @@ questions:
     type: mcq
     prompt: "adr has quartiles 69 and 126 but skew 10.5. What most likely causes the skew?"
     choices:
-      - "A few extreme rows, such as one booking at 5400"
-      - "Most bookings are very expensive"
-      - "The data has too few rows"
-      - "Skew is always high for prices"
+      - "A few extreme rows, such as one at 5400"
+      - "Most bookings are very expensive ones"
+      - "The data has too few rows to be stable"
+      - "Skew is always high for any price data"
     answer: 0
     explain: "The quartiles are close, so the bulk is not very skewed. A few extreme values drive the skew statistic."
   - id: q3
     type: mcq
     prompt: "A pivot by arrival_date_month lists April, August, December, February. What is wrong?"
     choices:
-      - "The months are sorted as text, not in calendar order"
+      - "The months sort as text, not by calendar"
       - "Some months are missing from the data"
-      - "pivot_table cannot group by month"
+      - "pivot_table cannot group rows by month"
       - "Nothing; this is the calendar order"
     answer: 0
     explain: "Make the column an ordered Categorical with the twelve months before grouping."
