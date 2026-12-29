@@ -57,7 +57,7 @@ PyTorch's LSTM has **two** bias vectors per gate block, `b_ih` and `b_hh`, so a 
 | Each embedding | V × 256 |
 | `fc_out` | 512 × V_en + V_en |
 
-With V_de = 7,853 and V_en = 5,893, the total is 13,898,501, as `count_parameters` would report; this was checked with PyTorch. About 3 million sit in `fc_out` alone. The paper used 4 layers with 1,000-dimensional embeddings and states. The notebook says so and keeps its smaller model to save training time.
+With V_de = 7,853 and V_en = 5,893, the total is 13,898,501, the number the notebook's `count_parameters` prints in its saved output. About 3 million sit in `fc_out` alone. The paper used 4 layers with 1,000-dimensional embeddings and states. The notebook says so and keeps its smaller model to save training time.
 
 ## Initialisation
 

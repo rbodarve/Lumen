@@ -24,9 +24,9 @@ questions:
     prompt: "What does the encoder hand to the decoder?"
     choices:
       - "The final hidden and cell states of both LSTM layers"
-      - "The outputs at every time step"
-      - "The embedded source sentence"
-      - "The top layer's last output only"
+      - "The top layer's outputs at every time step"
+      - "The embedded source sentence, one row per word"
+      - "The top layer's last output, without the cell state"
     answer: 0
     explain: "Attention models in part 2 use every time step; this one uses only the final states."
   - id: q4
@@ -34,9 +34,9 @@ questions:
     prompt: "Where does the LSTM's dropout=0.5 argument apply in a two-layer nn.LSTM?"
     choices:
       - "Between layer 1 and layer 2"
-      - "After layer 2"
-      - "Inside each gate"
-      - "On the embeddings"
+      - "After layer 2, on the output"
+      - "Inside each gate of both layers"
+      - "On the embedded input tokens"
     answer: 0
     explain: "The embeddings get their own nn.Dropout."
   - id: q5

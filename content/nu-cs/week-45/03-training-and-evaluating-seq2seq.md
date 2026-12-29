@@ -42,6 +42,13 @@ The notebook warns that the validation set can be overfitted too. Every change o
 
 Translation papers report **BLEU**, not loss. BLEU compares the model's translation with a reference translation by counting shared n-grams, usually for n = 1 to 4. Its core is **clipped n-gram precision**: the share of the candidate's n-grams that also occur in the reference, where each n-gram counts at most as often as in the reference. Clipping stops a candidate such as "the the the the" from scoring well. BLEU combines the four precisions by a geometric mean and multiplies by a brevity penalty for short candidates.
 
+## What the saved run shows
+
+- **Still improving.** After 10 epochs, the training perplexity is 21.6 and the validation perplexity 46.5. The validation loss fell at every epoch, so the saved checkpoint is the last one, and more epochs would likely help.
+- **Test.** Loss 3.867, perplexity 47.8, close to the validation value.
+- **BLEU.** The clipped precisions for n = 1 to 4 are 0.476, 0.185, 0.086 and 0.042. Their geometric mean is 0.134. The brevity penalty is 0.982, because the translations have 12,830 tokens against 13,058 in the references. So BLEU = 0.134 × 0.982 = 0.131. The notebook's text then says "a BLEU score of 0.14"; its own output is 0.131.
+- **First test sentence.** "Ein Mann mit einem orangefarbenen Hut, der etwas anstarrt." becomes "a man in a black shirt is working to his . .": the man is right, the clothing and its colour are wrong, and the full stop repeats.
+
 ## Translating a sentence
 
 `translate_sentence` tokenizes the German sentence, encodes it, then feeds the decoder its own best guess (greedy decoding) until it outputs `<eos>` or reaches 25 tokens.

@@ -24,9 +24,9 @@ questions:
     prompt: "Why does the training function slice output[1:] and trg[1:]?"
     choices:
       - "outputs[0] is never filled; it would be compared with <sos>"
-      - "To remove the <eos> token"
-      - "To skip the padding"
-      - "To reverse the sentence"
+      - "To remove the <eos> token at the end of every target"
+      - "To skip the padding, which is always at position 0"
+      - "To reverse the source sentence, as in the paper"
     answer: 0
     explain: "The decoder loop starts at t = 1."
   - id: q4
