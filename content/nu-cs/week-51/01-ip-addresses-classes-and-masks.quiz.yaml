@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "What replaced classful addressing in 1993?"
     choices:
-      - "CIDR, where the prefix length alone sets the network part"
-      - "IPv6"
-      - "NAT"
-      - "DHCP"
+      - "CIDR: the prefix length sets the network part"
+      - "IPv6: 128-bit addresses replace 32-bit ones"
+      - "NAT: private hosts share one public address"
+      - "DHCP: a server hands out addresses on demand"
     answer: 0
     explain: "Classless Inter-Domain Routing lets a mask end at any bit. NAT and private ranges came later to save addresses; IPv6 is a different protocol."
   - id: q5

@@ -76,7 +76,7 @@ Classless protocols (RIP v2, OSPF, EIGRP, BGP) send the mask with every route, s
 
 ## Where the workbook slips
 
-- The custom-mask introduction splits 192.100.10.0 into five subnets that start at .16. A /28 mask makes 16 subnets, and .0 is one of them. The list quietly follows the no-subnet-zero rule.
+- The custom-mask introduction says 192.100.10.0 is split into "five" subnets and names five that start at .16. A /28 mask makes 16 subnets, and the range list on the same page does start at .0. So the five are an example, not the count. That first range is also misprinted as starting at 192.10.10.0.
 - The page on the zero and broadcast subnets writes a broadcast as 195.223.255, which is missing an octet (195.223.50.255).
 
 ## Summary

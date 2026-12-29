@@ -32,7 +32,7 @@ Binary matters because routers do not see the dots. They see 32 bits and a mask 
 
 ## Classes: the original split
 
-The first IPv4 design (1981) fixed the split by the leading bits of the address. The workbook's inside cover lists the classes:
+The first IPv4 design (1981) fixed the split by the leading bits of the address. The workbook's inside cover lists the classes. It gives class A as 1–127 and then reserves 127, so the table shows 1–126. The cover gives leading bits only for A–C; the D and E patterns follow from the ranges:
 
 | class | first octet | leading bits | default mask | prefix |
 |---|---|---|---|---|

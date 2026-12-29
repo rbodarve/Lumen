@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "In a fixed-mask design, why does each router-to-router serial link count as a subnet?"
     choices:
-      - "The two router interfaces on the link need addresses in a network of their own"
-      - "Serial links carry broadcasts for every LAN"
-      - "Serial links need class A addresses"
-      - "The workbook adds them for the growth margin"
+      - "Its two router ends need a network of their own"
+      - "Serial links forward broadcasts for every LAN"
+      - "Serial links can only use class A addresses"
+      - "The workbook counts them toward growth margin"
     answer: 0
     explain: "A router interface belongs to exactly one subnet. The link joins two interfaces that need a shared subnet."
   - id: q4
     type: mcq
     prompt: "In VLSM, why allocate the largest subnet first?"
     choices:
-      - "Large blocks must start at large multiples; placing them first keeps every block aligned without gaps or overlaps"
+      - "Big blocks need big multiples; first keeps all aligned"
       - "Routing protocols require subnets in size order"
       - "The largest subnet must hold the network address"
-      - "Smaller subnets cannot use subnet zero"
+      - "Smaller subnets are not allowed to use subnet zero"
     answer: 0
     explain: "A /25 must start at .0 or .128. If small blocks came first, they could sit where the /25 has to go."
   - id: q5

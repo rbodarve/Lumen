@@ -23,10 +23,10 @@ questions:
     type: mcq
     prompt: "Why did classful rules ban subnet zero?"
     choices:
-      - "Classful routing protocols send no mask, so subnet zero looked the same as the whole network"
-      - "Subnet zero cannot hold any hosts"
-      - "Address 0 is reserved for loopback"
-      - "Switches drop frames to subnet zero"
+      - "Routes carried no mask, so subnet zero matched the whole network"
+      - "Subnet zero holds two fewer hosts than the others do"
+      - "Network number 0 was reserved for loopback testing"
+      - "Switches dropped any frame sent to a zero subnet"
     answer: 0
     explain: "Without a mask, 192.10.10.0/28 and 192.10.10.0/24 share one number. Classless protocols send the mask, so the ban no longer applies."
   - id: q4
