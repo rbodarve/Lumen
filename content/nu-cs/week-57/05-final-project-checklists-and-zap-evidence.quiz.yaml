@@ -3,20 +3,20 @@ questions:
     type: mcq
     prompt: "Which item belongs in a secure coding checklist rather than a server hardening checklist?"
     choices:
-      - "The review-delete route checks that the caller wrote the review"
-      - "Helmet sets a Content-Security-Policy header"
-      - "HSTS is enabled in production"
-      - "The X-Powered-By header is disabled"
+      - "The review-delete route checks the caller wrote the review"
+      - "Helmet sets a Content-Security-Policy header on responses"
+      - "HSTS is enabled in production behind the TLS proxy"
+      - "The X-Powered-By header is disabled in the Express app"
     answer: 0
     explain: "Ownership checks are application logic; headers are configuration."
   - id: q2
     type: mcq
     prompt: "ZAP still reports 'CSP Header Not Set' after Helmet was added to the Express API. What is the most likely cause?"
     choices:
-      - "ZAP scanned pages served by a different server, such as the React dev server"
-      - "Helmet cannot set CSP headers"
-      - "CSP headers only work over HTTP"
-      - "ZAP ignores headers on JSON responses only"
+      - "ZAP scanned pages from another server, such as the React dev server"
+      - "Helmet cannot set CSP headers; it only sets HSTS and nosniff"
+      - "CSP headers only work over HTTPS, and the laptop serves HTTP"
+      - "ZAP ignores every header that Helmet adds to API responses"
     answer: 0
     explain: "Headers must come from the server that sends the scanned responses."
   - id: q3
@@ -24,19 +24,19 @@ questions:
     prompt: "ZAP flags 'Timestamp Disclosure - Unix' on a number inside the React bundle. The number is a build constant. What should the report say?"
     choices:
       - "False positive, accepted, with the reason"
-      - "Implemented"
-      - "Fixed by removing the bundle"
-      - "High risk, open"
+      - "Implemented, as the review was done"
+      - "Fixed by removing the JS bundle"
+      - "High risk, open until a rescan"
     answer: 0
     explain: "A reviewed false positive is a valid outcome when the reason is written down."
   - id: q4
     type: mcq
     prompt: "Which post-scan evidence best supports the claim that all medium alerts are gone?"
     choices:
-      - "Before-and-after alert counts and a fixed / still open / new list from the second ZAP run"
-      - "A table of mitigations with 'Implemented' in every row"
-      - "A sentence in the video script"
-      - "The initial ZAP report"
+      - "Before-and-after alert counts and a fixed, open and new list from a rescan"
+      - "A table of mitigations with 'Implemented' in every single row"
+      - "A sentence in the video script saying the rescan was clean"
+      - "The initial ZAP report with every alert marked as reviewed"
     answer: 0
     explain: "Only output from the second scan shows the result."
   - id: q5

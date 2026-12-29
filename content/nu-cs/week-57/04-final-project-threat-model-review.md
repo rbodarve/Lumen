@@ -31,7 +31,7 @@ The final project for this course is a web application plus a document with seve
  Reflections                          Ch 7                        Communication
 ```
 
-All seven sections are present, and the table of contents matches the chapters. Chapter 2 is good practice: each of the 16 screens has a screenshot and two or three sentences, and the screens are grouped by role (visitor, logged-in user, manager, admin). Chapter 7 is the strongest prose in the document. It names the key lesson: most findings came from configuration that nobody set, not from broken features.
+All seven sections are present, and the table of contents matches the chapters. Chapter 2 is good practice: each of the 16 screens has a screenshot and two or three sentences, and the screens are grouped by role (visitor, logged-in user, manager, admin). Chapter 7 is the strongest prose in the document. It names the key lesson: findings such as missing security headers and loose CORS came from overlooked configuration, not from broken features.
 
 ## 2. What Chapter 3 actually contains
 
@@ -40,9 +40,9 @@ Chapter 3 has four parts:
 1. A business-case table (industry, requirements, assets, team "Solo", objective).
 2. An architecture figure: User, Browser, HTTPS/CDN, Web Frontend, Backend Platform, Database, Payment Gateway, Shipping/Fulfillment.
 3. A trust-boundary figure with three dashed labels: Trust Boundary, App Boundary, Admin Boundary.
-4. A "threats identified" figure and a mitigation table, both listing 13 ZAP alerts.
+4. A "threats identified" figure that scores 11 ZAP alerts, and a mitigation table that lists all 13. The figure drops two informational alerts ("Modern Web Application" and "Retrieved from Cache") and merges the cache findings into one row.
 
-Section 3.2 says the threats were found "using ZAP" and "following STRIDE". The figure, however, has no STRIDE column. Its columns are D, R, E, A, D: a DREAD score for each ZAP alert. All eleven averages are correct (for example HTTP-only site: (9+9+8+9+9)/5 = 8.8, rated High).
+Section 3.2 says the threats were found "using ZAP" and "following STRIDE". The figure, however, has no STRIDE column. Its columns are D, R, E, A, D: a DREAD score for each ZAP alert. All 11 averages are correct (for example HTTP-only site: (9+9+8+9+9)/5 = 8.8, rated High).
 
 So the arithmetic is right, but the method is mislabelled. Compare the two:
 

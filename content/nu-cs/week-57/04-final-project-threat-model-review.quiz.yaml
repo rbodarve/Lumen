@@ -1,12 +1,12 @@
 questions:
   - id: q1
     type: mcq
-    prompt: "A threat table lists 13 ZAP alerts, each with D-R-E-A-D scores, under a heading that says STRIDE was followed. What is the main problem?"
+    prompt: "A threat table lists 11 ZAP alerts, each with D-R-E-A-D scores, under a heading that says STRIDE was followed. What is the main problem?"
     choices:
-      - "It scores scanner output instead of modelling threats per element, so logic flaws are missed"
-      - "DREAD averages cannot be computed for informational alerts"
-      - "STRIDE requires exactly six rows"
-      - "ZAP alerts must never be scored"
+      - "It scores scanner output, not threats per element, so logic flaws are missed"
+      - "DREAD averages cannot be computed for alerts that ZAP rates informational"
+      - "STRIDE requires exactly six rows, one for each threat letter"
+      - "ZAP alerts must never be scored, since ZAP already rates their risk"
     answer: 0
     explain: "Scoring is fine. Starting from the scanner limits the model to what the scanner can observe."
   - id: q2
@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "Which threat is a passive ZAP scan least likely to report?"
     choices:
-      - "A user deletes another user's review because the route never checks ownership"
-      - "The Content-Security-Policy header is missing"
-      - "The server sends an X-Powered-By header"
-      - "The site is served over HTTP only"
+      - "A user can delete another user's review: no ownership check"
+      - "The Content-Security-Policy header is missing on pages"
+      - "The server sends an X-Powered-By header with each reply"
+      - "The site is served over plain HTTP only, with no HTTPS"
     answer: 0
     explain: "Header and transport issues show in responses; a missing ownership check does not."
   - id: q4
     type: mcq
     prompt: "In a data flow diagram, where do you ask the STRIDE questions?"
     choices:
-      - "At each flow that crosses a trust boundary, and at each element"
-      - "Only at the database"
-      - "Only at the login screen"
-      - "Only where ZAP raised an alert"
+      - "At each element, and at each flow crossing a trust boundary"
+      - "Only at the database, where the data is stored"
+      - "Only at the login screen, where users enter credentials"
+      - "Only where ZAP raised an alert during the scan"
     answer: 0
     explain: "Boundary crossings are where trust changes, so that is where attacks enter."
   - id: q5

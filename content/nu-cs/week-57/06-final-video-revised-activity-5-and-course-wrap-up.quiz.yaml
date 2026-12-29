@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "A video script says 'the post-assessment showed all medium alerts were fixed' while the screen shows a slide with bullet points. What should change?"
     choices:
-      - "Show the second ZAP session's alert list while saying it"
-      - "Say it more confidently"
-      - "Move the sentence to the closing"
-      - "Remove the post-assessment from the video"
+      - "Show the second ZAP session's alerts while saying it"
+      - "Say it more confidently, with a pause after it"
+      - "Move the sentence to the closing segment"
+      - "Remove the post-assessment from the video entirely"
     answer: 0
     explain: "In a walkthrough, each claim needs matching evidence on screen."
   - id: q2
@@ -24,9 +24,9 @@ questions:
     prompt: "What is the Express counterpart of Apache's 'server signature hidden'?"
     choices:
       - "Removing the X-Powered-By header"
-      - "Disabling express.static"
-      - "Setting a CORS allow-list"
-      - "Turning on HSTS"
+      - "Disabling express.static for all files"
+      - "Setting a CORS allow-list of origins"
+      - "Turning on HSTS for every response"
     answer: 0
     explain: "X-Powered-By: Express is the signature that reveals the framework."
   - id: q4
