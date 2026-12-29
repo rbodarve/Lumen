@@ -13,20 +13,20 @@ questions:
     type: mcq
     prompt: "A typhoon floods the server room. Which category, and which kind of control fits?"
     choices:
-      - "Forces of nature; preparation such as offsite backups and a recovery plan"
-      - "Sabotage; firewalls"
-      - "Espionage; encryption"
-      - "Human error; training"
+      - "Forces of nature; offsite backups and a plan"
+      - "Sabotage; stronger perimeter firewalls"
+      - "Espionage; full-disk encryption on servers"
+      - "Human error; staff awareness training"
     answer: 0
     explain: "Forces of nature cannot be prevented, only prepared for."
   - id: q3
     type: mcq
     prompt: "What separates a penetration tester from a professional hacker?"
     choices:
-      - "Written authorisation and an ethical report"
-      - "Better tools"
-      - "Higher skill"
-      - "Working only on weekends"
+      - "Written authorisation and a report"
+      - "Better and more expensive tools"
+      - "A higher level of technical skill"
+      - "Working only outside office hours"
     answer: 0
     explain: "The techniques can be the same."
   - id: q4

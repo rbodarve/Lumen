@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "Why does the bottom-up approach to a security programme rarely last?"
     choices:
-      - "It lacks management authority, funding and staying power"
-      - "Administrators lack technical knowledge"
-      - "It uses a formal life cycle"
-      - "It is too expensive"
+      - "It lacks authority, funding and staying power"
+      - "Administrators lack the technical knowledge"
+      - "It relies on a formal life cycle"
+      - "It is too expensive to sustain"
     answer: 0
     explain: "Administrators know the systems well but cannot set policy or budgets."
   - id: q5
