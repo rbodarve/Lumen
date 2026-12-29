@@ -3,9 +3,9 @@ questions:
     type: mcq
     prompt: "Exercise 6 predicts sentiment for new reviews. Which tokenizer should encode them?"
     choices:
-      - "The tokenizer fitted on the training reviews, with the same OOV token, padding and maxlen"
-      - "A new tokenizer fitted on the new reviews"
-      - "Any tokenizer, because the embedding layer adapts"
+      - "The training tokenizer, with its OOV token, padding and maxlen"
+      - "A new tokenizer fitted on the new reviews only"
+      - "Any tokenizer, because the embedding layer adapts to it"
       - "A tokenizer fitted on training and new reviews together"
     answer: 0
     explain: "The model learned weights for specific word ids. A different tokenizer gives the same words different ids."
@@ -33,9 +33,9 @@ questions:
     type: mcq
     prompt: "What does an extractive QA model fine-tuned on SQuAD predict?"
     choices:
-      - "A start position and an end position of the answer inside the context"
-      - "A free-text answer, word by word"
-      - "One of a fixed list of answers"
+      - "The start and end positions of the answer in the context"
+      - "A free-text answer, generated word by word"
+      - "One answer from a fixed list of answers"
       - "Whether the question is answerable, yes or no"
     answer: 0
     explain: "SQuAD answers are spans of the context, so the model scores each token as a start and as an end."

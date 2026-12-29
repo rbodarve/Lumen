@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "A model ends in Dense(1, activation='sigmoid') and is compiled with categorical_crossentropy. What happens in training?"
     choices:
-      - "The loss stays at about 0, so the weights never change"
-      - "It trains normally"
+      - "The loss stays near 0, so nothing learns"
+      - "It trains normally, like binary loss"
       - "It raises a shape error at compile time"
-      - "It trains, but twice as slowly"
+      - "It trains, but about twice as slowly"
     answer: 0
     explain: "Keras rescales each prediction row to sum to 1. One column always becomes 1, and −log 1 = 0."
   - id: q2
@@ -23,10 +23,10 @@ questions:
     type: mcq
     prompt: "You add a 'mango' folder to exercise 4 but keep class_names = ['apple', 'banana', 'orange']. What goes wrong?"
     choices:
-      - "Mango images get label 2 and are shown as 'orange'; orange images get label 3 and raise an IndexError"
+      - "Mango gets label 2, shown as 'orange'; label 3 raises an IndexError"
       - "Nothing; image_dataset_from_directory ignores new folders"
-      - "Mango is added as label 3 at the end"
-      - "The model refuses to train"
+      - "Mango is added as label 3, after the three listed fruits"
+      - "The model refuses to train until Dense(3) is changed"
     answer: 0
     explain: "Labels follow sorted folder names: apple, banana, mango, orange. Use train_ds.class_names and Dense(len(class_names))."
   - id: q4
