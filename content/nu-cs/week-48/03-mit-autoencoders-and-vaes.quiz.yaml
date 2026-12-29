@@ -23,10 +23,10 @@ questions:
     type: mcq
     prompt: "Why does a VAE write z = μ + σ·ε with ε ~ N(0, 1)?"
     choices:
-      - "So gradients can flow to μ and σ through a plain function"
-      - "So z always equals μ"
-      - "So the KL term becomes 0"
-      - "So the decoder needs no parameters"
+      - "So gradients reach μ and σ through a plain function"
+      - "So z always equals μ and the decoder sees no noise"
+      - "So the KL term becomes 0 for every input x"
+      - "So the decoder needs no parameters of its own"
     answer: 0
     explain: "Sampling directly from N(μ, σ²) has no derivative. With the noise as an input, ∂z/∂μ = 1 and ∂z/∂σ = ε."
   - id: q4

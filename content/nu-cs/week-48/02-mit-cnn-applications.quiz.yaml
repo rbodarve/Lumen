@@ -3,9 +3,9 @@ questions:
     type: mcq
     prompt: "Why is R-CNN slow?"
     choices:
-      - "It runs the CNN separately on each of about 2,000 proposed regions"
-      - "It uses a softmax with 2,000 classes"
-      - "It upsamples every image to 2,000 pixels"
+      - "It runs the CNN once per region, about 2,000 times"
+      - "It uses a softmax over 2,000 object classes"
+      - "It upsamples every image to 2,000 × 2,000 pixels"
       - "It trains the proposal network for 2,000 epochs"
     answer: 0
     explain: "Faster R-CNN fixes this: one CNN pass per image, and a learned region proposal network on the shared features."

@@ -23,7 +23,7 @@ The lecture starts with an image as a matrix of numbers in [0, 255]. An RGB imag
 
 ## Detecting an X
 
-The lecture draws X shapes on a 9×9 grid of +1 and −1 pixels. It uses three 3×3 filters: a diagonal, a small cross and an anti-diagonal. Each output value is the sum of the element-wise products of the filter and one patch.
+The lecture draws X shapes on a 9×9 grid of +1 and −1 pixels. It uses three 3×3 filters: a diagonal, a small X (the centre and four corners) and an anti-diagonal. Each output value is the sum of the element-wise products of the filter and one patch.
 
 - On a patch that matches the filter, every product is (+1)(+1) or (−1)(−1) = +1. Nine products give **9**, the largest possible score.
 - The diagonal filter on an anti-diagonal patch scores only 1: four products are −1 and five are +1.
