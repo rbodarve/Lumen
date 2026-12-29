@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "A student is given 2001:db8:5::/64 and must address two router LANs. What is wrong?"
     choices:
-      - "A /64 holds only one /64 LAN; two LANs need a shorter prefix such as /56 or /48"
-      - "Nothing; the student can split it into two /65 subnets for SLAAC"
-      - "2001:db8::/32 cannot be used on routers"
-      - "IPv6 LANs must be /48"
+      - "One /64 holds one LAN; two LANs need a /56 or /48"
+      - "Nothing; split it into two /65 subnets for SLAAC"
+      - "2001:db8::/32 may not be configured on routers"
+      - "Every IPv6 LAN must use a /48 prefix instead"
     answer: 0
     explain: "SLAAC needs a 64-bit interface ID, so LANs are /64. Two LANs need two /64 prefixes."
   - id: q4
     type: mcq
     prompt: "What does `ipv6 unicast-routing` do on a Cisco router?"
     choices:
-      - "Turns on forwarding of IPv6 packets between interfaces and router advertisements"
-      - "Assigns link-local addresses"
-      - "Converts IPv4 routes to IPv6"
-      - "Enables EUI-64 on all interfaces"
+      - "Turns on IPv6 forwarding and router advertisements"
+      - "Assigns link-local addresses to every interface"
+      - "Converts the IPv4 routing table into IPv6 routes"
+      - "Turns on EUI-64 addressing on all interfaces"
     answer: 0
     explain: "Without it the router can have IPv6 addresses but acts as a host: it does not route IPv6."
   - id: q5

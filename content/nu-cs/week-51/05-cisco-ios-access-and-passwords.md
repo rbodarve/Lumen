@@ -100,7 +100,7 @@ Then `ip ssh version 2` refuses the old, broken version 1.
 Two mismatches in the labs show how easy it is to get this wrong:
 
 - **Lab 5** sets `transport input telnet ssh` with only a line password and `login`. With no RSA key and no user, SSH cannot work. Only Telnet gets in, and Telnet sends the password in clear text.
-- **Lab 7** creates a local user with one name, but its explanation says the user is "admin" with privilege 15. Its test then logs in with `ssh -l admin`. That login fails, because no user called admin exists. The username you create must be the one you log in with.
+- **Lab 7** creates a local user with one name, but its explanation says the user is "admin" with privilege 15. Its test then logs in with `ssh -l admin`. That login fails, because no user called admin exists. The username you create must be the one you log in with. The command also sets no privilege level, so the user starts at level 1, not 15; `username X privilege 15 secret Y` would match the explanation.
 
 Lab 7 also calls `ip ssh timeout 60` an idle timeout. It is the time allowed to finish logging in. The idle timeout is still `exec-timeout` on the VTY lines.
 

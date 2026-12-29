@@ -52,7 +52,7 @@ Three cables come from these ends:
 | crossover | T568A one end, T568B the other | like devices: PC to PC, switch to switch, PC to router |
 | rollover | pins reversed, 1↔8, 2↔7 … | PC serial port to a Cisco console port |
 
-The rule for straight vs crossover: a PC and a router both transmit on pins 1, 2. A switch transmits on 3, 6. If both ends transmit on the same pins, a crossover cable must swap them. So PC to router is a crossover, which the lab's table leaves out.
+The rule for straight vs crossover: a PC and a router both transmit on pins 1, 2. A switch transmits on 3, 6. If both ends transmit on the same pins, a crossover cable must swap them. So PC to router is a crossover, a case the lab's examples leave out.
 
 Most equipment made after about 2000 has auto-MDIX: the port detects the cable and swaps the pairs itself. Nearly all gigabit ports support it. So in practice a straight-through cable works almost everywhere. Packet Tracer still follows the old rule, and exams ask for it.
 
@@ -89,7 +89,7 @@ A failed ping does not prove a host is down. Many hosts and firewalls drop ICMP 
 
 `tracert` (Windows) or `traceroute` (Linux, macOS) lists the routers on the path. It uses the IP time-to-live (TTL) field. Each router subtracts 1 from the TTL. A router that brings it to 0 drops the packet and sends back an ICMP "time exceeded" message from its own address.
 
-So tracert sends probes with TTL 1, then 2, then 3. Probe n dies at router n, which reveals that router's address. Windows sends three probes per hop, which is why each line has three times. A `*` means no answer within the timeout; that router may simply not send "time exceeded".
+So tracert sends probes with TTL 1, then 2, then 3. Probe n dies at router n, which reveals that router's address. On Windows the probes are ICMP echo requests, as lab 4 says, but only the destination answers with an echo reply; every router before it answers with "time exceeded". Windows sends three probes per hop, which is why each line has three times. A `*` means no answer within the timeout; that router may simply not send "time exceeded".
 
 ## Dated parts of lab 4
 

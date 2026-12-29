@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "How does tracert learn the address of the third router on a path?"
     choices:
-      - "It sends a probe with TTL 3; the third router drops it and replies with ICMP time exceeded"
-      - "It asks the DNS server for the route"
+      - "A TTL-3 probe dies there; the router sends time exceeded"
+      - "It asks the DNS server for every router on the route"
       - "Each router appends its address to the echo reply"
-      - "It reads the router's ARP table"
+      - "It reads the third router's ARP table over the link"
     answer: 0
     explain: "Each router lowers the TTL by 1. The router that brings it to 0 reports back from its own address."
   - id: q5
