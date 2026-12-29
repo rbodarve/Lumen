@@ -4,9 +4,9 @@ questions:
     prompt: "What happens to self-attention outputs when the input words are shuffled and there is no positional encoding?"
     choices:
       - "They are shuffled the same way and otherwise unchanged"
-      - "They stay in the original order"
-      - "They all become equal"
-      - "The model raises an error"
+      - "They stay in the original order of the words"
+      - "They all become equal to the mean of the inputs"
+      - "The model raises a shape error at the softmax"
     answer: 0
     explain: "Attention treats its input as a set: the 'bag of words' warning in the notebook."
   - id: q2
@@ -24,8 +24,8 @@ questions:
     prompt: "In the decoder's second attention sublayer, where do Q, K and V come from?"
     choices:
       - "Q from the decoder's first sublayer, K and V from the encoder output"
-      - "All three from the encoder output"
-      - "All three from the decoder input"
+      - "All three from the encoder output, as in self-attention"
+      - "All three from the decoder input, with the look-ahead mask"
       - "Q from the encoder output, K and V from the decoder"
     answer: 0
     explain: "This is the encoder-decoder attention of weeks 44 and 45."

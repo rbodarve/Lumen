@@ -33,9 +33,9 @@ questions:
     type: mcq
     prompt: "What is wrong with the notebook's training accuracy?"
     choices:
-      - "It counts padding positions, which the loss never trains"
-      - "It uses the validation set"
-      - "It ignores the end token"
+      - "It also counts the padding positions"
+      - "It is measured on the validation set"
+      - "It ignores the end token in every target"
       - "It is computed before the gradient step"
     answer: 0
     explain: "SparseCategoricalAccuracy is called without the padding mask."

@@ -37,11 +37,11 @@ Row i of Q Kᵀ holds the dot products of query i with every key. The softmax ru
 | (0, 0, 10) | (0, 0, 0.5, 0.5) | (550, 5.5) |
 | (10, 10, 0) | (0.5, 0.5, 0, 0) | (5.5, 0) |
 
-A query that matches one key returns that key's value. A query that matches two keys equally returns the mean of their values. These outputs were recomputed with NumPy. The notebook says the softmax over K "decides the amount of importance given to Q". Read it the other way: each query decides how much weight each key receives.
+A query that matches one key returns that key's value. A query that matches two keys equally returns the mean of their values. The notebook's saved outputs show exactly these weights and outputs. The notebook says the softmax over K "decides the amount of importance given to Q". Read it the other way: each query decides how much weight each key receives.
 
 ## Why divide by √d_k?
 
-If the entries of q and k are independent with mean 0 and variance 1, then q · k is a sum of d_k such products, so its variance is d_k. A simulation gives variances 4.0, 64.1 and 514 for d_k = 4, 64 and 512. Large scores push the softmax towards a one-hot vector, where its gradient is almost 0. In one random draw of 8 scores with standard deviation 8, the largest weight was 1.000 without scaling and 0.408 after dividing by 8 = √64. Dividing by √d_k brings the variance back to 1. Week 44's table called this the scaled dot product.
+If the entries of q and k are independent with mean 0 and variance 1, then q · k is a sum of d_k such products, so its variance is d_k. A simulation gives variances 4.0, 64.1 and 514 for d_k = 4, 64 and 512. Large scores push the softmax towards a one-hot vector, where its gradient is almost 0. Take 8 random scores with standard deviation 8, as for d_k = 64. In two such draws, the largest softmax weight was 1.000 and 0.957 without scaling, and 0.408 and 0.273 after dividing by 8 = √64. Dividing by √d_k brings the variance back to 1. Week 44's table called this the scaled dot product.
 
 ## Masks
 

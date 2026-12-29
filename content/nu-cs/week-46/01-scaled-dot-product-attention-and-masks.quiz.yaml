@@ -34,9 +34,9 @@ questions:
     prompt: "In F.scaled_dot_product_attention, what does True in a boolean attn_mask mean?"
     choices:
       - "This position may be attended to"
-      - "This position is blocked"
-      - "This position is padding"
-      - "This position is the query"
+      - "This position is blocked, as in the notebook"
+      - "This position is a padding token"
+      - "This position is the current query"
     answer: 0
     explain: "The opposite of the notebook and of nn.MultiheadAttention's key_padding_mask."
   - id: q5

@@ -42,6 +42,12 @@ For the first 4,000 steps the second term is smaller, so the rate rises linearly
 
 The accuracy metric is not masked. `train_accuracy(tar_real, predictions)` counts every position, padding included. The loss never trains the model on pad positions, so its guesses there are arbitrary, and the printed accuracy is distorted by how much padding each batch holds. Pass the same mask as `sample_weight`, or compute the accuracy only where the target is not 0.
 
+## What the saved run shows
+
+The notebook trained for 20 epochs, about 52 seconds each on a Colab GPU. The loss fell from 7.11 in epoch 1 to 1.17 in epoch 20. The printed accuracy rose only from 0.05 to 0.34. Padding explains part of this. The pad id 0 is never a training target, and the softmax loss pushes its score down at every position, so the model almost never predicts 0. Every pad position then counts as wrong. The printed accuracy is about the accuracy on real tokens times the share of real tokens in the batch. The notebook does not print a masked accuracy, so its true value is unknown.
+
+The saved translations are close to the references. "os meus vizinhos ouviram sobre esta ideia." becomes "my neighbors heard about this idea .", which reads better than the reference "and my neighboring homes heard about this idea .". A word-overlap score such as BLEU would still mark the model down.
+
 ## Greedy decoding
 
 `evaluate` translates one sentence:
