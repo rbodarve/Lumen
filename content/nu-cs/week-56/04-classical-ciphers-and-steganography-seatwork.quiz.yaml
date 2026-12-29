@@ -33,10 +33,10 @@ questions:
     type: mcq
     prompt: "binwalk reports a ZIP archive after a JPEG's FF D9 marker. What is the next step?"
     choices:
-      - "Extract it and check the extracted file's magic number before opening it"
-      - "Assume the JPEG is clean"
-      - "Run steghide on the ZIP"
-      - "Rename it to .jpg"
+      - "Extract it and check its first bytes before opening it"
+      - "Report the JPEG clean, since its image data still opens"
+      - "Run steghide on the ZIP to find the hidden password"
+      - "Rename the extracted file to .jpg and open it in a viewer"
     answer: 0
     explain: "Identify the file type from its bytes, then examine it safely."
   - id: q5

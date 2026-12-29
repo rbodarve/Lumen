@@ -25,7 +25,7 @@ The activity follows the OWASP Secure Coding Practices checklist, grouped into f
 |---|---|---|
 | Input validation and sanitisation | validate on the server, by allowlist: type, length, format; reject the rest | validate `postId` with `ObjectId.isValid`, cap comment length, check that fields are strings (blocks `{"$ne": null}`), ignore `role` at registration |
 | Authentication and session management | slow salted password hashes; short-lived sessions; secure token handling | bcrypt at register and login; no fallback JWT secret; tokens of 15-60 minutes; logout that invalidates (token version); rate-limit `/api/auth` |
-| Authorisation and access control | deny by default; check on the server for every request; least privilege | `protect` and `admin` on every write route, including the new PUT and DELETE; author from `req.user`; `/api/users` never returns passwords |
+| Authorisation and access control | deny by default; check on the server for every request; least privilege | `protect` and `admin` on every write route, including the PUT and DELETE routes you add (Guide 4 does not define them, lesson 02); author from `req.user`; `/api/users` never returns passwords |
 | Secure data storage and encryption | encrypt in transit and at rest; manage keys outside the code | HTTPS everywhere; Atlas encrypts storage at rest by default; secrets in environment variables, not the repository |
 | Error handling and logging | fail closed; generic messages to clients; detailed logs on the server; no secrets in logs | one JSON error handler that logs the stack and returns "Something went wrong" plus a reference ID; log logins, failures and admin actions; redact passwords and tokens |
 

@@ -13,30 +13,30 @@ questions:
     type: mcq
     prompt: "Activity 4's top band asks for 'end-to-end encryption for data at rest and in transit'. What should a MERN report claim instead?"
     choices:
-      - "TLS in transit and encrypted storage at rest, with keys outside the code"
+      - "TLS in transit and encrypted storage at rest, keys kept out of code"
       - "End-to-end encryption between browser and database"
-      - "Base64 encoding of all fields"
-      - "No encryption is needed"
+      - "Base64 encoding of every stored field in the database"
+      - "No encryption, since the database sits on a private server"
     answer: 0
     explain: "The server must read its data, so it is not end-to-end."
   - id: q3
     type: mcq
     prompt: "Activity 5 asks to hide Apache's server signature. What is the Express equivalent?"
     choices:
-      - "Disable the X-Powered-By header (or use helmet)"
-      - "Rename server.js"
-      - "Edit httpd.conf"
-      - "Turn off JSON parsing"
+      - "Disable the X-Powered-By header, or use helmet"
+      - "Rename server.js so its file name stays hidden"
+      - "Edit httpd.conf in the Node project folder"
+      - "Turn off JSON parsing in the Express app"
     answer: 0
     explain: "Express advertises itself in X-Powered-By by default."
   - id: q4
     type: mcq
     prompt: "Both rubrics have six criteria at 0-4 and a top band of 21-25. What follows?"
     choices:
-      - "The maximum is 24, so 25 is unreachable"
-      - "Each criterion is worth 5"
-      - "Bonus points exist"
-      - "Nothing; the totals match"
+      - "The maximum is 24, so 25 can never be scored"
+      - "Each criterion is really worth up to 5"
+      - "A hidden bonus point makes up the 25"
+      - "Nothing; the totals match the bands"
     answer: 0
     explain: "Six times four is 24."
   - id: q5
