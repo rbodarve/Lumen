@@ -3,10 +3,10 @@ questions:
     type: mcq
     prompt: "The slide updates the RNN with tf.math.tanh(self.W_hh * self.h + self.W_xh * x). What is wrong?"
     choices:
-      - "* multiplies element by element; the update needs matrix products"
-      - "tanh should be sigmoid"
-      - "The bias is added twice"
-      - "Nothing; * is matrix multiplication in TensorFlow"
+      - "* is element-wise; the update needs matrix products"
+      - "tanh should be sigmoid, so h stays between 0 and 1"
+      - "W_hh and W_xh must be one shared weight matrix"
+      - "Nothing; * on tf.Variable is matrix multiplication"
     answer: 0
     explain: "In TensorFlow, numpy and PyTorch, * is element-wise; use @ or tf.matmul."
   - id: q2

@@ -13,10 +13,10 @@ questions:
     type: mcq
     prompt: "Why is a mini-batch gradient a fair estimate of the full gradient?"
     choices:
-      - "The loss is a mean of per-example losses, so the batch mean is unbiased"
+      - "J is a mean over examples, so the batch mean is unbiased"
       - "Mini-batches always contain one example of each class"
-      - "The GPU corrects the estimate"
-      - "It is exact once B ≥ 32"
+      - "The GPU corrects the estimate after each step"
+      - "It becomes exact once the batch has B ≥ 32"
     answer: 0
     explain: "The expected value of (1/B) Σ ∂Jₖ/∂W is the full gradient; its variance falls as 1/B."
   - id: q3
