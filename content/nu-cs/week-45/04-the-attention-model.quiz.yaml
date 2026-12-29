@@ -4,9 +4,9 @@ questions:
     prompt: "In the bidirectional encoder, what do hidden[-2] and hidden[-1] hold?"
     choices:
       - "The last forward state and the last backward state of the top layer"
-      - "The last two time steps of the forward GRU"
-      - "The hidden state and the cell state"
-      - "The outputs at the last two source positions"
+      - "The forward GRU's states at the last two time steps"
+      - "The hidden state and the cell state of the last layer"
+      - "The encoder outputs at the last two source positions"
     answer: 0
     explain: "PyTorch stacks final states as forward₁, backward₁, forward₂, backward₂, …"
   - id: q2
@@ -34,9 +34,9 @@ questions:
     prompt: "What does fc_out read in notebook 2's decoder?"
     choices:
       - "The new decoder state, the weighted encoder sum and the input word's embedding"
-      - "Only the new decoder state"
-      - "Only the weighted encoder sum"
-      - "All encoder outputs, concatenated"
+      - "Only the new decoder state, as in notebook 1's decoder"
+      - "The weighted encoder sum and the previous decoder state"
+      - "All encoder outputs, concatenated, and the new decoder state"
     answer: 0
     explain: "Its input size is 512 + 1,024 + 256 = 1,792."
   - id: q5

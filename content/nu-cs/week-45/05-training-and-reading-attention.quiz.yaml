@@ -3,7 +3,7 @@ questions:
     type: mcq
     prompt: "The validation loss is lowest at epoch 6 of 10. Which weights does the notebook test?"
     choices:
-      - "Epoch 6, the best checkpoint saved in tut3-model.pt"
+      - "Epoch 6, loaded from tut3-model.pt"
       - "Epoch 10, the last weights in memory"
       - "The mean of all ten epochs' weights"
       - "Epoch 1, before overfitting"
@@ -13,10 +13,10 @@ questions:
     type: mcq
     prompt: "Why can the two notebooks' results not prove that attention alone caused the gain?"
     choices:
-      - "The models also differ in encoder direction, cell type and output layer, and each is one run"
-      - "They use different datasets"
+      - "Other parts differ too, and each is one run"
+      - "The two notebooks use different datasets"
       - "Notebook 2 was trained for more epochs"
-      - "BLEU cannot compare two models"
+      - "BLEU cannot compare two different models"
     answer: 0
     explain: "Same data and training loop, but several model changes and one seed each."
   - id: q3
@@ -33,7 +33,7 @@ questions:
     type: mcq
     prompt: "How does the attention model learn which German word to look at?"
     choices:
-      - "Only from the translation loss; there are no alignment labels"
+      - "Only from the translation loss"
       - "From word-alignment labels in Multi30k"
       - "From the spaCy tokenizer"
       - "From a dictionary built into the vocabulary"

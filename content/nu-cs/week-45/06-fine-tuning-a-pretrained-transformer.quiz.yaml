@@ -23,20 +23,20 @@ questions:
     type: mcq
     prompt: "Why must the tokenizer be loaded from the same checkpoint as the model?"
     choices:
-      - "Its token ids index the model's pretrained embedding table"
+      - "Its ids index the pretrained embedding table"
       - "Otherwise the dataset cannot be downloaded"
-      - "Trainer refuses any other tokenizer"
-      - "Only it can pad to 512"
+      - "Trainer refuses tokenizers from other checkpoints"
+      - "Only that tokenizer can pad reviews to 512"
     answer: 0
     explain: "A different vocabulary maps the same id to a different token."
   - id: q4
     type: mcq
     prompt: "What does dynamic padding change?"
     choices:
-      - "Each batch is padded to its own longest review instead of to 512"
+      - "Each batch is padded to its own longest review"
       - "Reviews longer than 512 tokens are kept whole"
-      - "The padding token gets its own embedding"
-      - "Padding moves from the end to the start"
+      - "The padding token gets its own trained embedding"
+      - "Padding moves from the end of each review to the start"
     answer: 0
     explain: "Short batches then cost far fewer token positions."
   - id: q5

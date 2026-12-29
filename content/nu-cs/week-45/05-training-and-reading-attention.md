@@ -44,7 +44,13 @@ The attention model has a lower perplexity and more than twice the BLEU. Two cau
 
 `translate_sentence` encodes one sentence, then decodes greedily up to 25 steps. At each step the decoder also returns its attention weights, one per source token. The function stores them in row i of `attentions`, shape [25, 1, source length], and finally keeps one row per produced word. `plot_attention` draws the rows as an image with `matshow`: one row per English word, one column per German token, bright = high weight.
 
-Where German and English keep the same word order, as in "ein mann mit einem orangefarbenen hut", a good model gives a map close to a diagonal: "mann" → "man", "hut" → "hat". Where the word orders differ, the bright cells should leave the diagonal. Check this in the plot rather than assume it. Attention is learned without any alignment labels; the map is only a by-product of minimising the translation loss.
+Where German and English keep the same word order, as in "ein mann mit einem orangefarbenen hut", a good model gives a map close to a diagonal. The notebook's saved map for the test sentence does:
+
+- "a", "man" and "with" put most weight on "ein", "mann" and "mit".
+- "orange" and "hat" spread their weight over "einem", "orangefarbenen" and "hut".
+- "welding" and "something" put their weight on "der" and "etwas". The verb "anstarrt" gets clear weight only at "." and `<eos>`, after the wrong verb is already written.
+
+So the map shows *where* the error happened: when the model chose its verb, it was not looking at the German verb. The map does not prove why; it only shows the weights. Attention is learned without any alignment labels; the map is only a by-product of minimising the translation loss.
 
 ## Two translations
 
